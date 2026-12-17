@@ -103,12 +103,6 @@ abstract class AppLocalizations {
   /// **'Mise'**
   String get appTitle;
 
-  /// Big headline on the Welcome screen.
-  ///
-  /// In az, this message translates to:
-  /// **'Hər mətbəx, hər dəfə bir boşqab.'**
-  String get welcomeTagline;
-
   /// Bottom nav tab and the title of the Discover tab (recipes by kitchen).
   ///
   /// In az, this message translates to:
@@ -132,6 +126,84 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Profil'**
   String get navProfile;
+
+  /// The lowercase wordmark in the logo, followed by a colored dot. Not translated.
+  ///
+  /// In az, this message translates to:
+  /// **'mise'**
+  String get logoWordmark;
+
+  /// Screen reader name of the AZ / RU / EN switch.
+  ///
+  /// In az, this message translates to:
+  /// **'Dil'**
+  String get languageSwitchLabel;
+
+  /// Top-right link on Welcome that opens Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Keç'**
+  String get welcomeSkip;
+
+  /// Welcome headline, line 1 of 3. The three lines read as one sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər mətbəx,'**
+  String get welcomeHeadlineLine1;
+
+  /// Welcome headline, line 2 of 3. Shown in olive after a fork-and-knife pill. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'bir boşqab,'**
+  String get welcomeHeadlineLine2;
+
+  /// Welcome headline, line 3 of 3.
+  ///
+  /// In az, this message translates to:
+  /// **'addım-addım.'**
+  String get welcomeHeadlineLine3;
+
+  /// Paragraph under the Welcome headline.
+  ///
+  /// In az, this message translates to:
+  /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.'**
+  String get welcomeBody;
+
+  /// Floating tag next to the Welcome plate.
+  ///
+  /// In az, this message translates to:
+  /// **'{grams} q zülal'**
+  String welcomeTagProtein(int grams);
+
+  /// Floating tag next to the Welcome plate: calories.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal'**
+  String welcomeTagKcal(int kcal);
+
+  /// Small line above the dish name on a Welcome tag.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycan mətbəxi'**
+  String get welcomeTagKitchen;
+
+  /// Dish name on a Welcome tag.
+  ///
+  /// In az, this message translates to:
+  /// **'Şah plov'**
+  String get welcomeTagDish;
+
+  /// Main button on Welcome. Opens Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirməyə başla'**
+  String get welcomeStartCooking;
+
+  /// Screen reader text for the page dots on Welcome.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım {current} / {total}'**
+  String welcomeStep(int current, int total);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:mise/core/l10n/app_language.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_locale.g.dart';
@@ -7,6 +8,11 @@ part 'app_locale.g.dart';
 /// The language the app shows. It always starts as Azerbaijani, whatever
 /// language the phone uses.
 ///
-/// Task 2.9 turns this into a notifier with a setter for the language switch.
+/// Phase 3 saves the choice in Hive, so it survives a restart.
 @Riverpod(keepAlive: true)
-Locale appLocale(Ref ref) => const Locale('az');
+class AppLocale extends _$AppLocale {
+  @override
+  Locale build() => const Locale('az');
+
+  void choose(AppLanguage language) => state = language.locale;
+}

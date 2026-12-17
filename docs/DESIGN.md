@@ -122,6 +122,8 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
 | 28 | Cook | **Done morph:** the last step's button bounces into "Done · log this meal" | 0.5 s | spring | Scale 0.6 → 1.15 → 1 |
 | 29 | All | **Press feedback:** buttons scale to 0.92–0.97 while pressed | 0.2 s | spring | A `GestureDetector` with an `AnimatedScale` wrapper widget |
+| 30 | All tabs | **Sliding nav pill:** the olive pill slides from the open tab to the tapped one and stretches to fit its label, which fades in. Added in task 2.9, not in the HTML | 0.5 s | spring; label fade smoothOut | `AnimatedPositioned` behind the items, `AnimatedContainer` item widths |
+| 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
 
 ## 5. Screens and navigation
 
@@ -132,7 +134,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
 6. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers
 
-Bottom nav is a floating dark pill (`ink`) with 4 items: Discover, Diary, Basket and Profile. The active item expands into a `oliveLight` pill with a label.
+Bottom nav is a floating dark pill (`ink`) with 4 items: Discover, Diary, Basket and Profile. The active item expands into a `oliveLight` pill with a label, and the pill slides between tabs (animation 30).
 
 ## 6. Using this with Claude Code
 

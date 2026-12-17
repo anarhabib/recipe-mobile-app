@@ -20,6 +20,9 @@ abstract final class AppDurations {
   /// 15
   static const checkDraw = Duration(milliseconds: 350);
 
+  /// 30
+  static const navSlide = Duration(milliseconds: 500);
+
   /// 10
   static const flyToBasket = Duration(milliseconds: 800);
   static const badgePop = Duration(milliseconds: 500);
@@ -47,10 +50,16 @@ abstract final class AppDurations {
   /// 4
   static const tagRise = Duration(milliseconds: 700);
   static const tagBobLoop = Duration(seconds: 5);
+  static const tagDelay = Duration(milliseconds: 1800);
+  static const tagStagger = Duration(milliseconds: 200);
+
+  /// 31
+  static const knobSlide = Duration(milliseconds: 350);
 
   /// 5
   static const ctaPulseLoop = Duration(milliseconds: 1800);
   static const chevronLoop = Duration(milliseconds: 1400);
+  static const chevronStagger = Duration(milliseconds: 200);
 
   // Discover.
 

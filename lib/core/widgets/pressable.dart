@@ -1,0 +1,60 @@
+import 'package:flutter/widgets.dart';
+import 'package:mise/core/motion/app_curves.dart';
+import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/motion/reduced_motion.dart';
+
+/// Makes [child] a button that shrinks a little while a finger is on it
+/// (animation 29 in `docs/DESIGN.md`).
+///
+/// Screen readers hear a button. Give [semanticLabel] when [child] has no
+/// text, such as an icon-only button.
+class Pressable extends StatefulWidget {
+  const new({
+    required this.onTap,
+    required this.child,
+    this.pressedScale = 0.96,
+    this.semanticLabel,
+    super.key,
+  });
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  /// How small [child] gets while pressed: 0.92 to 0.97 in the design.
+  final double pressedScale;
+  final String? semanticLabel;
+
+  @override
+  State<Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<Pressable> {
+  var _isPressed = false;
+
+  void _setPressed(bool isPressed) {
+    if (_isPressed == isPressed) return;
+
+    setState(() => _isPressed = isPressed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: widget.semanticLabel,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        onTapDown: (_) => _setPressed(true),
+        onTapUp: (_) => _setPressed(false),
+        onTapCancel: () => _setPressed(false),
+        behavior: .opaque,
+        child: AnimatedScale(
+          scale: _isPressed ? widget.pressedScale : 1,
+          duration: ReducedMotion.duration(context, AppDurations.press),
+          curve: AppCurves.spring,
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}

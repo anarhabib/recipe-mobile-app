@@ -5,11 +5,12 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.9 Welcome (not started)
-- **Next step:** read `design/screens/Main.dc.html` and DESIGN.md §4 animations 1–5, then plan `Pressable`, `FoodPlate`, the language switch (turn `appLocaleProvider` into a notifier) and the Welcome route.
-- **Done before this:** 2.1 to 2.7 (merged into `main`), and 2.8 Recipe data layer on `feat/recipe-data-layer` (not committed yet).
+- **Current task:** 2.10 Discover (not started)
+- **Next step:** read `design/screens/Home.dc.html` and DESIGN.md §4 animations 6–10, then plan `SlidingPillSelector`, `ProgressRing`, `FlyToTarget`, a kitchens/recipes notifier on `recipeRepositoryProvider`, and Discover's loading and error states. `FoodPlate` takes `recipe.plateColors` as it is.
+- **Done before this:** 2.1 to 2.8 merged into `main`; 2.9 Welcome done on `feat/welcome` (not committed yet).
 - **Seed data:** `assets/seed/recipes.json`, listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
 - **Recipe data layer:** `recipeRepositoryProvider` (in `features/recipes/data/repositories/`) gives a `RecipeRepository` with `kitchens()`, `recipes()` and `recipeById(id)`, each a `Future<Result<…>>`. Entities are in `features/recipes/domain/entities/`, `LocalizedText` in `core/l10n/`, `Failure` and `Result` in `core/errors/`, `parseHexColor` in `core/utils/`.
+- **Welcome (2.9):** `features/onboarding/presentation/` has `welcome_screen.dart` and its widgets; the picture's positions are in `welcome_layout.dart`. The app opens on `/welcome` every time until Phase 3 stores a "seen" flag in Hive. Start cooking and Skip use `goNamed(AppRoute.discover.name)`.
 - **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart` (`MaterialApp.router`), `app/router/` (`routes.dart`, `app_router.dart`, `shell_scaffold.dart`), `core/theme/`, `core/motion/`, `core/l10n/`, `core/errors/`, `core/utils/`, the recipes `domain/` and `data/` layers, and one placeholder screen per tab (`discover_screen.dart`, `diary_screen.dart`, `basket_screen.dart`, `profile_screen.dart`), each showing only its title.
 
 ## Environment
@@ -49,7 +50,15 @@ Each task is done in a new Claude Code session, and a new session remembers noth
   - Use `AppLocalizations.localizationsDelegates` and `AppLocalizations.supportedLocales`. They already use `material_ui`, so `flutter_localizations` is not needed.
   - Missing texts fall back to Azerbaijani, and Flutter's own buttons are translated too.
   - Always pass `locale:` to `MaterialApp`. Without it, Flutter follows the phone's language. `app.dart` passes `ref.watch(appLocaleProvider)`.
-- **The app language** is `appLocaleProvider` in `lib/core/l10n/app_locale.dart`: a plain provider that always returns `az`. Task 2.9 turns it into a notifier with a setter for the switch, and Phase 3 saves the choice in Hive. In tests, set the language with `appLocaleProvider.overrideWithValue(const Locale('ru'))`.
+- **The app language** is `appLocaleProvider` in `lib/core/l10n/app_locale.dart`: a notifier that starts as `az`. Change it with `ref.read(appLocaleProvider.notifier).choose(AppLanguage.ru)`. `AppLanguage` (`core/l10n/app_language.dart`) holds the codes and each language's own name, which are not translated. Phase 3 saves the choice in Hive. In tests, `appLocaleProvider.overrideWithValue(const Locale('ru'))` still works for the notifier.
+- **A method that only assigns its argument to `state`** trips the lint `use_setters_to_change_properties`. `choose(AppLanguage)` avoids it because it assigns `language.locale`, not the argument itself.
+- **`animateOnce(context, delay: …)`** (`core/motion/animate_once.dart`) starts every one-time `flutter_animate` chain. With animations off it shows the end state and passes no delay: flutter_animate starts its delay timer even when `autoPlay` is false, which leaves a pending timer in tests.
+- **flutter_animate doesn't cancel its delay timers** when a screen closes. A test that leaves Welcome with animations on must `pump(const Duration(seconds: 3))` before it ends.
+- **The default test window is 800 × 600.** Drags and sizes in widget tests depend on it; set `tester.view.physicalSize` or measure widgets instead of using fixed numbers.
+- **Loops** (`FoodPlate` spin, `FloatingTag`, `PulseKnob`, `ChevronShimmer`) start in `didChangeDependencies` only when `ReducedMotion.isOn` is false. Keep a `CurvedAnimation` in a `late final` field and dispose it; one made in `build` adds a listener every frame.
+- **Tests load the real fonts.** `test/flutter_test_config.dart` loads Onest and Inter before every test, so fit tests measure real text. Without it, every letter is a square as wide as the font size.
+- **`openApp(tester, language:, route:)`** in `test/app/open_app.dart` opens the app with animations off (`FakeAccessibilityFeatures(disableAnimations: true)`), optionally on another route. Use it for any test that pumps `App`: Welcome's loops make `pumpAndSettle` time out otherwise. A test that plays the animations pumps fixed times and ends with `pumpWidget(const SizedBox())`.
+- **Seeing a screen without the emulator:** a throwaway test with `matchesGoldenFile` and `--update-goldens` writes a PNG. Load `F:/dev/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf` with a `FontLoader('MaterialIcons')` first, or icons are boxes. Delete the test afterwards.
 - **Testing "the phone's language":** `tester.platformDispatcher.localesTestValue = [...]`, and clear it with `addTearDown(tester.platformDispatcher.clearLocalesTestValue)`.
 
 - **go_router 18 already uses `material_ui`**, so it finds our `MaterialApp` and builds Material pages by itself. No `pageBuilder` workaround is needed.
@@ -88,7 +97,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Until the router exists, `app.dart` shows a private placeholder with the Welcome tagline | Shows that the theme, font and language work. Task 2.6 deletes it |
 | 2026-12-18 | The app language is a `Locale` provider with no setter yet | The switch comes in task 2.9; no unused code before then |
 | 2026-12-18 | `AppRoute` lists only routes that have a screen (the 4 tabs). Welcome, Recipe and Cook are added in their tasks, and the redirect to `/welcome` waits for Hive | No unused code |
-| 2026-12-18 | The bottom nav switches tabs instantly, with no expand animation | The DESIGN.md catalog has no nav animation and the HTML nav has none. Press feedback (29) can wrap the items once `Pressable` exists (task 2.9) |
+| 2026-12-18 | The bottom nav's olive pill slides between tabs (animation 30, added to DESIGN.md at Anar's request). `NavPill` and `NavItem` are in `app/router/`; items also have press feedback (29) | Anar asked for it in task 2.9. The pill's position is computed from the label width (`NavItem.openWidth`), so it needs no layout callbacks |
 | 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings | No icon package or custom painting for 4 icons |
 | 2026-12-18 | Nav colors come from theme roles: `inverseSurface` (pill), `onInverseSurface` (icons), `primaryContainer` / `onPrimaryContainer` (open tab) | They are ink, surface, oliveLight and ink today, and dark mode can change them in one place |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
@@ -110,6 +119,16 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | The repository has no kitchen filter: `recipes()` returns all, in file order | Ten recipes are filtered in a notifier in 2.10. Supabase can add a filtered query in Phase 4 if needed |
 | 2026-12-18 | Serving scaler and nutrition calculator wait for Phases 3 and 5 | No unused code |
 | 2026-12-18 | `recipeRepositoryProvider` lives in `data/repositories/`, and presentation providers may import it | Something must build the concrete repository. This is the one allowed presentation → data import; everything else in presentation uses only `domain/` types |
+| 2026-12-18 | Welcome is the first screen on every start until Phase 3 | The redirect needs the Hive "seen" flag. Tests that need Discover open it with `openApp(route: AppRoute.discover)` |
+| 2026-12-18 | `FoodPlate` is data-driven: a rim, a track ring and one wedge per color (optional weights). Welcome's toppings are its own `WelcomeToppingsPainter`, passed as `toppings` | 2.10 can pass `recipe.plateColors`; the detailed drawings stay with their screens |
+| 2026-12-18 | Welcome's picture (plate and tags) is laid out at the design's 390 × 310 and shrinks with `FittedBox` on smaller phones. Text is in a normal `Column` that wraps | The art keeps its composition, and longer AZ/RU text never collides with it |
+| 2026-12-18 | Positions and sizes of the Welcome picture live in `WelcomeLayout`, not `AppSpacing` | They place one illustration and are not part of the shared spacing scale |
+| 2026-12-18 | The language switch and Skip are 48 px tall (`AppSpacing.tapTarget`), Android's tap size; 44 stays the minimum | Flutter's `androidTapTargetGuideline` test asks for 48 |
+| 2026-12-18 | Start cooking is a real slider (animation 31): drag the knob past 70%, or tap. It fills the row next to the page dots | Anar asked for it: the design looks like a slider. The tap stays for screen readers |
+| 2026-12-18 | The Welcome page dots stay, though pages 2 and 3 don't exist yet | Anar's choice: they get their role when the diet and calorie goal questions are added |
+| 2026-12-18 | The splash tile uses `AppRadii.card` (32) instead of the HTML's 30 | Nearest token, as with the other radii |
+| 2026-12-18 | The language switch has no slide animation, only press feedback | DESIGN.md §4 has no entry for it. `SlidingPillSelector` (2.10) could be used later |
+| 2026-12-18 | The welcome tags show the design's example numbers (32 g, 540 kcal), formatted by `intl` | They illustrate the app and are not the seed's Shah plov values |
 
 ## If something looks broken
 
@@ -119,6 +138,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.9 done on `feat/welcome`: `appLocaleProvider` notifier and `AppLanguage`, `Pressable` and `FoodPlate`, `animateOnce`, the Welcome screen with animations 1–5 and the AZ / RU / EN switch, the `/welcome` route as first screen, and tests that load the real fonts. At Anar's request also: a sliding bottom-nav pill (30) and a slide-to-start knob (31), both added to DESIGN.md. Analyze and all 95 tests pass (24 new), including fit tests at 390×844 and 360×640 in all three languages. Checked with rendered screenshots and animation frames (the plate is 300 px on a 390 px phone), not yet on the emulator. Anar still has to check the new Azerbaijani texts.
 - **2026-12-18:** Task 2.8 done on `feat/recipe-data-layer`: `LocalizedText`, `Failure` / `Result`, `parseHexColor`, 6 entities and 3 enums, 6 DTOs, `RecipeLocalSource`, `FakeRecipeRepository` and `recipeRepositoryProvider`, plus `build.yaml`. Analyze and all 71 tests pass (40 new). No screen changes.
 - **2026-12-18:** Task 2.7 done on `feat/seed-data`: `assets/seed/recipes.json` (5 kitchens, 10 recipes, 42 ingredients, all texts in az/ru/en), its README, and 11 tests in `test/assets/seed/`. Units are codes, nutrition is real (see Decisions). ROADMAP data model and ARCHITECTURE §12 updated. Analyze and all 31 tests pass. Anar still has to check the Azerbaijani recipe texts.
 - **2026-12-18:** Task 2.6 done on `feat/router-nav`: `AppRoute` enum, GoRouter provider with `StatefulShellRoute.indexedStack`, the floating pill nav, 4 placeholder tab screens and the nav labels in three languages (Anar still has to check the Azerbaijani: Kəşf, Gündəlik, Səbət, Profil). `_StartPlaceholder` is gone. Analyze and all 20 tests pass, including tap target size and a 390 px fit test in all three languages. Checked on the emulator.

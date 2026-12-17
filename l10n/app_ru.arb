@@ -1,9 +1,21 @@
 {
   "@@locale": "ru",
   "appTitle": "Mise",
-  "welcomeTagline": "Каждая кухня — по одной тарелке.",
   "navDiscover": "Обзор",
   "navDiary": "Дневник",
   "navBasket": "Корзина",
-  "navProfile": "Профиль"
+  "navProfile": "Профиль",
+  "logoWordmark": "mise",
+  "languageSwitchLabel": "Язык",
+  "welcomeSkip": "Пропустить",
+  "welcomeHeadlineLine1": "Каждая кухня —",
+  "welcomeHeadlineLine2": "тарелка",
+  "welcomeHeadlineLine3": "за тарелкой.",
+  "welcomeBody": "Готовьте блюда кухонь мира, смотрите, что каждая тарелка даёт вашему телу, и заказывайте продукты домой.",
+  "welcomeTagProtein": "{grams} г белка",
+  "welcomeTagKcal": "{kcal} ккал",
+  "welcomeTagKitchen": "Азербайджанская кухня",
+  "welcomeTagDish": "Шах-плов",
+  "welcomeStartCooking": "Начать готовить",
+  "welcomeStep": "Шаг {current} из {total}"
 }

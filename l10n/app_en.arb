@@ -1,9 +1,21 @@
 {
   "@@locale": "en",
   "appTitle": "Mise",
-  "welcomeTagline": "Every kitchen, one plate at a time.",
   "navDiscover": "Discover",
   "navDiary": "Diary",
   "navBasket": "Basket",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "logoWordmark": "mise",
+  "languageSwitchLabel": "Language",
+  "welcomeSkip": "Skip",
+  "welcomeHeadlineLine1": "Every kitchen,",
+  "welcomeHeadlineLine2": "one plate",
+  "welcomeHeadlineLine3": "at a time.",
+  "welcomeBody": "Cook recipes from kitchens around the world, see what each plate gives your body, and get the ingredients delivered.",
+  "welcomeTagProtein": "{grams} g protein",
+  "welcomeTagKcal": "{kcal} kcal",
+  "welcomeTagKitchen": "Azerbaijani kitchen",
+  "welcomeTagDish": "Shah plov",
+  "welcomeStartCooking": "Start cooking",
+  "welcomeStep": "Step {current} of {total}"
 }

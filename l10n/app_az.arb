@@ -4,10 +4,6 @@
   "@appTitle": {
     "description": "The app's name, shown in the phone's app switcher. Not translated."
   },
-  "welcomeTagline": "Hər mətbəx, hər dəfə bir boşqab.",
-  "@welcomeTagline": {
-    "description": "Big headline on the Welcome screen."
-  },
   "navDiscover": "Kəşf",
   "@navDiscover": {
     "description": "Bottom nav tab and the title of the Discover tab (recipes by kitchen)."
@@ -23,5 +19,77 @@
   "navProfile": "Profil",
   "@navProfile": {
     "description": "Bottom nav tab and the title of the Profile tab."
+  },
+  "logoWordmark": "mise",
+  "@logoWordmark": {
+    "description": "The lowercase wordmark in the logo, followed by a colored dot. Not translated."
+  },
+  "languageSwitchLabel": "Dil",
+  "@languageSwitchLabel": {
+    "description": "Screen reader name of the AZ / RU / EN switch."
+  },
+  "welcomeSkip": "Keç",
+  "@welcomeSkip": {
+    "description": "Top-right link on Welcome that opens Discover."
+  },
+  "welcomeHeadlineLine1": "Hər mətbəx,",
+  "@welcomeHeadlineLine1": {
+    "description": "Welcome headline, line 1 of 3. The three lines read as one sentence."
+  },
+  "welcomeHeadlineLine2": "bir boşqab,",
+  "@welcomeHeadlineLine2": {
+    "description": "Welcome headline, line 2 of 3. Shown in olive after a fork-and-knife pill. Keep it short."
+  },
+  "welcomeHeadlineLine3": "addım-addım.",
+  "@welcomeHeadlineLine3": {
+    "description": "Welcome headline, line 3 of 3."
+  },
+  "welcomeBody": "Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.",
+  "@welcomeBody": {
+    "description": "Paragraph under the Welcome headline."
+  },
+  "welcomeTagProtein": "{grams} q zülal",
+  "@welcomeTagProtein": {
+    "description": "Floating tag next to the Welcome plate.",
+    "placeholders": {
+      "grams": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "welcomeTagKcal": "{kcal} kkal",
+  "@welcomeTagKcal": {
+    "description": "Floating tag next to the Welcome plate: calories.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "welcomeTagKitchen": "Azərbaycan mətbəxi",
+  "@welcomeTagKitchen": {
+    "description": "Small line above the dish name on a Welcome tag."
+  },
+  "welcomeTagDish": "Şah plov",
+  "@welcomeTagDish": {
+    "description": "Dish name on a Welcome tag."
+  },
+  "welcomeStartCooking": "Bişirməyə başla",
+  "@welcomeStartCooking": {
+    "description": "Main button on Welcome. Opens Discover."
+  },
+  "welcomeStep": "Addım {current} / {total}",
+  "@welcomeStep": {
+    "description": "Screen reader text for the page dots on Welcome.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

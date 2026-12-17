@@ -20,6 +20,10 @@ abstract final class AppSpacing {
 
   /// The smallest area a finger can tap reliably.
   static const double minTouchTarget = 44;
+
+  /// Android's recommended tap size. Use it for small buttons when there is
+  /// room.
+  static const double tapTarget = 48;
   static const double iconButton = 46;
   static const double navItem = 48;
 

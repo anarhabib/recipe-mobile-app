@@ -18,4 +18,7 @@ abstract final class AppColors {
 
   static const darkSurface = Color(0xFF2C3620);
   static const darkTrack = Color(0xFF3A4628);
+
+  /// Page dots that are not the current page. Decoration only, never text.
+  static const dotIdle = Color(0xFFB9C2A6);
 }
