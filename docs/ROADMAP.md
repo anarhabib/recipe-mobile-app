@@ -90,7 +90,7 @@ Foundation:
 - [x] **2.1 Packages and lints:** app packages, developer tools, `analysis_options.yaml` with `very_good_analysis`.
 - [x] **2.2 Folder skeleton:** the folders from ARCHITECTURE.md §3, and what lives where.
 - [x] **2.3 Theme tokens:** `lib/core/theme/` (colors, typography, spacing and radii, shadows, theme) and the two bundled fonts.
-- [ ] **2.4 Motion tokens:** `lib/core/motion/` (curves, durations, reduced motion).
+- [x] **2.4 Motion tokens:** `lib/core/motion/` (curves, durations, reduced motion).
 - [ ] **2.5 App start:** `main.dart`, `bootstrap.dart`, `app/app.dart`, the three ARB files, and the app language, which starts as Azerbaijani. The counter demo goes away.
 - [ ] **2.6 Router and bottom nav:** `routes.dart`, `app_router.dart`, `shell_scaffold.dart`, and 4 placeholder tabs.
 - [ ] **2.7 Seed data:** `assets/seed/recipes.json` with 5 kitchens and about 10 recipes. Shah plov has the 8 ingredients and 6 timed steps from the design. All texts are in three languages.

@@ -72,7 +72,7 @@ The copy in the HTML is English. Azerbaijani and Russian texts are often longer,
 
 ## 4. Motion system
 
-**Rule:** every motion has a purpose. It shows where something went, what changed, or that the app is alive. Respect reduced motion: when `MediaQuery.of(context).disableAnimations` is true, skip straight to the end state.
+**Rule:** every motion has a purpose. It shows where something went, what changed, or that the app is alive. Respect reduced motion: when `ReducedMotion.isOn(context)` is true, skip straight to the end state.
 
 ### Curves
 
@@ -83,6 +83,9 @@ The copy in the HTML is English. Azerbaijani and Russian texts are often longer,
 | `softSpring` | `cubic-bezier(.34,1.3,.64,1)` | `Cubic(0.34, 1.3, 0.64, 1.0)` | Rings, rolling numbers, bars |
 | `fly` | `cubic-bezier(.5,0,.4,1)` | `Cubic(0.5, 0.0, 0.4, 1.0)` | Fly-to-basket arc |
 | `dramatic` | `cubic-bezier(.7,0,.2,1)` | `Cubic(0.7, 0.0, 0.2, 1.0)` | Splash morph |
+| `plateDrop` | `cubic-bezier(.2,.9,.25,1.15)` | `Cubic(0.2, 0.9, 0.25, 1.15)` | Plate drop-in (2) |
+| `switchBounce` | `cubic-bezier(.3,.7,.4,1)` | `Cubic(0.3, 0.7, 0.4, 1.0)` | Switch double bounce (22) |
+| `easeInOut`, `easeOut`, `linear` | the same names | `Curves.easeInOut`, `Curves.easeOut`, `Curves.linear` | Loops, pulse rings, spins and the timer ring |
 
 Suggested packages are `flutter_animate` for entrances and staggers, plus built-in `Hero`, `AnimatedPositioned`, `TweenAnimationBuilder` and `ImageFiltered`.
 
