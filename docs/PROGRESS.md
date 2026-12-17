@@ -5,10 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.4 Motion tokens (not started)
-- **Next step:** write `lib/core/motion/app_curves.dart` from the curve table in `docs/DESIGN.md` §4.
-- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton, 2.3 Theme tokens
-- **`lib/` today:** the folders with their READMEs, the finished `core/theme/`, and still the counter demo, now with our theme. Task 2.5 replaces it.
+- **Current task:** 2.5 App start (not started)
+- **Next step:** set up the languages: `l10n.yaml`, `generate: true` in `pubspec.yaml`, and the three ARB files. The tested setup is below, under "Things to know".
+- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton, 2.3 Theme tokens, 2.4 Motion tokens (on `feat/motion-tokens`)
+- **`lib/` today:** the folders with their READMEs, the finished `core/theme/` and `core/motion/`, and still the counter demo, now with our theme. Task 2.5 replaces it.
 
 ## Environment
 
@@ -37,6 +37,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **Every new text style must set `height` and `letterSpacing`.** A value left out is inherited from the surrounding text, for example 1.5 line height from `body`.
 - **Tomato is never a text color or a background for text.** Its contrast is 3.75:1 on our background and 4.16:1 under light text, and we need 4.5:1.
 - **Fonts** are the original Google files, one per family with every weight. Don't replace them with `google_fonts` versions, which have no ə.
+- **Using motion** (`lib/core/motion/`): times come from `AppDurations`, curves from `AppCurves`. For animations that play once, wrap every duration, delay and stagger in `ReducedMotion.duration(context, …)`.
+- **Loops and reduced motion:** check `ReducedMotion.isOn(context)` and don't start the loop. `AnimationController.repeat` crashes with a zero duration.
+- **`spring`, `softSpring` and `plateDrop` go above 1.** Never use them for opacity, blur or a `TweenSequence`, which crashes above 1. For fades next to a springy move, use `smoothOut`.
+- **`flutter_animate` and reduced motion:** with zero durations the first frame is still invisible. `.animate(autoPlay: false, value: 1)` shows the end state from the first frame. Tested in a throwaway test.
 - **For task 2.5:** register `assets/fonts/Onest-OFL.txt` and `Inter-OFL.txt` with `LicenseRegistry` in `bootstrap.dart`, and list them under `flutter: assets:`. The font license must ship with the app.
 - **Language setup for task 2.5**, tested in a throwaway project. Put this in `l10n.yaml`, and add `generate: true` under `flutter:` in `pubspec.yaml`:
 
@@ -56,6 +60,9 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | Where the HTML and the DESIGN.md catalog give different times or curves, the catalog wins. Springy curves in the HTML with 1.4 or 1.1 become `spring` | DESIGN.md is our spec, and a few shared curves look more consistent. If the Recipe plate (11) swings too far in task 2.11, try `plateDrop`, which is closer to the HTML |
+| 2026-12-18 | Plates spin once per 48 s on every screen. The HTML uses 30 s on Discover and 60 s on Recipe | The catalog only names 48 s, and the plate is one shared widget |
+| 2026-12-18 | Times that are only in the HTML, such as the small entrance delays on Discover, are added to `AppDurations` in that screen's task | No unused guesses in the tokens |
 | 2026-12-18 | `h1` is 30 px everywhere | The design uses 28, 30 and 32 for the same kind of title. One size keeps the screens consistent |
 | 2026-12-18 | Corner radii are in their own file, `app_radii.dart` | Our rule is one public class per file |
 | 2026-12-18 | Radii of 16, 20 and 24 px in `design/screens/` use the nearest `AppRadii` token: `listCardSmall` (18) or `listCard` (22) | A 2 px difference is hard to see, and fewer sizes look more consistent |
@@ -78,6 +85,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.4 done on `feat/motion-tokens`: `AppCurves`, `AppDurations` and `ReducedMotion`, with tests. Analyze and all tests pass. Nothing changes on screen yet.
 - **2026-12-18:** Task 2.3 done on `feat/theme-tokens`: both fonts and all of `lib/core/theme/`, with tests. Checked on the emulator that `Hər mətbəx`, Russian text, font weights and timer digits look right. Merged into `main` and pushed to GitHub.
 - **2026-12-18:** Task 2.2 done: folders from `docs/ARCHITECTURE.md` §3, each with a short README. Anar asked not to be stopped after every step, so do a task's steps in a row and explain at the end. Committing still waits for Anar.
 - **2026-12-18:** Read all docs and designs. Added the Dart code style rules, the three-language rules and this handoff. Linked the GitHub repo. Task 2.1 done: app packages, developer tools and strict lints; analyze, test and an Android debug build pass. The first build installed Android SDK Platform 35 and CMake 3.22.1 on drive F. All work is committed, and every commit uses GitHub's private email address.

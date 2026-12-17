@@ -1,0 +1,131 @@
+/// Every animation time, from the catalog in `docs/DESIGN.md` §4.
+///
+/// Names ending in `Delay` are waits before an animation starts. Names ending
+/// in `Stagger` are the extra wait for each next item. Names ending in `Loop`
+/// are one round of an animation that repeats.
+///
+/// The numbers in the comments are the catalog numbers.
+abstract final class AppDurations {
+  // Shared by several screens.
+
+  /// 29
+  static const press = Duration(milliseconds: 200);
+
+  /// 17, 21
+  static const pillSlide = Duration(milliseconds: 500);
+
+  /// 14
+  static const numberSwap = Duration(milliseconds: 350);
+
+  /// 15
+  static const checkDraw = Duration(milliseconds: 350);
+
+  /// 10
+  static const flyToBasket = Duration(milliseconds: 800);
+  static const badgePop = Duration(milliseconds: 500);
+  static const badgePopDelay = Duration(milliseconds: 600);
+
+  /// 24
+  static const toastEnter = Duration(milliseconds: 500);
+  static const toastVisible = Duration(milliseconds: 3200);
+
+  // Welcome.
+
+  /// 1
+  static const splash = Duration(milliseconds: 1600);
+
+  /// 2
+  static const plateDrop = Duration(milliseconds: 1100);
+  static const plateDropDelay = Duration(milliseconds: 1200);
+  static const plateSpinLoop = Duration(seconds: 48);
+
+  /// 3
+  static const headlineReveal = Duration(milliseconds: 800);
+  static const headlineDelay = Duration(milliseconds: 1450);
+  static const headlineStagger = Duration(milliseconds: 150);
+
+  /// 4
+  static const tagRise = Duration(milliseconds: 700);
+  static const tagBobLoop = Duration(seconds: 5);
+
+  /// 5
+  static const ctaPulseLoop = Duration(milliseconds: 1800);
+  static const chevronLoop = Duration(milliseconds: 1400);
+
+  // Discover.
+
+  /// 6
+  static const kitchenPillSlide = Duration(milliseconds: 550);
+
+  /// 7
+  static const cardSwap = Duration(milliseconds: 600);
+  static const backCardSwap = Duration(milliseconds: 700);
+  static const backCardDelay = Duration(milliseconds: 80);
+
+  /// 8
+  static const cardTilt = Duration(milliseconds: 350);
+
+  /// 9
+  static const likePop = Duration(milliseconds: 450);
+  static const likeBurst = Duration(milliseconds: 600);
+
+  // Recipe detail.
+
+  /// 11
+  static const heroEnter = Duration(milliseconds: 1100);
+  static const sheetRise = Duration(milliseconds: 800);
+  static const sheetRiseDelay = Duration(milliseconds: 200);
+
+  /// 12
+  static const steamLoop = Duration(seconds: 3);
+  static const steamStagger = Duration(seconds: 1);
+
+  /// 13
+  static const calorieRing = Duration(milliseconds: 1400);
+  static const calorieRingDelay = Duration(milliseconds: 800);
+  static const macroBar = Duration(milliseconds: 1000);
+  static const macroBarDelay = Duration(milliseconds: 900);
+  static const macroBarStagger = Duration(milliseconds: 100);
+
+  /// 16
+  static const buttonMorph = Duration(milliseconds: 450);
+
+  // Diary.
+
+  /// 18
+  static const digitRoll = Duration(milliseconds: 900);
+  static const digitStagger = Duration(milliseconds: 60);
+
+  /// 19
+  static const diaryRing = Duration(milliseconds: 1100);
+  static const diaryRingStagger = Duration(milliseconds: 100);
+
+  /// 20
+  static const mealSwap = Duration(milliseconds: 500);
+  static const mealStagger = Duration(milliseconds: 70);
+
+  // Basket.
+
+  /// 22
+  static const switchBounce = Duration(milliseconds: 550);
+
+  /// 23
+  static const sheenLoop = Duration(milliseconds: 2600);
+  static const sheenDelay = Duration(seconds: 1);
+
+  // How to make.
+
+  /// 25
+  static const storyProgress = Duration(milliseconds: 600);
+
+  /// 26
+  static const timerTick = Duration(seconds: 1);
+
+  /// 27
+  static const stepSwap = Duration(milliseconds: 550);
+  static const chipPop = Duration(milliseconds: 450);
+  static const chipStagger = Duration(milliseconds: 70);
+
+  /// 28
+  static const doneMorph = Duration(milliseconds: 500);
+}
