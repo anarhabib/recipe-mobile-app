@@ -7,6 +7,7 @@ A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), u
 A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from a grocery market such as Bravo or Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
 
 - **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
+- **Languages:** Azerbaijani (main), Russian and English, from the first version.
 - **Goal 1:** browse and search recipes by kitchen (Azerbaijani, Turkish, Italian, Japanese, Mexican and more).
 - **Goal 2:** organize food and nutrition: calories, protein, carbs and fat per recipe, logged into a daily diary and a weekly plan.
 - **Goal 3 (most important, built last):** turn a recipe into a basket and order the ingredients from a market. This waits for a market partner or a public ordering API.
@@ -37,7 +38,7 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 
 The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **Basket** and **Profile**. Search lives inside Discover. The planner becomes part of Diary in v1.1.
 
-1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen; later, diet and calorie goal questions.
+1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
 2. **Discover** (`Home.dc.html`): greeting, search, kitchen selector, tonight's recipe card, today's kcal.
 3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
@@ -63,15 +64,17 @@ The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **B
 
 A recipe's nutrition is calculated from its ingredients, so one table of ingredient nutrition feeds every recipe. The same ingredient list later maps to market products.
 
+Every text a user reads in these tables (names, titles, step texts, units) is stored in all three languages. See `docs/ARCHITECTURE.md` §12.
+
 ## Roadmap, step by step
 
 There are 8 phases, about 19 weeks at roughly 10 hours a week. Each phase ends with something that runs on your phone and a list of Flutter skills you now know. Week counts are estimates.
 
 ### Phase 0: Setup and Dart basics (weeks 1–2)
-- [ ] Install the Flutter SDK, Android Studio (for the emulator), and VS Code with the Flutter and Dart extensions. Run `flutter doctor` until every check passes.
-- [ ] `flutter create --org com.mise --platforms android,ios recipe_app`, then run it on the emulator.
-- [ ] Copy this package into the project (`CLAUDE.md`, `docs/`, `design/`).
-- [ ] Create a GitHub repo and make the first commit.
+- [x] Install the Flutter SDK, the Android SDK and emulator, and VS Code with the Flutter and Dart extensions.
+- [x] `flutter create --org com.mise --project-name mise --platforms android,ios .`, then run it on the emulator.
+- [x] Copy this package into the project (`CLAUDE.md`, `docs/`, `design/`).
+- [x] Create a GitHub repo and make the first commit.
 
 You learn: Dart variables, types, functions, classes, lists and maps, null safety, `async`/`await`; the project layout (`lib/`, `pubspec.yaml`); hot reload.
 
@@ -81,16 +84,31 @@ The design is finished as an interactive canvas: https://claude.ai/artifact/3fxS
 You learn: how the design's cards, chips, pills and nav map to Flutter widgets.
 
 ### Phase 2: Foundation and static UI with fake data (weeks 3–6)
-- [ ] Set up the architecture skeleton, lints, theme tokens, motion tokens and the router with the bottom nav shell.
-- [ ] Build the shared widgets (`Pressable`, `SlidingPillSelector`, `ProgressRing`, `BlurSwap`, `DrawCheck`).
-- [ ] Build each screen with seed data from `assets/seed/recipes.json`: Welcome, Discover, Recipe detail, How to make, Diary and Basket.
-- [ ] Add the entrance animations from DESIGN.md as each screen is built.
+Do one task per session, in this order. A big screen may take more than one session; `docs/PROGRESS.md` says where it stopped.
 
-You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations.
+Foundation:
+- [x] **2.1 Packages and lints:** app packages, developer tools, `analysis_options.yaml` with `very_good_analysis`.
+- [ ] **2.2 Folder skeleton:** the folders from ARCHITECTURE.md §3, and what lives where.
+- [ ] **2.3 Theme tokens:** `lib/core/theme/` (colors, typography, spacing and radii, shadows, theme) and the two bundled fonts.
+- [ ] **2.4 Motion tokens:** `lib/core/motion/` (curves, durations, reduced motion).
+- [ ] **2.5 App start:** `main.dart`, `bootstrap.dart`, `app/app.dart`, the three ARB files, and the app language, which starts as Azerbaijani. The counter demo goes away.
+- [ ] **2.6 Router and bottom nav:** `routes.dart`, `app_router.dart`, `shell_scaffold.dart`, and 4 placeholder tabs.
+- [ ] **2.7 Seed data:** `assets/seed/recipes.json` with 5 kitchens and about 10 recipes. Shah plov has the 8 ingredients and 6 timed steps from the design. All texts are in three languages.
+- [ ] **2.8 Recipe data layer:** entities, `LocalizedText`, DTOs, `Result<T>` and `FakeRecipeRepository`, with unit tests.
+
+Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:
+- [ ] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.
+- [ ] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
+- [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
+- [ ] **2.12 How to make:** animations 25–28.
+- [ ] **2.13 Diary:** animations 17–20. Builds `RollingNumber`.
+- [ ] **2.14 Basket:** animations 21–24. Builds `AppToast`.
+
+You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations, localization.
 
 ### Phase 3: Navigation, state, favorites, pantry and cooking logic (weeks 7–9)
 - [ ] Riverpod controllers for every screen. Screens become interactive: the servings stepper, ingredient ticks, kitchen switching.
-- [ ] Search and filters on the seed data.
+- [ ] Search and filters on the seed data, in all three languages.
 - [ ] Cooking mode: real step timers (`Timer.periodic`) and the screen kept on (`wakelock_plus`).
 - [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
 - [ ] Add to basket with the fly-to-basket animation and badge. Log meal writes to the diary.
@@ -100,7 +118,7 @@ You learn: go_router, Riverpod (providers, notifiers, `AsyncValue`), Dart `Timer
 
 ### Phase 4: Real backend and accounts (weeks 10–12)
 - [ ] Create a Supabase project and tables from the data model, with RLS policies.
-- [ ] Load about 50 real recipes across 5 kitchens, with steps and ingredients.
+- [ ] Load about 50 real recipes across 5 kitchens, with steps and ingredients, in all three languages.
 - [ ] Swap `Fake…Repository` for `Supabase…Repository`.
 - [ ] Add sign up and login (email, then Google), and sync favorites, pantry, basket and diary.
 
@@ -114,13 +132,14 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
 You learn: calculations in Dart, dates, forms and validation, and charts.
 
 ### Phase 6: Polish and beta (weeks 16–19)
-- [ ] Empty states, dark mode, and Azerbaijani and English.
+- [ ] Empty states and dark mode.
+- [ ] Have native speakers check all Azerbaijani and Russian texts.
 - [ ] Merged shopping list from planned meals, minus the pantry.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
 - [ ] Unit tests for all domain logic, widget tests for every screen, and one integration test.
 - [ ] Beta release through Google Play internal testing and TestFlight.
 
-You learn: localization, performance profiling, testing, and signing release builds.
+You learn: performance profiling, testing, and signing release builds.
 
 ### Phase 7: Ingredient ordering (after a market deal)
 - [ ] Approach Wolt and Bravo with the beta and its user numbers, and ask about partner or affiliate APIs.

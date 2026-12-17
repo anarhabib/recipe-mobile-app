@@ -21,14 +21,14 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | State management | `flutter_riverpod`, `riverpod_annotation`, `riverpod_generator` (dev) | `Notifier` / `AsyncNotifier` with code generation |
 | Routing | `go_router` | `StatefulShellRoute.indexedStack` for the bottom nav |
 | Models | `freezed_annotation`, `json_annotation`, `freezed` (dev), `json_serializable` (dev), `build_runner` (dev) | Immutable models plus JSON |
-| Fonts | `google_fonts` | Bricolage Grotesque and Inter. Bundle the font files before release |
+| Fonts | no package | Onest and Inter, bundled in `assets/fonts/`. Not `google_fonts`: its Onest files have no ə |
 | Animation | `flutter_animate` | Entrances, staggers, blur reveals |
 | Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image` | Recipe photos |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
 | Charts (if needed) | `fl_chart` | Weekly bars. The rings are custom painters |
-| Localization | `flutter_localizations` (SDK), `intl` | English and Azerbaijani, using ARB files |
+| Localization | `intl`, `material_ui` | Azerbaijani (main), Russian and English, using ARB files. See §12 |
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
@@ -41,10 +41,10 @@ recipe_app/
 ├── docs/                         ← DESIGN.md, ROADMAP.md, ARCHITECTURE.md
 ├── design/screens/               ← HTML reference of each screen
 ├── assets/
-│   ├── fonts/                    ← bundled fonts for release
+│   ├── fonts/                    ← Onest.ttf, Inter.ttf
 │   ├── images/
 │   └── seed/recipes.json         ← fake data for Phases 2–3
-├── l10n/                         ← app_en.arb, app_az.arb
+├── l10n/                         ← app_az.arb (main), app_ru.arb, app_en.arb
 ├── lib/
 │   ├── main.dart                 ← 10 lines: bootstrap() and runApp
 │   ├── bootstrap.dart            ← init Hive, Supabase, logging, error handlers
@@ -75,6 +75,7 @@ recipe_app/
 │   │   │   ├── fly_to_target.dart  ← overlay fly animation (10)
 │   │   │   ├── app_toast.dart    (24)
 │   │   │   └── food_plate.dart   ← drawn plate illustration placeholder
+│   │   ├── l10n/                 ← LocalizedText, app language, Azerbaijani search and sort
 │   │   ├── errors/               ← Failure types, Result<T>
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
 │   │   └── env/                  ← reads --dart-define values
@@ -165,7 +166,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 |---|---|---|
 | Unit | Nutrition calculator, serving scaler, shopping list builder (merge and pantry subtraction), step timer | `test/features/**/domain/` |
 | Notifier | Controllers with a fake repository (`ProviderContainer` plus overrides) | `test/features/**/presentation/` |
-| Widget | Each screen renders data, loading and error states; buttons call the right methods | `test/features/**/presentation/` |
+| Widget | Each screen renders data, loading and error states, and fits in all three languages; buttons call the right methods | `test/features/**/presentation/` |
 | Golden (optional) | Key widgets such as the recipe card and progress ring | `test/goldens/` |
 | Integration | Happy path: welcome → discover → recipe → cook → log meal | `integration_test/` |
 
@@ -176,3 +177,14 @@ Rule: no domain logic is merged without a unit test.
 - `main` is always runnable. Use one branch per task (`feat/recipe-detail`, `fix/timer-reset`).
 - Use small commits with conventional messages (`feat: add servings stepper`).
 - Add a GitHub Actions workflow in Phase 3: `flutter analyze` and `flutter test` on every push.
+
+## 12. Languages
+
+The app is in Azerbaijani (main), Russian and English.
+
+- **First open:** always Azerbaijani, whatever language the phone uses. The AZ / RU / EN switch on Welcome and the setting in Profile change it, and the choice is saved in Hive.
+- **Interface text** lives in `l10n/app_az.arb`, `app_ru.arb` and `app_en.arb`. `app_az.arb` is the *template*, the file the other two are checked against. A text missing in Russian or English falls back to Azerbaijani.
+- **Recipe text** (names, titles, steps, units) is data, not interface. It is stored as `LocalizedText`, a plain Dart class where `az` is required and `ru` and `en` fall back to it. In JSON it is `{"az": "…", "ru": "…", "en": "…"}`, and in Supabase it is a `jsonb` column with the same shape.
+- **Numbers, dates and plurals** always go through `intl` with the current language. 1240 is `1.240` in Azerbaijani, `1 240` in Russian and `1,240` in English. Russian plurals need `one`, `few`, `many` and `other`.
+- **Letters:** Dart's `toUpperCase`, `toLowerCase` and `sort` don't know Azerbaijani. `I` becomes `i` instead of `ı`, and Ç, Ə, İ and Ş sort after Z. Never use them on text a user reads or searches; use the helpers in `lib/core/l10n/`.
+- **Layout:** Azerbaijani and Russian texts are often longer than the English ones in `design/screens/`, so text boxes never have a fixed width.

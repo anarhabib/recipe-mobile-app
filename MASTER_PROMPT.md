@@ -54,7 +54,7 @@ ENGINEERING STANDARDS (production quality, not tutorial quality)
   /recipe/:id/cook. Route paths are constants in routes.dart.
 - Models: immutable freezed classes with json_serializable.
 - Local storage: hive_ce for favorites, pantry, basket, diary and the onboarding flag.
-- Design tokens: AppColors, AppTypography (google_fonts: Bricolage Grotesque + Inter),
+- Design tokens: AppColors, AppTypography (bundled fonts: Onest + Inter),
   AppSpacing, AppRadii, AppShadows, AppCurves and AppDurations, copied exactly from
   docs/DESIGN.md. NEVER hard-code a color, size, duration or curve in a widget.
 - Animations: build the shared animated widgets in lib/core/widgets/ (Pressable,
@@ -71,8 +71,8 @@ ENGINEERING STANDARDS (production quality, not tutorial quality)
   every screen, and one integration test for the happy path.
 - Accessibility: touch targets of at least 44 px, Semantics labels on icon-only
   buttons, contrast of at least 4.5:1.
-- Localization-ready from day one: all user-facing strings go in ARB files (English
-  first, Azerbaijani in Phase 6).
+- Three languages from day one: Azerbaijani (main), Russian and English. All
+  user-facing strings go in ARB files.
 - Add packages only with `flutter pub add`, so pub.dev gives the current versions.
   Never invent versions.
 - No secrets in code. Supabase keys come later through --dart-define-from-file.
@@ -108,7 +108,8 @@ typed "next".
 
 ## Short prompts for later sessions
 
-- **Resume work:** "Read CLAUDE.md and docs/ROADMAP.md. Tell me which phase we're in, what is done, and the next unticked task. Then propose the first small step and wait."
+- **Start a session (use this one every time):** "Read CLAUDE.md and follow its 'Read first' list. Tell me the current task from docs/PROGRESS.md, what is done, and the first small step. Then wait for 'next'."
+- **End a session:** "Wrap up: run the checks, update docs/PROGRESS.md and docs/ROADMAP.md, and give me the commit command."
 - **Build a screen:** "Build the Recipe detail screen from design/screens/Recipe.dc.html, following docs/ARCHITECTURE.md. Do animations 11–16 from docs/DESIGN.md. One widget per step, explain line by line, wait for 'next'."
 - **Review animations:** "Use the design-motion-principles skill to audit the animations in lib/features/recipes/. Translate its advice to Flutter and check each one against docs/DESIGN.md §4."
 - **Explain:** "Explain this file to me like I'm new to Flutter: <path>."

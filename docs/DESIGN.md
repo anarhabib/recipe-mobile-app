@@ -45,21 +45,23 @@ class AppColors {
 
 ## 2. Typography
 
-Use the `google_fonts` package.
+Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_fonts` package: the Onest files it downloads have no ə.
 
-- **Display:** Bricolage Grotesque, weights 700 and 800, with tight letter spacing.
+- **Display:** Onest, weights 700 and 800, with tight letter spacing. The HTML screens still show Bricolage Grotesque, which has no ə and no Russian letters. Onest is about 4% wider.
 - **Body:** Inter, weights 400, 500 and 600.
 
 | Style | Font | Size / line height | Weight | Letter spacing |
 |---|---|---|---|---|
-| hero (Welcome headline) | Bricolage | 44 / 1.02 | 800 | -1.8 |
-| h1 (screen title) | Bricolage | 28–32 / 1.05 | 800 | -1 |
-| cardTitle | Bricolage | 26 / 1.05 | 700 | -0.5 |
-| h2 (section) | Bricolage | 18 | 700 | 0 |
-| timer | Bricolage | 58 / 1 | 800 | -2, tabular figures |
+| hero (Welcome headline) | Onest | 44 / 1.02 | 800 | -1.8 |
+| h1 (screen title) | Onest | 28–32 / 1.05 | 800 | -1 |
+| cardTitle | Onest | 26 / 1.05 | 700 | -0.5 |
+| h2 (section) | Onest | 18 | 700 | 0 |
+| timer | Onest | 58 / 1 | 800 | -2, tabular figures |
 | body | Inter | 15 / 1.5 | 400 | 0 |
 | label | Inter | 14 | 500–600 | 0 |
 | caption | Inter | 12–13 | 400–500 | 0 |
+
+The copy in the HTML is English. Azerbaijani and Russian texts are often longer, so let text wrap and never give a text box a fixed width.
 
 ## 3. Spacing, radius, sizes
 
@@ -120,7 +122,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 
 ## 5. Screens and navigation
 
-1. **Welcome** (`Main.dc.html`) → Start cooking → Home
+1. **Welcome** (`Main.dc.html`) → Start cooking → Home. The app adds a small AZ / RU / EN switch, which is not in the HTML.
 2. **Discover** (`Home.dc.html`): kitchens, tonight's recipe card, today's kcal, bottom nav
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
