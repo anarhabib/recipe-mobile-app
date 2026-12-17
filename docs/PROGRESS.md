@@ -5,10 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.2 Folder skeleton (not started)
-- **Next step:** create the folders from `docs/ARCHITECTURE.md` §3. Git doesn't save empty folders, so give each one a short README that says what lives there.
-- **Done before this:** 2.1 Packages and lints
-- **`lib/` today:** still the counter demo. Task 2.5 replaces it.
+- **Current task:** 2.3 Theme tokens (not started)
+- **Next step:** download the two fonts as described in "Font setup for task 2.3" below, then write `lib/core/theme/app_colors.dart`.
+- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton
+- **`lib/` today:** the folders with their READMEs, and still the counter demo. Task 2.5 replaces it.
 
 ## Environment
 
@@ -23,7 +23,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 - Repo: https://github.com/anarhabib/recipe-mobile-app (public), linked as `origin`. Nothing is pushed yet.
 - **Never commit or push until Anar asks.**
-- Each task has its own branch; task 2.1 is on `chore/packages-and-lints`. Once a task is committed, ask Anar whether to merge its branch into `main`. Before starting a new task, run `git branch --no-merged main`. If it lists the last task's branch, `main` doesn't have that work yet, so start the new branch from the last one.
+- Each task has its own branch; task 2.2 is on `chore/folder-skeleton`. Once a task is committed, ask Anar whether to merge its branch into `main`. Before starting a new task, run `git branch --no-merged main`. If it lists the last task's branch, `main` doesn't have that work yet, so start the new branch from the last one.
 - Push `main` before any other branch. The GitHub repo is empty, and GitHub makes the first branch the default.
 
 ## Things to know before writing code
@@ -56,6 +56,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | Only `recipes/` has its layer folders from the start. Other features get `domain/`, `data/` and `presentation/` together with their first file | Avoids about 20 empty folders that only repeat the same explanation |
 | 2026-12-18 | Languages are Azerbaijani (main), Russian and English. The app always opens in Azerbaijani, with a switch on Welcome and in Profile | Anar's choice. Rules are in `docs/ARCHITECTURE.md` §12 |
 | 2026-12-18 | Headline font is Onest instead of Bricolage Grotesque | Bricolage has no ə and no Russian letters. Onest has both, has equal-width digits for the timer, and is only 4% wider |
 | 2026-12-18 | Fonts are bundled from the start, and `google_fonts` is removed | Its Onest files have no ə. Bundling was planned before release anyway |
@@ -73,4 +74,5 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.2 done: folders from `docs/ARCHITECTURE.md` §3, each with a short README. Anar asked not to be stopped after every step, so do a task's steps in a row and explain at the end. Committing still waits for Anar.
 - **2026-12-18:** Read all docs and designs. Added the Dart code style rules, the three-language rules and this handoff. Linked the GitHub repo. Task 2.1 done: app packages, developer tools and strict lints; analyze, test and an Android debug build pass. The first build installed Android SDK Platform 35 and CMake 3.22.1 on drive F. All work is committed, and every commit uses GitHub's private email address.
