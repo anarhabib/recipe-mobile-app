@@ -5,10 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.5 App start (not started)
-- **Next step:** set up the languages: `l10n.yaml`, `generate: true` in `pubspec.yaml`, and the three ARB files. The tested setup is below, under "Things to know".
-- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton, 2.3 Theme tokens, 2.4 Motion tokens (on `feat/motion-tokens`)
-- **`lib/` today:** the folders with their READMEs, the finished `core/theme/` and `core/motion/`, and still the counter demo, now with our theme. Task 2.5 replaces it.
+- **Current task:** 2.6 Router and bottom nav (not started)
+- **Next step:** `lib/app/router/routes.dart` with the route paths and names from `docs/ARCHITECTURE.md` §5.
+- **Done before this:** 2.1 to 2.4, and 2.5 App start (on `feat/app-start`, which was branched from the unmerged `feat/motion-tokens`)
+- **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart`, `core/theme/`, `core/motion/` and `core/l10n/` (the `appLocaleProvider` and the generated texts). `app.dart` still has a private `_StartPlaceholder` as `home:`. Task 2.6 deletes it and switches to `MaterialApp.router`.
 
 ## Environment
 
@@ -41,20 +41,14 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **Loops and reduced motion:** check `ReducedMotion.isOn(context)` and don't start the loop. `AnimationController.repeat` crashes with a zero duration.
 - **`spring`, `softSpring` and `plateDrop` go above 1.** Never use them for opacity, blur or a `TweenSequence`, which crashes above 1. For fades next to a springy move, use `smoothOut`.
 - **`flutter_animate` and reduced motion:** with zero durations the first frame is still invisible. `.animate(autoPlay: false, value: 1)` shows the end state from the first frame. Tested in a throwaway test.
-- **For task 2.5:** register `assets/fonts/Onest-OFL.txt` and `Inter-OFL.txt` with `LicenseRegistry` in `bootstrap.dart`, and list them under `flutter: assets:`. The font license must ship with the app.
-- **Language setup for task 2.5**, tested in a throwaway project. Put this in `l10n.yaml`, and add `generate: true` under `flutter:` in `pubspec.yaml`:
-
-  ```yaml
-  arb-dir: l10n
-  template-arb-file: app_az.arb
-  output-dir: lib/core/l10n/generated
-  preferred-supported-locales: [az]
-  nullable-getter: false
-  ```
-
+- **Font licenses** are registered by `registerFontLicenses()` in `bootstrap.dart`, and a test checks that both load.
+- **Languages** are set up by `l10n.yaml` and `generate: true` in `pubspec.yaml`. `flutter pub get` and `flutter run` rebuild `lib/core/l10n/generated/` from the ARB files, so after editing an ARB file, run `flutter pub get` before `flutter analyze`. The generated files are committed.
+  - Read texts with `AppLocalizations.of(context).someKey`, from `package:mise/core/l10n/generated/app_localizations.dart`. No `!` is needed (`nullable-getter: false`).
   - Use `AppLocalizations.localizationsDelegates` and `AppLocalizations.supportedLocales`. They already use `material_ui`, so `flutter_localizations` is not needed.
   - Missing texts fall back to Azerbaijani, and Flutter's own buttons are translated too.
-  - Always pass `locale:` to `MaterialApp`. Without it, Flutter follows the phone's language.
+  - Always pass `locale:` to `MaterialApp`. Without it, Flutter follows the phone's language. `app.dart` passes `ref.watch(appLocaleProvider)`.
+- **The app language** is `appLocaleProvider` in `lib/core/l10n/app_locale.dart`: a plain provider that always returns `az`. Task 2.9 turns it into a notifier with a setter for the switch, and Phase 3 saves the choice in Hive. In tests, set the language with `appLocaleProvider.overrideWithValue(const Locale('ru'))`.
+- **Testing "the phone's language":** `tester.platformDispatcher.localesTestValue = [...]`, and clear it with `addTearDown(tester.platformDispatcher.clearLocalesTestValue)`.
 
 ## Decisions
 
@@ -75,6 +69,9 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Commits use GitHub's private email address, set for this project only | The repo is public |
 | 2026-12-18 | The `public_member_api_docs` lint is off, and every other `very_good_analysis` rule is on | It demands a comment on every public member; our style rule is to comment only when the reason is not obvious |
 | 2026-12-18 | `supabase_flutter` waits for Phase 4, and `fl_chart` waits until a chart needs it | No unused packages in the app |
+| 2026-12-18 | `bootstrap.dart` doesn't start Hive yet. `Hive.initFlutter()` is added in the first task that saves something | No unused setup |
+| 2026-12-18 | Until the router exists, `app.dart` shows a private placeholder with the Welcome tagline | Shows that the theme, font and language work. Task 2.6 deletes it |
+| 2026-12-18 | The app language is a `Locale` provider with no setter yet | The switch comes in task 2.9; no unused code before then |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
 
 ## If something looks broken
@@ -85,6 +82,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.5 done on `feat/app-start`: `main.dart`, `bootstrap.dart` (logging, error handlers, font licenses), `app/app.dart`, the three ARB files and `appLocaleProvider`. The counter demo is gone. Analyze and all 14 tests pass. On the emulator, the app opens with the Azerbaijani tagline in Onest. Anar still has to check the Azerbaijani text.
 - **2026-12-18:** Task 2.4 done on `feat/motion-tokens`: `AppCurves`, `AppDurations` and `ReducedMotion`, with tests. Analyze and all tests pass. Nothing changes on screen yet.
 - **2026-12-18:** Task 2.3 done on `feat/theme-tokens`: both fonts and all of `lib/core/theme/`, with tests. Checked on the emulator that `Hər mətbəx`, Russian text, font weights and timer digits look right. Merged into `main` and pushed to GitHub.
 - **2026-12-18:** Task 2.2 done: folders from `docs/ARCHITECTURE.md` §3, each with a short README. Anar asked not to be stopped after every step, so do a task's steps in a row and explain at the end. Committing still waits for Anar.
