@@ -5,10 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.3 Theme tokens (not started)
-- **Next step:** download the two fonts as described in "Font setup for task 2.3" below, then write `lib/core/theme/app_colors.dart`.
-- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton
-- **`lib/` today:** the folders with their READMEs, and still the counter demo. Task 2.5 replaces it.
+- **Current task:** 2.4 Motion tokens (not started)
+- **Next step:** write `lib/core/motion/app_curves.dart` from the curve table in `docs/DESIGN.md` §4.
+- **Done before this:** 2.1 Packages and lints, 2.2 Folder skeleton, 2.3 Theme tokens
+- **`lib/` today:** the folders with their READMEs, the finished `core/theme/`, and still the counter demo, now with our theme. Task 2.5 replaces it.
 
 ## Environment
 
@@ -21,10 +21,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Git and GitHub
 
-- Repo: https://github.com/anarhabib/recipe-mobile-app (public), linked as `origin`. Nothing is pushed yet.
+- Repo: https://github.com/anarhabib/recipe-mobile-app (public), linked as `origin`. `main` is pushed and is the default branch.
 - **Never commit or push until Anar asks.**
-- Each task has its own branch; task 2.2 is on `chore/folder-skeleton`. Once a task is committed, ask Anar whether to merge its branch into `main`. Before starting a new task, run `git branch --no-merged main`. If it lists the last task's branch, `main` doesn't have that work yet, so start the new branch from the last one.
-- Push `main` before any other branch. The GitHub repo is empty, and GitHub makes the first branch the default.
+- Each task has its own branch; task 2.3 was on `feat/theme-tokens`, now merged. Once a task is committed, ask Anar whether to merge its branch into `main`. Before starting a new task, run `git branch --no-merged main`. If it lists the last task's branch, `main` doesn't have that work yet, so start the new branch from the last one.
+- After a task is merged, push `main` (only when Anar asks).
 
 ## Things to know before writing code
 
@@ -33,11 +33,11 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - Keep the packages in `pubspec.yaml` in A–Z order. A strict rule checks that too.
 - `dart fix --apply` corrects many lint findings by itself. `dart fix --dry-run` shows them first.
 - The starter code uses Dart *dot shorthands* (`.fromSeed(...)` instead of `ColorScheme.fromSeed(...)`). Both work.
-- **Font setup for task 2.3.** Bundle the original files, never `google_fonts`: the Onest files it downloads have no ə. One file holds every weight, and `fontWeight` works as usual (tested with Onest).
-  - Onest, 193 KB: `https://raw.githubusercontent.com/google/fonts/main/ofl/onest/Onest%5Bwght%5D.ttf`
-  - Inter, 877 KB: `https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf`
-  - Save them as `assets/fonts/Onest.ttf` and `assets/fonts/Inter.ttf`, add the `OFL.txt` license from each folder, and list them under `flutter: fonts:` in `pubspec.yaml`.
-  - Check on the emulator that the headline `Hər mətbəx` looks right.
+- **Using the theme** (`lib/core/theme/`): text styles have no color, they take it from the theme. Change it with `copyWith(color: …)`. Read the colors Material has no place for with `AppPalette.of(context).saffron`.
+- **Every new text style must set `height` and `letterSpacing`.** A value left out is inherited from the surrounding text, for example 1.5 line height from `body`.
+- **Tomato is never a text color or a background for text.** Its contrast is 3.75:1 on our background and 4.16:1 under light text, and we need 4.5:1.
+- **Fonts** are the original Google files, one per family with every weight. Don't replace them with `google_fonts` versions, which have no ə.
+- **For task 2.5:** register `assets/fonts/Onest-OFL.txt` and `Inter-OFL.txt` with `LicenseRegistry` in `bootstrap.dart`, and list them under `flutter: assets:`. The font license must ship with the app.
 - **Language setup for task 2.5**, tested in a throwaway project. Put this in `l10n.yaml`, and add `generate: true` under `flutter:` in `pubspec.yaml`:
 
   ```yaml
@@ -56,6 +56,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | `h1` is 30 px everywhere | The design uses 28, 30 and 32 for the same kind of title. One size keeps the screens consistent |
+| 2026-12-18 | Corner radii are in their own file, `app_radii.dart` | Our rule is one public class per file |
+| 2026-12-18 | Radii of 16, 20 and 24 px in `design/screens/` use the nearest `AppRadii` token: `listCardSmall` (18) or `listCard` (22) | A 2 px difference is hard to see, and fewer sizes look more consistent |
+| 2026-12-18 | Material's `error` color stays the red it generates, not tomato | Tomato is too light for error text |
 | 2026-12-18 | Only `recipes/` has its layer folders from the start. Other features get `domain/`, `data/` and `presentation/` together with their first file | Avoids about 20 empty folders that only repeat the same explanation |
 | 2026-12-18 | Languages are Azerbaijani (main), Russian and English. The app always opens in Azerbaijani, with a switch on Welcome and in Profile | Anar's choice. Rules are in `docs/ARCHITECTURE.md` §12 |
 | 2026-12-18 | Headline font is Onest instead of Bricolage Grotesque | Bricolage has no ə and no Russian letters. Onest has both, has equal-width digits for the timer, and is only 4% wider |
@@ -74,5 +78,6 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.3 done on `feat/theme-tokens`: both fonts and all of `lib/core/theme/`, with tests. Checked on the emulator that `Hər mətbəx`, Russian text, font weights and timer digits look right. Merged into `main` and pushed to GitHub.
 - **2026-12-18:** Task 2.2 done: folders from `docs/ARCHITECTURE.md` §3, each with a short README. Anar asked not to be stopped after every step, so do a task's steps in a row and explain at the end. Committing still waits for Anar.
 - **2026-12-18:** Read all docs and designs. Added the Dart code style rules, the three-language rules and this handoff. Linked the GitHub repo. Task 2.1 done: app packages, developer tools and strict lints; analyze, test and an Android debug build pass. The first build installed Android SDK Platform 35 and CMake 3.22.1 on drive F. All work is committed, and every commit uses GitHub's private email address.

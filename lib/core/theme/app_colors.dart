@@ -1,0 +1,21 @@
+import 'dart:ui';
+
+/// Every interface color, copied from `docs/DESIGN.md` §1.
+abstract final class AppColors {
+  static const background = Color(0xFFEEF1E4);
+  static const surface = Color(0xFFFBFCF7);
+  static const ink = Color(0xFF18200C);
+  static const muted = Color(0xFF5C6650);
+  static const olive = Color(0xFF4E6A0F);
+  static const oliveLight = Color(0xFFC9D77A);
+  static const oliveTint = Color(0xFFDCE6C2);
+  static const track = Color(0xFFE4E9D6);
+  static const saffron = Color(0xFFF0A830);
+
+  /// An accent for dots and bars. Too light for small text: 3.75:1 on
+  /// [background], and we need 4.5:1.
+  static const tomato = Color(0xFFD9481C);
+
+  static const darkSurface = Color(0xFF2C3620);
+  static const darkTrack = Color(0xFF3A4628);
+}

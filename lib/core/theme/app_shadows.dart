@@ -1,0 +1,41 @@
+import 'package:flutter/painting.dart';
+
+/// Soft shadows, with the sizes and colors used in `design/screens/`.
+abstract final class AppShadows {
+  /// Small light pieces, such as the pill inside the Welcome headline.
+  static const small = [
+    BoxShadow(color: Color(0x1F28380A), blurRadius: 16, offset: Offset(0, 6)),
+  ];
+
+  /// Light cards, tags and buttons. The default choice.
+  static const soft = [
+    BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10)),
+  ];
+
+  static const darkButton = [
+    BoxShadow(color: Color(0x3328380A), blurRadius: 20, offset: Offset(0, 8)),
+  ];
+
+  static const oliveButton = [
+    BoxShadow(color: Color(0x4D28380A), blurRadius: 20, offset: Offset(0, 8)),
+  ];
+
+  static const toast = [
+    BoxShadow(color: Color(0x4018200C), blurRadius: 40, offset: Offset(0, 20)),
+  ];
+
+  /// The big plate on the light Welcome background.
+  static const plate = [
+    BoxShadow(color: Color(0x4028380A), blurRadius: 60, offset: Offset(0, 30)),
+  ];
+
+  /// The plate on the olive recipe card. An olive shadow wouldn't show there.
+  static const plateOnCard = [
+    BoxShadow(color: Color(0x40000000), blurRadius: 40, offset: Offset(0, 20)),
+  ];
+
+  /// The big plate on the olive top of Recipe detail.
+  static const plateOnOlive = [
+    BoxShadow(color: Color(0x4D000000), blurRadius: 50, offset: Offset(0, 30)),
+  ];
+}

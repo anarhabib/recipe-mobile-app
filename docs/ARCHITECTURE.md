@@ -57,8 +57,11 @@ recipe_app/
 │   ├── core/
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart
+│   │   │   ├── app_food_colors.dart ← colors for drawn food only
+│   │   │   ├── app_palette.dart  ← ThemeExtension: our colors Material has no place for
 │   │   │   ├── app_typography.dart
-│   │   │   ├── app_spacing.dart  ← gaps, paddings, radii
+│   │   │   ├── app_spacing.dart  ← gaps, paddings, fixed sizes
+│   │   │   ├── app_radii.dart
 │   │   │   ├── app_shadows.dart
 │   │   │   └── app_theme.dart    ← ThemeData (Material 3) built from the above
 │   │   ├── motion/

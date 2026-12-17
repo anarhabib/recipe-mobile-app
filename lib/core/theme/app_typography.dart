@@ -1,0 +1,93 @@
+import 'package:flutter/painting.dart';
+
+/// Every text style, from `docs/DESIGN.md` §2.
+///
+/// The styles have no color: text takes it from the theme. Each one sets its
+/// own `height` and `letterSpacing`, because a value left out is inherited
+/// from the surrounding text.
+abstract final class AppTypography {
+  static const displayFont = 'Onest';
+  static const bodyFont = 'Inter';
+
+  static const hero = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 44,
+    height: 1.02,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1.8,
+  );
+
+  static const h1 = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 30,
+    height: 1.05,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+  );
+
+  static const cardTitle = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 26,
+    height: 1.05,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.5,
+  );
+
+  static const h2 = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 18,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
+  static const timer = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 58,
+    height: 1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -2,
+    // Every digit gets the same width, so the timer doesn't wobble.
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  static const body = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 15,
+    height: 1.5,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  static const label = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 14,
+    height: 1.25,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
+
+  static const labelStrong = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 14,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const caption = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 13,
+    height: 1.25,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  static const captionSmall = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 12,
+    height: 1.25,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
+}
