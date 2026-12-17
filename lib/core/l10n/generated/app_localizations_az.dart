@@ -13,9 +13,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get appTitle => 'Mise';
 
   @override
-  String get welcomeTagline => 'Hər mətbəx, hər dəfə bir boşqab.';
-
-  @override
   String get navDiscover => 'Kəşf';
 
   @override
@@ -26,4 +23,59 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get navProfile => 'Profil';
+
+  @override
+  String get logoWordmark => 'mise';
+
+  @override
+  String get languageSwitchLabel => 'Dil';
+
+  @override
+  String get welcomeSkip => 'Keç';
+
+  @override
+  String get welcomeHeadlineLine1 => 'Hər mətbəx,';
+
+  @override
+  String get welcomeHeadlineLine2 => 'bir boşqab,';
+
+  @override
+  String get welcomeHeadlineLine3 => 'addım-addım.';
+
+  @override
+  String get welcomeBody =>
+      'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.';
+
+  @override
+  String welcomeTagProtein(int grams) {
+    final intl.NumberFormat gramsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String gramsString = gramsNumberFormat.format(grams);
+
+    return '$gramsString q zülal';
+  }
+
+  @override
+  String welcomeTagKcal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal';
+  }
+
+  @override
+  String get welcomeTagKitchen => 'Azərbaycan mətbəxi';
+
+  @override
+  String get welcomeTagDish => 'Şah plov';
+
+  @override
+  String get welcomeStartCooking => 'Bişirməyə başla';
+
+  @override
+  String welcomeStep(int current, int total) {
+    return 'Addım $current / $total';
+  }
 }

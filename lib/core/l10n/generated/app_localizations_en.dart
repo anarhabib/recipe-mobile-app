@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Mise';
 
   @override
-  String get welcomeTagline => 'Every kitchen, one plate at a time.';
-
-  @override
   String get navDiscover => 'Discover';
 
   @override
@@ -26,4 +23,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get logoWordmark => 'mise';
+
+  @override
+  String get languageSwitchLabel => 'Language';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeHeadlineLine1 => 'Every kitchen,';
+
+  @override
+  String get welcomeHeadlineLine2 => 'one plate';
+
+  @override
+  String get welcomeHeadlineLine3 => 'at a time.';
+
+  @override
+  String get welcomeBody =>
+      'Cook recipes from kitchens around the world, see what each plate gives your body, and get the ingredients delivered.';
+
+  @override
+  String welcomeTagProtein(int grams) {
+    final intl.NumberFormat gramsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String gramsString = gramsNumberFormat.format(grams);
+
+    return '$gramsString g protein';
+  }
+
+  @override
+  String welcomeTagKcal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal';
+  }
+
+  @override
+  String get welcomeTagKitchen => 'Azerbaijani kitchen';
+
+  @override
+  String get welcomeTagDish => 'Shah plov';
+
+  @override
+  String get welcomeStartCooking => 'Start cooking';
+
+  @override
+  String welcomeStep(int current, int total) {
+    return 'Step $current of $total';
+  }
 }

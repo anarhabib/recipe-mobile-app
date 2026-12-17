@@ -97,7 +97,7 @@ Foundation:
 - [x] **2.8 Recipe data layer:** entities, `LocalizedText`, DTOs, `Result<T>` and `FakeRecipeRepository`, with unit tests.
 
 Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:
-- [ ] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.
+- [x] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.
 - [ ] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
 - [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
 - [ ] **2.12 How to make:** animations 25–28.

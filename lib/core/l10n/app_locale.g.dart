@@ -11,23 +11,20 @@ part of 'app_locale.dart';
 /// The language the app shows. It always starts as Azerbaijani, whatever
 /// language the phone uses.
 ///
-/// Task 2.9 turns this into a notifier with a setter for the language switch.
+/// Phase 3 saves the choice in Hive, so it survives a restart.
 
-@ProviderFor(appLocale)
+@ProviderFor(AppLocale)
 final appLocaleProvider = AppLocaleProvider._();
 
 /// The language the app shows. It always starts as Azerbaijani, whatever
 /// language the phone uses.
 ///
-/// Task 2.9 turns this into a notifier with a setter for the language switch.
-
-final class AppLocaleProvider
-    extends $FunctionalProvider<Locale, Locale, Locale>
-    with $Provider<Locale> {
+/// Phase 3 saves the choice in Hive, so it survives a restart.
+final class AppLocaleProvider extends $NotifierProvider<AppLocale, Locale> {
   /// The language the app shows. It always starts as Azerbaijani, whatever
   /// language the phone uses.
   ///
-  /// Task 2.9 turns this into a notifier with a setter for the language switch.
+  /// Phase 3 saves the choice in Hive, so it survives a restart.
   AppLocaleProvider._()
     : super(
         from: null,
@@ -44,13 +41,7 @@ final class AppLocaleProvider
 
   @$internal
   @override
-  $ProviderElement<Locale> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  Locale create(Ref ref) {
-    return appLocale(ref);
-  }
+  AppLocale create() => AppLocale();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Locale value) {
@@ -61,4 +52,27 @@ final class AppLocaleProvider
   }
 }
 
-String _$appLocaleHash() => r'dd4221ecc2d85ac9778046ad4acf7d352629dd1b';
+String _$appLocaleHash() => r'66b78a96ff272e5b7113c5360c504220d13794c2';
+
+/// The language the app shows. It always starts as Azerbaijani, whatever
+/// language the phone uses.
+///
+/// Phase 3 saves the choice in Hive, so it survives a restart.
+
+abstract class _$AppLocale extends $Notifier<Locale> {
+  Locale build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<Locale, Locale>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<Locale, Locale>,
+              Locale,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

@@ -2,16 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/app.dart';
-import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/app/router/app_router.dart';
+import 'package:mise/app/router/nav_pill.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/motion/app_durations.dart';
 
-Future<void> _openApp(WidgetTester tester, {String language = 'az'}) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [appLocaleProvider.overrideWithValue(Locale(language))],
-      child: const App(),
-    ),
-  );
-  await tester.pumpAndSettle();
+import '../open_app.dart';
+
+Future<void> _openApp(WidgetTester tester, {String language = 'az'}) {
+  return openApp(tester, language: language, route: AppRoute.discover);
 }
 
 // A nav item. Its label is also the screen title, so plain text finders would
@@ -58,6 +57,34 @@ void main() {
           isSemantics(isButton: true, hasTapAction: true, isSelected: false),
         );
       }
+    });
+
+    testWidgets('the olive pill slides under the tapped tab', (tester) async {
+      await tester.pumpWidget(const ProviderScope(child: App()));
+      ProviderScope.containerOf(tester.element(find.byType(App)))
+          .read(appRouterProvider)
+          .go(AppRoute.discover.path);
+      // flutter_animate keeps Welcome's entrance delays running after the
+      // screen closes. Let them run out, or the test ends with timers left.
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+
+      double pillLeft() {
+        return tester.getRect(find.byType(AnimatedPositioned)).left -
+            tester.getRect(find.byType(NavPill)).left;
+      }
+
+      final start = pillLeft();
+      await tester.tap(_navItem('Gündəlik'));
+      await tester.pump();
+      await tester.pump(AppDurations.navSlide ~/ 4);
+      final middle = pillLeft();
+      await tester.pumpAndSettle();
+      final end = pillLeft();
+
+      expect(end, greaterThan(start));
+      expect(middle, greaterThan(start));
+      expect(middle, lessThan(end));
     });
 
     testWidgets('tabs are big enough to tap', (tester) async {

@@ -51,6 +51,33 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// The "mise." wordmark at the top of Welcome.
+  static const logo = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 26,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+  );
+
+  /// The wordmark on the splash.
+  static const logoSplash = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 30,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+  );
+
+  /// Small display titles, such as the dish name on a Welcome tag.
+  static const titleSmall = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 16,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
   static const body = TextStyle(
     fontFamily: bodyFont,
     fontSize: 15,
@@ -75,6 +102,24 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
+  /// Text on big buttons, such as Start cooking.
+  static const button = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 16,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  /// Short bold text in tags and chips.
+  static const captionStrong = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 13,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
   static const caption = TextStyle(
     fontFamily: bodyFont,
     fontSize: 13,
@@ -86,6 +131,16 @@ abstract final class AppTypography {
   static const captionSmall = TextStyle(
     fontFamily: bodyFont,
     fontSize: 12,
+    height: 1.25,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
+
+  /// The smallest text, such as the line above a dish name on a tag. Only for
+  /// short labels next to bigger text.
+  static const micro = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 11,
     height: 1.25,
     fontWeight: FontWeight.w500,
     letterSpacing: 0,
