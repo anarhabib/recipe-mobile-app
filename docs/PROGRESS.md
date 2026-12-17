@@ -5,11 +5,12 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.8 Recipe data layer (not started)
-- **Next step:** read `assets/seed/README.md` (the JSON shape), then plan the entities (`Kitchen`, `Recipe`, `Ingredient`, `RecipeStep`, `Nutrition`), `LocalizedText`, the DTOs, `Result<T>` and `FakeRecipeRepository`.
-- **Done before this:** 2.1 to 2.6 (merged into `main`), and 2.7 Seed data on `feat/seed-data` (not committed yet).
+- **Current task:** 2.9 Welcome (not started)
+- **Next step:** read `design/screens/Main.dc.html` and DESIGN.md §4 animations 1–5, then plan `Pressable`, `FoodPlate`, the language switch (turn `appLocaleProvider` into a notifier) and the Welcome route.
+- **Done before this:** 2.1 to 2.7 (merged into `main`), and 2.8 Recipe data layer on `feat/recipe-data-layer` (not committed yet).
 - **Seed data:** `assets/seed/recipes.json`, listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
-- **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart` (`MaterialApp.router`), `app/router/` (`routes.dart`, `app_router.dart`, `shell_scaffold.dart`), `core/theme/`, `core/motion/`, `core/l10n/`, and one placeholder screen per tab: `features/recipes/presentation/screens/discover_screen.dart`, `features/nutrition/…/diary_screen.dart`, `features/basket/…/basket_screen.dart` and `features/profile/…/profile_screen.dart`. Each one shows only its title.
+- **Recipe data layer:** `recipeRepositoryProvider` (in `features/recipes/data/repositories/`) gives a `RecipeRepository` with `kitchens()`, `recipes()` and `recipeById(id)`, each a `Future<Result<…>>`. Entities are in `features/recipes/domain/entities/`, `LocalizedText` in `core/l10n/`, `Failure` and `Result` in `core/errors/`, `parseHexColor` in `core/utils/`.
+- **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart` (`MaterialApp.router`), `app/router/` (`routes.dart`, `app_router.dart`, `shell_scaffold.dart`), `core/theme/`, `core/motion/`, `core/l10n/`, `core/errors/`, `core/utils/`, the recipes `domain/` and `data/` layers, and one placeholder screen per tab (`discover_screen.dart`, `diary_screen.dart`, `basket_screen.dart`, `profile_screen.dart`), each showing only its title.
 
 ## Environment
 
@@ -56,6 +57,14 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **Tab screens have no `Scaffold`.** `ShellScaffold` gives the background and uses `extendBody: true`, so a tab's `SafeArea` / `MediaQuery.paddingOf(context).bottom` already includes the floating nav. Full-screen routes (Welcome, Recipe, Cook) need their own `Scaffold`.
 - **Testing the nav:** a tab's name shows twice (screen title and nav pill), and tabs that are not open are hidden from finders. `test/app/router/shell_scaffold_test.dart` has a `_navItem(label)` finder for nav buttons. `containsSemantics` is deprecated: use `expect(tester.getSemantics(finder), isSemantics(...))`.
 
+- **Freezed 4 with this Dart version** (tested in task 2.8): write `const factory({...}) = _Recipe;`, `factory fromJson(Map<String, Object?> json) => _$RecipeFromJson(json);` and, when the class has its own methods or getters, `const new _();`. The class is `abstract class Recipe with _$Recipe`. Tutorials show `const factory Recipe(...)`, which the lint rejects.
+- **Enum constructors** are written `new(this.code);` without `const`: the lint `unnecessary_const_in_enum_constructor` says enums are always const.
+- **Generated JSON code** reads snake_case keys (`build.yaml`: `field_rename: snake`) and runs in `checked` mode, so a wrong shape throws `CheckedFromJsonException`, which can be caught. Run `dart run build_runner build -d` after changing a freezed class. It also rewrites `app_router.g.dart` with Windows line endings: if `git status` shows it with no real diff, run `git checkout -- lib/app/router/app_router.g.dart`.
+- **Recipe texts on screen:** `recipe.title.resolve(ref.watch(appLocaleProvider).languageCode)`. `LocalizedText` takes a plain language code, so the domain layer needs no Flutter.
+- **Reading a `Result`:** `switch (result) { Ok(:final value) => …, Err(:final failure) => … }`. Screens map the failure type (`DataFailure`, `NotFoundFailure`) to ARB texts; a `Failure` has no user text.
+- **Colors from data** are ARGB `int`s in the entities (`ingredient.color`, `recipe.plateColors`). A widget draws them with `Color(ingredient.color)`.
+- **Testing with seed data:** `test/features/recipes/data/seed_fixture.dart` has small valid JSON builders and `FakeSeedBundle`, which feeds any text to `RecipeLocalSource(bundle: …)`.
+
 ## Decisions
 
 | Date | Decision | Why |
@@ -92,6 +101,15 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Colors in the seed are `#RRGGBB` strings, not `AppFoodColors` names | Plates and dots are drawn from data, and Supabase recipes will bring their own colors. The no-hard-coded-colors rule is about widgets |
 | 2026-12-18 | 10 recipes: the 5 on Discover, 4 Azerbaijani dishes named in the Diary (qutab, dolma, kuku, lula kebab) and menemen | Later screens point at real ids. Diary snacks (yogurt and honey, pomegranate and nuts) are not recipes yet |
 | 2026-12-18 | Shah plov keeps 75 min although its step timers add up to 100 min. The same is true for the poke bowl | Both numbers are from the design; soaking and parallel steps explain it. No test requires the steps to fit in the total |
+| 2026-12-18 | `Failure` holds no message, only its type and a `cause` for the logs | A message string would be hard-coded English. Screens map failure types to ARB texts |
+| 2026-12-18 | `Failure` and `Result` each keep their subclasses in one file | Dart requires a sealed class's subclasses in the same library. The only exception to "one public class per file" |
+| 2026-12-18 | Entities have no JSON code; DTOs in `data/dtos/` read the JSON and `toEntity()` builds the entity. `LocalizedText` is the one shared type with `fromJson`, because its JSON shape is the same everywhere | Domain stays free of JSON details, and Supabase can change the DTOs without touching screens |
+| 2026-12-18 | Unit, difficulty and diet enums carry their `code` and a `fromCode` that returns `null`; the DTO turns `null` into a `FormatException`, and the repository into a `DataFailure` | Unknown codes from Supabase must not crash the app |
+| 2026-12-18 | `RecipeIngredient` holds the whole `Ingredient`, joined by the repository. Steps keep plain `ingredientIds` | Screens show names, units and dots without a second lookup; step chips find them in `recipe.ingredients` |
+| 2026-12-18 | `FakeRecipeRepository` catches `FormatException` and `CheckedFromJsonException`, but not the `FlutterError` of a missing asset | A missing bundled file is a build bug that should crash loudly, and the seed test proves the file loads. A failed load is forgotten, so the next request retries |
+| 2026-12-18 | The repository has no kitchen filter: `recipes()` returns all, in file order | Ten recipes are filtered in a notifier in 2.10. Supabase can add a filtered query in Phase 4 if needed |
+| 2026-12-18 | Serving scaler and nutrition calculator wait for Phases 3 and 5 | No unused code |
+| 2026-12-18 | `recipeRepositoryProvider` lives in `data/repositories/`, and presentation providers may import it | Something must build the concrete repository. This is the one allowed presentation → data import; everything else in presentation uses only `domain/` types |
 
 ## If something looks broken
 
@@ -101,6 +119,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.8 done on `feat/recipe-data-layer`: `LocalizedText`, `Failure` / `Result`, `parseHexColor`, 6 entities and 3 enums, 6 DTOs, `RecipeLocalSource`, `FakeRecipeRepository` and `recipeRepositoryProvider`, plus `build.yaml`. Analyze and all 71 tests pass (40 new). No screen changes.
 - **2026-12-18:** Task 2.7 done on `feat/seed-data`: `assets/seed/recipes.json` (5 kitchens, 10 recipes, 42 ingredients, all texts in az/ru/en), its README, and 11 tests in `test/assets/seed/`. Units are codes, nutrition is real (see Decisions). ROADMAP data model and ARCHITECTURE §12 updated. Analyze and all 31 tests pass. Anar still has to check the Azerbaijani recipe texts.
 - **2026-12-18:** Task 2.6 done on `feat/router-nav`: `AppRoute` enum, GoRouter provider with `StatefulShellRoute.indexedStack`, the floating pill nav, 4 placeholder tab screens and the nav labels in three languages (Anar still has to check the Azerbaijani: Kəşf, Gündəlik, Səbət, Profil). `_StartPlaceholder` is gone. Analyze and all 20 tests pass, including tap target size and a 390 px fit test in all three languages. Checked on the emulator.
 - **2026-12-18:** Task 2.5 done on `feat/app-start`: `main.dart`, `bootstrap.dart` (logging, error handlers, font licenses), `app/app.dart`, the three ARB files and `appLocaleProvider`. The counter demo is gone. Analyze and all 14 tests pass. On the emulator, the app opens with the Azerbaijani tagline in Onest. Anar still has to check the Azerbaijani text.

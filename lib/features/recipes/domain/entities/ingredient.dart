@@ -1,0 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/core/l10n/localized_text.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+
+part 'ingredient.freezed.dart';
+
+/// Something a recipe uses, such as basmati rice.
+@freezed
+abstract class Ingredient with _$Ingredient {
+  const factory({
+    required String id,
+    required LocalizedText name,
+    required IngredientUnit unit,
+
+    /// How many grams one [unit] weighs: 50 for a sheet of lavash, 1 when
+    /// the unit is grams. Nutrition needs grams.
+    required double gramsPerUnit,
+
+    /// Energy and nutrients in 100 g.
+    required Nutrition nutritionPer100g,
+
+    /// The dot drawn next to the ingredient, as ARGB (`0xFFRRGGBB`).
+    required int color,
+  }) = _Ingredient;
+}

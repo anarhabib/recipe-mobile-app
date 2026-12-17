@@ -1,0 +1,338 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'ingredient.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$Ingredient {
+
+ String get id; LocalizedText get name; IngredientUnit get unit;/// How many grams one [unit] weighs: 50 for a sheet of lavash, 1 when
+/// the unit is grams. Nutrition needs grams.
+ double get gramsPerUnit;/// Energy and nutrients in 100 g.
+ Nutrition get nutritionPer100g;/// The dot drawn next to the ingredient, as ARGB (`0xFFRRGGBB`).
+ int get color;
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$IngredientCopyWith<Ingredient> get copyWith => _$IngredientCopyWithImpl<Ingredient>(this as Ingredient, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Ingredient;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Ingredient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.nutritionPer100g, _this.nutritionPer100g) || other.nutritionPer100g == _this.nutritionPer100g)&&(identical(other.color, _this.color) || other.color == _this.color));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as Ingredient;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.nutritionPer100g,_this.color);
+}
+
+@override
+String toString() {
+  final _this = this as Ingredient;
+  return 'Ingredient(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, nutritionPer100g: ${_this.nutritionPer100g}, color: ${_this.color})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $IngredientCopyWith<$Res>  {
+  factory $IngredientCopyWith(Ingredient value, $Res Function(Ingredient) _then) = _$IngredientCopyWithImpl;
+@useResult
+$Res call({
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color
+});
+
+
+$LocalizedTextCopyWith<$Res> get name;$NutritionCopyWith<$Res> get nutritionPer100g;
+
+}
+/// @nodoc
+class _$IngredientCopyWithImpl<$Res>
+    implements $IngredientCopyWith<$Res> {
+  _$IngredientCopyWithImpl(this._self, this._then);
+
+  final Ingredient _self;
+  final $Res Function(Ingredient) _then;
+
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,}) {
+  return _then(Ingredient(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as LocalizedText,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as IngredientUnit,gramsPerUnit: null == gramsPerUnit ? _self.gramsPerUnit : gramsPerUnit // ignore: cast_nullable_to_non_nullable
+as double,nutritionPer100g: null == nutritionPer100g ? _self.nutritionPer100g : nutritionPer100g // ignore: cast_nullable_to_non_nullable
+as Nutrition,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get name {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.name, (value) {
+    return _then(_self.copyWith(name: value));
+  });
+}/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NutritionCopyWith<$Res> get nutritionPer100g {
+  
+  return $NutritionCopyWith<$Res>(_self.nutritionPer100g, (value) {
+    return _then(_self.copyWith(nutritionPer100g: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Ingredient].
+extension IngredientPatterns on Ingredient {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Ingredient value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Ingredient() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Ingredient value)  $default,){
+final _that = this;
+switch (_that) {
+case _Ingredient():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Ingredient value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Ingredient() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Ingredient() when $default != null:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color)  $default,) {final _that = this;
+switch (_that) {
+case _Ingredient():
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color)?  $default,) {final _that = this;
+switch (_that) {
+case _Ingredient() when $default != null:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _Ingredient implements Ingredient {
+  const _Ingredient({required this.id, required this.name, required this.unit, required this.gramsPerUnit, required this.nutritionPer100g, required this.color});
+  
+
+@override final  String id;
+@override final  LocalizedText name;
+@override final  IngredientUnit unit;
+/// How many grams one [unit] weighs: 50 for a sheet of lavash, 1 when
+/// the unit is grams. Nutrition needs grams.
+@override final  double gramsPerUnit;
+/// Energy and nutrients in 100 g.
+@override final  Nutrition nutritionPer100g;
+/// The dot drawn next to the ingredient, as ARGB (`0xFFRRGGBB`).
+@override final  int color;
+
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$IngredientCopyWith<_Ingredient> get copyWith => __$IngredientCopyWithImpl<_Ingredient>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ingredient&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.nutritionPer100g, nutritionPer100g) || other.nutritionPer100g == nutritionPer100g)&&(identical(other.color, color) || other.color == color));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,nutritionPer100g,color);
+}
+
+@override
+String toString() {
+    return 'Ingredient(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, nutritionPer100g: $nutritionPer100g, color: $color)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$IngredientCopyWith<$Res> implements $IngredientCopyWith<$Res> {
+  factory _$IngredientCopyWith(_Ingredient value, $Res Function(_Ingredient) _then) = __$IngredientCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color
+});
+
+
+@override $LocalizedTextCopyWith<$Res> get name;@override $NutritionCopyWith<$Res> get nutritionPer100g;
+
+}
+/// @nodoc
+class __$IngredientCopyWithImpl<$Res>
+    implements _$IngredientCopyWith<$Res> {
+  __$IngredientCopyWithImpl(this._self, this._then);
+
+  final _Ingredient _self;
+  final $Res Function(_Ingredient) _then;
+
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,}) {
+  return _then(_Ingredient(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as LocalizedText,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as IngredientUnit,gramsPerUnit: null == gramsPerUnit ? _self.gramsPerUnit : gramsPerUnit // ignore: cast_nullable_to_non_nullable
+as double,nutritionPer100g: null == nutritionPer100g ? _self.nutritionPer100g : nutritionPer100g // ignore: cast_nullable_to_non_nullable
+as Nutrition,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get name {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.name, (value) {
+    return _then(_self.copyWith(name: value));
+  });
+}/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NutritionCopyWith<$Res> get nutritionPer100g {
+  
+  return $NutritionCopyWith<$Res>(_self.nutritionPer100g, (value) {
+    return _then(_self.copyWith(nutritionPer100g: value));
+  });
+}
+}
+
+// dart format on
