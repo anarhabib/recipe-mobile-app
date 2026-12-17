@@ -94,7 +94,7 @@ Foundation:
 - [x] **2.5 App start:** `main.dart`, `bootstrap.dart`, `app/app.dart`, the three ARB files, and the app language, which starts as Azerbaijani. The counter demo goes away.
 - [x] **2.6 Router and bottom nav:** `routes.dart`, `app_router.dart`, `shell_scaffold.dart`, and 4 placeholder tabs.
 - [x] **2.7 Seed data:** `assets/seed/recipes.json` with 5 kitchens and about 10 recipes. Shah plov has the 8 ingredients and 6 timed steps from the design. All texts are in three languages.
-- [ ] **2.8 Recipe data layer:** entities, `LocalizedText`, DTOs, `Result<T>` and `FakeRecipeRepository`, with unit tests.
+- [x] **2.8 Recipe data layer:** entities, `LocalizedText`, DTOs, `Result<T>` and `FakeRecipeRepository`, with unit tests.
 
 Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:
 - [ ] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.

@@ -1,0 +1,34 @@
+/// Why something the app asked for didn't work.
+///
+/// A failure holds no text for the user: every screen turns the failure's
+/// type into a message from the ARB files, in the current language.
+///
+/// `sealed` means every kind of failure is listed in this file, so a
+/// `switch` over a [Failure] must handle them all. Dart requires the
+/// subclasses of a sealed class to be in the same file, which is why this
+/// file holds more than one public class.
+sealed class Failure {
+  const new([this.cause]);
+
+  /// The exception behind the failure, for the logs. Never shown to a user.
+  final Object? cause;
+}
+
+/// The data could not be read: a missing file, broken JSON or a value the
+/// app doesn't know, such as an unknown unit code.
+final class DataFailure extends Failure {
+  const new([super.cause]);
+
+  @override
+  String toString() => 'DataFailure($cause)';
+}
+
+/// Nothing exists with the id the app asked for.
+final class NotFoundFailure extends Failure {
+  const new(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'NotFoundFailure($id)';
+}

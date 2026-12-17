@@ -1,0 +1,11 @@
+# Settings for the code generators that build_runner runs.
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Dart field timeMinutes reads the JSON key time_minutes.
+          field_rename: snake
+          # A wrong JSON shape throws CheckedFromJsonException, which says
+          # which key was wrong, instead of a bare TypeError.
+          checked: true

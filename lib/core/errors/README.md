@@ -2,7 +2,10 @@
 
 What happens when something fails.
 
-- `Failure`: what went wrong, with a message the user can understand.
-- `Result<T>`: either a success with a value, or a `Failure`.
+- `Failure`: what went wrong (`DataFailure`, `NotFoundFailure`). It holds
+  no text for the user: each screen turns the failure's type into a message
+  from the ARB files, in the current language.
+- `Result<T>`: either `Ok` with a value, or `Err` with a `Failure`. Read it
+  with a `switch`.
 
 Repositories return a `Result<T>`, so exceptions never reach a widget.
