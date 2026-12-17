@@ -50,10 +50,10 @@ The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **B
 
 | Table | Main fields |
 |---|---|
-| kitchens | id, name, image |
-| recipes | id, kitchen_id, title, image, time_minutes, difficulty, servings |
-| recipe_steps | recipe_id, step_number, title, text, image, video_url (later), timer_seconds (optional) |
-| ingredients | id, name, unit, calories_per_100g, protein, carbs, fat |
+| kitchens | id, name, short_name, image |
+| recipes | id, kitchen_id, title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
+| recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
+| ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
 | users | id, name, daily_calorie_goal, diet |
 | favorites | user_id, recipe_id |
@@ -64,7 +64,7 @@ The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **B
 
 A recipe's nutrition is calculated from its ingredients, so one table of ingredient nutrition feeds every recipe. The same ingredient list later maps to market products.
 
-Every text a user reads in these tables (names, titles, step texts, units) is stored in all three languages. See `docs/ARCHITECTURE.md` §12.
+Every text a user reads in these tables (names, titles, step tags and texts) is stored in all three languages. Units, difficulty and diets are stored as fixed codes, and their labels live in the ARB files. See `docs/ARCHITECTURE.md` §12.
 
 ## Roadmap, step by step
 
@@ -93,7 +93,7 @@ Foundation:
 - [x] **2.4 Motion tokens:** `lib/core/motion/` (curves, durations, reduced motion).
 - [x] **2.5 App start:** `main.dart`, `bootstrap.dart`, `app/app.dart`, the three ARB files, and the app language, which starts as Azerbaijani. The counter demo goes away.
 - [x] **2.6 Router and bottom nav:** `routes.dart`, `app_router.dart`, `shell_scaffold.dart`, and 4 placeholder tabs.
-- [ ] **2.7 Seed data:** `assets/seed/recipes.json` with 5 kitchens and about 10 recipes. Shah plov has the 8 ingredients and 6 timed steps from the design. All texts are in three languages.
+- [x] **2.7 Seed data:** `assets/seed/recipes.json` with 5 kitchens and about 10 recipes. Shah plov has the 8 ingredients and 6 timed steps from the design. All texts are in three languages.
 - [ ] **2.8 Recipe data layer:** entities, `LocalizedText`, DTOs, `Result<T>` and `FakeRecipeRepository`, with unit tests.
 
 Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:

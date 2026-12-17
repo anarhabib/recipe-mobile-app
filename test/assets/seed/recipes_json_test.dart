@@ -1,0 +1,138 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'seed_json.dart';
+
+const _units = {'g', 'piece', 'sheet', 'tbsp', 'clove'};
+const _difficulties = {'easy', 'medium', 'hard'};
+const _diets = {'halal', 'vegetarian', 'gluten_free'};
+final _hexColor = RegExp(r'^#[0-9A-F]{6}$');
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Json seed;
+  late List<Json> kitchens;
+  late List<Json> ingredients;
+  late List<Json> recipes;
+
+  setUpAll(() async {
+    seed = await loadSeed();
+    kitchens = listOf(seed, 'kitchens');
+    ingredients = listOf(seed, 'ingredients');
+    recipes = listOf(seed, 'recipes');
+  });
+
+  test('has 5 kitchens and about 10 recipes', () {
+    expect(kitchens, hasLength(5));
+    expect(recipes.length, inInclusiveRange(8, 14));
+  });
+
+  test('ids are unique in every list', () {
+    for (final list in [kitchens, ingredients, recipes]) {
+      final ids = list.map((item) => item['id']).toList();
+
+      expect(ids.toSet(), hasLength(ids.length));
+    }
+  });
+
+  test('every text is filled in for az, ru and en', () {
+    final texts = localizedTexts(seed).toList();
+
+    expect(texts, isNotEmpty);
+    for (final text in texts) {
+      expect(text.keys, unorderedEquals(['az', 'ru', 'en']), reason: '$text');
+      for (final value in text.values) {
+        expect((value! as String).trim(), isNotEmpty, reason: '$text');
+      }
+    }
+  });
+
+  test('every id a recipe refers to exists', () {
+    final kitchenIds = kitchens.map((kitchen) => kitchen['id']).toSet();
+    final ingredientIds = ingredients.map((item) => item['id']).toSet();
+
+    for (final recipe in recipes) {
+      expect(kitchenIds, contains(recipe['kitchen_id']));
+
+      final usedIds = _ingredientIdsOf(recipe);
+
+      expect(ingredientIds.containsAll(usedIds), isTrue, reason: '$usedIds');
+      for (final step in listOf(recipe, 'steps')) {
+        final stepIds = stringsOf(step, 'ingredient_ids');
+
+        expect(usedIds.containsAll(stepIds), isTrue, reason: '$stepIds');
+      }
+    }
+  });
+
+  test('every ingredient is used by at least one recipe', () {
+    final usedIds = recipes.expand(_ingredientIdsOf).toSet();
+
+    for (final ingredient in ingredients) {
+      expect(usedIds, contains(ingredient['id']));
+    }
+  });
+
+  test('codes and colors use the known values', () {
+    for (final ingredient in ingredients) {
+      expect(_units, contains(ingredient['unit']));
+      expect(ingredient['color'], matches(_hexColor));
+    }
+    for (final recipe in recipes) {
+      expect(_difficulties, contains(recipe['difficulty']));
+      expect(_diets.containsAll(stringsOf(recipe, 'diets')), isTrue);
+      expect(
+        stringsOf(recipe, 'plate_colors'),
+        everyElement(matches(_hexColor)),
+      );
+    }
+  });
+
+  test('recipes have servings, a time and numbered steps', () {
+    for (final recipe in recipes) {
+      final steps = listOf(recipe, 'steps');
+      final numbers = steps.map((step) => step['step_number']).toList();
+
+      expect(numberOf(recipe, 'servings'), greaterThan(0));
+      expect(numberOf(recipe, 'time_minutes'), greaterThan(0));
+      expect(numbers, List.generate(steps.length, (index) => index + 1));
+      for (final step in steps) {
+        final timer = step['timer_seconds'] as int?;
+
+        expect(timer == null || timer > 0, isTrue);
+      }
+    }
+  });
+
+  test('nutrition per 100 g is believable', () {
+    ingredients.forEach(_expectBelievableNutrition);
+  });
+}
+
+Set<String> _ingredientIdsOf(Json recipe) {
+  return listOf(
+    recipe,
+    'ingredients',
+  ).map((line) => line['ingredient_id']! as String).toSet();
+}
+
+/// Catches typos such as 36 instead of 3.6. Calories should be close to
+/// 4 per gram of protein and carbs and 9 per gram of fat (Atwater factors).
+void _expectBelievableNutrition(Json ingredient) {
+  final id = ingredient['id'];
+  final protein = numberOf(ingredient, 'protein');
+  final carbs = numberOf(ingredient, 'carbs');
+  final fat = numberOf(ingredient, 'fat');
+  final calories = numberOf(ingredient, 'calories_per_100g');
+
+  final atwater = 4 * protein + 4 * carbs + 9 * fat;
+  final allowed = calories * 0.2 > 20 ? calories * 0.2 : 20;
+
+  expect(protein + carbs + fat, lessThanOrEqualTo(100), reason: '$id');
+  expect(numberOf(ingredient, 'fiber'), lessThanOrEqualTo(carbs));
+  expect((calories - atwater).abs(), lessThanOrEqualTo(allowed), reason: '$id');
+  expect(numberOf(ingredient, 'grams_per_unit'), greaterThan(0));
+  if (ingredient['unit'] == 'g') {
+    expect(numberOf(ingredient, 'grams_per_unit'), 1, reason: '$id');
+  }
+}
