@@ -1,5 +1,9 @@
 {
   "@@locale": "ru",
   "appTitle": "Mise",
-  "welcomeTagline": "Каждая кухня — по одной тарелке."
+  "welcomeTagline": "Каждая кухня — по одной тарелке.",
+  "navDiscover": "Обзор",
+  "navDiary": "Дневник",
+  "navBasket": "Корзина",
+  "navProfile": "Профиль"
 }

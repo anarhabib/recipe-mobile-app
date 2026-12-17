@@ -22,5 +22,11 @@ abstract final class AppSpacing {
   static const double minTouchTarget = 44;
   static const double iconButton = 46;
   static const double navItem = 48;
+
+  /// Space under the floating bottom nav, or more when the phone needs it.
+  static const double navBottom = 28;
+
+  /// Icons in the bottom nav.
+  static const double navIcon = 20;
   static const double ctaHeight = 56;
 }

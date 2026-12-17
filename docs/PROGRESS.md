@@ -5,10 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.6 Router and bottom nav (not started)
-- **Next step:** `lib/app/router/routes.dart` with the route paths and names from `docs/ARCHITECTURE.md` §5.
-- **Done before this:** 2.1 to 2.4, and 2.5 App start (on `feat/app-start`, which was branched from the unmerged `feat/motion-tokens`)
-- **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart`, `core/theme/`, `core/motion/` and `core/l10n/` (the `appLocaleProvider` and the generated texts). `app.dart` still has a private `_StartPlaceholder` as `home:`. Task 2.6 deletes it and switches to `MaterialApp.router`.
+- **Current task:** 2.7 Seed data (not started)
+- **Next step:** read `docs/ROADMAP.md` (data model) and `design/screens/Recipe.dc.html` and `Cook.dc.html` (Shah plov's 8 ingredients and 6 steps), then plan the shape of `assets/seed/recipes.json`.
+- **Done before this:** 2.1 to 2.5 (merged into `main`), and 2.6 Router and bottom nav on `feat/router-nav` (not committed yet).
+- **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart` (`MaterialApp.router`), `app/router/` (`routes.dart`, `app_router.dart`, `shell_scaffold.dart`), `core/theme/`, `core/motion/`, `core/l10n/`, and one placeholder screen per tab: `features/recipes/presentation/screens/discover_screen.dart`, `features/nutrition/…/diary_screen.dart`, `features/basket/…/basket_screen.dart` and `features/profile/…/profile_screen.dart`. Each one shows only its title.
 
 ## Environment
 
@@ -50,6 +50,11 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **The app language** is `appLocaleProvider` in `lib/core/l10n/app_locale.dart`: a plain provider that always returns `az`. Task 2.9 turns it into a notifier with a setter for the switch, and Phase 3 saves the choice in Hive. In tests, set the language with `appLocaleProvider.overrideWithValue(const Locale('ru'))`.
 - **Testing "the phone's language":** `tester.platformDispatcher.localesTestValue = [...]`, and clear it with `addTearDown(tester.platformDispatcher.clearLocalesTestValue)`.
 
+- **go_router 18 already uses `material_ui`**, so it finds our `MaterialApp` and builds Material pages by itself. No `pageBuilder` workaround is needed.
+- **Routes** are the `AppRoute` enum in `lib/app/router/routes.dart`: `AppRoute.diary.path` for the path, `AppRoute.diary.name` for `goNamed`. Add a value when a screen task adds a route.
+- **Tab screens have no `Scaffold`.** `ShellScaffold` gives the background and uses `extendBody: true`, so a tab's `SafeArea` / `MediaQuery.paddingOf(context).bottom` already includes the floating nav. Full-screen routes (Welcome, Recipe, Cook) need their own `Scaffold`.
+- **Testing the nav:** a tab's name shows twice (screen title and nav pill), and tabs that are not open are hidden from finders. `test/app/router/shell_scaffold_test.dart` has a `_navItem(label)` finder for nav buttons. `containsSemantics` is deprecated: use `expect(tester.getSemantics(finder), isSemantics(...))`.
+
 ## Decisions
 
 | Date | Decision | Why |
@@ -72,6 +77,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | `bootstrap.dart` doesn't start Hive yet. `Hive.initFlutter()` is added in the first task that saves something | No unused setup |
 | 2026-12-18 | Until the router exists, `app.dart` shows a private placeholder with the Welcome tagline | Shows that the theme, font and language work. Task 2.6 deletes it |
 | 2026-12-18 | The app language is a `Locale` provider with no setter yet | The switch comes in task 2.9; no unused code before then |
+| 2026-12-18 | `AppRoute` lists only routes that have a screen (the 4 tabs). Welcome, Recipe and Cook are added in their tasks, and the redirect to `/welcome` waits for Hive | No unused code |
+| 2026-12-18 | The bottom nav switches tabs instantly, with no expand animation | The DESIGN.md catalog has no nav animation and the HTML nav has none. Press feedback (29) can wrap the items once `Pressable` exists (task 2.9) |
+| 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings | No icon package or custom painting for 4 icons |
+| 2026-12-18 | Nav colors come from theme roles: `inverseSurface` (pill), `onInverseSurface` (icons), `primaryContainer` / `onPrimaryContainer` (open tab) | They are ink, surface, oliveLight and ink today, and dark mode can change them in one place |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
 
 ## If something looks broken
@@ -82,6 +91,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.6 done on `feat/router-nav`: `AppRoute` enum, GoRouter provider with `StatefulShellRoute.indexedStack`, the floating pill nav, 4 placeholder tab screens and the nav labels in three languages (Anar still has to check the Azerbaijani: Kəşf, Gündəlik, Səbət, Profil). `_StartPlaceholder` is gone. Analyze and all 20 tests pass, including tap target size and a 390 px fit test in all three languages. Checked on the emulator.
 - **2026-12-18:** Task 2.5 done on `feat/app-start`: `main.dart`, `bootstrap.dart` (logging, error handlers, font licenses), `app/app.dart`, the three ARB files and `appLocaleProvider`. The counter demo is gone. Analyze and all 14 tests pass. On the emulator, the app opens with the Azerbaijani tagline in Onest. Anar still has to check the Azerbaijani text.
 - **2026-12-18:** Task 2.4 done on `feat/motion-tokens`: `AppCurves`, `AppDurations` and `ReducedMotion`, with tests. Analyze and all tests pass. Nothing changes on screen yet.
 - **2026-12-18:** Task 2.3 done on `feat/theme-tokens`: both fonts and all of `lib/core/theme/`, with tests. Checked on the emulator that `Hər mətbəx`, Russian text, font weights and timer digits look right. Merged into `main` and pushed to GitHub.

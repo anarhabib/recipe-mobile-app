@@ -14,4 +14,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeTagline => 'Every kitchen, one plate at a time.';
+
+  @override
+  String get navDiscover => 'Discover';
+
+  @override
+  String get navDiary => 'Diary';
+
+  @override
+  String get navBasket => 'Basket';
+
+  @override
+  String get navProfile => 'Profile';
 }
