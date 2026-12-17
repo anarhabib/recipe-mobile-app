@@ -1,4 +1,40 @@
 # seed
 
-`recipes.json`: 5 kitchens and about 10 recipes in three languages. Task 2.7
-adds it, and the app uses it until Supabase replaces it in Phase 4.
+`recipes.json`: 5 kitchens, 10 recipes and 42 ingredients in three languages.
+`FakeRecipeRepository` (task 2.8) reads it, and the app uses it until Supabase
+replaces it in Phase 4. `test/assets/seed/` checks it.
+
+## Shape
+
+The file copies the Supabase tables in `docs/ROADMAP.md` (Data model), with
+the same snake_case names, so one set of DTOs can read both.
+
+- `version`: the format of this file. Raise it if the shape ever changes.
+- `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`), `name` (the cuisine,
+  as in "Azerbaijani · 75 min") and `short_name` (the label under a kitchen
+  in the Discover selector, about 72 px wide).
+- `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, and
+  `calories_per_100g`, `protein`, `carbs`, `fat` and `fiber`, all per 100 g.
+- `recipes`: `id`, `kitchen_id`, `title`, `time_minutes`, `difficulty`,
+  `servings`, `diets`, `plate_colors`, then
+  - `ingredients`: `ingredient_id` and `amount`, in the ingredient's `unit`,
+    for the recipe's `servings`;
+  - `steps`: `step_number`, `tag`, `title`, `text`, `timer_seconds` (or
+    `null`) and `ingredient_ids` (the chips on the How to make screen).
+
+## Rules
+
+- Every text a user reads is `{"az": "…", "ru": "…", "en": "…"}`, all three
+  filled in.
+- `unit`, `difficulty` and `diets` are codes, not text. Their labels come
+  from the ARB files, because units need plurals (1 лист, 2 листа, 5 листов).
+- `grams_per_unit` turns a count into grams for nutrition: one `sheet` of
+  lavash is 50 g. It is 1 when the unit is `g`.
+- Ids are lowercase with dashes (`shah-plov`). They appear in routes
+  (`/recipe/shah-plov`) and Hero tags, so never change one.
+- Nutrition values are real (rounded USDA-style figures), so a recipe's
+  calories may differ from the illustrative numbers in `design/screens/`.
+- Colors are `#RRGGBB` strings. They are data for drawing the plates and
+  ingredient dots, because there are no photos yet.
+- Images are left out until there are photos. The DTOs treat a missing
+  `image` as `null`.

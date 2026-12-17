@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "kitchens": [
+    {
+      "id": "az",
+      "name": { "az": "Azərbaycan", "ru": "Азербайджанская", "en": "Azerbaijani" },
+      "short_name": { "az": "Azərbaycan", "ru": "Азербайджан", "en": "Azeri" }
+    },
+    {
+      "id": "it",
+      "name": { "az": "İtalyan", "ru": "Итальянская", "en": "Italian" },
+      "short_name": { "az": "İtaliya", "ru": "Италия", "en": "Italian" }
+    },
+    {
+      "id": "jp",
+      "name": { "az": "Yapon", "ru": "Японская", "en": "Japanese" },
+      "short_name": { "az": "Yaponiya", "ru": "Япония", "en": "Japanese" }
+    },
+    {
+      "id": "mx",
+      "name": { "az": "Meksika", "ru": "Мексиканская", "en": "Mexican" },
+      "short_name": { "az": "Meksika", "ru": "Мексика", "en": "Mexican" }
+    },
+    {
+      "id": "tr",
+      "name": { "az": "Türk", "ru": "Турецкая", "en": "Turkish" },
+      "short_name": { "az": "Türkiyə", "ru": "Турция", "en": "Turkish" }
+    }
+  ],
+  "ingredients": [
+    { "id": "basmati-rice", "name": { "az": "Basmati düyüsü", "ru": "Рис басмати", "en": "Basmati rice" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 360, "protein": 7.1, "carbs": 79, "fat": 0.7, "fiber": 1.3, "color": "#F4EBD3" },
+    { "id": "lamb-shoulder", "name": { "az": "Quzu kürəyi", "ru": "Баранья лопатка", "en": "Lamb shoulder" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 248, "protein": 17.3, "carbs": 0, "fat": 19.4, "fiber": 0, "color": "#8A4B2A" },
+    { "id": "ghee", "name": { "az": "Əridilmiş yağ", "ru": "Топлёное масло", "en": "Ghee" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 876, "protein": 0.3, "carbs": 0, "fat": 99.5, "fiber": 0, "color": "#F7D58A" },
+    { "id": "dried-apricots", "name": { "az": "Qaysı", "ru": "Курага", "en": "Dried apricots" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 241, "protein": 3.4, "carbs": 63, "fat": 0.5, "fiber": 7.3, "color": "#F29A38" },
+    { "id": "chestnuts", "name": { "az": "Şabalıd", "ru": "Каштаны", "en": "Chestnuts" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 245, "protein": 3.2, "carbs": 53, "fat": 2.2, "fiber": 5.1, "color": "#C27A2C" },
+    { "id": "golden-raisins", "name": { "az": "Sarı kişmiş", "ru": "Золотистый изюм", "en": "Golden raisins" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 302, "protein": 3.4, "carbs": 80, "fat": 0.5, "fiber": 4, "color": "#3A1F14" },
+    { "id": "saffron", "name": { "az": "Zəfəran", "ru": "Шафран", "en": "Saffron" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 310, "protein": 11.4, "carbs": 65, "fat": 5.9, "fiber": 3.9, "color": "#D9481C" },
+    { "id": "thin-lavash", "name": { "az": "Nazik lavaş", "ru": "Тонкий лаваш", "en": "Thin lavash" }, "unit": "sheet", "grams_per_unit": 50, "calories_per_100g": 275, "protein": 9, "carbs": 56, "fat": 1.2, "fiber": 2.2, "color": "#E4D3A8" },
+    { "id": "red-lentils", "name": { "az": "Qırmızı mərci", "ru": "Красная чечевица", "en": "Red lentils" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 358, "protein": 24, "carbs": 63, "fat": 2.2, "fiber": 11, "color": "#D9771E" },
+    { "id": "onion", "name": { "az": "Soğan", "ru": "Лук", "en": "Onion" }, "unit": "piece", "grams_per_unit": 110, "calories_per_100g": 40, "protein": 1.1, "carbs": 9.3, "fat": 0.1, "fiber": 1.7, "color": "#E9D8B4" },
+    { "id": "tomato-paste", "name": { "az": "Tomat pastası", "ru": "Томатная паста", "en": "Tomato paste" }, "unit": "tbsp", "grams_per_unit": 16, "calories_per_100g": 82, "protein": 4.3, "carbs": 19, "fat": 0.5, "fiber": 4.1, "color": "#E2502A" },
+    { "id": "carrot", "name": { "az": "Kök", "ru": "Морковь", "en": "Carrot" }, "unit": "piece", "grams_per_unit": 60, "calories_per_100g": 41, "protein": 0.9, "carbs": 9.6, "fat": 0.2, "fiber": 2.8, "color": "#F29A38" },
+    { "id": "butter", "name": { "az": "Kərə yağı", "ru": "Сливочное масло", "en": "Butter" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 717, "protein": 0.9, "carbs": 0.1, "fat": 81, "fiber": 0, "color": "#F7D58A" },
+    { "id": "potato-gnocchi", "name": { "az": "Kartof nyokkisi", "ru": "Картофельные ньокки", "en": "Potato gnocchi" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 150, "protein": 3.5, "carbs": 32, "fat": 0.4, "fiber": 1.5, "color": "#F4EBD3" },
+    { "id": "basil", "name": { "az": "Reyhan", "ru": "Базилик", "en": "Basil" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 23, "protein": 3.2, "carbs": 2.7, "fat": 0.6, "fiber": 1.6, "color": "#5E8A22" },
+    { "id": "pine-nuts", "name": { "az": "Şam qozu", "ru": "Кедровые орехи", "en": "Pine nuts" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 673, "protein": 13.7, "carbs": 13, "fat": 68, "fiber": 3.7, "color": "#F7D58A" },
+    { "id": "parmesan", "name": { "az": "Parmezan", "ru": "Пармезан", "en": "Parmesan" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 392, "protein": 36, "carbs": 3.2, "fat": 26, "fiber": 0, "color": "#FBF3DC" },
+    { "id": "olive-oil", "name": { "az": "Zeytun yağı", "ru": "Оливковое масло", "en": "Olive oil" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 884, "protein": 0, "carbs": 0, "fat": 100, "fiber": 0, "color": "#C9D77A" },
+    { "id": "garlic", "name": { "az": "Sarımsaq", "ru": "Чеснок", "en": "Garlic" }, "unit": "clove", "grams_per_unit": 3, "calories_per_100g": 149, "protein": 6.4, "carbs": 33, "fat": 0.5, "fiber": 2.1, "color": "#FBFCF7" },
+    { "id": "cherry-tomatoes", "name": { "az": "Çeri pomidor", "ru": "Помидоры черри", "en": "Cherry tomatoes" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 18, "protein": 0.9, "carbs": 3.9, "fat": 0.2, "fiber": 1.2, "color": "#E2502A" },
+    { "id": "sushi-rice", "name": { "az": "Suşi düyüsü", "ru": "Рис для суши", "en": "Sushi rice" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 358, "protein": 6.5, "carbs": 79, "fat": 0.6, "fiber": 1, "color": "#FBFCF7" },
+    { "id": "salmon", "name": { "az": "Qızılbalıq", "ru": "Лосось", "en": "Salmon" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 208, "protein": 20, "carbs": 0, "fat": 13, "fiber": 0, "color": "#F27A52" },
+    { "id": "edamame", "name": { "az": "Edamame", "ru": "Эдамаме", "en": "Edamame" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 121, "protein": 12, "carbs": 8.9, "fat": 5.2, "fiber": 5.2, "color": "#9DB33E" },
+    { "id": "avocado", "name": { "az": "Avokado", "ru": "Авокадо", "en": "Avocado" }, "unit": "piece", "grams_per_unit": 150, "calories_per_100g": 160, "protein": 2, "carbs": 8.5, "fat": 14.7, "fiber": 6.7, "color": "#C9D77A" },
+    { "id": "soy-sauce", "name": { "az": "Soya sousu", "ru": "Соевый соус", "en": "Soy sauce" }, "unit": "tbsp", "grams_per_unit": 16, "calories_per_100g": 53, "protein": 8.1, "carbs": 4.9, "fat": 0.6, "fiber": 0.8, "color": "#2B2A22" },
+    { "id": "sesame-seeds", "name": { "az": "Küncüt", "ru": "Кунжут", "en": "Sesame seeds" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 573, "protein": 17.7, "carbs": 23, "fat": 50, "fiber": 11.8, "color": "#E4D3A8" },
+    { "id": "black-beans", "name": { "az": "Qara lobya", "ru": "Чёрная фасоль", "en": "Black beans" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 132, "protein": 8.9, "carbs": 23.7, "fat": 0.5, "fiber": 8.7, "color": "#2B2A22" },
+    { "id": "sweet-corn", "name": { "az": "Şirin qarğıdalı", "ru": "Сладкая кукуруза", "en": "Sweet corn" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 86, "protein": 3.3, "carbs": 19, "fat": 1.4, "fiber": 2, "color": "#F7D58A" },
+    { "id": "tomato", "name": { "az": "Pomidor", "ru": "Помидор", "en": "Tomato" }, "unit": "piece", "grams_per_unit": 120, "calories_per_100g": 18, "protein": 0.9, "carbs": 3.9, "fat": 0.2, "fiber": 1.2, "color": "#E2502A" },
+    { "id": "lime", "name": { "az": "Laym", "ru": "Лайм", "en": "Lime" }, "unit": "piece", "grams_per_unit": 65, "calories_per_100g": 30, "protein": 0.7, "carbs": 10.5, "fat": 0.2, "fiber": 2.8, "color": "#9DB33E" },
+    { "id": "coriander", "name": { "az": "Keşniş", "ru": "Кинза", "en": "Coriander" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 23, "protein": 2.1, "carbs": 3.7, "fat": 0.5, "fiber": 2.8, "color": "#5E8A22" },
+    { "id": "flour", "name": { "az": "Un", "ru": "Мука", "en": "Flour" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 364, "protein": 10, "carbs": 76, "fat": 1, "fiber": 2.7, "color": "#FBF3DC" },
+    { "id": "spinach", "name": { "az": "İspanaq", "ru": "Шпинат", "en": "Spinach" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 23, "protein": 2.9, "carbs": 3.6, "fat": 0.4, "fiber": 2.2, "color": "#5E8A22" },
+    { "id": "spring-onion", "name": { "az": "Yaşıl soğan", "ru": "Зелёный лук", "en": "Spring onion" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 32, "protein": 1.8, "carbs": 7.3, "fat": 0.2, "fiber": 2.6, "color": "#9DB33E" },
+    { "id": "dill", "name": { "az": "Şüyüd", "ru": "Укроп", "en": "Dill" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 43, "protein": 3.5, "carbs": 7, "fat": 1.1, "fiber": 2.1, "color": "#5E8A22" },
+    { "id": "grape-leaves", "name": { "az": "Üzüm yarpağı", "ru": "Виноградные листья", "en": "Grape leaves" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 69, "protein": 4.3, "carbs": 11.7, "fat": 2, "fiber": 9.9, "color": "#5E8A22" },
+    { "id": "minced-lamb", "name": { "az": "Quzu qiyməsi", "ru": "Бараний фарш", "en": "Minced lamb" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 282, "protein": 16.6, "carbs": 0, "fat": 23.4, "fiber": 0, "color": "#8A4B2A" },
+    { "id": "mint", "name": { "az": "Nanə", "ru": "Мята", "en": "Mint" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 70, "protein": 3.8, "carbs": 14.9, "fat": 0.9, "fiber": 8, "color": "#5E8A22" },
+    { "id": "yogurt", "name": { "az": "Qatıq", "ru": "Йогурт", "en": "Yogurt" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 61, "protein": 3.5, "carbs": 4.7, "fat": 3.3, "fiber": 0, "color": "#FBFCF7" },
+    { "id": "eggs", "name": { "az": "Yumurta", "ru": "Яйца", "en": "Eggs" }, "unit": "piece", "grams_per_unit": 50, "calories_per_100g": 143, "protein": 12.6, "carbs": 0.7, "fat": 9.5, "fiber": 0, "color": "#F7D58A" },
+    { "id": "walnuts", "name": { "az": "Qoz", "ru": "Грецкие орехи", "en": "Walnuts" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 654, "protein": 15.2, "carbs": 13.7, "fat": 65, "fiber": 6.7, "color": "#C27A2C" },
+    { "id": "green-pepper", "name": { "az": "Yaşıl bibər", "ru": "Зелёный перец", "en": "Green pepper" }, "unit": "piece", "grams_per_unit": 120, "calories_per_100g": 20, "protein": 0.9, "carbs": 4.6, "fat": 0.2, "fiber": 1.7, "color": "#9DB33E" }
+  ],
+  "recipes": [
+    {
+      "id": "shah-plov",
+      "kitchen_id": "az",
+      "title": { "az": "Şah plov", "ru": "Шах-плов", "en": "Shah plov" },
+      "time_minutes": 75,
+      "difficulty": "medium",
+      "servings": 4,
+      "diets": ["halal"],
+      "plate_colors": ["#F4EBD3", "#F0A830", "#8A4B2A", "#D9481C", "#F7D58A"],
+      "ingredients": [
+        { "ingredient_id": "basmati-rice", "amount": 400 },
+        { "ingredient_id": "lamb-shoulder", "amount": 500 },
+        { "ingredient_id": "ghee", "amount": 80 },
+        { "ingredient_id": "dried-apricots", "amount": 100 },
+        { "ingredient_id": "chestnuts", "amount": 120 },
+        { "ingredient_id": "golden-raisins", "amount": 60 },
+        { "ingredient_id": "saffron", "amount": 0.5 },
+        { "ingredient_id": "thin-lavash", "amount": 2 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Düyünü yuyub isladın", "ru": "Промойте и замочите рис", "en": "Rinse and soak the rice" },
+          "text": {
+            "az": "Basmatini soyuq suda su şəffaf olana qədər yuyun, sonra bir çimdik zəfəranla duzlu suda isladın.",
+            "ru": "Промойте басмати в холодной воде, пока вода не станет прозрачной, затем замочите в подсоленной воде со щепоткой шафрана.",
+            "en": "Wash the basmati in cold water until it runs clear, then soak it in salted water with a pinch of saffron."
+          },
+          "timer_seconds": 1800,
+          "ingredient_ids": ["basmati-rice", "saffron"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qaynatma", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Yarıbişmiş qaynadın", "ru": "Отварите до полуготовности", "en": "Parboil until just tender" },
+          "text": {
+            "az": "Böyük qazanda duzlu suyu qaynadın. Düyünü üstü yumşalana, içi isə hələ bərk qalana qədər bişirin, sonra süzün.",
+            "ru": "Доведите до кипения большую кастрюлю подсоленной воды. Варите рис, пока снаружи он не станет мягким, а внутри останется упругим, затем откиньте.",
+            "en": "Bring a large pot of salted water to a boil. Cook the rice until the outside is soft and the centre still has bite, then drain."
+          },
+          "timer_seconds": 420,
+          "ingredient_ids": ["basmati-rice"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qazmaq", "ru": "Корочка", "en": "Crust" },
+          "title": { "az": "Lavaşdan qabıq qurun", "ru": "Выложите форму лавашом", "en": "Build the lavash shell" },
+          "text": {
+            "az": "Dərin qazanı əridilmiş yağla yağlayın və lavaşları kənardan sallanacaq şəkildə üst-üstə düzün.",
+            "ru": "Смажьте глубокую кастрюлю топлёным маслом и выложите её лавашом внахлёст, чтобы листы свисали через край.",
+            "en": "Brush a deep pot with ghee and line it with overlapping lavash so the sheets hang over the edge."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["thin-lavash", "ghee"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Əti qızardın", "ru": "Обжарьте баранину", "en": "Brown the lamb" },
+          "text": {
+            "az": "Quzu ətini əridilmiş yağda orta odda hər tərəfi qızarana qədər qızardın. Duz və istiot vurun.",
+            "ru": "Обжарьте баранину на топлёном масле на среднем огне до золотистого цвета со всех сторон. Посолите и поперчите.",
+            "en": "Fry the lamb in ghee over medium heat until golden on every side. Season with salt and pepper."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["lamb-shoulder", "ghee"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Laylar", "ru": "Слои", "en": "Layer" },
+          "title": { "az": "Doldurub tacı bağlayın", "ru": "Наполните и закройте корону", "en": "Fill and close the crown" },
+          "text": {
+            "az": "Qabığın içinə düyü, ət, qaysı, şabalıd və kişmişi lay-lay düzün. Lavaşı qapaq kimi üstə qatlayın.",
+            "ru": "Выложите слоями рис, баранину, курагу, каштаны и изюм внутрь лаваша. Заверните лаваш сверху, как крышку.",
+            "en": "Layer rice, lamb, apricots, chestnuts and raisins inside the shell. Fold the lavash over the top like a lid."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["dried-apricots", "chestnuts", "golden-raisins"]
+        },
+        {
+          "step_number": 6,
+          "tag": { "az": "Bişirmə", "ru": "Выпекание", "en": "Bake" },
+          "title": { "az": "Qabıq xırtıldayana qədər bişirin", "ru": "Запекайте до хрустящей корочки", "en": "Bake until the crust crackles" },
+          "text": {
+            "az": "180 °C-də lavaş tünd qızılı rəng alana qədər bişirin. Böyük boşqaba çevirin və tacı süfrədə kəsin.",
+            "ru": "Запекайте при 180 °C, пока лаваш не станет тёмно-золотым. Переверните на блюдо и разрежьте корону за столом.",
+            "en": "Bake at 180 °C until the lavash is deep gold. Turn it onto a platter and cut the crown at the table."
+          },
+          "timer_seconds": 2400,
+          "ingredient_ids": ["ghee"]
+        }
+      ]
+    },
+    {
+      "id": "qutab-greens",
+      "kitchen_id": "az",
+      "title": { "az": "Göy qutabı", "ru": "Кутабы с зеленью", "en": "Qutab with greens" },
+      "time_minutes": 40,
+      "difficulty": "medium",
+      "servings": 4,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#E4D3A8", "#5E8A22", "#C9D77A", "#F7D58A", "#FBFCF7"],
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 300 },
+        { "ingredient_id": "spinach", "amount": 200 },
+        { "ingredient_id": "spring-onion", "amount": 50 },
+        { "ingredient_id": "dill", "amount": 20 },
+        { "ingredient_id": "coriander", "amount": 20 },
+        { "ingredient_id": "butter", "amount": 40 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Xəmiri yoğurun", "ru": "Замесите тесто", "en": "Knead the dough" },
+          "text": {
+            "az": "Unu bir çimdik duz və ilıq su ilə yumşaq xəmir alınana qədər yoğurun. Üstünü örtüb dincəlməyə qoyun.",
+            "ru": "Замесите из муки, щепотки соли и тёплой воды мягкое тесто. Накройте и дайте ему отдохнуть.",
+            "en": "Knead the flour with a pinch of salt and warm water into a soft dough. Cover it and let it rest."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": ["flour"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Göyərtini doğrayın", "ru": "Нарежьте зелень", "en": "Chop the greens" },
+          "text": {
+            "az": "İspanağı, yaşıl soğanı, şüyüdü və keşnişi xırda doğrayın, duz vurub qarışdırın.",
+            "ru": "Мелко нарежьте шпинат, зелёный лук, укроп и кинзу, посолите и перемешайте.",
+            "en": "Finely chop the spinach, spring onion, dill and coriander, then salt and mix them."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["spinach", "spring-onion", "dill", "coriander"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Formalama", "ru": "Лепка", "en": "Shape" },
+          "title": { "az": "Qutabları bükün", "ru": "Слепите кутабы", "en": "Fill and fold" },
+          "text": {
+            "az": "Xəmiri səkkiz nazik dairə şəklində yayın. Yarısına göyərti qoyun, aypara kimi qatlayın və kənarlarını basın.",
+            "ru": "Раскатайте тесто в восемь тонких кругов. Выложите зелень на половину каждого, сложите полумесяцем и прижмите края.",
+            "en": "Roll the dough into eight thin circles. Put the greens on one half, fold into a half-moon and press the edges."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Quru tavada bişirin", "ru": "Обжарьте на сухой сковороде", "en": "Cook in a dry pan" },
+          "text": {
+            "az": "Qutabları quru tavada hər tərəfdən iki dəqiqə bişirin və isti ikən kərə yağı ilə yağlayın.",
+            "ru": "Обжарьте кутабы на сухой сковороде по две минуты с каждой стороны и смажьте сливочным маслом, пока они горячие.",
+            "en": "Cook the qutabs in a dry pan for two minutes on each side, then brush them with butter while hot."
+          },
+          "timer_seconds": 240,
+          "ingredient_ids": ["butter"]
+        }
+      ]
+    },
+    {
+      "id": "lamb-dolma",
+      "kitchen_id": "az",
+      "title": { "az": "Yarpaq dolması", "ru": "Долма в виноградных листьях", "en": "Lamb dolma" },
+      "time_minutes": 90,
+      "difficulty": "hard",
+      "servings": 4,
+      "diets": ["halal", "gluten_free"],
+      "plate_colors": ["#5E8A22", "#9DB33E", "#FBFCF7", "#8A4B2A", "#F4EBD3"],
+      "ingredients": [
+        { "ingredient_id": "grape-leaves", "amount": 200 },
+        { "ingredient_id": "minced-lamb", "amount": 500 },
+        { "ingredient_id": "basmati-rice", "amount": 80 },
+        { "ingredient_id": "onion", "amount": 1 },
+        { "ingredient_id": "coriander", "amount": 20 },
+        { "ingredient_id": "mint", "amount": 10 },
+        { "ingredient_id": "yogurt", "amount": 300 },
+        { "ingredient_id": "garlic", "amount": 2 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Yarpaqları hazırlayın", "ru": "Подготовьте листья", "en": "Prepare the leaves" },
+          "text": {
+            "az": "Üzüm yarpaqlarını beş dəqiqə qaynar suda saxlayın, sonra yuyun və saplarını kəsin.",
+            "ru": "Подержите виноградные листья пять минут в кипятке, затем промойте их и срежьте черешки.",
+            "en": "Leave the grape leaves in boiling water for five minutes, then rinse them and cut off the stems."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["grape-leaves"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "İçliyi qarışdırın", "ru": "Смешайте начинку", "en": "Mix the filling" },
+          "text": {
+            "az": "Qiyməni yuyulmuş düyü, xırda doğranmış soğan, keşniş, nanə, duz və istiotla qarışdırın.",
+            "ru": "Смешайте фарш с промытым рисом, мелко нарезанным луком, кинзой, мятой, солью и перцем.",
+            "en": "Mix the minced lamb with the rinsed rice, finely chopped onion, coriander, mint, salt and pepper."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["minced-lamb", "basmati-rice", "onion", "coriander", "mint"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Formalama", "ru": "Лепка", "en": "Shape" },
+          "title": { "az": "Dolmaları bükün", "ru": "Заверните долму", "en": "Roll the dolma" },
+          "text": {
+            "az": "Hər yarpağın ortasına bir qaşıq içlik qoyun, kənarlarını qatlayın və sıx bükün.",
+            "ru": "Положите ложку начинки в центр каждого листа, подверните края и плотно сверните.",
+            "en": "Put a spoonful of filling in the middle of each leaf, fold in the sides and roll it up tightly."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["grape-leaves"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Zəif od", "ru": "Томление", "en": "Simmer" },
+          "title": { "az": "Zəif odda bişirin", "ru": "Тушите на слабом огне", "en": "Simmer slowly" },
+          "text": {
+            "az": "Dolmaları qazana sıx düzün, üstünü boşqabla basın, su əlavə edin və zəif odda bişirin.",
+            "ru": "Плотно уложите долму в кастрюлю, прижмите тарелкой, залейте водой и тушите на слабом огне.",
+            "en": "Pack the dolma tightly in a pot, weigh them down with a plate, add water and simmer gently."
+          },
+          "timer_seconds": 3600,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Süfrə", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Sarımsaqlı qatıqla verin", "ru": "Подавайте с чесночным йогуртом", "en": "Serve with garlic yogurt" },
+          "text": {
+            "az": "Qatığı əzilmiş sarımsaqla qarışdırın və isti dolmanın yanında süfrəyə verin.",
+            "ru": "Смешайте йогурт с давленым чесноком и подавайте к горячей долме.",
+            "en": "Mix the yogurt with crushed garlic and serve it next to the hot dolma."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["yogurt", "garlic"]
+        }
+      ]
+    },
+    {
+      "id": "kuku-herbs",
+      "kitchen_id": "az",
+      "title": { "az": "Göy kükü", "ru": "Кюкю с зеленью", "en": "Kuku with herbs" },
+      "time_minutes": 30,
+      "difficulty": "easy",
+      "servings": 4,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#5E8A22", "#F7D58A", "#C9D77A", "#C27A2C", "#FBFCF7"],
+      "ingredients": [
+        { "ingredient_id": "eggs", "amount": 6 },
+        { "ingredient_id": "spinach", "amount": 100 },
+        { "ingredient_id": "spring-onion", "amount": 50 },
+        { "ingredient_id": "dill", "amount": 30 },
+        { "ingredient_id": "coriander", "amount": 40 },
+        { "ingredient_id": "walnuts", "amount": 30 },
+        { "ingredient_id": "butter", "amount": 30 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Göyərtini doğrayın", "ru": "Нарежьте зелень", "en": "Chop the greens" },
+          "text": {
+            "az": "İspanağı, yaşıl soğanı, şüyüdü və keşnişi xırda doğrayın, qozu əzin.",
+            "ru": "Мелко нарежьте шпинат, зелёный лук, укроп и кинзу, измельчите орехи.",
+            "en": "Finely chop the spinach, spring onion, dill and coriander, and crush the walnuts."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["spinach", "spring-onion", "dill", "coriander", "walnuts"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Yumurta ilə qarışdırın", "ru": "Смешайте с яйцами", "en": "Mix with the eggs" },
+          "text": {
+            "az": "Yumurtaları duzla çalın, göyərti və qozu əlavə edib yaxşıca qarışdırın.",
+            "ru": "Взбейте яйца с солью, добавьте зелень и орехи и хорошо перемешайте.",
+            "en": "Beat the eggs with salt, add the greens and walnuts and mix well."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["eggs"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Qapaq altında bişirin", "ru": "Готовьте под крышкой", "en": "Cook under a lid" },
+          "text": {
+            "az": "Kərə yağını tavada əridin, qarışığı tökün və qapaq altında zəif odda bişirin.",
+            "ru": "Растопите сливочное масло на сковороде, вылейте смесь и готовьте под крышкой на слабом огне.",
+            "en": "Melt the butter in a pan, pour in the mixture and cook it covered over low heat."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["butter"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Çevirmə", "ru": "Переворот", "en": "Flip" },
+          "title": { "az": "Çevirib bitirin", "ru": "Переверните и дожарьте", "en": "Flip and finish" },
+          "text": {
+            "az": "Kükünü boşqabın köməyi ilə çevirin və o biri tərəfini qızarana qədər bişirin.",
+            "ru": "Переверните кюкю с помощью тарелки и обжарьте другую сторону до румяности.",
+            "en": "Turn the kuku over using a plate and cook the other side until golden."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "lula-kebab",
+      "kitchen_id": "az",
+      "title": { "az": "Lülə kabab", "ru": "Люля-кебаб", "en": "Lula kebab plate" },
+      "time_minutes": 45,
+      "difficulty": "medium",
+      "servings": 4,
+      "diets": ["halal"],
+      "plate_colors": ["#8A4B2A", "#E2502A", "#E4D3A8", "#5E8A22", "#F7D58A"],
+      "ingredients": [
+        { "ingredient_id": "minced-lamb", "amount": 800 },
+        { "ingredient_id": "onion", "amount": 2 },
+        { "ingredient_id": "tomato", "amount": 4 },
+        { "ingredient_id": "thin-lavash", "amount": 4 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Qiyməni yoğurun", "ru": "Вымесите фарш", "en": "Knead the mince" },
+          "text": {
+            "az": "Soğanı sürtgəcdən keçirib suyunu sıxın. Qiyməni soğan, duz və istiotla yoğurun və soyuducuda saxlayın.",
+            "ru": "Натрите лук и отожмите сок. Вымесите фарш с луком, солью и перцем и уберите в холодильник.",
+            "en": "Grate the onion and squeeze out the juice. Knead the lamb with the onion, salt and pepper, then chill it."
+          },
+          "timer_seconds": 1800,
+          "ingredient_ids": ["minced-lamb", "onion"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Formalama", "ru": "Лепка", "en": "Shape" },
+          "title": { "az": "Şişlərə taxın", "ru": "Наденьте на шампуры", "en": "Shape on skewers" },
+          "text": {
+            "az": "Yaş əllə qiyməni şişlərin üzərində uzun lülələr şəklində sıxın.",
+            "ru": "Влажными руками сформируйте фарш на шампурах в виде длинных колбасок.",
+            "en": "With wet hands, press the mince around the skewers into long sausages."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Manqal", "ru": "Гриль", "en": "Grill" },
+          "title": { "az": "Manqalda bişirin", "ru": "Жарьте на гриле", "en": "Grill the kebabs" },
+          "text": {
+            "az": "Kababları və pomidorları çevirə-çevirə hər tərəfi qızarana qədər bişirin.",
+            "ru": "Жарьте кебабы и помидоры, переворачивая, пока они не подрумянятся со всех сторон.",
+            "en": "Grill the kebabs and tomatoes, turning them, until browned on every side."
+          },
+          "timer_seconds": 600,
+          "ingredient_ids": ["tomato"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Süfrə", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Lavaşla verin", "ru": "Подавайте с лавашом", "en": "Serve on lavash" },
+          "text": {
+            "az": "Kababları lavaşın üstünə qoyun və bişmiş pomidorla birlikdə süfrəyə verin.",
+            "ru": "Выложите кебабы на лаваш и подавайте с печёными помидорами.",
+            "en": "Lay the kebabs on lavash and serve them with the grilled tomatoes."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["thin-lavash"]
+        }
+      ]
+    },
+    {
+      "id": "pesto-gnocchi",
+      "kitchen_id": "it",
+      "title": { "az": "Pesto ilə nyokki", "ru": "Ньокки с песто", "en": "Basil pesto gnocchi" },
+      "time_minutes": 25,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": [],
+      "plate_colors": ["#F4EBD3", "#5E8A22", "#C9D77A", "#E2502A", "#FBFCF7"],
+      "ingredients": [
+        { "ingredient_id": "potato-gnocchi", "amount": 500 },
+        { "ingredient_id": "basil", "amount": 40 },
+        { "ingredient_id": "pine-nuts", "amount": 30 },
+        { "ingredient_id": "parmesan", "amount": 40 },
+        { "ingredient_id": "olive-oil", "amount": 60 },
+        { "ingredient_id": "garlic", "amount": 1 },
+        { "ingredient_id": "cherry-tomatoes", "amount": 150 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Püre", "ru": "Пюре", "en": "Blend" },
+          "title": { "az": "Pesto hazırlayın", "ru": "Приготовьте песто", "en": "Make the pesto" },
+          "text": {
+            "az": "Reyhanı, şam qozunu, parmezanı, sarımsağı və zeytun yağını blenderdə hamar sous alınana qədər çəkin.",
+            "ru": "Измельчите в блендере базилик, кедровые орехи, пармезан, чеснок и оливковое масло до гладкого соуса.",
+            "en": "Blend the basil, pine nuts, parmesan, garlic and olive oil into a smooth sauce."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["basil", "pine-nuts", "parmesan", "garlic", "olive-oil"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qaynatma", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Nyokkini qaynadın", "ru": "Отварите ньокки", "en": "Boil the gnocchi" },
+          "text": {
+            "az": "Nyokkini duzlu qaynar suya atın, üzə çıxana qədər bişirin və süzün.",
+            "ru": "Опустите ньокки в кипящую подсоленную воду, варите, пока не всплывут, и откиньте.",
+            "en": "Drop the gnocchi into salted boiling water, cook until they float, then drain."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["potato-gnocchi"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Pesto və pomidorla qarışdırın", "ru": "Смешайте с песто и помидорами", "en": "Toss with pesto and tomatoes" },
+          "text": {
+            "az": "Nyokkini pesto ilə qarışdırın, yarıya bölünmüş çeri pomidorları əlavə edin və dərhal süfrəyə verin.",
+            "ru": "Перемешайте ньокки с песто, добавьте разрезанные пополам черри и сразу подавайте.",
+            "en": "Toss the gnocchi with the pesto, add the halved cherry tomatoes and serve at once."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["cherry-tomatoes"]
+        }
+      ]
+    },
+    {
+      "id": "salmon-poke-bowl",
+      "kitchen_id": "jp",
+      "title": { "az": "Qızılbalıqlı poke", "ru": "Поке с лососем", "en": "Salmon poke bowl" },
+      "time_minutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": ["halal"],
+      "plate_colors": ["#FBFCF7", "#F27A52", "#9DB33E", "#18200C", "#F0A830"],
+      "ingredients": [
+        { "ingredient_id": "sushi-rice", "amount": 150 },
+        { "ingredient_id": "salmon", "amount": 250 },
+        { "ingredient_id": "edamame", "amount": 100 },
+        { "ingredient_id": "avocado", "amount": 1 },
+        { "ingredient_id": "soy-sauce", "amount": 2 },
+        { "ingredient_id": "sesame-seeds", "amount": 10 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qaynatma", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Düyünü bişirin", "ru": "Сварите рис", "en": "Cook the rice" },
+          "text": {
+            "az": "Suşi düyüsünü yuyun və qapaq altında zəif odda bişirin.",
+            "ru": "Промойте рис для суши и варите под крышкой на слабом огне.",
+            "en": "Rinse the sushi rice and cook it covered over low heat."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["sushi-rice"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Marinad", "ru": "Маринад", "en": "Marinate" },
+          "title": { "az": "Qızılbalığı marinad edin", "ru": "Замаринуйте лосося", "en": "Marinate the salmon" },
+          "text": {
+            "az": "Qızılbalığı kub şəklində doğrayın, soya sousu ilə qarışdırın və on dəqiqə saxlayın.",
+            "ru": "Нарежьте лосося кубиками, смешайте с соевым соусом и оставьте на десять минут.",
+            "en": "Cut the salmon into cubes, toss with the soy sauce and leave for ten minutes."
+          },
+          "timer_seconds": 600,
+          "ingredient_ids": ["salmon", "soy-sauce"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qaynatma", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Edamameni qaynadın", "ru": "Отварите эдамаме", "en": "Boil the edamame" },
+          "text": {
+            "az": "Edamameni duzlu qaynar suda bişirin və süzün.",
+            "ru": "Отварите эдамаме в кипящей подсоленной воде и откиньте.",
+            "en": "Cook the edamame in salted boiling water and drain."
+          },
+          "timer_seconds": 240,
+          "ingredient_ids": ["edamame"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Yığma", "ru": "Сборка", "en": "Assemble" },
+          "title": { "az": "Kasanı yığın", "ru": "Соберите боул", "en": "Build the bowl" },
+          "text": {
+            "az": "Düyünü kasalara qoyun, üstünə qızılbalıq, edamame və dilimlənmiş avokado düzün. Küncüt səpin.",
+            "ru": "Выложите рис в миски, сверху — лосось, эдамаме и ломтики авокадо. Посыпьте кунжутом.",
+            "en": "Spoon the rice into bowls and top with the salmon, edamame and sliced avocado. Sprinkle with sesame."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["avocado", "sesame-seeds"]
+        }
+      ]
+    },
+    {
+      "id": "black-bean-bowl",
+      "kitchen_id": "mx",
+      "title": { "az": "Qara lobyalı kasa", "ru": "Боул с чёрной фасолью", "en": "Black bean bowl" },
+      "time_minutes": 30,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#F7D58A", "#2B2A22", "#E2502A", "#5E8A22", "#C9D77A"],
+      "ingredients": [
+        { "ingredient_id": "black-beans", "amount": 400 },
+        { "ingredient_id": "basmati-rice", "amount": 120 },
+        { "ingredient_id": "sweet-corn", "amount": 150 },
+        { "ingredient_id": "tomato", "amount": 2 },
+        { "ingredient_id": "onion", "amount": 0.5 },
+        { "ingredient_id": "coriander", "amount": 15 },
+        { "ingredient_id": "lime", "amount": 1 },
+        { "ingredient_id": "avocado", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qaynatma", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Düyünü bişirin", "ru": "Сварите рис", "en": "Cook the rice" },
+          "text": {
+            "az": "Düyünü yuyun və qapaq altında zəif odda yumşalana qədər bişirin.",
+            "ru": "Промойте рис и варите под крышкой на слабом огне до мягкости.",
+            "en": "Rinse the rice and cook it covered over low heat until tender."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["basmati-rice"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qızdırma", "ru": "Разогрев", "en": "Warm" },
+          "title": { "az": "Lobya və qarğıdalını qızdırın", "ru": "Прогрейте фасоль и кукурузу", "en": "Warm the beans and corn" },
+          "text": {
+            "az": "Süzülmüş lobyanı və qarğıdalını tavada bir çimdik duzla qızdırın.",
+            "ru": "Прогрейте на сковороде откинутую фасоль и кукурузу со щепоткой соли.",
+            "en": "Warm the drained beans and the corn in a pan with a pinch of salt."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["black-beans", "sweet-corn"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Salsa hazırlayın", "ru": "Приготовьте сальсу", "en": "Make the salsa" },
+          "text": {
+            "az": "Pomidoru, soğanı və keşnişi xırda doğrayın, laym suyu və duzla qarışdırın.",
+            "ru": "Мелко нарежьте помидоры, лук и кинзу, смешайте с соком лайма и солью.",
+            "en": "Finely chop the tomatoes, onion and coriander, then mix with lime juice and salt."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["tomato", "onion", "coriander", "lime"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Yığma", "ru": "Сборка", "en": "Assemble" },
+          "title": { "az": "Kasanı yığın", "ru": "Соберите боул", "en": "Build the bowl" },
+          "text": {
+            "az": "Düyünü kasalara qoyun, üstünə lobya, qarğıdalı, salsa və dilimlənmiş avokado düzün.",
+            "ru": "Разложите рис по мискам, сверху — фасоль, кукуруза, сальса и ломтики авокадо.",
+            "en": "Spoon the rice into bowls and top with the beans, corn, salsa and sliced avocado."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["avocado"]
+        }
+      ]
+    },
+    {
+      "id": "red-lentil-soup",
+      "kitchen_id": "tr",
+      "title": { "az": "Mərci şorbası", "ru": "Суп из красной чечевицы", "en": "Red lentil soup" },
+      "time_minutes": 35,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#E2502A", "#D9771E", "#F29A38", "#5E8A22", "#FBFCF7"],
+      "ingredients": [
+        { "ingredient_id": "red-lentils", "amount": 200 },
+        { "ingredient_id": "onion", "amount": 1 },
+        { "ingredient_id": "tomato-paste", "amount": 1 },
+        { "ingredient_id": "carrot", "amount": 1 },
+        { "ingredient_id": "butter", "amount": 20 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Soğan və kökü qızardın", "ru": "Обжарьте лук и морковь", "en": "Soften the onion and carrot" },
+          "text": {
+            "az": "Soğanı və kökü doğrayın, kərə yağında yumşalana qədər qızardın.",
+            "ru": "Нарежьте лук и морковь и обжарьте на сливочном масле до мягкости.",
+            "en": "Chop the onion and carrot and cook them in butter until soft."
+          },
+          "timer_seconds": 360,
+          "ingredient_ids": ["onion", "carrot", "butter"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Tomat pastasını əlavə edin", "ru": "Добавьте томатную пасту", "en": "Stir in the tomato paste" },
+          "text": {
+            "az": "Tomat pastasını əlavə edin və qarışdıraraq iki dəqiqə qızardın.",
+            "ru": "Добавьте томатную пасту и обжаривайте, помешивая, две минуты.",
+            "en": "Add the tomato paste and fry for two minutes, stirring."
+          },
+          "timer_seconds": 120,
+          "ingredient_ids": ["tomato-paste"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Zəif od", "ru": "Томление", "en": "Simmer" },
+          "title": { "az": "Mərcini bişirin", "ru": "Сварите чечевицу", "en": "Simmer the lentils" },
+          "text": {
+            "az": "Yuyulmuş mərcini və bir litr suyu əlavə edin. Mərci tam yumşalana qədər zəif odda bişirin.",
+            "ru": "Добавьте промытую чечевицу и литр воды. Варите на слабом огне, пока чечевица полностью не разварится.",
+            "en": "Add the rinsed lentils and a litre of water. Simmer until the lentils fall apart."
+          },
+          "timer_seconds": 1500,
+          "ingredient_ids": ["red-lentils"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Püre", "ru": "Пюре", "en": "Blend" },
+          "title": { "az": "Şorbanı əzin", "ru": "Пробейте суп блендером", "en": "Blend until smooth" },
+          "text": {
+            "az": "Şorbanı blenderlə hamar olana qədər əzin, duz vurun və isti verin.",
+            "ru": "Пробейте суп блендером до однородности, посолите и подавайте горячим.",
+            "en": "Blend the soup until smooth, season with salt and serve hot."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "menemen",
+      "kitchen_id": "tr",
+      "title": { "az": "Menemen", "ru": "Менемен", "en": "Menemen" },
+      "time_minutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#E2502A", "#F7D58A", "#9DB33E", "#F29A38", "#FBFCF7"],
+      "ingredients": [
+        { "ingredient_id": "eggs", "amount": 4 },
+        { "ingredient_id": "tomato", "amount": 3 },
+        { "ingredient_id": "green-pepper", "amount": 2 },
+        { "ingredient_id": "olive-oil", "amount": 20 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Bibəri yumşaldın", "ru": "Обжарьте перец", "en": "Soften the pepper" },
+          "text": {
+            "az": "Bibəri doğrayın və zeytun yağında yumşalana qədər qızardın.",
+            "ru": "Нарежьте перец и обжарьте на оливковом масле до мягкости.",
+            "en": "Chop the pepper and cook it in olive oil until soft."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["green-pepper", "olive-oil"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Zəif od", "ru": "Томление", "en": "Simmer" },
+          "title": { "az": "Pomidoru əlavə edin", "ru": "Добавьте помидоры", "en": "Add the tomatoes" },
+          "text": {
+            "az": "Doğranmış pomidoru əlavə edin və suyu bir az qatılaşana qədər bişirin.",
+            "ru": "Добавьте нарезанные помидоры и тушите, пока сок немного не загустеет.",
+            "en": "Add the chopped tomatoes and cook until their juice thickens a little."
+          },
+          "timer_seconds": 480,
+          "ingredient_ids": ["tomato"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Yumurtaları əlavə edin", "ru": "Добавьте яйца", "en": "Stir in the eggs" },
+          "text": {
+            "az": "Yumurtaları sındırın və yavaş-yavaş qarışdıraraq yumşaq bişirin. Duz vurun və dərhal verin.",
+            "ru": "Вбейте яйца и, медленно помешивая, доведите до мягкой готовности. Посолите и сразу подавайте.",
+            "en": "Crack in the eggs and stir slowly until softly set. Salt and serve at once."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["eggs"]
+        }
+      ]
+    }
+  ]
+}

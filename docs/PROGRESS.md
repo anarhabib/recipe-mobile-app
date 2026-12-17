@@ -5,9 +5,10 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.7 Seed data (not started)
-- **Next step:** read `docs/ROADMAP.md` (data model) and `design/screens/Recipe.dc.html` and `Cook.dc.html` (Shah plov's 8 ingredients and 6 steps), then plan the shape of `assets/seed/recipes.json`.
-- **Done before this:** 2.1 to 2.5 (merged into `main`), and 2.6 Router and bottom nav on `feat/router-nav` (not committed yet).
+- **Current task:** 2.8 Recipe data layer (not started)
+- **Next step:** read `assets/seed/README.md` (the JSON shape), then plan the entities (`Kitchen`, `Recipe`, `Ingredient`, `RecipeStep`, `Nutrition`), `LocalizedText`, the DTOs, `Result<T>` and `FakeRecipeRepository`.
+- **Done before this:** 2.1 to 2.6 (merged into `main`), and 2.7 Seed data on `feat/seed-data` (not committed yet).
+- **Seed data:** `assets/seed/recipes.json`, listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
 - **`lib/` today:** `main.dart`, `bootstrap.dart`, `app/app.dart` (`MaterialApp.router`), `app/router/` (`routes.dart`, `app_router.dart`, `shell_scaffold.dart`), `core/theme/`, `core/motion/`, `core/l10n/`, and one placeholder screen per tab: `features/recipes/presentation/screens/discover_screen.dart`, `features/nutrition/…/diary_screen.dart`, `features/basket/…/basket_screen.dart` and `features/profile/…/profile_screen.dart`. Each one shows only its title.
 
 ## Environment
@@ -82,6 +83,15 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings | No icon package or custom painting for 4 icons |
 | 2026-12-18 | Nav colors come from theme roles: `inverseSurface` (pill), `onInverseSurface` (icons), `primaryContainer` / `onPrimaryContainer` (open tab) | They are ink, surface, oliveLight and ink today, and dark mode can change them in one place |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
+| 2026-12-18 | The seed file copies the Supabase tables in snake_case, with each recipe's ingredients and steps nested inside it | One set of DTOs can read the seed now and Supabase in Phase 4 |
+| 2026-12-18 | Units (`g`, `piece`, `sheet`, `tbsp`, `clove`), difficulty and diets are stored as codes, and their labels go in the ARB files with the screen that shows them. ARCHITECTURE §12 is updated | Russian units need plurals (лист / листа / листов), which a `{az, ru, en}` map can't hold |
+| 2026-12-18 | Ingredients store real nutrition per 100 g, plus `grams_per_unit` for counted units and `fiber` for the Diary ring | Never fake numbers in a nutrition app. Calculated per serving, Shah plov is about 1,090 kcal (design: 640), pesto gnocchi 840 (560), poke 750 (510), black bean bowl 710 (590), lentil soup 470 (380). The design's figures are illustrative |
+| 2026-12-18 | Fields the screens need were added to the data model: step `tag` and `ingredient_ids`, ingredient `color`, recipe `plate_colors` and `diets` | So screen tasks don't reopen the seed file. The ROADMAP data model table lists them |
+| 2026-12-18 | Kitchens have `name` (cuisine: Azərbaycan / Азербайджанская / Azerbaijani) and `short_name` (selector label: Azərbaycan / Азербайджан / Azeri) | The selector slot is about 72 px at 12 px text, too narrow for Азербайджанская. Task 2.10 must test the fit in all three languages. Its heading "Tonight from Azerbaijan" can't be built from data in az or ru (Azərbaycandan, из Азербайджана need grammatical cases), so word it without declining the name |
+| 2026-12-18 | Pesto gnocchi has no diet tags | Real parmesan uses animal rennet, so it is neither vegetarian nor halal |
+| 2026-12-18 | Colors in the seed are `#RRGGBB` strings, not `AppFoodColors` names | Plates and dots are drawn from data, and Supabase recipes will bring their own colors. The no-hard-coded-colors rule is about widgets |
+| 2026-12-18 | 10 recipes: the 5 on Discover, 4 Azerbaijani dishes named in the Diary (qutab, dolma, kuku, lula kebab) and menemen | Later screens point at real ids. Diary snacks (yogurt and honey, pomegranate and nuts) are not recipes yet |
+| 2026-12-18 | Shah plov keeps 75 min although its step timers add up to 100 min. The same is true for the poke bowl | Both numbers are from the design; soaking and parallel steps explain it. No test requires the steps to fit in the total |
 
 ## If something looks broken
 
@@ -91,6 +101,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.7 done on `feat/seed-data`: `assets/seed/recipes.json` (5 kitchens, 10 recipes, 42 ingredients, all texts in az/ru/en), its README, and 11 tests in `test/assets/seed/`. Units are codes, nutrition is real (see Decisions). ROADMAP data model and ARCHITECTURE §12 updated. Analyze and all 31 tests pass. Anar still has to check the Azerbaijani recipe texts.
 - **2026-12-18:** Task 2.6 done on `feat/router-nav`: `AppRoute` enum, GoRouter provider with `StatefulShellRoute.indexedStack`, the floating pill nav, 4 placeholder tab screens and the nav labels in three languages (Anar still has to check the Azerbaijani: Kəşf, Gündəlik, Səbət, Profil). `_StartPlaceholder` is gone. Analyze and all 20 tests pass, including tap target size and a 390 px fit test in all three languages. Checked on the emulator.
 - **2026-12-18:** Task 2.5 done on `feat/app-start`: `main.dart`, `bootstrap.dart` (logging, error handlers, font licenses), `app/app.dart`, the three ARB files and `appLocaleProvider`. The counter demo is gone. Analyze and all 14 tests pass. On the emulator, the app opens with the Azerbaijani tagline in Onest. Anar still has to check the Azerbaijani text.
 - **2026-12-18:** Task 2.4 done on `feat/motion-tokens`: `AppCurves`, `AppDurations` and `ReducedMotion`, with tests. Analyze and all tests pass. Nothing changes on screen yet.

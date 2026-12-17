@@ -187,7 +187,8 @@ The app is in Azerbaijani (main), Russian and English.
 
 - **First open:** always Azerbaijani, whatever language the phone uses. The AZ / RU / EN switch on Welcome and the setting in Profile change it, and the choice is saved in Hive.
 - **Interface text** lives in `l10n/app_az.arb`, `app_ru.arb` and `app_en.arb`. `app_az.arb` is the *template*, the file the other two are checked against. A text missing in Russian or English falls back to Azerbaijani.
-- **Recipe text** (names, titles, steps, units) is data, not interface. It is stored as `LocalizedText`, a plain Dart class where `az` is required and `ru` and `en` fall back to it. In JSON it is `{"az": "…", "ru": "…", "en": "…"}`, and in Supabase it is a `jsonb` column with the same shape.
+- **Recipe text** (names, titles, step tags and texts) is data, not interface. It is stored as `LocalizedText`, a plain Dart class where `az` is required and `ru` and `en` fall back to it. In JSON it is `{"az": "…", "ru": "…", "en": "…"}`, and in Supabase it is a `jsonb` column with the same shape.
+- **Units, difficulty and diets** are stored as fixed codes (`sheet`, `medium`, `halal`), not as text. Their labels live in the ARB files, because units need plurals: Russian says 1 лист, 2 листа, 5 листов, which a `{az, ru, en}` map can't hold.
 - **Numbers, dates and plurals** always go through `intl` with the current language. 1240 is `1.240` in Azerbaijani, `1 240` in Russian and `1,240` in English. Russian plurals need `one`, `few`, `many` and `other`.
 - **Letters:** Dart's `toUpperCase`, `toLowerCase` and `sort` don't know Azerbaijani. `I` becomes `i` instead of `ı`, and Ç, Ə, İ and Ş sort after Z. Never use them on text a user reads or searches; use the helpers in `lib/core/l10n/`.
 - **Layout:** Azerbaijani and Russian texts are often longer than the English ones in `design/screens/`, so text boxes never have a fixed width.

@@ -75,6 +75,8 @@ flutter:
   assets:
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/Onest-OFL.txt
+    # Fake recipes until Supabase arrives in Phase 4. See assets/seed/README.md.
+    - assets/seed/recipes.json
 
   # One file per family holds every weight, from thin to black.
   fonts:
