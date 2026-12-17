@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
   "appTitle": "Mise",
-  "welcomeTagline": "Every kitchen, one plate at a time."
+  "welcomeTagline": "Every kitchen, one plate at a time.",
+  "navDiscover": "Discover",
+  "navDiary": "Diary",
+  "navBasket": "Basket",
+  "navProfile": "Profile"
 }

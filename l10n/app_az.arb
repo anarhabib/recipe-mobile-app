@@ -7,5 +7,21 @@
   "welcomeTagline": "Hər mətbəx, hər dəfə bir boşqab.",
   "@welcomeTagline": {
     "description": "Big headline on the Welcome screen."
+  },
+  "navDiscover": "Kəşf",
+  "@navDiscover": {
+    "description": "Bottom nav tab and the title of the Discover tab (recipes by kitchen)."
+  },
+  "navDiary": "Gündəlik",
+  "@navDiary": {
+    "description": "Bottom nav tab and the title of the nutrition diary tab."
+  },
+  "navBasket": "Səbət",
+  "@navBasket": {
+    "description": "Bottom nav tab and the title of the shopping basket tab."
+  },
+  "navProfile": "Profil",
+  "@navProfile": {
+    "description": "Bottom nav tab and the title of the Profile tab."
   }
 }

@@ -2,7 +2,7 @@
 
 Moving between screens, with `go_router`.
 
-- `routes.dart`: every route name and path, as constants.
+- `routes.dart`: the `AppRoute` enum, one value per screen with its path.
 - `app_router.dart`: which screen each path opens.
 - `shell_scaffold.dart`: the floating bottom nav around the 4 tabs.
 

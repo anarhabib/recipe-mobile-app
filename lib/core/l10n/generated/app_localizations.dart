@@ -108,6 +108,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hər mətbəx, hər dəfə bir boşqab.'**
   String get welcomeTagline;
+
+  /// Bottom nav tab and the title of the Discover tab (recipes by kitchen).
+  ///
+  /// In az, this message translates to:
+  /// **'Kəşf'**
+  String get navDiscover;
+
+  /// Bottom nav tab and the title of the nutrition diary tab.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik'**
+  String get navDiary;
+
+  /// Bottom nav tab and the title of the shopping basket tab.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət'**
+  String get navBasket;
+
+  /// Bottom nav tab and the title of the Profile tab.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate

@@ -14,4 +14,16 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get welcomeTagline => 'Hər mətbəx, hər dəfə bir boşqab.';
+
+  @override
+  String get navDiscover => 'Kəşf';
+
+  @override
+  String get navDiary => 'Gündəlik';
+
+  @override
+  String get navBasket => 'Səbət';
+
+  @override
+  String get navProfile => 'Profil';
 }

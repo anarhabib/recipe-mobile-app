@@ -14,4 +14,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get welcomeTagline => 'Каждая кухня — по одной тарелке.';
+
+  @override
+  String get navDiscover => 'Обзор';
+
+  @override
+  String get navDiary => 'Дневник';
+
+  @override
+  String get navBasket => 'Корзина';
+
+  @override
+  String get navProfile => 'Профиль';
 }
