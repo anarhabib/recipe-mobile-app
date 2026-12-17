@@ -1,0 +1,141 @@
+# Mise: product roadmap (Flutter)
+
+A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), updated to match the finished design. Where they differ, `docs/DESIGN.md` wins for anything visual, and `docs/ARCHITECTURE.md` wins for code structure.
+
+## Overview
+
+A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from a grocery market such as Bravo or Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
+
+- **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
+- **Goal 1:** browse and search recipes by kitchen (Azerbaijani, Turkish, Italian, Japanese, Mexican and more).
+- **Goal 2:** organize food and nutrition: calories, protein, carbs and fat per recipe, logged into a daily diary and a weekly plan.
+- **Goal 3 (most important, built last):** turn a recipe into a basket and order the ingredients from a market. This waits for a market partner or a public ordering API.
+
+## Core features
+
+| Feature | What the user can do | Release |
+|---|---|---|
+| Recipe browsing | See recipes grouped by kitchen, with photo, time and difficulty | MVP |
+| Search and filters | Search by name or ingredient; filter by kitchen, calories and diet (vegetarian, halal, gluten-free) | MVP |
+| Recipe detail | Ingredients with amounts, a servings stepper that rescales amounts, and the ingredients you already have marked | MVP |
+| How to make (cooking mode) | One step per screen with large text, swipe or tap to the next step, a timer per step, the screen kept on while cooking | MVP |
+| Nutrition per recipe | Calories, protein, carbs and fat per serving | MVP |
+| Nutrition diary | Log meals and see daily rings against a goal | MVP |
+| Favorites | Save recipes; works offline | MVP |
+| My pantry | Add ingredients you have at home; they are left out of what to buy | MVP |
+| Basket (shopping list) | Add a recipe's missing ingredients, grouped by recipe, and tick them off | MVP (design ready) |
+| Account | Sign up and log in so data syncs across phones | v1.1 |
+| Meal planner | Put recipes on days of the week; see daily totals against a goal | v1.1 |
+| Nutrition goals | Set daily calorie and macro targets | v1.1 |
+| Step videos | Short clips for hard steps in cooking mode | v1.2 |
+| Merged shopping list | Combine planned meals into one list, minus the pantry | v1.2 |
+| Ingredient ordering | Send the basket (without pantry items) to a market and pay | v2.0, after a partner deal |
+
+The basket is the bridge to ordering. Once it exists, ordering is just "send this basket to a market", so nothing has to be rebuilt.
+
+## Screens (final, from the design)
+
+The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **Basket** and **Profile**. Search lives inside Discover. The planner becomes part of Diary in v1.1.
+
+1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen; later, diet and calorie goal questions.
+2. **Discover** (`Home.dc.html`): greeting, search, kitchen selector, tonight's recipe card, today's kcal.
+3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
+4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
+5. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals.
+6. **Basket** (`Basket.dc.html`): grouped shopping list and market choice ("coming soon").
+7. **Profile** (not designed yet): favorites, My pantry, goals, language, settings.
+
+## Data model (Supabase tables)
+
+| Table | Main fields |
+|---|---|
+| kitchens | id, name, image |
+| recipes | id, kitchen_id, title, image, time_minutes, difficulty, servings |
+| recipe_steps | recipe_id, step_number, title, text, image, video_url (later), timer_seconds (optional) |
+| ingredients | id, name, unit, calories_per_100g, protein, carbs, fat |
+| recipe_ingredients | recipe_id, ingredient_id, amount |
+| users | id, name, daily_calorie_goal, diet |
+| favorites | user_id, recipe_id |
+| pantry_items | user_id, ingredient_id, amount (optional), added_at |
+| meal_logs | user_id, date, meal (breakfast, lunch, dinner, snack), recipe_id, servings |
+| meal_plans | user_id, date, meal, recipe_id, servings |
+| basket_items | user_id, ingredient_id, recipe_id, amount, checked |
+
+A recipe's nutrition is calculated from its ingredients, so one table of ingredient nutrition feeds every recipe. The same ingredient list later maps to market products.
+
+## Roadmap, step by step
+
+There are 8 phases, about 19 weeks at roughly 10 hours a week. Each phase ends with something that runs on your phone and a list of Flutter skills you now know. Week counts are estimates.
+
+### Phase 0: Setup and Dart basics (weeks 1–2)
+- [ ] Install the Flutter SDK, Android Studio (for the emulator), and VS Code with the Flutter and Dart extensions. Run `flutter doctor` until every check passes.
+- [ ] `flutter create --org com.mise --platforms android,ios recipe_app`, then run it on the emulator.
+- [ ] Copy this package into the project (`CLAUDE.md`, `docs/`, `design/`).
+- [ ] Create a GitHub repo and make the first commit.
+
+You learn: Dart variables, types, functions, classes, lists and maps, null safety, `async`/`await`; the project layout (`lib/`, `pubspec.yaml`); hot reload.
+
+### Phase 1: Design ✅ done
+The design is finished as an interactive canvas: https://claude.ai/artifact/3fxSCf2mJEFb5w4gNyqUtM. See `docs/DESIGN.md`.
+
+You learn: how the design's cards, chips, pills and nav map to Flutter widgets.
+
+### Phase 2: Foundation and static UI with fake data (weeks 3–6)
+- [ ] Set up the architecture skeleton, lints, theme tokens, motion tokens and the router with the bottom nav shell.
+- [ ] Build the shared widgets (`Pressable`, `SlidingPillSelector`, `ProgressRing`, `BlurSwap`, `DrawCheck`).
+- [ ] Build each screen with seed data from `assets/seed/recipes.json`: Welcome, Discover, Recipe detail, How to make, Diary and Basket.
+- [ ] Add the entrance animations from DESIGN.md as each screen is built.
+
+You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations.
+
+### Phase 3: Navigation, state, favorites, pantry and cooking logic (weeks 7–9)
+- [ ] Riverpod controllers for every screen. Screens become interactive: the servings stepper, ingredient ticks, kitchen switching.
+- [ ] Search and filters on the seed data.
+- [ ] Cooking mode: real step timers (`Timer.periodic`) and the screen kept on (`wakelock_plus`).
+- [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
+- [ ] Add to basket with the fly-to-basket animation and badge. Log meal writes to the diary.
+- [ ] Set up GitHub Actions to run analyze and test.
+
+You learn: go_router, Riverpod (providers, notifiers, `AsyncValue`), Dart `Timer`, local storage, and separating UI from logic.
+
+### Phase 4: Real backend and accounts (weeks 10–12)
+- [ ] Create a Supabase project and tables from the data model, with RLS policies.
+- [ ] Load about 50 real recipes across 5 kitchens, with steps and ingredients.
+- [ ] Swap `Fake…Repository` for `Supabase…Repository`.
+- [ ] Add sign up and login (email, then Google), and sync favorites, pantry, basket and diary.
+
+You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
+
+### Phase 5: Nutrition, goals and meal planner (weeks 13–15)
+- [ ] Calculate nutrition per serving from ingredients; the servings stepper rescales it.
+- [ ] Add daily goals and diary rings with real data, plus a weekly planner inside Diary.
+- [ ] Add rolling numbers and ring animations on real values.
+
+You learn: calculations in Dart, dates, forms and validation, and charts.
+
+### Phase 6: Polish and beta (weeks 16–19)
+- [ ] Empty states, dark mode, and Azerbaijani and English.
+- [ ] Merged shopping list from planned meals, minus the pantry.
+- [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
+- [ ] Unit tests for all domain logic, widget tests for every screen, and one integration test.
+- [ ] Beta release through Google Play internal testing and TestFlight.
+
+You learn: localization, performance profiling, testing, and signing release builds.
+
+### Phase 7: Ingredient ordering (after a market deal)
+- [ ] Approach Wolt and Bravo with the beta and its user numbers, and ask about partner or affiliate APIs.
+- [ ] Map our ingredients to market products and prices.
+- [ ] Turn the "Order" button live: basket → cart (without pantry items) → checkout in the market's app or through their API, via a Supabase Edge Function.
+- [ ] Before any deal exists, share the basket as text to the market app, so users get value early.
+
+You learn: calling third-party APIs through a server, deep links, and handling payments safely.
+
+## Optional Claude Code skills
+
+| Skill | Use | When |
+|---|---|---|
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design rules, palettes, font pairings; lists Flutter among its stacks | Phase 2 UI |
+| [Design Motion Principles](https://github.com/kylezantos/design-motion-principles) | Motion timing and restraint, plus an audit mode. Its code is React/CSS, so translate it to Flutter | Phase 6 polish |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Polished websites | After the beta, for a landing page |
+
+Install each one with the command in its README.

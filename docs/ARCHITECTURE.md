@@ -1,0 +1,178 @@
+# Mise: app architecture
+
+This is the structure for the Flutter app. It is built to grow from a learning project into a production app without being rewritten. Claude Code must follow it. If something here needs to change, Claude Code should propose the change and explain why before doing it.
+
+## 1. Principles
+
+1. **Feature-first.** Code is grouped by what the user does (recipes, cooking, nutrition, basket), not by file type. Each feature can be understood, tested and deleted on its own.
+2. **Three layers per feature.** `presentation` shows things, `domain` decides things, and `data` fetches and stores things. Dependencies point inward only: presentation → domain ← data. The domain layer never imports Flutter UI, Supabase or Hive.
+3. **One source of truth for design.** Colors, text styles, spacing, radii, durations and curves live in `lib/core/theme/` and `lib/core/motion/`. A widget never writes `Color(0xFF...)` or `Duration(milliseconds: ...)` inline.
+4. **Immutable data.** Models are immutable (`freezed`). State changes go through Riverpod notifiers, never through global variables.
+5. **Fake first, real later.** Every repository has an interface. Phase 2 uses `Fake...Repository` with local seed data, and Phase 4 swaps in `Supabase...Repository` with a one-line provider change. Screens never notice.
+6. **Small files.** Aim for one widget or class per file and under about 200 lines. Split a widget as soon as it has a clearly named part.
+7. **Everything is testable.** Business logic, such as nutrition math, scaling servings, merging shopping lists and subtracting the pantry, is plain Dart in `domain/` and gets unit tests.
+
+## 2. Packages
+
+Add packages with `flutter pub add <name>` so pub.dev gives the current version. Do not pin versions from memory.
+
+| Purpose | Package | Notes |
+|---|---|---|
+| State management | `flutter_riverpod`, `riverpod_annotation`, `riverpod_generator` (dev) | `Notifier` / `AsyncNotifier` with code generation |
+| Routing | `go_router` | `StatefulShellRoute.indexedStack` for the bottom nav |
+| Models | `freezed_annotation`, `json_annotation`, `freezed` (dev), `json_serializable` (dev), `build_runner` (dev) | Immutable models plus JSON |
+| Fonts | `google_fonts` | Bricolage Grotesque and Inter. Bundle the font files before release |
+| Animation | `flutter_animate` | Entrances, staggers, blur reveals |
+| Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
+| Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
+| Images | `cached_network_image` | Recipe photos |
+| Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
+| Charts (if needed) | `fl_chart` | Weekly bars. The rings are custom painters |
+| Localization | `flutter_localizations` (SDK), `intl` | English and Azerbaijani, using ARB files |
+| Logging | `logging` | No `print` in committed code |
+| Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
+| Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
+
+## 3. Folder structure
+
+```
+recipe_app/
+├── CLAUDE.md                     ← rules for Claude Code (from this package)
+├── docs/                         ← DESIGN.md, ROADMAP.md, ARCHITECTURE.md
+├── design/screens/               ← HTML reference of each screen
+├── assets/
+│   ├── fonts/                    ← bundled fonts for release
+│   ├── images/
+│   └── seed/recipes.json         ← fake data for Phases 2–3
+├── l10n/                         ← app_en.arb, app_az.arb
+├── lib/
+│   ├── main.dart                 ← 10 lines: bootstrap() and runApp
+│   ├── bootstrap.dart            ← init Hive, Supabase, logging, error handlers
+│   ├── app/
+│   │   ├── app.dart              ← MaterialApp.router, theme, localization
+│   │   └── router/
+│   │       ├── app_router.dart   ← GoRouter provider, all routes
+│   │       ├── routes.dart       ← route names and paths as constants
+│   │       └── shell_scaffold.dart ← floating pill bottom nav
+│   ├── core/
+│   │   ├── theme/
+│   │   │   ├── app_colors.dart
+│   │   │   ├── app_typography.dart
+│   │   │   ├── app_spacing.dart  ← gaps, paddings, radii
+│   │   │   ├── app_shadows.dart
+│   │   │   └── app_theme.dart    ← ThemeData (Material 3) built from the above
+│   │   ├── motion/
+│   │   │   ├── app_curves.dart   ← smoothOut, spring, softSpring, fly, dramatic
+│   │   │   ├── app_durations.dart
+│   │   │   └── reduced_motion.dart ← helper that reads disableAnimations
+│   │   ├── widgets/              ← shared building blocks
+│   │   │   ├── pressable.dart    ← press-to-scale wrapper (animation 29)
+│   │   │   ├── sliding_pill_selector.dart (animations 6, 17, 21)
+│   │   │   ├── progress_ring.dart  ← CustomPainter ring (13, 19, 26)
+│   │   │   ├── rolling_number.dart (18)
+│   │   │   ├── blur_swap.dart    ← AnimatedSwitcher with blur (14, 16, 27)
+│   │   │   ├── draw_check.dart   (15)
+│   │   │   ├── fly_to_target.dart  ← overlay fly animation (10)
+│   │   │   ├── app_toast.dart    (24)
+│   │   │   └── food_plate.dart   ← drawn plate illustration placeholder
+│   │   ├── errors/               ← Failure types, Result<T>
+│   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
+│   │   └── env/                  ← reads --dart-define values
+│   └── features/
+│       ├── onboarding/
+│       │   └── presentation/ (welcome_screen.dart, widgets/)
+│       ├── recipes/              ← Discover, search, recipe detail, favorites
+│       │   ├── domain/
+│       │   │   ├── entities/ (recipe.dart, kitchen.dart, ingredient.dart, recipe_step.dart, nutrition.dart)
+│       │   │   ├── repositories/recipe_repository.dart   ← abstract
+│       │   │   └── services/serving_scaler.dart, nutrition_calculator.dart
+│       │   ├── data/
+│       │   │   ├── dtos/ (recipe_dto.dart …)            ← JSON shapes
+│       │   │   ├── sources/ (recipe_local_source.dart, recipe_remote_source.dart)
+│       │   │   └── repositories/ (fake_recipe_repository.dart, supabase_recipe_repository.dart)
+│       │   └── presentation/
+│       │       ├── providers/ (kitchens_provider.dart, recipe_detail_controller.dart …)
+│       │       ├── screens/ (discover_screen.dart, recipe_detail_screen.dart, search_screen.dart)
+│       │       └── widgets/ (kitchen_chip.dart, recipe_hero_card.dart, ingredient_tile.dart …)
+│       ├── cooking/              ← How to make (cooking mode)
+│       │   ├── domain/ (cooking_session.dart, step_timer.dart)
+│       │   └── presentation/ (cook_mode_screen.dart, cook_mode_controller.dart, widgets/)
+│       ├── pantry/               ← ingredients at home
+│       ├── nutrition/            ← diary, goals, rings, meal log
+│       ├── planner/              ← weekly meal plan (v1.1)
+│       ├── basket/               ← shopping list now, ordering later
+│       │   ├── domain/ (basket_item.dart, shopping_list_builder.dart, market.dart)
+│       │   ├── data/
+│       │   └── presentation/
+│       ├── ordering/             ← v2.0 only, behind a feature flag
+│       └── profile/              ← account, settings, language
+└── test/                         ← mirrors lib/ exactly
+    ├── features/recipes/domain/nutrition_calculator_test.dart
+    ├── features/basket/domain/shopping_list_builder_test.dart
+    └── …
+```
+
+A feature may skip a layer it doesn't need. Onboarding has no data layer, for example. Features never import each other's `presentation`. If two features need the same thing, it moves to `core/` or into a shared domain entity.
+
+## 4. State management (Riverpod)
+
+- **Repositories** are exposed as providers: `@riverpod RecipeRepository recipeRepository(Ref ref) => FakeRecipeRepository();`. Swapping to Supabase changes this one line.
+- **Read-only async data** uses `@riverpod Future<List<Kitchen>> kitchens(Ref ref)`.
+- **Screen state with actions** uses `@riverpod class RecipeDetailController extends _$RecipeDetailController` and exposes methods such as `incrementServings()` and `toggleHave(id)`.
+- **UI** uses `ConsumerWidget`. It calls `ref.watch` in `build` and `ref.read(...notifier)` in callbacks. It renders `AsyncValue` with `.when(data:, loading:, error:)`, and every screen has a designed loading and error state.
+- **Local UI-only state**, such as an animation controller or the 3D tilt angle, stays in a `StatefulWidget`. Not everything belongs in Riverpod.
+- **Persistence:** notifiers call repositories, and repositories write to Hive. Widgets never touch Hive.
+
+## 5. Routing (go_router)
+
+- `StatefulShellRoute.indexedStack` holds 4 branches: Discover `/`, Diary `/diary`, Basket `/basket` and Profile `/profile`. Each tab keeps its own back stack.
+- Full-screen routes push above the shell: `/welcome`, `/recipe/:id`, `/recipe/:id/cook`.
+- Route paths and names live in `routes.dart`. Never type a path string in a widget.
+- Use custom transitions with `CustomTransitionPage`: the recipe detail uses a `Hero` for the plate (`tag: 'plate-${recipe.id}'`), and cooking mode slides up.
+- A redirect sends first-time users to `/welcome` (an onboarding-done flag stored in Hive).
+
+## 6. Theming and design tokens
+
+- `AppColors`, `AppTypography`, `AppSpacing`, `AppRadii`, `AppShadows`, `AppCurves` and `AppDurations` copy `docs/DESIGN.md` exactly.
+- `ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: AppColors.olive).copyWith(...exact tokens...))`.
+- Use `ThemeExtension` for tokens that Material doesn't have, such as `oliveLight`, `saffron` and `darkSurface`.
+- Dark mode comes in Phase 6. Tokens are named by role (`surface`, `ink`), not by color, so dark mode is a second token set.
+
+## 7. Motion rules
+
+- Every animation in `docs/DESIGN.md` §4 is built from the shared widgets in `core/widgets/`, and its duration and curve come from `AppDurations` and `AppCurves`.
+- Every animation checks `MediaQuery.disableAnimationsOf(context)` and jumps to the end state when it is true.
+- Dispose every `AnimationController`, and keep 60 fps. Profile with DevTools on a real Android phone before calling an animation done.
+- Use `RepaintBoundary` around spinning plates and rings.
+
+## 8. Data and backend
+
+- The domain entities match the roadmap's data model (`docs/ROADMAP.md` §Data model).
+- Phases 2–3 use `assets/seed/recipes.json`, loaded by `FakeRecipeRepository`, with about 10 recipes across 5 kitchens. Plov must have the 6 cooking steps from the design.
+- Phase 4 uses Supabase with Row Level Security on every user table. Keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored and never committed.
+- Phase 7 market ordering calls go through a Supabase Edge Function, so market API keys never ship in the app.
+
+## 9. Errors, logging, quality
+
+- Repositories return a `Result<T>` (success or a `Failure` with a user-friendly message). Exceptions never reach widgets.
+- `bootstrap.dart` sets `FlutterError.onError` and `PlatformDispatcher.instance.onError` to log errors. Add a crash reporter later.
+- `analysis_options.yaml` includes `package:very_good_analysis/analysis_options.yaml`. `flutter analyze` must show 0 issues before every commit.
+- Format with `dart format .`.
+
+## 10. Testing strategy
+
+| Level | What | Where |
+|---|---|---|
+| Unit | Nutrition calculator, serving scaler, shopping list builder (merge and pantry subtraction), step timer | `test/features/**/domain/` |
+| Notifier | Controllers with a fake repository (`ProviderContainer` plus overrides) | `test/features/**/presentation/` |
+| Widget | Each screen renders data, loading and error states; buttons call the right methods | `test/features/**/presentation/` |
+| Golden (optional) | Key widgets such as the recipe card and progress ring | `test/goldens/` |
+| Integration | Happy path: welcome → discover → recipe → cook → log meal | `integration_test/` |
+
+Rule: no domain logic is merged without a unit test.
+
+## 11. Git workflow
+
+- `main` is always runnable. Use one branch per task (`feat/recipe-detail`, `fix/timer-reset`).
+- Use small commits with conventional messages (`feat: add servings stepper`).
+- Add a GitHub Actions workflow in Phase 3: `flutter analyze` and `flutter test` on every push.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mise · Ingredient basket</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4E6A0F}a:hover{color:#18200C}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
+@keyframes toast{from{opacity:0;transform:translateY(30px) scale(.9);filter:blur(8px)}}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes bounceA{0%{transform:translateX(var(--from))}55%{transform:translateX(calc(var(--to) + var(--kick)))}75%{transform:translateX(calc(var(--to) - var(--kick) / 2))}100%{transform:translateX(var(--to))}}
+@keyframes bounceB{0%{transform:translateX(var(--from))}55%{transform:translateX(calc(var(--to) + var(--kick)))}75%{transform:translateX(calc(var(--to) - var(--kick) / 2))}100%{transform:translateX(var(--to))}}
+.st{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.chk path{transition:stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1)}
+.row{transition:background .3s,opacity .3s}
+.pill{transition:left .5s cubic-bezier(.34,1.56,.64,1)}
+.sheen{animation:sheen 2.6s 1s ease-in-out infinite}
+.press{transition:transform .2s}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#EEF1E4;font-family:Inter,sans-serif;color:#18200C">
+  <div class="st" style="display:flex;align-items:center;gap:12px;padding:58px 20px 0">
+    <a href="Recipe.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:50%;background:#FBFCF7;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="flex:1">
+      <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px">Basket</h1>
+      <div style="font-size:13px;color:#5C6650">{{left}} to buy · 2 recipes</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;top:128px;left:0;right:0;height:440px;overflow-y:auto;padding:0 16px 20px;box-sizing:border-box">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div class="st" style="background:#FBFCF7;border-radius:26px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
+        <div style="display:flex;align-items:center;gap:10px;padding:2px 4px 8px">
+          <span style="width:30px;height:30px;border-radius:50%;background:{{g.tint}}"></span>
+          <div style="flex:1;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px">{{g.title}}</div>
+          <span style="font-size:12px;color:#5C6650">{{g.meta}}</span>
+        </div>
+        <sc-for list="{{g.items}}" as="it">
+          <button class="row" onClick="{{it.toggle}}" aria-pressed="{{it.done}}" style="width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;cursor:pointer;font:inherit;color:#18200C;text-align:left;padding:9px 6px;border-top:1px solid #E4E9D6;opacity:{{it.op}}">
+            <svg class="chk" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="{{it.fill}}" stroke="#4E6A0F" stroke-width="2" style="transition:fill .3s"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FBFCF7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="20" stroke-dasharray="20" stroke-dashoffset="{{it.dash}}"/></svg>
+            <span style="flex:1;font-size:14px;font-weight:500;text-decoration:{{it.strike}}">{{it.name}}</span>
+            <span style="font-size:13px;color:#5C6650">{{it.qty}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div class="st" style="position:absolute;left:0;right:0;bottom:0;background:#18200C;color:#FBFCF7;border-radius:36px 36px 0 0;padding:22px 20px 30px;animation-delay:.2s">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px">Order from</h2>
+      <span style="font-size:12px;color:#C9D77A;font-weight:600">Coming soon</span>
+    </div>
+    <div style="position:relative;display:flex;margin-top:12px;background:#2C3620;border-radius:20px;padding:5px">
+      <span class="pill" style="position:absolute;top:5px;bottom:5px;width:calc((100% - 10px) / 2);left:{{mLeft}};border-radius:16px;background:#C9D77A"></span>
+      <sc-for list="{{markets}}" as="m" hint-placeholder-count="2">
+        <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="position:relative;flex:1;border:0;background:transparent;cursor:pointer;font:inherit;padding:10px 0;color:{{m.fg}};transition:color .3s">
+          <div style="font-weight:700;font-size:15px">{{m.name}}</div>
+          <div style="font-size:11px;opacity:.8">{{m.note}}</div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+      <div style="flex:1;font-size:13px;line-height:1.35;color:#D5DCC4">Tell me when ordering opens</div>
+      <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Notify me when ordering opens" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
+        <span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FBFCF7;transform:translateX({{knobX}});animation:bounceA .55s cubic-bezier(.3,.7,.4,1);animation-name:{{knobAnim}};--from:{{knobFrom}};--to:{{knobX}};--kick:{{kick}}"></span>
+      </button>
+    </div>
+    <button onClick="{{order}}" class="press" style="position:relative;overflow:hidden;width:100%;height:56px;margin-top:16px;border-radius:999px;border:0;cursor:pointer;background:#F0A830;color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px">
+      <span class="sheen" style="position:absolute;top:0;bottom:0;left:0;width:60px;background:rgba(255,255,255,.35)"></span>
+      <span style="position:relative">Order {{left}} ingredients</span>
+    </button>
+  </div>
+
+  <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:20px;right:20px;top:60px;background:#FBFCF7;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.25);animation:toast .5s cubic-bezier(.34,1.4,.64,1) both">
+      <span style="width:36px;height:36px;border-radius:50%;background:#C9D77A;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <div style="font-size:13px;line-height:1.35"><b>Ordering isn't open yet.</b> Your list is saved, and we'll ping you when {{marketName}} is live.</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: {}, market: 0, notify: false, moved: false, toast: false }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const G = [
+      { id: 'plov', title: 'Shah plov', meta: '4 servings', tint: '#F0A830', items: [['Basmati rice', '400 g'], ['Lamb shoulder', '500 g'], ['Dried apricots', '100 g'], ['Chestnuts', '120 g'], ['Golden raisins', '60 g'], ['Thin lavash', '2 sheets']] },
+      { id: 'soup', title: 'Red lentil soup', meta: '2 servings', tint: '#E2502A', items: [['Red lentils', '200 g'], ['Onion', '1'], ['Tomato paste', '1 tbsp']] }
+    ];
+    const done = this.state.done;
+    let left = 0;
+    const groups = G.map((g, gi) => ({ ...g, delay: (0.1 + gi * 0.1) + 's', items: g.items.map(([name, qty]) => {
+      const key = g.id + name; const d = !!done[key]; if (!d) left++;
+      return { name, qty, done: d, op: d ? 0.5 : 1, strike: d ? 'line-through' : 'none', fill: d ? '#4E6A0F' : 'transparent', dash: d ? 0 : 20,
+        toggle: () => this.setState((s) => ({ done: { ...s.done, [key]: !s.done[key] } })) };
+    }) }));
+    const M = [{ name: 'Bravo', note: 'Partner soon' }, { name: 'Wolt Market', note: 'Partner soon' }];
+    const on = this.state.notify;
+    return {
+      groups, left,
+      markets: M.map((m, i) => ({ ...m, on: i === this.state.market, fg: i === this.state.market ? '#18200C' : '#FBFCF7', pick: () => this.setState({ market: i }) })),
+      mLeft: 'calc(5px + ' + this.state.market + ' * (100% - 10px) / 2)',
+      marketName: M[this.state.market].name,
+      notify: on, swBg: on ? '#4E6A0F' : '#3D4A2C',
+      knobX: on ? '24px' : '0px', knobFrom: on ? '0px' : '24px', kick: on ? '6px' : '-6px',
+      knobAnim: !this.state.moved ? 'none' : (on ? 'bounceA' : 'bounceB'),
+      toggleNotify: () => this.setState((s) => ({ notify: !s.notify, moved: true })),
+      showToast: this.state.toast,
+      order: () => { clearTimeout(this.t); this.setState({ toast: true }); this.t = setTimeout(() => this.setState({ toast: false }), 3200); }
+    };
+  }
+}
+</script>
+</body>
+</html>
