@@ -25,6 +25,9 @@ abstract final class WelcomeLayout {
   static const tagBobHeight = 12.0;
   static const tagDotSize = 10.0;
 
+  /// The dark calorie tag is ink glass at this opacity.
+  static const darkTagFill = 0.78;
+
   /// The big light-olive circle behind the plate. Its center is this far
   /// right of the screen's middle.
   static const bigBlobSize = 420.0;
@@ -37,9 +40,11 @@ abstract final class WelcomeLayout {
   static const smallBlobTop = 300.0;
   static const smallBlobOpacity = 0.9;
 
-  /// The plate lands from this size and this turn (-40°).
+  /// The photo lands from this size. It no longer turns (DESIGN.md §1d).
   static const plateDropScale = 0.6;
-  static const double plateDropTurns = -40 / 360;
+
+  /// The light ring around the Welcome photo is wider than elsewhere.
+  static const photoRing = 8.0;
 
   /// Each headline line rises this far out of this much blur.
   static const revealRise = 28.0;

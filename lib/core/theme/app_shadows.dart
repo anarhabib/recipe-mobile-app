@@ -20,6 +20,21 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x4D28380A), blurRadius: 20, offset: Offset(0, 8)),
   ];
 
+  /// Plain glass cards and chips (`docs/DESIGN.md` §1b).
+  static const glass = [
+    BoxShadow(color: Color(0x1A18200C), blurRadius: 28, offset: Offset(0, 10)),
+  ];
+
+  /// The floating tab bar and its Search button.
+  static const glassBar = [
+    BoxShadow(color: Color(0x2E18200C), blurRadius: 32, offset: Offset(0, 12)),
+  ];
+
+  /// Tinted glass buttons.
+  static const glassTinted = [
+    BoxShadow(color: Color(0x3318200C), blurRadius: 22, offset: Offset(0, 8)),
+  ];
+
   static const toast = [
     BoxShadow(color: Color(0x4018200C), blurRadius: 40, offset: Offset(0, 20)),
   ];

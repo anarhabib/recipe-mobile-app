@@ -1,0 +1,68 @@
+import 'package:flutter/rendering.dart';
+import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_glass.dart';
+
+/// Draws the edges of a `GlassSurface`: a thin light border, a bright line
+/// along the top inside edge and, on tinted glass, a faint dark line along
+/// the bottom. Together they make the surface look like a sheet of glass.
+class GlassEdgePainter extends CustomPainter {
+  const new({required this.borderRadius, required this.tinted});
+
+  final BorderRadius borderRadius;
+  final bool tinted;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final shape = borderRadius.toRRect(Offset.zero & size).scaleRadii();
+    final highlight = tinted
+        ? AppGlass.tintedHighlight
+        : AppGlass.plainHighlight;
+    final border = tinted ? AppGlass.tintedBorder : AppGlass.plainBorder;
+
+    // A CSS "inset 0 1px 0" line: the part of the shape that is not covered
+    // by the same shape moved down by one pixel.
+    _paintInsetLine(
+      canvas,
+      shape,
+      AppGlass.lineWidth,
+      highlight,
+      AppGlass.edge,
+    );
+    if (tinted) {
+      _paintInsetLine(
+        canvas,
+        shape,
+        -AppGlass.lineWidth,
+        AppGlass.tintedBottomLine,
+        AppColors.ink,
+      );
+    }
+
+    final borderPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = AppGlass.lineWidth
+      ..color = AppGlass.edge.withValues(alpha: border);
+    canvas.drawRRect(shape.deflate(AppGlass.lineWidth / 2), borderPaint);
+  }
+
+  void _paintInsetLine(
+    Canvas canvas,
+    RRect shape,
+    double shift,
+    double opacity,
+    Color color,
+  ) {
+    final line = Path.combine(
+      PathOperation.difference,
+      Path()..addRRect(shape),
+      Path()..addRRect(shape.shift(Offset(0, shift))),
+    );
+    canvas.drawPath(line, Paint()..color = color.withValues(alpha: opacity));
+  }
+
+  @override
+  bool shouldRepaint(GlassEdgePainter oldDelegate) {
+    return oldDelegate.borderRadius != borderRadius ||
+        oldDelegate.tinted != tinted;
+  }
+}

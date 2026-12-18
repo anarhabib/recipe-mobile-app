@@ -20,6 +20,28 @@
   "@navProfile": {
     "description": "Bottom nav tab and the title of the Profile tab."
   },
+  "navSearch": "Resept axtar",
+  "@navSearch": {
+    "description": "Screen reader name of the round Search button next to the tab bar."
+  },
+  "navSearchHint": "Plov, mərci, reyhan…",
+  "@navSearchHint": {
+    "description": "Placeholder in the open search field in the tab bar. Example dishes and ingredients."
+  },
+  "navSearchClose": "Axtarışı bağla",
+  "@navSearchClose": {
+    "description": "Screen reader name of the close button in the open search field."
+  },
+  "navBackToTab": "{tab} bölməsinə qayıt",
+  "@navBackToTab": {
+    "description": "Screen reader name of the small circle that replaces the tabs while search is open. Tapping it closes search.",
+    "placeholders": {
+      "tab": {
+        "type": "String",
+        "example": "Kəşf"
+      }
+    }
+  },
   "logoWordmark": "mise",
   "@logoWordmark": {
     "description": "The lowercase wordmark in the logo, followed by a colored dot. Not translated."
@@ -50,7 +72,7 @@
   },
   "welcomeTagProtein": "{grams} q zülal",
   "@welcomeTagProtein": {
-    "description": "Floating tag next to the Welcome plate.",
+    "description": "Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.",
     "placeholders": {
       "grams": {
         "type": "int",
@@ -60,7 +82,7 @@
   },
   "welcomeTagKcal": "{kcal} kkal",
   "@welcomeTagKcal": {
-    "description": "Floating tag next to the Welcome plate: calories.",
+    "description": "Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.",
     "placeholders": {
       "kcal": {
         "type": "int",
@@ -71,10 +93,6 @@
   "welcomeTagKitchen": "Azərbaycan mətbəxi",
   "@welcomeTagKitchen": {
     "description": "Small line above the dish name on a Welcome tag."
-  },
-  "welcomeTagDish": "Şah plov",
-  "@welcomeTagDish": {
-    "description": "Dish name on a Welcome tag."
   },
   "welcomeStartCooking": "Bişirməyə başla",
   "@welcomeStartCooking": {
@@ -99,10 +117,6 @@
   "discoverQuestion": "Bu axşam nə bişirək?",
   "@discoverQuestion": {
     "description": "Line under the Discover greeting."
-  },
-  "discoverSearchHint": "Yemək və ya inqrediyent axtar",
-  "@discoverSearchHint": {
-    "description": "Placeholder in the Discover search field."
   },
   "discoverKitchens": "Mətbəxlər",
   "@discoverKitchens": {
@@ -164,24 +178,6 @@
   "discoverAddToBasket": "İnqrediyentləri səbətə əlavə et",
   "@discoverAddToBasket": {
     "description": "Screen reader name of the + button next to Cook this."
-  },
-  "discoverTodaySoFar": "Bu gün indiyədək",
-  "@discoverTodaySoFar": {
-    "description": "Small line on the card with today's calories."
-  },
-  "discoverTodayKcal": "{eaten} / {goal} kkal",
-  "@discoverTodayKcal": {
-    "description": "Calories eaten today against the daily goal.",
-    "placeholders": {
-      "eaten": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "goal": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
   },
   "discoverLoading": "Reseptlər yüklənir",
   "@discoverLoading": {

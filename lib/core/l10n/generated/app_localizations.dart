@@ -127,6 +127,30 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get navProfile;
 
+  /// Screen reader name of the round Search button next to the tab bar.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept axtar'**
+  String get navSearch;
+
+  /// Placeholder in the open search field in the tab bar. Example dishes and ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Plov, mərci, reyhan…'**
+  String get navSearchHint;
+
+  /// Screen reader name of the close button in the open search field.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarışı bağla'**
+  String get navSearchClose;
+
+  /// Screen reader name of the small circle that replaces the tabs while search is open. Tapping it closes search.
+  ///
+  /// In az, this message translates to:
+  /// **'{tab} bölməsinə qayıt'**
+  String navBackToTab(String tab);
+
   /// The lowercase wordmark in the logo, followed by a colored dot. Not translated.
   ///
   /// In az, this message translates to:
@@ -169,13 +193,13 @@ abstract class AppLocalizations {
   /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.'**
   String get welcomeBody;
 
-  /// Floating tag next to the Welcome plate.
+  /// Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.
   ///
   /// In az, this message translates to:
   /// **'{grams} q zülal'**
   String welcomeTagProtein(int grams);
 
-  /// Floating tag next to the Welcome plate: calories.
+  /// Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.
   ///
   /// In az, this message translates to:
   /// **'{kcal} kkal'**
@@ -186,12 +210,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Azərbaycan mətbəxi'**
   String get welcomeTagKitchen;
-
-  /// Dish name on a Welcome tag.
-  ///
-  /// In az, this message translates to:
-  /// **'Şah plov'**
-  String get welcomeTagDish;
 
   /// Main button on Welcome. Opens Discover.
   ///
@@ -216,12 +234,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu axşam nə bişirək?'**
   String get discoverQuestion;
-
-  /// Placeholder in the Discover search field.
-  ///
-  /// In az, this message translates to:
-  /// **'Yemək və ya inqrediyent axtar'**
-  String get discoverSearchHint;
 
   /// Section title above the kitchen selector on Discover.
   ///
@@ -282,18 +294,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'İnqrediyentləri səbətə əlavə et'**
   String get discoverAddToBasket;
-
-  /// Small line on the card with today's calories.
-  ///
-  /// In az, this message translates to:
-  /// **'Bu gün indiyədək'**
-  String get discoverTodaySoFar;
-
-  /// Calories eaten today against the daily goal.
-  ///
-  /// In az, this message translates to:
-  /// **'{eaten} / {goal} kkal'**
-  String discoverTodayKcal(int eaten, int goal);
 
   /// Screen reader text while Discover loads.
   ///

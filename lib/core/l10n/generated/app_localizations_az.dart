@@ -25,6 +25,20 @@ class AppLocalizationsAz extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
+  String get navSearch => 'Resept axtar';
+
+  @override
+  String get navSearchHint => 'Plov, mərci, reyhan…';
+
+  @override
+  String get navSearchClose => 'Axtarışı bağla';
+
+  @override
+  String navBackToTab(String tab) {
+    return '$tab bölməsinə qayıt';
+  }
+
+  @override
   String get logoWordmark => 'mise';
 
   @override
@@ -69,9 +83,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get welcomeTagKitchen => 'Azərbaycan mətbəxi';
 
   @override
-  String get welcomeTagDish => 'Şah plov';
-
-  @override
   String get welcomeStartCooking => 'Bişirməyə başla';
 
   @override
@@ -84,9 +95,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get discoverQuestion => 'Bu axşam nə bişirək?';
-
-  @override
-  String get discoverSearchHint => 'Yemək və ya inqrediyent axtar';
 
   @override
   String get discoverKitchens => 'Mətbəxlər';
@@ -135,22 +143,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get discoverAddToBasket => 'İnqrediyentləri səbətə əlavə et';
-
-  @override
-  String get discoverTodaySoFar => 'Bu gün indiyədək';
-
-  @override
-  String discoverTodayKcal(int eaten, int goal) {
-    final intl.NumberFormat eatenNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String eatenString = eatenNumberFormat.format(eaten);
-    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String goalString = goalNumberFormat.format(goal);
-
-    return '$eatenString / $goalString kkal';
-  }
 
   @override
   String get discoverLoading => 'Reseptlər yüklənir';

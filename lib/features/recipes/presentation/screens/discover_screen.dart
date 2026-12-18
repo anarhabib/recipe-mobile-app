@@ -1,9 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_body.dart';
@@ -11,9 +8,8 @@ import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_header.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_search_field.dart';
 
-/// The Discover tab: a greeting, search, the kitchens and tonight's recipe.
+/// The Discover tab: a greeting, the kitchens and tonight's recipe.
 /// Design: `design/screens/Home.dc.html`.
 class DiscoverScreen extends ConsumerWidget {
   const new({super.key});
@@ -35,14 +31,8 @@ class DiscoverScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
+            // Search is the tab bar's Search button, not a field here.
             const _Side(child: DiscoverRise(child: DiscoverHeader())),
-            const SizedBox(height: AppSpacing.gap18),
-            const _Side(
-              child: DiscoverRise(
-                delay: AppDurations.discoverSearchDelay,
-                child: DiscoverSearchField(),
-              ),
-            ),
             discover.when(
               data: (state) => DiscoverBody(
                 state: state,
@@ -51,7 +41,6 @@ class DiscoverScreen extends ConsumerWidget {
                     controller.selectKitchen(kitchen.id),
                 // Recipe detail comes in task 2.11.
                 onCook: () {},
-                onOpenDiary: () => context.goNamed(AppRoute.diary.name),
               ),
               loading: () => const DiscoverLoading(),
               error: (_, _) => DiscoverError(

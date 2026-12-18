@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_pill.dart';
+import 'package:mise/app/router/glass_tab_bar.dart';
+import 'package:mise/app/router/shell_backdrop.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 
-/// The frame around the 4 tabs, with the floating pill nav at the bottom.
+/// The frame around the 4 tabs: soft color circles behind them and the
+/// floating glass tab bar at the bottom.
 ///
 /// [navigationShell] is the open tab. go_router keeps every tab alive, so a
 /// tab keeps its scroll position and its own back stack.
@@ -14,21 +16,35 @@ class ShellScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // extendBody lets the tab run under the floating nav instead of stopping
+    // The bar is not lifted by the keyboard on its own, so the open search
+    // field would hide behind it.
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+
+    // extendBody lets the tab run under the floating bar instead of stopping
     // above it.
     return Scaffold(
       extendBody: true,
-      body: navigationShell,
-      bottomNavigationBar: SafeArea(
-        minimum: const .only(bottom: AppSpacing.navBottom),
-        child: Row(
-          mainAxisAlignment: .center,
-          children: [
-            NavPill(
+      body: Stack(
+        children: [
+          const Positioned.fill(child: ShellBackdrop()),
+          navigationShell,
+        ],
+      ),
+      bottomNavigationBar: Padding(
+        padding: .only(bottom: keyboard),
+        child: SafeArea(
+          minimum: const .only(
+            left: AppSpacing.screenSide,
+            right: AppSpacing.screenSide,
+            bottom: AppSpacing.navBottom,
+          ),
+          child: Center(
+            heightFactor: 1,
+            child: GlassTabBar(
               currentIndex: navigationShell.currentIndex,
               onTap: _openTab,
             ),
-          ],
+          ),
         ),
       ),
     );

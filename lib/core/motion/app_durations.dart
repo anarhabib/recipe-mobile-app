@@ -22,6 +22,16 @@ abstract final class AppDurations {
 
   /// 30
   static const navSlide = Duration(milliseconds: 500);
+  static const navCapsuleIntro = Duration(milliseconds: 700);
+  static const navCapsuleIntroDelay = Duration(milliseconds: 150);
+
+  /// 32
+  static const lensPress = Duration(milliseconds: 250);
+
+  /// 33
+  static const searchMorph = Duration(milliseconds: 600);
+  static const searchFade = Duration(milliseconds: 350);
+  static const searchFadeDelay = Duration(milliseconds: 200);
 
   /// 10
   static const flyToBasket = Duration(milliseconds: 800);
@@ -40,7 +50,6 @@ abstract final class AppDurations {
   /// 2
   static const plateDrop = Duration(milliseconds: 1100);
   static const plateDropDelay = Duration(milliseconds: 1200);
-  static const plateSpinLoop = Duration(seconds: 48);
 
   /// 3
   static const headlineReveal = Duration(milliseconds: 800);
@@ -66,14 +75,8 @@ abstract final class AppDurations {
   /// Each block of Discover rises in, a little after the one above it.
   /// From `Home.dc.html`, not in the catalog.
   static const discoverRise = Duration(milliseconds: 600);
-  static const discoverSearchDelay = Duration(milliseconds: 80);
   static const discoverKitchensTitleDelay = Duration(milliseconds: 140);
   static const discoverKitchensDelay = Duration(milliseconds: 180);
-  static const discoverTodayDelay = Duration(milliseconds: 300);
-
-  /// Today's kcal ring and bar fill up. From `Home.dc.html`.
-  static const todayFill = Duration(milliseconds: 1200);
-  static const todayFillDelay = Duration(milliseconds: 500);
 
   /// 6
   static const kitchenPillSlide = Duration(milliseconds: 550);

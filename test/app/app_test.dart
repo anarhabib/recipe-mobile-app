@@ -17,18 +17,17 @@ void main() {
       expect(find.text('Bişirməyə başla'), findsOneWidget);
     });
 
+    // Discover greets in the app's language. The tab bar has no text.
     testWidgets('shows Russian when the language is Russian', (tester) async {
       await openApp(tester, language: 'ru', route: AppRoute.discover);
 
       expect(find.text('Привет!'), findsOneWidget);
-      expect(find.text('Обзор'), findsOneWidget);
     });
 
     testWidgets('shows English when the language is English', (tester) async {
       await openApp(tester, language: 'en', route: AppRoute.discover);
 
       expect(find.text('Hello!'), findsOneWidget);
-      expect(find.text('Discover'), findsOneWidget);
     });
   });
 }

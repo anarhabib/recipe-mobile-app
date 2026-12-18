@@ -1,6 +1,17 @@
 # Seed data check (December 2026)
 
-`assets/seed/recipes.json` was checked against traditional recipes and USDA nutrition data. Most of it is right. These are the fixes to make in a later task. Don't change the seed and its tests in the middle of another task.
+`assets/seed/recipes.json` was checked against traditional recipes and USDA nutrition data. Most of it is right.
+
+**Applied in task 2.9c (2026-12-18).** Differences from the list below:
+- Pesto gnocchi comes out at about 724 kcal per serving and the lentil soup at about 364, a little above the estimates. The seed's own sum wins.
+- Thin lavash keeps 275 kcal: no bakery label was at hand, and the value is in the usual label range. Check it against a real package later.
+- Menemen gets no onion, because the seed can't mark an ingredient as optional.
+- The poke stays in the Japanese kitchen with a Hawaiian title, and the black bean bowl in the Mexican kitchen with a Tex-Mex title (Anar's choice: the selector has 5 kitchens).
+- Sumac uses UK retailer label values (no USDA entry), with carbs counted the US way, fiber included.
+
+New fixes go in a new list below, and wait for their own task.
+
+## The list (December 2026)
 
 ## Ingredient nutrition (per 100 g)
 - About 38 of 42 values match USDA SR Legacy.
