@@ -48,8 +48,8 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 
   <div style="position:absolute;top:128px;left:0;right:0;height:425px;overflow-y:auto;padding:0 16px 20px;box-sizing:border-box">
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
-      <div class="st gl" style="background:rgba(251,252,247,.55);border-radius:26px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
-        <div style="display:flex;align-items:center;gap:10px;padding:2px 4px 8px">
+      <div class="st gl" style="background:rgba(251,252,247,.55);border-radius:30px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 4px 8px 0">
           <img src="{{g.img}}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block">
           <div style="flex:1;font-family:'Onest',sans-serif;font-weight:700;font-size:16px">{{g.title}}</div>
           <span style="font-size:12px;color:#5C6650">{{g.meta}}</span>
@@ -65,17 +65,17 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     </sc-for>
   </div>
 
-  <div class="st gl" style="position:absolute;left:12px;right:12px;bottom:14px;background:rgba(251,252,247,.55);border-radius:32px;padding:16px;overflow:hidden;animation-delay:.2s">
+  <div class="st gl" style="position:absolute;left:12px;right:12px;bottom:14px;background:rgba(251,252,247,.55);border-radius:39px;padding:8px;overflow:hidden;animation-delay:.2s">
     <span class="glint" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:90px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none"></span>
     <div style="display:flex;align-items:center;gap:12px">
-      <span style="width:44px;height:44px;border-radius:50%;background:#18200C;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+      <span style="width:60px;height:60px;border-radius:50%;background:#18200C;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;color:#5C6650">Sifariş tərəfdaşı</div>
         <div style="font-family:'Onest',sans-serif;font-weight:700;font-size:17px">Wolt Market</div>
       </div>
-      <span class="gl" style="font-size:11px;font-weight:600;color:#4E6A0F;background:rgba(255,255,255,.6);border-radius:999px;padding:6px 10px">Tezliklə</span>
+      <span class="gl" style="font-size:11px;font-weight:600;color:#4E6A0F;background:rgba(255,255,255,.6);border-radius:999px;padding:6px 10px;margin-right:10px">Tezliklə</span>
     </div>
-    <div style="display:flex;gap:8px;margin-top:12px">
+    <div style="display:flex;gap:8px;margin-top:8px">
       <div class="gl" style="flex:1;border-radius:18px;background:rgba(255,255,255,.5);padding:9px 12px">
         <div style="font-size:11px;color:#5C6650">Çatdırılma</div>
         <div style="font-size:13px;font-weight:600">Kuryerlə, qapına</div>
@@ -85,13 +85,13 @@ a{color:#4E6A0F}a:hover{color:#18200C}
         <div style="font-size:13px;font-weight:600">Bakı · ev</div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:0 6px 0 10px">
       <div style="flex:1;font-size:13px;line-height:1.35;color:#3A4430">Wolt qoşulanda xəbər ver</div>
       <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Wolt qoşulanda xəbər ver" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
         <span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FBFCF7;box-shadow:0 2px 6px rgba(24,32,12,.25);transform:translateX({{knobX}});animation:bounceA .55s cubic-bezier(.3,.7,.4,1);animation-name:{{knobAnim}};--from:{{knobFrom}};--to:{{knobX}};--kick:{{kick}}"></span>
       </button>
     </div>
-    <button onClick="{{order}}" class="cta" aria-busy="{{sending}}" style="position:relative;overflow:hidden;width:100%;height:60px;margin-top:14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:#18200C;color:#FBFCF7;font:inherit;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px rgba(24,32,12,.28)">
+    <button onClick="{{order}}" class="cta" aria-busy="{{sending}}" style="position:relative;overflow:hidden;width:100%;height:60px;margin-top:10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:#18200C;color:#FBFCF7;font:inherit;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px rgba(24,32,12,.28)">
       <span style="flex:1;min-width:0;text-align:left;opacity:{{labelOp}};filter:blur({{labelBlur}});transition:opacity .3s,filter .3s">
         <span style="display:block;font-weight:600;font-size:15px;white-space:nowrap">Wolt Market ilə sifariş et</span>
         <span style="display:block;margin-top:2px;font-size:12px;color:#C9D0BC"><span style="display:inline-block;animation:{{numAnim}} .35s cubic-bezier(.2,.8,.2,1)">{{left}}</span> məhsul · kuryerlə</span>
@@ -104,7 +104,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
   </div>
 
   <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" class="gld" style="position:absolute;left:16px;right:16px;top:14px;background:rgba(30,32,26,.72);color:#FBFCF7;border-radius:26px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.3);animation:island .7s cubic-bezier(.34,1.3,.64,1) both">
+    <div role="status" class="gld" style="position:absolute;left:16px;right:16px;top:14px;background:rgba(30,32,26,.72);color:#FBFCF7;border-radius:29px;padding:10px 16px 10px 10px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.3);animation:island .7s cubic-bezier(.34,1.3,.64,1) both">
       <span style="width:36px;height:36px;border-radius:50%;background:#FBFCF7;display:flex;align-items:center;justify-content:center;flex:none;animation:islandTxt .4s .3s both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <div style="font-size:13px;line-height:1.35;animation:islandTxt .4s .38s both"><b>Siyahın saxlanıldı.</b> Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.</div>
     </div>
@@ -138,7 +138,7 @@ class Component extends DCLogic {
       showToast: this.state.toast,
       numAnim: this.state.flip ? 'numA' : 'numB',
       sending: this.state.sending, idle: !this.state.sending,
-      knobW: this.state.sending ? '316px' : '44px',
+      knobW: this.state.sending ? '330px' : '44px',
       labelOp: this.state.sending ? 0 : 1, labelBlur: this.state.sending ? '6px' : '0px',
       order: () => {
         if (this.state.sending) return;

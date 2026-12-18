@@ -44,6 +44,7 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - **Real food only.** Dishes are shown with the real photos in `assets/images/recipes/` (DESIGN.md §1d). Never add mock, stock-placeholder or AI food images. A new photo needs a free license (CC0, CC BY, CC BY-SA) and a row in `assets/images/recipes/CREDITS.md` in the same step.
 - **Real numbers only.** Calories and macros come from the seed's ingredients (USDA values per 100 g), calculated per serving. Never type a nutrition number into a widget or a test fixture that the seed can't produce. Recipe and nutrition fixes waiting to be made are in `docs/SEED_FIXES.md`.
 - **Look (v3).** One design language on every screen: follow DESIGN.md §0 first. Real photos lead; every light screen sits on the shared mesh gradient (`MeshBackground`) with light glass cards (`GlassSurface`, §1b); dark glass over photos and for the icon-only tab bar (§1c). No hard-edged color circles.
+- **Concentric radius.** A rounded element inside a rounded container: outer radius = inner radius + padding + border, with the same gap on every side (DESIGN.md §3). Use `AppRadii.concentric`, never guess a radius.
 
 ## Code style (readable Dart)
 Generated files (`*.g.dart`, `*.freezed.dart`, `lib/core/l10n/generated/`) are exempt from all of this.

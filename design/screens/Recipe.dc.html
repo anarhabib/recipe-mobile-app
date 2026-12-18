@@ -81,7 +81,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{items}}" as="it" hint-placeholder-count="8">
-          <button class="row st gl" onClick="{{it.toggle}}" aria-pressed="{{it.have}}" style="display:flex;align-items:center;gap:12px;border:0;cursor:pointer;text-align:left;font:inherit;color:#18200C;border-radius:18px;padding:10px 12px;background:{{it.bg}};animation-delay:{{it.delay}}">
+          <button class="row st gl" onClick="{{it.toggle}}" aria-pressed="{{it.have}}" style="display:flex;align-items:center;gap:12px;border:0;cursor:pointer;text-align:left;font:inherit;color:#18200C;border-radius:23px;padding:10px 12px 10px 10px;background:{{it.bg}};animation-delay:{{it.delay}}">
             <span style="width:36px;height:36px;border-radius:12px;background:{{it.dot}};flex:none"></span>
             <span style="flex:1;font-size:14px;font-weight:500;text-decoration:{{it.strike}}">{{it.name}}</span>
             <span style="font-size:13px;color:#5C6650;animation:{{numAnim}} .35s cubic-bezier(.2,.8,.2,1)">{{it.qty}}</span>

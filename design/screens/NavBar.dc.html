@@ -11,38 +11,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+@keyframes navFade{from{opacity:0}}
+@keyframes navCap{from{opacity:0;transform:scale(.4)}}
+@keyframes badgeA{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:none}}
+.glc{box-sizing:border-box;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.06),0 10px 24px rgba(24,32,12,.16)}
+.bar{background:rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 34px rgba(24,32,12,.18)}
+.navtab:active{transform:scale(1.1)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="position:relative;width:350px;height:64px;font-family:Inter,sans-serif;color:#18200C">
-  <div style="position:absolute;left:0;top:0;height:64px;width:{{pillW}};border-radius:32px;overflow:hidden;background:rgba(30,32,26,.58);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-sizing:border-box;box-shadow:0 12px 32px rgba(24,32,12,.18),inset 0 1px 0 rgba(255,255,255,.9);transition:width .6s cubic-bezier(.34,1.3,.64,1)">
-    <sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}">
-      <div style="position:relative;display:flex;height:62px;padding:0 4px;animation:navFade .35s ease both">
-        <span style="position:absolute;top:5px;left:{{capLeft}};width:52px;height:52px;border-radius:50%;background:#FFFFFF;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:left .55s cubic-bezier(.34,1.56,.64,1);animation:navCap .7s .15s cubic-bezier(.34,1.56,.64,1) both"></span>
-        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-          <a class="navtab" href="{{t.href}}" aria-label="{{t.label}}" aria-current="{{t.current}}" style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:{{t.color}};transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="{{t.fill}}" stroke="{{t.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform .35s cubic-bezier(.34,1.56,.64,1);transform:{{t.lift}}"><path d="{{t.d}}"/></svg>
-                        <sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:8px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#D9481C;color:#FBFCF7;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:badgeA .5s .6s cubic-bezier(.34,1.56,.64,1) both">{{count}}</span></sc-if>
-          </a>
-        </sc-for>
-      </div>
-    </sc-if>
-    <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{stopSearch}}" aria-label="{{activeLabel}} bölməsinə qayıt" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:navFade .35s .2s ease both">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{activeD}}"/></svg>
-      </button>
-    </sc-if>
+<div style="position:relative;width:350px;height:72px;font-family:Inter,sans-serif;color:#18200C">
+  <div class="bar" style="position:absolute;left:0;top:2px;height:68px;width:{{barW}};box-sizing:border-box;padding:4px;border-radius:34px;transition:width .6s cubic-bezier(.34,1.3,.64,1)">
+  <div style="position:relative;width:100%;height:58px">
+  <span aria-hidden="true" style="position:absolute;top:0;left:{{capLeft}};width:58px;height:58px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 22px rgba(24,32,12,.22),inset 0 -2px 0 rgba(24,32,12,.06);transition:left .55s cubic-bezier(.34,1.56,.64,1),transform .3s;animation:navCap .7s .15s cubic-bezier(.34,1.56,.64,1) both;z-index:1"></span>
+  <nav aria-label="Əsas menyu" style="position:absolute;inset:0;display:flex;align-items:center">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <a class="navtab glc" href="{{t.href}}" aria-label="{{t.label}}" aria-current="{{t.current}}" style="position:relative;flex:none;width:{{t.w}};height:58px;margin-right:{{t.mr}};opacity:{{t.op}};border-width:{{t.bw}}!important;box-shadow:{{t.sh}};overflow:hidden;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:{{t.bg}};transition:width .5s cubic-bezier(.34,1.3,.64,1),margin .5s cubic-bezier(.34,1.3,.64,1),opacity .3s,background .3s,transform .25s cubic-bezier(.34,1.56,.64,1);z-index:2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.color}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:stroke .3s"><path d="{{t.d}}"/></svg>
+        <sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:8px;right:8px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#D9481C;color:#FBFCF7;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:badgeA .5s .6s cubic-bezier(.34,1.56,.64,1) both">{{count}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
   </div>
-
-  <div style="position:absolute;right:0;top:0;height:64px;width:{{searchW}};border-radius:32px;overflow:hidden;background:{{searchBg}};backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-sizing:border-box;box-shadow:0 12px 32px rgba(24,32,12,.18),inset 0 1px 0 rgba(255,255,255,.9);transition:width .6s cubic-bezier(.34,1.3,.64,1),background .4s">
+  </div>
+  <div class="glc" style="position:absolute;right:0;top:2px;height:68px;width:{{searchW}};border-radius:34px;overflow:hidden;background:{{searchBg}};transition:width .6s cubic-bezier(.34,1.3,.64,1),background .4s">
     <sc-if value="{{notSearching}}" hint-placeholder-val="{{ true }}">
-      <button class="navtab" onClick="{{startSearch}}" aria-label="Resept axtar" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <button class="navtab" onClick="{{startSearch}}" aria-label="Resept axtar" style="width:66px;height:66px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       </button>
     </sc-if>
     <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
-      <label style="display:flex;align-items:center;gap:10px;height:62px;padding:0 8px 0 18px;animation:navFade .35s .25s ease both">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6650" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-        <span style="position:absolute;width:1px;height:1px;overflow:hidden">Search recipes or ingredients</span>
+      <label style="display:flex;align-items:center;gap:10px;height:66px;padding:0 10px 0 18px;animation:navFade .35s .25s ease both">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6650" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden">Resept və ya inqrediyent axtar</span>
         <input placeholder="Plov, mərci, reyhan…" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#18200C">
         <button onClick="{{stopSearch}}" aria-label="Axtarışı bağla" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:rgba(24,32,12,.08);display:flex;align-items:center;justify-content:center">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -52,7 +53,7 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["discover","diary","basket","profile"],"default":"discover"},"basketCount":{"editor":"int","default":0,"min":0,"max":99},"$preview":{"width":350,"height":64}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["discover","diary","basket","profile"],"default":"discover"},"basketCount":{"editor":"int","default":0,"min":0,"max":99},"$preview":{"width":350,"height":72}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { searching: false }; }
   renderVals() {
@@ -66,15 +67,20 @@ class Component extends DCLogic {
     ];
     const idx = Math.max(0, T.findIndex((t) => t.id === active));
     const s = this.state.searching;
+    const glass = 'rgba(46,44,36,.34)';
     return {
-      tabs: T.map((t, i) => ({ ...t, current: i === idx ? 'page' : 'false', color: i === idx ? '#18200C' : '#FFFFFF', fill: 'none', dot: 0, lift: 'none', badge: t.id === 'basket' && count > 0 })),
+      tabs: T.map((t, i) => {
+        const on = i === idx;
+        const hide = s && !on;
+        return { ...t, current: on ? 'page' : 'false', color: on ? '#18200C' : '#FFFFFF', bg: on ? 'transparent' : glass,
+          w: hide ? '0px' : '58px', bw: hide ? '0px' : '1px', sh: hide ? 'none' : '', mr: hide || (s && on) || i === T.length - 1 ? '0px' : '8px', op: hide ? 0 : 1, badge: t.id === 'basket' && count > 0 && !on };
+      }),
       count,
-      capLeft: 'calc(4px + ' + idx + ' * (100% - 8px) / 4 + ((100% - 8px) / 4 - 52px) / 2)',
-      activeD: T[idx].d, activeLabel: T[idx].label,
-      searching: s, notSearching: !s, showTabs: !s,
-      pillW: s ? '64px' : '274px',
-      searchW: s ? '274px' : '64px',
-      searchBg: 'rgba(255,255,255,.92)',
+      capLeft: s ? '0px' : (idx * 66) + 'px',
+      searching: s, notSearching: !s,
+      barW: s ? '68px' : '266px',
+      searchW: s ? '270px' : '68px',
+      searchBg: s ? 'rgba(255,255,255,.92)' : glass,
       startSearch: () => this.setState({ searching: true }),
       stopSearch: () => this.setState({ searching: false })
     };

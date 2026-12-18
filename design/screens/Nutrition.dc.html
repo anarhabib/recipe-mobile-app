@@ -41,7 +41,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     <a href="Home.dc.html" class="press glt" style="display:flex;align-items:center;gap:6px;background:rgba(24,32,12,.86);color:#FBFCF7;border-radius:999px;padding:0 16px;height:44px;text-decoration:none;font-size:14px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Əlavə et</a>
   </div>
 
-  <div class="st gl" style="position:relative;display:flex;margin:18px 16px 0;background:rgba(251,252,247,.55);border-radius:22px;padding:5px;animation-delay:.06s">
+  <div class="st gl" style="position:relative;display:flex;margin:18px 16px 0;background:rgba(251,252,247,.55);border-radius:24px;padding:5px;animation-delay:.06s">
     <span class="pill" style="position:absolute;top:5px;bottom:5px;width:calc((100% - 10px) / 7);left:{{pillLeft}};border-radius:18px;background:#18200C"></span>
     <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
       <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="position:relative;flex:1;border:0;background:transparent;cursor:pointer;font:inherit;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:{{d.fg}};transition:color .3s">
@@ -83,7 +83,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;padding:0 16px">
     <sc-for list="{{meals}}" as="m" hint-placeholder-count="3">
-      <div class="gl" style="display:flex;align-items:center;gap:12px;background:rgba(251,252,247,.55);border-radius:20px;padding:8px 14px 8px 8px;animation:{{swap}} .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:{{m.delay}}">
+      <div class="gl" style="display:flex;align-items:center;gap:12px;background:rgba(251,252,247,.55);border-radius:23px;padding:8px 14px 8px 8px;animation:{{swap}} .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:{{m.delay}}">
         <img src="{{m.img}}" alt="" style="width:44px;height:44px;border-radius:14px;object-fit:cover;display:block;background:#E4E9D6">
         <div style="flex:1"><div style="font-size:11px;color:#5C6650">{{m.when}}</div><div style="font-weight:600;font-size:14px">{{m.name}}</div></div>
         <b style="font-size:14px">{{m.kcal}}</b>
@@ -91,8 +91,8 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     </sc-for>
   </div>
 
-  <div style="position:absolute;left:20px;bottom:28px;width:350px;height:64px">
-    <dc-import name="NavBar" active="diary" hint-size="350px,64px"></dc-import>
+  <div style="position:absolute;left:20px;bottom:24px;width:350px;height:72px">
+    <dc-import name="NavBar" active="diary" hint-size="350px,72px"></dc-import>
   </div>
 </div>
 </x-dc>

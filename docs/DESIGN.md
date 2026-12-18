@@ -112,7 +112,7 @@ Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `Repaint
 
 ## 1c. Tab bar (glass, with Search as a separate button)
 
-**v3 update:** the pill is **dark glass** (`rgba(30,32,26,.58)`, blur 20, 1 px white line at 18%) with **white icons**. The active tab is a **white 52 px circle** with the icon in ink, which slides between tabs (animation 30); there is no dot. The separate Search circle is white (92%) with an ink icon. Sizes and the search morph stay the same.
+**v3.1 update (Anar's reference, 2026-12-18): four tab circles on a light glass bar, and Search as a separate circle with no bar behind it.** The bar is 266 × 68 with radius 34: **concentric corners**, outer radius = circle radius 29 + padding 5, with the same 5 px gap on every side; light frosted glass (`rgba(255,255,255,.22)`, blur 24, saturate 180%, 1 px white line at 55%, soft shadow), 24 px above the bottom, Inside it sit the four tab circles, each **58 px**, 8 px apart. The Search circle (68 px, as tall as the bar, the same circle glass) stands alone at the right end of the 350 px row. Each inactive circle is its own frosted glass (`rgba(46,44,36,.34)`, blur 18, saturate 170%, 1 px white line at 38%, soft shadow) with a **thin white line icon** (1.7 px stroke). The active tab is a **solid white circle** with the icon in ink; that white circle slides from tab to tab with a spring (animation 30, no squash). The Basket count badge sits on its circle's top-right. **Search morph:** the other three tab circles shrink to 0 and fade, the bar shrinks to hold just the active circle (68 px), and the Search circle stretches into a 270 px white field. Flutter: a `GlassSurface` bar holding a `Row` of `GlassSurface` circles in a `Stack` with an `AnimatedPositioned` white circle behind the icons. Everything below that says "pill" or "capsule" is replaced by this.
 
 Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
 
@@ -159,7 +159,16 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
 ## 3. Spacing, radius, sizes
 
 - Screen side padding is 20 px (24 px on Welcome and Cook). Gaps come from the scale 6, 8, 10, 12, 14, 16, 18, 22.
-- Radius: chips and pill buttons 999 (stadium), big cards 32, list cards 18–26, bottom sheets 36 (top corners only), icon tiles 12–14.
+- **Concentric radius rule (v3.1, required everywhere):** when a rounded thing sits inside a rounded container near its corner, **outer radius = inner radius + gap**, where gap = the container's padding **plus its border width**. The gap must be the same on every side the inner thing touches. Examples in the design:
+  - Tab bar: circles 58 (r 29), border 1 + padding 4 = gap 5, so bar radius 34 and height 68.
+  - Week strip (Diary): day pill r 18, gap 6, strip radius 24.
+  - Diary meal row: photo r 14, gap 9, row radius 23. Recipe ingredient row: swatch r 12, gap 11, row radius 23.
+  - Discover photo card r 30: arrow knob 44 (r 22) at inset 8; info pill 34 tall (r 17) at inset 13.
+  - Ink CTA 60 tall (r 30) with a 44 knob (r 22) at inset 8. Welcome CTA 68 (r 34) with a 56 knob at inset 6.
+  - Category chip 44 (r 22): photo 34 (r 17), border 1 + padding 4.
+  - Basket order card: CTA and icon circle are 60 (r 30), gap 9, card radius 39. Basket recipe card: thumbnail r 17, gap 13, radius 30. Island toast: icon r 18, gap 11, radius 29.
+  In Flutter, compute it instead of typing it: `outerRadius = innerRadius + padding + borderWidth` (add a helper `AppRadii.concentric(inner, gap)` in `lib/core/`).
+- Radius scale otherwise: chips and pill buttons 999 (stadium), bottom sheets 36 (top corners only).
 - Touch targets are at least 44 px. Round icon buttons are 46 px, the main CTA is 56 px tall, and nav items are 48 px.
 - Shadows are soft and tinted olive, for example `BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10))`.
 
