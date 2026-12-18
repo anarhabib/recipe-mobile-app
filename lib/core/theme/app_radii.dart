@@ -15,4 +15,13 @@ abstract final class AppRadii {
 
   /// Larger than any chip or button, so the ends become half circles.
   static const pill = BorderRadius.all(Radius.circular(999));
+
+  /// The radius of a container whose round child sits [gap] from its edge
+  /// (`docs/DESIGN.md` §3): outer = inner + gap, where the gap is the
+  /// container's padding plus its border. The corners then stay parallel.
+  static BorderRadius concentric(BorderRadius inner, double gap) {
+    final innerRadius = inner.topLeft.x;
+
+    return BorderRadius.all(Radius.circular(innerRadius + gap));
+  }
 }

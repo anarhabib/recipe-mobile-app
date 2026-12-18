@@ -109,7 +109,7 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
   3. `DiscoverState` keeps the picked category and, for Mətbəxlər, the picked kitchen. `TonightRecipe.pick` takes the filtered list.
   4. Widgets: `KitchenSelector` / `KitchenChip` become `CategorySelector` / `CategoryChip` (photo of the category's first recipe; a 2 × 2 photo collage for Mətbəxlər). New `KitchenChipRow` (animation 34). The heading becomes the category's title, and the right side shows the dish's kitchen.
   5. ARB, all three languages: title `Nə istəyirsən?` / `Что хочется?` / `What do you feel like?`; `Kasalar` / `Боулы` / `Bowls`; `Fit` / `Фит` / `Fit`; `Səhər` / `Завтрак` / `Breakfast`; `Doyumlu` / `Сытное` / `Hearty`; `Mətbəxlər` / `Кухни` / `Kitchens`; headings such as `Fit: 500 kkal-dan az`. Ask Anar to check the Azerbaijani.
-- [ ] **2.11 Recipe detail:** full-width photo header (DESIGN.md §1d, not the round photo), animations 11–16. Builds `BlurSwap` and `DrawCheck`.
+- [x] **2.11 Recipe detail:** full-width photo header (DESIGN.md §1d, not the round photo), animations 11–16. Builds `BlurSwap` and `DrawCheck`. Done before 2.9d and 2.10a, already in the v3 look; also builds `MeshBackground` for 2.9d. No steam (12): the v3 HTML removed it.
 - [ ] **2.12 How to make:** animations 25–28.
 - [ ] **2.13 Diary:** animations 17–20. Builds `RollingNumber`.
 - [ ] **2.14 Basket:** animations 21–24. Builds `AppToast`.

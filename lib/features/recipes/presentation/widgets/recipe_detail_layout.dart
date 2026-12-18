@@ -1,0 +1,91 @@
+import 'package:flutter/widgets.dart';
+import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+
+/// Where the sheet starts and how tall the photo above it is.
+typedef RecipeDetailFrame = ({double sheetTop, double photoHeight});
+
+/// Sizes and positions on Recipe detail, from `design/screens/Recipe.dc.html`.
+///
+/// They place this screen's pieces and are not part of the shared spacing
+/// scale in `AppSpacing`.
+abstract final class RecipeDetailLayout {
+  // Top: the round buttons over the full-width photo.
+  static const headerIcon = 22.0;
+  static const headerFill = 0.16;
+
+  /// The sheet starts at this share of the screen's height: 384 of 844.
+  static const double sheetTopShare = 384 / 844;
+
+  /// The photo runs this far under the sheet's round top corners.
+  static const photoOverlap = 36.0;
+
+  /// The photo settles from this zoom when the screen opens from a link.
+  static const photoSettle = 1.12;
+
+  /// The dark shade at the top of the photo, behind the round buttons.
+  static const shadeHeight = 140.0;
+  static const shadeAlpha = 0.45;
+
+  // Sheet.
+  static const sheetRise = 120.0;
+  static const sheetSide = 22.0;
+  static const titleGap = 2.0;
+
+  /// Room under the last row, so it can scroll above the bottom buttons.
+  static const scrollEnd = 120.0;
+  static const handleWidth = 40.0;
+  static const handleHeight = 5.0;
+  static const handleTop = 10.0;
+
+  /// Cards and rows rise this far as they fade in.
+  static const riseDistance = 16.0;
+
+  // Servings stepper (14).
+  static const stepCircle = 36.0;
+  static const stepIcon = 18.0;
+  static const stepCountWidth = 44.0;
+  static const stepPlusFill = 0.86;
+  static const stepDisabled = 0.4;
+  static const stepPressedScale = 0.92;
+  static const numberShift = 8.0;
+
+  // Nutrition card (13).
+  static const ring = 76.0;
+  static const ringStroke = 8.0;
+  static const barHeight = 6.0;
+  static const barLabelGap = 3.0;
+
+  // Ingredient rows (15).
+  static const rowTile = 36.0;
+
+  /// The tile's gap to the row's edge on the top, bottom and start: 10 px
+  /// of padding plus the 1 px glass line, so the row's radius is
+  /// concentric with the tile's (12 + 11 = 23).
+  static const double rowInset = AppSpacing.gap10 + AppGlass.lineWidth;
+
+  /// The amount and tick sit a little further from the end.
+  static const double rowEndInset = AppSpacing.gap12 + AppGlass.lineWidth;
+  static const rowHaveFill = 0.35;
+  static const rowPressedScale = 0.98;
+
+  // Bottom buttons (16).
+  static const footerTop = 20.0;
+  static const footerFill = 0.92;
+  static const howToFlex = 12;
+  static const basketFlex = 16;
+  static const buttonIcon = 18.0;
+  static const howToFill = 0.5;
+  static const inBasketFill = 0.6;
+  static const inBasketBorder = 2.0;
+  static const morphScale = 0.9;
+  static const morphBlur = 8.0;
+
+  /// Where the sheet starts on a screen of [size], and how tall the photo
+  /// is. The design is 390 × 844; shorter phones keep the same shares.
+  static RecipeDetailFrame frameFor(Size size) {
+    final sheetTop = size.height * sheetTopShare;
+
+    return (sheetTop: sheetTop, photoHeight: sheetTop + photoOverlap);
+  }
+}

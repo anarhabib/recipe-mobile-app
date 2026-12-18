@@ -1,0 +1,160 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/widgets/recipe_photo.dart';
+import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:mise/features/recipes/presentation/widgets/cook_this_button.dart';
+import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
+
+import '../../../../app/open_app.dart';
+import 'recipe_detail_test_helpers.dart';
+
+void main() {
+  group('RecipeDetailScreen actions', () {
+    testWidgets('the stepper changes servings and amounts', (tester) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+
+      expect(find.text('400 q'), findsOneWidget);
+
+      await tester.tap(buttonNamed('Porsiyanı artır'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('7'), findsOneWidget);
+      // 400 g of rice for 6, cooked for 7.
+      expect(find.text('467 q'), findsOneWidget);
+
+      await tester.tap(buttonNamed('Porsiyanı azalt'));
+      await tester.tap(buttonNamed('Porsiyanı azalt'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('5'), findsOneWidget);
+      expect(find.text('333 q'), findsOneWidget);
+    });
+
+    testWidgets('tapping an ingredient ticks it as at home', (tester) async {
+      final plov = await seedRecipe('shah-plov');
+      final count = plov.ingredients.length;
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+
+      final rice = find.byType(IngredientRow).first;
+      await tester.tap(rice);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(rice),
+        isSemantics(isButton: true, isToggled: true, hasToggledState: true),
+      );
+      expect(find.text('${count - 1} məhsulu səbətə at'), findsOneWidget);
+
+      await tester.tap(rice);
+      await tester.pumpAndSettle();
+
+      expect(find.text('$count məhsulu səbətə at'), findsOneWidget);
+    });
+
+    testWidgets('the basket button becomes In your basket, which opens it', (
+      tester,
+    ) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+
+      await tester.tap(find.textContaining('səbətə at'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Səbətdədir · Bax'), findsOneWidget);
+
+      await tester.tap(find.text('Səbətdədir · Bax'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BasketScreen), findsOneWidget);
+      expect(find.byType(RecipeDetailScreen), findsNothing);
+    });
+
+    testWidgets('Cook this on Discover opens the recipe, and Back returns', (
+      tester,
+    ) async {
+      setScreen(tester, const Size(390, 844));
+      await openApp(tester, route: AppRoute.discover);
+
+      await tester.tap(find.byType(CookThisButton));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RecipeDetailScreen), findsOneWidget);
+      expect(find.byType(RecipeHeaderPhoto), findsOneWidget);
+
+      await tester.tap(buttonNamed('Geri'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RecipeDetailScreen), findsNothing);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
+    });
+
+    testWidgets('the photo flies from the card to Recipe detail', (
+      tester,
+    ) async {
+      setScreen(tester, const Size(390, 844));
+      await tester.pumpWidget(testApp(language: 'az'));
+      goTo(tester, AppRoute.discover);
+      // Discover's entrance never settles with the tab bar's loops, so
+      // fixed times are pumped instead.
+      for (var frame = 0; frame < 30; frame++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      final card = tester.getRect(find.byType(RecipePhoto).last);
+      await tester.tap(find.byType(CookThisButton));
+      // Cook this decodes the bigger photo before it opens the recipe. The
+      // file is read in real time, which the test's fake clock doesn't pass.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Mid-flight both Heroes hold empty placeholders, and the photo is
+      // drawn on its own above the two screens, opening from a circle.
+      final heroes = find.byWidgetPredicate(
+        (widget) => widget is Hero && widget.tag == 'photo-shah-plov',
+      );
+      expect(heroes, findsNWidgets(2));
+      expect(
+        find.descendant(of: heroes, matching: find.byType(Image)),
+        findsNothing,
+      );
+      // The only plov photo left is the one in flight. Early on, its clip
+      // is still close to the card's circle.
+      final flying = find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName.contains('shah-plov'),
+      );
+      final clip = tester.widget<ClipRRect>(
+        find.ancestor(of: flying, matching: find.byType(ClipRRect)).first,
+      );
+      final radius = (clip.borderRadius as BorderRadius).topLeft.x;
+      expect(radius, greaterThan(card.width / 4));
+      expect(tester.takeException(), isNull);
+
+      await tester.pump(const Duration(seconds: 2));
+      final detail = tester.getRect(
+        find.descendant(
+          of: find.byType(RecipeDetailScreen),
+          matching: find.byType(RecipeHeaderPhoto),
+        ),
+      );
+      expect(detail.width, greaterThan(card.width));
+
+      await tester.pumpWidget(const SizedBox());
+      // The last frame started a zero-length entrance timer. A bare pump()
+      // doesn't move the fake clock, so move it one millisecond.
+      await tester.pump(const Duration(milliseconds: 1));
+    });
+  });
+}

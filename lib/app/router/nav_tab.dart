@@ -36,9 +36,7 @@ class NavTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final duration = ReducedMotion.duration(context, AppDurations.navSlide);
-    final iconColor = isActive ? colors.primary : colors.onSurface;
 
     return Semantics(
       button: true,
@@ -50,52 +48,104 @@ class NavTab extends StatelessWidget {
         onTap: onTap,
         pressedScale: NavLayout.lensScale,
         duration: AppDurations.lensPress,
-        child: Column(
-          mainAxisAlignment: .center,
-          spacing: NavLayout.dotGap,
-          children: [
-            AnimatedScale(
-              scale: isActive ? NavLayout.activeIconScale : 1,
-              duration: duration,
-              curve: AppCurves.spring,
-              child: Stack(
-                children: [
-                  AnimatedOpacity(
-                    opacity: isActive ? NavLayout.activeIconFill : 0,
-                    duration: duration,
-                    child: Icon(
-                      filledIcon,
-                      size: NavLayout.tabIcon,
-                      color: colors.primary,
-                    ),
-                  ),
-                  TweenAnimationBuilder<Color?>(
-                    tween: ColorTween(end: iconColor),
-                    duration: duration,
-                    curve: AppCurves.smoothOut,
-                    builder: (context, color, _) => Icon(
-                      icon,
-                      key: iconKey,
-                      size: NavLayout.tabIcon,
-                      color: color,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            AnimatedOpacity(
-              opacity: isActive ? 1 : 0,
-              duration: duration,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: .circle,
-                  color: colors.primary,
+        // Closed icons sit in the middle of the bar. The open icon lifts by
+        // half the dot's room, so icon and dot together are centered.
+        child: SizedBox.expand(
+          child: Stack(
+            alignment: .center,
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: isActive ? NavLayout.activeLift : 0),
+                duration: duration,
+                curve: AppCurves.smoothOut,
+                builder: (context, lift, icon) =>
+                    Transform.translate(offset: Offset(0, -lift), child: icon),
+                child: _TabIcon(
+                  icon: icon,
+                  filledIcon: filledIcon,
+                  isActive: isActive,
+                  iconKey: iconKey,
                 ),
-                child: const SizedBox.square(dimension: NavLayout.dot),
               ),
-            ),
-          ],
+              Transform.translate(
+                offset: const Offset(0, NavLayout.dotOffset),
+                child: _ActiveDot(isActive: isActive, duration: duration),
+              ),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+/// The tab's icon. When open it turns olive, gets a faint filled copy
+/// under it, and grows a little.
+class _TabIcon extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.filledIcon,
+    required this.isActive,
+    required this.iconKey,
+  });
+
+  final IconData icon;
+  final IconData filledIcon;
+  final bool isActive;
+  final Key? iconKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final duration = ReducedMotion.duration(context, AppDurations.navSlide);
+    final iconColor = isActive ? colors.primary : colors.onSurface;
+
+    return AnimatedScale(
+      scale: isActive ? NavLayout.activeIconScale : 1,
+      duration: duration,
+      curve: AppCurves.spring,
+      child: Stack(
+        children: [
+          AnimatedOpacity(
+            opacity: isActive ? NavLayout.activeIconFill : 0,
+            duration: duration,
+            child: Icon(
+              filledIcon,
+              size: NavLayout.tabIcon,
+              color: colors.primary,
+            ),
+          ),
+          TweenAnimationBuilder<Color?>(
+            tween: ColorTween(end: iconColor),
+            duration: duration,
+            curve: AppCurves.smoothOut,
+            builder: (context, color, _) =>
+                Icon(icon, key: iconKey, size: NavLayout.tabIcon, color: color),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The olive dot under the open tab's icon.
+class _ActiveDot extends StatelessWidget {
+  const new({required this.isActive, required this.duration});
+
+  final bool isActive;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedOpacity(
+      opacity: isActive ? 1 : 0,
+      duration: duration,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: .circle,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        child: const SizedBox.square(dimension: NavLayout.dot),
       ),
     );
   }

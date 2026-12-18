@@ -1,0 +1,89 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_radii.dart';
+import 'package:mise/core/theme/app_shadows.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+
+/// The round buttons over the photo: Back on the left, and the basket on
+/// the right, which the added dot flies to.
+class RecipeTopBar extends StatelessWidget {
+  const new({
+    required this.basketKey,
+    required this.onBack,
+    required this.onBasket,
+    super.key,
+  });
+
+  /// Marks the basket button, so the flying dot knows where to land.
+  final GlobalKey basketKey;
+  final VoidCallback onBack;
+  final VoidCallback onBasket;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
+    return Row(
+      mainAxisAlignment: .spaceBetween,
+      children: [
+        _RoundButton(
+          icon: Icons.chevron_left_rounded,
+          label: texts.back,
+          onTap: onBack,
+        ),
+        _RoundButton(
+          key: basketKey,
+          icon: Icons.shopping_basket_outlined,
+          label: texts.navBasket,
+          onTap: onBasket,
+        ),
+      ],
+    );
+  }
+}
+
+/// A 46 px glass circle in a 48 px tap area, on the olive background.
+class _RoundButton extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
+
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      child: SizedBox.square(
+        dimension: AppSpacing.tapTarget,
+        child: Center(
+          child: GlassSurface(
+            borderRadius: AppRadii.pill,
+            fill: onPrimary.withValues(alpha: RecipeDetailLayout.headerFill),
+            tinted: true,
+            shadows: AppShadows.glassTinted,
+            child: SizedBox.square(
+              dimension: AppSpacing.iconButton,
+              child: Icon(
+                icon,
+                size: RecipeDetailLayout.headerIcon,
+                color: onPrimary,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

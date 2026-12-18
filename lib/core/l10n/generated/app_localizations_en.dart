@@ -152,4 +152,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String recipeMeta(String kitchen, int minutes, String difficulty) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$kitchen · $minutesString min · $difficulty';
+  }
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String recipeServingsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'servings',
+      one: 'serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeServingsLess => 'Fewer servings';
+
+  @override
+  String get recipeServingsMore => 'More servings';
+
+  @override
+  String get kcalUnit => 'kcal';
+
+  @override
+  String get macroFat => 'Fat';
+
+  @override
+  String get recipeIngredients => 'Ingredients';
+
+  @override
+  String get recipeIngredientsHint => 'Tap what you have';
+
+  @override
+  String amountGrams(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString g';
+  }
+
+  @override
+  String amountPieces(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString pcs',
+      one: '$amountString pc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountSheets(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString sheets',
+      one: '$amountString sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountTablespoons(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString tbsp';
+  }
+
+  @override
+  String amountCloves(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString cloves',
+      one: '$amountString clove',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeHowToMake => 'How to make';
+
+  @override
+  String recipeAddMissing(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $countString items to basket',
+      one: 'Add $countString item to basket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeAllAtHome => 'You have everything';
+
+  @override
+  String get recipeInBasket => 'In your basket · View';
+
+  @override
+  String get recipeLoading => 'Loading the recipe';
+
+  @override
+  String get recipeLoadError => 'Couldn\'t load the recipe.';
+
+  @override
+  String get recipeNotFound => 'This recipe wasn\'t found.';
 }

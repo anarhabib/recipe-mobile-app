@@ -1,0 +1,32 @@
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+
+/// Turns recipe codes into words in the app's language.
+///
+/// Units and difficulty are stored as codes, and their words live in the
+/// ARB files, because Russian amounts need plurals (1 лист, 2 листа).
+abstract final class RecipeLabels {
+  /// [amount] with its unit, such as `400 q` or `4,5 листа`.
+  static String amount(
+    AppLocalizations texts,
+    IngredientUnit unit,
+    double amount,
+  ) {
+    return switch (unit) {
+      IngredientUnit.gram => texts.amountGrams(amount),
+      IngredientUnit.piece => texts.amountPieces(amount),
+      IngredientUnit.sheet => texts.amountSheets(amount),
+      IngredientUnit.tablespoon => texts.amountTablespoons(amount),
+      IngredientUnit.clove => texts.amountCloves(amount),
+    };
+  }
+
+  static String difficulty(AppLocalizations texts, Difficulty difficulty) {
+    return switch (difficulty) {
+      Difficulty.easy => texts.difficultyEasy,
+      Difficulty.medium => texts.difficultyMedium,
+      Difficulty.hard => texts.difficultyHard,
+    };
+  }
+}

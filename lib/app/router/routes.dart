@@ -4,14 +4,18 @@
 /// `AppRoute.diary.path`. The route's name for `goNamed` is the value's own
 /// name, such as `AppRoute.diary.name`.
 ///
-/// Full-screen routes (Recipe detail, How to make) are added in the tasks
-/// that build those screens.
+/// Full-screen routes open above the tab bar. How to make is added in task
+/// 2.12.
 enum AppRoute {
   welcome('/welcome'),
   discover('/'),
   diary('/diary'),
   basket('/basket'),
-  profile('/profile');
+  profile('/profile'),
+
+  /// One recipe. Open it with `pushNamed`, giving the id in
+  /// `pathParameters` and the `Recipe` as `extra` when you have it.
+  recipe('/recipe/:id');
 
   new(this.path);
 

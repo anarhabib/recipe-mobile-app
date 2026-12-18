@@ -1,0 +1,47 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
+
+part 'recipe_detail_state.freezed.dart';
+
+/// What Recipe detail shows: the recipe, how many people it is cooked for,
+/// which ingredients are already at home, and whether the rest went to the
+/// basket. Nothing here is saved yet; Phase 3 stores the pantry and basket.
+@freezed
+abstract class RecipeDetailState with _$RecipeDetailState {
+  const factory({
+    required Recipe recipe,
+    required Kitchen kitchen,
+    required int servings,
+
+    /// Ingredient ids ticked as "at home".
+    @Default(<String>{}) Set<String> haveIds,
+    @Default(false) bool inBasket,
+
+    /// Whether the last servings change went up, so numbers swap upward.
+    @Default(true) bool servingsRose,
+  }) = _RecipeDetailState;
+
+  const new _();
+
+  bool get canAddServing => servings < ServingScaler.maxServings;
+
+  bool get canRemoveServing => servings > ServingScaler.minServings;
+
+  bool has(RecipeIngredient line) => haveIds.contains(line.ingredient.id);
+
+  /// How many ingredients are not at home and would go to the basket.
+  int get missingCount => recipe.ingredients.where((line) => !has(line)).length;
+
+  /// The amount of [line] for [servings], rounded for the cook.
+  double amountOf(RecipeIngredient line) {
+    return ServingScaler.scaledAmount(
+      line.amount,
+      line.ingredient.unit,
+      from: recipe.servings,
+      to: servings,
+    );
+  }
+}

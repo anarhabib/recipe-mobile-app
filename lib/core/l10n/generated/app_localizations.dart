@@ -312,6 +312,150 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Yenidən cəhd et'**
   String get retry;
+
+  /// Screen reader name of a back button.
+  ///
+  /// In az, this message translates to:
+  /// **'Geri'**
+  String get back;
+
+  /// Line above the dish name on Recipe detail: kitchen name (not declined), cooking time and difficulty.
+  ///
+  /// In az, this message translates to:
+  /// **'{kitchen} · {minutes} dəq · {difficulty}'**
+  String recipeMeta(String kitchen, int minutes, String difficulty);
+
+  /// How hard a recipe is.
+  ///
+  /// In az, this message translates to:
+  /// **'Asan'**
+  String get difficultyEasy;
+
+  /// How hard a recipe is.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta'**
+  String get difficultyMedium;
+
+  /// How hard a recipe is.
+  ///
+  /// In az, this message translates to:
+  /// **'Çətin'**
+  String get difficultyHard;
+
+  /// Small word under the number in the servings stepper. Only the word is shown; the number is above it.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{porsiya}}'**
+  String recipeServingsUnit(int count);
+
+  /// Screen reader name of the − button in the servings stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Porsiyanı azalt'**
+  String get recipeServingsLess;
+
+  /// Screen reader name of the + button in the servings stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Porsiyanı artır'**
+  String get recipeServingsMore;
+
+  /// Unit under the calorie number in the ring.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal'**
+  String get kcalUnit;
+
+  /// Nutrient name next to an amount in grams.
+  ///
+  /// In az, this message translates to:
+  /// **'Yağ'**
+  String get macroFat;
+
+  /// Section title above the ingredient list.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyentlər'**
+  String get recipeIngredients;
+
+  /// Hint next to the Ingredients title: tapping an ingredient marks it as already at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanlara toxun'**
+  String get recipeIngredientsHint;
+
+  /// An ingredient amount in grams.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} q'**
+  String amountGrams(num amount);
+
+  /// An ingredient amount counted in pieces, such as onions. Can be a half (0,5).
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} ədəd'**
+  String amountPieces(num amount);
+
+  /// An ingredient amount counted in sheets, such as thin lavash. Can be a half (0,5).
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} vərəq'**
+  String amountSheets(num amount);
+
+  /// An ingredient amount in tablespoons. Can be a half (0,5).
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} xörək qaşığı'**
+  String amountTablespoons(num amount);
+
+  /// An ingredient amount counted in garlic cloves. Can be a half (0,5).
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} diş'**
+  String amountCloves(num amount);
+
+  /// Dark button at the bottom of Recipe detail. Opens step-by-step cooking.
+  ///
+  /// In az, this message translates to:
+  /// **'Necə bişirilir'**
+  String get recipeHowToMake;
+
+  /// Olive button at the bottom of Recipe detail: puts the ingredients not ticked as at home into the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} məhsulu səbətə at'**
+  String recipeAddMissing(int count);
+
+  /// Shown on the basket button when every ingredient is ticked as at home. Nothing to add.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı evdə var'**
+  String get recipeAllAtHome;
+
+  /// The basket button after the ingredients were added. Opens the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətdədir · Bax'**
+  String get recipeInBasket;
+
+  /// Screen reader text while Recipe detail loads.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept yüklənir'**
+  String get recipeLoading;
+
+  /// Shown on Recipe detail when the recipe can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti yükləmək alınmadı.'**
+  String get recipeLoadError;
+
+  /// Shown on Recipe detail when no recipe has the id in the link.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu resept tapılmadı.'**
+  String get recipeNotFound;
 }
 
 class _AppLocalizationsDelegate

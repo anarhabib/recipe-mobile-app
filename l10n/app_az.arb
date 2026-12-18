@@ -190,5 +190,156 @@
   "retry": "Yenidən cəhd et",
   "@retry": {
     "description": "Button that tries a failed action again."
+  },
+  "back": "Geri",
+  "@back": {
+    "description": "Screen reader name of a back button."
+  },
+  "recipeMeta": "{kitchen} · {minutes} dəq · {difficulty}",
+  "@recipeMeta": {
+    "description": "Line above the dish name on Recipe detail: kitchen name (not declined), cooking time and difficulty.",
+    "placeholders": {
+      "kitchen": {
+        "type": "String",
+        "example": "Azərbaycan"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "difficulty": {
+        "type": "String",
+        "example": "Orta"
+      }
+    }
+  },
+  "difficultyEasy": "Asan",
+  "@difficultyEasy": {
+    "description": "How hard a recipe is."
+  },
+  "difficultyMedium": "Orta",
+  "@difficultyMedium": {
+    "description": "How hard a recipe is."
+  },
+  "difficultyHard": "Çətin",
+  "@difficultyHard": {
+    "description": "How hard a recipe is."
+  },
+  "recipeServingsUnit": "{count, plural, other{porsiya}}",
+  "@recipeServingsUnit": {
+    "description": "Small word under the number in the servings stepper. Only the word is shown; the number is above it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeServingsLess": "Porsiyanı azalt",
+  "@recipeServingsLess": {
+    "description": "Screen reader name of the − button in the servings stepper."
+  },
+  "recipeServingsMore": "Porsiyanı artır",
+  "@recipeServingsMore": {
+    "description": "Screen reader name of the + button in the servings stepper."
+  },
+  "kcalUnit": "kkal",
+  "@kcalUnit": {
+    "description": "Unit under the calorie number in the ring."
+  },
+  "macroFat": "Yağ",
+  "@macroFat": {
+    "description": "Nutrient name next to an amount in grams."
+  },
+  "recipeIngredients": "İnqrediyentlər",
+  "@recipeIngredients": {
+    "description": "Section title above the ingredient list."
+  },
+  "recipeIngredientsHint": "Evdə olanlara toxun",
+  "@recipeIngredientsHint": {
+    "description": "Hint next to the Ingredients title: tapping an ingredient marks it as already at home."
+  },
+  "amountGrams": "{amount} q",
+  "@amountGrams": {
+    "description": "An ingredient amount in grams.",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountPieces": "{amount} ədəd",
+  "@amountPieces": {
+    "description": "An ingredient amount counted in pieces, such as onions. Can be a half (0,5).",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountSheets": "{amount} vərəq",
+  "@amountSheets": {
+    "description": "An ingredient amount counted in sheets, such as thin lavash. Can be a half (0,5).",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountTablespoons": "{amount} xörək qaşığı",
+  "@amountTablespoons": {
+    "description": "An ingredient amount in tablespoons. Can be a half (0,5).",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountCloves": "{amount} diş",
+  "@amountCloves": {
+    "description": "An ingredient amount counted in garlic cloves. Can be a half (0,5).",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "recipeHowToMake": "Necə bişirilir",
+  "@recipeHowToMake": {
+    "description": "Dark button at the bottom of Recipe detail. Opens step-by-step cooking."
+  },
+  "recipeAddMissing": "{count} məhsulu səbətə at",
+  "@recipeAddMissing": {
+    "description": "Olive button at the bottom of Recipe detail: puts the ingredients not ticked as at home into the basket.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "recipeAllAtHome": "Hamısı evdə var",
+  "@recipeAllAtHome": {
+    "description": "Shown on the basket button when every ingredient is ticked as at home. Nothing to add."
+  },
+  "recipeInBasket": "Səbətdədir · Bax",
+  "@recipeInBasket": {
+    "description": "The basket button after the ingredients were added. Opens the basket."
+  },
+  "recipeLoading": "Resept yüklənir",
+  "@recipeLoading": {
+    "description": "Screen reader text while Recipe detail loads."
+  },
+  "recipeLoadError": "Resepti yükləmək alınmadı.",
+  "@recipeLoadError": {
+    "description": "Shown on Recipe detail when the recipe can't be read."
+  },
+  "recipeNotFound": "Bu resept tapılmadı.",
+  "@recipeNotFound": {
+    "description": "Shown on Recipe detail when no recipe has the id in the link."
   }
 }

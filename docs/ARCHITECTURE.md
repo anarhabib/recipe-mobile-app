@@ -64,6 +64,7 @@ recipe_app/
 │   │   │   ├── app_spacing.dart  ← gaps, paddings, fixed sizes
 │   │   │   ├── app_radii.dart
 │   │   │   ├── app_shadows.dart
+│   │   │   ├── app_mesh.dart     ← the mesh gradient's base and glow colors
 │   │   │   └── app_theme.dart    ← ThemeData (Material 3) built from the above
 │   │   ├── motion/
 │   │   │   ├── app_curves.dart   ← smoothOut, spring, softSpring, fly, dramatic
@@ -71,6 +72,7 @@ recipe_app/
 │   │   │   └── reduced_motion.dart ← helper that reads disableAnimations
 │   │   ├── widgets/              ← shared building blocks
 │   │   │   ├── glass_surface.dart ← frosted glass for every floating surface (DESIGN §1b)
+│   │   │   ├── mesh_background.dart ← shared mesh gradient behind light screens (DESIGN §0, colors in theme/app_mesh.dart)
 │   │   │   ├── pressable.dart    ← press-to-scale wrapper (animation 29)
 │   │   │   ├── sliding_pill_selector.dart (animations 6, 17, 21)
 │   │   │   ├── progress_ring.dart  ← CustomPainter ring (13, 19, 26)
@@ -135,7 +137,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 - `StatefulShellRoute.indexedStack` holds 4 branches: Discover `/`, Diary `/diary`, Basket `/basket` and Profile `/profile`. Each tab keeps its own back stack.
 - Full-screen routes push above the shell: `/welcome`, `/recipe/:id`, `/recipe/:id/cook`.
 - Route paths and names live in `routes.dart`. Never type a path string in a widget.
-- Use custom transitions with `CustomTransitionPage`: the recipe detail uses a `Hero` for the plate (`tag: 'plate-${recipe.id}'`), and cooking mode slides up.
+- Use custom transitions with `CustomTransitionPage`: the recipe detail uses a `Hero` for the dish photo (`tag: 'photo-${recipe.id}'`, with the `Recipe` passed as `extra` so the photo is there on the first frame), and cooking mode slides up.
 - A redirect sends first-time users to `/welcome` (an onboarding-done flag stored in Hive).
 
 ## 6. Theming and design tokens

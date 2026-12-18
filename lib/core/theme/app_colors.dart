@@ -21,4 +21,7 @@ abstract final class AppColors {
 
   /// Page dots that are not the current page. Decoration only, never text.
   static const dotIdle = Color(0xFFB9C2A6);
+
+  /// The small grab handle at the top of a sheet. Decoration only.
+  static const sheetHandle = Color(0xFFC5CCB4);
 }

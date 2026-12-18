@@ -49,6 +49,11 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x40000000), blurRadius: 40, offset: Offset(0, 20)),
   ];
 
+  /// A sheet lying over a photo, such as on Recipe detail.
+  static const sheet = [
+    BoxShadow(color: Color(0x1F000000), blurRadius: 30, offset: Offset(0, -10)),
+  ];
+
   /// The big plate on the olive top of Recipe detail.
   static const plateOnOlive = [
     BoxShadow(color: Color(0x4D000000), blurRadius: 50, offset: Offset(0, 30)),

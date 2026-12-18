@@ -12,6 +12,10 @@ import 'package:mise/core/widgets/outer_shadow_painter.dart';
 /// Plain glass is the light surface color at 55%. A [tinted] button keeps its
 /// own [fill] color, such as olive at 88%, with a softer edge.
 ///
+/// Glass that sits on other glass, such as a card inside a sheet, passes
+/// `blurred: false`: it keeps the fill and the light edges but doesn't blur
+/// again, because stacked blurs are slow and look muddy (§1b).
+///
 /// When the phone asks for high contrast, the glass becomes nearly solid and
 /// stops blurring, so text on it stays readable.
 class GlassSurface extends StatelessWidget {
@@ -21,6 +25,7 @@ class GlassSurface extends StatelessWidget {
     this.fill,
     this.tinted = false,
     this.shadows = AppShadows.glass,
+    this.blurred = true,
     super.key,
   });
 
@@ -32,6 +37,7 @@ class GlassSurface extends StatelessWidget {
   final Color? fill;
   final bool tinted;
   final List<BoxShadow> shadows;
+  final bool blurred;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +68,7 @@ class GlassSurface extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: borderRadius,
-          child: highContrast
+          child: highContrast || !blurred
               ? glass
               : BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),

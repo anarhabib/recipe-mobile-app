@@ -14,6 +14,10 @@ abstract final class AppGlass {
   /// Plain glass: cards, chips and light buttons.
   static const double lightFill = 0.55;
 
+  /// Light glass cards on the mesh gradient (v3). The design says 46–50%;
+  /// 60% keeps muted text at 4.5:1 over the strongest glow.
+  static const double meshCardFill = 0.6;
+
   /// The tab bar, a little more solid so the icons stay readable.
   static const double barFill = 0.62;
 
