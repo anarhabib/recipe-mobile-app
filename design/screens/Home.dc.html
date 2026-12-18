@@ -25,11 +25,11 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F4F5F1;font-family:Inter,sans-serif;color:#18200C">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(120% 60% at 100% 0%,#F3BE5E 0%,rgba(243,190,94,0) 72%),radial-gradient(90% 50% at 0% 45%,#BFD06A 0%,rgba(191,208,106,0) 74%),radial-gradient(110% 55% at 100% 100%,#F09A7C 0%,rgba(240,154,124,0) 72%),#F4F5F1;font-family:Inter,sans-serif;color:#18200C">
   <div class="st" style="display:flex;align-items:center;justify-content:space-between;padding:56px 20px 0">
     <div style="width:48px;height:48px;border-radius:50%;background:#F0A830;display:flex;align-items:center;justify-content:center;font-family:'Onest',sans-serif;font-weight:800;font-size:19px">A</div>
     <div style="flex:1;margin-left:12px;font-size:14px;color:#5C6650">Salam, <b style="color:#18200C">Anar</b></div>
-    <button aria-label="Bildirişlər" style="position:relative;width:48px;height:48px;border-radius:50%;border:1px solid #E6E8E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(24,32,12,.06)">
+    <button aria-label="Bildirişlər" style="position:relative;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(24,32,12,.06)">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>
       <span style="position:absolute;top:12px;right:13px;width:8px;height:8px;border-radius:50%;background:#D9481C"></span>
     </button>
@@ -42,7 +42,7 @@ body{margin:0}
 
   <div class="st" role="group" aria-label="Kateqoriyalar" style="display:flex;gap:8px;padding:18px 20px 0;overflow-x:auto;scrollbar-width:none;animation-delay:.12s">
     <sc-for list="{{cats}}" as="k" hint-placeholder-count="5">
-      <button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 5px;border-radius:999px;border:1px solid {{k.border}};cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:{{k.fg}};background:{{k.bg}}">
+      <button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 5px;border-radius:999px;border:1px solid {{k.border}};backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:{{k.fg}};background:{{k.bg}}">
         <sc-if value="{{k.photo}}" hint-placeholder-val="{{ true }}"><img src="{{k.img}}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block"></sc-if>
         <sc-if value="{{k.globe}}" hint-placeholder-val="{{ false }}"><span style="width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:#FFFFFF"><img src="/_blob/b149eacd5208821dc8da33a4538b0b46" alt="" style="width:100%;height:100%;object-fit:cover"><img src="/_blob/51de4249dc66796bceded4f40ccc12f1" alt="" style="width:100%;height:100%;object-fit:cover"><img src="/_blob/fbc241a57da5d030c8ad9eeacfa0c290" alt="" style="width:100%;height:100%;object-fit:cover"><img src="/_blob/9653476429e84517ade4e0d8090972b7" alt="" style="width:100%;height:100%;object-fit:cover"></span></sc-if>
         {{k.name}}
@@ -53,7 +53,7 @@ body{margin:0}
   <sc-if value="{{world}}" hint-placeholder-val="{{ false }}">
     <div role="group" aria-label="Dünya mətbəxləri" style="display:flex;gap:6px;padding:10px 20px 0;overflow-x:auto;scrollbar-width:none;animation:rise .4s cubic-bezier(.2,.8,.2,1) both">
       <sc-for list="{{cuisines}}" as="cu" hint-placeholder-count="5">
-        <button class="chip" onClick="{{cu.pick}}" aria-pressed="{{cu.on}}" style="flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid {{cu.border}};cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:{{cu.fg}};background:{{cu.bg}}">{{cu.name}}</button>
+        <button class="chip" onClick="{{cu.pick}}" aria-pressed="{{cu.on}}" style="flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid {{cu.border}};backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:{{cu.fg}};background:{{cu.bg}}">{{cu.name}}</button>
       </sc-for>
     </div>
   </sc-if>
@@ -111,13 +111,13 @@ class Component extends DCLogic {
       cats: K.map((x) => {
         const on = x.id === this.state.k;
         return { ...x, on, photo: x.id !== 'world', globe: x.id === 'world', img: x.id === 'world' ? '' : RC[x.list[0]].thumb,
-          fg: on ? '#FFFFFF' : '#18200C', bg: on ? '#18200C' : '#FFFFFF', border: on ? '#18200C' : '#E6E8E1',
+          fg: on ? '#FFFFFF' : '#18200C', bg: on ? '#18200C' : 'rgba(255,255,255,.5)', border: on ? '#18200C' : 'rgba(255,255,255,.75)',
           pick: () => this.setState((s) => ({ k: x.id, flip: !s.flip })) };
       }),
       world,
       cuisines: W.map((x) => {
         const on = x[0] === this.state.w;
-        return { name: x[1], on, fg: on ? '#FFFFFF' : '#18200C', bg: on ? '#4E6A0F' : '#FFFFFF', border: on ? '#4E6A0F' : '#E6E8E1',
+        return { name: x[1], on, fg: on ? '#FFFFFF' : '#18200C', bg: on ? '#18200C' : 'rgba(255,255,255,.5)', border: on ? '#18200C' : 'rgba(255,255,255,.75)',
           pick: () => this.setState((s) => ({ w: x[0], flip: !s.flip })) };
       }),
       cards: list.map((id, i) => ({ ...RC[id], h: cardH, delay: (i * 0.08) + 's' })),

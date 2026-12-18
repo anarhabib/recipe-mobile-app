@@ -91,6 +91,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | One design language: every light screen uses the same mesh gradient and light glass cards; buttons are ink (main) or light glass (secondary), white on dark photo screens; the Diary ring card is dark glass (DESIGN.md §0). Replaces the white-card rule from earlier today | Anar: "all pages have to be same design language" |
 | 2026-12-18 | Diary, Basket and Profile use a soft mesh gradient background with light glass cards (DESIGN.md §0) | Anar: on plain white the glass can't be seen |
 | 2026-12-18 | Design v3: photo-led and clean (DESIGN.md §0). Off-white page, white cards, no color blobs, glass only over photos, dark glass tab bar. Tasks 2.9d and 2.10a rebuild the finished Welcome, tab bar and Discover to match | Anar sent a reference and said "design must look like this mostly" |
 | 2026-12-18 | Recipe detail shows a full-width photo header instead of the round photo; the sheet overlaps it. Animation 11 becomes a scale-settle and fade | Anar's choice, from a reference screenshot ("I want this type full image") |
