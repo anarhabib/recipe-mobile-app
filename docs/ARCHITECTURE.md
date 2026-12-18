@@ -90,9 +90,9 @@ recipe_app/
 │       │   └── presentation/ (welcome_screen.dart, widgets/)
 │       ├── recipes/              ← Discover, search, recipe detail, favorites
 │       │   ├── domain/
-│       │   │   ├── entities/ (recipe.dart, kitchen.dart, ingredient.dart, recipe_step.dart, nutrition.dart)
+│       │   │   ├── entities/ (recipe.dart, kitchen.dart, meal_category.dart, ingredient.dart, recipe_step.dart, nutrition.dart)
 │       │   │   ├── repositories/recipe_repository.dart   ← abstract
-│       │   │   └── services/serving_scaler.dart, nutrition_calculator.dart
+│       │   │   └── services/serving_scaler.dart, nutrition_calculator.dart, category_filter.dart
 │       │   ├── data/
 │       │   │   ├── dtos/ (recipe_dto.dart …)            ← JSON shapes
 │       │   │   ├── sources/ (recipe_local_source.dart, recipe_remote_source.dart)
@@ -100,7 +100,7 @@ recipe_app/
 │       │   └── presentation/
 │       │       ├── providers/ (kitchens_provider.dart, recipe_detail_controller.dart …)
 │       │       ├── screens/ (discover_screen.dart, recipe_detail_screen.dart, search_screen.dart)
-│       │       └── widgets/ (kitchen_chip.dart, recipe_hero_card.dart, ingredient_tile.dart …)
+│       │       └── widgets/ (category_selector.dart, category_chip.dart, kitchen_chip_row.dart, recipe_hero_card.dart, ingredient_tile.dart …)
 │       ├── cooking/              ← How to make (cooking mode)
 │       │   ├── domain/ (cooking_session.dart, step_timer.dart)
 │       │   └── presentation/ (cook_mode_screen.dart, cook_mode_controller.dart, widgets/)

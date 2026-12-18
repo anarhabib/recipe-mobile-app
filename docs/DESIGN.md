@@ -170,7 +170,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
 | 4 | Welcome | **Floating tags:** rise in, then bob ±12 px forever | 0.7 s, then a 5 s loop | ease-in-out | `.animate(onPlay: (c) => c.repeat(reverse: true)).moveY()` |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
-| 6 | Home | **Sliding kitchen pill:** the highlight moves under the tapped kitchen | 0.55 s | spring | `AnimatedPositioned` inside a `Stack` |
+| 6 | Home | **Sliding category pill:** the highlight moves under the tapped meal category (Kasalar, Fit, Səhər, Doyumlu, Mətbəxlər) | 0.55 s | spring | `AnimatedPositioned` inside a `Stack` |
 | 7 | Home | **Card swap:** the recipe card enters from +60 px x and +4° rotation; the back card follows 80 ms later | 0.6 s / 0.7 s | smoothOut | `AnimatedSwitcher` with a custom transition and `ValueKey(kitchenId)` |
 | 8 | Home | **3D tilt:** the card stack tilts up to ±7° toward the finger and springs back on release | 0.35 s | smoothOut | `Transform` with `Matrix4.identity()..setEntry(3,2,0.001)..rotateX()..rotateY()` from `onPanUpdate` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
@@ -198,11 +198,12 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
 | 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
 | 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
+| 34 | Home | **Kitchen chips reveal:** picking Mətbəxlər slides in a row of world kitchen chips (rise 24 px and fade); the picked chip turns tinted dark glass | 0.4 s | smoothOut | `AnimatedSize` plus `animateOnce` fade and slide; chip colors with `AnimatedContainer` |
 
 ## 5. Screens and navigation
 
 1. **Welcome** (`Main.dc.html`) → Start cooking → Home. The app adds a small AZ / RU / EN switch, which is not in the HTML.
-2. **Discover** (`Home.dc.html`): kitchens, tonight's recipe card, today's kcal, bottom nav
+2. **Discover** (`Home.dc.html`): "Nə istəyirsən?" meal category selector (Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər with a globe icon, which reveals a row of world kitchen chips), the category's recipe card, today's kcal, bottom nav. Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving).
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
 5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)

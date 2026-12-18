@@ -5,7 +5,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.11 Recipe detail (not started). 2.9a, 2.9b and 2.9c are committed on `feat/glass-tab-bar`, `feat/real-photos` and `feat/seed-fixes`, each stacked on the one before. 2.10 is done on `feat/discover` (rebased onto `feat/seed-fixes`), not committed yet. Design update 2 on 2026-12-18: the HTML screens are now in Azerbaijani with the Onest font, real dish photos (`assets/images/recipes/`, DESIGN.md §1d) and real per-serving numbers from the seed; photos don't spin.
+- **Current task:** 2.10a Meal categories on Discover (not started), then 2.11 Recipe detail. Anar changed Discover on 2026-12-18: meal categories (Kasalar, Fit, Səhər, Doyumlu) replace the kitchen selector, and Mətbəxlər (world kitchens) is the last choice. See ROADMAP 2.10a, DESIGN.md §5 and animation 34, and `design/screens/Home.dc.html`.
+- **Before that:** 2.11 Recipe detail was next. 2.9a, 2.9b and 2.9c are committed on `feat/glass-tab-bar`, `feat/real-photos` and `feat/seed-fixes`, each stacked on the one before. 2.10 is done on `feat/discover` (rebased onto `feat/seed-fixes`), not committed yet. Design update 2 on 2026-12-18: the HTML screens are now in Azerbaijani with the Onest font, real dish photos (`assets/images/recipes/`, DESIGN.md §1d) and real per-serving numbers from the seed; photos don't spin.
 - **Design update 1:** the design changed on 2026-12-18: frosted glass everywhere and a new icon-only tab bar with a separate Search button. See DESIGN.md §1b, §1c and animations 30, 32, 33, and `design/screens/NavBar.dc.html`. After it: 2.10 Discover.
 - **Next step:** 2.11: read `design/screens/Recipe.dc.html` and DESIGN.md §4 animations 11–16. Add the `/recipe/:id` route; Discover's Cook this (`onCook`) and the card photo's `Hero(tag: 'photo-${recipe.id}')` are ready for it. `ProgressRing` (built in 2.10) draws the calorie ring.
 - **Done before this:** 2.1 to 2.9 merged into `main`. 2.9a–2.9c committed on their stacked branches, not pushed; 2.10 on `feat/discover`, not committed.
@@ -90,6 +91,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | Discover browses by meal category (Kasalar, Fit, Səhər, Doyumlu), and world kitchens become the last choice, Mətbəxlər, which opens a row of kitchen chips. Task 2.10a | Anar: "the part will be different, not the word kitchens… bowls, fit meals… user can choose world kitchen also" |
+| 2026-12-18 | Fit is calculated (at most 500 kcal and at least 15 g protein per serving), not stored in the seed | A stored tag could go stale when the seed's nutrition is corrected; real numbers only |
 | 2026-12-18 | Discover has no "today so far" card until Phase 3 | Anar's choice: nobody can log meals yet, and the design's 1 122 / 2 100 would be made-up numbers |
 | 2026-12-18 | Discover has no search field: search is only the tab bar's Search button | Anar's choice: one search, where DESIGN.md §1c puts the most used action |
 | 2026-12-18 | Each kitchen in the selector shows a 44 px photo of its tonight recipe, in a ring of the recipe's second plate color (olive when picked). The selector is plain glass with a light olive pill at 75% | `Home.dc.html`. `Kitchen` has no photo or color of its own |

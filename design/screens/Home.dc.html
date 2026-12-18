@@ -66,25 +66,35 @@ a{color:#4E6A0F}a:hover{color:#18200C}
   </div>
 
   <div class="st" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px;animation-delay:.14s">
-    <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">Mətbəxlər</h2>
-    <span style="font-size:13px;color:#5C6650">24-dən 5-i</span>
+    <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">Nə istəyirsən?</h2>
+    <span style="font-size:13px;color:#5C6650">{{r.kitchen}} mətbəxi</span>
   </div>
   <div class="st gl" style="position:relative;display:flex;margin:0 14px;padding:4px;border-radius:40px;background:rgba(251,252,247,.55);animation-delay:.18s">
     <span class="pillK" style="position:absolute;top:4px;bottom:4px;width:calc((100% - 8px) / 5);left:{{kLeft}};border-radius:36px;background:rgba(201,215,122,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)"></span>
     <sc-for list="{{kitchens}}" as="k" hint-placeholder-count="5">
       <button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="position:relative;flex:1;border:0;cursor:pointer;border-radius:36px;padding:4px 0 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;font-size:12px;font-weight:600;color:#18200C;background:transparent">
         <span style="width:56px;height:56px;border-radius:50%;box-sizing:border-box;border:3px solid {{k.ring}};background:#FBFCF7;transition:border-color .4s;display:flex;align-items:center;justify-content:center">
-          <img src="{{k.img}}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">
+          <sc-if value="{{k.photo}}" hint-placeholder-val="{{ true }}"><img src="{{k.img}}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block"></sc-if>
+          <sc-if value="{{k.globe}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4E6A0F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></sc-if>
         </span>
         {{k.name}}
       </button>
     </sc-for>
   </div>
 
-  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 14px">
-    <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">Bu axşam: {{r.kitchen}}</h2>
-    <a href="Recipe.dc.html" style="font-size:13px;font-weight:600;text-decoration:none">Hamısı</a>
-  </div>
+  <sc-if value="{{notWorld}}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 14px">
+      <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">{{heading}}</h2>
+      <a href="Recipe.dc.html" style="font-size:13px;font-weight:600;text-decoration:none">Hamısı · {{catCount}}</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{world}}" hint-placeholder-val="{{ false }}">
+    <div role="group" aria-label="Dünya mətbəxləri" style="display:flex;gap:6px;padding:14px 20px 8px;overflow-x:auto;animation:rise .4s cubic-bezier(.2,.8,.2,1) both">
+      <sc-for list="{{cuisines}}" as="cu" hint-placeholder-count="5">
+        <button class="chip" onClick="{{cu.pick}}" aria-pressed="{{cu.on}}" style="flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.72);cursor:pointer;font:inherit;font-size:12px;font-weight:600;color:{{cu.fg}};background:{{cu.bg}};backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">{{cu.name}}</button>
+      </sc-for>
+    </div>
+  </sc-if>
 
   <div class="tilt" onPointerMove="{{tiltMove}}" onPointerLeave="{{tiltLeave}}" style="position:relative;height:268px;margin:0 20px;transform:perspective(900px) rotateX({{tx}}deg) rotateY({{ty}}deg)">
     <div style="position:absolute;left:14px;right:-6px;top:36px;height:228px;border-radius:32px;background:#C9D77A;transform:rotate(5deg);animation:{{anim}} .7s .08s cubic-bezier(.2,.8,.2,1) both"></div>
@@ -139,24 +149,43 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { k: 'az', flip: false, liked: false, likeFlip: false, tx: 0, ty: 0, count: 0, fly: false }; }
+  constructor(p) { super(p); this.state = { k: 'bowl', w: 'az', flip: false, liked: false, likeFlip: false, tx: 0, ty: 0, count: 0, fly: false }; }
   renderVals() {
     const B = '/_blob/';
+    const RC = {
+      plov: { title: 'Şah plov', kitchen: 'Azərbaycan', protein: '33 q', carbs: '137 q', time: '75 dəq', kcal: '1 093 kkal', img: B + 'b149eacd5208821dc8da33a4538b0b46' },
+      pesto: { title: 'Pesto ilə nyokki', kitchen: 'İtalyan', protein: '19 q', carbs: '87 q', time: '25 dəq', kcal: '840 kkal', img: B + '51de4249dc66796bceded4f40ccc12f1' },
+      poke: { title: 'Qızılbalıqlı poke', kitchen: 'Havay', protein: '40 q', carbs: '72 q', time: '20 dəq', kcal: '746 kkal', img: B + 'fbc241a57da5d030c8ad9eeacfa0c290' },
+      bean: { title: 'Qara lobyalı kasa', kitchen: 'Meksika', protein: '28 q', carbs: '126 q', time: '30 dəq', kcal: '709 kkal', img: B + '50a45caa792cda5d492a2fc3c7796816' },
+      lentil: { title: 'Mərci şorbası', kitchen: 'Türk', protein: '25 q', carbs: '73 q', time: '35 dəq', kcal: '471 kkal', img: B + '9653476429e84517ade4e0d8090972b7' },
+      menemen: { title: 'Menemen', kitchen: 'Türk', protein: '15 q', carbs: '13 q', time: '20 dəq', kcal: '288 kkal', img: B + '01b467fc5b561152bab1d86eb0e6c5f1' }
+    };
     const K = [
-      { id: 'az', name: 'Azəri', kitchen: 'Azərbaycan', title: 'Şah plov', protein: '33 q', carbs: '137 q', time: '75 dəq', kcal: '1 093 kkal', img: B + 'b149eacd5208821dc8da33a4538b0b46', c: ['#F4EBD3', '#F0A830'] },
-      { id: 'it', name: 'İtalyan', kitchen: 'İtaliya', title: 'Pesto ilə nyokki', protein: '19 q', carbs: '87 q', time: '25 dəq', kcal: '840 kkal', img: B + '51de4249dc66796bceded4f40ccc12f1', c: ['#F4EBD3', '#5E8A22'] },
-      { id: 'jp', name: 'Yapon', kitchen: 'Yaponiya', title: 'Qızılbalıqlı poke', protein: '40 q', carbs: '72 q', time: '20 dəq', kcal: '746 kkal', img: B + 'fbc241a57da5d030c8ad9eeacfa0c290', c: ['#FBFCF7', '#F27A52'] },
-      { id: 'mx', name: 'Meksika', kitchen: 'Meksika', title: 'Qara lobyalı kasa', protein: '28 q', carbs: '126 q', time: '30 dəq', kcal: '709 kkal', img: B + '50a45caa792cda5d492a2fc3c7796816', c: ['#F7D58A', '#2B2A22'] },
-      { id: 'tr', name: 'Türk', kitchen: 'Türkiyə', title: 'Mərci şorbası', protein: '25 q', carbs: '73 q', time: '35 dəq', kcal: '471 kkal', img: B + '9653476429e84517ade4e0d8090972b7', c: ['#E2502A', '#D9771E'] }
+      { id: 'bowl', name: 'Kasalar', heading: 'Kasalar: poke və lobya', list: ['poke', 'bean'], c: ['#FBFCF7', '#F27A52'] },
+      { id: 'fit', name: 'Fit', heading: 'Fit: 500 kkal-dan az', list: ['lentil', 'menemen'], c: ['#E2502A', '#9DB33E'] },
+      { id: 'breakfast', name: 'Səhər', heading: 'Səhər yeməyi', list: ['menemen'], c: ['#F7D58A', '#F0A830'] },
+      { id: 'hearty', name: 'Doyumlu', heading: 'Doyumlu yeməklər', list: ['plov', 'pesto'], c: ['#F4EBD3', '#8A4B2A'] },
+      { id: 'world', name: 'Mətbəxlər', heading: '', list: [], c: ['#FBFCF7', '#4E6A0F'] }
     ];
-    const cur = K.find((x) => x.id === this.state.k);
+    const W = [['az', 'Azərbaycan', 'plov'], ['it', 'İtalyan', 'pesto'], ['tr', 'Türk', 'lentil'], ['mx', 'Meksika', 'bean'], ['hi', 'Havay', 'poke']];
+    const world = this.state.k === 'world';
+    const curCat = K.find((x) => x.id === this.state.k);
+    const curW = W.find((x) => x[0] === this.state.w);
+    const cur = RC[world ? curW[2] : curCat.list[0]];
     return {
       kitchens: K.map((x) => {
         const on = x.id === this.state.k;
-        return { ...x, on, bg: on ? '#C9D77A' : 'transparent', ring: on ? '#4E6A0F' : x.c[1], 
+        const pic = x.id === 'world' ? '' : RC[x.list[0]].img;
+        return { ...x, on, img: pic, photo: x.id !== 'world', globe: x.id === 'world', ring: on ? '#4E6A0F' : x.c[1],
           pick: () => this.setState((s) => ({ k: x.id, flip: !s.flip })) };
       }),
       r: cur,
+      world, notWorld: !world, heading: world ? '' : curCat.heading, catCount: world ? 0 : curCat.list.length,
+      cuisines: W.map((x) => {
+        const on = x[0] === this.state.w;
+        return { name: x[1], on, fg: on ? '#FBFCF7' : '#18200C', bg: on ? 'rgba(24,32,12,.86)' : 'rgba(251,252,247,.55)',
+          pick: () => this.setState((s) => ({ w: x[0], flip: !s.flip })) };
+      }),
       anim: this.state.flip ? 'cardA' : 'cardB',
       liked: this.state.liked,
       heartFill: this.state.liked ? '#FBFCF7' : 'none',
