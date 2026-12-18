@@ -25,6 +25,7 @@ A Flutter app for Android and iOS where people browse recipes from many world ki
 | My own meals | Add a meal that isn't in the app: name it, pick its ingredients and amounts, and the app calculates calories, protein, carbs and fat. Log it in the diary and use it again | v1.1 |
 | Favorites | Save recipes; works offline | MVP |
 | My pantry | Add ingredients you have at home; they are left out of what to buy | MVP |
+| What can I cook? | See the recipes you can make with what is at home, or with only a few things missing | MVP |
 | Basket (shopping list) | Add a recipe's missing ingredients, grouped by recipe, and tick them off | MVP (design ready) |
 | Account | Sign up and log in so data syncs across phones | v1.1 |
 | Meal planner | Put recipes on days of the week; see daily totals against a goal | v1.1 |
@@ -40,12 +41,12 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Diary**, **Basket** and **Profile**), plus a separate round **Search** button that turns into a search field. Every screen uses the frosted glass look (DESIGN.md §1b–1c). The planner becomes part of Diary in v1.1.
 
 1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
-2. **Discover** (`Home.dc.html`): greeting, search, meal category selector (the last choice, Mətbəxlər, opens a row of world kitchens), the category's recipe card, today's kcal.
+2. **Discover** (`Home.dc.html`, changed in DESIGN.md §5): greeting, meal category selector (the last choice, Mətbəxlər, opens a row of world kitchens), the category's recipes as a deck to swipe (right saves, left skips), and *See all*.
 3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
 5. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals.
 6. **Basket** (`Basket.dc.html`): grouped shopping list and the Wolt Market order card ("Tezliklə" until Phase 7).
-7. **Profile** (not designed yet): favorites, My pantry, goals, language, settings.
+7. **Profile** (no HTML; DESIGN.md §5): language, favorites and photo credits now; My pantry, goals and settings later.
 
 ## Data model (Supabase tables)
 
@@ -124,11 +125,16 @@ You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Ro
 
 One task per session, in this order. Split on 2026-12-18. The servings stepper, ingredient ticks, category switching and add to basket already work since Phase 2.
 - [x] **3.1 Saving on the phone:** `LocalStore` on Hive CE. The basket with its ticks, the Wolt switch, the language and "Welcome was seen" survive a restart.
-- [ ] **3.2 Profile:** language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses. Early, because since 3.1 Welcome shows only once and it holds the only language switch.
+- [x] **3.2 Profile:** language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses. Early, because since 3.1 Welcome shows only once and it holds the only language switch.
 - [ ] **3.3 GitHub Actions:** run analyze and test on every push.
 - [ ] **3.4 Diary with real meals:** save `MealLog`s with `LocalStore` in place of the example week. Log meal writes to the diary, and so does Done in cooking mode. Refresh `todayProvider` when the app comes back to the front.
-- [ ] **3.5 My pantry:** ingredients at home, saved. Recipe detail marks them and leaves them out of the basket. Recipe detail also remembers that the recipe is in the basket: today, adding it again after leaving the screen clears its ticks.
-- [ ] **3.6 Favorites:** a heart on recipes, a saved list, and a place to see it.
+- [ ] **3.5 My pantry** (Anar's idea, 2026-12-18): the user picks the ingredients they have at home once, and every recipe knows about them. Opened from Profile, saved with `LocalStore`.
+  - A screen to search all ingredients and tap the ones at home. Design it first; there is no HTML.
+  - Every recipe starts with those ingredients already ticked as "at home", so they don't go into the basket. Ticking one on a recipe asks or offers to keep it in the pantry; decide this with the design.
+  - Version 1 saves only *which* ingredients, without amounts.
+  - Recipe detail also remembers that the recipe is in the basket: today, adding it again after leaving the screen clears its ticks.
+- [ ] **3.5a What can I cook?** (Anar's idea, 2026-12-18; needs 3.5): suggest recipes from the pantry. A plain Dart service in `domain/`, with unit tests, compares each recipe's ingredients with the pantry: first the recipes with nothing missing, then the ones with the fewest missing ("2 məhsul çatmır"). To decide: where it shows (a category chip on Discover fits the swipe deck), how many may be missing, and whether basics such as salt and water count.
+- [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
 - [ ] **3.7 Search and filters** on the seed data, in all three languages.
 - [ ] **3.8 Cooking mode extras:** the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, and a sound or vibration when time is up.
 

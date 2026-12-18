@@ -22,6 +22,7 @@ class RecipePhotoCard extends StatefulWidget {
     required this.height,
     required this.index,
     required this.onTap,
+    this.showHeart = false,
     super.key,
   });
 
@@ -33,6 +34,10 @@ class RecipePhotoCard extends StatefulWidget {
   /// The card's place in the column. Later cards come in later.
   final int index;
   final VoidCallback onTap;
+
+  /// Whether the card says that the recipe is a favorite. Not used in the
+  /// swipe deck, which has its own heart button.
+  final bool showHeart;
 
   @override
   State<RecipePhotoCard> createState() => _RecipePhotoCardState();
@@ -66,9 +71,12 @@ class _RecipePhotoCardState extends State<RecipePhotoCard>
     final title = widget.recipe.title.resolve(widget.languageCode);
     final kitchen = _kitchenLine(context);
     final meta = _metaLine(context);
+    final favorite = widget.showHeart
+        ? AppLocalizations.of(context).favoriteButton
+        : null;
 
     return Pressable(
-      semanticLabel: [title, ?kitchen, meta].join(', '),
+      semanticLabel: [title, ?kitchen, meta, ?favorite].join(', '),
       onTap: widget.onTap,
       onPressedChanged: (isPressed) => setState(() => _isPressed = isPressed),
       pressedScale: DiscoverLayout.cardPressScale,
@@ -84,6 +92,7 @@ class _RecipePhotoCardState extends State<RecipePhotoCard>
             meta: meta,
             motion: _motion,
             isPressed: _isPressed,
+            showHeart: widget.showHeart,
           ),
         ),
       ),

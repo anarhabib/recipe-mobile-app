@@ -12,6 +12,16 @@ enum AppRoute {
   basket('/basket'),
   profile('/profile'),
 
+  /// Who took the dish photos. Open it with `pushNamed` from Profile.
+  photoCredits('/profile/photo-credits'),
+
+  /// The saved recipes. Open it with `pushNamed` from Profile.
+  favorites('/profile/favorites'),
+
+  /// Every recipe of one `MealCategory`, by its name. For world kitchens,
+  /// give the kitchen's id as the query parameter `kitchen`.
+  category('/category/:category'),
+
   /// One recipe. Open it with `pushNamed`, giving the id in
   /// `pathParameters` and the `Recipe` as `extra` when you have it.
   recipe('/recipe/:id'),

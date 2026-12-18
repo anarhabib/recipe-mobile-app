@@ -538,4 +538,78 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Basket, $_temp0';
   }
+
+  @override
+  String get profileCredits => 'Photo credits';
+
+  @override
+  String get creditsIntro =>
+      'The dish photos come from Wikimedia Commons. All were resized for the app.';
+
+  @override
+  String creditsAuthor(String author) {
+    return 'By $author';
+  }
+
+  @override
+  String get creditsOriginal => 'Original';
+
+  @override
+  String creditsOriginalLabel(String photo) {
+    return '$photo: original photo';
+  }
+
+  @override
+  String creditsLicenseLabel(String photo, String license) {
+    return '$photo: $license license';
+  }
+
+  @override
+  String get creditsLoading => 'Loading the photo credits';
+
+  @override
+  String get creditsLoadError => 'Couldn\'t load the photo credits.';
+
+  @override
+  String get linkOpenError => 'The link didn\'t open.';
+
+  @override
+  String get linkOpenErrorMore => 'Check that your phone has a browser.';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get swipeHint => 'Swipe';
+
+  @override
+  String get swipeSave => 'Favorite';
+
+  @override
+  String get swipeSkip => 'Skip';
+
+  @override
+  String get nextRecipe => 'Next recipe';
+
+  @override
+  String get favoriteButton => 'In favorites';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String favoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipes',
+      one: '$count recipe',
+      zero: 'Nothing yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoritesEmpty =>
+      'No favorites yet. On Discover, swipe a card to the right.';
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
@@ -7,12 +8,13 @@ import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
+import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
+import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_card_column.dart';
 
 /// Discover below the headline: the meal categories, the world kitchens
-/// when they are picked, and the recipe cards.
+/// when they are picked, and the deck of recipe cards.
 class DiscoverBody extends StatelessWidget {
   const new({
     required this.state,
@@ -20,6 +22,7 @@ class DiscoverBody extends StatelessWidget {
     required this.onCategorySelected,
     required this.onKitchenSelected,
     required this.onOpen,
+    required this.onSeeAll,
     super.key,
   });
 
@@ -28,6 +31,7 @@ class DiscoverBody extends StatelessWidget {
   final ValueChanged<MealCategory> onCategorySelected;
   final ValueChanged<String> onKitchenSelected;
   final ValueChanged<Recipe> onOpen;
+  final VoidCallback onSeeAll;
 
   @override
   Widget build(BuildContext context) {
@@ -54,13 +58,26 @@ class DiscoverBody extends StatelessWidget {
                 )
               : const SizedBox(width: double.infinity),
         ),
-        const SizedBox(height: AppSpacing.gap12),
+        const SizedBox(height: AppSpacing.gap8),
         Padding(
           padding: const .symmetric(horizontal: AppSpacing.screenSide),
-          child: RecipeCardColumn(
-            state: state,
-            languageCode: languageCode,
-            onOpen: onOpen,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              CategoryTitle(
+                title: CategoryTitle.textOf(
+                  AppLocalizations.of(context),
+                  state,
+                  languageCode,
+                ),
+                onSeeAll: onSeeAll,
+              ),
+              DiscoverDeck(
+                state: state,
+                languageCode: languageCode,
+                onOpen: onOpen,
+              ),
+            ],
           ),
         ),
       ],

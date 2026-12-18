@@ -26,6 +26,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image` | Recipe photos |
+| Web links | `url_launcher` | Opens photo originals and licenses in the browser |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
 | Charts (if needed) | `fl_chart` | Weekly bars. The rings are custom painters |
 | Localization | `intl`, `material_ui` | Azerbaijani (main), Russian and English, using ARB files. See §12 |

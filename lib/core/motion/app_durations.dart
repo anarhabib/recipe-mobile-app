@@ -46,6 +46,11 @@ abstract final class AppDurations {
   static const toastExit = Duration(milliseconds: 350);
   static const toastVisible = Duration(milliseconds: 3200);
 
+  /// A list page, such as Photo credits, fades in over the tabs, and out a
+  /// little faster. Not in the catalog.
+  static const pageFadeIn = Duration(milliseconds: 400);
+  static const pageFadeOut = Duration(milliseconds: 250);
+
   // Welcome.
 
   /// 1
@@ -85,6 +90,17 @@ abstract final class AppDurations {
   static const cardPill = Duration(milliseconds: 600);
   static const cardPillDelay = Duration(milliseconds: 250);
   static const cardStagger = Duration(milliseconds: 80);
+
+  /// 39: the card flies away, or springs back after a short swipe.
+  static const swipeAway = Duration(milliseconds: 320);
+  static const swipeBack = Duration(milliseconds: 450);
+
+  /// 40
+  static const swipeNudge = Duration(milliseconds: 1500);
+  static const swipeNudgeDelay = Duration(milliseconds: 1200);
+
+  /// 9
+  static const likeBurst = Duration(milliseconds: 600);
 
   /// 8
   static const cardPress = Duration(milliseconds: 250);
@@ -174,6 +190,13 @@ abstract final class AppDurations {
   static const orderMorph = Duration(milliseconds: 550);
   static const orderLabelFade = Duration(milliseconds: 300);
   static const orderSpinLoop = Duration(milliseconds: 800);
+
+  // Profile.
+
+  /// The header and the cards rise in one after another, as on the Basket.
+  /// Not in the catalog.
+  static const profileRise = Duration(milliseconds: 600);
+  static const profileRiseStagger = Duration(milliseconds: 80);
 
   // How to make.
 

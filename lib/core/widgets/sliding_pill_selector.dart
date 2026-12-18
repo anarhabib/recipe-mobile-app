@@ -18,6 +18,7 @@ class SlidingPillSelector extends StatelessWidget {
     required this.labelOf,
     required this.pillColor,
     required this.pillRadius,
+    this.pillMargin = EdgeInsets.zero,
     this.duration = AppDurations.pillSlide,
     super.key,
   });
@@ -30,6 +31,10 @@ class SlidingPillSelector extends StatelessWidget {
   final String Function(int index) labelOf;
   final Color pillColor;
   final BorderRadius pillRadius;
+
+  /// Makes the pill smaller than its slot, so a small pill keeps a big tap
+  /// area.
+  final EdgeInsets pillMargin;
   final Duration duration;
 
   @override
@@ -47,10 +52,13 @@ class SlidingPillSelector extends StatelessWidget {
               top: 0,
               bottom: 0,
               width: slotWidth,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: pillColor,
-                  borderRadius: pillRadius,
+              child: Padding(
+                padding: pillMargin,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: pillColor,
+                    borderRadius: pillRadius,
+                  ),
                 ),
               ),
             ),

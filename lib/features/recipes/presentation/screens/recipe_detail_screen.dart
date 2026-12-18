@@ -12,6 +12,7 @@ import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
@@ -127,7 +128,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             topBar: RecipeTopBar(
               basketKey: _basketKey,
               basketCount: ref.watch(basketCountProvider),
+              isFavorite: ref
+                  .watch(favoriteRecipesProvider)
+                  .contains(widget.recipeId),
               onBack: _back,
+              onFavorite: () => ref
+                  .read(favoriteRecipesProvider.notifier)
+                  .toggle(widget.recipeId),
               onBasket: _openBasket,
             ),
           ),

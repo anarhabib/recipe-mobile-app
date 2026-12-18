@@ -49,10 +49,15 @@ abstract class DiscoverState with _$DiscoverState {
     return firsts.take(4).toList();
   }
 
+  /// The kitchen picked under Mətbəxlər.
+  Kitchen? get selectedKitchen => _kitchenById(selectedKitchenId);
+
   /// The kitchen [recipe] comes from, or null if the data doesn't have it.
-  Kitchen? kitchenOf(Recipe recipe) {
+  Kitchen? kitchenOf(Recipe recipe) => _kitchenById(recipe.kitchenId);
+
+  Kitchen? _kitchenById(String id) {
     for (final kitchen in kitchens) {
-      if (kitchen.id == recipe.kitchenId) return kitchen;
+      if (kitchen.id == id) return kitchen;
     }
 
     return null;

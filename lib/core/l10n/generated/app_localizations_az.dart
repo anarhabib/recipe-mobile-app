@@ -497,4 +497,77 @@ class AppLocalizationsAz extends AppLocalizations {
     );
     return 'Səbət, $_temp0';
   }
+
+  @override
+  String get profileCredits => 'Foto müəllifləri';
+
+  @override
+  String get creditsIntro =>
+      'Yemək fotoları Wikimedia Commons saytındandır. Hamısı tətbiq üçün kiçildilib.';
+
+  @override
+  String creditsAuthor(String author) {
+    return 'Müəllif: $author';
+  }
+
+  @override
+  String get creditsOriginal => 'Orijinal';
+
+  @override
+  String creditsOriginalLabel(String photo) {
+    return '$photo: orijinal foto';
+  }
+
+  @override
+  String creditsLicenseLabel(String photo, String license) {
+    return '$photo: $license lisenziyası';
+  }
+
+  @override
+  String get creditsLoading => 'Foto müəllifləri yüklənir';
+
+  @override
+  String get creditsLoadError => 'Foto müəlliflərini yükləmək alınmadı.';
+
+  @override
+  String get linkOpenError => 'Link açılmadı.';
+
+  @override
+  String get linkOpenErrorMore => 'Telefonda brauzer olduğunu yoxla.';
+
+  @override
+  String get seeAll => 'Hamısına bax';
+
+  @override
+  String get swipeHint => 'Sürüşdür';
+
+  @override
+  String get swipeSave => 'Sevimli';
+
+  @override
+  String get swipeSkip => 'Keç';
+
+  @override
+  String get nextRecipe => 'Növbəti resept';
+
+  @override
+  String get favoriteButton => 'Sevimlilərdə';
+
+  @override
+  String get favorites => 'Sevimlilər';
+
+  @override
+  String favoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count resept',
+      zero: 'Hələ boşdur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoritesEmpty =>
+      'Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.';
 }

@@ -141,7 +141,7 @@ void main() {
       setScreen(tester, const Size(390, 844));
       await openApp(tester, route: AppRoute.discover);
 
-      await tester.tap(find.byType(RecipePhotoCard).first);
+      await tester.tap(find.byType(RecipePhotoCard).last);
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
@@ -166,8 +166,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      final card = tester.getRect(find.byType(RecipePhotoCard).first);
-      await tester.tap(find.byType(RecipePhotoCard).first);
+      final card = tester.getRect(find.byType(RecipePhotoCard).last);
+      await tester.tap(find.byType(RecipePhotoCard).last);
       // The card decodes the bigger photo before it opens the recipe. The
       // file is read in real time, which the test's fake clock doesn't pass.
       await tester.runAsync(
