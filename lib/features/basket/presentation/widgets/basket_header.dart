@@ -34,14 +34,11 @@ class BasketHeader extends StatelessWidget {
               header: true,
               child: Text(texts.navBasket, style: AppTypography.h1),
             ),
-            if (state != null && state.groups.isNotEmpty)
+            if (state != null && state.items.isNotEmpty)
               // Ink, not muted: a strong glow is behind it.
               CountText(
                 count: state.leftCount,
-                words: texts.basketSummary(
-                  state.leftCount,
-                  state.groups.length,
-                ),
+                words: texts.basketSummary(state.leftCount, state.recipeCount),
                 rose: state.leftRose,
                 style: AppTypography.caption,
               ),

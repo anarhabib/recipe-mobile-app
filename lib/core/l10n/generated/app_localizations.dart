@@ -679,11 +679,77 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{məhsul alınacaq}} · {recipes, plural, other{{recipes} resept}}'**
   String basketSummary(int count, int recipes);
 
-  /// How many people a recipe in the basket is for.
+  /// Title of the shopping list on the Basket.
   ///
   /// In az, this message translates to:
-  /// **'{count} porsiya'**
-  String basketServings(int count);
+  /// **'Alınacaqlar'**
+  String get basketToBuy;
+
+  /// Hint next to the title of the shopping list: a tap ticks something as bought.
+  ///
+  /// In az, this message translates to:
+  /// **'Aldıqlarına toxun'**
+  String get basketBoughtHint;
+
+  /// Under the title of the shopping list. Keep the sign ≈: it stands before every estimated amount.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ işarəli miqdarlar təxminidir. Marketdə qablaşdırma fərqli ola bilər.'**
+  String get basketEstimates;
+
+  /// Small button that replaces the hint after something is bought. Puts the bought things into the pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi evdədir · {count}'**
+  String basketKeepAtHome(int count);
+
+  /// Small text under what to buy: how much the recipes really need. {amount} already has its unit.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} lazımdır'**
+  String basketNeeded(String amount);
+
+  /// What to buy: packs of one size. {size} already has its unit.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} paket · {size}'**
+  String buyPacks(int count, String size);
+
+  /// What to buy: jars or tins of one size.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} banka · {size}'**
+  String buyJars(int count, String size);
+
+  /// What to buy: bottles of one size.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} şüşə · {size}'**
+  String buyBottles(int count, String size);
+
+  /// What to buy: fresh herbs, which are sold in bunches without a weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəstə ilə'**
+  String get buyBunches;
+
+  /// A weight of 1 kg or more.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} kq'**
+  String amountKilograms(num amount);
+
+  /// The size of a bottle.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} ml'**
+  String amountMillilitres(num amount);
+
+  /// The size of a bottle of 1 litre or more.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} l'**
+  String amountLitres(num amount);
 
   /// Small label above the market's name.
   ///

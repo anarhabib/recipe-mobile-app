@@ -3,7 +3,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// A quiet shape where the first recipe will be, while the basket loads.
+/// A quiet shape where the list will be, while the basket loads.
 class BasketLoading extends StatelessWidget {
   const new({super.key});
 
@@ -15,11 +15,11 @@ class BasketLoading extends StatelessWidget {
       child: Align(
         alignment: .topCenter,
         child: Container(
-          height: BasketLayout.loadingGroupHeight,
+          height: BasketLayout.loadingListHeight,
           margin: const .symmetric(horizontal: BasketLayout.listSide),
           decoration: BoxDecoration(
             color: AppPalette.of(context).track,
-            borderRadius: BasketLayout.groupRadius,
+            borderRadius: BasketLayout.listRadius,
           ),
         ),
       ),

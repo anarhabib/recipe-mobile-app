@@ -32,7 +32,7 @@ class OrderCard extends StatelessWidget {
     return GlassSurface(
       borderRadius: BasketLayout.orderRadius,
       fill: surface.withValues(alpha: AppGlass.meshCardFill),
-      // See BasketGroupCard: no blur on the smooth gradient.
+      // See ShoppingListCard: no blur on the smooth gradient.
       blurred: false,
       child: Stack(
         children: [

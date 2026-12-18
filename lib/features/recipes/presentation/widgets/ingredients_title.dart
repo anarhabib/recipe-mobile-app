@@ -3,8 +3,8 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/blur_swap.dart';
+import 'package:mise/core/widgets/keep_at_home_button.dart';
 import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/keep_at_home_button.dart';
 
 /// The Ingredients title. Next to it is a hint to tick what is at home,
 /// which turns into an offer to keep the new ticks in the pantry.
@@ -34,6 +34,7 @@ class IngredientsTitle extends StatelessWidget {
             child: newCount > 0
                 ? KeepAtHomeButton(
                     key: const ValueKey('keep'),
+                    text: texts.recipeKeepAtHome(newCount),
                     count: newCount,
                     onTap: onKeep,
                   )

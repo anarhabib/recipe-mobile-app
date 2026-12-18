@@ -442,8 +442,68 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String basketServings(int count) {
-    return '$count porsiya';
+  String get basketToBuy => 'Alınacaqlar';
+
+  @override
+  String get basketBoughtHint => 'Aldıqlarına toxun';
+
+  @override
+  String get basketEstimates =>
+      '≈ işarəli miqdarlar təxminidir. Marketdə qablaşdırma fərqli ola bilər.';
+
+  @override
+  String basketKeepAtHome(int count) {
+    return 'İndi evdədir · $count';
+  }
+
+  @override
+  String basketNeeded(String amount) {
+    return '$amount lazımdır';
+  }
+
+  @override
+  String buyPacks(int count, String size) {
+    return '$count paket · $size';
+  }
+
+  @override
+  String buyJars(int count, String size) {
+    return '$count banka · $size';
+  }
+
+  @override
+  String buyBottles(int count, String size) {
+    return '$count şüşə · $size';
+  }
+
+  @override
+  String get buyBunches => 'Dəstə ilə';
+
+  @override
+  String amountKilograms(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString kq';
+  }
+
+  @override
+  String amountMillilitres(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString ml';
+  }
+
+  @override
+  String amountLitres(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString l';
   }
 
   @override

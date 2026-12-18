@@ -51,7 +51,7 @@ final class BasketStoreProvider
   BasketStore create() => BasketStore();
 }
 
-String _$basketStoreHash() => r'3661fb2cf77b4e282123cbc28ffb751e62845637';
+String _$basketStoreHash() => r'3f4c3912467c52b7d7699fd455f067dd4f8a83bc';
 
 /// The one basket of the app. Recipe detail adds to it, the Basket shows
 /// it, and the tab bar counts it.
@@ -78,48 +78,3 @@ abstract class _$BasketStore extends $AsyncNotifier<List<BasketEntry>> {
     return element.handleCreate(ref, build);
   }
 }
-
-/// How many things are still to buy: the number on the basket icons.
-
-@ProviderFor(basketCount)
-final basketCountProvider = BasketCountProvider._();
-
-/// How many things are still to buy: the number on the basket icons.
-
-final class BasketCountProvider extends $FunctionalProvider<int, int, int>
-    with $Provider<int> {
-  /// How many things are still to buy: the number on the basket icons.
-  BasketCountProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'basketCountProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$basketCountHash();
-
-  @$internal
-  @override
-  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  int create(Ref ref) {
-    return basketCount(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
-    );
-  }
-}
-
-String _$basketCountHash() => r'e1ab28a9780531b7d7c2f42f90e57aa9614b23fe';

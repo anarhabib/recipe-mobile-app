@@ -39,17 +39,15 @@ class BasketStore extends _$BasketStore {
     ]);
   }
 
-  /// Ticks one ingredient of one recipe as bought, or unticks it.
-  void toggleBought({required String recipeId, required String ingredientId}) {
+  /// Ticks an ingredient as bought, or unticks it, in every recipe that
+  /// needs it.
+  void setBought(String ingredientId, {required bool isBought}) {
     final entries = state.value;
     if (entries == null) return;
 
     _update([
       for (final entry in entries)
-        if (entry.recipeId == recipeId)
-          entry.withToggled(ingredientId)
-        else
-          entry,
+        entry.withBought(ingredientId, isBought: isBought),
     ]);
   }
 
@@ -59,12 +57,4 @@ class BasketStore extends _$BasketStore {
     state = AsyncData(entries);
     unawaited(ref.read(basketRepositoryProvider).save(entries));
   }
-}
-
-/// How many things are still to buy: the number on the basket icons.
-@riverpod
-int basketCount(Ref ref) {
-  final entries = ref.watch(basketStoreProvider).value ?? const [];
-
-  return entries.fold(0, (count, entry) => count + entry.leftCount);
 }

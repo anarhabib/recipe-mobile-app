@@ -8,6 +8,7 @@ import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:mise/features/recipes/domain/entities/sold_as.dart';
 
 /// A three-language text for tests.
 LocalizedText testText(String english) {
@@ -20,6 +21,7 @@ Ingredient testIngredient({
   String id = 'rice',
   IngredientUnit unit = IngredientUnit.gram,
   double gramsPerUnit = 1,
+  SoldAs? sold,
 }) {
   return Ingredient(
     id: id,
@@ -35,6 +37,7 @@ Ingredient testIngredient({
     ),
     color: 0xFFF4EBD3,
     icon: IngredientIcon.rice,
+    sold: sold,
   );
 }
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/widgets/keep_at_home_button.dart';
 import 'package:mise/core/widgets/toast_island.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
@@ -66,28 +67,30 @@ Future<void> _waitForToastToLeave(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets("shows the example basket with the seed's amounts", (
-    tester,
-  ) async {
+  testWidgets('says what to buy, and under it what is needed', (tester) async {
     await _openBasket(tester);
 
     final rows = tester.widgetList<BasketItemRow>(find.byType(BasketItemRow));
     expect(
-      [for (final row in rows) '${row.name}: ${row.amount}'],
       [
-        'Basmati düyüsü: 400 q',
-        'Quzu kürəyi: 500 q',
-        'Qaysı: 100 q',
-        'Qovrulmuş şabalıd: 120 q',
-        'Sarı kişmiş: 60 q',
-        'Nazik lavaş: 7 vərəq',
-        'Qırmızı mərci: 100 q',
-        'Soğan: 1 ədəd',
-        'Tomat pastası: 1 xörək qaşığı',
-        'Kök: 1 ədəd',
+        for (final row in rows)
+          '${row.name}: ${row.toBuy} (${row.needed})'.replaceAll('\u00A0', ' '),
+      ],
+      [
+        'Basmati düyüsü: ≈ 1 paket · 800 q (400 q lazımdır)',
+        'Quzu kürəyi: 500 q (null)',
+        'Qaysı: ≈ 1 paket · 250 q (100 q lazımdır)',
+        'Qovrulmuş şabalıd: null (120 q lazımdır)',
+        'Sarı kişmiş: ≈ 1 paket · 250 q (60 q lazımdır)',
+        'Nazik lavaş: ≈ 1 paket · 10 vərəq (7 vərəq lazımdır)',
+        'Qırmızı mərci: ≈ 1 paket · 800 q (100 q lazımdır)',
+        'Soğan: ≈ 150 q (1 ədəd lazımdır)',
+        'Tomat pastası: ≈ 1 banka · 370 q (1 xörək qaşığı lazımdır)',
+        'Kök: ≈ 100 q (1 ədəd lazımdır)',
       ],
     );
-    expect(find.text('6 porsiya'), findsOneWidget);
+    expect(find.text('Mərci şorbası'), findsNWidgets(4));
+    expect(find.textContaining('təxminidir'), findsOneWidget);
     expect(_counts(tester), [10, 10]);
   });
 
@@ -99,6 +102,22 @@ void main() {
     expect(_counts(tester), [9, 9]);
     final row = tester.widget<BasketItemRow>(find.byType(BasketItemRow).first);
     expect(row.isBought, isTrue);
+  });
+
+  testWidgets('what was bought can be kept at home, and no row moves', (
+    tester,
+  ) async {
+    await _openBasket(tester);
+    final place = tester.getTopLeft(find.byType(BasketItemRow).first);
+    await tester.tap(find.text('Basmati düyüsü'));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(BasketItemRow).first), place);
+
+    await tester.tap(find.byType(KeepAtHomeButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(KeepAtHomeButton), findsNothing);
+    expect(find.byType(ToastIsland), findsOneWidget);
+    await _waitForToastToLeave(tester);
   });
 
   testWidgets('the order button shows the toast', (tester) async {

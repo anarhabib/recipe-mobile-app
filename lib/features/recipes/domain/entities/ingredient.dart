@@ -3,6 +3,7 @@ import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:mise/features/recipes/domain/entities/sold_as.dart';
 
 part 'ingredient.freezed.dart';
 
@@ -24,5 +25,13 @@ abstract class Ingredient with _$Ingredient {
     /// The tint behind the ingredient's icon, as ARGB (`0xFFRRGGBB`).
     required int color,
     required IngredientIcon icon,
+
+    /// How a market sells it. Null when no real pack size is known yet.
+    SoldAs? sold,
   }) = _Ingredient;
+
+  const new _();
+
+  /// Whether it can go into the basket. Only tap water can't.
+  bool get isShoppable => sold is! NeverSold;
 }

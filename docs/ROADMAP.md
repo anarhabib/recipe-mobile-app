@@ -55,7 +55,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | kitchens | id, name, short_name, image |
 | recipes | id, kitchen_id, categories (`bowl`, `breakfast`, `hearty`, `soup`; *fit* is calculated, not stored), title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
 | recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
-| ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`) |
+| ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`) |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
 | users | id, name, daily_calorie_goal, diet |
 | favorites | user_id, recipe_id |
@@ -134,14 +134,17 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
   - Version 1 saves only *which* ingredients, without amounts.
   - Recipe detail also remembers that the recipe is in the basket: today, adding it again after leaving the screen clears its ticks.
 - [x] **3.5a What can I cook?** (Anar's idea, 2026-12-18; needs 3.5): suggest recipes from the pantry. A plain Dart service in `domain/`, with unit tests, compares each recipe's ingredients with the pantry: first the recipes with nothing missing, then the ones with the fewest missing ("2 məhsul çatmır"). To decide: where it shows (a category chip on Discover fits the swipe deck), how many may be missing, and whether basics such as salt and water count.
-  - Decided: it is the first chip on Discover (Evdəkilərdən), at most 3 ingredients may be missing, and salt and water count like every other ingredient.
-- [ ] **3.5b What to buy** (Anar's idea, 2026-12-19): a recipe needs 160 g of rice or one onion, but a market sells packs and kilos. The basket shows both: what to buy ("1 paket · 500 q") and, small under it, what is needed ("160 q lazımdır"). Recipe detail keeps the exact cooking amounts.
+  - Decided: it is the first chip on Discover (Evdəkilərdən), at most 3 ingredients may be missing, and salt counts like every other ingredient. Water did too, until 3.5b: it is never bought, so it is never missing.
+- [x] **3.5b What to buy** (Anar's idea, 2026-12-19): a recipe needs 160 g of rice or one onion, but a market sells packs and kilos. The basket shows both: what to buy ("1 paket · 500 q") and, small under it, what is needed ("160 q lazımdır"). Recipe detail keeps the exact cooking amounts.
   - The basket becomes **one combined list** instead of groups by recipe. Each ingredient is there once, with the recipes that need it in small text. Design it first; `Basket.dc.html` shows the old groups.
-  - A plain Dart service in `domain/`, with unit tests: add up the same ingredient over all recipes first, then round up once. Plov (400 g) and dolma (80 g) need one 500 g pack of basmati, not two.
+  - A plain Dart service in `domain/`, with unit tests: add up the same ingredient over all recipes first, then round up once. Plov (400 g) and dolma (80 g) need one 800 g pack of basmati, not two.
   - Each ingredient in the seed gets how it is sold: in packs (with the sizes), by weight (pieces become grams with `grams_per_unit`), or in bunches. Use real pack sizes, checked in a Baku market, never guessed ones.
   - What is left over: when something is ticked as bought, offer to keep it in the pantry (3.5). The pantry still knows no amounts.
-  - To decide: whether water and salt are on the list at all (in 3.5a they count as normal ingredients), and what happens to a tick when another recipe needs more of the same ingredient.
-  - No prices until a market gives real ones. Phase 7 replaces our pack sizes with the market's products and reuses the same calculation.
+  - To decide: whether water and salt are on the list at all (in 3.5a they counted as normal ingredients), and what happens to a tick when another recipe needs more of the same ingredient.
+  - Decided: water is never on the list (it comes from the tap), salt is. A tick counts for every recipe that needs the ingredient. When a recipe added later needs more, the tick stays if the bought pack is enough for both; otherwise only the missing part is listed, unticked.
+  - Decided: as few packs as possible, then the smallest size that is enough, never two sizes mixed. Loose things are rounded up to 50 g. Herbs say "by the bunch", because a bunch has no weight on it.
+  - Pack sizes and their sources are in `assets/seed/PACK_SIZES.md` (Bazarstore, Araz and Neptun, 2026-12-19). A size counts only when at least two products have it. Anar's rule (2026-12-19): nothing is written when we aren't sure (12 ingredients, listed in that file), so the basket shows only the amount needed, and every other amount is marked ≈ with a note that it is an estimate.
+  - No prices until a market gives real ones. Phase 7 replaces our estimated pack sizes with the market's products and reuses the same calculation.
 - [ ] **3.5c Take the list with you** (Anar's idea, 2026-12-19; needs 3.5b):
   - **Share:** a button in the basket opens the phone's own share sheet with the list as plain text, so the user can save it in their notes app or send it to someone (Google Keep, Apple Notes, WhatsApp). Only what is not bought yet, with the amounts to buy, in the app's language.
   - **Own items:** the user can type their own things into the basket, such as bread or napkins, tick them and delete them. They are saved with the basket and shared with it. This is the app's own note, so there is no separate notes screen.

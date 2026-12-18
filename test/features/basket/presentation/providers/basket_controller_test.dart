@@ -5,6 +5,7 @@ import 'package:mise/features/basket/data/repositories/basket_repository_provide
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/basket/presentation/providers/basket_controller.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
+import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
@@ -29,22 +30,20 @@ void main() {
   }
 
   test('every example ingredient exists in the seed', () {
-    expect(state().groups.map((group) => group.recipe.id), [
-      'shah-plov',
-      'red-lentil-soup',
-    ]);
-    expect(state().groups.map((group) => group.items.length), [6, 4]);
+    expect(state().recipeCount, 2);
     expect(state().leftCount, 10);
   });
 
-  test('ticking lowers the count and unticking raises it', () {
-    final rice = state().groups.first.items.first;
+  test('ticking lowers the count and unticking raises it', () async {
+    final rice = state().items.first;
 
     controller().toggleBought(rice);
+    await container.pump();
     expect(state().leftCount, 9);
     expect(state().leftRose, isFalse);
 
-    controller().toggleBought(rice);
+    controller().toggleBought(state().items.first);
+    await container.pump();
     expect(state().leftCount, 10);
     expect(state().leftRose, isTrue);
   });
@@ -60,10 +59,22 @@ void main() {
             ingredientIds: ['eggs'],
           ),
         );
+    await container.pump();
 
-    expect(state().groups.last.recipe.id, 'menemen');
+    expect(state().items.last.ingredient.id, 'eggs');
     expect(state().leftRose, isTrue);
     expect(state().notifyMe, isTrue);
+  });
+
+  test('bought things can be kept in the pantry', () async {
+    controller().toggleBought(state().items.first);
+    await container.pump();
+    expect(state().newAtHomeIds, {'basmati-rice'});
+
+    controller().keepBoughtAtHome();
+    await container.pump();
+    expect(container.read(pantryStoreProvider), {'basmati-rice'});
+    expect(state().newAtHomeIds, isEmpty);
   });
 
   test('the Wolt switch turns on and off', () {

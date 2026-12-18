@@ -39,7 +39,16 @@ abstract class RecipeDetailState with _$RecipeDetailState {
   bool has(RecipeIngredient line) => haveIds.contains(line.ingredient.id);
 
   /// How many ingredients are not at home and would go to the basket.
-  int get missingCount => recipe.ingredients.where((line) => !has(line)).length;
+  int get missingCount => missing.length;
+
+  /// What would go to the basket: everything that is not at home and can be
+  /// bought.
+  List<RecipeIngredient> get missing {
+    return [
+      for (final line in recipe.ingredients)
+        if (!has(line) && line.ingredient.isShoppable) line,
+    ];
+  }
 
   /// The ticked ingredients the pantry doesn't know yet, which the screen
   /// offers to keep there.

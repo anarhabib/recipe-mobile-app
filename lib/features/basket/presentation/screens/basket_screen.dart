@@ -6,18 +6,20 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/presentation/providers/basket_controller.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_body.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_groups.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_header.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_rise.dart';
 import 'package:mise/features/basket/presentation/widgets/order_card.dart';
+import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
 
-/// The Basket tab: what to buy for each recipe, and the order card.
-/// Design: `design/screens/Basket.dc.html`.
+/// The Basket tab: one shopping list for all recipes, and the order card.
+/// Design: `docs/DESIGN.md` §5 for the list, and
+/// `design/screens/Basket.dc.html` for the rest.
 class BasketScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -40,6 +42,7 @@ class BasketScreen extends ConsumerWidget {
                 text: texts.basketLoadError,
                 action: texts.retry,
                 onAction: () => ref
+                  ..invalidate(basketRecipesProvider)
                   ..invalidate(basketStoreProvider)
                   ..invalidate(basketControllerProvider),
               ),
@@ -62,7 +65,7 @@ class _Content extends ConsumerWidget {
     final texts = AppLocalizations.of(context);
     final controller = ref.read(basketControllerProvider.notifier);
 
-    if (state.groups.isEmpty) {
+    if (state.items.isEmpty) {
       return BasketMessage(
         text: texts.basketEmpty,
         action: texts.basketFindRecipe,
@@ -71,10 +74,21 @@ class _Content extends ConsumerWidget {
     }
 
     return BasketBody(
-      list: BasketGroups(
-        state: state,
-        languageCode: ref.watch(appLocaleProvider).languageCode,
-        onItemTap: controller.toggleBought,
+      list: BasketRise(
+        order: 1,
+        child: ShoppingListCard(
+          state: state,
+          languageCode: ref.watch(appLocaleProvider).languageCode,
+          onItemTap: controller.toggleBought,
+          onKeepAtHome: () {
+            controller.keepBoughtAtHome();
+            AppToast.show(
+              context,
+              title: texts.recipeKeptAtHome,
+              message: texts.recipeKeptAtHomeMore,
+            );
+          },
+        ),
       ),
       orderCard: BasketRise(
         order: 2,
