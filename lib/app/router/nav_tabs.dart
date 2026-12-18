@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// A tab of the glass tab bar: its outline icon, the filled form of the same
-/// icon, and its name for screen readers.
-typedef NavTabInfo = ({IconData icon, IconData filledIcon, String label});
+/// A tab of the glass tab bar: its outline icon and its name for screen
+/// readers.
+typedef NavTabInfo = ({IconData icon, String label});
 
 /// Where the Basket tab is in [navTabs].
 const basketTabIndex = 2;
@@ -15,13 +15,9 @@ List<NavTabInfo> navTabs({
   required String profile,
 }) {
   return [
-    (icon: Icons.explore_outlined, filledIcon: Icons.explore, label: discover),
-    (icon: Icons.article_outlined, filledIcon: Icons.article, label: diary),
-    (
-      icon: Icons.shopping_basket_outlined,
-      filledIcon: Icons.shopping_basket,
-      label: basket,
-    ),
-    (icon: Icons.person_outline, filledIcon: Icons.person, label: profile),
+    (icon: Icons.explore_outlined, label: discover),
+    (icon: Icons.article_outlined, label: diary),
+    (icon: Icons.shopping_basket_outlined, label: basket),
+    (icon: Icons.person_outline, label: profile),
   ];
 }

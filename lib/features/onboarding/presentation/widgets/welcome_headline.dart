@@ -1,130 +1,121 @@
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/animate_once.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
+import 'package:mise/features/onboarding/presentation/widgets/welcome_reveal.dart';
 
-/// The three-line Welcome headline and the paragraph under it.
-///
-/// Each line rises out of a blur, one after another (animation 3). The
-/// paragraph comes with the last line. Lines wrap when a language needs more
-/// room.
+/// The white three-line headline over the Welcome photo. Two round dish
+/// photos sit inside the first two lines and rise with them (animations 3
+/// and 4).
 class WelcomeHeadline extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final headlineStyle = theme.textTheme.displayLarge;
+    final white = Theme.of(context).colorScheme.surface;
+    final style = AppTypography.welcomeHeadline.copyWith(
+      color: white,
+      shadows: AppShadows.textOnPhoto,
+    );
 
-    return Column(
-      crossAxisAlignment: .start,
-      children: [
-        _Reveal(
-          order: 0,
-          child: Text(texts.welcomeHeadlineLine1, style: headlineStyle),
-        ),
-        _Reveal(
-          order: 1,
-          child: Row(
-            spacing: AppSpacing.gap10,
-            children: [
-              const _ForkPill(),
-              Flexible(
-                child: Text(
-                  texts.welcomeHeadlineLine2,
-                  style: headlineStyle?.copyWith(
-                    color: theme.colorScheme.primary,
-                  ),
+    // The lines never wrap: when a language needs more room than the
+    // screen has, the whole headline shrinks evenly, so it keeps its three
+    // lines and each photo stays next to its word.
+    return Semantics(
+      header: true,
+      child: FittedBox(
+        fit: .scaleDown,
+        alignment: .centerLeft,
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            WelcomeReveal(
+              order: 0,
+              child: _ChipLine(
+                text: Text(texts.welcomeHeadlineLine1, style: style),
+                chip: _PhotoChip(WelcomeLayout.chipPhotos[0]),
+                chipFirst: false,
+              ),
+            ),
+            WelcomeReveal(
+              order: 1,
+              child: _ChipLine(
+                text: Text(texts.welcomeHeadlineLine2, style: style),
+                chip: _PhotoChip(WelcomeLayout.chipPhotos[1]),
+                chipFirst: true,
+              ),
+            ),
+            WelcomeReveal(
+              order: 2,
+              child: Text(
+                texts.welcomeHeadlineLine3,
+                style: AppTypography.welcomeHeadlineBold.copyWith(
+                  color: white,
+                  shadows: AppShadows.textOnPhoto,
                 ),
               ),
-            ],
-          ),
-        ),
-        _Reveal(
-          order: 2,
-          child: Text(texts.welcomeHeadlineLine3, style: headlineStyle),
-        ),
-        const SizedBox(height: AppSpacing.gap16),
-        _Reveal(
-          order: 2,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: WelcomeLayout.bodyMaxWidth,
             ),
-            child: Text(
-              texts.welcomeBody,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
 
-/// Rises [child] 28 px out of an 8 px blur. Each [order] starts a little
-/// later than the one before.
-class _Reveal extends StatelessWidget {
-  const new({required this.order, required this.child});
+/// A headline line with a photo chip before or after its words.
+class _ChipLine extends StatelessWidget {
+  const new({required this.text, required this.chip, required this.chipFirst});
 
-  final int order;
-  final Widget child;
+  final Widget text;
+  final Widget chip;
+  final bool chipFirst;
 
   @override
   Widget build(BuildContext context) {
-    const duration = AppDurations.headlineReveal;
-    final delay =
-        AppDurations.headlineDelay + AppDurations.headlineStagger * order;
-    const blur = WelcomeLayout.revealBlur;
-
-    return child
-        .animateOnce(context, delay: delay)
-        .fadeIn(duration: duration, curve: AppCurves.smoothOut)
-        .moveY(
-          begin: WelcomeLayout.revealRise,
-          end: 0,
-          duration: duration,
-          curve: AppCurves.smoothOut,
-        )
-        .blur(
-          begin: const Offset(blur, blur),
-          end: Offset.zero,
-          duration: duration,
-          curve: AppCurves.smoothOut,
-        );
+    return Row(
+      mainAxisSize: .min,
+      spacing: AppSpacing.gap10,
+      children: chipFirst ? [chip, text] : [text, chip],
+    );
   }
 }
 
-/// The small white pill with a fork and knife, inside the second line.
-class _ForkPill extends StatelessWidget {
-  const new();
+/// A small round dish photo with a white ring. Decoration only.
+class _PhotoChip extends StatelessWidget {
+  const new(this.image);
+
+  final String image;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final white = Theme.of(context).colorScheme.surface;
+    const size = WelcomeLayout.chipSize;
+    final pixels = (size * MediaQuery.devicePixelRatioOf(context)).round();
 
     return ExcludeSemantics(
-      child: Container(
-        width: WelcomeLayout.headlinePill.width,
-        height: WelcomeLayout.headlinePill.height,
+      child: DecoratedBox(
+        position: .foreground,
         decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: AppRadii.pill,
-          boxShadow: AppShadows.small,
+          shape: .circle,
+          border: Border.all(
+            color: white.withValues(alpha: WelcomeLayout.chipRingOpacity),
+            width: WelcomeLayout.chipRing,
+          ),
         ),
-        child: Icon(
-          Icons.restaurant,
-          size: WelcomeLayout.headlineIcon,
-          color: colors.primary,
+        child: ClipOval(
+          child: Image.asset(
+            image,
+            width: size,
+            height: size,
+            fit: .cover,
+            cacheWidth: pixels,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stackTrace) =>
+                const SizedBox.square(dimension: size),
+          ),
         ),
       ),
     );

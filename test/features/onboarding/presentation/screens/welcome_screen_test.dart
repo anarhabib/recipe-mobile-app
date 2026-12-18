@@ -1,15 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/widgets/recipe_photo.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/onboarding/presentation/widgets/pulse_knob.dart';
 import 'package:mise/features/onboarding/presentation/widgets/splash_overlay.dart';
 import 'package:mise/features/onboarding/presentation/widgets/start_cooking_button.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../../../../app/open_app.dart';
@@ -32,12 +29,11 @@ Finder _language(String nativeName) {
   );
 }
 
-// The numbers are calculated from the seed, never typed in.
-Future<Nutrition> _shahPlovPerServing() async {
-  final result = await seededRecipeRepository().recipeById('shah-plov');
+Future<Recipe> _seedRecipe(String id) async {
+  final result = await seededRecipeRepository().recipeById(id);
 
   return switch (result) {
-    Ok(:final value) => NutritionCalculator.perServing(value),
+    Ok(:final value) => value,
     Err(:final failure) => throw failure,
   };
 }
@@ -58,35 +54,40 @@ void main() {
       }
     }
 
-    testWidgets('shows the Shah plov photo at the design size on 390 px', (
+    testWidgets('the poke bowl photo from the seed fills the screen', (
       tester,
     ) async {
+      final bowl = await _seedRecipe('salmon-poke-bowl');
       _setScreen(tester, const Size(390, 844));
 
       await openApp(tester);
 
-      final photo = tester.widget<RecipePhoto>(find.byType(RecipePhoto));
-      expect(photo.image, 'assets/images/recipes/shah-plov.jpg');
-      // getRect includes the FittedBox scaling; getSize would not.
-      final rect = tester.getRect(find.byType(RecipePhoto));
-      expect(rect.width, closeTo(WelcomeLayout.plateSize, 0.5));
+      final photo = find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName == bowl.image,
+      );
+      expect(photo, findsOneWidget);
+      expect(tester.getSize(photo), const Size(390, 844));
+      // Screen readers name it from the seed, in the app's language.
+      expect(find.bySemanticsLabel(bowl.title.resolve('az')), findsOneWidget);
     });
 
-    for (final language in ['az', 'ru', 'en']) {
-      testWidgets('tags show the seed numbers per serving in $language', (
-        tester,
-      ) async {
-        final perServing = await _shahPlovPerServing();
-        final number = NumberFormat.decimalPattern(language);
+    testWidgets('the headline holds two dish photos', (tester) async {
+      await openApp(tester);
 
-        await openApp(tester, language: language);
-
-        final kcal = number.format(perServing.calories.round());
-        final protein = number.format(perServing.protein.round());
-        expect(find.textContaining(kcal), findsOneWidget);
-        expect(find.textContaining(protein), findsOneWidget);
-      });
-    }
+      for (final image in WelcomeLayout.chipPhotos) {
+        final chip = find.byWidgetPredicate(
+          (widget) =>
+              widget is Image &&
+              widget.image is ResizeImage &&
+              (widget.image as ResizeImage).imageProvider == AssetImage(image),
+        );
+        expect(chip, findsOneWidget);
+        expect(tester.getSize(chip).width, WelcomeLayout.chipSize);
+      }
+    });
 
     testWidgets('Start cooking opens Discover', (tester) async {
       await openApp(tester);

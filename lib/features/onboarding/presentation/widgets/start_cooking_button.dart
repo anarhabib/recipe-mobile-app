@@ -6,16 +6,17 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/onboarding/presentation/widgets/chevron_shimmer.dart';
 import 'package:mise/features/onboarding/presentation/widgets/pulse_knob.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 
-/// Slide to start (animation 31): drag the olive knob to the right. Past
+/// Slide to start (animation 31): drag the white knob to the right. Past
 /// [WelcomeLayout.slideToStartShare] of the way it runs to the end and calls
 /// [onStart]; let go earlier and it slides back.
 ///
@@ -75,10 +76,10 @@ class _StartCookingButtonState extends State<StartCookingButton>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const padding = AppSpacing.gap6;
+        const inset = WelcomeLayout.knobInset;
         _travel = math.max(
           0,
-          constraints.maxWidth - WelcomeLayout.knobSize - padding * 2,
+          constraints.maxWidth - WelcomeLayout.knobSize - inset * 2,
         );
 
         return GestureDetector(
@@ -86,7 +87,7 @@ class _StartCookingButtonState extends State<StartCookingButton>
           onHorizontalDragEnd: _release,
           child: Pressable(
             onTap: _finish,
-            pressedScale: 0.97,
+            pressedScale: WelcomeLayout.trackPressedScale,
             child: _Track(slide: _slide, travel: _travel),
           ),
         );
@@ -95,8 +96,8 @@ class _StartCookingButtonState extends State<StartCookingButton>
   }
 }
 
-/// The white pill: the label and arrows, which fade as the knob passes,
-/// and the knob itself.
+/// The dark glass track over the photo: the label and arrows, which fade
+/// as the knob passes, and the knob itself.
 class _Track extends StatelessWidget {
   const new({required this.slide, required this.travel});
 
@@ -108,14 +109,13 @@ class _Track extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     const knobRoom = WelcomeLayout.knobSize + AppSpacing.gap14;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: AppRadii.pill,
-        boxShadow: AppShadows.soft,
-      ),
+    return GlassSurface(
+      borderRadius: AppRadii.pill,
+      fill: AppGlass.darkButton,
+      tinted: true,
+      shadows: const [],
       child: Padding(
-        padding: const .all(AppSpacing.gap6),
+        padding: const .all(WelcomeLayout.knobInset),
         child: Stack(
           alignment: .centerLeft,
           children: [
@@ -130,7 +130,7 @@ class _Track extends StatelessWidget {
                       child: Text(
                         AppLocalizations.of(context).welcomeStartCooking,
                         style: AppTypography.button.copyWith(
-                          color: colors.onSurface,
+                          color: colors.surface,
                         ),
                       ),
                     ),

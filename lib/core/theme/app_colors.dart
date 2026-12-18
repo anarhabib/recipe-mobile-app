@@ -2,8 +2,14 @@ import 'dart:ui';
 
 /// Every interface color, copied from `docs/DESIGN.md` §1.
 abstract final class AppColors {
-  static const background = Color(0xFFEEF1E4);
-  static const surface = Color(0xFFFBFCF7);
+  static const background = Color(0xFFF4F5F1);
+  static const surface = Color(0xFFFFFFFF);
+
+  /// 1 px borders of cards and chips.
+  static const line = Color(0xFFE9EBE4);
+
+  /// The warm white ring around round dish photos (§1d).
+  static const paper = Color(0xFFFBFCF7);
   static const ink = Color(0xFF18200C);
   static const muted = Color(0xFF5C6650);
   static const olive = Color(0xFF4E6A0F);
@@ -12,15 +18,15 @@ abstract final class AppColors {
   static const track = Color(0xFFE4E9D6);
   static const saffron = Color(0xFFF0A830);
 
-  /// An accent for dots and bars. Too light for small text: 3.75:1 on
+  /// An accent for dots and bars. Too light for small text: 3.92:1 on
   /// [background], and we need 4.5:1.
   static const tomato = Color(0xFFD9481C);
 
   static const darkSurface = Color(0xFF2C3620);
   static const darkTrack = Color(0xFF3A4628);
 
-  /// Page dots that are not the current page. Decoration only, never text.
-  static const dotIdle = Color(0xFFB9C2A6);
+  /// The dark shade over full-screen photos, such as Welcome's.
+  static const photoShade = Color(0xFF0C0E0A);
 
   /// The small grab handle at the top of a sheet. Decoration only.
   static const sheetHandle = Color(0xFFC5CCB4);

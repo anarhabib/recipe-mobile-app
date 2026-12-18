@@ -5,12 +5,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'welcome_recipe.g.dart';
 
-/// The dish on the Welcome screen. Its photo and its real numbers per
-/// serving come from the seed, like every other dish.
-const welcomeRecipeId = 'shah-plov';
+/// The dish behind the Welcome screen. Its photo and its name, which
+/// screen readers read, come from the seed like every other dish.
+const welcomeRecipeId = 'salmon-poke-bowl';
 
 /// Loads the Welcome dish. A failure becomes Riverpod's error state, and
-/// Welcome then shows the photo area without tags.
+/// Welcome then shows its dark background without the photo.
 @riverpod
 Future<Recipe> welcomeRecipe(Ref ref) async {
   final result = await ref

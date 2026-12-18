@@ -58,7 +58,8 @@ class _ChevronShimmerState extends State<ChevronShimmer>
   @override
   Widget build(BuildContext context) {
     final style = AppTypography.button.copyWith(
-      color: Theme.of(context).colorScheme.primary,
+      color: Theme.of(context).colorScheme.surface
+          .withValues(alpha: WelcomeLayout.chevronOpacity),
     );
 
     // The arrows only decorate the button's text.

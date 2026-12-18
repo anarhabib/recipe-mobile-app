@@ -17,6 +17,24 @@ abstract final class AppTypography {
     letterSpacing: -1.8,
   );
 
+  /// The white Welcome headline over the photo (v3). Its last line uses
+  /// [welcomeHeadlineBold].
+  static const welcomeHeadline = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 46,
+    height: 1.08,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -1.6,
+  );
+
+  static const welcomeHeadlineBold = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 46,
+    height: 1.08,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1.6,
+  );
+
   static const h1 = TextStyle(
     fontFamily: displayFont,
     fontSize: 30,

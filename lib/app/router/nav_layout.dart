@@ -1,44 +1,46 @@
-/// Sizes of the glass tab bar, from `design/screens/NavBar.dc.html`.
+import 'package:flutter/painting.dart';
+import 'package:mise/core/theme/app_radii.dart';
+
+/// Sizes of the glass tab bar, from `design/screens/NavBar.dc.html`
+/// (`docs/DESIGN.md` §1c v3.1).
 ///
 /// They place one component, so they live here and not in `AppSpacing`.
 abstract final class NavLayout {
-  /// Height of the tab pill and of the Search button.
-  static const double height = 64;
+  /// The tab bar and the Search circle side by side. Narrower phones shrink
+  /// the whole row.
+  static const double rowWidth = 350;
 
-  /// Width of the tab pill with its 4 tabs, and of the open search field.
-  static const double openWidth = 274;
+  /// Height of the tab bar and of the Search circle.
+  static const double height = 68;
 
-  /// The Search button, and the tab pill while search is open.
-  static const double closedWidth = height;
+  /// One tab circle, and the space between two of them.
+  static const double circle = 58;
+  static const double circleGap = 8;
 
-  /// Space between the tab pill and the Search button.
-  static const double gap = 12;
+  /// From one tab circle's left edge to the next one's.
+  static const double slot = circle + circleGap;
 
-  /// Space between the pill's edge and the sliding capsule.
-  static const double capsuleInsetX = 4;
-  static const double capsuleInsetY = 5;
-  static const double capsuleRadius = 27;
+  /// From the bar's outer edge to the circles: 4 px of padding plus the
+  /// 1 px glass line.
+  static const double barInset = (height - circle) / 2;
 
-  static const double tabIcon = 27;
-  static const double searchIcon = 26;
+  /// The bar's corners are concentric with the circles: 29 + 5 = 34.
+  static final BorderRadius barRadius = AppRadii.concentric(
+    const BorderRadius.all(Radius.circular(circle / 2)),
+    barInset,
+  );
+
+  /// The Search circle, and the field it stretches into.
+  static const double searchClosed = height;
+  static const double searchOpen = 270;
+
+  static const double tabIcon = 24;
+  static const double searchIcon = 24;
   static const double fieldIcon = 20;
-  static const double backIcon = 24;
   static const double closeIcon = 16;
 
-  /// The olive dot under the open tab's icon.
-  static const double dot = 5;
-  static const double dotGap = 4;
-
-  /// How far the open icon moves up, so the icon and its dot together are
-  /// centered while closed icons stay in the middle.
-  static const double activeLift = (dotGap + dot) / 2;
-
-  /// The dot's center, below the middle of the tab: under the lifted icon,
-  /// after the gap.
-  static const double dotOffset = tabIcon / 2 + dotGap + dot / 2 - activeLift;
-
-  /// The open tab's icon grows a little.
-  static const double activeIconScale = 1.06;
+  /// The white circle grows from this size the first time it shows.
+  static const double introScale = 0.4;
 
   /// The lens press: tab bar buttons grow while pressed (animation 32).
   static const double lensScale = 1.12;
@@ -47,15 +49,6 @@ abstract final class NavLayout {
   /// 48 px tap area.
   static const double closeButton = 44;
 
-  /// Opacity of the light olive fill inside the open tab's icon.
-  static const double activeIconFill = 0.18;
-
   /// Opacity of the close button's round background.
   static const double closeFill = 0.08;
-
-  /// Opacity of the sliding capsule's olive tint.
-  static const double capsuleFill = 0.62;
-
-  /// Opacity of the capsule's top highlight.
-  static const double capsuleHighlight = 0.7;
 }

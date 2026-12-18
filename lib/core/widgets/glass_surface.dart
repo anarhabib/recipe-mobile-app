@@ -46,7 +46,9 @@ class GlassSurface extends StatelessWidget {
         fill ??
         Theme.of(context).colorScheme.surface
             .withValues(alpha: AppGlass.lightFill);
-    final shownColor = highContrast
+    // Clear glass, such as the open tab's circle, stays clear: it shows
+    // what lies behind it on purpose.
+    final shownColor = highContrast && color.a > 0
         ? color.withValues(alpha: AppGlass.solidFill)
         : color;
     final sigma = tinted ? AppGlass.tintedBlur : AppGlass.blur;

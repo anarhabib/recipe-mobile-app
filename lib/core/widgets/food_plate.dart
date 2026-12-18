@@ -57,7 +57,7 @@ class _PlatePainter extends CustomPainter {
 
     canvas
       ..scale(size.width / 200)
-      ..drawCircle(center, 98, Paint()..color = AppColors.surface)
+      ..drawCircle(center, 98, Paint()..color = AppColors.paper)
       ..drawCircle(center, 88, ring);
     _paintWedges(canvas, Rect.fromCircle(center: center, radius: 80));
   }

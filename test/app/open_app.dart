@@ -12,7 +12,7 @@ import 'seeded_recipe_repository.dart';
 
 /// Turns animations off for one test, as the phone's setting does.
 ///
-/// Welcome has endless loops (the spinning plate, the bobbing tags), so
+/// Welcome has endless loops (the pulsing knob, the chevrons), so
 /// `pumpAndSettle` would never finish with animations on.
 void turnOffAnimations(WidgetTester tester) {
   tester.platformDispatcher.accessibilityFeaturesTestValue =

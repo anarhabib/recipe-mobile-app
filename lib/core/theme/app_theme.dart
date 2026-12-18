@@ -28,6 +28,7 @@ abstract final class AppTheme {
         surface: AppColors.surface,
         onSurface: AppColors.ink,
         onSurfaceVariant: AppColors.muted,
+        outline: AppColors.line,
         outlineVariant: AppColors.track,
         inverseSurface: AppColors.ink,
         onInverseSurface: AppColors.surface,

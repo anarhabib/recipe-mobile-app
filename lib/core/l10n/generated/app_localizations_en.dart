@@ -58,37 +58,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Cook recipes from kitchens around the world, see what each plate gives your body, and get the ingredients delivered.';
-
-  @override
-  String welcomeTagProtein(int grams) {
-    final intl.NumberFormat gramsNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String gramsString = gramsNumberFormat.format(grams);
-
-    return '$gramsString g protein';
-  }
-
-  @override
-  String welcomeTagKcal(int kcal) {
-    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String kcalString = kcalNumberFormat.format(kcal);
-
-    return '$kcalString kcal';
-  }
-
-  @override
-  String get welcomeTagKitchen => 'Azerbaijani kitchen';
+      'Cook recipes from kitchens around the world and see what each plate gives your body.';
 
   @override
   String get welcomeStartCooking => 'Start cooking';
-
-  @override
-  String welcomeStep(int current, int total) {
-    return 'Step $current of $total';
-  }
 
   @override
   String get discoverGreeting => 'Hello!';

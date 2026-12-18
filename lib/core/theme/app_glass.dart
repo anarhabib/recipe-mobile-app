@@ -18,14 +18,22 @@ abstract final class AppGlass {
   /// 60% keeps muted text at 4.5:1 over the strongest glow.
   static const double meshCardFill = 0.6;
 
-  /// The tab bar, a little more solid so the icons stay readable.
-  static const double barFill = 0.62;
+  /// The light glass bar behind the tab circles (§1c v3.1).
+  static const double barFill = 0.22;
 
   /// The open search field.
-  static const double fieldFill = 0.78;
+  static const double fieldFill = 0.92;
+
+  /// The tab circles and the closed Search circle: dark glass (§1c v3.1).
+  /// The design says 34%; 52% keeps the white icons at 3:1 over the
+  /// lightest background, which icons need.
+  static const darkCircle = Color(0x852E2C24);
 
   /// Tinted glass buttons keep most of their color.
   static const double tintedFill = 0.88;
+
+  /// Dark glass buttons on a photo, such as Welcome's Start (§0).
+  static const darkButton = Color(0x731E201A);
 
   /// Used instead of blur when the phone asks for high contrast.
   static const double solidFill = 0.92;
