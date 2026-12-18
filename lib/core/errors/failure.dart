@@ -17,8 +17,8 @@ sealed class Failure implements Exception {
   final Object? cause;
 }
 
-/// The data could not be read: a missing file, broken JSON or a value the
-/// app doesn't know, such as an unknown unit code.
+/// The data could not be read or saved: a full disk, a missing file, broken
+/// JSON or a value the app doesn't know, such as an unknown unit code.
 final class DataFailure extends Failure {
   const new([super.cause]);
 

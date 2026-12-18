@@ -8,23 +8,17 @@ part of 'app_locale.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The language the app shows. It always starts as Azerbaijani, whatever
-/// language the phone uses.
-///
-/// Phase 3 saves the choice in Hive, so it survives a restart.
+/// The language the app shows. The first start is always in Azerbaijani,
+/// whatever language the phone uses. After that, the saved choice is used.
 
 @ProviderFor(AppLocale)
 final appLocaleProvider = AppLocaleProvider._();
 
-/// The language the app shows. It always starts as Azerbaijani, whatever
-/// language the phone uses.
-///
-/// Phase 3 saves the choice in Hive, so it survives a restart.
+/// The language the app shows. The first start is always in Azerbaijani,
+/// whatever language the phone uses. After that, the saved choice is used.
 final class AppLocaleProvider extends $NotifierProvider<AppLocale, Locale> {
-  /// The language the app shows. It always starts as Azerbaijani, whatever
-  /// language the phone uses.
-  ///
-  /// Phase 3 saves the choice in Hive, so it survives a restart.
+  /// The language the app shows. The first start is always in Azerbaijani,
+  /// whatever language the phone uses. After that, the saved choice is used.
   AppLocaleProvider._()
     : super(
         from: null,
@@ -52,12 +46,10 @@ final class AppLocaleProvider extends $NotifierProvider<AppLocale, Locale> {
   }
 }
 
-String _$appLocaleHash() => r'5b3c2c6c19de63f4d583b4caa4f72f06cf8d8302';
+String _$appLocaleHash() => r'5978e63da3be8eae2b72184fc33ce303d376899d';
 
-/// The language the app shows. It always starts as Azerbaijani, whatever
-/// language the phone uses.
-///
-/// Phase 3 saves the choice in Hive, so it survives a restart.
+/// The language the app shows. The first start is always in Azerbaijani,
+/// whatever language the phone uses. After that, the saved choice is used.
 
 abstract class _$AppLocale extends $Notifier<Locale> {
   Locale build();

@@ -85,6 +85,7 @@ recipe_app/
 │   │   │   └── food_plate.dart   ← drawn plate, only the fallback when a recipe has no photo
 │   │   ├── l10n/                 ← LocalizedText, app language, Azerbaijani search and sort
 │   │   ├── errors/               ← Failure types, Result<T>
+│   │   ├── storage/              ← LocalStore: saves on the phone with Hive CE
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
 │   │   └── env/                  ← reads --dart-define values
 │   └── features/

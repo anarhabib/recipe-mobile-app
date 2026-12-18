@@ -5,6 +5,8 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/storage/local_store.dart';
+import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
@@ -32,11 +34,14 @@ void turnOffAnimations(WidgetTester tester) {
 /// [today] fixes the date for the Diary. Null means the real one.
 ///
 /// [basket] fills the basket. Null starts it empty, as the app does.
+///
+/// [store] is what the phone has saved. Null means nothing yet.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
   DateTime? today,
   BasketRepository? basket,
+  LocalStore? store,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -47,6 +52,7 @@ Widget testApp({
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
       if (basket != null) basketRepositoryProvider.overrideWithValue(basket),
+      if (store != null) localStoreProvider.overrideWithValue(store),
       if (today != null) todayProvider.overrideWithValue(today),
     ],
     child: const App(),
@@ -71,10 +77,17 @@ Future<void> openApp(
   RecipeRepository? recipes,
   DateTime? today,
   BasketRepository? basket,
+  LocalStore? store,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
-    testApp(language: language, recipes: recipes, today: today, basket: basket),
+    testApp(
+      language: language,
+      recipes: recipes,
+      today: today,
+      basket: basket,
+      store: store,
+    ),
   );
 
   if (route != AppRoute.welcome) goTo(tester, route);

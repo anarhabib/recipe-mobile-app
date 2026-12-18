@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
@@ -10,7 +12,7 @@ part 'basket_store.g.dart';
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// keepAlive, because it must not be forgotten when no screen shows it.
-/// Phase 3 also saves every change here.
+/// Every change is saved on the phone.
 @Riverpod(keepAlive: true)
 class BasketStore extends _$BasketStore {
   @override
@@ -29,7 +31,7 @@ class BasketStore extends _$BasketStore {
     final entries = await future;
     final isNew = entries.every((old) => old.recipeId != entry.recipeId);
 
-    state = AsyncData([
+    _update([
       for (final old in entries)
         if (old.recipeId == entry.recipeId) entry else old,
       if (isNew) entry,
@@ -41,13 +43,20 @@ class BasketStore extends _$BasketStore {
     final entries = state.value;
     if (entries == null) return;
 
-    state = AsyncData([
+    _update([
       for (final entry in entries)
         if (entry.recipeId == recipeId)
           entry.withToggled(ingredientId)
         else
           entry,
     ]);
+  }
+
+  /// Shows [entries] at once and saves them in the background. The
+  /// repository logs a save that fails.
+  void _update(List<BasketEntry> entries) {
+    state = AsyncData(entries);
+    unawaited(ref.read(basketRepositoryProvider).save(entries));
   }
 }
 

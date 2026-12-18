@@ -1,5 +1,6 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/notify_me.dart';
 import 'package:mise/features/basket/domain/entities/basket_item.dart';
 import 'package:mise/features/basket/domain/services/shopping_list_builder.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
@@ -33,7 +34,10 @@ class BasketController extends _$BasketController {
     });
     final entries = await ref.read(basketStoreProvider.future);
 
-    return BasketState(groups: ShoppingListBuilder.groups(entries, recipes));
+    return BasketState(
+      groups: ShoppingListBuilder.groups(entries, recipes),
+      notifyMe: ref.read(notifyMeProvider),
+    );
   }
 
   /// Ticks [item] as bought, or unticks it.
@@ -50,6 +54,7 @@ class BasketController extends _$BasketController {
     final current = state.value;
     if (current == null) return;
 
-    state = AsyncData(current.copyWith(notifyMe: !current.notifyMe));
+    ref.read(notifyMeProvider.notifier).toggle();
+    state = AsyncData(current.copyWith(notifyMe: ref.read(notifyMeProvider)));
   }
 }

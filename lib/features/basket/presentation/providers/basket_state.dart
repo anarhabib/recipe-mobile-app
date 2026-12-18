@@ -4,7 +4,7 @@ import 'package:mise/features/basket/domain/entities/basket_group.dart';
 part 'basket_state.freezed.dart';
 
 /// What the Basket shows: the shopping list with its ticks, and the Wolt
-/// switch. Nothing here is saved yet; Phase 3 stores it.
+/// switch. `BasketStore` and `NotifyMe` save them.
 @freezed
 abstract class BasketState with _$BasketState {
   const factory({
