@@ -26,4 +26,7 @@ enum StoreKey {
 
   /// The ids of the ingredients at home, as a JSON list.
   pantry,
+
+  /// What the user typed into the basket, newest first, as JSON.
+  ownItems,
 }

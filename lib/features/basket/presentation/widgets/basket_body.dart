@@ -6,11 +6,16 @@ import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 /// Places the shopping list and the order card. On tall phones the card
 /// stays above the tab bar while the list scrolls; on short ones it comes
 /// after the list.
+///
+/// The list keeps its place in the tree when the card appears, so the text
+/// field in it keeps the keyboard.
 class BasketBody extends StatelessWidget {
   const new({required this.list, required this.orderCard, super.key});
 
   final Widget list;
-  final Widget orderCard;
+
+  /// Null while the basket is empty.
+  final Widget? orderCard;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +26,7 @@ class BasketBody extends StatelessWidget {
         MediaQuery.paddingOf(context).bottom -
         keyboard.bottom +
         AppSpacing.gap12;
+    final hasCard = orderCard != null;
     final card = Padding(
       padding: .fromLTRB(
         BasketLayout.orderSide,
@@ -29,6 +35,11 @@ class BasketBody extends StatelessWidget {
         bottom,
       ),
       child: orderCard,
+    );
+    // Without the card, the list itself ends above the tab bar.
+    final lastList = Padding(
+      padding: .only(bottom: hasCard ? 0 : bottom),
+      child: list,
     );
 
     return LayoutBuilder(
@@ -39,15 +50,17 @@ class BasketBody extends StatelessWidget {
         final isPinned = constraints.maxHeight - bottom >= needed;
 
         if (!isPinned) {
-          return SingleChildScrollView(child: Column(children: [list, card]));
+          return SingleChildScrollView(
+            child: Column(children: [lastList, if (hasCard) card]),
+          );
         }
 
         return Column(
           children: [
             Expanded(
-              child: _BottomFade(child: SingleChildScrollView(child: list)),
+              child: _BottomFade(child: SingleChildScrollView(child: lastList)),
             ),
-            card,
+            if (hasCard) card,
           ],
         );
       },

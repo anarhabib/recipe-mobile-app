@@ -179,6 +179,9 @@ abstract final class AppDurations {
   /// 21
   static const strikeDraw = Duration(milliseconds: 400);
 
+  /// 41
+  static const ownItemRise = Duration(milliseconds: 350);
+
   /// 22
   static const switchBounce = Duration(milliseconds: 550);
 

@@ -1,0 +1,228 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/storage/memory_local_store.dart';
+import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/core/widgets/keep_at_home_button.dart';
+import 'package:mise/core/widgets/toast_island.dart';
+import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:mise/features/basket/presentation/widgets/count_text.dart';
+import 'package:mise/features/basket/presentation/widgets/order_card.dart';
+import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
+import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
+import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
+
+import '../../../../app/open_app.dart';
+import '../../example_basket.dart';
+
+const _twoItems =
+    '[{"name":"Çörək","is_bought":false},{"name":"Salfet","is_bought":true}]';
+
+void main() {
+  late List<String> shared;
+  late bool canShare;
+
+  setUp(() {
+    shared = [];
+    canShare = true;
+  });
+
+  Future<void> openBasket(
+    WidgetTester tester, {
+    String language = 'az',
+    Size size = const Size(390, 844),
+    BasketRepository? basket,
+    String? ownItems,
+  }) {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    return openApp(
+      tester,
+      language: language,
+      route: AppRoute.basket,
+      basket: basket,
+      store: MemoryLocalStore({StoreKey.ownItems: ?ownItems}),
+      shareText: (text, {origin}) async {
+        expect(origin, isNotNull);
+        shared.add(text);
+
+        return canShare;
+      },
+    );
+  }
+
+  final input = find.descendant(
+    of: find.byType(OwnItemField),
+    matching: find.byType(TextField),
+  );
+
+  Future<void> addItem(WidgetTester tester, String name) async {
+    await tester.enterText(input, name);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+  }
+
+  List<String> ownNames(WidgetTester tester) {
+    return [
+      for (final row in tester.widgetList<OwnItemRow>(find.byType(OwnItemRow)))
+        row.item.name,
+    ];
+  }
+
+  List<int> counts(WidgetTester tester) {
+    return [
+      for (final text in tester.widgetList<CountText>(find.byType(CountText)))
+        text.count,
+    ];
+  }
+
+  Future<void> share(WidgetTester tester) async {
+    await tester.tap(find.byType(ShareListButton));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('an empty basket takes several items in a row', (tester) async {
+    await openBasket(tester);
+    expect(find.byType(ShareListButton), findsNothing);
+
+    await tester.tap(input);
+    await addItem(tester, 'Çörək');
+    expect(find.byType(OrderCard), findsOneWidget);
+    expect(find.text('Səbətin hələ boşdur.'), findsNothing);
+    expect(find.text('məhsul alınacaq'), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isTrue);
+
+    await tester.enterText(input, 'Salfet');
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Siyahıya əlavə et'));
+    await tester.pumpAndSettle();
+    expect(ownNames(tester), ['Salfet', 'Çörək']);
+    expect(counts(tester), [2, 2]);
+    expect(tester.testTextInput.isVisible, isTrue);
+
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('can be ticked and removed, and the pantry is not offered', (
+    tester,
+  ) async {
+    await openBasket(
+      tester,
+      basket: const ExampleBasket(),
+      ownItems: _twoItems,
+    );
+    expect(counts(tester), [11, 11]);
+
+    await tester.tap(find.text('Çörək'));
+    await tester.pumpAndSettle();
+    expect(counts(tester), [10, 10]);
+    expect(find.byType(KeepAtHomeButton), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('Çörək: siyahıdan sil'));
+    await tester.pumpAndSettle();
+    expect(ownNames(tester), ['Salfet']);
+  });
+
+  testWidgets('the keyboard leaves the field and a new item visible', (
+    tester,
+  ) async {
+    await openBasket(
+      tester,
+      size: const Size(360, 640),
+      basket: const ExampleBasket(),
+    );
+    await tester.tap(input);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+    await tester.pumpAndSettle();
+    await addItem(tester, 'Çörək');
+
+    expect(input.hitTestable(), findsOneWidget);
+    expect(find.text('Çörək').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shares what is not bought yet', (tester) async {
+    await openBasket(
+      tester,
+      basket: const ExampleBasket(),
+      ownItems: _twoItems,
+    );
+    await tester.tap(find.text('Basmati düyüsü'));
+    await tester.pumpAndSettle();
+    await share(tester);
+
+    expect(shared.single.split('\n'), [
+      'Alınacaqlar',
+      '',
+      '- Çörək',
+      '- Quzu kürəyi: 500 q',
+      '- Qaysı: ≈ 1 paket · 250 q',
+      '- Qovrulmuş şabalıd: 120 q lazımdır',
+      '- Sarı kişmiş: ≈ 1 paket · 250 q',
+      '- Nazik lavaş: ≈ 1 paket · 10 vərəq',
+      '- Qırmızı mərci: ≈ 1 paket · 800 q',
+      '- Soğan: ≈ 150 q',
+      '- Tomat pastası: ≈ 1 banka · 370 q',
+      '- Kök: ≈ 100 q',
+      '',
+      startsWith('≈ işarəli miqdarlar təxminidir.'),
+    ]);
+    expect(find.byType(ToastIsland), findsNothing);
+  });
+
+  testWidgets('without estimates there is no note', (tester) async {
+    await openBasket(tester, language: 'en', ownItems: _twoItems);
+    await share(tester);
+
+    expect(shared, ['To buy\n\n- Çörək']);
+  });
+
+  testWidgets('says when the share sheet could not open', (tester) async {
+    canShare = false;
+    await openBasket(tester, ownItems: _twoItems);
+    await share(tester);
+    expect(find.byType(ToastIsland), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('nothing left to buy hides the share button', (tester) async {
+    await openBasket(tester, ownItems: _twoItems);
+    await tester.tap(find.text('Çörək'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ShareListButton), findsNothing);
+  });
+
+  for (final language in ['az', 'ru', 'en']) {
+    testWidgets('fits 360 px with a long name in $language', (tester) async {
+      await openBasket(tester, language: language, size: const Size(360, 640));
+      await addItem(tester, 'Uzun adlı bir şey və onun yanında başqa bir şey');
+
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('screen readers find the tick, the cross and share', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await openBasket(tester, ownItems: _twoItems);
+
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    expect(
+      tester.getSemantics(find.text('Salfet').first),
+      isSemantics(label: 'Salfet', hasToggledState: true, isToggled: true),
+    );
+    expect(find.semantics.byLabel('Salfet: siyahıdan sil'), findsOne);
+    expect(find.semantics.byLabel('Siyahını paylaş'), findsOne);
+    semantics.dispose();
+  });
+}

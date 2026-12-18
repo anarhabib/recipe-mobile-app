@@ -10,10 +10,18 @@ import 'package:mise/core/widgets/keep_at_home_button.dart';
 ///
 /// Both are as tall as a button, so the rows below don't move.
 class ShoppingListTitle extends StatelessWidget {
-  const new({required this.newCount, required this.onKeep, super.key});
+  const new({
+    required this.newCount,
+    required this.onKeep,
+    this.hasHint = true,
+    super.key,
+  });
 
   /// How many bought things the pantry doesn't know yet.
   final int newCount;
+
+  /// False while there is nothing to tick.
+  final bool hasHint;
   final VoidCallback onKeep;
 
   @override
@@ -41,8 +49,8 @@ class ShoppingListTitle extends StatelessWidget {
                     onTap: onKeep,
                   )
                 : Text(
-                    texts.basketBoughtHint,
-                    key: const ValueKey('hint'),
+                    hasHint ? texts.basketBoughtHint : '',
+                    key: ValueKey(hasHint ? 'hint' : 'none'),
                     // Ink, not muted, for contrast on the gradient.
                     style: AppTypography.captionSmall.copyWith(
                       color: Theme.of(context).colorScheme.onSurface,

@@ -23,7 +23,7 @@ class BasketMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    return SingleChildScrollView(
+    return Padding(
       padding: const .fromLTRB(
         AppSpacing.screenSide,
         BasketLayout.stateTop,

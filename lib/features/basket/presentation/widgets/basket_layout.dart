@@ -39,6 +39,13 @@ abstract final class BasketLayout {
   static const boughtOpacity = 0.7;
   static const rowPressedScale = 0.98;
 
+  /// As wide as `DrawCheck`, so the names stand in one column.
+  static const tick = 24.0;
+
+  // The user's own things.
+  static const ownItemRise = 10.0;
+  static const ownItemLength = 60;
+
   /// How far a number moves while it swaps (animation 37).
   static const numberShift = 8.0;
 

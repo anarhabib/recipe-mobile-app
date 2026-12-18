@@ -468,10 +468,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       recipes,
       locale: localeName,
-      other: '$recipes recipes',
-      one: '$recipes recipe',
+      other: ' · $recipes recipes',
+      one: ' · $recipes recipe',
+      zero: '',
     );
-    return '$_temp0 · $_temp1';
+    return '$_temp0$_temp1';
   }
 
   @override
@@ -778,4 +779,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recipeKeptAtHomeMore =>
       'Other recipes will have them ticked too. The list is in Profile.';
+
+  @override
+  String get shareList => 'Share the list';
+
+  @override
+  String get shareListError => 'Couldn\'t share the list.';
+
+  @override
+  String get shareListErrorMore => 'Try again in a moment.';
+
+  @override
+  String get ownItemHint => 'What else do you need?';
+
+  @override
+  String get ownItemAdd => 'Add to the list';
+
+  @override
+  String ownItemRemove(String item) {
+    return 'Remove $item from the list';
+  }
 }

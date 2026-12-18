@@ -474,12 +474,13 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       recipes,
       locale: localeName,
-      other: '$recipes рецепта',
-      many: '$recipes рецептов',
-      few: '$recipes рецепта',
-      one: '$recipes рецепт',
+      other: ' · $recipes рецепта',
+      many: ' · $recipes рецептов',
+      few: ' · $recipes рецепта',
+      one: ' · $recipes рецепт',
+      zero: '',
     );
-    return '$_temp0 · $_temp1';
+    return '$_temp0$_temp1';
   }
 
   @override
@@ -804,4 +805,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get recipeKeptAtHomeMore =>
       'В других рецептах они тоже будут отмечены. Список в профиле.';
+
+  @override
+  String get shareList => 'Поделиться списком';
+
+  @override
+  String get shareListError => 'Не удалось поделиться списком.';
+
+  @override
+  String get shareListErrorMore => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get ownItemHint => 'Что ещё нужно?';
+
+  @override
+  String get ownItemAdd => 'Добавить в список';
+
+  @override
+  String ownItemRemove(String item) {
+    return '$item: удалить из списка';
+  }
 }

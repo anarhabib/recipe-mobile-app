@@ -47,7 +47,6 @@ abstract final class DiaryLayout {
   // Meal rows: the photo sits the same distance from three edges.
   static const mealPhoto = 44.0;
   static const mealInset = 9.0;
-  static const removeIcon = 18.0;
   static const BorderRadius mealPhotoRadius = AppRadii.tile;
   static final BorderRadius mealRadius = AppRadii.concentric(
     mealPhotoRadius,

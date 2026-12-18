@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/l10n/shopping_list_text.dart';
+import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
@@ -33,18 +35,23 @@ class BasketScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          BasketHeader(state: basket.value),
+          BasketHeader(
+            state: basket.value,
+            onShare: (origin) => _share(context, ref, basket.value, origin),
+          ),
           Expanded(
             child: basket.when(
               data: (state) => _Content(state: state),
               loading: () => const BasketLoading(),
-              error: (_, _) => BasketMessage(
-                text: texts.basketLoadError,
-                action: texts.retry,
-                onAction: () => ref
-                  ..invalidate(basketRecipesProvider)
-                  ..invalidate(basketStoreProvider)
-                  ..invalidate(basketControllerProvider),
+              error: (_, _) => SingleChildScrollView(
+                child: BasketMessage(
+                  text: texts.basketLoadError,
+                  action: texts.retry,
+                  onAction: () => ref
+                    ..invalidate(basketRecipesProvider)
+                    ..invalidate(basketStoreProvider)
+                    ..invalidate(basketControllerProvider),
+                ),
               ),
             ),
           ),
@@ -52,9 +59,37 @@ class BasketScreen extends ConsumerWidget {
       ),
     );
   }
+
+  /// Opens the share sheet with what is still to buy. [origin] is the place
+  /// of the share button.
+  Future<void> _share(
+    BuildContext context,
+    WidgetRef ref,
+    BasketState? state,
+    Rect? origin,
+  ) async {
+    if (state == null) return;
+
+    final texts = AppLocalizations.of(context);
+    final text = ShoppingListText.write(
+      texts,
+      languageCode: ref.read(appLocaleProvider).languageCode,
+      items: state.items,
+      ownItems: state.ownItems,
+    );
+
+    final isOpen = await ref.read(textSharerProvider)(text, origin: origin);
+    if (isOpen || !context.mounted) return;
+
+    AppToast.show(
+      context,
+      title: texts.shareListError,
+      message: texts.shareListErrorMore,
+    );
+  }
 }
 
-/// The loaded basket, or a way to Discover when it is empty.
+/// The loaded basket. While it is empty, the order card is left out.
 class _Content extends ConsumerWidget {
   const new({required this.state});
 
@@ -65,21 +100,47 @@ class _Content extends ConsumerWidget {
     final texts = AppLocalizations.of(context);
     final controller = ref.read(basketControllerProvider.notifier);
 
-    if (state.items.isEmpty) {
-      return BasketMessage(
-        text: texts.basketEmpty,
-        action: texts.basketFindRecipe,
-        onAction: () => context.goNamed(AppRoute.discover.name),
-      );
-    }
-
     return BasketBody(
-      list: BasketRise(
-        order: 1,
-        child: ShoppingListCard(
+      list: BasketRise(order: 1, child: _List(state: state)),
+      orderCard: state.isEmpty
+          ? null
+          : BasketRise(
+              order: 2,
+              child: OrderCard(
+                state: state,
+                onNotifyTap: controller.toggleNotifyMe,
+                onOrdered: () => AppToast.show(
+                  context,
+                  title: texts.basketSaved,
+                  message: texts.basketSavedMore,
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+/// The list's card, with a way to Discover under it while it is empty.
+class _List extends ConsumerWidget {
+  const new({required this.state});
+
+  final BasketState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final texts = AppLocalizations.of(context);
+    final controller = ref.read(basketControllerProvider.notifier);
+
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        ShoppingListCard(
           state: state,
           languageCode: ref.watch(appLocaleProvider).languageCode,
           onItemTap: controller.toggleBought,
+          onAddOwn: controller.addOwn,
+          onOwnTap: controller.toggleOwn,
+          onOwnRemove: controller.removeOwn,
           onKeepAtHome: () {
             controller.keepBoughtAtHome();
             AppToast.show(
@@ -89,19 +150,13 @@ class _Content extends ConsumerWidget {
             );
           },
         ),
-      ),
-      orderCard: BasketRise(
-        order: 2,
-        child: OrderCard(
-          state: state,
-          onNotifyTap: controller.toggleNotifyMe,
-          onOrdered: () => AppToast.show(
-            context,
-            title: texts.basketSaved,
-            message: texts.basketSavedMore,
+        if (state.isEmpty)
+          BasketMessage(
+            text: texts.basketEmpty,
+            action: texts.basketFindRecipe,
+            onAction: () => context.goNamed(AppRoute.discover.name),
           ),
-        ),
-      ),
+      ],
     );
   }
 }

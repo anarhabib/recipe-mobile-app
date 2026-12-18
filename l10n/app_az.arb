@@ -538,7 +538,7 @@
   "@diaryLoadError": {
     "description": "Shown on the Diary when the meals can't be read."
   },
-  "basketSummary": "{count, plural, other{məhsul alınacaq}} · {recipes, plural, other{{recipes} resept}}",
+  "basketSummary": "{count, plural, other{məhsul alınacaq}}{recipes, plural, =0{} other{ · {recipes} resept}}",
   "@basketSummary": {
     "description": "Under the Basket title. Follows the number of items left, which is drawn separately in front, so start with the word it counts.",
     "placeholders": {
@@ -927,5 +927,35 @@
   "recipeKeptAtHomeMore": "Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.",
   "@recipeKeptAtHomeMore": {
     "description": "Second sentence of the same message."
+  },
+  "shareList": "Siyahını paylaş",
+  "@shareList": {
+    "description": "Screen reader name of the share button on the Basket. It opens the phone's share sheet."
+  },
+  "shareListError": "Siyahını paylaşmaq alınmadı.",
+  "@shareListError": {
+    "description": "Bold first sentence of the message when the share sheet could not open."
+  },
+  "shareListErrorMore": "Bir az sonra yenidən cəhd et.",
+  "@shareListErrorMore": {
+    "description": "Second sentence of the same message."
+  },
+  "ownItemHint": "Başqa nə lazımdır?",
+  "@ownItemHint": {
+    "description": "Hint in the text field at the top of the shopping list, where the user types their own things, such as bread. Keep it short."
+  },
+  "ownItemAdd": "Siyahıya əlavə et",
+  "@ownItemAdd": {
+    "description": "Screen reader name of the check button that adds what was typed to the shopping list."
+  },
+  "ownItemRemove": "{item}: siyahıdan sil",
+  "@ownItemRemove": {
+    "description": "Screen reader text of the cross on something the user typed into the shopping list.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Çörək"
+      }
+    }
   }
 }

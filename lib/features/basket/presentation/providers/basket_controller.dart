@@ -1,6 +1,8 @@
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/notify_me.dart';
+import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:mise/features/basket/domain/entities/own_item.dart';
 import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
@@ -20,7 +22,13 @@ class BasketController extends _$BasketController {
         final current = state.value;
         if (items == null || current == null) return;
 
-        state = AsyncData(current.withItems(items));
+        state = AsyncData(current.withItems(items: items));
+      })
+      ..listen(ownItemsProvider, (_, ownItems) {
+        final current = state.value;
+        if (current == null) return;
+
+        state = AsyncData(current.withItems(ownItems: ownItems));
       })
       ..listen(pantryStoreProvider, (_, pantryIds) {
         final current = state.value;
@@ -34,6 +42,7 @@ class BasketController extends _$BasketController {
 
     return BasketState(
       items: ref.read(shoppingListProvider) ?? const [],
+      ownItems: ref.read(ownItemsProvider),
       pantryIds: ref.read(pantryStoreProvider),
       notifyMe: ref.read(notifyMeProvider),
     );
@@ -44,6 +53,18 @@ class BasketController extends _$BasketController {
     ref
         .read(basketStoreProvider.notifier)
         .setBought(item.ingredient.id, isBought: !item.isBought);
+  }
+
+  /// Puts something the user typed on the list.
+  void addOwn(String text) => ref.read(ownItemsProvider.notifier).add(text);
+
+  /// Ticks one of the user's own things as bought, or unticks it.
+  void toggleOwn(OwnItem item) {
+    ref.read(ownItemsProvider.notifier).toggle(item);
+  }
+
+  void removeOwn(OwnItem item) {
+    ref.read(ownItemsProvider.notifier).remove(item);
   }
 
   /// Keeps what was bought in the pantry, so the next recipes start with it

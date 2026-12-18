@@ -206,7 +206,7 @@ class SoldInPacks implements SoldAs {
 }
 
 @JsonKey() final  PackUnit unit;
-/// How many grams one [unit] weighs: 0.91 for a ml of olive oil.
+/// How many grams one of the unit weighs: 0.91 for a ml of olive oil.
 @JsonKey() final  double gramsPerUnit;
 
 /// Create a copy of SoldAs

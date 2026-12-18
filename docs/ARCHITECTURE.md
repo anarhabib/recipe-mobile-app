@@ -27,6 +27,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image` | Recipe photos |
 | Web links | `url_launcher` | Opens photo originals and licenses in the browser |
+| Sharing | `share_plus` | Opens the phone's share sheet with the shopping list |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
 | Charts (if needed) | `fl_chart` | Weekly bars. The rings are custom painters |
 | Localization | `intl`, `material_ui` | Azerbaijani (main), Russian and English, using ARB files. See §12 |
