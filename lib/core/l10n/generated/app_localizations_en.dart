@@ -78,4 +78,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String welcomeStep(int current, int total) {
     return 'Step $current of $total';
   }
+
+  @override
+  String get discoverGreeting => 'Hello!';
+
+  @override
+  String get discoverQuestion => 'What are we cooking tonight?';
+
+  @override
+  String get discoverSearchHint => 'Search a dish or ingredient';
+
+  @override
+  String get discoverKitchens => 'Kitchens';
+
+  @override
+  String discoverTonight(String kitchen) {
+    return 'Tonight: $kitchen kitchen';
+  }
+
+  @override
+  String get discoverNoRecipe => 'No recipes from this kitchen yet.';
+
+  @override
+  String get macroProtein => 'Protein';
+
+  @override
+  String get macroCarbs => 'Carbs';
+
+  @override
+  String gramsShort(int grams) {
+    final intl.NumberFormat gramsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String gramsString = gramsNumberFormat.format(grams);
+
+    return '$gramsString g';
+  }
+
+  @override
+  String discoverRecipeMeta(int minutes, int kcal) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$minutesString min · $kcalString kcal';
+  }
+
+  @override
+  String get discoverSaveRecipe => 'Save recipe';
+
+  @override
+  String get discoverCookThis => 'Cook this';
+
+  @override
+  String get discoverAddToBasket => 'Add ingredients to basket';
+
+  @override
+  String get discoverTodaySoFar => 'Today so far';
+
+  @override
+  String discoverTodayKcal(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$eatenString of $goalString kcal';
+  }
+
+  @override
+  String get discoverLoading => 'Loading recipes';
+
+  @override
+  String get discoverLoadError => 'Couldn\'t load the recipes.';
+
+  @override
+  String get retry => 'Try again';
 }

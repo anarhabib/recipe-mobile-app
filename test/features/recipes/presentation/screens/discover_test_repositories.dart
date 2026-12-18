@@ -1,0 +1,42 @@
+import 'dart:async';
+
+import 'package:mise/core/errors/failure.dart';
+import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+
+import '../../../../app/seeded_recipe_repository.dart';
+
+/// Fails until [failing] is set to false, then reads the real seed.
+class FlakyRepository implements RecipeRepository {
+  bool failing = true;
+  final RecipeRepository _seed = seededRecipeRepository();
+
+  @override
+  Future<Result<List<Kitchen>>> kitchens() {
+    if (failing) return Future.syncValue(const Err(DataFailure()));
+
+    return _seed.kitchens();
+  }
+
+  @override
+  Future<Result<List<Recipe>>> recipes() => _seed.recipes();
+
+  @override
+  Future<Result<Recipe>> recipeById(String id) => _seed.recipeById(id);
+}
+
+/// Never answers, so the screen stays on its loading state.
+class SlowRepository implements RecipeRepository {
+  final _never = Completer<Never>();
+
+  @override
+  Future<Result<List<Kitchen>>> kitchens() => _never.future;
+
+  @override
+  Future<Result<List<Recipe>>> recipes() => _never.future;
+
+  @override
+  Future<Result<Recipe>> recipeById(String id) => _never.future;
+}

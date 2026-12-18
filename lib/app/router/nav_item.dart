@@ -16,6 +16,7 @@ class NavItem extends StatelessWidget {
     required this.isActive,
     required this.width,
     required this.onTap,
+    this.iconKey,
     super.key,
   });
 
@@ -26,6 +27,10 @@ class NavItem extends StatelessWidget {
   /// [AppSpacing.navItem] when closed, [openWidth] when open.
   final double width;
   final VoidCallback onTap;
+
+  /// Lets other widgets find the icon, such as the basket that added items
+  /// fly to.
+  final Key? iconKey;
 
   // Centers the icon in a closed, round item.
   static const double _iconInset =
@@ -90,8 +95,12 @@ class NavItem extends StatelessWidget {
                       tween: ColorTween(end: contentColor),
                       duration: duration,
                       curve: AppCurves.smoothOut,
-                      builder: (context, color, _) =>
-                          Icon(icon, size: AppSpacing.navIcon, color: color),
+                      builder: (context, color, _) => Icon(
+                        icon,
+                        key: iconKey,
+                        size: AppSpacing.navIcon,
+                        color: color,
+                      ),
                     ),
                     if (isActive)
                       Text(
