@@ -91,6 +91,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | Recipe detail shows a full-width photo header instead of the round photo; the sheet overlaps it. Animation 11 becomes a scale-settle and fade | Anar's choice, from a reference screenshot ("I want this type full image") |
 | 2026-12-18 | Discover browses by meal category (Kasalar, Fit, Səhər, Doyumlu), and world kitchens become the last choice, Mətbəxlər, which opens a row of kitchen chips. Task 2.10a | Anar: "the part will be different, not the word kitchens… bowls, fit meals… user can choose world kitchen also" |
 | 2026-12-18 | Fit is calculated (at most 500 kcal and at least 15 g protein per serving), not stored in the seed | A stored tag could go stale when the seed's nutrition is corrected; real numbers only |
 | 2026-12-18 | Discover has no "today so far" card until Phase 3 | Anar's choice: nobody can log meals yet, and the design's 1 122 / 2 100 would be made-up numbers |

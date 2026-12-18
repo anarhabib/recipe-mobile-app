@@ -12,7 +12,7 @@
 <style>
 body{margin:0}
 a{color:#4E6A0F}a:hover{color:#18200C}
-@keyframes spinIn{from{opacity:0;transform:rotate(-120deg) scale(.5)}}
+@keyframes heroIn{from{opacity:0;transform:scale(1.12)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheet{from{transform:translateY(120px);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -25,7 +25,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 @keyframes badge{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:none}}
 .chk path{transition:stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes steam{0%{opacity:0;transform:translateY(20px) scaleY(.8)}50%{opacity:.7}100%{opacity:0;transform:translateY(-16px) scaleY(1.2)}}
-.hero{animation:spinIn 1.1s cubic-bezier(.2,.9,.25,1.1) both}
+.hero{animation:heroIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 .sheet{animation:sheet .8s .2s cubic-bezier(.2,.8,.2,1) both}
 .st{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .steam{animation:steam 3s ease-in-out infinite}
@@ -37,23 +37,18 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 </style>
 </helmet>
 <div style="width:390px;height:844px;position:relative;overflow:hidden;background:#4E6A0F;font-family:Inter,sans-serif;color:#18200C">
-  <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(251,252,247,.3);left:45px;top:40px"></div>
+  <div class="hero" style="position:absolute;left:0;top:0;width:390px;height:420px;overflow:hidden">
+    <img src="/_blob/b73cb518ad78f1add05f2d3fd7d04bc2" alt="Şah plov" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div aria-hidden="true" style="position:absolute;inset:0 0 auto 0;height:140px;background:linear-gradient(rgba(24,32,12,.45),rgba(24,32,12,0))"></div>
+  </div>
   <div style="position:absolute;top:58px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
     <a href="Home.dc.html" aria-label="Geri" class="gld" style="width:46px;height:46px;border-radius:50%;background:rgba(251,252,247,.16);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
-    <span style="color:#FBFCF7;font-weight:600;font-size:15px">Resept</span>
+    <span></span>
     <a href="Basket.dc.html" aria-label="Səbət" class="gld" style="position:relative;width:46px;height:46px;border-radius:50%;background:rgba(251,252,247,.16);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 11h-13zM8 9l4-5 4 5"/></svg>
       <sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#F0A830;color:#18200C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:badge .5s .75s cubic-bezier(.34,1.56,.64,1) both">{{addedCount}}</span></sc-if></a>
   </div>
-  <div style="position:absolute;left:162px;top:112px;display:flex;gap:18px" aria-hidden="true">
-    <span class="steam" style="opacity:0;width:6px;height:30px;border-radius:3px;background:rgba(251,252,247,.5)"></span>
-    <span class="steam" style="opacity:0;width:6px;height:38px;border-radius:3px;background:rgba(251,252,247,.5);animation-delay:1s"></span>
-    <span class="steam" style="opacity:0;width:6px;height:28px;border-radius:3px;background:rgba(251,252,247,.5);animation-delay:2s"></span>
-  </div>
-  <div class="hero" style="position:absolute;left:70px;top:150px;width:250px;height:250px;border-radius:50%;box-shadow:0 30px 50px rgba(0,0,0,.3)">
-    <img src="/_blob/b149eacd5208821dc8da33a4538b0b46" alt="Şah plov" style="width:250px;height:250px;border-radius:50%;object-fit:cover;display:block;border:6px solid #FBFCF7;box-sizing:border-box">
-  </div>
 
-  <div class="sheet gl" style="position:absolute;left:0;right:0;top:356px;bottom:0;background:rgba(238,241,228,.74);border-radius:36px 36px 0 0">
+  <div class="sheet gl" style="position:absolute;left:0;right:0;top:384px;bottom:0;background:rgba(238,241,228,.9);border-radius:36px 36px 0 0">
     <div style="width:40px;height:5px;border-radius:3px;background:#C5CCB4;margin:10px auto 0"></div>
     <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 22px 0">
       <div style="flex:1">
