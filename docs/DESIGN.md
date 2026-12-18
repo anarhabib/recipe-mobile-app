@@ -5,17 +5,32 @@ The HTML source of every screen is in `design/screens/` (from the project root).
 
 Phone frame: 390 × 844 logical px, which maps 1:1 to Flutter logical pixels. There is no fake status bar: content starts 58 px from the top, so use `SafeArea` plus about 12 px of padding.
 
+## 0. Style direction (v3, 2026-12-18): photo-led and clean
+
+Anar's reference: real food photos carry the design, on a calm off-white page. This section wins over anything older below.
+
+- **Photos are the hero.** Welcome is one full-screen photo with the headline in white over it. Discover is a column of large photo cards (radius 30, about 250 px tall) with the title in white at the top left, a white 52 px circle with an ↗ arrow at the top right, and a small dark-glass pill at the bottom left (`746 kkal · 20 dəq · 40 q zülal`). Recipe detail has a full-width photo header (§1d).
+- **One design language on every screen** (Anar, 2026-12-18): every light screen (Discover, the Recipe sheet, Diary, Basket, later Profile) has the same soft mesh gradient background, three large radial glows on `#F4F5F1`: saffron `#F3BE5E` top right, sage `#BFD06A` middle left, peach `#F09A7C` bottom right, each fading to transparent at about 72%. No hard-edged color circles.
+- **Cards and chips are light glass** on that gradient (white 46–50%, blur 20–22, 1 px white line at 75%), so the glass is always visible. In Flutter: one shared `MeshBackground` widget (a `DecoratedBox` with three `RadialGradient`s) behind every light screen, and `GlassSurface` for cards. Selected chips and the main button are ink; secondary buttons are light glass with ink text; on dark photo screens (Welcome, How to make) the main button is white with ink text.
+- **Dark glass over photos and for strong cards:** buttons, pills and sheets that sit on a photo are dark glass (`rgba(30,32,26,.42–.58)`, blur 16–20, 1 px white line at 18–22%). The tab bar is dark glass (§1c). Light glass cards on light pages are replaced by white cards.
+- **Type:** headlines mix weights, a light line and a bold line (`Hər istəyə` 400 / `dadlı reseptlər` 800, Onest 32). White headline on Welcome is Onest 46, weights 600 and 800.
+- **Accents:** ink `#18200C` for selected chips and main buttons, white circles for icon buttons, olive and saffron only for small accents (the Diary ring card, the order button, the logo dot).
+- **Round photo chips** (34–50 px, white 2 px ring) sit inline in headlines and in the category chips.
+
+- **Motion (v3.1, 2026-12-18):** one motion language everywhere. Things enter by rising out of a blur; photos settle from a slight zoom; masks open with rounded corners; buttons respond with a spring press and a looping arrow; state changes swap numbers with a blur roll. Loops are rare (the Cook timer pulse, the Welcome CTA): no endless sheen on buttons. Main action buttons are **ink with a white arrow knob** on light screens and white on photo screens; never saffron or colored fills.
+
 ## 1. Colors
 
 | Token | Hex | Used for |
 |---|---|---|
-| `background` | `#EEF1E4` | App background (light sage) |
-| `surface` | `#FBFCF7` | Cards, inputs, light buttons |
+| `background` | `#F4F5F1` | App background (calm off-white, v3) |
+| `surface` | `#FFFFFF` | Cards, inputs, light buttons (v3) |
+| `line` | `#E9EBE4` | 1 px card and chip borders (v3) |
 | `ink` | `#18200C` | Main text, dark buttons, nav bar, Cook mode background |
 | `muted` | `#5C6650` | Secondary text (passes 4.5:1 on background) |
 | `olive` | `#4E6A0F` | Primary brand color, hero card, primary buttons |
 | `oliveLight` | `#C9D77A` | Selected pills, active nav item, rings |
-| `oliveTint` | `#DCE6C2` | Big background blob on Welcome |
+| `oliveTint` | `#DCE6C2` | Small tinted fills (no longer a background blob) |
 | `track` | `#E4E9D6` | Progress tracks, dividers |
 | `saffron` | `#F0A830` | Accent: + button, timer, order button, badges |
 | `tomato` | `#D9481C` | Accent: notification dot, fat bar, logo dot |
@@ -28,8 +43,9 @@ Do not use gradient fills, emoji or colored left-border cards. The soft color ci
 
 ```dart
 class AppColors {
-  static const background = Color(0xFFEEF1E4);
-  static const surface = Color(0xFFFBFCF7);
+  static const background = Color(0xFFF4F5F1);
+  static const surface = Color(0xFFFFFFFF);
+  static const line = Color(0xFFE9EBE4);
   static const ink = Color(0xFF18200C);
   static const muted = Color(0xFF5C6650);
   static const olive = Color(0xFF4E6A0F);
@@ -45,12 +61,14 @@ class AppColors {
 
 ## 1b. Glass material (frosted glass like Apple's)
 
+**v3 update:** glass is now used only where something sits on a photo (buttons and pills on photos, sheets over the photo header) and for the tab bar. Cards on the light page are solid white (§0), and the soft color circles behind the tabs are removed.
+
 Every floating surface is frosted glass: cards, chips, buttons, sheets and the tab bar. Glass only shows when there is color behind it, so every light screen has 3–4 large, soft color circles in the background (oliveLight, saffron and tomato at 40–80% opacity), placed behind the content.
 
 | Token | Value |
 |---|---|
 | `glassLight` fill | `#FBFCF7` at 55% opacity (sheets 72–74%, toasts 72%) |
-| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode and the Basket order sheet) |
+| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode) |
 | Blur | sigma 20 (CSS `blur(20px) saturate(180%)`) |
 | Border | 1 px white at 72% opacity on light glass, 14% on dark glass |
 | Highlight | 1 px white inner line along the top edge, at 90% opacity on light glass, 16% on dark glass |
@@ -94,6 +112,8 @@ Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `Repaint
 
 ## 1c. Tab bar (glass, with Search as a separate button)
 
+**v3 update:** the pill is **dark glass** (`rgba(30,32,26,.58)`, blur 20, 1 px white line at 18%) with **white icons**. The active tab is a **white 52 px circle** with the icon in ink, which slides between tabs (animation 30); there is no dot. The separate Search circle is white (92%) with an ink icon. Sizes and the search morph stay the same.
+
 Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
 
 - **Glass pill** 274 × 64, radius 32, with 4 icon-only tabs and no text labels: Discover (compass, `Icons.explore_outlined`), Diary (journal, `Icons.article_outlined`), Basket (`Icons.shopping_basket_outlined`) and Profile (`Icons.person_outline`); Search is `Icons.search`. Icons are 27 px with a 2 px stroke. Each tab still has an accessibility label (`Semantics(label: ...)` / `tooltip`).
@@ -108,7 +128,8 @@ Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and sto
 - **Files:** `assets/images/recipes/<recipe-id>.jpg` (for example `shah-plov.jpg`), 960 px on the long side. Credits and licenses are in `assets/images/recipes/CREDITS.md`. A new photo is added only with its credits row, and only with a license that allows commercial use (CC0, CC BY, CC BY-SA).
 - **Shape:** a circle with `BoxFit.cover` and a 6 px `AppColors.paper` (#FBFCF7) ring (8 px on Welcome), with the plate's soft olive shadow. Small thumbnails (Diary meals, kitchen selector, Basket groups) are 34–44 px: circles, or 14 px rounded squares in the Diary.
 - **No spin.** A spinning photo looks wrong, so the endless plate spin is gone. Entrances keep their scale and fade (animations 2 and 11) without rotation.
-- **Hero:** the photo flies from the Discover card to Recipe detail with `Hero(tag: 'photo-${recipe.id}')`.
+- **Recipe detail is the exception: a full-width photo header** (Anar's choice, 2026-12-18). The photo fills the top 420 px edge to edge with `BoxFit.cover`, a soft dark gradient at the top keeps the glass back and basket buttons readable, and the glass sheet with the title starts at 384 px, overlapping the photo with its 36 px top corners. No ring and no circle there.
+- **Hero:** the photo flies from the Discover card (round) to Recipe detail (full width) with `Hero(tag: 'photo-${recipe.id}')`.
 - **Loading:** `Image.asset` with `cacheWidth` set to the shown size × device pixel ratio, and `gaplessPlayback: true`. While loading, or if a recipe has no photo, show a circle in the recipe's first `plateColors` color. `FoodPlate` (drawn) is only that fallback now.
 - **Credits:** CC BY and CC BY-SA need the author and license in the app. Profile gets an "Image credits" screen (ROADMAP, Phase 3).
 - In the HTML screens the photos load from the design tool's `/_blob/...` addresses. In Flutter use the files above.
@@ -166,16 +187,16 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | # | Screen | Animation | Duration / delay | Curve | Flutter approach |
 |---|---|---|---|---|---|
 | 1 | Welcome | **Splash morph:** a full olive screen shrinks to a 92 px rounded logo tile, holds, then fades and scales to 0.4 | 1.6 s total (0–30% hold, 30–62% shrink, 80–100% fade) | dramatic | `ClipRRect` with an animated rect and radius in an `AnimationController` |
-| 2 | Welcome | **Photo drop-in:** the round dish photo scales 0.6 to 1 and fades in. No rotation and no endless spin (§1d) | 1.1 s at 1.2 s delay | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `ScaleTransition` and `FadeTransition` |
+| 2 | Welcome | **Photo settle:** the full-screen background photo scales from 1.12 to 1 and fades in after the splash (v3) | 1.4 s at 1.1 s delay | smoothOut | `ScaleTransition` and `FadeTransition` on the photo |
 | 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
-| 4 | Welcome | **Floating tags:** rise in, then bob ±12 px forever | 0.7 s, then a 5 s loop | ease-in-out | `.animate(onPlay: (c) => c.repeat(reverse: true)).moveY()` |
+| 4 | Welcome | **Photo chips in the headline:** two 50 px round dish photos sit inline with lines 1 and 2 and rise in with their line; no endless bobbing (v3) | with animation 3 | smoothOut | Part of each headline line's animation |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
-| 6 | Home | **Sliding kitchen pill:** the highlight moves under the tapped kitchen | 0.55 s | spring | `AnimatedPositioned` inside a `Stack` |
-| 7 | Home | **Card swap:** the recipe card enters from +60 px x and +4° rotation; the back card follows 80 ms later | 0.6 s / 0.7 s | smoothOut | `AnimatedSwitcher` with a custom transition and `ValueKey(kitchenId)` |
-| 8 | Home | **3D tilt:** the card stack tilts up to ±7° toward the finger and springs back on release | 0.35 s | smoothOut | `Transform` with `Matrix4.identity()..setEntry(3,2,0.001)..rotateX()..rotateY()` from `onPanUpdate` |
+| 6 | Home | **Category chip select:** the tapped chip fills ink with white text, the old one turns white; a small press scale | 0.3 s | smoothOut (press: spring) | `AnimatedContainer` per chip |
+| 7 | Home | **Card mask reveal + photo settle (v3.1):** each photo card rises 36 px while a rounded clip opens from 22% inset at the bottom to full; inside, the photo settles from 1.2 to 1 scale; the dark info pill blurs in 0.25 s after its card. Cards stagger 80 ms and replay when the category changes | card 0.6 s; photo 1.2 s; pill 0.6 s | smoothOut | `AnimatedSwitcher` keyed by category; `ClipRRect` with an animated `Rect` via `ClipPath`/`CustomClipper`, `ScaleTransition` on the `Image`, `flutter_animate` `.fadeIn().blur()` on the pill |
+| 8 | Home | *(removed in v3: no 3D tilt on the photo cards; a press scale of 0.97 instead)* | 0.25 s | smoothOut | `Pressable` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
 | 10 | Home, Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
-| 11 | Recipe | **Hero entrance:** the dish photo grows in from 0.5 scale (no spin); the sheet slides up 120 px | 1.1 s; sheet 0.8 s at 0.2 s | spring / smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card |
+| 11 | Recipe | **Photo header entrance:** the full-width photo settles from 1.12 scale and fades in (no spin); the sheet slides up 120 px over it | 1.1 s; sheet 0.8 s at 0.2 s | smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card's round photo to the full-width header (the Hero animates the shape with `flightShuttleBuilder` / `ClipRRect` radius) |
 | 12 | Recipe | **Steam wisps:** three bars rise and fade in a loop | 3 s loop, staggered 1 s | ease-in-out | `flutter_animate` loop |
 | 13 | Recipe | **Calorie ring draw and macro bars fill** | ring 1.4 s at 0.8 s; bars 1 s at 0.9 / 1 / 1.1 s | smoothOut | `TweenAnimationBuilder<double>` and `CustomPainter` arc |
 | 14 | Recipe | **Number swap:** servings and amounts blur-swap up or down when +/− is tapped | 0.35 s | smoothOut | `AnimatedSwitcher` with fade, slide and blur |
@@ -185,10 +206,10 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 18 | Nutrition | **Rolling kcal digits:** each digit rolls like a drum, staggered 60 ms per digit | 0.9 s | softSpring | Column of 0–9 per digit inside a `ClipRect` with `AnimatedSlide`, or the `animated_flip_counter` package |
 | 19 | Nutrition | **Concentric rings** animate to new values, staggered 0 / 0.1 / 0.2 s | 1.1 s | softSpring | `TweenAnimationBuilder` per ring |
 | 20 | Nutrition | **Meal list swap:** rows blur in with a 70 ms stagger when the day changes | 0.5 s | smoothOut | `flutter_animate` with `interval` |
-| 21 | Basket | **Market selector pill** | 0.5 s | spring | `AnimatedPositioned` |
+| 21 | Basket | **Strike draw (v3.1):** checking an item draws a 1.5 px line across its name from left to right (and erases it right to left), while the row fades to 50% | 0.4 s | smoothOut | `CustomPainter` or `AnimatedContainer` width under the text in a `Stack` |
 | 22 | Basket | **Switch double bounce:** the thumb overshoots 6 px, comes back 3 px, then settles | 0.55 s | `Cubic(.3,.7,.4,1)` | `TweenSequence` |
-| 23 | Basket | **Sheen sweep** across the Order button | 2.6 s loop at 1 s delay | ease-in-out | `ShaderMask` or a moving translucent bar |
-| 24 | Basket | **Toast:** rises 30 px from 0.9 scale out of an 8 px blur, then hides after 3.2 s | 0.5 s | spring | `OverlayEntry` plus `flutter_animate` |
+| 23 | Basket | **Glass glint (v3.1):** once, when the order card appears, a soft white highlight sweeps across the light glass card like light on glass. Not a loop | 1.4 s at 0.7 s | `Cubic(.4,0,.2,1)` | `ShaderMask` with a moving `LinearGradient`, played once |
+| 24 | Basket | **Island toast (v3.1):** a dark glass pill drops 14 px from the top, starts as a small capsule (clip inset 38% each side) and stretches to full width with a spring; icon and text blur in after it. Hides after about 3 s | 0.7 s; contents 0.4 s at 0.3 s | spring | `OverlayEntry` with `AnimatedContainer` width plus `flutter_animate` on the contents |
 | 25 | Cook | **Story progress bar:** finished steps are full, and the current step fills with the timer | 0.6 s per change | smoothOut | `AnimatedFractionallySizedBox` |
 | 26 | Cook | **Timer ring:** fills linearly every second and turns saffron when the time is up | 1 s linear | linear | `CustomPainter` with `Timer.periodic` |
 | 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
@@ -198,14 +219,18 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
 | 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
 | 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
+| 34 | Home | **Kitchen chips reveal:** picking Mətbəxlər slides in a row of world kitchen chips (rise 24 px and fade); the picked chip turns tinted dark glass | 0.4 s | smoothOut | `AnimatedSize` plus `animateOnce` fade and slide; chip colors with `AnimatedContainer` |
+| 35 | All photo cards and CTAs | **Arrow loop (v3.1):** on hover, focus or press, the ↗ arrow in the white knob flies out to the top right and comes back in from the bottom left | 0.55 s | smoothOut | Two `SlideTransition`s inside a `ClipOval` |
+| 36 | Basket | **Morph order button (v3.1):** tapping "Wolt Market ilə sifariş et" stretches the white arrow knob across the whole ink button (the label blurs out) and the arrow turns into a spinner; when the request returns, the knob shrinks back and the island toast (24) appears | 0.55 s stretch; spinner 0.8 s loop | softSpring | `AnimatedContainer` width on the knob, `AnimatedOpacity` plus `ImageFiltered` blur on the label, `CircularProgressIndicator` |
+| 37 | Basket | **Count roll (v3.1):** the "N məhsul" numbers in the title and in the order button blur-swap up or down when an item is checked | 0.35 s | smoothOut | Same widget as animation 14 |
 
 ## 5. Screens and navigation
 
 1. **Welcome** (`Main.dc.html`) → Start cooking → Home. The app adds a small AZ / RU / EN switch, which is not in the HTML.
-2. **Discover** (`Home.dc.html`): kitchens, tonight's recipe card, today's kcal, bottom nav
+2. **Discover** (`Home.dc.html`): "Nə istəyirsən?" meal category selector (Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər, shown as a 2 × 2 collage of four dish photos, which reveals a row of world kitchen chips), the category's recipe card, today's kcal, bottom nav. Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving).
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
-5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
+5. **Basket** (`Basket.dc.html`): grouped shopping list and a light glass order card for **Wolt Market**, the one ordering partner (delivery, address, notify switch, ink order button with a white arrow knob). Ordering is "Tezliklə" until the Wolt partnership in Phase 7; the button saves the list and shows the island toast
 6. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers
 
 The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted glass pill, plus Search as a separate round glass button that turns into a search field. It replaced the dark label pill on 2026-12-18.

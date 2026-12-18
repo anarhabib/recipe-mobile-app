@@ -5,7 +5,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.11 Recipe detail (not started). 2.9a, 2.9b and 2.9c are committed on `feat/glass-tab-bar`, `feat/real-photos` and `feat/seed-fixes`, each stacked on the one before. 2.10 is done on `feat/discover` (rebased onto `feat/seed-fixes`), not committed yet. Design update 2 on 2026-12-18: the HTML screens are now in Azerbaijani with the Onest font, real dish photos (`assets/images/recipes/`, DESIGN.md §1d) and real per-serving numbers from the seed; photos don't spin.
+- **Current task:** 2.9d Photo-led restyle (not started), then 2.10a Meal categories on Discover, then 2.11 Recipe detail. Design v3 on 2026-12-18 (DESIGN.md §0): full-screen photo Welcome, large photo cards on Discover, white cards without color blobs, dark glass tab bar with a white active circle. Anar changed Discover on 2026-12-18: meal categories (Kasalar, Fit, Səhər, Doyumlu) replace the kitchen selector, and Mətbəxlər (world kitchens) is the last choice. See ROADMAP 2.10a, DESIGN.md §5 and animation 34, and `design/screens/Home.dc.html`.
+- **Before that:** 2.11 Recipe detail was next. 2.9a, 2.9b and 2.9c are committed on `feat/glass-tab-bar`, `feat/real-photos` and `feat/seed-fixes`, each stacked on the one before. 2.10 is done on `feat/discover` (rebased onto `feat/seed-fixes`), not committed yet. Design update 2 on 2026-12-18: the HTML screens are now in Azerbaijani with the Onest font, real dish photos (`assets/images/recipes/`, DESIGN.md §1d) and real per-serving numbers from the seed; photos don't spin.
 - **Design update 1:** the design changed on 2026-12-18: frosted glass everywhere and a new icon-only tab bar with a separate Search button. See DESIGN.md §1b, §1c and animations 30, 32, 33, and `design/screens/NavBar.dc.html`. After it: 2.10 Discover.
 - **Next step:** 2.11: read `design/screens/Recipe.dc.html` and DESIGN.md §4 animations 11–16. Add the `/recipe/:id` route; Discover's Cook this (`onCook`) and the card photo's `Hero(tag: 'photo-${recipe.id}')` are ready for it. `ProgressRing` (built in 2.10) draws the calorie ring.
 - **Done before this:** 2.1 to 2.9 merged into `main`. 2.9a–2.9c committed on their stacked branches, not pushed; 2.10 on `feat/discover`, not committed.
@@ -90,6 +91,12 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | One design language: every light screen uses the same mesh gradient and light glass cards; buttons are ink (main) or light glass (secondary), white on dark photo screens; the Diary ring card is dark glass (DESIGN.md §0). Replaces the white-card rule from earlier today | Anar: "all pages have to be same design language" |
+| 2026-12-18 | Diary, Basket and Profile use a soft mesh gradient background with light glass cards (DESIGN.md §0) | Anar: on plain white the glass can't be seen |
+| 2026-12-18 | Design v3: photo-led and clean (DESIGN.md §0). Off-white page, white cards, no color blobs, glass only over photos, dark glass tab bar. Tasks 2.9d and 2.10a rebuild the finished Welcome, tab bar and Discover to match | Anar sent a reference and said "design must look like this mostly" |
+| 2026-12-18 | Recipe detail shows a full-width photo header instead of the round photo; the sheet overlaps it. Animation 11 becomes a scale-settle and fade | Anar's choice, from a reference screenshot ("I want this type full image") |
+| 2026-12-18 | Discover browses by meal category (Kasalar, Fit, Səhər, Doyumlu), and world kitchens become the last choice, Mətbəxlər, which opens a row of kitchen chips. Task 2.10a | Anar: "the part will be different, not the word kitchens… bowls, fit meals… user can choose world kitchen also" |
+| 2026-12-18 | Fit is calculated (at most 500 kcal and at least 15 g protein per serving), not stored in the seed | A stored tag could go stale when the seed's nutrition is corrected; real numbers only |
 | 2026-12-18 | Discover has no "today so far" card until Phase 3 | Anar's choice: nobody can log meals yet, and the design's 1 122 / 2 100 would be made-up numbers |
 | 2026-12-18 | Discover has no search field: search is only the tab bar's Search button | Anar's choice: one search, where DESIGN.md §1c puts the most used action |
 | 2026-12-18 | Each kitchen in the selector shows a 44 px photo of its tonight recipe, in a ring of the recipe's second plate color (olive when picked). The selector is plain glass with a light olive pill at 75% | `Home.dc.html`. `Kitchen` has no photo or color of its own |
@@ -181,6 +188,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Every number on screen comes from the seed; the design HTML now shows seed values (Shah plov 1 093 kkal) | Anar: real calories and real ingredients |
 | 2026-12-18 | Recipe research found fixes (Shah plov serves 6, poke is Hawaiian, gnocchi kcal 11% low, missing ingredients). They are task 2.9c, listed in `docs/SEED_FIXES.md` | Kept out of other tasks so seed tests change in one place |
 | 2026-12-18 | The HTML screens use Azerbaijani copy and the Onest font | Azerbaijani is the main language; the design should look like the real app |
+| 2026-12-18 | Basket orders through **Wolt Market** only (Bravo dropped). The order card is light glass with an ink button and a white arrow knob; ordering stays "Tezliklə" until the Wolt partnership (Phase 7) | Anar chose Wolt. Wolt's public APIs are for merchants and Wolt Drive, not for filling a user's cart, so it needs a deal |
+| 2026-12-18 | Motion v3.1: card mask reveal + photo settle, arrow loop, morph order button, island toast, strike draw, glass glint, count roll (DESIGN.md §0 and §4: 7, 21, 23, 24, 35–37). The endless sheen on the order button is gone | Anar: animations must be trending and fit the new design |
 
 ## If something looks broken
 

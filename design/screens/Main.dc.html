@@ -19,9 +19,10 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 @keyframes logo{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1.5);opacity:1}62%{transform:scale(.75)}}
 .splash{animation:splash 1.6s cubic-bezier(.7,0,.2,1) both}.logo{animation:logo 1.6s cubic-bezier(.7,0,.2,1) both}
 @keyframes bob{50%{transform:translateY(-12px)}}
-@keyframes zoomIn{from{opacity:0;transform:scale(.6) rotate(-40deg)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(1.12)}}
+.bg{animation:zoomIn 1.4s 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nudge{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,106,15,.45)}100%{box-shadow:0 0 0 18px rgba(78,106,15,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
 .spin{transform-origin:100px 100px;animation:spin 48s linear infinite}
 .bowl{animation:zoomIn 1.1s 1.2s cubic-bezier(.2,.9,.25,1.15) both}
 .tag{animation:rise .7s 1.8s cubic-bezier(.2,.8,.2,1) both,bob 5s 1.3s ease-in-out infinite}
@@ -35,51 +36,30 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;position:relative;overflow:hidden;isolation:isolate;background:#EEF1E4;font-family:Inter,sans-serif;color:#18200C;box-sizing:border-box">
-  <div style="position:absolute;width:420px;height:420px;border-radius:50%;background:#DCE6C2;left:40px;top:60px"></div>
-  <div style="position:absolute;width:120px;height:120px;border-radius:50%;background:#F0A830;left:-44px;top:300px;opacity:.9"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:160px;height:160px;right:-60px;top:640px;border-radius:50%;background:#F27A52;opacity:.55"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:110px;height:110px;left:150px;top:740px;border-radius:50%;background:#C9D77A;opacity:.8"></div>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#18200C;font-family:Inter,sans-serif;color:#FFFFFF;box-sizing:border-box">
+  <img class="bg" src="/_blob/033e9cb9d334224ea060f22be9f7d62e" alt="Qızılbalıqlı poke kasası" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(rgba(12,14,10,.62) 0%,rgba(12,14,10,.12) 40%,rgba(12,14,10,.1) 55%,rgba(12,14,10,.72) 74%,rgba(12,14,10,.9) 100%)"></div>
 
   <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:58px 24px 0">
-    <div style="font-family:'Onest',sans-serif;font-weight:800;font-size:26px;letter-spacing:-1px">mise<span style="color:#D9481C">.</span></div>
-    <a href="Home.dc.html" style="font-size:15px;font-weight:600;text-decoration:none;padding:12px 4px">Keç</a>
+    <div style="font-family:'Onest',sans-serif;font-weight:800;font-size:24px;letter-spacing:-1px">mise<span style="color:#F0A830">.</span></div>
+    <a href="Home.dc.html" style="font-size:15px;font-weight:600;text-decoration:none;color:#FFFFFF;padding:12px 4px">Keç</a>
   </div>
 
-  <div class="bowl" style="position:absolute;left:62px;top:128px;width:300px;height:300px;border-radius:50%;box-shadow:0 30px 60px rgba(40,56,10,.25)">
-    <img src="/_blob/b149eacd5208821dc8da33a4538b0b46" alt="Şah plov" style="width:300px;height:300px;border-radius:50%;object-fit:cover;display:block;border:8px solid #FBFCF7;box-sizing:border-box">
-  </div>
+  <h1 style="position:absolute;left:24px;right:24px;top:118px;margin:0;font-family:'Onest',sans-serif;font-weight:600;font-size:46px;line-height:1.08;letter-spacing:-1.6px;text-shadow:0 2px 18px rgba(0,0,0,.25)">
+    <span class="l1" style="display:flex;align-items:center;gap:10px">Hər mətbəx, <img src="/_blob/b149eacd5208821dc8da33a4538b0b46" alt="" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)"></span>
+    <span class="l2" style="display:flex;align-items:center;gap:10px"><img src="/_blob/66540cae9103a990745b9592914c4fa1" alt="" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)"> bir boşqab,</span>
+    <span class="l3" style="display:block;font-weight:800">addım-addım.</span>
+  </h1>
 
-  <div class="tag gl" style="position:absolute;left:18px;top:210px;background:rgba(251,252,247,.55);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(40,56,10,.14);font-size:13px;font-weight:600">
-    <span style="width:10px;height:10px;border-radius:50%;background:#D9481C"></span>33 q zülal
-  </div>
-  <div class="tag gld" style="position:absolute;right:16px;top:150px;background:rgba(24,32,12,.78);color:#FBFCF7;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;animation-delay:2s,3s">1 093 kkal</div>
-  <div class="tag gl" style="position:absolute;right:22px;top:380px;background:rgba(251,252,247,.55);border-radius:16px;padding:10px 14px;box-shadow:0 10px 24px rgba(40,56,10,.14);animation-delay:2.2s,3.6s">
-    <div style="font-size:11px;color:#5C6650;font-weight:500">Azərbaycan mətbəxi</div>
-    <div style="font-family:'Onest',sans-serif;font-weight:700;font-size:16px">Şah plov</div>
-  </div>
+  <p class="l3" style="position:absolute;left:24px;right:80px;bottom:132px;margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.92)">Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör.</p>
 
-  <div style="position:absolute;left:24px;right:24px;top:476px">
-    <h1 style="margin:0;font-family:'Onest',sans-serif;font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-1.8px">
-      <span class="l1" style="display:block">Hər mətbəx,</span>
-      <span class="l2" style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:40px;border-radius:999px;background:rgba(251,252,247,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(40,56,10,.12)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E6A0F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M18 3c-2 2-3 5-3 8h3v10"/></svg></span><span style="color:#4E6A0F">bir boşqab,</span></span>
-      <span class="l3" style="display:block">addım-addım.</span>
-    </h1>
-    <p class="l3" style="margin:16px 0 0;font-size:15px;line-height:1.5;color:#5C6650;max-width:310px">Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.</p>
-  </div>
-
-  <div style="position:absolute;left:24px;right:24px;bottom:40px;display:flex;align-items:center;gap:12px">
-    <div style="display:flex;gap:6px" aria-label="Addım 1 / 3">
-      <span style="width:22px;height:6px;border-radius:3px;background:#18200C"></span>
-      <span style="width:6px;height:6px;border-radius:3px;background:#B9C2A6"></span>
-      <span style="width:6px;height:6px;border-radius:3px;background:#B9C2A6"></span>
-    </div>
-    <a class="cta gl" href="Home.dc.html" style="margin-left:auto;display:flex;align-items:center;gap:14px;background:rgba(251,252,247,.55);border-radius:999px;padding:6px 22px 6px 6px;text-decoration:none;color:#18200C;box-shadow:0 10px 24px rgba(40,56,10,.14)">
-      <span class="knob" style="width:52px;height:52px;border-radius:50%;background:rgba(78,106,15,.88);display:flex;align-items:center;justify-content:center">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
-      <span style="font-weight:600;font-size:16px">Bişirməyə başla</span>
-      <span style="display:flex;font-weight:700;color:#4E6A0F" aria-hidden="true"><span class="chev">›</span><span class="chev" style="animation-delay:.2s">›</span><span class="chev" style="animation-delay:.4s">›</span></span>
-    </a>
-  </div>
+  <a class="cta" href="Home.dc.html" style="position:absolute;left:24px;right:24px;bottom:44px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 26px;border-radius:999px;text-decoration:none;color:#FFFFFF;background:rgba(30,32,26,.45);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-sizing:border-box">
+    <span style="font-weight:600;font-size:16px">Bişirməyə başla</span>
+    <span style="display:flex;align-items:center;gap:10px"><span style="display:flex;font-weight:700;color:rgba(255,255,255,.8)" aria-hidden="true"><span class="chev">›</span><span class="chev" style="animation-delay:.2s">›</span><span class="chev" style="animation-delay:.4s">›</span></span>
+    <span class="knob" style="width:56px;height:56px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span></span>
+  </a>
   <div class="splash" aria-hidden="true" style="position:absolute;inset:0;background:#4E6A0F;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none">
     <div class="logo" style="font-family:'Onest',sans-serif;font-weight:800;font-size:30px;letter-spacing:-1px;color:#FBFCF7">mise<span style="color:#F0A830">.</span></div>
   </div>

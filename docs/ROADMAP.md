@@ -4,11 +4,11 @@ A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), u
 
 ## Overview
 
-A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from a grocery market such as Bravo or Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
+A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
 
 - **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
 - **Languages:** Azerbaijani (main), Russian and English, from the first version.
-- **Goal 1:** browse and search recipes by kitchen (Azerbaijani, Turkish, Italian, Japanese, Mexican and more).
+- **Goal 1:** browse and search recipes by **meal category** (bowls, fit meals, breakfast, hearty dishes) and, as one of the choices, by **world kitchen** (Azerbaijani, Turkish, Italian, Mexican, Hawaiian and more).
 - **Goal 2:** organize food and nutrition: calories, protein, carbs and fat per recipe, logged into a daily diary and a weekly plan.
 - **Goal 3 (most important, built last):** turn a recipe into a basket and order the ingredients from a market. This waits for a market partner or a public ordering API.
 
@@ -16,8 +16,8 @@ A Flutter app for Android and iOS where people browse recipes from many world ki
 
 | Feature | What the user can do | Release |
 |---|---|---|
-| Recipe browsing | See recipes grouped by kitchen, with photo, time and difficulty | MVP |
-| Search and filters | Search by name or ingredient; filter by kitchen, calories and diet (vegetarian, halal, gluten-free) | MVP |
+| Recipe browsing | See recipes by meal category (Kasalar, Fit, Səhər, Doyumlu), or pick Mətbəxlər to browse by world kitchen; with photo, time and calories | MVP |
+| Search and filters | Search by name or ingredient; filter by category, kitchen, calories and diet (vegetarian, halal, gluten-free) | MVP |
 | Recipe detail | Ingredients with amounts, a servings stepper that rescales amounts, and the ingredients you already have marked | MVP |
 | How to make (cooking mode) | One step per screen with large text, swipe or tap to the next step, a timer per step, the screen kept on while cooking | MVP |
 | Nutrition per recipe | Calories, protein, carbs and fat per serving | MVP |
@@ -39,11 +39,11 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Diary**, **Basket** and **Profile**), plus a separate round **Search** button that turns into a search field. Every screen uses the frosted glass look (DESIGN.md §1b–1c). The planner becomes part of Diary in v1.1.
 
 1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
-2. **Discover** (`Home.dc.html`): greeting, search, kitchen selector, tonight's recipe card, today's kcal.
+2. **Discover** (`Home.dc.html`): greeting, search, meal category selector (the last choice, Mətbəxlər, opens a row of world kitchens), the category's recipe card, today's kcal.
 3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
 5. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals.
-6. **Basket** (`Basket.dc.html`): grouped shopping list and market choice ("coming soon").
+6. **Basket** (`Basket.dc.html`): grouped shopping list and the Wolt Market order card ("Tezliklə" until Phase 7).
 7. **Profile** (not designed yet): favorites, My pantry, goals, language, settings.
 
 ## Data model (Supabase tables)
@@ -51,7 +51,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | Table | Main fields |
 |---|---|
 | kitchens | id, name, short_name, image |
-| recipes | id, kitchen_id, title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
+| recipes | id, kitchen_id, categories (`bowl`, `breakfast`, `hearty`, `soup`; *fit* is calculated, not stored), title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
 | recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
 | ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
@@ -102,7 +102,14 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
 - [x] **2.9b Real photos and real numbers:** add `image` (asset path) to every recipe in the seed and its DTO, list `assets/images/recipes/` in `pubspec.yaml`, build `RecipePhoto` (DESIGN.md §1d), and show the Shah plov photo on Welcome in place of the drawn plate, without the spin. Welcome's tags show the seed's real per-serving numbers in the app's language (`33 q zülal`, `1 093 kkal`). Seed test: every recipe's image file exists and has a row in `CREDITS.md`.
 - [x] **2.9c Seed fixes:** apply `docs/SEED_FIXES.md` to `assets/seed/recipes.json` (amounts, missing ingredients, servings, times, three nutrition values) and update its tests. Then the screens show the corrected numbers.
 - [x] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
-- [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
+- [ ] **2.9d Photo-led restyle (v3):** Anar's new direction (DESIGN.md §0). Update the color tokens (`background` #F4F5F1, `surface` #FFFFFF, new `line`), replace `ShellBackdrop`'s color circles with one shared `MeshBackground` (soft mesh gradient) on every light screen, make cards and chips light glass, restyle `GlassTabBar` as dark glass with white icons and a white active circle (§1c), and rebuild Welcome as one full-screen photo (`salmon-poke-bowl.jpg`) with the white headline, two inline photo chips and a dark-glass Start button (animations 2, 4 and 5 updated). Update the affected widget and golden-free tests.
+- [ ] **2.10a Meal categories on Discover:** includes the v3 Discover layout: greeting row, two-weight headline, horizontal category chips (white, selected = ink), and a column of large photo cards (DESIGN.md §0) instead of the green hero card and the today kcal card. Anar's change (2026-12-18): the selector shows meal categories instead of kitchens. Choices, in order: **Kasalar** (bowls), **Fit**, **Səhər** (breakfast), **Doyumlu** (hearty), **Mətbəxlər** (world kitchens, shown as a 2 × 2 collage of four dish photos so it matches the other photo chips). Picking Mətbəxlər shows a row of kitchen chips under the selector; the card shows the picked kitchen's recipe. Steps:
+  1. Seed: add `categories` to each recipe and test it. Values: `bowl` (salmon-poke-bowl, black-bean-bowl), `breakfast` (menemen, kuku-herbs, qutab-greens), `hearty` (shah-plov, lula-kebab, lamb-dolma, pesto-gnocchi), `soup` (red-lentil-soup).
+  2. Domain: a `MealCategory` enum (`bowl`, `fit`, `breakfast`, `hearty`, `kitchens`) and a `CategoryFilter` service with unit tests. **Fit is calculated**: at most 500 kcal and at least 15 g protein per serving, from `NutritionCalculator.perServing`, never a stored tag.
+  3. `DiscoverState` keeps the picked category and, for Mətbəxlər, the picked kitchen. `TonightRecipe.pick` takes the filtered list.
+  4. Widgets: `KitchenSelector` / `KitchenChip` become `CategorySelector` / `CategoryChip` (photo of the category's first recipe; a 2 × 2 photo collage for Mətbəxlər). New `KitchenChipRow` (animation 34). The heading becomes the category's title, and the right side shows the dish's kitchen.
+  5. ARB, all three languages: title `Nə istəyirsən?` / `Что хочется?` / `What do you feel like?`; `Kasalar` / `Боулы` / `Bowls`; `Fit` / `Фит` / `Fit`; `Səhər` / `Завтрак` / `Breakfast`; `Doyumlu` / `Сытное` / `Hearty`; `Mətbəxlər` / `Кухни` / `Kitchens`; headings such as `Fit: 500 kkal-dan az`. Ask Anar to check the Azerbaijani.
+- [ ] **2.11 Recipe detail:** full-width photo header (DESIGN.md §1d, not the round photo), animations 11–16. Builds `BlurSwap` and `DrawCheck`.
 - [ ] **2.12 How to make:** animations 25–28.
 - [ ] **2.13 Diary:** animations 17–20. Builds `RollingNumber`.
 - [ ] **2.14 Basket:** animations 21–24. Builds `AppToast`.
@@ -110,7 +117,7 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
 You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations, localization.
 
 ### Phase 3: Navigation, state, favorites, pantry and cooking logic (weeks 7–9)
-- [ ] Riverpod controllers for every screen. Screens become interactive: the servings stepper, ingredient ticks, kitchen switching.
+- [ ] Riverpod controllers for every screen. Screens become interactive: the servings stepper, ingredient ticks, category and kitchen switching.
 - [ ] Search and filters on the seed data, in all three languages.
 - [ ] Cooking mode: real step timers (`Timer.periodic`) and the screen kept on (`wakelock_plus`).
 - [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
@@ -145,8 +152,10 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 
 You learn: performance profiling, testing, and signing release builds.
 
-### Phase 7: Ingredient ordering (after a market deal)
-- [ ] Approach Wolt and Bravo with the beta and its user numbers, and ask about partner or affiliate APIs.
+### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
+Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
+- [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.
+- [ ] Fallback if Wolt says no to a cart hand-off: sell the ingredients through a partner store and deliver with the Wolt Drive API (needs a merchant account, payments and a server).
 - [ ] Map our ingredients to market products and prices.
 - [ ] Turn the "Order" button live: basket → cart (without pantry items) → checkout in the market's app or through their API, via a Supabase Edge Function.
 - [ ] Before any deal exists, share the basket as text to the market app, so users get value early.
