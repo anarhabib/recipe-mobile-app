@@ -17,6 +17,8 @@ Anar's reference: real food photos carry the design, on a calm off-white page. T
 - **Accents:** ink `#18200C` for selected chips and main buttons, white circles for icon buttons, olive and saffron only for small accents (the Diary ring card, the order button, the logo dot).
 - **Round photo chips** (34–50 px, white 2 px ring) sit inline in headlines and in the category chips.
 
+- **Motion (v3.1, 2026-12-18):** one motion language everywhere. Things enter by rising out of a blur; photos settle from a slight zoom; masks open with rounded corners; buttons respond with a spring press and a looping arrow; state changes swap numbers with a blur roll. Loops are rare (the Cook timer pulse, the Welcome CTA): no endless sheen on buttons. Main action buttons are **ink with a white arrow knob** on light screens and white on photo screens; never saffron or colored fills.
+
 ## 1. Colors
 
 | Token | Hex | Used for |
@@ -66,7 +68,7 @@ Every floating surface is frosted glass: cards, chips, buttons, sheets and the t
 | Token | Value |
 |---|---|
 | `glassLight` fill | `#FBFCF7` at 55% opacity (sheets 72–74%, toasts 72%) |
-| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode and the Basket order sheet) |
+| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode) |
 | Blur | sigma 20 (CSS `blur(20px) saturate(180%)`) |
 | Border | 1 px white at 72% opacity on light glass, 14% on dark glass |
 | Highlight | 1 px white inner line along the top edge, at 90% opacity on light glass, 16% on dark glass |
@@ -190,7 +192,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 4 | Welcome | **Photo chips in the headline:** two 50 px round dish photos sit inline with lines 1 and 2 and rise in with their line; no endless bobbing (v3) | with animation 3 | smoothOut | Part of each headline line's animation |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
 | 6 | Home | **Category chip select:** the tapped chip fills ink with white text, the old one turns white; a small press scale | 0.3 s | smoothOut (press: spring) | `AnimatedContainer` per chip |
-| 7 | Home | **Card swap:** when the category changes, the photo cards rise 30 px from 0.96 scale and fade in, 80 ms apart | 0.6 s | smoothOut | `AnimatedSwitcher` keyed by category, staggered with `animateOnce` |
+| 7 | Home | **Card mask reveal + photo settle (v3.1):** each photo card rises 36 px while a rounded clip opens from 22% inset at the bottom to full; inside, the photo settles from 1.2 to 1 scale; the dark info pill blurs in 0.25 s after its card. Cards stagger 80 ms and replay when the category changes | card 0.6 s; photo 1.2 s; pill 0.6 s | smoothOut | `AnimatedSwitcher` keyed by category; `ClipRRect` with an animated `Rect` via `ClipPath`/`CustomClipper`, `ScaleTransition` on the `Image`, `flutter_animate` `.fadeIn().blur()` on the pill |
 | 8 | Home | *(removed in v3: no 3D tilt on the photo cards; a press scale of 0.97 instead)* | 0.25 s | smoothOut | `Pressable` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
 | 10 | Home, Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
@@ -204,10 +206,10 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 18 | Nutrition | **Rolling kcal digits:** each digit rolls like a drum, staggered 60 ms per digit | 0.9 s | softSpring | Column of 0–9 per digit inside a `ClipRect` with `AnimatedSlide`, or the `animated_flip_counter` package |
 | 19 | Nutrition | **Concentric rings** animate to new values, staggered 0 / 0.1 / 0.2 s | 1.1 s | softSpring | `TweenAnimationBuilder` per ring |
 | 20 | Nutrition | **Meal list swap:** rows blur in with a 70 ms stagger when the day changes | 0.5 s | smoothOut | `flutter_animate` with `interval` |
-| 21 | Basket | **Market selector pill** | 0.5 s | spring | `AnimatedPositioned` |
+| 21 | Basket | **Strike draw (v3.1):** checking an item draws a 1.5 px line across its name from left to right (and erases it right to left), while the row fades to 50% | 0.4 s | smoothOut | `CustomPainter` or `AnimatedContainer` width under the text in a `Stack` |
 | 22 | Basket | **Switch double bounce:** the thumb overshoots 6 px, comes back 3 px, then settles | 0.55 s | `Cubic(.3,.7,.4,1)` | `TweenSequence` |
-| 23 | Basket | **Sheen sweep** across the Order button | 2.6 s loop at 1 s delay | ease-in-out | `ShaderMask` or a moving translucent bar |
-| 24 | Basket | **Toast:** rises 30 px from 0.9 scale out of an 8 px blur, then hides after 3.2 s | 0.5 s | spring | `OverlayEntry` plus `flutter_animate` |
+| 23 | Basket | **Glass glint (v3.1):** once, when the order card appears, a soft white highlight sweeps across the light glass card like light on glass. Not a loop | 1.4 s at 0.7 s | `Cubic(.4,0,.2,1)` | `ShaderMask` with a moving `LinearGradient`, played once |
+| 24 | Basket | **Island toast (v3.1):** a dark glass pill drops 14 px from the top, starts as a small capsule (clip inset 38% each side) and stretches to full width with a spring; icon and text blur in after it. Hides after about 3 s | 0.7 s; contents 0.4 s at 0.3 s | spring | `OverlayEntry` with `AnimatedContainer` width plus `flutter_animate` on the contents |
 | 25 | Cook | **Story progress bar:** finished steps are full, and the current step fills with the timer | 0.6 s per change | smoothOut | `AnimatedFractionallySizedBox` |
 | 26 | Cook | **Timer ring:** fills linearly every second and turns saffron when the time is up | 1 s linear | linear | `CustomPainter` with `Timer.periodic` |
 | 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
@@ -218,6 +220,9 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
 | 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
 | 34 | Home | **Kitchen chips reveal:** picking Mətbəxlər slides in a row of world kitchen chips (rise 24 px and fade); the picked chip turns tinted dark glass | 0.4 s | smoothOut | `AnimatedSize` plus `animateOnce` fade and slide; chip colors with `AnimatedContainer` |
+| 35 | All photo cards and CTAs | **Arrow loop (v3.1):** on hover, focus or press, the ↗ arrow in the white knob flies out to the top right and comes back in from the bottom left | 0.55 s | smoothOut | Two `SlideTransition`s inside a `ClipOval` |
+| 36 | Basket | **Morph order button (v3.1):** tapping "Wolt Market ilə sifariş et" stretches the white arrow knob across the whole ink button (the label blurs out) and the arrow turns into a spinner; when the request returns, the knob shrinks back and the island toast (24) appears | 0.55 s stretch; spinner 0.8 s loop | softSpring | `AnimatedContainer` width on the knob, `AnimatedOpacity` plus `ImageFiltered` blur on the label, `CircularProgressIndicator` |
+| 37 | Basket | **Count roll (v3.1):** the "N məhsul" numbers in the title and in the order button blur-swap up or down when an item is checked | 0.35 s | smoothOut | Same widget as animation 14 |
 
 ## 5. Screens and navigation
 
@@ -225,7 +230,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 2. **Discover** (`Home.dc.html`): "Nə istəyirsən?" meal category selector (Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər, shown as a 2 × 2 collage of four dish photos, which reveals a row of world kitchen chips), the category's recipe card, today's kcal, bottom nav. Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving).
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
-5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
+5. **Basket** (`Basket.dc.html`): grouped shopping list and a light glass order card for **Wolt Market**, the one ordering partner (delivery, address, notify switch, ink order button with a white arrow knob). Ordering is "Tezliklə" until the Wolt partnership in Phase 7; the button saves the list and shows the island toast
 6. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers
 
 The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted glass pill, plus Search as a separate round glass button that turns into a search field. It replaced the dark label pill on 2026-12-18.

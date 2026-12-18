@@ -188,6 +188,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Every number on screen comes from the seed; the design HTML now shows seed values (Shah plov 1 093 kkal) | Anar: real calories and real ingredients |
 | 2026-12-18 | Recipe research found fixes (Shah plov serves 6, poke is Hawaiian, gnocchi kcal 11% low, missing ingredients). They are task 2.9c, listed in `docs/SEED_FIXES.md` | Kept out of other tasks so seed tests change in one place |
 | 2026-12-18 | The HTML screens use Azerbaijani copy and the Onest font | Azerbaijani is the main language; the design should look like the real app |
+| 2026-12-18 | Basket orders through **Wolt Market** only (Bravo dropped). The order card is light glass with an ink button and a white arrow knob; ordering stays "Tezliklə" until the Wolt partnership (Phase 7) | Anar chose Wolt. Wolt's public APIs are for merchants and Wolt Drive, not for filling a user's cart, so it needs a deal |
+| 2026-12-18 | Motion v3.1: card mask reveal + photo settle, arrow loop, morph order button, island toast, strike draw, glass glint, count roll (DESIGN.md §0 and §4: 7, 21, 23, 24, 35–37). The endless sheen on the order button is gone | Anar: animations must be trending and fit the new design |
 
 ## If something looks broken
 

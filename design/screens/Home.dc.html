@@ -11,16 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes cardA{from{opacity:0;transform:translateY(30px) scale(.96)}}
-@keyframes cardB{from{opacity:0;transform:translateY(30px) scale(.96)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px);filter:blur(8px)}}
+@keyframes cardA{from{opacity:0;transform:translateY(36px);clip-path:inset(22% 0 0 0 round 30px)}to{clip-path:inset(0 round 30px)}}
+@keyframes cardB{from{opacity:0;transform:translateY(36px);clip-path:inset(22% 0 0 0 round 30px)}to{clip-path:inset(0 round 30px)}}
+@keyframes settle{from{transform:scale(1.2)}}
+@keyframes arrowLoop{0%{transform:none}45%{transform:translate(14px,-14px);opacity:0}46%{transform:translate(-14px,14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pillIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
 @keyframes navFade{from{opacity:0}}
 @keyframes navCap{from{opacity:0;transform:scale(.6)}}
 @keyframes badgeA{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:none}}
 .st{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .chip{transition:background .3s,color .3s,transform .3s cubic-bezier(.2,.8,.2,1.4)}.chip:active{transform:scale(.94)}
 .card{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.card:active{transform:scale(.97)}
-.card img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover img{transform:scale(1.04)}
+.card img{animation:settle 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:inherit}
+.card .arw svg{transition:transform .3s}.card:hover .arw svg,.card:focus-visible .arw svg{animation:arrowLoop .55s cubic-bezier(.2,.8,.2,1)}
+.card .mp{animation:pillIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + .25s)}
 .navtab:active{transform:scale(1.12)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -67,10 +72,10 @@ body{margin:0}
           <span style="display:block;font-family:'Onest',sans-serif;font-weight:600;font-size:25px;line-height:1.08;letter-spacing:-.6px">{{c.title}}</span>
           <span style="display:block;margin-top:6px;font-size:13px;opacity:.9">{{c.kitchen}} mətbəxi</span>
         </span>
-        <span aria-hidden="true" style="position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
+        <span class="arw" aria-hidden="true" style="position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </span>
-        <span style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(30,32,26,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)">{{c.kcal}} · {{c.time}} · {{c.protein}} zülal</span>
+        <span class="mp" style="--d:{{c.delay}};position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(30,32,26,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)">{{c.kcal}} · {{c.time}} · {{c.protein}} zülal</span>
       </a>
     </sc-for>
   </div>

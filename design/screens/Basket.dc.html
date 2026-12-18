@@ -13,16 +13,23 @@
 body{margin:0}
 a{color:#4E6A0F}a:hover{color:#18200C}
 @keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
-@keyframes toast{from{opacity:0;transform:translateY(30px) scale(.9);filter:blur(8px)}}
-@keyframes sheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes island{0%{opacity:0;clip-path:inset(0 38% round 999px);transform:translateY(-14px) scale(.9)}35%{opacity:1;clip-path:inset(0 38% round 999px);transform:none}100%{clip-path:inset(0 0 round 26px)}}
+@keyframes islandTxt{from{opacity:0;filter:blur(6px);transform:translateY(4px)}}
+@keyframes numA{from{opacity:0;filter:blur(4px);transform:translateY(-8px)}}
+@keyframes numB{from{opacity:0;filter:blur(4px);transform:translateY(8px)}}
+@keyframes glint{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+@keyframes arrowLoop{0%{transform:none}45%{transform:translate(14px,-14px);opacity:0}46%{transform:translate(-14px,14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bounceA{0%{transform:translateX(var(--from))}55%{transform:translateX(calc(var(--to) + var(--kick)))}75%{transform:translateX(calc(var(--to) - var(--kick) / 2))}100%{transform:translateX(var(--to))}}
 @keyframes bounceB{0%{transform:translateX(var(--from))}55%{transform:translateX(calc(var(--to) + var(--kick)))}75%{transform:translateX(calc(var(--to) - var(--kick) / 2))}100%{transform:translateX(var(--to))}}
 .st{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .chk path{transition:stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1)}
 .row{transition:background .3s,opacity .3s}
 .pill{transition:left .5s cubic-bezier(.34,1.56,.64,1)}
-.sheen{animation:sheen 2.6s 1s ease-in-out infinite}
-.press{transition:transform .2s}.press:active{transform:scale(.96)}
+.glint{animation:glint 1.4s .7s cubic-bezier(.4,0,.2,1) both}
+.cta .knob svg{transition:transform .3s}.cta:hover .knob svg{animation:arrowLoop .55s cubic-bezier(.2,.8,.2,1)}
+.cta{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.cta:active{transform:scale(.96)}
+.strike{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%;transition:background-size .4s cubic-bezier(.2,.8,.2,1)}
 .gl{box-sizing:border-box;background:rgba(255,255,255,.46)!important;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(24,32,12,.08)}
 .gld{box-sizing:border-box;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.18)}
 .glt{box-sizing:border-box;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 22px rgba(24,32,12,.2)!important}
@@ -35,11 +42,11 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     <a href="Recipe.dc.html" aria-label="Geri" class="gl" style="width:46px;height:46px;border-radius:50%;background:rgba(251,252,247,.55);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
     <div style="flex:1">
       <h1 style="margin:0;font-family:'Onest',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px">Səbət</h1>
-      <div style="font-size:13px;color:#5C6650">{{left}} məhsul alınacaq · 2 resept</div>
+      <div style="font-size:13px;color:#5C6650"><span style="display:inline-block;animation:{{numAnim}} .35s cubic-bezier(.2,.8,.2,1)">{{left}}</span> məhsul alınacaq · 2 resept</div>
     </div>
   </div>
 
-  <div style="position:absolute;top:128px;left:0;right:0;height:440px;overflow-y:auto;padding:0 16px 20px;box-sizing:border-box">
+  <div style="position:absolute;top:128px;left:0;right:0;height:425px;overflow-y:auto;padding:0 16px 20px;box-sizing:border-box">
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
       <div class="st gl" style="background:rgba(251,252,247,.55);border-radius:26px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
         <div style="display:flex;align-items:center;gap:10px;padding:2px 4px 8px">
@@ -50,7 +57,7 @@ a{color:#4E6A0F}a:hover{color:#18200C}
         <sc-for list="{{g.items}}" as="it">
           <button class="row" onClick="{{it.toggle}}" aria-pressed="{{it.done}}" style="width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;cursor:pointer;font:inherit;color:#18200C;text-align:left;padding:9px 6px;border-top:1px solid #E4E9D6;opacity:{{it.op}}">
             <svg class="chk" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="{{it.fill}}" stroke="#4E6A0F" stroke-width="2" style="transition:fill .3s"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FBFCF7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="20" stroke-dasharray="20" stroke-dashoffset="{{it.dash}}"/></svg>
-            <span style="flex:1;font-size:14px;font-weight:500;text-decoration:{{it.strike}}">{{it.name}}</span>
+            <span style="flex:1;min-width:0"><span class="strike" style="font-size:14px;font-weight:500;background-size:{{it.strike}} 1.5px">{{it.name}}</span></span>
             <span style="font-size:13px;color:#5C6650">{{it.qty}}</span>
           </button>
         </sc-for>
@@ -58,44 +65,56 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     </sc-for>
   </div>
 
-  <div class="st gld" style="position:absolute;left:0;right:0;bottom:0;background:rgba(24,32,12,.8);color:#FBFCF7;border-radius:36px 36px 0 0;padding:22px 20px 30px;animation-delay:.2s">
-    <div style="display:flex;justify-content:space-between;align-items:baseline">
-      <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">Haradan sifariş</h2>
-      <span style="font-size:12px;color:#C9D77A;font-weight:600">Tezliklə</span>
+  <div class="st gl" style="position:absolute;left:12px;right:12px;bottom:14px;background:rgba(251,252,247,.55);border-radius:32px;padding:16px;overflow:hidden;animation-delay:.2s">
+    <span class="glint" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:90px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none"></span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:44px;height:44px;border-radius:50%;background:#18200C;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;color:#5C6650">Sifariş tərəfdaşı</div>
+        <div style="font-family:'Onest',sans-serif;font-weight:700;font-size:17px">Wolt Market</div>
+      </div>
+      <span class="gl" style="font-size:11px;font-weight:600;color:#4E6A0F;background:rgba(255,255,255,.6);border-radius:999px;padding:6px 10px">Tezliklə</span>
     </div>
-    <div class="gld" style="position:relative;display:flex;margin-top:12px;background:rgba(251,252,247,.08);border-radius:20px;padding:5px">
-      <span class="pill" style="position:absolute;top:5px;bottom:5px;width:calc((100% - 10px) / 2);left:{{mLeft}};border-radius:16px;background:#C9D77A"></span>
-      <sc-for list="{{markets}}" as="m" hint-placeholder-count="2">
-        <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="position:relative;flex:1;border:0;background:transparent;cursor:pointer;font:inherit;padding:10px 0;color:{{m.fg}};transition:color .3s">
-          <div style="font-weight:700;font-size:15px">{{m.name}}</div>
-          <div style="font-size:11px;opacity:.8">{{m.note}}</div>
-        </button>
-      </sc-for>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <div class="gl" style="flex:1;border-radius:18px;background:rgba(255,255,255,.5);padding:9px 12px">
+        <div style="font-size:11px;color:#5C6650">Çatdırılma</div>
+        <div style="font-size:13px;font-weight:600">Kuryerlə, qapına</div>
+      </div>
+      <div class="gl" style="flex:1;border-radius:18px;background:rgba(255,255,255,.5);padding:9px 12px">
+        <div style="font-size:11px;color:#5C6650">Ünvan</div>
+        <div style="font-size:13px;font-weight:600">Bakı · ev</div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
-      <div style="flex:1;font-size:13px;line-height:1.35;color:#D5DCC4">Sifariş açılanda xəbər ver</div>
-      <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Sifariş açılanda xəbər ver" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
-        <span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FBFCF7;transform:translateX({{knobX}});animation:bounceA .55s cubic-bezier(.3,.7,.4,1);animation-name:{{knobAnim}};--from:{{knobFrom}};--to:{{knobX}};--kick:{{kick}}"></span>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:0 2px">
+      <div style="flex:1;font-size:13px;line-height:1.35;color:#3A4430">Wolt qoşulanda xəbər ver</div>
+      <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Wolt qoşulanda xəbər ver" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
+        <span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FBFCF7;box-shadow:0 2px 6px rgba(24,32,12,.25);transform:translateX({{knobX}});animation:bounceA .55s cubic-bezier(.3,.7,.4,1);animation-name:{{knobAnim}};--from:{{knobFrom}};--to:{{knobX}};--kick:{{kick}}"></span>
       </button>
     </div>
-    <button onClick="{{order}}" class="press glt" style="position:relative;overflow:hidden;width:100%;height:56px;margin-top:16px;border-radius:999px;border:0;cursor:pointer;background:rgba(240,168,48,.9);color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px">
-      <span class="sheen" style="position:absolute;top:0;bottom:0;left:0;width:60px;background:rgba(255,255,255,.35)"></span>
-      <span style="position:relative">{{left}} inqrediyenti sifariş et</span>
+    <button onClick="{{order}}" class="cta" aria-busy="{{sending}}" style="position:relative;overflow:hidden;width:100%;height:60px;margin-top:14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:#18200C;color:#FBFCF7;font:inherit;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px rgba(24,32,12,.28)">
+      <span style="flex:1;min-width:0;text-align:left;opacity:{{labelOp}};filter:blur({{labelBlur}});transition:opacity .3s,filter .3s">
+        <span style="display:block;font-weight:600;font-size:15px;white-space:nowrap">Wolt Market ilə sifariş et</span>
+        <span style="display:block;margin-top:2px;font-size:12px;color:#C9D0BC"><span style="display:inline-block;animation:{{numAnim}} .35s cubic-bezier(.2,.8,.2,1)">{{left}}</span> məhsul · kuryerlə</span>
+      </span>
+      <span class="knob" style="position:absolute;right:8px;top:7px;width:{{knobW}};height:44px;border-radius:999px;background:#FBFCF7;display:flex;align-items:center;justify-content:center;transition:width .55s cubic-bezier(.34,1.3,.64,1)">
+        <sc-if value="{{sending}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="animation:spin .8s linear infinite"><path d="M12 3a9 9 0 1 0 9 9"/></svg></sc-if>
+        <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></sc-if>
+      </span>
     </button>
   </div>
 
   <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" class="gl" style="position:absolute;left:20px;right:20px;top:60px;background:rgba(251,252,247,.72);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.25);animation:toast .5s cubic-bezier(.34,1.4,.64,1) both">
-      <span style="width:36px;height:36px;border-radius:50%;background:#C9D77A;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span>
-      <div style="font-size:13px;line-height:1.35"><b>Sifariş hələ açılmayıb.</b> Siyahın saxlanıldı, {{marketName}} qoşulan kimi xəbər verəcəyik.</div>
+    <div role="status" class="gld" style="position:absolute;left:16px;right:16px;top:14px;background:rgba(30,32,26,.72);color:#FBFCF7;border-radius:26px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.3);animation:island .7s cubic-bezier(.34,1.3,.64,1) both">
+      <span style="width:36px;height:36px;border-radius:50%;background:#FBFCF7;display:flex;align-items:center;justify-content:center;flex:none;animation:islandTxt .4s .3s both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div style="font-size:13px;line-height:1.35;animation:islandTxt .4s .38s both"><b>Siyahın saxlanıldı.</b> Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.</div>
     </div>
   </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { done: {}, market: 0, notify: false, moved: false, toast: false }; }
-  componentWillUnmount() { clearTimeout(this.t); }
+  constructor(p) { super(p); this.state = { done: {}, notify: false, moved: false, toast: false, sending: false, flip: false }; }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.s); }
   renderVals() {
     const B = '/_blob/';
     const G = [
@@ -106,22 +125,28 @@ class Component extends DCLogic {
     let left = 0;
     const groups = G.map((g, gi) => ({ ...g, delay: (0.1 + gi * 0.1) + 's', items: g.items.map(([name, qty]) => {
       const key = g.id + name; const d = !!done[key]; if (!d) left++;
-      return { name, qty, done: d, op: d ? 0.5 : 1, strike: d ? 'line-through' : 'none', fill: d ? '#4E6A0F' : 'transparent', dash: d ? 0 : 20,
-        toggle: () => this.setState((s) => ({ done: { ...s.done, [key]: !s.done[key] } })) };
+      return { name, qty, done: d, op: d ? 0.5 : 1, strike: d ? '100%' : '0%', fill: d ? '#4E6A0F' : 'transparent', dash: d ? 0 : 20,
+        toggle: () => this.setState((s) => ({ flip: !s.flip, done: { ...s.done, [key]: !s.done[key] } })) };
     }) }));
-    const M = [{ name: 'Bravo', note: 'Tezliklə tərəfdaş' }, { name: 'Wolt Market', note: 'Tezliklə tərəfdaş' }];
     const on = this.state.notify;
     return {
       groups, left,
-      markets: M.map((m, i) => ({ ...m, on: i === this.state.market, fg: i === this.state.market ? '#18200C' : '#FBFCF7', pick: () => this.setState({ market: i }) })),
-      mLeft: 'calc(5px + ' + this.state.market + ' * (100% - 10px) / 2)',
-      marketName: M[this.state.market].name,
-      notify: on, swBg: on ? '#4E6A0F' : '#3D4A2C',
+      notify: on, swBg: on ? '#4E6A0F' : 'rgba(24,32,12,.18)',
       knobX: on ? '24px' : '0px', knobFrom: on ? '0px' : '24px', kick: on ? '6px' : '-6px',
       knobAnim: !this.state.moved ? 'none' : (on ? 'bounceA' : 'bounceB'),
       toggleNotify: () => this.setState((s) => ({ notify: !s.notify, moved: true })),
       showToast: this.state.toast,
-      order: () => { clearTimeout(this.t); this.setState({ toast: true }); this.t = setTimeout(() => this.setState({ toast: false }), 3200); }
+      numAnim: this.state.flip ? 'numA' : 'numB',
+      sending: this.state.sending, idle: !this.state.sending,
+      knobW: this.state.sending ? '316px' : '44px',
+      labelOp: this.state.sending ? 0 : 1, labelBlur: this.state.sending ? '6px' : '0px',
+      order: () => {
+        if (this.state.sending) return;
+        clearTimeout(this.t); clearTimeout(this.s);
+        this.setState({ sending: true, toast: false });
+        this.s = setTimeout(() => this.setState({ sending: false, toast: true }), 1100);
+        this.t = setTimeout(() => this.setState({ toast: false }), 4300);
+      }
     };
   }
 }

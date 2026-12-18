@@ -4,7 +4,7 @@ A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), u
 
 ## Overview
 
-A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from a grocery market such as Bravo or Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
+A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
 
 - **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
 - **Languages:** Azerbaijani (main), Russian and English, from the first version.
@@ -43,7 +43,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
 5. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals.
-6. **Basket** (`Basket.dc.html`): grouped shopping list and market choice ("coming soon").
+6. **Basket** (`Basket.dc.html`): grouped shopping list and the Wolt Market order card ("Tezliklə" until Phase 7).
 7. **Profile** (not designed yet): favorites, My pantry, goals, language, settings.
 
 ## Data model (Supabase tables)
@@ -152,8 +152,10 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 
 You learn: performance profiling, testing, and signing release builds.
 
-### Phase 7: Ingredient ordering (after a market deal)
-- [ ] Approach Wolt and Bravo with the beta and its user numbers, and ask about partner or affiliate APIs.
+### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
+Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
+- [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.
+- [ ] Fallback if Wolt says no to a cart hand-off: sell the ingredients through a partner store and deliver with the Wolt Drive API (needs a merchant account, payments and a server).
 - [ ] Map our ingredients to market products and prices.
 - [ ] Turn the "Order" button live: basket → cart (without pantry items) → checkout in the market's app or through their API, via a Supabase Edge Function.
 - [ ] Before any deal exists, share the basket as text to the market app, so users get value early.
