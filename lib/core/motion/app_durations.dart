@@ -11,7 +11,7 @@ abstract final class AppDurations {
   /// 29
   static const press = Duration(milliseconds: 200);
 
-  /// 17, 21
+  /// 17
   static const pillSlide = Duration(milliseconds: 500);
 
   /// 14
@@ -42,7 +42,8 @@ abstract final class AppDurations {
   static const badgePopDelay = Duration(milliseconds: 600);
 
   /// 24
-  static const toastEnter = Duration(milliseconds: 500);
+  static const toastEnter = Duration(milliseconds: 700);
+  static const toastExit = Duration(milliseconds: 350);
   static const toastVisible = Duration(milliseconds: 3200);
 
   // Welcome.
@@ -154,12 +155,25 @@ abstract final class AppDurations {
 
   // Basket.
 
+  /// The header, the recipes and the order card rise in one after another.
+  /// From `Basket.dc.html`, not in the catalog.
+  static const basketRise = Duration(milliseconds: 600);
+  static const basketRiseStagger = Duration(milliseconds: 100);
+
+  /// 21
+  static const strikeDraw = Duration(milliseconds: 400);
+
   /// 22
   static const switchBounce = Duration(milliseconds: 550);
 
   /// 23
-  static const sheenLoop = Duration(milliseconds: 2600);
-  static const sheenDelay = Duration(seconds: 1);
+  static const glint = Duration(milliseconds: 1400);
+  static const glintDelay = Duration(milliseconds: 700);
+
+  /// 36
+  static const orderMorph = Duration(milliseconds: 550);
+  static const orderLabelFade = Duration(milliseconds: 300);
+  static const orderSpinLoop = Duration(milliseconds: 800);
 
   // How to make.
 

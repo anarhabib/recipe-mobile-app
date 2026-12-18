@@ -218,6 +218,15 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
+  /// The number on a badge, such as on the basket icon.
+  static const badge = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 11,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
   /// The smallest text. Only for short labels next to bigger text.
   static const micro = TextStyle(
     fontFamily: bodyFont,

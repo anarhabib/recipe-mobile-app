@@ -6,6 +6,8 @@ import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
+import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
@@ -28,7 +30,14 @@ void turnOffAnimations(WidgetTester tester) {
 /// left.
 ///
 /// [today] fixes the date for the Diary. Null means the real one.
-Widget testApp({String? language, RecipeRepository? recipes, DateTime? today}) {
+///
+/// [basket] fills the basket. Null starts it empty, as the app does.
+Widget testApp({
+  String? language,
+  RecipeRepository? recipes,
+  DateTime? today,
+  BasketRepository? basket,
+}) {
   return ProviderScope(
     retry: (retryCount, error) => null,
     overrides: [
@@ -37,6 +46,7 @@ Widget testApp({String? language, RecipeRepository? recipes, DateTime? today}) {
       ),
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
+      if (basket != null) basketRepositoryProvider.overrideWithValue(basket),
       if (today != null) todayProvider.overrideWithValue(today),
     ],
     child: const App(),
@@ -60,10 +70,11 @@ Future<void> openApp(
   AppRoute route = AppRoute.welcome,
   RecipeRepository? recipes,
   DateTime? today,
+  BasketRepository? basket,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
-    testApp(language: language, recipes: recipes, today: today),
+    testApp(language: language, recipes: recipes, today: today, basket: basket),
   );
 
   if (route != AppRoute.welcome) goTo(tester, route);

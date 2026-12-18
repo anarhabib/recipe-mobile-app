@@ -1,7 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
+import 'package:mise/features/basket/presentation/widgets/basket_group_card.dart';
+import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
@@ -11,6 +17,13 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dar
 
 import '../../../../app/open_app.dart';
 import 'recipe_detail_test_helpers.dart';
+
+Finder _badgeText(String count) {
+  return find.descendant(
+    of: find.byType(CountBadge),
+    matching: find.text(count),
+  );
+}
 
 void main() {
   group('RecipeDetailScreen actions', () {
@@ -73,6 +86,53 @@ void main() {
 
       expect(find.byType(BasketScreen), findsOneWidget);
       expect(find.byType(RecipeDetailScreen), findsNothing);
+    });
+
+    testWidgets('the number on the basket follows what is added', (
+      tester,
+    ) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+      expect(find.byType(CountBadge), findsOneWidget);
+      expect(_badgeText('9'), findsNothing);
+
+      // Shah plov has 9 ingredients.
+      await tester.tap(find.textContaining('səbətə at'));
+      await tester.pumpAndSettle();
+      expect(_badgeText('9'), findsOneWidget);
+      expect(buttonNamed('Səbət, 9 məhsul'), findsOneWidget);
+
+      // The Basket shows its own count, so its tab has no number.
+      await tester.tap(buttonNamed('Səbət, 9 məhsul'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BasketItemRow), findsNWidgets(9));
+      expect(_badgeText('9'), findsNothing);
+
+      await tester.tap(find.byType(BasketItemRow).first);
+      goTo(tester, AppRoute.discover);
+      await tester.pumpAndSettle();
+      expect(_badgeText('8'), findsOneWidget);
+      expect(buttonNamed('Səbət, 8 məhsul'), findsOneWidget);
+
+      // A second recipe, added while the Basket is kept alive behind.
+      final context = tester.element(find.byType(DiscoverScreen));
+      unawaited(
+        context.pushNamed(
+          AppRoute.recipe.name,
+          pathParameters: {'id': 'menemen'},
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('səbətə at'));
+      await tester.pumpAndSettle();
+      final menemen = await seedRecipe('menemen');
+      final total = 8 + menemen.ingredients.length;
+      expect(_badgeText('$total'), findsOneWidget);
+
+      await tester.tap(buttonNamed('Səbət, $total məhsul'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BasketGroupCard), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a card on Discover opens the recipe, and Back returns', (

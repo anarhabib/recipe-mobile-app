@@ -11,6 +11,7 @@ import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
+import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
@@ -73,7 +74,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         color: AppPalette.of(context).saffron,
       ),
     );
-    ref.read(_provider.notifier).addMissingToBasket();
+    unawaited(ref.read(_provider.notifier).addMissingToBasket());
   }
 
   RecipeSheetActions get _actions {
@@ -125,6 +126,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             sheet: RecipeSheet(child: sheetChild),
             topBar: RecipeTopBar(
               basketKey: _basketKey,
+              basketCount: ref.watch(basketCountProvider),
               onBack: _back,
               onBasket: _openBasket,
             ),

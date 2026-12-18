@@ -116,7 +116,7 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
 - [x] **2.11 Recipe detail:** full-width photo header (DESIGN.md §1d, not the round photo), animations 11–16. Builds `BlurSwap` and `DrawCheck`. Done before 2.9d and 2.10a, already in the v3 look; also builds `MeshBackground` for 2.9d. No steam (12): the v3 HTML removed it.
 - [x] **2.12 How to make:** animations 25–28. The step timer already counts real seconds; Phase 3 adds the rest.
 - [x] **2.13 Diary:** animations 17–20. Builds `RollingNumber`. Shows an example week until Phase 3 saves real meals.
-- [ ] **2.14 Basket:** animations 21–24. Builds `AppToast`.
+- [x] **2.14 Basket:** animations 21–24, 36 and 37. Builds `AppToast`. Recipe detail fills it and the basket icons show the count; it is not saved yet.
 
 You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations, localization.
 
@@ -125,7 +125,7 @@ You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Ro
 - [ ] Search and filters on the seed data, in all three languages.
 - [ ] Cooking mode: the countdown exists since 2.12. Still to do: the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, a sound or vibration when time is up, and Done writing the meal to the diary.
 - [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
-- [ ] Add to basket with the fly-to-basket animation and badge. Log meal writes to the diary.
+- [ ] Log meal writes to the diary. (Add to basket with its animation and badge was done in 2.14.)
 - [ ] Set up GitHub Actions to run analyze and test.
 - [ ] Profile: language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses.
 

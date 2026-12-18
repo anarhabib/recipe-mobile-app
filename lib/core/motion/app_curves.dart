@@ -27,6 +27,9 @@ abstract final class AppCurves {
   /// The switch thumb. Its bounce comes from the steps, not from this curve.
   static const switchBounce = Cubic(0.3, 0.7, 0.4, 1);
 
+  /// The highlight that sweeps once across the order card.
+  static const glint = Cubic(0.4, 0, 0.2, 1);
+
   /// Loops that go back and forth, such as floating tags and steam.
   static const Curve easeInOut = Curves.easeInOut;
 

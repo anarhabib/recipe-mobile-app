@@ -648,6 +648,120 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Gündəliyi yükləmək alınmadı.'**
   String get diaryLoadError;
+
+  /// Under the Basket title. Follows the number of items left, which is drawn separately in front, so start with the word it counts.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{məhsul alınacaq}} · {recipes, plural, other{{recipes} resept}}'**
+  String basketSummary(int count, int recipes);
+
+  /// How many people a recipe in the basket is for.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} porsiya'**
+  String basketServings(int count);
+
+  /// Small label above the market's name.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş tərəfdaşı'**
+  String get basketPartner;
+
+  /// The market's name. A brand, not translated.
+  ///
+  /// In az, this message translates to:
+  /// **'Wolt Market'**
+  String get basketMarket;
+
+  /// Tag on the order card: ordering is not possible yet.
+  ///
+  /// In az, this message translates to:
+  /// **'Tezliklə'**
+  String get basketSoon;
+
+  /// Small label above how the order arrives.
+  ///
+  /// In az, this message translates to:
+  /// **'Çatdırılma'**
+  String get basketDelivery;
+
+  /// How the order arrives.
+  ///
+  /// In az, this message translates to:
+  /// **'Kuryerlə, qapına'**
+  String get basketCourier;
+
+  /// Small label above the delivery address.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan'**
+  String get basketAddress;
+
+  /// Shown instead of an address when there is none.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə edilməyib'**
+  String get basketNoAddress;
+
+  /// Switch on the order card.
+  ///
+  /// In az, this message translates to:
+  /// **'Wolt qoşulanda xəbər ver'**
+  String get basketNotify;
+
+  /// Main button of the Basket. For now it only keeps the list.
+  ///
+  /// In az, this message translates to:
+  /// **'Wolt Market ilə sifariş et'**
+  String get basketOrder;
+
+  /// Second line of the order button. Follows the number of items, which is drawn separately in front.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{məhsul}} · kuryerlə'**
+  String basketOrderCount(int count);
+
+  /// Bold first sentence of the message after tapping the order button.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahın saxlanıldı.'**
+  String get basketSaved;
+
+  /// Second sentence of the message after tapping the order button.
+  ///
+  /// In az, this message translates to:
+  /// **'Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.'**
+  String get basketSavedMore;
+
+  /// Shown when the basket has no recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətin hələ boşdur.'**
+  String get basketEmpty;
+
+  /// Button on the empty Basket. Opens Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept seç'**
+  String get basketFindRecipe;
+
+  /// Screen reader text while the Basket loads.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət yüklənir'**
+  String get basketLoading;
+
+  /// Shown when the basket can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbəti yükləmək alınmadı.'**
+  String get basketLoadError;
+
+  /// Screen reader name of the basket buttons when something is in the basket. The number is also drawn on the icon.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət, {count, plural, other{{count} məhsul}}'**
+  String basketWithCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -8,7 +8,9 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/basket_target.dart';
+import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/features/basket/data/basket_store.dart';
 
 /// The light glass bar holding the 4 tab circles (`docs/DESIGN.md` §1c).
 ///
@@ -43,8 +45,12 @@ class NavBar extends ConsumerWidget {
     final basketKey = ref.watch(basketTargetProvider);
     final shown = (1 - progress).clamp(0.0, 1.0);
     // While searching, the open tab's name says that it closes search.
-    final backLabel = AppLocalizations.of(context)
-        .navBackToTab(tabs[currentIndex].label);
+    final texts = AppLocalizations.of(context);
+    final backLabel = texts.navBackToTab(tabs[currentIndex].label);
+    // The open Basket shows its count itself.
+    final basketCount = currentIndex == basketTabIndex
+        ? 0
+        : ref.watch(basketCountProvider);
 
     return GlassSurface(
       borderRadius: NavLayout.barRadius,
@@ -64,7 +70,12 @@ class NavBar extends ConsumerWidget {
                     opacity: index == currentIndex ? 1 : shown,
                     child: NavTab(
                       icon: tabs[index].icon,
-                      label: _isBack(index) ? backLabel : tabs[index].label,
+                      label: switch (index) {
+                        _ when _isBack(index) => backLabel,
+                        basketTabIndex when basketCount > 0 =>
+                          texts.basketWithCount(basketCount),
+                        _ => tabs[index].label,
+                      },
                       isActive: index == currentIndex,
                       isHidden: isSearching && index != currentIndex,
                       onTap: _isBack(index) ? onBack : () => onTap(index),
@@ -72,6 +83,9 @@ class NavBar extends ConsumerWidget {
                           ? NavLayout.circle
                           : NavLayout.circle * shown,
                       iconKey: index == basketTabIndex ? basketKey : null,
+                      badge: index == basketTabIndex
+                          ? CountBadge(count: basketCount)
+                          : null,
                     ),
                   ),
               ],

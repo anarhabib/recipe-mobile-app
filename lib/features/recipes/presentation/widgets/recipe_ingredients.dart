@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/l10n/recipe_labels.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_labels.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_rise.dart';
 
 /// The Ingredients title with its hint, and one row per ingredient with

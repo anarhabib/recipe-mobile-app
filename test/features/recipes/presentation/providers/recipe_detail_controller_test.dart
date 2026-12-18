@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
+import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
@@ -102,9 +103,34 @@ void main() {
     test('marks the missing ingredients as in the basket', () async {
       await load();
 
-      controller().addMissingToBasket();
+      await controller().addMissingToBasket();
 
       expect(current().inBasket, isTrue);
+    });
+
+    test('fills the basket with what is missing, for the servings', () async {
+      final start = await load();
+      controller()
+        ..addServing()
+        ..toggleHave(start.recipe.ingredients.first.ingredient.id);
+
+      await controller().addMissingToBasket();
+
+      final entry = container.read(basketStoreProvider).requireValue.single;
+      expect(entry.recipeId, start.recipe.id);
+      expect(entry.servings, start.servings + 1);
+      expect(entry.ingredientIds, [
+        for (final line in start.recipe.ingredients.skip(1)) line.ingredient.id,
+      ]);
+    });
+
+    test('a change after adding offers to add again', () async {
+      await load();
+      await controller().addMissingToBasket();
+
+      controller().addServing();
+
+      expect(current().inBasket, isFalse);
     });
 
     test('adds nothing when every ingredient is at home', () async {
@@ -113,7 +139,7 @@ void main() {
         controller().toggleHave(line.ingredient.id);
       }
 
-      controller().addMissingToBasket();
+      await controller().addMissingToBasket();
 
       expect(current().missingCount, 0);
       expect(current().inBasket, isFalse);

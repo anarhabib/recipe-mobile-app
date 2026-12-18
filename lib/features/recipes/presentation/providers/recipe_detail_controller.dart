@@ -1,5 +1,7 @@
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -38,7 +40,11 @@ class RecipeDetailController extends _$RecipeDetailController {
     if (current == null || !current.canAddServing) return;
 
     state = AsyncData(
-      current.copyWith(servings: current.servings + 1, servingsRose: true),
+      current.copyWith(
+        servings: current.servings + 1,
+        servingsRose: true,
+        inBasket: false,
+      ),
     );
   }
 
@@ -47,7 +53,11 @@ class RecipeDetailController extends _$RecipeDetailController {
     if (current == null || !current.canRemoveServing) return;
 
     state = AsyncData(
-      current.copyWith(servings: current.servings - 1, servingsRose: false),
+      current.copyWith(
+        servings: current.servings - 1,
+        servingsRose: false,
+        inBasket: false,
+      ),
     );
   }
 
@@ -59,16 +69,29 @@ class RecipeDetailController extends _$RecipeDetailController {
     final haveIds = {...current.haveIds};
     if (!haveIds.remove(ingredientId)) haveIds.add(ingredientId);
 
-    state = AsyncData(current.copyWith(haveIds: haveIds));
+    state = AsyncData(current.copyWith(haveIds: haveIds, inBasket: false));
   }
 
-  /// Marks the missing ingredients as sent to the basket. The basket itself
-  /// is filled in Phase 3.
-  void addMissingToBasket() {
+  /// Puts the missing ingredients into the basket, for the picked servings.
+  /// Changing anything after that offers to add them again, which replaces
+  /// what is in the basket.
+  Future<void> addMissingToBasket() async {
     final current = state.value;
     if (current == null || current.missingCount == 0) return;
 
     state = AsyncData(current.copyWith(inBasket: true));
+    await ref
+        .read(basketStoreProvider.notifier)
+        .add(
+          BasketEntry(
+            recipeId: current.recipe.id,
+            servings: current.servings,
+            ingredientIds: [
+              for (final line in current.recipe.ingredients)
+                if (!current.has(line)) line.ingredient.id,
+            ],
+          ),
+        );
   }
 
   // A failure becomes Riverpod's error state, which the screen shows.
