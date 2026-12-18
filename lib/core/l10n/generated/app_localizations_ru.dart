@@ -76,6 +76,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get discoverCategories => 'Что хочется?';
 
   @override
+  String get categoryPantry => 'Из того, что есть';
+
+  @override
   String get categoryBowl => 'Боулы';
 
   @override
@@ -675,6 +678,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pantryLoadError => 'Не удалось загрузить продукты.';
+
+  @override
+  String pantryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не хватает $count продукта',
+      many: 'Не хватает $count продуктов',
+      few: 'Не хватает $count продуктов',
+      one: 'Не хватает $count продукта',
+      zero: 'Всё есть дома',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryNotPicked =>
+      'Выберите, что есть дома, и мы покажем, что из этого можно приготовить.';
+
+  @override
+  String get pantryNoMatch =>
+      'Пока нет подходящих рецептов. Добавьте ещё продукты, которые есть дома.';
+
+  @override
+  String get pantryChoose => 'Выбрать продукты';
 
   @override
   String recipeKeepAtHome(int count) {

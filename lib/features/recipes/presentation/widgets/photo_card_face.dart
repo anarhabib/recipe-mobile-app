@@ -16,7 +16,7 @@ class PhotoCardFace extends StatelessWidget {
   const new({
     required this.recipe,
     required this.title,
-    required this.kitchen,
+    required this.subtitle,
     required this.meta,
     required this.motion,
     required this.isPressed,
@@ -26,7 +26,7 @@ class PhotoCardFace extends StatelessWidget {
 
   final Recipe recipe;
   final String title;
-  final String? kitchen;
+  final String? subtitle;
   final String meta;
   final PhotoCardMotion motion;
   final bool isPressed;
@@ -52,7 +52,7 @@ class PhotoCardFace extends StatelessWidget {
           left: DiscoverLayout.titleLeft,
           top: DiscoverLayout.titleTop,
           right: DiscoverLayout.titleRight,
-          child: PhotoCardTitle(title: title, kitchen: kitchen),
+          child: PhotoCardTitle(title: title, subtitle: subtitle),
         ),
         Positioned(
           right: DiscoverLayout.knobInset,

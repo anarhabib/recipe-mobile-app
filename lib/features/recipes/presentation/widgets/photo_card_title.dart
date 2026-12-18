@@ -3,17 +3,18 @@ import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 
-/// The dish's name and its kitchen, in white over a card's photo.
+/// The dish's name and a small line under it, such as its kitchen, in white
+/// over a card's photo.
 class PhotoCardTitle extends StatelessWidget {
-  const new({required this.title, required this.kitchen, super.key});
+  const new({required this.title, required this.subtitle, super.key});
 
   final String title;
-  final String? kitchen;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.surface;
-    final kitchen = this.kitchen;
+    final subtitle = this.subtitle;
 
     return Column(
       crossAxisAlignment: .start,
@@ -28,9 +29,9 @@ class PhotoCardTitle extends StatelessWidget {
             shadows: AppShadows.textOnPhoto,
           ),
         ),
-        if (kitchen != null)
+        if (subtitle != null)
           Text(
-            kitchen,
+            subtitle,
             maxLines: 1,
             overflow: .ellipsis,
             style: AppTypography.caption.copyWith(

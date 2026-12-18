@@ -33,6 +33,7 @@ abstract final class RecipeLabels {
 
   static String mealCategory(AppLocalizations texts, MealCategory category) {
     return switch (category) {
+      MealCategory.pantry => texts.categoryPantry,
       MealCategory.bowl => texts.categoryBowl,
       MealCategory.fit => texts.categoryFit,
       MealCategory.breakfast => texts.categoryBreakfast,

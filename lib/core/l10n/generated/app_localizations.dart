@@ -223,6 +223,12 @@ abstract class AppLocalizations {
   /// **'Nə istəyirsən?'**
   String get discoverCategories;
 
+  /// First choice in the category row: what can be cooked with the ingredients at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərdən'**
+  String get categoryPantry;
+
   /// Meal category: bowls.
   ///
   /// In az, this message translates to:
@@ -942,6 +948,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Məhsulları yükləmək alınmadı.'**
   String get pantryLoadError;
+
+  /// On a recipe card: how many of its ingredients are not at home.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =0{Hamısı evdədir} other{{count} məhsul çatmır}}'**
+  String pantryMissing(int count);
+
+  /// On Discover, in place of the recipes, while the pantry is empty.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanları seç, nə bişirə biləcəyini göstərək.'**
+  String get pantryNotPicked;
+
+  /// On Discover, in place of the recipes, when every recipe misses too much.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.'**
+  String get pantryNoMatch;
+
+  /// Button under both notes. Opens the pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanları seç'**
+  String get pantryChoose;
 
   /// Small button next to the Ingredients title, after the user ticks something at home. Keeps the ticked ingredients in the pantry.
   ///

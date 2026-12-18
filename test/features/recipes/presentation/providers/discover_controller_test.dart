@@ -115,6 +115,7 @@ void main() {
       expect(state.coverOf(MealCategory.bowl)?.id, 'poke');
       expect(state.coverOf(MealCategory.fit), isNull);
       expect(state.coverOf(MealCategory.kitchens), isNull);
+      expect(state.coverOf(MealCategory.pantry), isNull);
       // The Mexican kitchen has no recipe, so it is skipped.
       expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
       expect(state.kitchenOf(state.shown.first)?.id, 'jp');

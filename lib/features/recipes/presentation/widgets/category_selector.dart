@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/recipe_labels.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/recipe_photo.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
@@ -45,14 +46,38 @@ class CategorySelector extends StatelessWidget {
             for (final category in MealCategory.values)
               CategoryChip(
                 label: RecipeLabels.mealCategory(texts, category),
-                photo: category == .kitchens
-                    ? KitchenCollage(recipes: collage)
-                    : _CoverPhoto(recipe: coverOf(category)),
+                photo: switch (category) {
+                  .pantry => const _PantryIcon(),
+                  .kitchens => KitchenCollage(recipes: collage),
+                  _ => _CoverPhoto(recipe: coverOf(category)),
+                },
                 isSelected: category == selected,
                 onTap: () => onSelected(category),
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The pantry's fridge from Profile, in a circle as big as the photos.
+class _PantryIcon extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: DiscoverLayout.chipPhoto,
+      height: DiscoverLayout.chipPhoto,
+      decoration: BoxDecoration(
+        color: AppPalette.of(context).oliveTint,
+        shape: .circle,
+      ),
+      child: Icon(
+        Icons.kitchen_outlined,
+        size: DiscoverLayout.chipIcon,
+        color: Theme.of(context).colorScheme.primary,
       ),
     );
   }

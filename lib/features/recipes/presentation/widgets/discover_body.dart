@@ -70,7 +70,7 @@ class DiscoverBody extends StatelessWidget {
                   state,
                   languageCode,
                 ),
-                onSeeAll: onSeeAll,
+                onSeeAll: state.shown.isEmpty ? null : onSeeAll,
               ),
               DiscoverDeck(
                 state: state,

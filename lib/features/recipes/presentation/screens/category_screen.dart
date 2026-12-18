@@ -29,6 +29,7 @@ class CategoryScreen extends ConsumerWidget {
           ? ''
           : CategoryTitle.textOf(texts, _picked(state), languageCode),
       recipesOf: (state) => _picked(state).shown,
+      missingOf: (state, recipe) => _picked(state).missingOf(recipe),
       emptyText: texts.discoverNoRecipes,
       backTo: AppRoute.discover,
     );

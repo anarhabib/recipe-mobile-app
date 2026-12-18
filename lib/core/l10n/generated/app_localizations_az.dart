@@ -76,6 +76,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get discoverCategories => 'Nə istəyirsən?';
 
   @override
+  String get categoryPantry => 'Evdəkilərdən';
+
+  @override
   String get categoryBowl => 'Kasalar';
 
   @override
@@ -614,6 +617,28 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get pantryLoadError => 'Məhsulları yükləmək alınmadı.';
+
+  @override
+  String pantryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsul çatmır',
+      zero: 'Hamısı evdədir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryNotPicked =>
+      'Evdə olanları seç, nə bişirə biləcəyini göstərək.';
+
+  @override
+  String get pantryNoMatch =>
+      'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.';
+
+  @override
+  String get pantryChoose => 'Evdə olanları seç';
 
   @override
   String recipeKeepAtHome(int count) {

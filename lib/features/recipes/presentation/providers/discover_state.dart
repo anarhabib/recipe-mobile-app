@@ -3,6 +3,7 @@ import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/category_filter.dart';
+import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 part 'discover_state.freezed.dart';
 
@@ -15,6 +16,9 @@ abstract class DiscoverState with _$DiscoverState {
     required List<Recipe> recipes,
     required String selectedKitchenId,
     @Default(MealCategory.bowl) MealCategory category,
+
+    /// The ids of the ingredients at home.
+    @Default(<String>{}) Set<String> pantryIds,
   }) = _DiscoverState;
 
   const new _();
@@ -24,12 +28,22 @@ abstract class DiscoverState with _$DiscoverState {
     recipes,
     category,
     kitchenId: selectedKitchenId,
+    pantryIds: pantryIds,
   );
 
+  /// How many of [recipe]'s ingredients are not at home. Null outside
+  /// [MealCategory.pantry], where the cards don't say it.
+  int? missingOf(Recipe recipe) {
+    if (category != MealCategory.pantry) return null;
+
+    return PantryMatch.missingCount(recipe, pantryIds);
+  }
+
   /// The recipe whose photo stands for [choice] in the category row, or
-  /// null when it has none. Mətbəxlər shows [collage] instead.
+  /// null when it has none. Mətbəxlər shows [collage] instead, and the pantry
+  /// an icon.
   Recipe? coverOf(MealCategory choice) {
-    if (choice == MealCategory.kitchens) return null;
+    if (choice == .kitchens || choice == .pantry) return null;
 
     return CategoryFilter.recipesFor(recipes, choice).firstOrNull;
   }

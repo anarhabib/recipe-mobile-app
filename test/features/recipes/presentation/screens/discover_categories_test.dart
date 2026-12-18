@@ -114,10 +114,15 @@ void main() {
       for (final size in const [Size(390, 844), Size(360, 640)]) {
         testWidgets('everything fits a ${size.width.toInt()}×'
             '${size.height.toInt()} phone in $language', (tester) async {
-          await openDiscover(tester, language: language, size: size);
+          await openDiscover(
+            tester,
+            language: language,
+            size: size,
+            pantry: menemenPantry,
+          );
 
-          // Five categories; the last one adds five kitchens.
-          for (var index = 0; index < 10; index++) {
+          // Six categories; the last one adds five kitchens.
+          for (var index = 0; index < 11; index++) {
             final pill = find.byType(ChoicePill).at(index);
             await tester.ensureVisible(pill);
             await tester.pumpAndSettle();
