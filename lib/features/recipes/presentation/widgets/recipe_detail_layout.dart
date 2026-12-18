@@ -19,6 +19,9 @@ abstract final class RecipeDetailLayout {
   static const headerIcon = 22.0;
   static const headerFill = 0.16;
 
+  /// How far the basket's number sticks out of its button.
+  static const badgeOut = 2.0;
+
   /// The sheet starts at this share of the screen's height: 384 of 844.
   static const double sheetTopShare = 384 / 844;
 

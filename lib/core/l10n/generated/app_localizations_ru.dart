@@ -446,4 +446,110 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get diaryLoadError => 'Не удалось загрузить дневник.';
+
+  @override
+  String basketSummary(int count, int recipes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'продукта к покупке',
+      many: 'продуктов к покупке',
+      few: 'продукта к покупке',
+      one: 'продукт к покупке',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      recipes,
+      locale: localeName,
+      other: '$recipes рецепта',
+      many: '$recipes рецептов',
+      few: '$recipes рецепта',
+      one: '$recipes рецепт',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String basketServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count порции',
+      many: '$count порций',
+      few: '$count порции',
+      one: '$count порция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get basketPartner => 'Партнёр по заказам';
+
+  @override
+  String get basketMarket => 'Wolt Market';
+
+  @override
+  String get basketSoon => 'Скоро';
+
+  @override
+  String get basketDelivery => 'Доставка';
+
+  @override
+  String get basketCourier => 'Курьером до двери';
+
+  @override
+  String get basketAddress => 'Адрес';
+
+  @override
+  String get basketNoAddress => 'Не указан';
+
+  @override
+  String get basketNotify => 'Сообщить, когда подключится Wolt';
+
+  @override
+  String get basketOrder => 'Заказать в Wolt Market';
+
+  @override
+  String basketOrderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'продукта',
+      many: 'продуктов',
+      few: 'продукта',
+      one: 'продукт',
+    );
+    return '$_temp0 · курьером';
+  }
+
+  @override
+  String get basketSaved => 'Список сохранён.';
+
+  @override
+  String get basketSavedMore =>
+      'Когда подключится Wolt Market, корзина перейдёт туда в одно касание.';
+
+  @override
+  String get basketEmpty => 'Корзина пока пуста.';
+
+  @override
+  String get basketFindRecipe => 'Выбрать рецепт';
+
+  @override
+  String get basketLoading => 'Корзина загружается';
+
+  @override
+  String get basketLoadError => 'Не удалось загрузить корзину.';
+
+  @override
+  String basketWithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count продукта',
+      many: '$count продуктов',
+      few: '$count продукта',
+      one: '$count продукт',
+    );
+    return 'Корзина, $_temp0';
+  }
 }

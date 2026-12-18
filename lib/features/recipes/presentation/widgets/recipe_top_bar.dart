@@ -3,6 +3,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
@@ -12,6 +13,7 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.
 class RecipeTopBar extends StatelessWidget {
   const new({
     required this.basketKey,
+    required this.basketCount,
     required this.onBack,
     required this.onBasket,
     super.key,
@@ -19,6 +21,9 @@ class RecipeTopBar extends StatelessWidget {
 
   /// Marks the basket button, so the flying dot knows where to land.
   final GlobalKey basketKey;
+
+  /// The number on the basket button.
+  final int basketCount;
   final VoidCallback onBack;
   final VoidCallback onBasket;
 
@@ -34,11 +39,23 @@ class RecipeTopBar extends StatelessWidget {
           label: texts.back,
           onTap: onBack,
         ),
-        _RoundButton(
-          key: basketKey,
-          icon: Icons.shopping_basket_outlined,
-          label: texts.navBasket,
-          onTap: onBasket,
+        Stack(
+          clipBehavior: .none,
+          children: [
+            _RoundButton(
+              key: basketKey,
+              icon: Icons.shopping_basket_outlined,
+              label: basketCount == 0
+                  ? texts.navBasket
+                  : texts.basketWithCount(basketCount),
+              onTap: onBasket,
+            ),
+            Positioned(
+              top: -RecipeDetailLayout.badgeOut,
+              right: -RecipeDetailLayout.badgeOut,
+              child: IgnorePointer(child: CountBadge(count: basketCount)),
+            ),
+          ],
         ),
       ],
     );

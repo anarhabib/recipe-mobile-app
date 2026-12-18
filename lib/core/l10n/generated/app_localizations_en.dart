@@ -442,4 +442,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diaryLoadError => 'Couldn\'t load the diary.';
+
+  @override
+  String basketSummary(int count, int recipes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'items to buy',
+      one: 'item to buy',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      recipes,
+      locale: localeName,
+      other: '$recipes recipes',
+      one: '$recipes recipe',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String basketServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '$count serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get basketPartner => 'Ordering partner';
+
+  @override
+  String get basketMarket => 'Wolt Market';
+
+  @override
+  String get basketSoon => 'Soon';
+
+  @override
+  String get basketDelivery => 'Delivery';
+
+  @override
+  String get basketCourier => 'By courier, to your door';
+
+  @override
+  String get basketAddress => 'Address';
+
+  @override
+  String get basketNoAddress => 'Not added yet';
+
+  @override
+  String get basketNotify => 'Tell me when Wolt is connected';
+
+  @override
+  String get basketOrder => 'Order with Wolt Market';
+
+  @override
+  String basketOrderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'items',
+      one: 'item',
+    );
+    return '$_temp0 · by courier';
+  }
+
+  @override
+  String get basketSaved => 'Your list is saved.';
+
+  @override
+  String get basketSavedMore =>
+      'Once Wolt Market is connected, your basket goes there in one tap.';
+
+  @override
+  String get basketEmpty => 'Your basket is empty.';
+
+  @override
+  String get basketFindRecipe => 'Pick a recipe';
+
+  @override
+  String get basketLoading => 'Loading your basket';
+
+  @override
+  String get basketLoadError => 'Couldn\'t load your basket.';
+
+  @override
+  String basketWithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '$count item',
+    );
+    return 'Basket, $_temp0';
+  }
 }

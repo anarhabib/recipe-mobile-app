@@ -35,6 +35,9 @@ abstract final class NavLayout {
   static const double searchOpen = 270;
 
   static const double tabIcon = 24;
+
+  /// From the circle's top and right edge to the basket's number.
+  static const double badgeInset = 6;
   static const double searchIcon = 24;
   static const double fieldIcon = 20;
   static const double closeIcon = 16;

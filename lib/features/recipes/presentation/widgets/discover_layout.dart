@@ -60,13 +60,12 @@ abstract final class DiscoverLayout {
   static const shadeClearAt = 0.6;
   static const shadeBottom = 0.35;
 
-  // Card entrance (7) and arrow loop (35).
+  // Card entrance (7).
   static const revealRise = 36.0;
   static const revealInset = 0.22;
   static const photoSettle = 1.2;
   static const pillRise = 10.0;
   static const pillBlur = 6.0;
-  static const arrowShift = 14.0;
 
   // Loading and error: where their content starts below the headline.
   static const stateTop = 56.0;

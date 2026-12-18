@@ -23,6 +23,7 @@ class NavTab extends StatelessWidget {
     required this.onTap,
     required this.width,
     this.iconKey,
+    this.badge,
     super.key,
   });
 
@@ -43,8 +44,13 @@ class NavTab extends StatelessWidget {
   /// fly to.
   final Key? iconKey;
 
+  /// Sits on the circle's top right corner.
+  final Widget? badge;
+
   @override
   Widget build(BuildContext context) {
+    final badge = this.badge;
+
     return IgnorePointer(
       ignoring: isHidden,
       child: ExcludeSemantics(
@@ -62,10 +68,17 @@ class NavTab extends StatelessWidget {
               onTap: onTap,
               pressedScale: NavLayout.lensScale,
               duration: AppDurations.lensPress,
-              child: _TabCircle(
-                icon: icon,
-                isActive: isActive,
-                iconKey: iconKey,
+              child: Stack(
+                fit: .expand,
+                children: [
+                  _TabCircle(icon: icon, isActive: isActive, iconKey: iconKey),
+                  if (badge != null)
+                    Positioned(
+                      top: NavLayout.badgeInset,
+                      right: NavLayout.badgeInset,
+                      child: badge,
+                    ),
+                ],
               ),
             ),
           ),
