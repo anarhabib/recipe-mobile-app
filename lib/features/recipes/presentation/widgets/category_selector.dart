@@ -1,0 +1,79 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/recipe_photo.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/presentation/widgets/category_chip.dart';
+import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:mise/features/recipes/presentation/widgets/kitchen_collage.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_labels.dart';
+
+/// The row of meal categories on Discover. It scrolls sideways.
+class CategorySelector extends StatelessWidget {
+  const new({
+    required this.selected,
+    required this.coverOf,
+    required this.collage,
+    required this.onSelected,
+    super.key,
+  });
+
+  final MealCategory selected;
+
+  /// The recipe whose photo stands for a category.
+  final Recipe? Function(MealCategory category) coverOf;
+
+  /// The dishes on the world kitchens chip.
+  final List<Recipe> collage;
+  final ValueChanged<MealCategory> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: texts.discoverCategories,
+      child: SingleChildScrollView(
+        scrollDirection: .horizontal,
+        padding: const .symmetric(horizontal: AppSpacing.screenSide),
+        child: Row(
+          spacing: AppSpacing.gap8,
+          children: [
+            for (final category in MealCategory.values)
+              CategoryChip(
+                label: RecipeLabels.mealCategory(texts, category),
+                photo: category == .kitchens
+                    ? KitchenCollage(recipes: collage)
+                    : _CoverPhoto(recipe: coverOf(category)),
+                isSelected: category == selected,
+                onTap: () => onSelected(category),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The small round photo of a category's first recipe.
+class _CoverPhoto extends StatelessWidget {
+  const new({required this.recipe});
+
+  final Recipe? recipe;
+
+  @override
+  Widget build(BuildContext context) {
+    return RecipePhoto(
+      image: recipe?.image,
+      fallbackColors: [
+        for (final color in recipe?.plateColors ?? const <int>[]) Color(color),
+      ],
+      size: DiscoverLayout.chipPhoto,
+      ringWidth: 0,
+      shadows: const [],
+    );
+  }
+}

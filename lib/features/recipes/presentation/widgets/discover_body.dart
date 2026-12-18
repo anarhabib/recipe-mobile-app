@@ -1,66 +1,66 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_selector.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_card_stack.dart';
-import 'package:mise/features/recipes/presentation/widgets/section_title.dart';
+import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_card_column.dart';
 
-/// Discover below the greeting: the kitchens and tonight's recipe.
-///
-/// The design's "today so far" card waits for Phase 3, when meals can be
-/// logged: until then any number on it would be made up.
+/// Discover below the headline: the meal categories, the world kitchens
+/// when they are picked, and the recipe cards.
 class DiscoverBody extends StatelessWidget {
   const new({
     required this.state,
     required this.languageCode,
+    required this.onCategorySelected,
     required this.onKitchenSelected,
-    required this.onCook,
+    required this.onOpen,
     super.key,
   });
 
   final DiscoverState state;
   final String languageCode;
-  final ValueChanged<Kitchen> onKitchenSelected;
-  final VoidCallback onCook;
+  final ValueChanged<MealCategory> onCategorySelected;
+  final ValueChanged<String> onKitchenSelected;
+  final ValueChanged<Recipe> onOpen;
 
   @override
   Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-    final kitchenName = state.selectedKitchen.name.resolve(languageCode);
-
     return Column(
       crossAxisAlignment: .stretch,
       children: [
-        const SizedBox(height: AppSpacing.gap22),
+        const SizedBox(height: AppSpacing.gap16),
         DiscoverRise(
-          delay: AppDurations.discoverKitchensTitleDelay,
-          child: _Side(child: SectionTitle(texts.discoverKitchens)),
-        ),
-        const SizedBox(height: AppSpacing.gap10),
-        DiscoverRise(
-          delay: AppDurations.discoverKitchensDelay,
-          child: KitchenSelector(
-            kitchens: state.kitchens,
-            selectedIndex: state.selectedIndex,
-            languageCode: languageCode,
-            recipeOf: (kitchen) => state.recipeFor(kitchen.id),
-            onSelected: onKitchenSelected,
+          delay: AppDurations.discoverCategoriesDelay,
+          child: CategorySelector(
+            selected: state.category,
+            coverOf: state.coverOf,
+            collage: state.collage,
+            onSelected: onCategorySelected,
           ),
         ),
-        const SizedBox(height: AppSpacing.gap22),
-        _Side(child: SectionTitle(texts.discoverTonight(kitchenName))),
-        const SizedBox(height: AppSpacing.gap14),
-        _Side(
-          child: _Tonight(
-            recipe: state.tonight,
+        _KitchenSlot(
+          child: state.category == .kitchens
+              ? KitchenChipRow(
+                  kitchens: state.kitchens,
+                  selectedId: state.selectedKitchenId,
+                  languageCode: languageCode,
+                  onSelected: onKitchenSelected,
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+        const SizedBox(height: AppSpacing.gap12),
+        Padding(
+          padding: const .symmetric(horizontal: AppSpacing.screenSide),
+          child: RecipeCardColumn(
+            state: state,
             languageCode: languageCode,
-            onCook: onCook,
+            onOpen: onOpen,
           ),
         ),
       ],
@@ -68,48 +68,23 @@ class DiscoverBody extends StatelessWidget {
   }
 }
 
-/// Tonight's recipe card, or a short note when the kitchen has none.
-class _Tonight extends StatelessWidget {
-  const new({
-    required this.recipe,
-    required this.languageCode,
-    required this.onCook,
-  });
-
-  final Recipe? recipe;
-  final String languageCode;
-  final VoidCallback onCook;
-
-  @override
-  Widget build(BuildContext context) {
-    final recipe = this.recipe;
-    if (recipe == null) {
-      return Text(
-        AppLocalizations.of(context).discoverNoRecipe,
-        style: AppTypography.body.copyWith(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-      );
-    }
-
-    return RecipeCardStack(
-      recipe: recipe,
-      languageCode: languageCode,
-      onCook: onCook,
-    );
-  }
-}
-
-/// The screen's side padding.
-class _Side extends StatelessWidget {
+/// Grows to make room for the kitchens, so the cards below move smoothly
+/// (animation 34).
+class _KitchenSlot extends StatelessWidget {
   const new({required this.child});
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const .symmetric(horizontal: AppSpacing.screenSide),
+    // AnimatedSize throws when its duration is zero, so it is left out when
+    // animations are off.
+    if (ReducedMotion.isOn(context)) return child;
+
+    return AnimatedSize(
+      duration: AppDurations.kitchenRowReveal,
+      curve: AppCurves.smoothOut,
+      alignment: .topCenter,
       child: child,
     );
   }

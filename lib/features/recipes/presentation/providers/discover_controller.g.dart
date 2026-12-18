@@ -8,18 +8,18 @@ part of 'discover_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Loads the kitchens and recipes for Discover and remembers which kitchen
-/// is picked.
+/// Loads the kitchens and recipes for Discover and remembers the picked
+/// meal category and kitchen.
 
 @ProviderFor(DiscoverController)
 final discoverControllerProvider = DiscoverControllerProvider._();
 
-/// Loads the kitchens and recipes for Discover and remembers which kitchen
-/// is picked.
+/// Loads the kitchens and recipes for Discover and remembers the picked
+/// meal category and kitchen.
 final class DiscoverControllerProvider
     extends $AsyncNotifierProvider<DiscoverController, DiscoverState> {
-  /// Loads the kitchens and recipes for Discover and remembers which kitchen
-  /// is picked.
+  /// Loads the kitchens and recipes for Discover and remembers the picked
+  /// meal category and kitchen.
   DiscoverControllerProvider._()
     : super(
         from: null,
@@ -40,10 +40,10 @@ final class DiscoverControllerProvider
 }
 
 String _$discoverControllerHash() =>
-    r'e406bc2f174c550da39f0e98f1bb568bfcaa8493';
+    r'f15de58c03d2c4d049d9e4f02bdf24d5d1aaadeb';
 
-/// Loads the kitchens and recipes for Discover and remembers which kitchen
-/// is picked.
+/// Loads the kitchens and recipes for Discover and remembers the picked
+/// meal category and kitchen.
 
 abstract class _$DiscoverController extends $AsyncNotifier<DiscoverState> {
   FutureOr<DiscoverState> build();

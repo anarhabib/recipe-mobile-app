@@ -23,14 +23,20 @@ Json ingredientJson({String id = 'thin-lavash', String unit = 'sheet'}) {
     'fat': 1.2,
     'fiber': 2.2,
     'color': '#E8C89A',
+    'icon': 'bread',
   };
 }
 
 /// A valid recipe that uses one sheet of [ingredientJson].
-Json recipeJson({String difficulty = 'easy', String diet = 'gluten_free'}) {
+Json recipeJson({
+  String difficulty = 'easy',
+  String diet = 'gluten_free',
+  String category = 'breakfast',
+}) {
   return {
     'id': 'test-wrap',
     'kitchen_id': 'az',
+    'categories': [category],
     'title': textJson('Test wrap'),
     'time_minutes': 10,
     'difficulty': difficulty,

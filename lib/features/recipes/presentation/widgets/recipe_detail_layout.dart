@@ -2,8 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 
-/// Where the sheet starts and how tall the photo above it is.
-typedef RecipeDetailFrame = ({double sheetTop, double photoHeight});
+/// How tall the photo is, and how much of the screen's height the sheet
+/// covers at rest and pulled up (0 to 1).
+typedef RecipeDetailFrame = ({
+  double photoHeight,
+  double sheetRest,
+  double sheetFull,
+});
 
 /// Sizes and positions on Recipe detail, from `design/screens/Recipe.dc.html`.
 ///
@@ -28,6 +33,10 @@ abstract final class RecipeDetailLayout {
   static const shadeAlpha = 0.45;
 
   // Sheet.
+
+  /// A flick faster than this (pixels per second) moves the sheet its way,
+  /// however short it was.
+  static const sheetFlick = 300.0;
   static const sheetRise = 120.0;
   static const sheetSide = 22.0;
   static const titleGap = 2.0;
@@ -58,6 +67,8 @@ abstract final class RecipeDetailLayout {
 
   // Ingredient rows (15).
   static const rowTile = 36.0;
+  static const rowTileIcon = 22.0;
+  static const rowTileTint = 0.45;
 
   /// The tile's gap to the row's edge on the top, bottom and start: 10 px
   /// of padding plus the 1 px glass line, so the row's radius is
@@ -81,11 +92,17 @@ abstract final class RecipeDetailLayout {
   static const morphScale = 0.9;
   static const morphBlur = 8.0;
 
-  /// Where the sheet starts on a screen of [size], and how tall the photo
-  /// is. The design is 390 × 844; shorter phones keep the same shares.
-  static RecipeDetailFrame frameFor(Size size) {
-    final sheetTop = size.height * sheetTopShare;
+  /// The photo and sheet on a screen of [size]. The design is 390 × 844;
+  /// shorter phones keep the same shares. Pulled up, the sheet stops under
+  /// the round buttons, which start below [safeTop] (the status bar).
+  static RecipeDetailFrame frameFor(Size size, {required double safeTop}) {
+    const buttons = AppSpacing.screenTop + AppSpacing.tapTarget;
+    final fullTop = safeTop + buttons + AppSpacing.gap8;
 
-    return (sheetTop: sheetTop, photoHeight: sheetTop + photoOverlap);
+    return (
+      photoHeight: size.height * sheetTopShare + photoOverlap,
+      sheetRest: 1 - sheetTopShare,
+      sheetFull: 1 - fullTop / size.height,
+    );
   }
 }

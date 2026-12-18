@@ -1,13 +1,14 @@
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'discover_controller.g.dart';
 
-/// Loads the kitchens and recipes for Discover and remembers which kitchen
-/// is picked.
+/// Loads the kitchens and recipes for Discover and remembers the picked
+/// meal category and kitchen.
 @riverpod
 class DiscoverController extends _$DiscoverController {
   @override
@@ -27,7 +28,15 @@ class DiscoverController extends _$DiscoverController {
     );
   }
 
-  /// Shows tonight's recipe from the kitchen with [kitchenId].
+  /// Shows the recipes of [category].
+  void selectCategory(MealCategory category) {
+    final current = state.value;
+    if (current == null) return;
+
+    state = AsyncData(current.copyWith(category: category));
+  }
+
+  /// Shows the recipes of the kitchen with [kitchenId], under Mətbəxlər.
   void selectKitchen(String kitchenId) {
     final current = state.value;
     if (current == null) return;

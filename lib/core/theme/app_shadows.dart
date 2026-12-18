@@ -45,6 +45,11 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x3318200C), blurRadius: 22, offset: Offset(0, 8)),
   ];
 
+  /// The large photo cards on Discover.
+  static const photoCard = [
+    BoxShadow(color: Color(0x2418200C), blurRadius: 30, offset: Offset(0, 14)),
+  ];
+
   static const toast = [
     BoxShadow(color: Color(0x4018200C), blurRadius: 40, offset: Offset(0, 20)),
   ];
@@ -52,11 +57,6 @@ abstract final class AppShadows {
   /// The big plate on the light Welcome background.
   static const plate = [
     BoxShadow(color: Color(0x4028380A), blurRadius: 60, offset: Offset(0, 30)),
-  ];
-
-  /// The plate on the olive recipe card. An olive shadow wouldn't show there.
-  static const plateOnCard = [
-    BoxShadow(color: Color(0x40000000), blurRadius: 40, offset: Offset(0, 20)),
   ];
 
   /// White text over a photo, such as the Welcome headline.

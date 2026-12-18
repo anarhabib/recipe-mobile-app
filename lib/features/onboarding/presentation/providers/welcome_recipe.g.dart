@@ -9,19 +9,19 @@ part of 'welcome_recipe.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Loads the Welcome dish. A failure becomes Riverpod's error state, and
-/// Welcome then shows the photo area without tags.
+/// Welcome then shows its dark background without the photo.
 
 @ProviderFor(welcomeRecipe)
 final welcomeRecipeProvider = WelcomeRecipeProvider._();
 
 /// Loads the Welcome dish. A failure becomes Riverpod's error state, and
-/// Welcome then shows the photo area without tags.
+/// Welcome then shows its dark background without the photo.
 
 final class WelcomeRecipeProvider
     extends $FunctionalProvider<AsyncValue<Recipe>, Recipe, FutureOr<Recipe>>
     with $FutureModifier<Recipe>, $FutureProvider<Recipe> {
   /// Loads the Welcome dish. A failure becomes Riverpod's error state, and
-  /// Welcome then shows the photo area without tags.
+  /// Welcome then shows its dark background without the photo.
   WelcomeRecipeProvider._()
     : super(
         from: null,

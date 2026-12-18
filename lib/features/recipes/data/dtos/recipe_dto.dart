@@ -7,6 +7,7 @@ import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 
 part 'recipe_dto.freezed.dart';
 part 'recipe_dto.g.dart';
@@ -18,6 +19,7 @@ abstract class RecipeDto with _$RecipeDto {
   const factory({
     required String id,
     required String kitchenId,
+    required List<String> categories,
     required LocalizedText title,
     required int timeMinutes,
     required String difficulty,
@@ -38,6 +40,7 @@ abstract class RecipeDto with _$RecipeDto {
     return Recipe(
       id: id,
       kitchenId: kitchenId,
+      categories: {for (final code in categories) _category(code)},
       title: title,
       timeMinutes: timeMinutes,
       difficulty: _difficulty(),
@@ -56,6 +59,15 @@ abstract class RecipeDto with _$RecipeDto {
     final known = Difficulty.fromCode(difficulty);
     if (known == null) {
       throw FormatException('Unknown difficulty in recipe $id', difficulty);
+    }
+
+    return known;
+  }
+
+  RecipeCategory _category(String code) {
+    final known = RecipeCategory.fromCode(code);
+    if (known == null) {
+      throw FormatException('Unknown category in recipe $id', code);
     }
 
     return known;

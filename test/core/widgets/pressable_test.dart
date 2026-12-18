@@ -60,4 +60,32 @@ void main() {
       isSemantics(isButton: true, hasTapAction: true, label: 'Close'),
     );
   });
+
+  testWidgets('a press is reported, but the start of a scroll is not', (
+    tester,
+  ) async {
+    final presses = <bool>[];
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: ListView(
+          children: [
+            Pressable(
+              onTap: () {},
+              onPressedChanged: presses.add,
+              child: const SizedBox(height: 2000),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    await tester.drag(find.byType(ListView), const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(presses, isEmpty);
+
+    await tester.tap(find.byType(ListView));
+    await tester.pumpAndSettle();
+    expect(presses, [true, false]);
+  });
 }

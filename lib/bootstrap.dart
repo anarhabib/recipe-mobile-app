@@ -58,5 +58,14 @@ void registerFontLicenses() {
 
     yield LicenseEntryWithLineBreaks(['Onest'], onest);
     yield LicenseEntryWithLineBreaks(['Inter'], inter);
+
+    // The ingredient icons come from these two sets.
+    for (final name in ['Lucide', 'Tabler']) {
+      final license = await rootBundle.loadString(
+        'assets/icons/ingredients/$name-LICENSE.txt',
+      );
+
+      yield LicenseEntryWithLineBreaks(['$name icons'], license);
+    }
   });
 }

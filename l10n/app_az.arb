@@ -6,7 +6,7 @@
   },
   "navDiscover": "Kəşf",
   "@navDiscover": {
-    "description": "Bottom nav tab and the title of the Discover tab (recipes by kitchen)."
+    "description": "Bottom nav tab and the title of the Discover tab (recipes by meal category)."
   },
   "navDiary": "Gündəlik",
   "@navDiary": {
@@ -78,26 +78,73 @@
   "@discoverGreeting": {
     "description": "Greeting at the top of Discover. No name until there are accounts."
   },
-  "discoverQuestion": "Bu axşam nə bişirək?",
-  "@discoverQuestion": {
-    "description": "Line under the Discover greeting."
+  "discoverHeadlineLight": "Hər istəyə",
+  "@discoverHeadlineLight": {
+    "description": "Discover headline, line 1 of 2, in a light weight. Keep it short."
   },
-  "discoverKitchens": "Mətbəxlər",
-  "@discoverKitchens": {
-    "description": "Section title above the kitchen selector on Discover."
+  "discoverHeadlineBold": "dadlı reseptlər",
+  "@discoverHeadlineBold": {
+    "description": "Discover headline, line 2 of 2, in bold. Keep it short."
   },
-  "discoverTonight": "Bu axşam: {kitchen} mətbəxi",
-  "@discoverTonight": {
-    "description": "Section title above tonight's recipe card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.",
+  "discoverCategories": "Nə istəyirsən?",
+  "@discoverCategories": {
+    "description": "Screen reader name of the meal category row."
+  },
+  "categoryBowl": "Kasalar",
+  "@categoryBowl": {
+    "description": "Meal category: bowls."
+  },
+  "categoryFit": "Fit",
+  "@categoryFit": {
+    "description": "Meal category: at most 500 kcal and at least 15 g of protein per serving."
+  },
+  "categoryBreakfast": "Səhər",
+  "@categoryBreakfast": {
+    "description": "Meal category: breakfast."
+  },
+  "categoryHearty": "Doyumlu",
+  "@categoryHearty": {
+    "description": "Meal category: filling dishes."
+  },
+  "categoryKitchens": "Mətbəxlər",
+  "@categoryKitchens": {
+    "description": "Last choice in the category row. Opens the row of world kitchens."
+  },
+  "discoverWorldKitchens": "Dünya mətbəxləri",
+  "@discoverWorldKitchens": {
+    "description": "Screen reader name of the world kitchen row."
+  },
+  "discoverCardKitchen": "{kitchen} mətbəxi",
+  "@discoverCardKitchen": {
+    "description": "Line under the dish name on a photo card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.",
     "placeholders": {
       "kitchen": {
-        "type": "String"
+        "type": "String",
+        "example": "Azərbaycan"
       }
     }
   },
-  "discoverNoRecipe": "Bu mətbəxdən hələ resept yoxdur.",
-  "@discoverNoRecipe": {
-    "description": "Shown instead of the recipe card when a kitchen has no recipes."
+  "discoverCardMeta": "{kcal} kkal · {minutes} dəq · {protein} q zülal",
+  "@discoverCardMeta": {
+    "description": "Calories, cooking time and protein per serving on a photo card.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "protein": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discoverNoRecipes": "Burada hələ resept yoxdur.",
+  "@discoverNoRecipes": {
+    "description": "Shown instead of the cards when a category or kitchen has no recipes."
   },
   "macroProtein": "Zülal",
   "@macroProtein": {
@@ -116,32 +163,6 @@
         "format": "decimalPattern"
       }
     }
-  },
-  "discoverRecipeMeta": "{minutes} dəq · {kcal} kkal",
-  "@discoverRecipeMeta": {
-    "description": "Cooking time and calories per serving on the recipe card.",
-    "placeholders": {
-      "minutes": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "kcal": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "discoverSaveRecipe": "Resepti saxla",
-  "@discoverSaveRecipe": {
-    "description": "Screen reader name of the heart button on the recipe card."
-  },
-  "discoverCookThis": "Bunu bişir",
-  "@discoverCookThis": {
-    "description": "Dark button under the recipe card. Opens the recipe."
-  },
-  "discoverAddToBasket": "İnqrediyentləri səbətə əlavə et",
-  "@discoverAddToBasket": {
-    "description": "Screen reader name of the + button next to Cook this."
   },
   "discoverLoading": "Reseptlər yüklənir",
   "@discoverLoading": {

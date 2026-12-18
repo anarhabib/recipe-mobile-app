@@ -72,26 +72,27 @@ abstract final class AppDurations {
   /// Each block of Discover rises in, a little after the one above it.
   /// From `Home.dc.html`, not in the catalog.
   static const discoverRise = Duration(milliseconds: 600);
-  static const discoverKitchensTitleDelay = Duration(milliseconds: 140);
-  static const discoverKitchensDelay = Duration(milliseconds: 180);
+  static const discoverHeadlineDelay = Duration(milliseconds: 60);
+  static const discoverCategoriesDelay = Duration(milliseconds: 120);
 
   /// 6
-  static const kitchenPillSlide = Duration(milliseconds: 550);
-
-  /// The ring around a kitchen turns olive when it is picked.
-  static const kitchenRing = Duration(milliseconds: 400);
+  static const chipSelect = Duration(milliseconds: 300);
 
   /// 7
-  static const cardSwap = Duration(milliseconds: 600);
-  static const backCardSwap = Duration(milliseconds: 700);
-  static const backCardDelay = Duration(milliseconds: 80);
+  static const cardReveal = Duration(milliseconds: 600);
+  static const cardPhotoSettle = Duration(milliseconds: 1200);
+  static const cardPill = Duration(milliseconds: 600);
+  static const cardPillDelay = Duration(milliseconds: 250);
+  static const cardStagger = Duration(milliseconds: 80);
 
   /// 8
-  static const cardTilt = Duration(milliseconds: 350);
+  static const cardPress = Duration(milliseconds: 250);
 
-  /// 9
-  static const likePop = Duration(milliseconds: 450);
-  static const likeBurst = Duration(milliseconds: 600);
+  /// 34
+  static const kitchenRowReveal = Duration(milliseconds: 400);
+
+  /// 35
+  static const arrowLoop = Duration(milliseconds: 550);
 
   // Recipe detail.
 
@@ -100,6 +101,9 @@ abstract final class AppDurations {
   static const heroEnter = Duration(milliseconds: 1100);
   static const sheetRise = Duration(milliseconds: 800);
   static const sheetRiseDelay = Duration(milliseconds: 200);
+
+  /// 38
+  static const sheetSettle = Duration(milliseconds: 350);
 
   /// Going back from Recipe detail. Not in the catalog: leaving should feel
   /// quicker than arriving.

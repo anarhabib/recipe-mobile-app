@@ -13,6 +13,10 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
     final val = _RecipeDto(
       id: $checkedConvert('id', (v) => v as String),
       kitchenId: $checkedConvert('kitchen_id', (v) => v as String),
+      categories: $checkedConvert(
+        'categories',
+        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      ),
       title: $checkedConvert(
         'title',
         (v) => LocalizedText.fromJson(v as Map<String, dynamic>),
@@ -55,6 +59,7 @@ Map<String, dynamic> _$RecipeDtoToJson(_RecipeDto instance) =>
     <String, dynamic>{
       'id': instance.id,
       'kitchen_id': instance.kitchenId,
+      'categories': instance.categories,
       'title': instance.title,
       'time_minutes': instance.timeMinutes,
       'difficulty': instance.difficulty,

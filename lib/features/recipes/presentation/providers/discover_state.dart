@@ -1,36 +1,60 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/tonight_recipe.dart';
+import 'package:mise/features/recipes/domain/services/category_filter.dart';
 
 part 'discover_state.freezed.dart';
 
-/// What Discover shows: every kitchen, every recipe, and which kitchen is
-/// picked.
+/// What Discover shows: every kitchen and recipe, the picked meal category
+/// and, for [MealCategory.kitchens], the picked kitchen.
 @freezed
 abstract class DiscoverState with _$DiscoverState {
   const factory({
     required List<Kitchen> kitchens,
     required List<Recipe> recipes,
     required String selectedKitchenId,
+    @Default(MealCategory.bowl) MealCategory category,
   }) = _DiscoverState;
 
   const new _();
 
-  /// The position of the picked kitchen in [kitchens].
-  int get selectedIndex {
-    final index = kitchens.indexWhere(
-      (kitchen) => kitchen.id == selectedKitchenId,
-    );
+  /// The recipe cards under the category row.
+  List<Recipe> get shown => CategoryFilter.recipesFor(
+    recipes,
+    category,
+    kitchenId: selectedKitchenId,
+  );
 
-    return index < 0 ? 0 : index;
+  /// The recipe whose photo stands for [choice] in the category row, or
+  /// null when it has none. Mətbəxlər shows [collage] instead.
+  Recipe? coverOf(MealCategory choice) {
+    if (choice == MealCategory.kitchens) return null;
+
+    return CategoryFilter.recipesFor(recipes, choice).firstOrNull;
   }
 
-  Kitchen get selectedKitchen => kitchens[selectedIndex];
+  /// Four dishes for the Mətbəxlər chip: the first recipe of each of the
+  /// first four kitchens that have one.
+  List<Recipe> get collage {
+    final firsts = [
+      for (final kitchen in kitchens)
+        ?CategoryFilter.recipesFor(
+          recipes,
+          MealCategory.kitchens,
+          kitchenId: kitchen.id,
+        ).firstOrNull,
+    ];
 
-  /// Tonight's recipe from the picked kitchen, or null when it has none.
-  Recipe? get tonight => recipeFor(selectedKitchenId);
+    return firsts.take(4).toList();
+  }
 
-  /// Tonight's recipe from the kitchen with [kitchenId].
-  Recipe? recipeFor(String kitchenId) => TonightRecipe.pick(recipes, kitchenId);
+  /// The kitchen [recipe] comes from, or null if the data doesn't have it.
+  Kitchen? kitchenOf(Recipe recipe) {
+    for (final kitchen in kitchens) {
+      if (kitchen.id == recipe.kitchenId) return kitchen;
+    }
+
+    return null;
+  }
 }

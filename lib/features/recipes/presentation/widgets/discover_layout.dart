@@ -1,4 +1,5 @@
-import 'dart:math' as math;
+import 'package:flutter/painting.dart';
+import 'package:mise/core/theme/app_radii.dart';
 
 /// Sizes and positions on Discover, from `design/screens/Home.dc.html`.
 ///
@@ -8,66 +9,65 @@ abstract final class DiscoverLayout {
   // Each block rises this far as it fades in.
   static const riseDistance = 24.0;
 
-  // Kitchen selector.
-  static const selectorSide = 14.0;
-  static const selectorPadding = 4.0;
-  static const kitchenIcon = 56.0;
-  static const kitchenPhoto = 44.0;
-  static const kitchenRingWidth = 3.0;
+  // Category chips. The photo sits 5 px from the chip's edge: 4 px of
+  // padding plus the 1 px border.
+  static const chipHeight = 44.0;
+  static const chipPhoto = 34.0;
+  static const chipStart = 4.0;
+  static const chipEnd = 14.0;
+  static const chipPressScale = 0.94;
+  static const chipBorderAlpha = 0.75;
+  static const collageGap = 1.0;
 
-  /// Opacity of the light olive pill behind the picked kitchen.
-  static const kitchenPillFill = 0.75;
+  // World kitchen chips.
+  static const kitchenChipHeight = 34.0;
+  static const kitchenChipSide = 13.0;
 
-  // Tonight's card stack: the olive card, the light card behind it, and the
-  // buttons that hang below.
-  static const stackHeight = 268.0;
-  static const cardHeight = 228.0;
-  static const cardPadding = 22.0;
-  static const backCardLeft = 14.0;
-  static const backCardRight = -6.0;
-  static const backCardTop = 36.0;
-  static const double backCardAngle = 5 * math.pi / 180;
+  // Photo cards.
+  static const cardHeight = 250.0;
+  static const kitchenCardHeight = 232.0;
+  static const cardPressScale = 0.97;
 
-  static const plateSize = 200.0;
-  static const plateRight = -58.0;
-  static const plateTop = 44.0;
+  /// The white arrow circle in the card's top right corner.
+  static const knobSize = 44.0;
+  static const knobInset = 8.0;
+  static const knobArrow = 20.0;
 
-  /// Room the title leaves for the plate on the card's right.
-  static const titleRight = 150.0;
-  static const titleBottom = 20.0;
+  /// The card's corners run parallel to the arrow circle in them (30 px).
+  static final BorderRadius cardRadius = AppRadii.concentric(
+    const BorderRadius.all(Radius.circular(knobSize / 2)),
+    knobInset,
+  );
 
-  /// Small gaps between the lines of text on the card.
-  static const macroGap = 2.0;
-  static const metaGap = 4.0;
+  static const titleLeft = 20.0;
+  static const titleTop = 18.0;
+  static const titleRight = 80.0;
 
-  /// The heart button: 46 px drawn inside a 48 px tap area, 16 px from the
-  /// card's corner.
-  static const likeInset = 15.0;
-  static const likeVisual = 46.0;
-  static const likeIcon = 20.0;
-  static const burstDot = 6.0;
-  static const burstDistance = 30.0;
-  static const burstDots = 6;
-  static const likePopScale = 1.4;
+  /// The numbers pill: 17 px round, 13 px from the edge, so 30 px again.
+  static const pillHeight = 34.0;
+  static const pillInset = 13.0;
 
-  /// Opacity of the tinted glass on Cook this (ink) and + (saffron).
-  static const cookFill = 0.86;
-  static const plusFill = 0.9;
+  // The dark shade over the photo. The design fades it from 58% right away;
+  // here it stays at 57% behind the title and kitchen, which keeps the small
+  // white text at 4.5:1 even on a white photo.
+  static const shadeTop = 0.6;
+  static const shadeText = 0.57;
 
-  static const cookArrow = 16.0;
-  static const plusIcon = 18.0;
+  /// In pixels from the top: the end of the kitchen's line under a title
+  /// of two lines.
+  static const shadeTextEnd = 96.0;
 
-  // Card swap (7) and tilt (8).
-  static const swapShift = 60.0;
-  static const double swapAngle = 4 * math.pi / 180;
-  static const double tiltMaxY = 7 * math.pi / 180;
-  static const double tiltMaxX = 5 * math.pi / 180;
+  static const shadeClearAt = 0.6;
+  static const shadeBottom = 0.35;
 
-  /// How strong the 3D perspective is: about 900 px away, as in the HTML.
-  static const perspective = 0.001;
+  // Card entrance (7) and arrow loop (35).
+  static const revealRise = 36.0;
+  static const revealInset = 0.22;
+  static const photoSettle = 1.2;
+  static const pillRise = 10.0;
+  static const pillBlur = 6.0;
+  static const arrowShift = 14.0;
 
-  // Loading and error: where their content starts below the greeting, and
-  // the gap between the kitchen and card shapes.
+  // Loading and error: where their content starts below the headline.
   static const stateTop = 56.0;
-  static const loadingGap = 60.0;
 }

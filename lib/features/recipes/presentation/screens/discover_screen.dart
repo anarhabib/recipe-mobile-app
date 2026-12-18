@@ -12,9 +12,8 @@ import 'package:mise/features/recipes/presentation/widgets/discover_body.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_header.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
 
-/// The Discover tab: a greeting, the kitchens and tonight's recipe.
+/// The Discover tab: a headline, the meal categories and their recipes.
 /// Design: `design/screens/Home.dc.html`.
 class DiscoverScreen extends ConsumerWidget {
   const new({super.key});
@@ -37,14 +36,14 @@ class DiscoverScreen extends ConsumerWidget {
           crossAxisAlignment: .stretch,
           children: [
             // Search is the tab bar's Search button, not a field here.
-            const _Side(child: DiscoverRise(child: DiscoverHeader())),
+            const _Side(child: DiscoverHeader()),
             discover.when(
               data: (state) => DiscoverBody(
                 state: state,
                 languageCode: languageCode,
-                onKitchenSelected: (kitchen) =>
-                    controller.selectKitchen(kitchen.id),
-                onCook: () => unawaited(_openRecipe(context, state.tonight)),
+                onCategorySelected: controller.selectCategory,
+                onKitchenSelected: controller.selectKitchen,
+                onOpen: (recipe) => unawaited(_openRecipe(context, recipe)),
               ),
               loading: () => const DiscoverLoading(),
               error: (_, _) => DiscoverError(
@@ -62,9 +61,7 @@ class DiscoverScreen extends ConsumerWidget {
 ///
 /// The photo is decoded first, so the header is ready when the card's photo
 /// flies into it and the stand-in color never flashes.
-Future<void> _openRecipe(BuildContext context, Recipe? recipe) async {
-  if (recipe == null) return;
-
+Future<void> _openRecipe(BuildContext context, Recipe recipe) async {
   final image = recipe.image;
   if (image != null) await precacheImage(AssetImage(image), context);
   if (!context.mounted) return;

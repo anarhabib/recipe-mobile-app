@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 import 'seed_json.dart';
 
 const _units = {'g', 'piece', 'sheet', 'tbsp', 'clove'};
 const _difficulties = {'easy', 'medium', 'hard'};
 const _diets = {'halal', 'vegetarian', 'gluten_free'};
+const _categories = {'bowl', 'breakfast', 'hearty', 'soup'};
 final _hexColor = RegExp(r'^#[0-9A-F]{6}$');
 
 void main() {
@@ -77,6 +79,7 @@ void main() {
     for (final ingredient in ingredients) {
       expect(_units, contains(ingredient['unit']));
       expect(ingredient['color'], matches(_hexColor));
+      expect(IngredientIcon.fromCode(ingredient['icon']! as String), isNotNull);
     }
     for (final recipe in recipes) {
       expect(_difficulties, contains(recipe['difficulty']));
@@ -86,6 +89,39 @@ void main() {
         everyElement(matches(_hexColor)),
       );
     }
+  });
+
+  test('every recipe has known categories, and fit is never stored', () {
+    for (final recipe in recipes) {
+      final categories = stringsOf(recipe, 'categories');
+
+      expect(categories, isNotEmpty, reason: '${recipe['id']}');
+      expect(
+        _categories.containsAll(categories),
+        isTrue,
+        reason: '$categories',
+      );
+    }
+  });
+
+  test('recipes are in the categories the roadmap gives them', () {
+    final categoriesById = {
+      for (final recipe in recipes)
+        recipe['id']: stringsOf(recipe, 'categories'),
+    };
+
+    expect(categoriesById, {
+      'shah-plov': ['hearty'],
+      'qutab-greens': ['breakfast'],
+      'lamb-dolma': ['hearty'],
+      'kuku-herbs': ['breakfast'],
+      'lula-kebab': ['hearty'],
+      'pesto-gnocchi': ['hearty'],
+      'salmon-poke-bowl': ['bowl'],
+      'black-bean-bowl': ['bowl'],
+      'red-lentil-soup': ['soup'],
+      'menemen': ['breakfast'],
+    });
   });
 
   test('recipes have servings, a time and numbered steps', () {

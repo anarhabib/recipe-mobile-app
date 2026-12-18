@@ -17,8 +17,7 @@ abstract final class AppTypography {
     letterSpacing: -1.8,
   );
 
-  /// The white Welcome headline over the photo (v3). Its last line uses
-  /// [welcomeHeadlineBold].
+  /// The white Welcome headline. Its last line is [welcomeHeadlineBold].
   static const welcomeHeadline = TextStyle(
     fontFamily: displayFont,
     fontSize: 46,
@@ -41,6 +40,33 @@ abstract final class AppTypography {
     height: 1.05,
     fontWeight: FontWeight.w800,
     letterSpacing: -1,
+  );
+
+  /// The light first line of Discover's headline (v3).
+  static const headlineLight = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 32,
+    height: 1.12,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -1,
+  );
+
+  /// The bold second line of Discover's headline (v3).
+  static const headlineBold = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 32,
+    height: 1.12,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+  );
+
+  /// The white dish name on a photo card (v3).
+  static const photoCardTitle = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 25,
+    height: 1.08,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.6,
   );
 
   static const cardTitle = TextStyle(
@@ -104,15 +130,6 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
-  /// A short line that needs weight, such as today's kcal on Discover.
-  static const bodyStrong = TextStyle(
-    fontFamily: bodyFont,
-    fontSize: 15,
-    height: 1.25,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
-
   static const label = TextStyle(
     fontFamily: bodyFont,
     fontSize: 14,
@@ -172,8 +189,7 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
-  /// The smallest text, such as the line above a dish name on a tag. Only for
-  /// short labels next to bigger text.
+  /// The smallest text. Only for short labels next to bigger text.
   static const micro = TextStyle(
     fontFamily: bodyFont,
     fontSize: 11,

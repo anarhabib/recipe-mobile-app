@@ -36,6 +36,7 @@ dependencies:
     sdk: flutter
   flutter_animate: ^4.5.2
   flutter_riverpod: ^3.5.0
+  flutter_svg: ^2.6.0
   freezed_annotation: ^3.1.0
   go_router: ^18.2.1
   hive_ce: ^2.25.0
@@ -79,6 +80,8 @@ flutter:
     - assets/seed/recipes.json
     # Real dish photos, one per recipe. Credits are in CREDITS.md there.
     - assets/images/recipes/
+    # Line icons for ingredients. Sources are in README.md there.
+    - assets/icons/ingredients/
 
   # One file per family holds every weight, from thin to black.
   fonts:

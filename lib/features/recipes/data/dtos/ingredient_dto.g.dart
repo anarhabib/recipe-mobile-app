@@ -31,6 +31,7 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
           fat: $checkedConvert('fat', (v) => (v as num).toDouble()),
           fiber: $checkedConvert('fiber', (v) => (v as num).toDouble()),
           color: $checkedConvert('color', (v) => v as String),
+          icon: $checkedConvert('icon', (v) => v as String),
         );
         return val;
       },
@@ -52,4 +53,5 @@ Map<String, dynamic> _$IngredientDtoToJson(_IngredientDto instance) =>
       'fat': instance.fat,
       'fiber': instance.fiber,
       'color': instance.color,
+      'icon': instance.icon,
     };

@@ -13,10 +13,10 @@ the same snake_case names, so one set of DTOs can read both.
 - `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`), `name` (the cuisine,
   as in "Azerbaijani · 75 min") and `short_name` (the label under a kitchen
   in the Discover selector, about 72 px wide).
-- `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, and
+- `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, `icon`, and
   `calories_per_100g`, `protein`, `carbs`, `fat` and `fiber`, all per 100 g.
-- `recipes`: `id`, `kitchen_id`, `title`, `time_minutes`, `difficulty`,
-  `servings`, `diets`, `plate_colors`, then
+- `recipes`: `id`, `kitchen_id`, `categories`, `title`, `time_minutes`,
+  `difficulty`, `servings`, `diets`, `plate_colors`, then
   - `ingredients`: `ingredient_id` and `amount`, in the ingredient's `unit`,
     for the recipe's `servings`;
   - `steps`: `step_number`, `tag`, `title`, `text`, `timer_seconds` (or
@@ -26,6 +26,9 @@ the same snake_case names, so one set of DTOs can read both.
 
 - Every text a user reads is `{"az": "…", "ru": "…", "en": "…"}`, all three
   filled in.
+- `categories` are codes: `bowl`, `breakfast`, `hearty` and `soup`. Fit is
+  never stored: the app works it out from each recipe's nutrition, so it
+  can't go stale when the numbers are corrected.
 - `unit`, `difficulty` and `diets` are codes, not text. Their labels come
   from the ARB files, because units need plurals (1 лист, 2 листа, 5 листов).
 - `grams_per_unit` turns a count into grams for nutrition: one `sheet` of
@@ -34,6 +37,8 @@ the same snake_case names, so one set of DTOs can read both.
   (`/recipe/shah-plov`) and Hero tags, so never change one.
 - Nutrition values are real (rounded USDA-style figures), so a recipe's
   calories may differ from the illustrative numbers in `design/screens/`.
+- `icon` is an `IngredientIcon` code, such as `rice`. Its drawing is in
+  `assets/icons/ingredients/`.
 - Colors are `#RRGGBB` strings. They are data for the ingredient dots, and
   for the colored circle shown while a photo loads or when a recipe has none.
 - `image` is the asset path of the recipe's real photo,
