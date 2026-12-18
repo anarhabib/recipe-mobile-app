@@ -48,7 +48,7 @@
   },
   "languageSwitchLabel": "Dil",
   "@languageSwitchLabel": {
-    "description": "Screen reader name of the AZ / RU / EN switch."
+    "description": "Label of the language setting on Profile, and the screen reader name of both language switches."
   },
   "welcomeSkip": "Keç",
   "@welcomeSkip": {
@@ -615,5 +615,109 @@
         "type": "int"
       }
     }
+  },
+  "profileCredits": "Foto müəllifləri",
+  "@profileCredits": {
+    "description": "Small link at the bottom of Profile, and the title of the screen that lists who took the dish photos."
+  },
+  "creditsIntro": "Yemək fotoları Wikimedia Commons saytındandır. Hamısı tətbiq üçün kiçildilib.",
+  "@creditsIntro": {
+    "description": "Under the title of Photo credits. The licenses ask us to say that the photos were changed."
+  },
+  "creditsAuthor": "Müəllif: {author}",
+  "@creditsAuthor": {
+    "description": "Who took the photo. The name is written as on Wikimedia Commons.",
+    "placeholders": {
+      "author": {
+        "type": "String",
+        "example": "Tubus"
+      }
+    }
+  },
+  "creditsOriginal": "Orijinal",
+  "@creditsOriginal": {
+    "description": "Small button that opens the original photo on Wikimedia Commons."
+  },
+  "creditsOriginalLabel": "{photo}: orijinal foto",
+  "@creditsOriginalLabel": {
+    "description": "Screen reader name of the button that opens the original photo. {photo} is the dish's name.",
+    "placeholders": {
+      "photo": {
+        "type": "String",
+        "example": "Şah plov"
+      }
+    }
+  },
+  "creditsLicenseLabel": "{photo}: {license} lisenziyası",
+  "@creditsLicenseLabel": {
+    "description": "Screen reader name of the button that opens the license, such as CC BY-SA 4.0.",
+    "placeholders": {
+      "photo": {
+        "type": "String",
+        "example": "Şah plov"
+      },
+      "license": {
+        "type": "String",
+        "example": "CC BY-SA 4.0"
+      }
+    }
+  },
+  "creditsLoading": "Foto müəllifləri yüklənir",
+  "@creditsLoading": {
+    "description": "Screen reader text while the photo credits load."
+  },
+  "creditsLoadError": "Foto müəlliflərini yükləmək alınmadı.",
+  "@creditsLoadError": {
+    "description": "Shown when the photo credits can't be read."
+  },
+  "linkOpenError": "Link açılmadı.",
+  "@linkOpenError": {
+    "description": "Bold first sentence of the message when a web link can't be opened."
+  },
+  "linkOpenErrorMore": "Telefonda brauzer olduğunu yoxla.",
+  "@linkOpenErrorMore": {
+    "description": "Second sentence of the message when a web link can't be opened."
+  },
+  "seeAll": "Hamısına bax",
+  "@seeAll": {
+    "description": "Button next to a category's name on Discover. Opens all its recipes."
+  },
+  "swipeHint": "Sürüşdür",
+  "@swipeHint": {
+    "description": "Hint between the skip and favorite buttons under the recipe card. An arrow is on each side."
+  },
+  "swipeSave": "Sevimli",
+  "@swipeSave": {
+    "description": "Stamp on the card while it is dragged to the right. Letting go adds it to the favorites."
+  },
+  "swipeSkip": "Keç",
+  "@swipeSkip": {
+    "description": "Stamp on the card while it is dragged to the left. Letting go shows the next recipe."
+  },
+  "nextRecipe": "Növbəti resept",
+  "@nextRecipe": {
+    "description": "Screen reader name of the X button under the recipe card."
+  },
+  "favoriteButton": "Sevimlilərdə",
+  "@favoriteButton": {
+    "description": "Screen reader name of a heart button. The screen reader adds whether it is on or off."
+  },
+  "favorites": "Sevimlilər",
+  "@favorites": {
+    "description": "Row on Profile and the title of the screen with the saved recipes."
+  },
+  "favoritesCount": "{count, plural, =0{Hələ boşdur} other{{count} resept}}",
+  "@favoritesCount": {
+    "description": "How many recipes are saved, under the Favorites row on Profile.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "favoritesEmpty": "Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.",
+  "@favoritesEmpty": {
+    "description": "Shown on Favorites when nothing is saved."
   }
 }

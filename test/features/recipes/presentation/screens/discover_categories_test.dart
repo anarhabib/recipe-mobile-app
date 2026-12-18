@@ -32,15 +32,11 @@ void main() {
       await openDiscover(tester);
 
       await pickChip(tester, 'Səhər');
-      expect(shownDishes(tester), ['qutab-greens', 'kuku-herbs', 'menemen']);
+      expect(deckDishes(tester), ['qutab-greens', 'kuku-herbs', 'menemen']);
 
       await pickChip(tester, 'Doyumlu');
-      expect(shownDishes(tester), [
-        'shah-plov',
-        'lamb-dolma',
-        'lula-kebab',
-        'pesto-gnocchi',
-      ]);
+      // Three of the four; the last one waits behind them.
+      expect(deckDishes(tester), ['shah-plov', 'lamb-dolma', 'lula-kebab']);
     });
 
     testWidgets('Fit shows only dishes that pass the rule', (tester) async {
@@ -96,11 +92,11 @@ void main() {
 
       await pickChip(tester, 'Mətbəxlər');
       expect(find.byType(KitchenChipRow), findsOneWidget);
-      expect(shownDishes(tester).first, 'shah-plov');
+      expect(deckDishes(tester).first, 'shah-plov');
 
       await pickChip(tester, 'Türkiyə');
-      expect(shownDishes(tester), ['red-lentil-soup', 'menemen']);
-      expect(find.text('Türk mətbəxi'), findsNWidgets(2));
+      expect(deckDishes(tester), ['red-lentil-soup', 'menemen']);
+      expect(find.text('Türk mətbəxi'), findsNWidgets(3));
 
       await pickChip(tester, 'Kasalar');
       expect(find.byType(KitchenChipRow), findsNothing);

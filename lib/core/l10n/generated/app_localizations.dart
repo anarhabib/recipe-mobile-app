@@ -157,7 +157,7 @@ abstract class AppLocalizations {
   /// **'mise'**
   String get logoWordmark;
 
-  /// Screen reader name of the AZ / RU / EN switch.
+  /// Label of the language setting on Profile, and the screen reader name of both language switches.
   ///
   /// In az, this message translates to:
   /// **'Dil'**
@@ -762,6 +762,120 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Səbət, {count, plural, other{{count} məhsul}}'**
   String basketWithCount(int count);
+
+  /// Small link at the bottom of Profile, and the title of the screen that lists who took the dish photos.
+  ///
+  /// In az, this message translates to:
+  /// **'Foto müəllifləri'**
+  String get profileCredits;
+
+  /// Under the title of Photo credits. The licenses ask us to say that the photos were changed.
+  ///
+  /// In az, this message translates to:
+  /// **'Yemək fotoları Wikimedia Commons saytındandır. Hamısı tətbiq üçün kiçildilib.'**
+  String get creditsIntro;
+
+  /// Who took the photo. The name is written as on Wikimedia Commons.
+  ///
+  /// In az, this message translates to:
+  /// **'Müəllif: {author}'**
+  String creditsAuthor(String author);
+
+  /// Small button that opens the original photo on Wikimedia Commons.
+  ///
+  /// In az, this message translates to:
+  /// **'Orijinal'**
+  String get creditsOriginal;
+
+  /// Screen reader name of the button that opens the original photo. {photo} is the dish's name.
+  ///
+  /// In az, this message translates to:
+  /// **'{photo}: orijinal foto'**
+  String creditsOriginalLabel(String photo);
+
+  /// Screen reader name of the button that opens the license, such as CC BY-SA 4.0.
+  ///
+  /// In az, this message translates to:
+  /// **'{photo}: {license} lisenziyası'**
+  String creditsLicenseLabel(String photo, String license);
+
+  /// Screen reader text while the photo credits load.
+  ///
+  /// In az, this message translates to:
+  /// **'Foto müəllifləri yüklənir'**
+  String get creditsLoading;
+
+  /// Shown when the photo credits can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Foto müəlliflərini yükləmək alınmadı.'**
+  String get creditsLoadError;
+
+  /// Bold first sentence of the message when a web link can't be opened.
+  ///
+  /// In az, this message translates to:
+  /// **'Link açılmadı.'**
+  String get linkOpenError;
+
+  /// Second sentence of the message when a web link can't be opened.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefonda brauzer olduğunu yoxla.'**
+  String get linkOpenErrorMore;
+
+  /// Button next to a category's name on Discover. Opens all its recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısına bax'**
+  String get seeAll;
+
+  /// Hint between the skip and favorite buttons under the recipe card. An arrow is on each side.
+  ///
+  /// In az, this message translates to:
+  /// **'Sürüşdür'**
+  String get swipeHint;
+
+  /// Stamp on the card while it is dragged to the right. Letting go adds it to the favorites.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimli'**
+  String get swipeSave;
+
+  /// Stamp on the card while it is dragged to the left. Letting go shows the next recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Keç'**
+  String get swipeSkip;
+
+  /// Screen reader name of the X button under the recipe card.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti resept'**
+  String get nextRecipe;
+
+  /// Screen reader name of a heart button. The screen reader adds whether it is on or off.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimlilərdə'**
+  String get favoriteButton;
+
+  /// Row on Profile and the title of the screen with the saved recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimlilər'**
+  String get favorites;
+
+  /// How many recipes are saved, under the Favorites row on Profile.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =0{Hələ boşdur} other{{count} resept}}'**
+  String favoritesCount(int count);
+
+  /// Shown on Favorites when nothing is saved.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.'**
+  String get favoritesEmpty;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/cook_page.dart';
+import 'package:mise/app/router/fade_page.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
@@ -8,8 +9,11 @@ import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:mise/features/profile/presentation/screens/photo_credits_screen.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/favorites_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -40,6 +44,30 @@ GoRouter appRouter(Ref ref) {
         path: AppRoute.cook.path,
         name: AppRoute.cook.name,
         pageBuilder: cookPage,
+      ),
+      GoRoute(
+        path: AppRoute.photoCredits.path,
+        name: AppRoute.photoCredits.name,
+        pageBuilder: (context, state) =>
+            fadePage(context, state, const PhotoCreditsScreen()),
+      ),
+      GoRoute(
+        path: AppRoute.favorites.path,
+        name: AppRoute.favorites.name,
+        pageBuilder: (context, state) =>
+            fadePage(context, state, const FavoritesScreen()),
+      ),
+      GoRoute(
+        path: AppRoute.category.path,
+        name: AppRoute.category.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          CategoryScreen(
+            categoryName: state.pathParameters['category'] ?? '',
+            kitchenId: state.uri.queryParameters['kitchen'],
+          ),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

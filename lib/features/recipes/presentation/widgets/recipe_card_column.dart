@@ -1,56 +1,42 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
-/// The photo cards of the picked category, one under the other, or a short
-/// note when it has no recipes.
+/// Photo cards one under the other, such as every recipe of a category.
 class RecipeCardColumn extends StatelessWidget {
   const new({
-    required this.state,
+    required this.recipes,
+    required this.kitchenOf,
+    required this.isFavorite,
     required this.languageCode,
     required this.onOpen,
     super.key,
   });
 
-  final DiscoverState state;
+  final List<Recipe> recipes;
+  final Kitchen? Function(Recipe recipe) kitchenOf;
+  final bool Function(Recipe recipe) isFavorite;
   final String languageCode;
   final ValueChanged<Recipe> onOpen;
 
   @override
   Widget build(BuildContext context) {
-    final recipes = state.shown;
-    if (recipes.isEmpty) {
-      return Text(
-        AppLocalizations.of(context).discoverNoRecipes,
-        style: AppTypography.body,
-      );
-    }
-
-    final isKitchens = state.category == .kitchens;
-    final kitchenId = isKitchens ? state.selectedKitchenId : null;
-
-    // A new key builds new cards, so their entrance plays again. The old
-    // cards leave at once: a dish can be in two categories, and two photos
-    // with the same Hero tag on one screen would break the flight.
     return Column(
-      key: ValueKey((state.category, kitchenId)),
       crossAxisAlignment: .stretch,
       spacing: AppSpacing.gap14,
       children: [
         for (final (index, recipe) in recipes.indexed)
           RecipePhotoCard(
+            key: ValueKey(recipe.id),
             recipe: recipe,
-            kitchen: state.kitchenOf(recipe),
+            kitchen: kitchenOf(recipe),
             languageCode: languageCode,
-            height: isKitchens
-                ? DiscoverLayout.kitchenCardHeight
-                : DiscoverLayout.cardHeight,
+            height: DiscoverLayout.cardHeight,
             index: index,
+            showHeart: isFavorite(recipe),
             onTap: () => onOpen(recipe),
           ),
       ],

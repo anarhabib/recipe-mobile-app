@@ -14,4 +14,10 @@ enum StoreKey {
 
   /// Whether to tell the user when Wolt Market can be used.
   notifyMe,
+
+  /// The ids of the favorite recipes, newest first, as a JSON list.
+  favorites,
+
+  /// Whether the user has swiped a recipe card once.
+  swipeLearned,
 }

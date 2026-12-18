@@ -25,7 +25,6 @@ abstract final class DiscoverLayout {
 
   // Photo cards.
   static const cardHeight = 250.0;
-  static const kitchenCardHeight = 232.0;
   static const cardPressScale = 0.97;
 
   /// The white arrow circle in the card's top right corner.
@@ -46,6 +45,9 @@ abstract final class DiscoverLayout {
   /// The numbers pill: 17 px round, 13 px from the edge, so 30 px again.
   static const pillHeight = 34.0;
   static const pillInset = 13.0;
+
+  /// The heart on a favorite's card, in a circle as tall as the pill.
+  static const heartIcon = 18.0;
 
   // The dark shade over the photo. The design fades it from 58% right away;
   // here it stays at 57% behind the title and kitchen, which keeps the small

@@ -7,12 +7,16 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
+import 'package:mise/core/utils/link_opener.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
+import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
+import 'disk_photo_credits.dart';
 import 'seeded_recipe_repository.dart';
 
 /// Turns animations off for one test, as the phone's setting does.
@@ -36,12 +40,17 @@ void turnOffAnimations(WidgetTester tester) {
 /// [basket] fills the basket. Null starts it empty, as the app does.
 ///
 /// [store] is what the phone has saved. Null means nothing yet.
+///
+/// [credits] replaces the photo credits in `CREDITS.md`, and [openLink] the
+/// browser.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
   DateTime? today,
   BasketRepository? basket,
   LocalStore? store,
+  PhotoCreditRepository? credits,
+  LinkOpener? openLink,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -53,6 +62,10 @@ Widget testApp({
         appLocaleProvider.overrideWithValue(Locale(language)),
       if (basket != null) basketRepositoryProvider.overrideWithValue(basket),
       if (store != null) localStoreProvider.overrideWithValue(store),
+      photoCreditRepositoryProvider.overrideWithValue(
+        credits ?? DiskPhotoCredits(),
+      ),
+      if (openLink != null) linkOpenerProvider.overrideWithValue(openLink),
       if (today != null) todayProvider.overrideWithValue(today),
     ],
     child: const App(),
@@ -78,6 +91,8 @@ Future<void> openApp(
   DateTime? today,
   BasketRepository? basket,
   LocalStore? store,
+  PhotoCreditRepository? credits,
+  LinkOpener? openLink,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
@@ -87,6 +102,8 @@ Future<void> openApp(
       today: today,
       basket: basket,
       store: store,
+      credits: credits,
+      openLink: openLink,
     ),
   );
 

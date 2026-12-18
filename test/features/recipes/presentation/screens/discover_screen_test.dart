@@ -20,7 +20,7 @@ void main() {
 
       expect(find.text('Salam!'), findsOneWidget);
       expect(find.text('Hər istəyə\ndadlı reseptlər'), findsOneWidget);
-      expect(shownDishes(tester), ['salmon-poke-bowl', 'black-bean-bowl']);
+      expect(deckDishes(tester), ['salmon-poke-bowl', 'black-bean-bowl']);
     });
 
     for (final language in ['az', 'ru', 'en']) {
@@ -112,7 +112,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // The old cards are gone at once, so no dish is on screen twice.
-      expect(shownDishes(tester), ['red-lentil-soup', 'menemen']);
+      expect(deckDishes(tester), ['red-lentil-soup', 'menemen']);
       expect(tester.takeException(), isNull);
 
       await tester.pump(const Duration(seconds: 2));

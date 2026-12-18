@@ -8,13 +8,15 @@ import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
-/// The round buttons over the photo: Back on the left, and the basket on
-/// the right, which the added dot flies to.
+/// The round buttons over the photo: Back on the left, and on the
+/// right the favorite heart and the basket, which the added dot flies to.
 class RecipeTopBar extends StatelessWidget {
   const new({
     required this.basketKey,
     required this.basketCount,
+    required this.isFavorite,
     required this.onBack,
+    required this.onFavorite,
     required this.onBasket,
     super.key,
   });
@@ -24,7 +26,9 @@ class RecipeTopBar extends StatelessWidget {
 
   /// The number on the basket button.
   final int basketCount;
+  final bool isFavorite;
   final VoidCallback onBack;
+  final VoidCallback onFavorite;
   final VoidCallback onBasket;
 
   @override
@@ -32,13 +36,22 @@ class RecipeTopBar extends StatelessWidget {
     final texts = AppLocalizations.of(context);
 
     return Row(
-      mainAxisAlignment: .spaceBetween,
       children: [
         _RoundButton(
           icon: Icons.chevron_left_rounded,
           label: texts.back,
           onTap: onBack,
         ),
+        const Spacer(),
+        _RoundButton(
+          icon: isFavorite
+              ? Icons.favorite_rounded
+              : Icons.favorite_border_rounded,
+          label: texts.favoriteButton,
+          toggled: isFavorite,
+          onTap: onFavorite,
+        ),
+        const SizedBox(width: AppSpacing.gap8),
         Stack(
           clipBehavior: .none,
           children: [
@@ -68,12 +81,16 @@ class _RoundButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.toggled,
     super.key,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+
+  /// For a button that is on or off. Null for a normal one.
+  final bool? toggled;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +99,7 @@ class _RoundButton extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       semanticLabel: label,
+      toggled: toggled,
       child: SizedBox.square(
         dimension: AppSpacing.tapTarget,
         child: Center(

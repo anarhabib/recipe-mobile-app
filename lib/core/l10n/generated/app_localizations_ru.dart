@@ -552,4 +552,80 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return 'Корзина, $_temp0';
   }
+
+  @override
+  String get profileCredits => 'Авторы фото';
+
+  @override
+  String get creditsIntro =>
+      'Фото блюд взяты с Wikimedia Commons. Все они уменьшены для приложения.';
+
+  @override
+  String creditsAuthor(String author) {
+    return 'Автор: $author';
+  }
+
+  @override
+  String get creditsOriginal => 'Оригинал';
+
+  @override
+  String creditsOriginalLabel(String photo) {
+    return '$photo: оригинал фото';
+  }
+
+  @override
+  String creditsLicenseLabel(String photo, String license) {
+    return '$photo: лицензия $license';
+  }
+
+  @override
+  String get creditsLoading => 'Авторы фото загружаются';
+
+  @override
+  String get creditsLoadError => 'Не удалось загрузить авторов фото.';
+
+  @override
+  String get linkOpenError => 'Ссылка не открылась.';
+
+  @override
+  String get linkOpenErrorMore => 'Проверьте, есть ли на телефоне браузер.';
+
+  @override
+  String get seeAll => 'Смотреть все';
+
+  @override
+  String get swipeHint => 'Листайте';
+
+  @override
+  String get swipeSave => 'В избранное';
+
+  @override
+  String get swipeSkip => 'Дальше';
+
+  @override
+  String get nextRecipe => 'Следующий рецепт';
+
+  @override
+  String get favoriteButton => 'В избранном';
+
+  @override
+  String get favorites => 'Избранное';
+
+  @override
+  String favoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рецепта',
+      many: '$count рецептов',
+      few: '$count рецепта',
+      one: '$count рецепт',
+      zero: 'Пока пусто',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoritesEmpty =>
+      'Пока нет избранных рецептов. В разделе «Обзор» смахните карточку вправо.';
 }

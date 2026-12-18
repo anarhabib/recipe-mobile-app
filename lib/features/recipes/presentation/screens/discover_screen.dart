@@ -6,14 +6,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/presentation/open_recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_body.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_header.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
 
-/// The Discover tab: a headline, the meal categories and their recipes.
+/// The Discover tab: a headline, the meal categories and a deck of their
+/// recipes to swipe.
 /// Design: `design/screens/Home.dc.html`.
 class DiscoverScreen extends ConsumerWidget {
   const new({super.key});
@@ -43,7 +45,8 @@ class DiscoverScreen extends ConsumerWidget {
                 languageCode: languageCode,
                 onCategorySelected: controller.selectCategory,
                 onKitchenSelected: controller.selectKitchen,
-                onOpen: (recipe) => unawaited(_openRecipe(context, recipe)),
+                onOpen: (recipe) => unawaited(openRecipe(context, recipe)),
+                onSeeAll: () => unawaited(_seeAll(context, state)),
               ),
               loading: () => const DiscoverLoading(),
               error: (_, _) => DiscoverError(
@@ -57,19 +60,14 @@ class DiscoverScreen extends ConsumerWidget {
   }
 }
 
-/// Opens Recipe detail for [recipe].
-///
-/// The photo is decoded first, so the header is ready when the card's photo
-/// flies into it and the stand-in color never flashes.
-Future<void> _openRecipe(BuildContext context, Recipe recipe) async {
-  final image = recipe.image;
-  if (image != null) await precacheImage(AssetImage(image), context);
-  if (!context.mounted) return;
-
+/// Opens every recipe of the picked category or kitchen.
+Future<void> _seeAll(BuildContext context, DiscoverState state) async {
   await context.pushNamed(
-    AppRoute.recipe.name,
-    pathParameters: {'id': recipe.id},
-    extra: recipe,
+    AppRoute.category.name,
+    pathParameters: {'category': state.category.name},
+    queryParameters: {
+      if (state.category == .kitchens) 'kitchen': state.selectedKitchenId,
+    },
   );
 }
 

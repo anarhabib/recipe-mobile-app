@@ -35,8 +35,15 @@ Future<void> pickChip(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-/// The ids of the dishes on the cards, from top to bottom.
-List<String> shownDishes(WidgetTester tester) {
+/// The ids of the dishes in the deck: the top card, then the ones that peek
+/// out behind it.
+List<String> deckDishes(WidgetTester tester) {
+  // The top card is painted last.
+  return listedDishes(tester).reversed.toList();
+}
+
+/// The ids of the dishes on a list page, from top to bottom.
+List<String> listedDishes(WidgetTester tester) {
   return [
     for (final card in tester.widgetList<RecipePhotoCard>(
       find.byType(RecipePhotoCard),
@@ -44,3 +51,6 @@ List<String> shownDishes(WidgetTester tester) {
       card.recipe.id,
   ];
 }
+
+/// The card that can be swiped and tapped.
+Finder get topCard => find.byType(RecipePhotoCard).last;
