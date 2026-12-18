@@ -191,6 +191,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Basket orders through **Wolt Market** only (Bravo dropped). The order card is light glass with an ink button and a white arrow knob; ordering stays "Tezliklə" until the Wolt partnership (Phase 7) | Anar chose Wolt. Wolt's public APIs are for merchants and Wolt Drive, not for filling a user's cart, so it needs a deal |
 | 2026-12-18 | Motion v3.1: card mask reveal + photo settle, arrow loop, morph order button, island toast, strike draw, glass glint, count roll (DESIGN.md §0 and §4: 7, 21, 23, 24, 35–37). The endless sheen on the order button is gone | Anar: animations must be trending and fit the new design |
 | 2026-12-18 | Tab bar v3.1: five separate 58 px glass circles (4 tabs on a light glass bar, Search alone with no bar), active tab a solid white circle that slides (DESIGN.md §1c) | Anar sent a reference image |
+| 2026-12-18 | Concentric radius rule on every screen: outer radius = inner radius + padding + border (DESIGN.md §3, CLAUDE.md). Fixed tab bar, week strip, meal rows, ingredient rows, photo cards, chips, Basket cards and toast | Anar: the gap around the circles must be equal and all screens must follow one standard |
 
 ## If something looks broken
 

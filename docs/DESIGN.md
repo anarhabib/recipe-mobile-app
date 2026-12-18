@@ -159,7 +159,16 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
 ## 3. Spacing, radius, sizes
 
 - Screen side padding is 20 px (24 px on Welcome and Cook). Gaps come from the scale 6, 8, 10, 12, 14, 16, 18, 22.
-- Radius: chips and pill buttons 999 (stadium), big cards 32, list cards 18–26, bottom sheets 36 (top corners only), icon tiles 12–14.
+- **Concentric radius rule (v3.1, required everywhere):** when a rounded thing sits inside a rounded container near its corner, **outer radius = inner radius + gap**, where gap = the container's padding **plus its border width**. The gap must be the same on every side the inner thing touches. Examples in the design:
+  - Tab bar: circles 58 (r 29), border 1 + padding 4 = gap 5, so bar radius 34 and height 68.
+  - Week strip (Diary): day pill r 18, gap 6, strip radius 24.
+  - Diary meal row: photo r 14, gap 9, row radius 23. Recipe ingredient row: swatch r 12, gap 11, row radius 23.
+  - Discover photo card r 30: arrow knob 44 (r 22) at inset 8; info pill 34 tall (r 17) at inset 13.
+  - Ink CTA 60 tall (r 30) with a 44 knob (r 22) at inset 8. Welcome CTA 68 (r 34) with a 56 knob at inset 6.
+  - Category chip 44 (r 22): photo 34 (r 17), border 1 + padding 4.
+  - Basket order card: CTA and icon circle are 60 (r 30), gap 9, card radius 39. Basket recipe card: thumbnail r 17, gap 13, radius 30. Island toast: icon r 18, gap 11, radius 29.
+  In Flutter, compute it instead of typing it: `outerRadius = innerRadius + padding + borderWidth` (add a helper `AppRadii.concentric(inner, gap)` in `lib/core/`).
+- Radius scale otherwise: chips and pill buttons 999 (stadium), bottom sheets 36 (top corners only).
 - Touch targets are at least 44 px. Round icon buttons are 46 px, the main CTA is 56 px tall, and nav items are 48 px.
 - Shadows are soft and tinted olive, for example `BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10))`.
 
