@@ -203,7 +203,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 ## 5. Screens and navigation
 
 1. **Welcome** (`Main.dc.html`) → Start cooking → Home. The app adds a small AZ / RU / EN switch, which is not in the HTML.
-2. **Discover** (`Home.dc.html`): "Nə istəyirsən?" meal category selector (Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər with a globe icon, which reveals a row of world kitchen chips), the category's recipe card, today's kcal, bottom nav. Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving).
+2. **Discover** (`Home.dc.html`): "Nə istəyirsən?" meal category selector (Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər, shown as a 2 × 2 collage of four dish photos, which reveals a row of world kitchen chips), the category's recipe card, today's kcal, bottom nav. Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving).
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
 5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
