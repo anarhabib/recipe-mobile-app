@@ -4,20 +4,27 @@ import 'package:mise/core/theme/app_glass.dart';
 
 /// Draws the edges of a `GlassSurface`: a thin light border, a bright line
 /// along the top inside edge and, on tinted glass, a faint dark line along
-/// the bottom. Together they make the surface look like a sheet of glass.
+/// the bottom. On [dark] glass the light lines are fainter. Together they
+/// make the surface look like a sheet of glass.
 class GlassEdgePainter extends CustomPainter {
-  const new({required this.borderRadius, required this.tinted});
+  const new({
+    required this.borderRadius,
+    required this.tinted,
+    this.dark = false,
+  });
 
   final BorderRadius borderRadius;
   final bool tinted;
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
     final shape = borderRadius.toRRect(Offset.zero & size).scaleRadii();
-    final highlight = tinted
-        ? AppGlass.tintedHighlight
-        : AppGlass.plainHighlight;
-    final border = tinted ? AppGlass.tintedBorder : AppGlass.plainBorder;
+    final (highlight, border) = switch ((dark, tinted)) {
+      (true, _) => (AppGlass.darkHighlight, AppGlass.darkBorder),
+      (_, true) => (AppGlass.tintedHighlight, AppGlass.tintedBorder),
+      _ => (AppGlass.plainHighlight, AppGlass.plainBorder),
+    };
 
     // A CSS "inset 0 1px 0" line: the part of the shape that is not covered
     // by the same shape moved down by one pixel.
@@ -63,6 +70,7 @@ class GlassEdgePainter extends CustomPainter {
   @override
   bool shouldRepaint(GlassEdgePainter oldDelegate) {
     return oldDelegate.borderRadius != borderRadius ||
-        oldDelegate.tinted != tinted;
+        oldDelegate.tinted != tinted ||
+        oldDelegate.dark != dark;
   }
 }

@@ -456,6 +456,90 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu resept tapılmadı.'**
   String get recipeNotFound;
+
+  /// Screen reader name of the X button on How to make.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirməni bağla'**
+  String get cookClose;
+
+  /// Screen reader text of the progress bar on How to make.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım {step} / {total}'**
+  String cookStepOf(int step, int total);
+
+  /// Small counter at the top right of How to make.
+  ///
+  /// In az, this message translates to:
+  /// **'{step} / {total}'**
+  String cookStepCount(int step, int total);
+
+  /// Label above the step title: the step number and a one-word name of the step.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım {step} · {tag}'**
+  String cookStepTag(int step, String tag);
+
+  /// Above the clock, before the step timer starts and while it is paused.
+  ///
+  /// In az, this message translates to:
+  /// **'Taymer'**
+  String get cookTimerReady;
+
+  /// Above the clock while the step timer runs.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişir'**
+  String get cookTimerRunning;
+
+  /// Above the clock when the step timer reaches zero.
+  ///
+  /// In az, this message translates to:
+  /// **'Vaxt bitdi'**
+  String get cookTimerDone;
+
+  /// Button that starts the step timer.
+  ///
+  /// In az, this message translates to:
+  /// **'Başla'**
+  String get cookTimerStart;
+
+  /// Button that pauses the step timer.
+  ///
+  /// In az, this message translates to:
+  /// **'Fasilə'**
+  String get cookTimerPause;
+
+  /// Button that continues a paused step timer.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam'**
+  String get cookTimerResume;
+
+  /// Button that restarts a finished step timer.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən'**
+  String get cookTimerRestart;
+
+  /// Screen reader name of the round back arrow on How to make.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlki addım'**
+  String get cookPrevious;
+
+  /// Main button on How to make.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti addım'**
+  String get cookNext;
+
+  /// Main button on the last step. Opens the nutrition diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırdır · gündəliyə yaz'**
+  String get cookDone;
 }
 
 class _AppLocalizationsDelegate

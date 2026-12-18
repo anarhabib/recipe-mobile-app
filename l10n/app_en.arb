@@ -59,5 +59,19 @@
   "recipeInBasket": "In your basket · View",
   "recipeLoading": "Loading the recipe",
   "recipeLoadError": "Couldn't load the recipe.",
-  "recipeNotFound": "This recipe wasn't found."
+  "recipeNotFound": "This recipe wasn't found.",
+  "cookClose": "Close cooking",
+  "cookStepOf": "Step {step} of {total}",
+  "cookStepCount": "{step} / {total}",
+  "cookStepTag": "Step {step} · {tag}",
+  "cookTimerReady": "Timer",
+  "cookTimerRunning": "Cooking",
+  "cookTimerDone": "Time's up",
+  "cookTimerStart": "Start",
+  "cookTimerPause": "Pause",
+  "cookTimerResume": "Resume",
+  "cookTimerRestart": "Again",
+  "cookPrevious": "Previous step",
+  "cookNext": "Next step",
+  "cookDone": "Done · log this meal"
 }

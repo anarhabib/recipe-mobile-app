@@ -261,4 +261,73 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get recipeNotFound => 'Bu resept tapılmadı.';
+
+  @override
+  String get cookClose => 'Bişirməni bağla';
+
+  @override
+  String cookStepOf(int step, int total) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Addım $stepString / $totalString';
+  }
+
+  @override
+  String cookStepCount(int step, int total) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$stepString / $totalString';
+  }
+
+  @override
+  String cookStepTag(int step, String tag) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+
+    return 'Addım $stepString · $tag';
+  }
+
+  @override
+  String get cookTimerReady => 'Taymer';
+
+  @override
+  String get cookTimerRunning => 'Bişir';
+
+  @override
+  String get cookTimerDone => 'Vaxt bitdi';
+
+  @override
+  String get cookTimerStart => 'Başla';
+
+  @override
+  String get cookTimerPause => 'Fasilə';
+
+  @override
+  String get cookTimerResume => 'Davam';
+
+  @override
+  String get cookTimerRestart => 'Yenidən';
+
+  @override
+  String get cookPrevious => 'Əvvəlki addım';
+
+  @override
+  String get cookNext => 'Növbəti addım';
+
+  @override
+  String get cookDone => 'Hazırdır · gündəliyə yaz';
 }

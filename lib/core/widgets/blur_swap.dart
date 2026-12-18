@@ -20,6 +20,7 @@ class BlurSwap extends StatelessWidget {
     this.blur = 4,
     this.duration = AppDurations.numberSwap,
     this.scaleCurve = AppCurves.smoothOut,
+    this.alignment = Alignment.center,
     super.key,
   });
 
@@ -38,12 +39,18 @@ class BlurSwap extends StatelessWidget {
   /// the fade or the blur, which break above 1.
   final Curve scaleCurve;
 
+  /// Where both children sit while they swap. Text blocks of different
+  /// heights need the top, or the new one would jump at the end.
+  final Alignment alignment;
+
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: ReducedMotion.duration(context, duration),
       // The old child jumps to the start values, where it is invisible.
       switchOutCurve: const Threshold(1),
+      layoutBuilder: (current, previous) =>
+          Stack(alignment: alignment, children: [...previous, ?current]),
       transitionBuilder: (child, animation) => _BlurIn(
         animation: animation,
         slideFrom: slideFrom,

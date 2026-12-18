@@ -69,6 +69,15 @@ abstract final class AppTypography {
     letterSpacing: -0.6,
   );
 
+  /// The step title on How to make.
+  static const stepTitle = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 32,
+    height: 1.05,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+  );
+
   static const cardTitle = TextStyle(
     fontFamily: displayFont,
     fontSize: 26,

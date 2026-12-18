@@ -28,8 +28,7 @@ class RecipeActions extends StatelessWidget {
   final int missingCount;
   final bool inBasket;
 
-  /// Null until How to make exists (task 2.12).
-  final VoidCallback? onHowToMake;
+  final VoidCallback onHowToMake;
 
   /// Gets the button's own context, so a dot can fly from it.
   final ValueChanged<BuildContext> onAddMissing;
@@ -87,7 +86,7 @@ class RecipeActions extends StatelessWidget {
 class _HowToMake extends StatelessWidget {
   const new({required this.onTap});
 
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

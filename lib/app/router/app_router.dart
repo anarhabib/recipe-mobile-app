@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mise/app/router/cook_page.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
@@ -32,6 +33,11 @@ GoRouter appRouter(Ref ref) {
         path: AppRoute.recipe.path,
         name: AppRoute.recipe.name,
         pageBuilder: recipePage,
+      ),
+      GoRoute(
+        path: AppRoute.cook.path,
+        name: AppRoute.cook.name,
+        pageBuilder: cookPage,
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

@@ -24,7 +24,7 @@ class IngredientTile extends StatelessWidget {
         borderRadius: AppRadii.tileSmall,
       ),
       child: SvgPicture.asset(
-        'assets/icons/ingredients/${icon.code}.svg',
+        icon.asset,
         width: RecipeDetailLayout.rowTileIcon,
         height: RecipeDetailLayout.rowTileIcon,
         excludeFromSemantics: true,
