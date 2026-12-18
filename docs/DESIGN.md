@@ -112,7 +112,7 @@ Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `Repaint
 
 ## 1c. Tab bar (glass, with Search as a separate button)
 
-**v3 update:** the pill is **dark glass** (`rgba(30,32,26,.58)`, blur 20, 1 px white line at 18%) with **white icons**. The active tab is a **white 52 px circle** with the icon in ink, which slides between tabs (animation 30); there is no dot. The separate Search circle is white (92%) with an ink icon. Sizes and the search morph stay the same.
+**v3.1 update (Anar's reference, 2026-12-18): no pill, five separate glass circles.** Four tab circles and the Search circle, each **62 px**, 8 px apart, in a 350 px row 28 px above the bottom. Each inactive circle is its own frosted glass (`rgba(46,44,36,.34)`, blur 18, saturate 170%, 1 px white line at 38%, soft shadow) with a **thin white line icon** (1.7 px stroke). The active tab is a **solid white circle** with the icon in ink; that white circle slides from tab to tab with a spring (animation 30, no squash). The Basket count badge sits on its circle's top-right. **Search morph:** the other three tab circles shrink to 0 and fade, and the Search circle stretches into a 276 px white field. Flutter: a `Row` of `GlassSurface` circles in a `Stack` with an `AnimatedPositioned` white circle behind the icons. Everything below that says "pill" or "capsule" is replaced by this.
 
 Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
 
