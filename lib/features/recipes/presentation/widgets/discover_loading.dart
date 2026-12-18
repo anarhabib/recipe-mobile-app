@@ -5,12 +5,12 @@ import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 
-/// Quiet shapes where the kitchens and tonight's card will be, while the
-/// recipes load.
+/// Quiet shapes where the category chips and the first card will be, while
+/// the recipes load.
 class DiscoverLoading extends StatelessWidget {
   const new({super.key});
 
-  static const _kitchenCount = 5;
+  static const _chipCount = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -23,21 +23,25 @@ class DiscoverLoading extends StatelessWidget {
         child: Padding(
           padding: const .fromLTRB(
             AppSpacing.screenSide,
-            DiscoverLayout.stateTop,
+            AppSpacing.gap18,
             AppSpacing.screenSide,
             0,
           ),
           child: Column(
-            spacing: DiscoverLayout.loadingGap,
+            spacing: AppSpacing.gap14,
             children: [
               Row(
-                mainAxisAlignment: .spaceBetween,
+                spacing: AppSpacing.gap8,
                 children: [
-                  for (var index = 0; index < _kitchenCount; index++)
-                    Container(
-                      width: DiscoverLayout.kitchenIcon,
-                      height: DiscoverLayout.kitchenIcon,
-                      decoration: BoxDecoration(color: shape, shape: .circle),
+                  for (var index = 0; index < _chipCount; index++)
+                    Expanded(
+                      child: Container(
+                        height: DiscoverLayout.chipHeight,
+                        decoration: BoxDecoration(
+                          color: shape,
+                          borderRadius: AppRadii.pill,
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -45,7 +49,7 @@ class DiscoverLoading extends StatelessWidget {
                 height: DiscoverLayout.cardHeight,
                 decoration: BoxDecoration(
                   color: shape,
-                  borderRadius: AppRadii.card,
+                  borderRadius: DiscoverLayout.cardRadius,
                 ),
               ),
             ],

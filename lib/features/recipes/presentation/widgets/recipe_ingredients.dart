@@ -59,6 +59,7 @@ class RecipeIngredients extends StatelessWidget {
                 line.ingredient.unit,
                 state.amountOf(line),
               ),
+              icon: line.ingredient.icon,
               color: Color(line.ingredient.color),
               have: state.has(line),
               amountRose: state.servingsRose,

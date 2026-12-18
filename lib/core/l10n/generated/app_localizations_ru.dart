@@ -67,18 +67,55 @@ class AppLocalizationsRu extends AppLocalizations {
   String get discoverGreeting => 'Привет!';
 
   @override
-  String get discoverQuestion => 'Что приготовим сегодня вечером?';
+  String get discoverHeadlineLight => 'На любой вкус';
 
   @override
-  String get discoverKitchens => 'Кухни';
+  String get discoverHeadlineBold => 'вкусные рецепты';
 
   @override
-  String discoverTonight(String kitchen) {
-    return 'На ужин: $kitchen кухня';
+  String get discoverCategories => 'Что хочется?';
+
+  @override
+  String get categoryBowl => 'Боулы';
+
+  @override
+  String get categoryFit => 'Фит';
+
+  @override
+  String get categoryBreakfast => 'Завтрак';
+
+  @override
+  String get categoryHearty => 'Сытное';
+
+  @override
+  String get categoryKitchens => 'Кухни';
+
+  @override
+  String get discoverWorldKitchens => 'Кухни мира';
+
+  @override
+  String discoverCardKitchen(String kitchen) {
+    return '$kitchen кухня';
   }
 
   @override
-  String get discoverNoRecipe => 'Рецептов этой кухни пока нет.';
+  String discoverCardMeta(int kcal, int minutes, int protein) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat proteinNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String proteinString = proteinNumberFormat.format(protein);
+
+    return '$kcalString ккал · $minutesString мин · $proteinString г белка';
+  }
+
+  @override
+  String get discoverNoRecipes => 'Здесь пока нет рецептов.';
 
   @override
   String get macroProtein => 'Белки';
@@ -94,28 +131,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return '$gramsString г';
   }
-
-  @override
-  String discoverRecipeMeta(int minutes, int kcal) {
-    final intl.NumberFormat minutesNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String minutesString = minutesNumberFormat.format(minutes);
-    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String kcalString = kcalNumberFormat.format(kcal);
-
-    return '$minutesString мин · $kcalString ккал';
-  }
-
-  @override
-  String get discoverSaveRecipe => 'Сохранить рецепт';
-
-  @override
-  String get discoverCookThis => 'Готовить';
-
-  @override
-  String get discoverAddToBasket => 'Добавить продукты в корзину';
 
   @override
   String get discoverLoading => 'Загружаем рецепты';

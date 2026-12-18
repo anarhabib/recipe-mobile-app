@@ -3,6 +3,7 @@ import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
 import 'package:mise/features/recipes/data/dtos/recipe_dto.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 
 import '../seed_fixture.dart';
 
@@ -15,6 +16,7 @@ void main() {
 
     expect(recipe.id, 'test-wrap');
     expect(recipe.kitchenId, 'az');
+    expect(recipe.categories, {RecipeCategory.breakfast});
     expect(recipe.difficulty, Difficulty.easy);
     expect(recipe.diets, {Diet.glutenFree});
     expect(recipe.plateColors, [0xFFF4EBD3]);
@@ -23,15 +25,17 @@ void main() {
     expect(recipe.steps.single.timer, const Duration(seconds: 90));
   });
 
-  test('an unknown difficulty or diet throws a FormatException', () {
+  test('an unknown difficulty, diet or category throws', () {
     final badDifficulty = RecipeDto.fromJson(recipeJson(difficulty: 'chef'));
     final badDiet = RecipeDto.fromJson(recipeJson(diet: 'keto'));
+    final badCategory = RecipeDto.fromJson(recipeJson(category: 'fit'));
 
     expect(
       () => badDifficulty.toEntity(ingredientsById),
       throwsFormatException,
     );
     expect(() => badDiet.toEntity(ingredientsById), throwsFormatException);
+    expect(() => badCategory.toEntity(ingredientsById), throwsFormatException);
   });
 
   test('an unknown ingredient id throws a FormatException', () {

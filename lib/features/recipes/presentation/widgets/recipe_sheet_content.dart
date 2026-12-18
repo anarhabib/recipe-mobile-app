@@ -89,6 +89,8 @@ class _Scrolling extends StatelessWidget {
     const side = RecipeDetailLayout.sheetSide;
 
     return SingleChildScrollView(
+      // Scrolls together with the sheet: see RecipePullSheet.
+      primary: true,
       padding: const .fromLTRB(side, 0, side, RecipeDetailLayout.scrollEnd),
       child: Column(
         crossAxisAlignment: .stretch,

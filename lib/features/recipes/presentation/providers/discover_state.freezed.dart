@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DiscoverState {
 
- List<Kitchen> get kitchens; List<Recipe> get recipes; String get selectedKitchenId;
+ List<Kitchen> get kitchens; List<Recipe> get recipes; String get selectedKitchenId; MealCategory get category;
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $DiscoverStateCopyWith<DiscoverState> get copyWith => _$DiscoverStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as DiscoverState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _this.kitchens)&&const DeepCollectionEquality().equals(other.recipes, _this.recipes)&&(identical(other.selectedKitchenId, _this.selectedKitchenId) || other.selectedKitchenId == _this.selectedKitchenId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _this.kitchens)&&const DeepCollectionEquality().equals(other.recipes, _this.recipes)&&(identical(other.selectedKitchenId, _this.selectedKitchenId) || other.selectedKitchenId == _this.selectedKitchenId)&&(identical(other.category, _this.category) || other.category == _this.category));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DiscoverState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.kitchens),const DeepCollectionEquality().hash(_this.recipes),_this.selectedKitchenId);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.kitchens),const DeepCollectionEquality().hash(_this.recipes),_this.selectedKitchenId,_this.category);
 }
 
 @override
 String toString() {
   final _this = this as DiscoverState;
-  return 'DiscoverState(kitchens: ${_this.kitchens}, recipes: ${_this.recipes}, selectedKitchenId: ${_this.selectedKitchenId})';
+  return 'DiscoverState(kitchens: ${_this.kitchens}, recipes: ${_this.recipes}, selectedKitchenId: ${_this.selectedKitchenId}, category: ${_this.category})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $DiscoverStateCopyWith<$Res>  {
   factory $DiscoverStateCopyWith(DiscoverState value, $Res Function(DiscoverState) _then) = _$DiscoverStateCopyWithImpl;
 @useResult
 $Res call({
- List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category
 });
 
 
@@ -68,12 +68,13 @@ class _$DiscoverStateCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,}) {
   return _then(DiscoverState(
 kitchens: null == kitchens ? _self.kitchens : kitchens // ignore: cast_nullable_to_non_nullable
 as List<Kitchen>,recipes: null == recipes ? _self.recipes : recipes // ignore: cast_nullable_to_non_nullable
 as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as MealCategory,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiscoverState() when $default != null:
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category)  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverState():
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category)?  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverState() when $default != null:
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category);case _:
   return null;
 
 }
@@ -214,7 +215,7 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
 
 
 class _DiscoverState extends DiscoverState {
-  const _DiscoverState({required  List<Kitchen> kitchens, required  List<Recipe> recipes, required this.selectedKitchenId}): _kitchens = kitchens,_recipes = recipes,super._();
+  const _DiscoverState({required  List<Kitchen> kitchens, required  List<Recipe> recipes, required this.selectedKitchenId, this.category = MealCategory.bowl}): _kitchens = kitchens,_recipes = recipes,super._();
   
 
  final  List<Kitchen> _kitchens;
@@ -232,6 +233,7 @@ class _DiscoverState extends DiscoverState {
 }
 
 @override final  String selectedKitchenId;
+@override@JsonKey() final  MealCategory category;
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +245,18 @@ _$DiscoverStateCopyWith<_DiscoverState> get copyWith => __$DiscoverStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _kitchens)&&const DeepCollectionEquality().equals(other.recipes, _recipes)&&(identical(other.selectedKitchenId, selectedKitchenId) || other.selectedKitchenId == selectedKitchenId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _kitchens)&&const DeepCollectionEquality().equals(other.recipes, _recipes)&&(identical(other.selectedKitchenId, selectedKitchenId) || other.selectedKitchenId == selectedKitchenId)&&(identical(other.category, category) || other.category == category));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_kitchens),const DeepCollectionEquality().hash(_recipes),selectedKitchenId);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_kitchens),const DeepCollectionEquality().hash(_recipes),selectedKitchenId,category);
 }
 
 @override
 String toString() {
-    return 'DiscoverState(kitchens: $kitchens, recipes: $recipes, selectedKitchenId: $selectedKitchenId)';
+    return 'DiscoverState(kitchens: $kitchens, recipes: $recipes, selectedKitchenId: $selectedKitchenId, category: $category)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$DiscoverStateCopyWith<$Res> implements $DiscoverStateCopy
   factory _$DiscoverStateCopyWith(_DiscoverState value, $Res Function(_DiscoverState) _then) = __$DiscoverStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category
 });
 
 
@@ -282,12 +284,13 @@ class __$DiscoverStateCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,}) {
   return _then(_DiscoverState(
 kitchens: null == kitchens ? _self._kitchens : kitchens // ignore: cast_nullable_to_non_nullable
 as List<Kitchen>,recipes: null == recipes ? _self._recipes : recipes // ignore: cast_nullable_to_non_nullable
 as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as MealCategory,
   ));
 }
 

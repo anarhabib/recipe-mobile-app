@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/widgets/recipe_photo.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/cook_this_button.dart';
+import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import '../../../../app/open_app.dart';
 import 'recipe_detail_test_helpers.dart';
@@ -75,13 +75,13 @@ void main() {
       expect(find.byType(RecipeDetailScreen), findsNothing);
     });
 
-    testWidgets('Cook this on Discover opens the recipe, and Back returns', (
+    testWidgets('a card on Discover opens the recipe, and Back returns', (
       tester,
     ) async {
       setScreen(tester, const Size(390, 844));
       await openApp(tester, route: AppRoute.discover);
 
-      await tester.tap(find.byType(CookThisButton));
+      await tester.tap(find.byType(RecipePhotoCard).first);
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
@@ -106,9 +106,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      final card = tester.getRect(find.byType(RecipePhoto).last);
-      await tester.tap(find.byType(CookThisButton));
-      // Cook this decodes the bigger photo before it opens the recipe. The
+      final card = tester.getRect(find.byType(RecipePhotoCard).first);
+      await tester.tap(find.byType(RecipePhotoCard).first);
+      // The card decodes the bigger photo before it opens the recipe. The
       // file is read in real time, which the test's fake clock doesn't pass.
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -118,28 +118,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       // Mid-flight both Heroes hold empty placeholders, and the photo is
-      // drawn on its own above the two screens, opening from a circle.
+      // drawn on its own above the two screens, with the card's corners.
       final heroes = find.byWidgetPredicate(
-        (widget) => widget is Hero && widget.tag == 'photo-shah-plov',
+        (widget) => widget is Hero && widget.tag == 'photo-salmon-poke-bowl',
       );
       expect(heroes, findsNWidgets(2));
       expect(
         find.descendant(of: heroes, matching: find.byType(Image)),
         findsNothing,
       );
-      // The only plov photo left is the one in flight. Early on, its clip
-      // is still close to the card's circle.
+      // The photo in flight is drawn last. It starts with the card's
+      // corners, which open into square ones.
       final flying = find.byWidgetPredicate(
         (widget) =>
             widget is Image &&
             widget.image is AssetImage &&
-            (widget.image as AssetImage).assetName.contains('shah-plov'),
+            (widget.image as AssetImage).assetName.contains('salmon-poke-bowl'),
       );
       final clip = tester.widget<ClipRRect>(
         find.ancestor(of: flying, matching: find.byType(ClipRRect)).first,
       );
       final radius = (clip.borderRadius as BorderRadius).topLeft.x;
-      expect(radius, greaterThan(card.width / 4));
+      expect(radius, greaterThan(0));
+      expect(radius, lessThan(DiscoverLayout.cardRadius.topLeft.x));
       expect(tester.takeException(), isNull);
 
       await tester.pump(const Duration(seconds: 2));

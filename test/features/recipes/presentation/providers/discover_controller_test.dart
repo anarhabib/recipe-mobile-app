@@ -4,6 +4,7 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
@@ -29,6 +30,7 @@ class _StubRepository implements RecipeRepository {
   Future<Result<List<Recipe>>> recipes() async {
     return Ok([
       testRecipe(id: 'plov'),
+      testRecipe(id: 'poke', kitchenId: 'jp', categories: {.bowl}),
       testRecipe(id: 'gnocchi', kitchenId: 'it'),
     ]);
   }
@@ -51,29 +53,67 @@ ProviderContainer _containerWith(RecipeRepository repository) {
 
 void main() {
   group('DiscoverController', () {
-    test('starts on the first kitchen and its first recipe', () async {
+    test('starts on bowls, with the first kitchen picked', () async {
       final container = _containerWith(
         _StubRepository(kitchenList: [testKitchen('az'), testKitchen('it')]),
       );
 
       final state = await container.read(discoverControllerProvider.future);
 
+      expect(state.category, MealCategory.bowl);
       expect(state.selectedKitchenId, 'az');
-      expect(state.selectedIndex, 0);
-      expect(state.tonight?.id, 'plov');
+      expect(state.shown.map((recipe) => recipe.id), ['poke']);
     });
 
-    test('selectKitchen shows that kitchen and its recipe', () async {
+    test("selectCategory shows that category's recipes", () async {
       final container = _containerWith(
         _StubRepository(kitchenList: [testKitchen('az'), testKitchen('it')]),
       );
       await container.read(discoverControllerProvider.future);
 
-      container.read(discoverControllerProvider.notifier).selectKitchen('it');
+      container
+          .read(discoverControllerProvider.notifier)
+          .selectCategory(MealCategory.hearty);
       final state = container.read(discoverControllerProvider).value;
 
-      expect(state?.selectedIndex, 1);
-      expect(state?.tonight?.id, 'gnocchi');
+      expect(state?.category, MealCategory.hearty);
+      expect(state?.shown.map((recipe) => recipe.id), ['plov', 'gnocchi']);
+    });
+
+    test('selectKitchen shows that kitchen under kitchens', () async {
+      final container = _containerWith(
+        _StubRepository(kitchenList: [testKitchen('az'), testKitchen('it')]),
+      );
+      await container.read(discoverControllerProvider.future);
+      container.read(discoverControllerProvider.notifier)
+        ..selectCategory(MealCategory.kitchens)
+        ..selectKitchen('it');
+
+      final state = container.read(discoverControllerProvider).value;
+
+      expect(state?.selectedKitchenId, 'it');
+      expect(state?.shown.map((recipe) => recipe.id), ['gnocchi']);
+    });
+
+    test('each chip has a cover photo, and kitchens a collage', () async {
+      final container = _containerWith(
+        _StubRepository(
+          kitchenList: [
+            testKitchen('az'),
+            testKitchen('jp'),
+            testKitchen('mx'),
+          ],
+        ),
+      );
+
+      final state = await container.read(discoverControllerProvider.future);
+
+      expect(state.coverOf(MealCategory.bowl)?.id, 'poke');
+      expect(state.coverOf(MealCategory.fit), isNull);
+      expect(state.coverOf(MealCategory.kitchens), isNull);
+      // The Mexican kitchen has no recipe, so it is skipped.
+      expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
+      expect(state.kitchenOf(state.shown.first)?.id, 'jp');
     });
 
     test('a failed load becomes an error state with the failure', () async {

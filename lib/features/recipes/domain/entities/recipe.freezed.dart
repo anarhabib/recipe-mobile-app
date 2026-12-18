@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Recipe {
 
- String get id; String get kitchenId; LocalizedText get title; int get timeMinutes; Difficulty get difficulty;/// How many people the ingredient amounts feed.
+ String get id; String get kitchenId;/// The kinds of dish it is, such as a bowl. Fit is not stored here.
+ Set<RecipeCategory> get categories; LocalizedText get title; int get timeMinutes; Difficulty get difficulty;/// How many people the ingredient amounts feed.
  int get servings; Set<Diet> get diets;/// The colors of the drawn plate, as ARGB (`0xFFRRGGBB`).
  List<int> get plateColors; List<RecipeIngredient> get ingredients;/// In cooking order.
  List<RecipeStep> get steps; String? get image;
@@ -30,20 +31,20 @@ $RecipeCopyWith<Recipe> get copyWith => _$RecipeCopyWithImpl<Recipe>(this as Rec
 @override
 bool operator ==(Object other) {
   final _this = this as Recipe;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recipe&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kitchenId, _this.kitchenId) || other.kitchenId == _this.kitchenId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.timeMinutes, _this.timeMinutes) || other.timeMinutes == _this.timeMinutes)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.diets, _this.diets)&&const DeepCollectionEquality().equals(other.plateColors, _this.plateColors)&&const DeepCollectionEquality().equals(other.ingredients, _this.ingredients)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.image, _this.image) || other.image == _this.image));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recipe&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kitchenId, _this.kitchenId) || other.kitchenId == _this.kitchenId)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.timeMinutes, _this.timeMinutes) || other.timeMinutes == _this.timeMinutes)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.diets, _this.diets)&&const DeepCollectionEquality().equals(other.plateColors, _this.plateColors)&&const DeepCollectionEquality().equals(other.ingredients, _this.ingredients)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.image, _this.image) || other.image == _this.image));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Recipe;
-  return Object.hash(runtimeType,_this.id,_this.kitchenId,_this.title,_this.timeMinutes,_this.difficulty,_this.servings,const DeepCollectionEquality().hash(_this.diets),const DeepCollectionEquality().hash(_this.plateColors),const DeepCollectionEquality().hash(_this.ingredients),const DeepCollectionEquality().hash(_this.steps),_this.image);
+  return Object.hash(runtimeType,_this.id,_this.kitchenId,const DeepCollectionEquality().hash(_this.categories),_this.title,_this.timeMinutes,_this.difficulty,_this.servings,const DeepCollectionEquality().hash(_this.diets),const DeepCollectionEquality().hash(_this.plateColors),const DeepCollectionEquality().hash(_this.ingredients),const DeepCollectionEquality().hash(_this.steps),_this.image);
 }
 
 @override
 String toString() {
   final _this = this as Recipe;
-  return 'Recipe(id: ${_this.id}, kitchenId: ${_this.kitchenId}, title: ${_this.title}, timeMinutes: ${_this.timeMinutes}, difficulty: ${_this.difficulty}, servings: ${_this.servings}, diets: ${_this.diets}, plateColors: ${_this.plateColors}, ingredients: ${_this.ingredients}, steps: ${_this.steps}, image: ${_this.image})';
+  return 'Recipe(id: ${_this.id}, kitchenId: ${_this.kitchenId}, categories: ${_this.categories}, title: ${_this.title}, timeMinutes: ${_this.timeMinutes}, difficulty: ${_this.difficulty}, servings: ${_this.servings}, diets: ${_this.diets}, plateColors: ${_this.plateColors}, ingredients: ${_this.ingredients}, steps: ${_this.steps}, image: ${_this.image})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $RecipeCopyWith<$Res>  {
   factory $RecipeCopyWith(Recipe value, $Res Function(Recipe) _then) = _$RecipeCopyWithImpl;
 @useResult
 $Res call({
- String id, String kitchenId, LocalizedText title, int timeMinutes, Difficulty difficulty, int servings, Set<Diet> diets, List<int> plateColors, List<RecipeIngredient> ingredients, List<RecipeStep> steps, String? image
+ String id, String kitchenId, Set<RecipeCategory> categories, LocalizedText title, int timeMinutes, Difficulty difficulty, int servings, Set<Diet> diets, List<int> plateColors, List<RecipeIngredient> ingredients, List<RecipeStep> steps, String? image
 });
 
 
@@ -71,11 +72,12 @@ class _$RecipeCopyWithImpl<$Res>
 
 /// Create a copy of Recipe
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kitchenId = null,Object? title = null,Object? timeMinutes = null,Object? difficulty = null,Object? servings = null,Object? diets = null,Object? plateColors = null,Object? ingredients = null,Object? steps = null,Object? image = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kitchenId = null,Object? categories = null,Object? title = null,Object? timeMinutes = null,Object? difficulty = null,Object? servings = null,Object? diets = null,Object? plateColors = null,Object? ingredients = null,Object? steps = null,Object? image = freezed,}) {
   return _then(Recipe(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kitchenId: null == kitchenId ? _self.kitchenId : kitchenId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as Set<RecipeCategory>,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as LocalizedText,timeMinutes: null == timeMinutes ? _self.timeMinutes : timeMinutes // ignore: cast_nullable_to_non_nullable
 as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
 as Difficulty,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
@@ -178,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kitchenId,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String kitchenId,  Set<RecipeCategory> categories,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Recipe() when $default != null:
-return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
+return $default(_that.id,_that.kitchenId,_that.categories,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
   return orElse();
 
 }
@@ -199,10 +201,10 @@ return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.dif
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kitchenId,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String kitchenId,  Set<RecipeCategory> categories,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)  $default,) {final _that = this;
 switch (_that) {
 case _Recipe():
-return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
+return $default(_that.id,_that.kitchenId,_that.categories,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -219,10 +221,10 @@ return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.dif
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kitchenId,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String kitchenId,  Set<RecipeCategory> categories,  LocalizedText title,  int timeMinutes,  Difficulty difficulty,  int servings,  Set<Diet> diets,  List<int> plateColors,  List<RecipeIngredient> ingredients,  List<RecipeStep> steps,  String? image)?  $default,) {final _that = this;
 switch (_that) {
 case _Recipe() when $default != null:
-return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
+return $default(_that.id,_that.kitchenId,_that.categories,_that.title,_that.timeMinutes,_that.difficulty,_that.servings,_that.diets,_that.plateColors,_that.ingredients,_that.steps,_that.image);case _:
   return null;
 
 }
@@ -234,11 +236,20 @@ return $default(_that.id,_that.kitchenId,_that.title,_that.timeMinutes,_that.dif
 
 
 class _Recipe implements Recipe {
-  const _Recipe({required this.id, required this.kitchenId, required this.title, required this.timeMinutes, required this.difficulty, required this.servings, required  Set<Diet> diets, required  List<int> plateColors, required  List<RecipeIngredient> ingredients, required  List<RecipeStep> steps, this.image}): _diets = diets,_plateColors = plateColors,_ingredients = ingredients,_steps = steps;
+  const _Recipe({required this.id, required this.kitchenId, required  Set<RecipeCategory> categories, required this.title, required this.timeMinutes, required this.difficulty, required this.servings, required  Set<Diet> diets, required  List<int> plateColors, required  List<RecipeIngredient> ingredients, required  List<RecipeStep> steps, this.image}): _categories = categories,_diets = diets,_plateColors = plateColors,_ingredients = ingredients,_steps = steps;
   
 
 @override final  String id;
 @override final  String kitchenId;
+/// The kinds of dish it is, such as a bowl. Fit is not stored here.
+ final  Set<RecipeCategory> _categories;
+/// The kinds of dish it is, such as a bowl. Fit is not stored here.
+@override Set<RecipeCategory> get categories {
+  if (_categories is EqualUnmodifiableSetView) return _categories;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_categories);
+}
+
 @override final  LocalizedText title;
 @override final  int timeMinutes;
 @override final  Difficulty difficulty;
@@ -288,18 +299,18 @@ _$RecipeCopyWith<_Recipe> get copyWith => __$RecipeCopyWithImpl<_Recipe>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.kitchenId, kitchenId) || other.kitchenId == kitchenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.timeMinutes, timeMinutes) || other.timeMinutes == timeMinutes)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.diets, _diets)&&const DeepCollectionEquality().equals(other.plateColors, _plateColors)&&const DeepCollectionEquality().equals(other.ingredients, _ingredients)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.image, image) || other.image == image));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recipe&&(identical(other.id, id) || other.id == id)&&(identical(other.kitchenId, kitchenId) || other.kitchenId == kitchenId)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.title, title) || other.title == title)&&(identical(other.timeMinutes, timeMinutes) || other.timeMinutes == timeMinutes)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.diets, _diets)&&const DeepCollectionEquality().equals(other.plateColors, _plateColors)&&const DeepCollectionEquality().equals(other.ingredients, _ingredients)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.image, image) || other.image == image));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,kitchenId,title,timeMinutes,difficulty,servings,const DeepCollectionEquality().hash(_diets),const DeepCollectionEquality().hash(_plateColors),const DeepCollectionEquality().hash(_ingredients),const DeepCollectionEquality().hash(_steps),image);
+    return Object.hash(runtimeType,id,kitchenId,const DeepCollectionEquality().hash(_categories),title,timeMinutes,difficulty,servings,const DeepCollectionEquality().hash(_diets),const DeepCollectionEquality().hash(_plateColors),const DeepCollectionEquality().hash(_ingredients),const DeepCollectionEquality().hash(_steps),image);
 }
 
 @override
 String toString() {
-    return 'Recipe(id: $id, kitchenId: $kitchenId, title: $title, timeMinutes: $timeMinutes, difficulty: $difficulty, servings: $servings, diets: $diets, plateColors: $plateColors, ingredients: $ingredients, steps: $steps, image: $image)';
+    return 'Recipe(id: $id, kitchenId: $kitchenId, categories: $categories, title: $title, timeMinutes: $timeMinutes, difficulty: $difficulty, servings: $servings, diets: $diets, plateColors: $plateColors, ingredients: $ingredients, steps: $steps, image: $image)';
 }
 
 
@@ -310,7 +321,7 @@ abstract mixin class _$RecipeCopyWith<$Res> implements $RecipeCopyWith<$Res> {
   factory _$RecipeCopyWith(_Recipe value, $Res Function(_Recipe) _then) = __$RecipeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String kitchenId, LocalizedText title, int timeMinutes, Difficulty difficulty, int servings, Set<Diet> diets, List<int> plateColors, List<RecipeIngredient> ingredients, List<RecipeStep> steps, String? image
+ String id, String kitchenId, Set<RecipeCategory> categories, LocalizedText title, int timeMinutes, Difficulty difficulty, int servings, Set<Diet> diets, List<int> plateColors, List<RecipeIngredient> ingredients, List<RecipeStep> steps, String? image
 });
 
 
@@ -327,11 +338,12 @@ class __$RecipeCopyWithImpl<$Res>
 
 /// Create a copy of Recipe
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kitchenId = null,Object? title = null,Object? timeMinutes = null,Object? difficulty = null,Object? servings = null,Object? diets = null,Object? plateColors = null,Object? ingredients = null,Object? steps = null,Object? image = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kitchenId = null,Object? categories = null,Object? title = null,Object? timeMinutes = null,Object? difficulty = null,Object? servings = null,Object? diets = null,Object? plateColors = null,Object? ingredients = null,Object? steps = null,Object? image = freezed,}) {
   return _then(_Recipe(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kitchenId: null == kitchenId ? _self.kitchenId : kitchenId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as Set<RecipeCategory>,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as LocalizedText,timeMinutes: null == timeMinutes ? _self.timeMinutes : timeMinutes // ignore: cast_nullable_to_non_nullable
 as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
 as Difficulty,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable

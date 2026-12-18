@@ -17,6 +17,7 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.d
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_loading.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_pull_sheet.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_content.dart';
@@ -104,7 +105,10 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         backgroundColor: AppMesh.base,
         body: LayoutBuilder(
           builder: (context, constraints) => _Frame(
-            frame: RecipeDetailLayout.frameFor(constraints.biggest),
+            frame: RecipeDetailLayout.frameFor(
+              constraints.biggest,
+              safeTop: MediaQuery.paddingOf(context).top,
+            ),
             photo: recipe == null
                 ? null
                 : RecipeHeaderPhoto(recipe: recipe, languageCode: languageCode),
@@ -149,7 +153,7 @@ class _Frame extends StatelessWidget {
             height: frame.photoHeight,
             child: photo,
           ),
-        Positioned.fill(top: frame.sheetTop, child: sheet),
+        RecipePullSheet(frame: frame, child: sheet),
         Positioned(
           left:
               AppSpacing.screenSide -

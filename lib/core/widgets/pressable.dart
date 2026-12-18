@@ -16,6 +16,7 @@ class Pressable extends StatefulWidget {
     this.duration = AppDurations.press,
     this.semanticLabel,
     this.toggled,
+    this.onPressedChanged,
     super.key,
   });
 
@@ -35,6 +36,10 @@ class Pressable extends StatefulWidget {
   /// readers say which. Null for a normal button.
   final bool? toggled;
 
+  /// Told when a press starts and ends, for a [child] that moves with it.
+  /// A finger that starts to scroll is not a press.
+  final ValueChanged<bool>? onPressedChanged;
+
   @override
   State<Pressable> createState() => _PressableState();
 }
@@ -46,6 +51,7 @@ class _PressableState extends State<Pressable> {
     if (_isPressed == isPressed) return;
 
     setState(() => _isPressed = isPressed);
+    widget.onPressedChanged?.call(isPressed);
   }
 
   @override

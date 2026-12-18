@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
 
@@ -13,6 +14,9 @@ abstract class Recipe with _$Recipe {
   const factory({
     required String id,
     required String kitchenId,
+
+    /// The kinds of dish it is, such as a bowl. Fit is not stored here.
+    required Set<RecipeCategory> categories,
     required LocalizedText title,
     required int timeMinutes,
     required Difficulty difficulty,

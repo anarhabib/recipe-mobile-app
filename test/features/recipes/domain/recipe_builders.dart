@@ -1,10 +1,12 @@
 import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// A three-language text for tests.
@@ -32,18 +34,21 @@ Ingredient testIngredient({
       fiber: 10,
     ),
     color: 0xFFF4EBD3,
+    icon: IngredientIcon.rice,
   );
 }
 
 Recipe testRecipe({
   String id = 'test-recipe',
   String kitchenId = 'az',
+  Set<RecipeCategory> categories = const {RecipeCategory.hearty},
   int servings = 1,
   List<RecipeIngredient> ingredients = const [],
 }) {
   return Recipe(
     id: id,
     kitchenId: kitchenId,
+    categories: categories,
     title: testText(id),
     timeMinutes: 30,
     difficulty: Difficulty.easy,

@@ -11,15 +11,18 @@ import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/draw_check.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:mise/features/recipes/presentation/widgets/ingredient_tile.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
-/// One ingredient: its color, name, amount and a tick. Tapping the row
+/// One ingredient: its icon, name, amount and a tick. Tapping the row
 /// marks it as at home: it turns light olive, the name is struck through
 /// and the tick draws itself (animation 15).
 class IngredientRow extends StatelessWidget {
   const new({
     required this.name,
     required this.amount,
+    required this.icon,
     required this.color,
     required this.have,
     required this.amountRose,
@@ -31,6 +34,9 @@ class IngredientRow extends StatelessWidget {
 
   /// With its unit, such as `400 q`.
   final String amount;
+  final IngredientIcon icon;
+
+  /// The tint behind the icon.
   final Color color;
   final bool have;
 
@@ -67,6 +73,7 @@ class IngredientRow extends StatelessWidget {
           child: _RowContent(
             name: name,
             amount: amount,
+            icon: icon,
             color: color,
             have: have,
             amountRose: amountRose,
@@ -77,11 +84,12 @@ class IngredientRow extends StatelessWidget {
   }
 }
 
-/// The color tile, name, amount and tick inside a row.
+/// The icon, name, amount and tick inside a row.
 class _RowContent extends StatelessWidget {
   const new({
     required this.name,
     required this.amount,
+    required this.icon,
     required this.color,
     required this.have,
     required this.amountRose,
@@ -89,6 +97,7 @@ class _RowContent extends StatelessWidget {
 
   final String name;
   final String amount;
+  final IngredientIcon icon;
   final Color color;
   final bool have;
   final bool amountRose;
@@ -108,13 +117,7 @@ class _RowContent extends StatelessWidget {
       child: Row(
         spacing: AppSpacing.gap12,
         children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: AppRadii.tileSmall,
-            ),
-            child: const SizedBox.square(dimension: RecipeDetailLayout.rowTile),
-          ),
+          IngredientTile(icon: icon, color: color),
           Expanded(
             child: Text(
               name,

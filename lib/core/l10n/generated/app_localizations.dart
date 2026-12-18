@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// **'Mise'**
   String get appTitle;
 
-  /// Bottom nav tab and the title of the Discover tab (recipes by kitchen).
+  /// Bottom nav tab and the title of the Discover tab (recipes by meal category).
   ///
   /// In az, this message translates to:
   /// **'Kəşf'**
@@ -205,29 +205,77 @@ abstract class AppLocalizations {
   /// **'Salam!'**
   String get discoverGreeting;
 
-  /// Line under the Discover greeting.
+  /// Discover headline, line 1 of 2, in a light weight. Keep it short.
   ///
   /// In az, this message translates to:
-  /// **'Bu axşam nə bişirək?'**
-  String get discoverQuestion;
+  /// **'Hər istəyə'**
+  String get discoverHeadlineLight;
 
-  /// Section title above the kitchen selector on Discover.
+  /// Discover headline, line 2 of 2, in bold. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'dadlı reseptlər'**
+  String get discoverHeadlineBold;
+
+  /// Screen reader name of the meal category row.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə istəyirsən?'**
+  String get discoverCategories;
+
+  /// Meal category: bowls.
+  ///
+  /// In az, this message translates to:
+  /// **'Kasalar'**
+  String get categoryBowl;
+
+  /// Meal category: at most 500 kcal and at least 15 g of protein per serving.
+  ///
+  /// In az, this message translates to:
+  /// **'Fit'**
+  String get categoryFit;
+
+  /// Meal category: breakfast.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhər'**
+  String get categoryBreakfast;
+
+  /// Meal category: filling dishes.
+  ///
+  /// In az, this message translates to:
+  /// **'Doyumlu'**
+  String get categoryHearty;
+
+  /// Last choice in the category row. Opens the row of world kitchens.
   ///
   /// In az, this message translates to:
   /// **'Mətbəxlər'**
-  String get discoverKitchens;
+  String get categoryKitchens;
 
-  /// Section title above tonight's recipe card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.
+  /// Screen reader name of the world kitchen row.
   ///
   /// In az, this message translates to:
-  /// **'Bu axşam: {kitchen} mətbəxi'**
-  String discoverTonight(String kitchen);
+  /// **'Dünya mətbəxləri'**
+  String get discoverWorldKitchens;
 
-  /// Shown instead of the recipe card when a kitchen has no recipes.
+  /// Line under the dish name on a photo card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.
   ///
   /// In az, this message translates to:
-  /// **'Bu mətbəxdən hələ resept yoxdur.'**
-  String get discoverNoRecipe;
+  /// **'{kitchen} mətbəxi'**
+  String discoverCardKitchen(String kitchen);
+
+  /// Calories, cooking time and protein per serving on a photo card.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal · {minutes} dəq · {protein} q zülal'**
+  String discoverCardMeta(int kcal, int minutes, int protein);
+
+  /// Shown instead of the cards when a category or kitchen has no recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Burada hələ resept yoxdur.'**
+  String get discoverNoRecipes;
 
   /// Nutrient name next to an amount in grams.
   ///
@@ -246,30 +294,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{grams} q'**
   String gramsShort(int grams);
-
-  /// Cooking time and calories per serving on the recipe card.
-  ///
-  /// In az, this message translates to:
-  /// **'{minutes} dəq · {kcal} kkal'**
-  String discoverRecipeMeta(int minutes, int kcal);
-
-  /// Screen reader name of the heart button on the recipe card.
-  ///
-  /// In az, this message translates to:
-  /// **'Resepti saxla'**
-  String get discoverSaveRecipe;
-
-  /// Dark button under the recipe card. Opens the recipe.
-  ///
-  /// In az, this message translates to:
-  /// **'Bunu bişir'**
-  String get discoverCookThis;
-
-  /// Screen reader name of the + button next to Cook this.
-  ///
-  /// In az, this message translates to:
-  /// **'İnqrediyentləri səbətə əlavə et'**
-  String get discoverAddToBasket;
 
   /// Screen reader text while Discover loads.
   ///

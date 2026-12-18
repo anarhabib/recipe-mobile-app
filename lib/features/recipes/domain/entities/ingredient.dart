@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/l10n/localized_text.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 
@@ -20,7 +21,8 @@ abstract class Ingredient with _$Ingredient {
     /// Energy and nutrients in 100 g.
     required Nutrition nutritionPer100g,
 
-    /// The dot drawn next to the ingredient, as ARGB (`0xFFRRGGBB`).
+    /// The tint behind the ingredient's icon, as ARGB (`0xFFRRGGBB`).
     required int color,
+    required IngredientIcon icon,
   }) = _Ingredient;
 }

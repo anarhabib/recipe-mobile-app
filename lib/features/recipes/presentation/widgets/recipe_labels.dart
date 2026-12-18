@@ -1,6 +1,7 @@
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 
 /// Turns recipe codes into words in the app's language.
 ///
@@ -27,6 +28,16 @@ abstract final class RecipeLabels {
       Difficulty.easy => texts.difficultyEasy,
       Difficulty.medium => texts.difficultyMedium,
       Difficulty.hard => texts.difficultyHard,
+    };
+  }
+
+  static String mealCategory(AppLocalizations texts, MealCategory category) {
+    return switch (category) {
+      MealCategory.bowl => texts.categoryBowl,
+      MealCategory.fit => texts.categoryFit,
+      MealCategory.breakfast => texts.categoryBreakfast,
+      MealCategory.hearty => texts.categoryHearty,
+      MealCategory.kitchens => texts.categoryKitchens,
     };
   }
 }

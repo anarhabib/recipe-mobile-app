@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 
@@ -14,6 +15,7 @@ void main() {
     expect(ingredient.unit, IngredientUnit.sheet);
     expect(ingredient.gramsPerUnit, 50);
     expect(ingredient.color, 0xFFE8C89A);
+    expect(ingredient.icon, IngredientIcon.bread);
     expect(
       ingredient.nutritionPer100g,
       const Nutrition(
@@ -28,6 +30,12 @@ void main() {
 
   test('an unknown unit throws a FormatException', () {
     final dto = IngredientDto.fromJson(ingredientJson(unit: 'cup'));
+
+    expect(dto.toEntity, throwsFormatException);
+  });
+
+  test('an unknown icon throws a FormatException', () {
+    final dto = IngredientDto.fromJson({...ingredientJson(), 'icon': 'pizza'});
 
     expect(dto.toEntity, throwsFormatException);
   });
