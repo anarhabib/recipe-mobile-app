@@ -1,28 +1,58 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_body.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_error.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_header.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_loading.dart';
 
-/// The Diary tab: meals and nutrition rings. Task 2.13 builds it.
-///
-/// A placeholder with only the title until its screen task.
-class DiaryScreen extends StatelessWidget {
+/// The Diary tab: this week's days, nutrition rings and meals.
+/// Design: `design/screens/Nutrition.dc.html`.
+class DiaryScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final title = AppLocalizations.of(context).navDiary;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final diary = ref.watch(diaryControllerProvider);
+    final controller = ref.read(diaryControllerProvider.notifier);
+    final languageCode = ref.watch(appLocaleProvider).languageCode;
+    final today = ref.watch(todayProvider);
+
+    // The tab runs under the floating nav, and the bottom padding already
+    // includes it, so the last meal can scroll above the nav.
+    final bottom = MediaQuery.paddingOf(context).bottom + AppSpacing.gap16;
 
     return SafeArea(
-      child: Padding(
-        padding: const .fromLTRB(
-          AppSpacing.screenSide,
-          AppSpacing.screenTop,
-          AppSpacing.screenSide,
-          0,
-        ),
-        child: Align(
-          alignment: .topLeft,
-          child: Text(title, style: Theme.of(context).textTheme.headlineMedium),
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: .only(top: AppSpacing.screenTop, bottom: bottom),
+        child: Column(
+          crossAxisAlignment: .stretch,
+          spacing: AppSpacing.gap18,
+          children: [
+            DiaryHeader(
+              date: diary.value?.selectedDay ?? today,
+              languageCode: languageCode,
+              // Dishes are picked on Discover.
+              onAdd: () => context.goNamed(AppRoute.discover.name),
+            ),
+            diary.when(
+              data: (state) => DiaryBody(
+                state: state,
+                languageCode: languageCode,
+                onDaySelected: controller.selectDay,
+              ),
+              loading: () => const DiaryLoading(),
+              error: (_, _) => DiaryError(
+                onRetry: () => ref.invalidate(diaryControllerProvider),
+              ),
+            ),
+          ],
         ),
       ),
     );

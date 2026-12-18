@@ -22,6 +22,7 @@ A Flutter app for Android and iOS where people browse recipes from many world ki
 | How to make (cooking mode) | One step per screen with large text, swipe or tap to the next step, a timer per step, the screen kept on while cooking | MVP |
 | Nutrition per recipe | Calories, protein, carbs and fat per serving | MVP |
 | Nutrition diary | Log meals and see daily rings against a goal | MVP |
+| My own meals | Add a meal that isn't in the app: name it, pick its ingredients and amounts, and the app calculates calories, protein, carbs and fat. Log it in the diary and use it again | v1.1 |
 | Favorites | Save recipes; works offline | MVP |
 | My pantry | Add ingredients you have at home; they are left out of what to buy | MVP |
 | Basket (shopping list) | Add a recipe's missing ingredients, grouped by recipe, and tick them off | MVP (design ready) |
@@ -58,7 +59,9 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | users | id, name, daily_calorie_goal, diet |
 | favorites | user_id, recipe_id |
 | pantry_items | user_id, ingredient_id, amount (optional), added_at |
-| meal_logs | user_id, date, meal (breakfast, lunch, dinner, snack), recipe_id, servings |
+| custom_meals | id, user_id, name (one language, as typed), servings |
+| custom_meal_ingredients | custom_meal_id, ingredient_id, amount |
+| meal_logs | user_id, date, meal (breakfast, lunch, dinner, snack), recipe_id or custom_meal_id, servings |
 | meal_plans | user_id, date, meal, recipe_id, servings |
 | basket_items | user_id, ingredient_id, recipe_id, amount, checked |
 
@@ -112,7 +115,7 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
   - Done. Where steps 3 and 4 differ from the v3 HTML, the HTML was followed: every recipe of the category is a card (no `TonightRecipe`), and there is no heading above the cards. `Nə istəyirsən?` is the row's screen reader name.
 - [x] **2.11 Recipe detail:** full-width photo header (DESIGN.md §1d, not the round photo), animations 11–16. Builds `BlurSwap` and `DrawCheck`. Done before 2.9d and 2.10a, already in the v3 look; also builds `MeshBackground` for 2.9d. No steam (12): the v3 HTML removed it.
 - [x] **2.12 How to make:** animations 25–28. The step timer already counts real seconds; Phase 3 adds the rest.
-- [ ] **2.13 Diary:** animations 17–20. Builds `RollingNumber`.
+- [x] **2.13 Diary:** animations 17–20. Builds `RollingNumber`. Shows an example week until Phase 3 saves real meals.
 - [ ] **2.14 Basket:** animations 21–24. Builds `AppToast`.
 
 You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations, localization.
@@ -138,6 +141,10 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
 
 ### Phase 5: Nutrition, goals and meal planner (weeks 13–15)
 - [ ] Calculate nutrition per serving from ingredients; the servings stepper rescales it.
+- [ ] **My own meals** (Anar's idea, 2026-12-18): the Diary's Add button offers "from recipes" or "my own meal". The user names the meal, searches ingredients, enters amounts and how many servings it makes, and sees calories, protein, carbs and fat update live. The numbers always come from the ingredients (`NutritionCalculator`), never typed in. Needs:
+  - a much bigger ingredient list than the seed's 53, with USDA values per 100 g and names in all three languages;
+  - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe;
+  - a screen design first, including a meal without a photo.
 - [ ] Add daily goals and diary rings with real data, plus a weekly planner inside Diary.
 - [ ] Add rolling numbers and ring animations on real values.
 

@@ -10,6 +10,7 @@ abstract final class DailyValues {
   static const carbs = 275.0;
   static const protein = 50.0;
   static const fat = 78.0;
+  static const fiber = 28.0;
 
   /// [amount] as a share of [dailyValue], from 0 to 1. A serving with more
   /// than a whole day's worth shows as full.

@@ -22,6 +22,10 @@ abstract final class AppColors {
   /// [background], and we need 4.5:1.
   static const tomato = Color(0xFFD9481C);
 
+  /// Tomato on dark glass, such as the Diary's inner ring. Plain [tomato] is
+  /// too dark there: under the 3:1 that shapes need.
+  static const tomatoOnDark = Color(0xFFF27A52);
+
   static const darkSurface = Color(0xFF2C3620);
   static const darkTrack = Color(0xFF3A4628);
 

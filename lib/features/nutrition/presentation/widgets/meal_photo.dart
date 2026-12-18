@@ -1,0 +1,29 @@
+import 'package:flutter/widgets.dart';
+import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+
+/// A dish's photo as a small rounded square.
+class MealPhoto extends StatelessWidget {
+  const new({required this.recipe, super.key});
+
+  final Recipe recipe;
+
+  // Most photos are wider than tall and the square is cut from the middle,
+  // so more than the square's own width must be decoded to stay sharp.
+  static const _photoShape = 1.5;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = DiaryLayout.mealPhoto;
+    final pixels = size * _photoShape * MediaQuery.devicePixelRatioOf(context);
+
+    return ClipRRect(
+      borderRadius: DiaryLayout.mealPhotoRadius,
+      child: SizedBox.square(
+        dimension: size,
+        child: DishPhoto(recipe: recipe, decodeWidth: pixels.round()),
+      ),
+    );
+  }
+}

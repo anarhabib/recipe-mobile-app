@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
+import 'package:mise/core/widgets/dish_photo.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/arrow_knob.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/dish_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/photo_card_motion.dart';
 import 'package:mise/features/recipes/presentation/widgets/photo_card_pill.dart';
 import 'package:mise/features/recipes/presentation/widgets/photo_card_shade.dart';

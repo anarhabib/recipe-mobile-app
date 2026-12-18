@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/motion/animate_once.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/widgets/dish_photo.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/dish_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The dish's photo across the whole top of Recipe detail

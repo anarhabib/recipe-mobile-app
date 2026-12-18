@@ -330,4 +330,85 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get cookDone => 'Hazırdır · gündəliyə yaz';
+
+  @override
+  String get diaryTitle => 'Boşqabın';
+
+  @override
+  String get diaryAdd => 'Əlavə et';
+
+  @override
+  String get diaryWeek => 'Həftənin günləri';
+
+  @override
+  String get diaryEaten => 'kkal yeyildi';
+
+  @override
+  String diaryKcal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal';
+  }
+
+  @override
+  String get diaryEnergy => 'Enerji';
+
+  @override
+  String get diaryFiber => 'Lif';
+
+  @override
+  String diaryOfGoal(int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '/ $goalString';
+  }
+
+  @override
+  String diaryGoalLabel(String name, String amount, int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$name: $amount, gündəlik norma $goalString';
+  }
+
+  @override
+  String get diaryMeals => 'Yeməklər';
+
+  @override
+  String diaryMealCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString qeyd';
+  }
+
+  @override
+  String get diaryNoMeals => 'Hələ yemək yazılmayıb.';
+
+  @override
+  String get mealBreakfast => 'Səhər yeməyi';
+
+  @override
+  String get mealLunch => 'Nahar';
+
+  @override
+  String get mealDinner => 'Şam yeməyi';
+
+  @override
+  String get mealSnack => 'Qəlyanaltı';
+
+  @override
+  String get diaryLoading => 'Gündəlik yüklənir';
+
+  @override
+  String get diaryLoadError => 'Gündəliyi yükləmək alınmadı.';
 }

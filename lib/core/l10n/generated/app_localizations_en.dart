@@ -355,4 +355,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cookDone => 'Done · log this meal';
+
+  @override
+  String get diaryTitle => 'Your plate';
+
+  @override
+  String get diaryAdd => 'Add';
+
+  @override
+  String get diaryWeek => 'Days of the week';
+
+  @override
+  String get diaryEaten => 'kcal eaten';
+
+  @override
+  String diaryKcal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal';
+  }
+
+  @override
+  String get diaryEnergy => 'Energy';
+
+  @override
+  String get diaryFiber => 'Fiber';
+
+  @override
+  String diaryOfGoal(int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '/ $goalString';
+  }
+
+  @override
+  String diaryGoalLabel(String name, String amount, int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$name: $amount, daily need $goalString';
+  }
+
+  @override
+  String get diaryMeals => 'Meals';
+
+  @override
+  String diaryMealCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString entries',
+      one: '$countString entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diaryNoMeals => 'No meals logged yet.';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get mealSnack => 'Snack';
+
+  @override
+  String get diaryLoading => 'Loading the diary';
+
+  @override
+  String get diaryLoadError => 'Couldn\'t load the diary.';
 }
