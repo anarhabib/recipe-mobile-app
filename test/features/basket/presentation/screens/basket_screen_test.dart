@@ -8,6 +8,7 @@ import 'package:mise/core/widgets/toast_island.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/count_text.dart';
+import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/order_button.dart';
 import 'package:mise/features/basket/presentation/widgets/order_card.dart';
 import 'package:mise/features/basket/presentation/widgets/order_spinner.dart';
@@ -53,12 +54,18 @@ Future<void> _openBasket(
   );
 }
 
-/// The counts in the header and on the order button.
+/// The counts in the header and, in the open sheet, on the order button.
 List<int> _counts(WidgetTester tester) {
   return [
     for (final text in tester.widgetList<CountText>(find.byType(CountText)))
       text.count,
   ];
+}
+
+/// Opens the sheet with the order card.
+Future<void> _openOrder(WidgetTester tester) async {
+  await tester.tap(find.byType(OrderBar));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _waitForToastToLeave(WidgetTester tester) async {
@@ -91,7 +98,7 @@ void main() {
     );
     expect(find.text('Mərci şorbası'), findsNWidgets(4));
     expect(find.textContaining('təxminidir'), findsOneWidget);
-    expect(_counts(tester), [10, 10]);
+    expect(_counts(tester), [10]);
   });
 
   testWidgets('ticking an item lowers both counts', (tester) async {
@@ -99,6 +106,8 @@ void main() {
     await tester.tap(find.text('Basmati düyüsü'));
     await tester.pumpAndSettle();
 
+    expect(_counts(tester), [9]);
+    await _openOrder(tester);
     expect(_counts(tester), [9, 9]);
     final row = tester.widget<BasketItemRow>(find.byType(BasketItemRow).first);
     expect(row.isBought, isTrue);
@@ -122,8 +131,11 @@ void main() {
 
   testWidgets('the order button shows the toast', (tester) async {
     await _openBasket(tester);
+    expect(find.byType(OrderCard), findsNothing);
+    await _openOrder(tester);
     await tester.tap(find.byType(OrderButton));
     await tester.pumpAndSettle();
+    expect(find.byType(OrderCard), findsNothing);
     expect(find.byType(ToastIsland), findsOneWidget);
 
     await _waitForToastToLeave(tester);
@@ -142,6 +154,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(seconds: 3));
 
+    await tester.tap(find.byType(OrderBar));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
     await tester.tap(find.byType(OrderButton));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -160,7 +175,7 @@ void main() {
   testWidgets('an empty basket leads to Discover', (tester) async {
     await openApp(tester, route: AppRoute.basket);
     expect(find.text('Səbətin hələ boşdur.'), findsOneWidget);
-    expect(find.byType(OrderCard), findsNothing);
+    expect(find.byType(OrderBar), findsNothing);
 
     await tester.tap(find.text('Resept seç'));
     await tester.pumpAndSettle();
@@ -190,6 +205,7 @@ void main() {
         tester,
       ) async {
         await _openBasket(tester, language: language, size: size);
+        await _openOrder(tester);
         await tester.ensureVisible(find.byType(OrderButton));
         await tester.pumpAndSettle();
         await tester.tap(find.byType(OrderButton));
@@ -202,16 +218,16 @@ void main() {
     }
   }
 
-  testWidgets('the order card stays put when the keyboard opens', (
+  testWidgets('the order bar stays put when the keyboard opens', (
     tester,
   ) async {
     await _openBasket(tester);
-    final before = tester.getRect(find.byType(OrderCard));
+    final before = tester.getRect(find.byType(OrderBar));
 
     tester.view.viewInsets = const FakeViewPadding(bottom: 336);
     await tester.pumpAndSettle();
 
-    expect(tester.getRect(find.byType(OrderCard)), before);
+    expect(tester.getRect(find.byType(OrderBar)), before);
     expect(tester.takeException(), isNull);
   });
 
@@ -220,6 +236,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.6;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
+    await _openOrder(tester);
 
     expect(tester.takeException(), isNull);
   });
@@ -233,6 +250,8 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
+    await _openOrder(tester);
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     final notify = find.semantics.byLabel('Wolt qoşulanda xəbər ver');
     expect(notify, findsOne);
     await tester.tap(find.text('Wolt qoşulanda xəbər ver'));

@@ -145,9 +145,12 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
   - Decided: as few packs as possible, then the smallest size that is enough, never two sizes mixed. Loose things are rounded up to 50 g. Herbs say "by the bunch", because a bunch has no weight on it.
   - Pack sizes and their sources are in `assets/seed/PACK_SIZES.md` (Bazarstore, Araz and Neptun, 2026-12-19). A size counts only when at least two products have it. Anar's rule (2026-12-19): nothing is written when we aren't sure (12 ingredients, listed in that file), so the basket shows only the amount needed, and every other amount is marked ≈ with a note that it is an estimate.
   - No prices until a market gives real ones. Phase 7 replaces our estimated pack sizes with the market's products and reuses the same calculation.
-- [ ] **3.5c Take the list with you** (Anar's idea, 2026-12-19; needs 3.5b):
+- [x] **3.5c Take the list with you** (Anar's idea, 2026-12-19; needs 3.5b):
   - **Share:** a button in the basket opens the phone's own share sheet with the list as plain text, so the user can save it in their notes app or send it to someone (Google Keep, Apple Notes, WhatsApp). Only what is not bought yet, with the amounts to buy, in the app's language.
   - **Own items:** the user can type their own things into the basket, such as bread or napkins, tick them and delete them. They are saved with the basket and shared with it. This is the app's own note, so there is no separate notes screen.
+  - Decided (Anar): the list is shared as a tidy text. A picture in the app's look was tried and dropped: text can be ticked in a notes app, changed and copied. A picture fits sharing a recipe better.
+  - Decided (Anar): an own item can have an amount without an extra step. It is typed in the same line, before or after the name ("2 çörək", "süd 1 l"), and is never required.
+  - Decided: own items are typed in the first row of the list, also while the basket is empty. The newest comes first. The same name is never listed twice: typing it again moves it up, unticked. They count in every "to buy" number, but are never offered to the pantry.
 - [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
 - [ ] **3.7 Search and filters** on the seed data, in all three languages.
 - [ ] **3.8 Cooking mode extras:** the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, and a sound or vibration when time is up.
@@ -187,7 +190,7 @@ You learn: performance profiling, testing, and signing release builds.
 Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
 - [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.
 - [ ] Fallback if Wolt says no to a cart hand-off: sell the ingredients through a partner store and deliver with the Wolt Drive API (needs a merchant account, payments and a server).
-- [ ] Map our ingredients to market products and prices, and pick the packs with the calculation from 3.5b.
+- [ ] Map our ingredients to market products and prices, and pick the packs with the calculation from 3.5b. Decide what happens to the user's own items (3.5c): they are free text, so no product is known for them.
 - [ ] Turn the "Order" button live: basket → cart (without pantry items) → checkout in the market's app or through their API, via a Supabase Edge Function.
 - Before any deal exists, the list can be shared as text (3.5c), so users get value early.
 

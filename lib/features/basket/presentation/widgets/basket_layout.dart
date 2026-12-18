@@ -12,11 +12,7 @@ abstract final class BasketLayout {
   static const orderSide = 12.0;
   static const riseDistance = 22.0;
 
-  /// The order card stays above the tab bar only when the header leaves
-  /// this much room for it and the list. Otherwise it scrolls with them.
-  static const pinnedRoom = 560.0;
-
-  /// Height of the soft edge where the list goes under the order card.
+  /// Height of the soft edge where the list goes under the order bar.
   static const listFade = 24.0;
 
   // The list's card: its corner runs parallel to the "now at home" pill.
@@ -39,6 +35,13 @@ abstract final class BasketLayout {
   static const boughtOpacity = 0.7;
   static const rowPressedScale = 0.98;
 
+  /// As wide as `DrawCheck`, so the names stand in one column.
+  static const tick = 24.0;
+
+  // The user's own things.
+  static const ownItemRise = 10.0;
+  static const ownItemLength = 60;
+
   /// How far a number moves while it swaps (animation 37).
   static const numberShift = 8.0;
 
@@ -49,6 +52,20 @@ abstract final class BasketLayout {
   static final BorderRadius orderRadius = AppRadii.concentric(
     const BorderRadius.all(Radius.circular(orderCircle / 2)),
     orderInset,
+  );
+
+  // The slim order bar: its ends run parallel to its circle.
+  static const orderBarCircle = 44.0;
+  static const orderBarIcon = 20.0;
+  static final BorderRadius orderBarRadius = AppRadii.concentric(
+    const BorderRadius.all(Radius.circular(orderBarCircle / 2)),
+    orderInset,
+  );
+
+  /// The order sheet touches the screen's bottom edge, so only the top is
+  /// round, parallel to the order card in it.
+  static final BorderRadius orderSheetRadius = BorderRadius.vertical(
+    top: AppRadii.concentric(orderRadius, orderSide).topLeft,
   );
 
   // Order button.

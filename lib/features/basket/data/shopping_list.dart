@@ -1,5 +1,6 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/domain/services/shopping_list_builder.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
@@ -30,10 +31,15 @@ List<ShoppingItem>? shoppingList(Ref ref) {
 }
 
 /// How many things are still to buy: the number on the basket icons. An
-/// ingredient that three recipes need counts once.
+/// ingredient that three recipes need counts once, and the user's own things
+/// count too.
 @riverpod
 int basketCount(Ref ref) {
-  final items = ref.watch(shoppingListProvider) ?? const [];
+  final items = ref.watch(shoppingListProvider);
+  final ownItems = ref.watch(ownItemsProvider);
+  // Waits for the recipes, so the number doesn't jump.
+  if (items == null) return 0;
 
-  return items.where((item) => !item.isBought).length;
+  return items.where((item) => !item.isBought).length +
+      ownItems.where((item) => !item.isBought).length;
 }

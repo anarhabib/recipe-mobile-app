@@ -108,18 +108,21 @@ final class ShoppingListProvider
 String _$shoppingListHash() => r'4ebb7e1d4978f7d78bfb0ad1df38cb409f2b8424';
 
 /// How many things are still to buy: the number on the basket icons. An
-/// ingredient that three recipes need counts once.
+/// ingredient that three recipes need counts once, and the user's own things
+/// count too.
 
 @ProviderFor(basketCount)
 final basketCountProvider = BasketCountProvider._();
 
 /// How many things are still to buy: the number on the basket icons. An
-/// ingredient that three recipes need counts once.
+/// ingredient that three recipes need counts once, and the user's own things
+/// count too.
 
 final class BasketCountProvider extends $FunctionalProvider<int, int, int>
     with $Provider<int> {
   /// How many things are still to buy: the number on the basket icons. An
-  /// ingredient that three recipes need counts once.
+  /// ingredient that three recipes need counts once, and the user's own things
+  /// count too.
   BasketCountProvider._()
     : super(
         from: null,
@@ -153,4 +156,4 @@ final class BasketCountProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$basketCountHash() => r'f04d77c66e3e7d23b290a772265ce50fd4446d37';
+String _$basketCountHash() => r'4a3ea6c62c576eb18efe700d399baf3d2cdd9dff';

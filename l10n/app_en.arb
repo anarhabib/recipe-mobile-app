@@ -96,7 +96,7 @@
   "mealSnack": "Snack",
   "diaryLoading": "Loading the diary",
   "diaryLoadError": "Couldn't load the diary.",
-  "basketSummary": "{count, plural, one{item to buy} other{items to buy}} · {recipes, plural, one{{recipes} recipe} other{{recipes} recipes}}",
+  "basketSummary": "{count, plural, one{item to buy} other{items to buy}}{recipes, plural, =0{} one{ · {recipes} recipe} other{ · {recipes} recipes}}",
   "basketToBuy": "To buy",
   "basketBoughtHint": "Tap what you bought",
   "basketEstimates": "Amounts marked ≈ are estimates. Packs in the shop may be different.",
@@ -160,5 +160,13 @@
   "recipeKeepAtHome": "Remember · {count}",
   "recipeKeepAtHomeLabel": "{count, plural, one{Keep {count} item in my pantry} other{Keep {count} items in my pantry}}",
   "recipeKeptAtHome": "Saved.",
-  "recipeKeptAtHomeMore": "Other recipes will have them ticked too. The list is in Profile."
+  "recipeKeptAtHomeMore": "Other recipes will have them ticked too. The list is in Profile.",
+  "shareList": "Share the list",
+  "shareListEstimates": "≈ estimated amount",
+  "shareListError": "Couldn't share the list.",
+  "shareListErrorMore": "Try again in a moment.",
+  "ownItemHint": "For example: 2 lemons",
+  "amountPacks": "{amount, plural, one{{amount} pack} other{{amount} packs}}",
+  "ownItemAdd": "Add to the list",
+  "ownItemRemove": "Remove {item} from the list"
 }

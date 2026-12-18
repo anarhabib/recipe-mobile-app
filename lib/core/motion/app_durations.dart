@@ -179,6 +179,9 @@ abstract final class AppDurations {
   /// 21
   static const strikeDraw = Duration(milliseconds: 400);
 
+  /// 41
+  static const ownItemRise = Duration(milliseconds: 350);
+
   /// 22
   static const switchBounce = Duration(milliseconds: 550);
 
@@ -190,6 +193,10 @@ abstract final class AppDurations {
   static const orderMorph = Duration(milliseconds: 550);
   static const orderLabelFade = Duration(milliseconds: 300);
   static const orderSpinLoop = Duration(milliseconds: 800);
+
+  /// 42
+  static const orderSheetEnter = Duration(milliseconds: 400);
+  static const orderSheetExit = Duration(milliseconds: 250);
 
   // Profile.
 

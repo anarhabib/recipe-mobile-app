@@ -77,11 +77,13 @@ Never run the full test suite (`flutter test` with no path) by default. Run the 
    - For a single case: `flutter test test/path/to/bar_test.dart --plain-name "case name"`
 3. If no related test exists, do not run the whole suite. Mention it, and add a test only if the change touches business logic.
 4. Skip tests entirely for UI-only tweaks (padding, colors, text, layout), comments, renames without behavior change, docs, assets, and l10n strings. Static analysis is enough.
-5. Run the full suite only when:
-   - I explicitly ask for it ("run all tests", "full check"), or
-   - the change touches shared/core code used across many features (models, repositories, DI/service locator, routing, theme, base widgets, pubspec dependencies), or
-   - I say the work is finished and ready to commit/merge.
-   In these cases, run it once at the end, not after every edit.
+5. **Run the full suite once per roadmap phase, not per task.** Run it locally only:
+   - at the end of a phase (Phase 3, Phase 4, …), after its last task. Fix every problem before the next phase starts. If that was skipped, do it first in the new phase. Note the result in the session log in `docs/PROGRESS.md`.
+   - when I explicitly ask ("run all tests", "full check").
+
+   Finishing a task, getting ready to commit, or changing shared code or `pubspec.yaml` is not a reason: GitHub Actions runs everything on every push (`.github/workflows/ci.yml`).
+   - When shared code changed, run the tests of that code and of the one or two features that use it most, by path.
+   - After a push, the result is in the Actions tab. If it is red, fix only the failing tests and run only those locally.
 6. Never re-run tests that already passed unless the code they cover has changed since.
 7. Keep output short: use `--reporter compact`, don't paste passing test logs, and report only failures with the relevant error lines.
 8. Don't run `flutter pub get`, `flutter clean`, build_runner, or builds unless the change requires it (new dependency, changed annotated or generated code).

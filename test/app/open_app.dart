@@ -9,6 +9,7 @@ import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/link_opener.dart';
+import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
@@ -46,7 +47,7 @@ void turnOffAnimations(WidgetTester tester) {
 /// [store] is what the phone has saved. Null means nothing yet.
 ///
 /// [credits] replaces the photo credits in `CREDITS.md`, and [openLink] the
-/// browser.
+/// browser. [shareText] replaces the share sheet.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
@@ -56,6 +57,7 @@ Widget testApp({
   LocalStore? store,
   PhotoCreditRepository? credits,
   LinkOpener? openLink,
+  TextSharer? shareText,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -71,6 +73,7 @@ Widget testApp({
         credits ?? DiskPhotoCredits(),
       ),
       if (openLink != null) linkOpenerProvider.overrideWithValue(openLink),
+      if (shareText != null) textSharerProvider.overrideWithValue(shareText),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
         mealLogRepositoryProvider.overrideWithValue(mealLogs),
@@ -101,6 +104,7 @@ Future<void> openApp(
   LocalStore? store,
   PhotoCreditRepository? credits,
   LinkOpener? openLink,
+  TextSharer? shareText,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
@@ -113,6 +117,7 @@ Future<void> openApp(
       store: store,
       credits: credits,
       openLink: openLink,
+      shareText: shareText,
     ),
   );
 

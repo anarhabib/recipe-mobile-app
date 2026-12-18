@@ -676,7 +676,7 @@ abstract class AppLocalizations {
   /// Under the Basket title. Follows the number of items left, which is drawn separately in front, so start with the word it counts.
   ///
   /// In az, this message translates to:
-  /// **'{count, plural, other{məhsul alınacaq}} · {recipes, plural, other{{recipes} resept}}'**
+  /// **'{count, plural, other{məhsul alınacaq}}{recipes, plural, =0{} other{ · {recipes} resept}}'**
   String basketSummary(int count, int recipes);
 
   /// Title of the shopping list on the Basket.
@@ -1062,6 +1062,54 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.'**
   String get recipeKeptAtHomeMore;
+
+  /// Screen reader name of the share button on the Basket. It opens the phone's share sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahını paylaş'**
+  String get shareList;
+
+  /// Near the end of the shared shopping list, when an amount has the sign ≈. Keep the sign.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ təxmini miqdar'**
+  String get shareListEstimates;
+
+  /// Bold first sentence of the message when the share sheet could not open.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahını paylaşmaq alınmadı.'**
+  String get shareListError;
+
+  /// Second sentence of the same message.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir az sonra yenidən cəhd et.'**
+  String get shareListErrorMore;
+
+  /// Hint in the text field at the top of the shopping list, where the user types their own things. The example shows that an amount can be typed too. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn: 2 çörək'**
+  String get ownItemHint;
+
+  /// An amount the user typed for their own item, such as 2 packs of napkins.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} paket'**
+  String amountPacks(num amount);
+
+  /// Screen reader name of the check button that adds what was typed to the shopping list.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahıya əlavə et'**
+  String get ownItemAdd;
+
+  /// Screen reader text of the cross on something the user typed into the shopping list.
+  ///
+  /// In az, this message translates to:
+  /// **'{item}: siyahıdan sil'**
+  String ownItemRemove(String item);
 }
 
 class _AppLocalizationsDelegate

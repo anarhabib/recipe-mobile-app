@@ -436,9 +436,10 @@ class AppLocalizationsAz extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       recipes,
       locale: localeName,
-      other: '$recipes resept',
+      other: ' · $recipes resept',
+      zero: '',
     );
-    return '$_temp0 · $_temp1';
+    return '$_temp0$_temp1';
   }
 
   @override
@@ -721,4 +722,36 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get recipeKeptAtHomeMore =>
       'Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.';
+
+  @override
+  String get shareList => 'Siyahını paylaş';
+
+  @override
+  String get shareListEstimates => '≈ təxmini miqdar';
+
+  @override
+  String get shareListError => 'Siyahını paylaşmaq alınmadı.';
+
+  @override
+  String get shareListErrorMore => 'Bir az sonra yenidən cəhd et.';
+
+  @override
+  String get ownItemHint => 'Məsələn: 2 çörək';
+
+  @override
+  String amountPacks(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString paket';
+  }
+
+  @override
+  String get ownItemAdd => 'Siyahıya əlavə et';
+
+  @override
+  String ownItemRemove(String item) {
+    return '$item: siyahıdan sil';
+  }
 }
