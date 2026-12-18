@@ -109,5 +109,108 @@
         "type": "int"
       }
     }
+  },
+  "discoverGreeting": "Salam!",
+  "@discoverGreeting": {
+    "description": "Greeting at the top of Discover. No name until there are accounts."
+  },
+  "discoverQuestion": "Bu axşam nə bişirək?",
+  "@discoverQuestion": {
+    "description": "Line under the Discover greeting."
+  },
+  "discoverSearchHint": "Yemək və ya inqrediyent axtar",
+  "@discoverSearchHint": {
+    "description": "Placeholder in the Discover search field."
+  },
+  "discoverKitchens": "Mətbəxlər",
+  "@discoverKitchens": {
+    "description": "Section title above the kitchen selector on Discover."
+  },
+  "discoverTonight": "Bu axşam: {kitchen} mətbəxi",
+  "@discoverTonight": {
+    "description": "Section title above tonight's recipe card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.",
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverNoRecipe": "Bu mətbəxdən hələ resept yoxdur.",
+  "@discoverNoRecipe": {
+    "description": "Shown instead of the recipe card when a kitchen has no recipes."
+  },
+  "macroProtein": "Zülal",
+  "@macroProtein": {
+    "description": "Nutrient name next to an amount in grams."
+  },
+  "macroCarbs": "Karbohidrat",
+  "@macroCarbs": {
+    "description": "Nutrient name next to an amount in grams."
+  },
+  "gramsShort": "{grams} q",
+  "@gramsShort": {
+    "description": "An amount in grams, such as protein in a serving.",
+    "placeholders": {
+      "grams": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discoverRecipeMeta": "{minutes} dəq · {kcal} kkal",
+  "@discoverRecipeMeta": {
+    "description": "Cooking time and calories per serving on the recipe card.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discoverSaveRecipe": "Resepti saxla",
+  "@discoverSaveRecipe": {
+    "description": "Screen reader name of the heart button on the recipe card."
+  },
+  "discoverCookThis": "Bunu bişir",
+  "@discoverCookThis": {
+    "description": "Dark button under the recipe card. Opens the recipe."
+  },
+  "discoverAddToBasket": "İnqrediyentləri səbətə əlavə et",
+  "@discoverAddToBasket": {
+    "description": "Screen reader name of the + button next to Cook this."
+  },
+  "discoverTodaySoFar": "Bu gün indiyədək",
+  "@discoverTodaySoFar": {
+    "description": "Small line on the card with today's calories."
+  },
+  "discoverTodayKcal": "{eaten} / {goal} kkal",
+  "@discoverTodayKcal": {
+    "description": "Calories eaten today against the daily goal.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "discoverLoading": "Reseptlər yüklənir",
+  "@discoverLoading": {
+    "description": "Screen reader text while Discover loads."
+  },
+  "discoverLoadError": "Reseptləri yükləmək alınmadı.",
+  "@discoverLoadError": {
+    "description": "Shown on Discover when the recipes can't be read."
+  },
+  "retry": "Yenidən cəhd et",
+  "@retry": {
+    "description": "Button that tries a failed action again."
   }
 }
