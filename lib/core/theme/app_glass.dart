@@ -35,6 +35,10 @@ abstract final class AppGlass {
   /// Dark glass buttons on a photo, such as Welcome's Start (§0).
   static const darkButton = Color(0x731E201A);
 
+  /// The dark glass card with the rings on the Diary (§0). The design says
+  /// 72%; 80% keeps every ring at 3:1 over the lightest background.
+  static const darkCard = Color(0xCC1E201A);
+
   /// Dark glass on How to make: a faint light fill on the dark screen.
   static const double darkFill = 0.08;
 

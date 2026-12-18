@@ -1,0 +1,88 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/section_title.dart';
+import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_rise.dart';
+import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
+import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
+import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
+
+/// The Diary under its header: the week, the rings and the picked day's
+/// meals.
+class DiaryBody extends StatelessWidget {
+  const new({
+    required this.state,
+    required this.languageCode,
+    required this.onDaySelected,
+    super.key,
+  });
+
+  final DiaryState state;
+  final String languageCode;
+  final ValueChanged<int> onDaySelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final meals = state.meals;
+
+    return Padding(
+      padding: const .symmetric(horizontal: DiaryLayout.cardSide),
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          DiaryRise(
+            order: 1,
+            child: WeekStrip(
+              week: state.week,
+              selectedIndex: state.selectedIndex,
+              languageCode: languageCode,
+              onSelected: onDaySelected,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.gap14),
+          DiaryRise(
+            order: 2,
+            child: RingCard(eaten: state.eaten, languageCode: languageCode),
+          ),
+          const SizedBox(height: AppSpacing.gap18),
+          _MealsTitle(count: meals.length),
+          const SizedBox(height: AppSpacing.gap10),
+          MealList(
+            key: ValueKey(state.selectedIndex),
+            meals: meals,
+            languageCode: languageCode,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MealsTitle extends StatelessWidget {
+  const new({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
+    return Padding(
+      // Lines the texts up with the header above the cards.
+      padding: const .symmetric(
+        horizontal: AppSpacing.screenSide - DiaryLayout.cardSide,
+      ),
+      child: Row(
+        crossAxisAlignment: .baseline,
+        textBaseline: .alphabetic,
+        children: [
+          Expanded(child: SectionTitle(texts.diaryMeals)),
+          Text(texts.diaryMealCount(count), style: AppTypography.caption),
+        ],
+      ),
+    );
+  }
+}

@@ -5,6 +5,7 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
@@ -25,7 +26,9 @@ void turnOffAnimations(WidgetTester tester) {
 /// [recipes] replaces the seed recipes, such as with a repository that
 /// fails. Riverpod doesn't retry failed providers here, so no timers are
 /// left.
-Widget testApp({String? language, RecipeRepository? recipes}) {
+///
+/// [today] fixes the date for the Diary. Null means the real one.
+Widget testApp({String? language, RecipeRepository? recipes, DateTime? today}) {
   return ProviderScope(
     retry: (retryCount, error) => null,
     overrides: [
@@ -34,6 +37,7 @@ Widget testApp({String? language, RecipeRepository? recipes}) {
       ),
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
+      if (today != null) todayProvider.overrideWithValue(today),
     ],
     child: const App(),
   );
@@ -55,9 +59,12 @@ Future<void> openApp(
   String? language,
   AppRoute route = AppRoute.welcome,
   RecipeRepository? recipes,
+  DateTime? today,
 }) async {
   turnOffAnimations(tester);
-  await tester.pumpWidget(testApp(language: language, recipes: recipes));
+  await tester.pumpWidget(
+    testApp(language: language, recipes: recipes, today: today),
+  );
 
   if (route != AppRoute.welcome) goTo(tester, route);
   await tester.pumpAndSettle();

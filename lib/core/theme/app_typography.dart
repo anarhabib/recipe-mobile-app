@@ -104,6 +104,17 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// The day's calories inside the Diary's rings.
+  static const ringNumber = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 26,
+    height: 1.23,
+    fontWeight: FontWeight.w800,
+    letterSpacing: 0,
+    // The rolling digits must not change the number's width.
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
   /// The "mise." wordmark at the top of Welcome.
   static const logo = TextStyle(
     fontFamily: displayFont,
@@ -136,6 +147,15 @@ abstract final class AppTypography {
     fontSize: 15,
     height: 1.5,
     fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// Amounts next to the Diary's rings, and the days of its week.
+  static const amount = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 16,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
     letterSpacing: 0,
   );
 

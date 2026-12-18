@@ -540,6 +540,114 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hazırdır · gündəliyə yaz'**
   String get cookDone;
+
+  /// Title of the Diary screen: what you ate on the picked day.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabın'**
+  String get diaryTitle;
+
+  /// Button at the top of the Diary. Opens Discover to pick a dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə et'**
+  String get diaryAdd;
+
+  /// Screen reader name of the row of days.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftənin günləri'**
+  String get diaryWeek;
+
+  /// Tiny text under the day's calories, inside the smallest ring. Keep it very short.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal yeyildi'**
+  String get diaryEaten;
+
+  /// Calories of a meal in the Diary, and the screen reader text of the day's total.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal'**
+  String diaryKcal(int kcal);
+
+  /// Name of the outer ring: calories as a share of a day's need.
+  ///
+  /// In az, this message translates to:
+  /// **'Enerji'**
+  String get diaryEnergy;
+
+  /// Nutrient name of the inner ring.
+  ///
+  /// In az, this message translates to:
+  /// **'Lif'**
+  String get diaryFiber;
+
+  /// Follows an amount, such as 55 q / 50. The goal is what an adult needs in a day.
+  ///
+  /// In az, this message translates to:
+  /// **'/ {goal}'**
+  String diaryOfGoal(int goal);
+
+  /// Screen reader text for one ring. {amount} already has its unit.
+  ///
+  /// In az, this message translates to:
+  /// **'{name}: {amount}, gündəlik norma {goal}'**
+  String diaryGoalLabel(String name, String amount, int goal);
+
+  /// Section title above the day's meals.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməklər'**
+  String get diaryMeals;
+
+  /// How many meals are logged on the picked day.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} qeyd'**
+  String diaryMealCount(int count);
+
+  /// Shown instead of the list on a day without meals.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ yemək yazılmayıb.'**
+  String get diaryNoMeals;
+
+  /// Meal of the day, above a dish name.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhər yeməyi'**
+  String get mealBreakfast;
+
+  /// Meal of the day, above a dish name.
+  ///
+  /// In az, this message translates to:
+  /// **'Nahar'**
+  String get mealLunch;
+
+  /// Meal of the day, above a dish name.
+  ///
+  /// In az, this message translates to:
+  /// **'Şam yeməyi'**
+  String get mealDinner;
+
+  /// Meal of the day, above a dish name.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəlyanaltı'**
+  String get mealSnack;
+
+  /// Screen reader text while the Diary loads.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik yüklənir'**
+  String get diaryLoading;
+
+  /// Shown on the Diary when the meals can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəliyi yükləmək alınmadı.'**
+  String get diaryLoadError;
 }
 
 class _AppLocalizationsDelegate

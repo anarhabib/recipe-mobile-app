@@ -412,5 +412,109 @@
   "cookDone": "Hazırdır · gündəliyə yaz",
   "@cookDone": {
     "description": "Main button on the last step. Opens the nutrition diary."
+  },
+  "diaryTitle": "Boşqabın",
+  "@diaryTitle": {
+    "description": "Title of the Diary screen: what you ate on the picked day."
+  },
+  "diaryAdd": "Əlavə et",
+  "@diaryAdd": {
+    "description": "Button at the top of the Diary. Opens Discover to pick a dish."
+  },
+  "diaryWeek": "Həftənin günləri",
+  "@diaryWeek": {
+    "description": "Screen reader name of the row of days."
+  },
+  "diaryEaten": "kkal yeyildi",
+  "@diaryEaten": {
+    "description": "Tiny text under the day's calories, inside the smallest ring. Keep it very short."
+  },
+  "diaryKcal": "{kcal} kkal",
+  "@diaryKcal": {
+    "description": "Calories of a meal in the Diary, and the screen reader text of the day's total.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryEnergy": "Enerji",
+  "@diaryEnergy": {
+    "description": "Name of the outer ring: calories as a share of a day's need."
+  },
+  "diaryFiber": "Lif",
+  "@diaryFiber": {
+    "description": "Nutrient name of the inner ring."
+  },
+  "diaryOfGoal": "/ {goal}",
+  "@diaryOfGoal": {
+    "description": "Follows an amount, such as 55 q / 50. The goal is what an adult needs in a day.",
+    "placeholders": {
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryGoalLabel": "{name}: {amount}, gündəlik norma {goal}",
+  "@diaryGoalLabel": {
+    "description": "Screen reader text for one ring. {amount} already has its unit.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Zülal"
+      },
+      "amount": {
+        "type": "String",
+        "example": "55 q"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryMeals": "Yeməklər",
+  "@diaryMeals": {
+    "description": "Section title above the day's meals."
+  },
+  "diaryMealCount": "{count} qeyd",
+  "@diaryMealCount": {
+    "description": "How many meals are logged on the picked day.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryNoMeals": "Hələ yemək yazılmayıb.",
+  "@diaryNoMeals": {
+    "description": "Shown instead of the list on a day without meals."
+  },
+  "mealBreakfast": "Səhər yeməyi",
+  "@mealBreakfast": {
+    "description": "Meal of the day, above a dish name."
+  },
+  "mealLunch": "Nahar",
+  "@mealLunch": {
+    "description": "Meal of the day, above a dish name."
+  },
+  "mealDinner": "Şam yeməyi",
+  "@mealDinner": {
+    "description": "Meal of the day, above a dish name."
+  },
+  "mealSnack": "Qəlyanaltı",
+  "@mealSnack": {
+    "description": "Meal of the day, above a dish name."
+  },
+  "diaryLoading": "Gündəlik yüklənir",
+  "@diaryLoading": {
+    "description": "Screen reader text while the Diary loads."
+  },
+  "diaryLoadError": "Gündəliyi yükləmək alınmadı.",
+  "@diaryLoadError": {
+    "description": "Shown on the Diary when the meals can't be read."
   }
 }

@@ -7,6 +7,7 @@ import 'package:mise/app/router/nav_search.dart';
 import 'package:mise/app/router/nav_tab.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../open_app.dart';
@@ -38,8 +39,7 @@ void main() {
       await tester.tap(_button('Gündəlik'));
       await tester.pumpAndSettle();
 
-      // Only the screen title: the tabs have no text.
-      expect(find.text('Gündəlik'), findsOneWidget);
+      expect(find.byType(DiaryScreen), findsOneWidget);
       expect(find.byType(DiscoverScreen), findsNothing);
 
       await tester.tap(_button('Kəşf'));

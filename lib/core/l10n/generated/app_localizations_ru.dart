@@ -357,4 +357,93 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cookDone => 'Готово · в дневник';
+
+  @override
+  String get diaryTitle => 'Ваша тарелка';
+
+  @override
+  String get diaryAdd => 'Добавить';
+
+  @override
+  String get diaryWeek => 'Дни недели';
+
+  @override
+  String get diaryEaten => 'ккал';
+
+  @override
+  String diaryKcal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString ккал';
+  }
+
+  @override
+  String get diaryEnergy => 'Энергия';
+
+  @override
+  String get diaryFiber => 'Клетчатка';
+
+  @override
+  String diaryOfGoal(int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '/ $goalString';
+  }
+
+  @override
+  String diaryGoalLabel(String name, String amount, int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$name: $amount, дневная норма $goalString';
+  }
+
+  @override
+  String get diaryMeals => 'Приёмы пищи';
+
+  @override
+  String diaryMealCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString записи',
+      many: '$countString записей',
+      few: '$countString записи',
+      one: '$countString запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diaryNoMeals => 'Записей о еде пока нет.';
+
+  @override
+  String get mealBreakfast => 'Завтрак';
+
+  @override
+  String get mealLunch => 'Обед';
+
+  @override
+  String get mealDinner => 'Ужин';
+
+  @override
+  String get mealSnack => 'Перекус';
+
+  @override
+  String get diaryLoading => 'Дневник загружается';
+
+  @override
+  String get diaryLoadError => 'Не удалось загрузить дневник.';
 }

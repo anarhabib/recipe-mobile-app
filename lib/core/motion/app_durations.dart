@@ -135,6 +135,11 @@ abstract final class AppDurations {
 
   // Diary.
 
+  /// The header, the week and the ring card rise in one after another.
+  /// From `Nutrition.dc.html`, not in the catalog.
+  static const diaryRise = Duration(milliseconds: 600);
+  static const diaryRiseStagger = Duration(milliseconds: 60);
+
   /// 18
   static const digitRoll = Duration(milliseconds: 900);
   static const digitStagger = Duration(milliseconds: 60);

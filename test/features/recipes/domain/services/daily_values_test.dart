@@ -6,6 +6,7 @@ void main() {
     test("is the amount's part of the daily value", () {
       expect(DailyValues.share(1000, DailyValues.calories), 0.5);
       expect(DailyValues.share(25, DailyValues.protein), 0.5);
+      expect(DailyValues.share(14, DailyValues.fiber), 0.5);
     });
 
     test('matches the bars in the design for Shah plov', () {
