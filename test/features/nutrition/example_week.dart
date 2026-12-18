@@ -2,12 +2,10 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/nutrition/domain/services/week_days.dart';
 
-/// Example meals, so the diary has something to show before meals can be
-/// logged (Phase 3). The recipes are real ones from the seed.
-///
-/// Every week has the same meals, and days after [today] have none.
-class FakeMealLogRepository implements MealLogRepository {
+/// Three meals a day from Monday to [today], of real seed recipes.
+class ExampleWeek implements MealLogRepository {
   const new({required this.today});
 
   final DateTime today;
@@ -30,23 +28,13 @@ class FakeMealLogRepository implements MealLogRepository {
   };
 
   @override
-  Future<Result<List<MealLog>>> logsBetween(
-    DateTime first,
-    DateTime last,
-  ) async {
-    final end = last.isAfter(today) ? today : last;
-    final logs = <MealLog>[];
+  Future<Result<List<MealLog>>> logs() async => Ok([
+    for (final date in WeekDays.containing(today))
+      if (!date.isAfter(today)) ..._logsOf(date),
+  ]);
 
-    for (
-      var date = first;
-      !date.isAfter(end);
-      date = DateTime(date.year, date.month, date.day + 1)
-    ) {
-      logs.addAll(_logsOf(date));
-    }
-
-    return Ok(logs);
-  }
+  @override
+  Future<Result<void>> save(List<MealLog> logs) async => const Ok(null);
 
   static List<MealLog> _logsOf(DateTime date) {
     final recipeIds = _mealsByWeekday[date.weekday] ?? const [];

@@ -9,6 +9,8 @@ class RecipeSheetActions {
     required this.howToMake,
     required this.addMissing,
     required this.openBasket,
+    required this.logMeal,
+    required this.openDiary,
   });
 
   final VoidCallback addServing;
@@ -17,4 +19,6 @@ class RecipeSheetActions {
   final VoidCallback howToMake;
   final ValueChanged<BuildContext> addMissing;
   final VoidCallback openBasket;
+  final VoidCallback logMeal;
+  final VoidCallback openDiary;
 }

@@ -3,12 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
+import '../../example_week.dart';
 
 class _MockRecipeRepository extends Mock implements RecipeRepository;
 
@@ -18,6 +20,7 @@ void main() {
       retry: (retryCount, error) => null,
       overrides: [
         todayProvider.overrideWithValue(today),
+        mealLogRepositoryProvider.overrideWithValue(ExampleWeek(today: today)),
         recipeRepositoryProvider.overrideWithValue(
           recipes ?? seededRecipeRepository(),
         ),
@@ -54,6 +57,21 @@ void main() {
     container.read(diaryControllerProvider.notifier).selectDay(3);
 
     expect(container.read(diaryControllerProvider).hasValue, isFalse);
+  });
+
+  test('removing a meal keeps the picked day', () async {
+    final container = openDiary(DateTime(2026, 12, 18));
+    await container.read(diaryControllerProvider.future);
+    final controller = container.read(diaryControllerProvider.notifier)
+      ..selectDay(3);
+    final meal = container.read(diaryControllerProvider).requireValue.meals[1];
+    controller.removeMeal(meal);
+    await container.pump();
+
+    final state = container.read(diaryControllerProvider).requireValue;
+    expect(state.selectedDay, DateTime(2026, 12, 17));
+    expect(state.meals, hasLength(2));
+    expect(state.meals, isNot(contains(meal)));
   });
 
   test('a failure becomes an error', () async {

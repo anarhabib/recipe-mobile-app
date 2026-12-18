@@ -439,6 +439,18 @@ abstract class AppLocalizations {
   /// **'Səbətdədir · Bax'**
   String get recipeInBasket;
 
+  /// Button under the nutrition card on Recipe detail. Writes one serving into the diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəliyə yaz · 1 porsiya'**
+  String get recipeLogMeal;
+
+  /// The same button after the meal was logged. Opens the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlikdədir · Bax'**
+  String get recipeInDiary;
+
   /// Screen reader text while Recipe detail loads.
   ///
   /// In az, this message translates to:
@@ -535,7 +547,7 @@ abstract class AppLocalizations {
   /// **'Növbəti addım'**
   String get cookNext;
 
-  /// Main button on the last step. Opens the nutrition diary.
+  /// Main button on the last step. Writes the meal into the diary and opens it.
   ///
   /// In az, this message translates to:
   /// **'Hazırdır · gündəliyə yaz'**
@@ -612,6 +624,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hələ yemək yazılmayıb.'**
   String get diaryNoMeals;
+
+  /// Screen reader text of the cross on a meal in the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish}: gündəlikdən sil'**
+  String diaryRemoveMeal(String dish);
 
   /// Meal of the day, above a dish name.
   ///

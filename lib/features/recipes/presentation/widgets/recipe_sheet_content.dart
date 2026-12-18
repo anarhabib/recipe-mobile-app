@@ -3,6 +3,7 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
@@ -49,7 +50,7 @@ class RecipeSheetContent extends StatelessWidget {
               _Scrolling(
                 state: state,
                 languageCode: languageCode,
-                onToggle: actions.toggleHave,
+                actions: actions,
               ),
               Positioned(
                 left: 0,
@@ -71,17 +72,18 @@ class RecipeSheetContent extends StatelessWidget {
   }
 }
 
-/// The nutrition card and ingredients, which scroll under the buttons.
+/// The nutrition card, the log button and ingredients, which scroll under
+/// the buttons at the bottom.
 class _Scrolling extends StatelessWidget {
   const new({
     required this.state,
     required this.languageCode,
-    required this.onToggle,
+    required this.actions,
   });
 
   final RecipeDetailState state;
   final String languageCode;
-  final ValueChanged<String> onToggle;
+  final RecipeSheetActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -101,11 +103,20 @@ class _Scrolling extends StatelessWidget {
               languageCode: languageCode,
             ),
           ),
+          const SizedBox(height: AppSpacing.gap10),
+          RecipeRise(
+            delay: AppDurations.nutritionCardDelay,
+            child: LogMealButton(
+              inDiary: state.inDiary,
+              onLog: actions.logMeal,
+              onOpenDiary: actions.openDiary,
+            ),
+          ),
           const SizedBox(height: AppSpacing.gap22),
           RecipeIngredients(
             state: state,
             languageCode: languageCode,
-            onToggle: onToggle,
+            onToggle: actions.toggleHave,
           ),
         ],
       ),

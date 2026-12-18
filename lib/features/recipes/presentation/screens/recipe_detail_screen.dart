@@ -58,6 +58,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
   void _openBasket() => context.goNamed(AppRoute.basket.name);
 
+  void _openDiary() => context.goNamed(AppRoute.diary.name);
+
   void _howToMake() {
     unawaited(
       context.pushNamed(
@@ -88,6 +90,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       howToMake: _howToMake,
       addMissing: _addMissing,
       openBasket: _openBasket,
+      logMeal: controller.logMeal,
+      openDiary: _openDiary,
     );
   }
 

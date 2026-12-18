@@ -1,5 +1,6 @@
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
@@ -10,17 +11,18 @@ abstract final class DiaryCalculator {
   /// whose recipe no longer exists is left out.
   static List<DiaryMeal> meals(List<MealLog> logs, List<Recipe> recipes) {
     final recipesById = {for (final recipe in recipes) recipe.id: recipe};
-    final sorted = [...logs]
-      ..sort((a, b) => a.slot.index.compareTo(b.slot.index));
 
+    // One slot after another, because Dart's sort may mix up the meals of
+    // the same slot.
     return [
-      for (final log in sorted)
-        if (recipesById[log.recipeId] case final recipe?)
-          DiaryMeal(
-            log: log,
-            recipe: recipe,
-            nutrition: _eaten(recipe, log.servings),
-          ),
+      for (final slot in MealSlot.values)
+        for (final log in logs.where((log) => log.slot == slot))
+          if (recipesById[log.recipeId] case final recipe?)
+            DiaryMeal(
+              log: log,
+              recipe: recipe,
+              nutrition: _eaten(recipe, log.servings),
+            ),
     ];
   }
 

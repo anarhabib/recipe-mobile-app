@@ -279,6 +279,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeInBasket => 'In your basket · View';
 
   @override
+  String get recipeLogMeal => 'Log to diary · 1 serving';
+
+  @override
+  String get recipeInDiary => 'In your diary · View';
+
+  @override
   String get recipeLoading => 'Loading the recipe';
 
   @override
@@ -424,6 +430,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diaryNoMeals => 'No meals logged yet.';
+
+  @override
+  String diaryRemoveMeal(String dish) {
+    return 'Remove $dish from the diary';
+  }
 
   @override
   String get mealBreakfast => 'Breakfast';

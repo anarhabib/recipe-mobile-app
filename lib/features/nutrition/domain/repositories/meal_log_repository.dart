@@ -1,8 +1,11 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 
-/// Where the diary's meals come from.
+/// Where the diary's meals come from, and where changes are saved.
 abstract interface class MealLogRepository {
-  /// The meals from [first] to [last], both days included.
-  Future<Result<List<MealLog>>> logsBetween(DateTime first, DateTime last);
+  /// Every meal in the diary, in the order they were logged.
+  Future<Result<List<MealLog>>> logs();
+
+  /// Replaces everything that was saved with [logs].
+  Future<Result<void>> save(List<MealLog> logs);
 }

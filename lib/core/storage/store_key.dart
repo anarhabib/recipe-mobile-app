@@ -20,4 +20,7 @@ enum StoreKey {
 
   /// Whether the user has swiped a recipe card once.
   swipeLearned,
+
+  /// Every meal in the diary, oldest first, as JSON.
+  mealLogs,
 }

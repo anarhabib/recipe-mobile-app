@@ -63,7 +63,7 @@ final class CookModeControllerProvider
 }
 
 String _$cookModeControllerHash() =>
-    r'01b879fef1768801c6f6a383ddb7a37e764de6be';
+    r'f7f4b1daa3ed982cbf6b15bb6e286a673232dc46';
 
 /// Runs How to make for one recipe: moves between steps and counts the
 /// step's timer down every second.

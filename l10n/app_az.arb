@@ -315,6 +315,14 @@
   "@recipeInBasket": {
     "description": "The basket button after the ingredients were added. Opens the basket."
   },
+  "recipeLogMeal": "Gündəliyə yaz · 1 porsiya",
+  "@recipeLogMeal": {
+    "description": "Button under the nutrition card on Recipe detail. Writes one serving into the diary."
+  },
+  "recipeInDiary": "Gündəlikdədir · Bax",
+  "@recipeInDiary": {
+    "description": "The same button after the meal was logged. Opens the Diary."
+  },
   "recipeLoading": "Resept yüklənir",
   "@recipeLoading": {
     "description": "Screen reader text while Recipe detail loads."
@@ -411,7 +419,7 @@
   },
   "cookDone": "Hazırdır · gündəliyə yaz",
   "@cookDone": {
-    "description": "Main button on the last step. Opens the nutrition diary."
+    "description": "Main button on the last step. Writes the meal into the diary and opens it."
   },
   "diaryTitle": "Boşqabın",
   "@diaryTitle": {
@@ -492,6 +500,15 @@
   "diaryNoMeals": "Hələ yemək yazılmayıb.",
   "@diaryNoMeals": {
     "description": "Shown instead of the list on a day without meals."
+  },
+  "diaryRemoveMeal": "{dish}: gündəlikdən sil",
+  "@diaryRemoveMeal": {
+    "description": "Screen reader text of the cross on a meal in the Diary.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
   },
   "mealBreakfast": "Səhər yeməyi",
   "@mealBreakfast": {

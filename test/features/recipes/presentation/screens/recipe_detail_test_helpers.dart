@@ -5,6 +5,7 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/utils/clock.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
@@ -17,12 +18,14 @@ Future<void> openRecipe(
   String id = 'shah-plov',
   String language = 'az',
   RecipeRepository? recipes,
+  Clock? clock,
 }) async {
   await openApp(
     tester,
     language: language,
     route: AppRoute.discover,
     recipes: recipes,
+    clock: clock,
   );
   ProviderScope.containerOf(tester.element(find.byType(App)))
       .read(appRouterProvider)

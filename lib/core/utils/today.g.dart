@@ -10,18 +10,27 @@ part of 'today.dart';
 // ignore_for_file: type=lint, type=warning
 /// Today's date at midnight. Screens read it here instead of calling
 /// `DateTime.now()`, so tests can pick the day.
+///
+/// The app reads the clock again whenever it comes back to the front (see
+/// `App`), so a new day is noticed.
 
 @ProviderFor(today)
 final todayProvider = TodayProvider._();
 
 /// Today's date at midnight. Screens read it here instead of calling
 /// `DateTime.now()`, so tests can pick the day.
+///
+/// The app reads the clock again whenever it comes back to the front (see
+/// `App`), so a new day is noticed.
 
 final class TodayProvider
     extends $FunctionalProvider<DateTime, DateTime, DateTime>
     with $Provider<DateTime> {
   /// Today's date at midnight. Screens read it here instead of calling
   /// `DateTime.now()`, so tests can pick the day.
+  ///
+  /// The app reads the clock again whenever it comes back to the front (see
+  /// `App`), so a new day is noticed.
   TodayProvider._()
     : super(
         from: null,
@@ -55,4 +64,4 @@ final class TodayProvider
   }
 }
 
-String _$todayHash() => r'd5d05d4a70d4a0614a22e21e271c69e4f9851721';
+String _$todayHash() => r'358b0b7f403945fefb5a7179c76013f5ab918c6c';

@@ -7,10 +7,12 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
+import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/link_opener.dart';
-import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
+import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
 import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
@@ -35,7 +37,9 @@ void turnOffAnimations(WidgetTester tester) {
 /// fails. Riverpod doesn't retry failed providers here, so no timers are
 /// left.
 ///
-/// [today] fixes the date for the Diary. Null means the real one.
+/// [clock] sets the date and time. Null means the real one.
+///
+/// [mealLogs] fills the diary. Null starts it empty, as the app does.
 ///
 /// [basket] fills the basket. Null starts it empty, as the app does.
 ///
@@ -46,7 +50,8 @@ void turnOffAnimations(WidgetTester tester) {
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
-  DateTime? today,
+  Clock? clock,
+  MealLogRepository? mealLogs,
   BasketRepository? basket,
   LocalStore? store,
   PhotoCreditRepository? credits,
@@ -66,7 +71,9 @@ Widget testApp({
         credits ?? DiskPhotoCredits(),
       ),
       if (openLink != null) linkOpenerProvider.overrideWithValue(openLink),
-      if (today != null) todayProvider.overrideWithValue(today),
+      if (clock != null) clockProvider.overrideWithValue(clock),
+      if (mealLogs != null)
+        mealLogRepositoryProvider.overrideWithValue(mealLogs),
     ],
     child: const App(),
   );
@@ -88,7 +95,8 @@ Future<void> openApp(
   String? language,
   AppRoute route = AppRoute.welcome,
   RecipeRepository? recipes,
-  DateTime? today,
+  Clock? clock,
+  MealLogRepository? mealLogs,
   BasketRepository? basket,
   LocalStore? store,
   PhotoCreditRepository? credits,
@@ -99,7 +107,8 @@ Future<void> openApp(
     testApp(
       language: language,
       recipes: recipes,
-      today: today,
+      clock: clock,
+      mealLogs: mealLogs,
       basket: basket,
       store: store,
       credits: credits,

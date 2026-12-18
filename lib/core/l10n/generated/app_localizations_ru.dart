@@ -281,6 +281,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recipeInBasket => 'В корзине · Открыть';
 
   @override
+  String get recipeLogMeal => 'В дневник · 1 порция';
+
+  @override
+  String get recipeInDiary => 'В дневнике · Открыть';
+
+  @override
   String get recipeLoading => 'Рецепт загружается';
 
   @override
@@ -428,6 +434,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get diaryNoMeals => 'Записей о еде пока нет.';
+
+  @override
+  String diaryRemoveMeal(String dish) {
+    return '$dish: удалить из дневника';
+  }
 
   @override
   String get mealBreakfast => 'Завтрак';

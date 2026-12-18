@@ -3,6 +3,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/section_title.dart';
+import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_rise.dart';
@@ -17,12 +18,14 @@ class DiaryBody extends StatelessWidget {
     required this.state,
     required this.languageCode,
     required this.onDaySelected,
+    required this.onMealRemoved,
     super.key,
   });
 
   final DiaryState state;
   final String languageCode;
   final ValueChanged<int> onDaySelected;
+  final ValueChanged<DiaryMeal> onMealRemoved;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +57,7 @@ class DiaryBody extends StatelessWidget {
             key: ValueKey(state.selectedIndex),
             meals: meals,
             languageCode: languageCode,
+            onRemove: onMealRemoved,
           ),
         ],
       ),
