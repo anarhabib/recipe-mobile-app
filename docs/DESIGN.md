@@ -105,7 +105,7 @@ Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Di
 
 Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_fonts` package: the Onest files it downloads have no ə.
 
-- **Display:** Onest, weights 700 and 800, with tight letter spacing. The HTML screens still show Bricolage Grotesque, which has no ə and no Russian letters. Onest is about 4% wider.
+- **Display:** Onest, weights 700 and 800, with tight letter spacing. The HTML screens now use Onest too, with Azerbaijani text, real dish photos and per-serving numbers from `assets/seed/recipes.json`.
 - **Body:** Inter, weights 400, 500 and 600.
 
 | Style | Font | Size / line height | Weight | Letter spacing |

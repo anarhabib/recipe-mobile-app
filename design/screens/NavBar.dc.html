@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="utf-8">
 <title>Mise · Glass tab bar</title>
@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 </style>
@@ -28,7 +28,7 @@ body{margin:0}
       </div>
     </sc-if>
     <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{stopSearch}}" aria-label="Back to {{activeLabel}}" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:navFade .35s .2s ease both">
+      <button onClick="{{stopSearch}}" aria-label="{{activeLabel}} bölməsinə qayıt" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:navFade .35s .2s ease both">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E6A0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{activeD}}"/></svg>
       </button>
     </sc-if>
@@ -36,7 +36,7 @@ body{margin:0}
 
   <div style="position:absolute;right:0;top:0;height:64px;width:{{searchW}};border-radius:32px;overflow:hidden;background:{{searchBg}};backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-sizing:border-box;box-shadow:0 12px 32px rgba(24,32,12,.18),inset 0 1px 0 rgba(255,255,255,.9);transition:width .6s cubic-bezier(.34,1.3,.64,1),background .4s">
     <sc-if value="{{notSearching}}" hint-placeholder-val="{{ true }}">
-      <button class="navtab" onClick="{{startSearch}}" aria-label="Search recipes" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
+      <button class="navtab" onClick="{{startSearch}}" aria-label="Resept axtar" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       </button>
     </sc-if>
@@ -44,8 +44,8 @@ body{margin:0}
       <label style="display:flex;align-items:center;gap:10px;height:62px;padding:0 8px 0 18px;animation:navFade .35s .25s ease both">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6650" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
         <span style="position:absolute;width:1px;height:1px;overflow:hidden">Search recipes or ingredients</span>
-        <input placeholder="Plov, lentils, basil…" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#18200C">
-        <button onClick="{{stopSearch}}" aria-label="Close search" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:rgba(24,32,12,.08);display:flex;align-items:center;justify-content:center">
+        <input placeholder="Plov, mərci, reyhan…" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#18200C">
+        <button onClick="{{stopSearch}}" aria-label="Axtarışı bağla" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:rgba(24,32,12,.08);display:flex;align-items:center;justify-content:center">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </label>
@@ -60,10 +60,10 @@ class Component extends DCLogic {
     const active = this.props.active ?? 'discover';
     const count = this.props.basketCount ?? 0;
     const T = [
-      { id: 'discover', label: 'Discover', href: 'Home.dc.html', d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z' },
-      { id: 'diary', label: 'Nutrition diary', href: 'Nutrition.dc.html', d: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3' },
-      { id: 'basket', label: 'Basket', href: 'Basket.dc.html', d: 'M4 9h16l-1.5 11h-13zM8 9l4-5 4 5' },
-      { id: 'profile', label: 'Profile', href: 'Main.dc.html', d: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c1-4 4-6 8-6s7 2 8 6' }
+      { id: 'discover', label: 'Kəşf', href: 'Home.dc.html', d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z' },
+      { id: 'diary', label: 'Gündəlik', href: 'Nutrition.dc.html', d: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3' },
+      { id: 'basket', label: 'Səbət', href: 'Basket.dc.html', d: 'M4 9h16l-1.5 11h-13zM8 9l4-5 4 5' },
+      { id: 'profile', label: 'Profil', href: 'Main.dc.html', d: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c1-4 4-6 8-6s7 2 8 6' }
     ];
     const idx = Math.max(0, T.findIndex((t) => t.id === active));
     const s = this.state.searching;
