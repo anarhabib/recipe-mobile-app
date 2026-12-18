@@ -4,9 +4,9 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Where we are
 
-- **Phase:** 3 (state and saving). Phase 2 is done and merged (PR #16), and so is 3.1 (PR #17).
-- **Current task:** none open. 3.2 Profile, the Discover swipe deck and 3.6 Favorites are done on `feat/profile` (from `main` after PR #17), committed and pushed.
-- **Next step:** open a PR for `feat/profile` and merge it, then 3.3 GitHub Actions from the new `main`.
+- **Phase:** 3 (state and saving). Phase 2 is done and merged (PR #16), and so are 3.1 (PR #17) and 3.2 with 3.6 (PR #18).
+- **Current task:** 3.3 GitHub Actions is written on `feat/github-actions` (from `main` after PR #18). It is committed and pushed; the Actions tab shows its first run.
+- **Next step:** check that the first run of `feat/github-actions` is green, merge it, then 3.4 Diary with real meals from the new `main`.
 - **Planned next ideas (Anar, 2026-12-18):** My pantry (3.5) and "What can I cook?" (3.5a) are written out in the roadmap. Nothing is built yet.
 - **Swipe deck and favorites (3.6):** `DiscoverDeck` gives the category's recipes to `SwipeDeck`, which places `SwipeLayer`s. `SwipeMotion` holds the drag and the nudge; `SwipeJudge` (`domain/services/`) decides what a swipe means. The deck never shows the same recipe twice at once, because two photos with one Hero tag break the flight. Cards are painted back to front, so the top card is the **last** `RecipePhotoCard` (tests: `topCard`, `deckDishes`). `FavoriteRecipes` (ids, newest first) and `SwipeLearned` in `recipes/data/` save to `LocalStore`. Pages: `CategoryScreen` (`/category/:category?kitchen=`) and `FavoritesScreen` (`/profile/favorites`), both on `RecipeListPage`. Sizes in `swipe_layout.dart`. New shared pieces: `LightPage` and `GlassBackButton` (`core/widgets/`) and `fadePage` (`app/router/`) for pages above the tabs.
 - **Profile (3.2):** `features/profile/`. `ProfileScreen` has the title, a one-line `LanguageRow` with the small `LanguageSwitcher` (on `SlidingPillSelector`, whose new `pillMargin` draws a small pill in a 48 px tap area) and, at the bottom, the quiet `PhotoCreditsLink`. The middle has the `FavoritesRow`, and is free for 3.5. `PhotoCreditsScreen` is route `AppRoute.photoCredits` (`/profile/photo-credits`, above the tabs, `fadePage` fades it in). `dishCreditsProvider` joins the credits (`photoCreditRepositoryProvider`, read from `CREDITS.md` by `PhotoCreditsParser`) with the dish names from the recipes. Links open through `linkOpenerProvider` (`core/utils/`, package `url_launcher`). Sizes in `profile_layout.dart`.
@@ -40,6 +40,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **Never commit or push until Anar asks.**
 - Each task has its own branch; task 2.3 was on `feat/theme-tokens`, now merged. Once a task is committed, ask Anar whether to merge its branch into `main`. Before starting a new task, run `git branch --no-merged main`. If it lists the last task's branch, `main` doesn't have that work yet, so start the new branch from the last one.
 - After a task is merged, push `main` (only when Anar asks).
+- **GitHub Actions (3.3):** `.github/workflows/ci.yml` runs the format check, analyze and all tests on every push. It uses Flutter 3.50.3, like this computer: after a Flutter upgrade here, change `flutter-version` there too. It doesn't run build_runner, so commit the generated files. `gh` isn't installed; read the result in the Actions tab or at `https://api.github.com/repos/anarhabib/recipe-mobile-app/actions/runs`.
 
 ## Things to know before writing code
 
@@ -313,15 +314,18 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | Welcome's paragraph is the HTML's shorter copy (no ordering part), in all three languages. Removed texts: the three tag texts and `welcomeStep` | The step dots and the floating tags are gone in v3 |
 | 2026-12-18 | Tokens: `background` #F4F5F1, `surface` #FFFFFF, new `line` #E9EBE4 (theme `outline`) and `paper` #FBFCF7 for the warm ring around round photos. `AppMesh.base` points at `background` | DESIGN.md §1 v3. The ring keeps its old warm white |
 | 2026-12-18 | Discover gets only the new tokens and the mesh in 2.9d; its cards are restyled in 2.10a | 2.10a replaces Discover's layout, so restyling the old cards would be thrown away |
+| 2026-12-19 | CI runs on `push` only, not on `pull_request`, and also checks formatting | A pull request from our own branch would run the same checks twice. Formatting is already a rule before every step |
 
 ## If something looks broken
 
 - **"No supported devices connected":** the emulator isn't running. Start it as described in Environment. Don't run `flutter create .` as the message suggests: it adds Windows and web versions that we don't need.
 - **Emulator pop-up "Suggested minimum system RAM":** only a warning. Tick "Never show warnings" and press OK.
 - **Many red errors such as "Target of URI doesn't exist" or "Undefined class 'Widget'":** the editor can't find the downloaded packages. Run `flutter pub get`, then in VS Code press Ctrl+Shift+P and choose **Dart: Restart Analysis Server**. If `flutter analyze` says "No issues found", the code is fine.
+- **GitHub Actions is red but everything passes here:** open the red step and read its log. Usual causes: the two Flutter versions differ, a generated file wasn't committed, or a file name differs only in capital letters (Windows ignores that, GitHub's Linux doesn't).
 
 ## Session log (newest first)
 
+- **2026-12-19:** Task 3.3 written on `feat/github-actions`: the CI workflow (format, analyze, test on every push). The same three checks pass on this computer (413 tests), and every asset and import path matches git's capital letters. The first run on GitHub starts with the push of this commit.
 - **2026-12-18:** Discover is now a swipe deck with See all, and Favorites (3.6) is done early, on `feat/profile`. Analyze is clean and all 413 tests pass. See all marks favorites with a small heart (`PhotoCardHeart`). Checked on the emulator: dragging both ways, a short drag, See all, Favorites, the Profile row. The nudge (40) was only seen in a widget test. The pantry ideas are in the roadmap as 3.5 and 3.5a. Anar still has to check the new Azerbaijani texts.
 - **2026-12-18:** Task 3.2 done on `feat/profile`: the Profile tab with a small language switch, and Photo credits with 10 photos and links to the originals and licenses. New package `url_launcher`. Analyze and all 391 tests pass (36 new), including fit at 360 and 390 px in all three languages. Checked on the emulator in Azerbaijani: the link opens in Chrome, and the Japanese and Arabic author names show. Anar still has to check the new Azerbaijani texts (`profileCredits…`, `credits…` and `linkOpenError…` keys).
 - **2026-12-18:** Phase 3 split into 3.1–3.8. Task 3.1 done on `feat/local-storage`: the basket, Wolt switch, language and "Welcome seen" are saved with Hive. Analyze and all 355 tests pass. Checked on the emulator: after a force stop the app skips Welcome, stays in Russian and keeps the 8 basket items. No new texts.
