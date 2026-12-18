@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/l10n/own_amount_label.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/blur_rise.dart';
 import 'package:mise/core/widgets/draw_check.dart';
 import 'package:mise/core/widgets/pressable.dart';
@@ -52,7 +54,7 @@ class OwnItemRow extends StatelessWidget {
   }
 }
 
-/// The tick and the name: one button.
+/// The tick, the name and the amount: one button.
 class _Tick extends StatelessWidget {
   const new({required this.item, required this.onTap});
 
@@ -62,6 +64,7 @@ class _Tick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final amount = item.amount;
 
     return MergeSemantics(
       child: Pressable(
@@ -82,6 +85,11 @@ class _Tick extends StatelessWidget {
               Expanded(
                 child: BasketItemName(item.name, isBought: item.isBought),
               ),
+              if (amount != null)
+                Text(
+                  ownAmountLabel(AppLocalizations.of(context), amount),
+                  style: AppTypography.captionStrong,
+                ),
             ],
           ),
         ),

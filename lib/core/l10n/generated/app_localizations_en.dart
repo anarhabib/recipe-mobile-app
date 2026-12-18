@@ -784,13 +784,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareList => 'Share the list';
 
   @override
+  String get shareListEstimates => '≈ estimated amount';
+
+  @override
   String get shareListError => 'Couldn\'t share the list.';
 
   @override
   String get shareListErrorMore => 'Try again in a moment.';
 
   @override
-  String get ownItemHint => 'What else do you need?';
+  String get ownItemHint => 'For example: 2 lemons';
+
+  @override
+  String amountPacks(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString packs',
+      one: '$amountString pack',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ownItemAdd => 'Add to the list';

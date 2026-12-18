@@ -1069,6 +1069,12 @@ abstract class AppLocalizations {
   /// **'Siyahını paylaş'**
   String get shareList;
 
+  /// Near the end of the shared shopping list, when an amount has the sign ≈. Keep the sign.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ təxmini miqdar'**
+  String get shareListEstimates;
+
   /// Bold first sentence of the message when the share sheet could not open.
   ///
   /// In az, this message translates to:
@@ -1081,11 +1087,17 @@ abstract class AppLocalizations {
   /// **'Bir az sonra yenidən cəhd et.'**
   String get shareListErrorMore;
 
-  /// Hint in the text field at the top of the shopping list, where the user types their own things, such as bread. Keep it short.
+  /// Hint in the text field at the top of the shopping list, where the user types their own things. The example shows that an amount can be typed too. Keep it short.
   ///
   /// In az, this message translates to:
-  /// **'Başqa nə lazımdır?'**
+  /// **'Məsələn: 2 çörək'**
   String get ownItemHint;
+
+  /// An amount the user typed for their own item, such as 2 packs of napkins.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} paket'**
+  String amountPacks(num amount);
 
   /// Screen reader name of the check button that adds what was typed to the shopping list.
   ///

@@ -810,13 +810,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareList => 'Поделиться списком';
 
   @override
+  String get shareListEstimates => '≈ примерное количество';
+
+  @override
   String get shareListError => 'Не удалось поделиться списком.';
 
   @override
   String get shareListErrorMore => 'Попробуйте ещё раз чуть позже.';
 
   @override
-  String get ownItemHint => 'Что ещё нужно?';
+  String get ownItemHint => 'Например: 2 лимона';
+
+  @override
+  String amountPacks(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString упаковки',
+      many: '$amountString упаковок',
+      few: '$amountString упаковки',
+      one: '$amountString упаковка',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ownItemAdd => 'Добавить в список';

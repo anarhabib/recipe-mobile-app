@@ -162,9 +162,11 @@
   "recipeKeptAtHome": "Сохранено.",
   "recipeKeptAtHomeMore": "В других рецептах они тоже будут отмечены. Список в профиле.",
   "shareList": "Поделиться списком",
+  "shareListEstimates": "≈ примерное количество",
   "shareListError": "Не удалось поделиться списком.",
   "shareListErrorMore": "Попробуйте ещё раз чуть позже.",
-  "ownItemHint": "Что ещё нужно?",
+  "ownItemHint": "Например: 2 лимона",
+  "amountPacks": "{amount, plural, one{{amount} упаковка} few{{amount} упаковки} many{{amount} упаковок} other{{amount} упаковки}}",
   "ownItemAdd": "Добавить в список",
   "ownItemRemove": "{item}: удалить из списка"
 }

@@ -932,6 +932,10 @@
   "@shareList": {
     "description": "Screen reader name of the share button on the Basket. It opens the phone's share sheet."
   },
+  "shareListEstimates": "≈ təxmini miqdar",
+  "@shareListEstimates": {
+    "description": "Near the end of the shared shopping list, when an amount has the sign ≈. Keep the sign."
+  },
   "shareListError": "Siyahını paylaşmaq alınmadı.",
   "@shareListError": {
     "description": "Bold first sentence of the message when the share sheet could not open."
@@ -940,9 +944,19 @@
   "@shareListErrorMore": {
     "description": "Second sentence of the same message."
   },
-  "ownItemHint": "Başqa nə lazımdır?",
+  "ownItemHint": "Məsələn: 2 çörək",
   "@ownItemHint": {
-    "description": "Hint in the text field at the top of the shopping list, where the user types their own things, such as bread. Keep it short."
+    "description": "Hint in the text field at the top of the shopping list, where the user types their own things. The example shows that an amount can be typed too. Keep it short."
+  },
+  "amountPacks": "{amount} paket",
+  "@amountPacks": {
+    "description": "An amount the user typed for their own item, such as 2 packs of napkins.",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
   },
   "ownItemAdd": "Siyahıya əlavə et",
   "@ownItemAdd": {

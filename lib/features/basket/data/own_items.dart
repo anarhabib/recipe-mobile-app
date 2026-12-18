@@ -3,10 +3,13 @@ import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
+import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/l10n/capitalize_first.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/basket/data/dtos/own_item_dto.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
+import 'package:mise/features/basket/domain/services/own_item_parser.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_items.g.dart';
@@ -33,14 +36,18 @@ class OwnItems extends _$OwnItems {
     return const [];
   }
 
-  /// Puts [text] first on the list. Something that is there already is not
-  /// listed twice: it moves up and has to be bought again.
+  /// Puts what the user typed, such as `2 çörək`, first on the list.
+  /// Something that is there already is not listed twice: it moves up with
+  /// the new amount and has to be bought again.
   void add(String text) {
-    final name = text.trim();
-    if (name.isEmpty) return;
+    if (text.trim().isEmpty) return;
+
+    final typed = OwnItemParser.parse(text);
+    final language = ref.read(appLocaleProvider).languageCode;
+    final name = capitalizeFirst(typed.name, language);
 
     _save([
-      OwnItem(name: name),
+      typed.copyWith(name: name),
       for (final item in state)
         if (!item.isNamed(name)) item,
     ]);

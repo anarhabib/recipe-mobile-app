@@ -3,72 +3,56 @@ import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// Places the shopping list and the order card. On tall phones the card
-/// stays above the tab bar while the list scrolls; on short ones it comes
-/// after the list.
+/// Places the shopping list, and under it the slim order bar, which stays
+/// above the tab bar while the list scrolls.
 ///
-/// The list keeps its place in the tree when the card appears, so the text
+/// The list keeps its place in the tree when the bar appears, so the text
 /// field in it keeps the keyboard.
 class BasketBody extends StatelessWidget {
-  const new({required this.list, required this.orderCard, super.key});
+  const new({required this.list, required this.orderBar, super.key});
 
   final Widget list;
 
   /// Null while the basket is empty.
-  final Widget? orderCard;
+  final Widget? orderBar;
 
   @override
   Widget build(BuildContext context) {
     // The bottom padding includes the tab bar, and the keyboard while the
-    // search field is open. The card doesn't climb on top of the keyboard.
+    // search field is open. The bar doesn't climb on top of the keyboard.
     final keyboard = MediaQueryData.fromView(View.of(context)).viewInsets;
     final bottom =
         MediaQuery.paddingOf(context).bottom -
         keyboard.bottom +
         AppSpacing.gap12;
-    final hasCard = orderCard != null;
-    final card = Padding(
+    final hasBar = orderBar != null;
+    final bar = Padding(
       padding: .fromLTRB(
         BasketLayout.orderSide,
         0,
         BasketLayout.orderSide,
         bottom,
       ),
-      child: orderCard,
+      child: orderBar,
     );
-    // Without the card, the list itself ends above the tab bar.
+    // Without the bar, the list itself ends above the tab bar.
     final lastList = Padding(
-      padding: .only(bottom: hasCard ? 0 : bottom),
+      padding: .only(bottom: hasBar ? 0 : bottom),
       child: list,
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Bigger texts make the card taller, so they need more room.
-        final needed = MediaQuery.textScalerOf(context)
-            .scale(BasketLayout.pinnedRoom);
-        final isPinned = constraints.maxHeight - bottom >= needed;
-
-        if (!isPinned) {
-          return SingleChildScrollView(
-            child: Column(children: [lastList, if (hasCard) card]),
-          );
-        }
-
-        return Column(
-          children: [
-            Expanded(
-              child: _BottomFade(child: SingleChildScrollView(child: lastList)),
-            ),
-            if (hasCard) card,
-          ],
-        );
-      },
+    return Column(
+      children: [
+        Expanded(
+          child: _BottomFade(child: SingleChildScrollView(child: lastList)),
+        ),
+        if (hasBar) bar,
+      ],
     );
   }
 }
 
-/// Fades the list out just above the order card, instead of cutting it.
+/// Fades the list out just above the order bar, instead of cutting it.
 class _BottomFade extends StatelessWidget {
   const new({required this.child});
 

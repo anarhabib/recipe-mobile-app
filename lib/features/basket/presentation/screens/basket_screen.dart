@@ -16,10 +16,11 @@ import 'package:mise/features/basket/presentation/widgets/basket_header.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_rise.dart';
-import 'package:mise/features/basket/presentation/widgets/order_card.dart';
+import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
+import 'package:mise/features/basket/presentation/widgets/order_sheet.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
 
-/// The Basket tab: one shopping list for all recipes, and the order card.
+/// The Basket tab: one shopping list for all recipes, and the order bar.
 /// Design: `docs/DESIGN.md` §5 for the list, and
 /// `design/screens/Basket.dc.html` for the rest.
 class BasketScreen extends ConsumerWidget {
@@ -89,30 +90,30 @@ class BasketScreen extends ConsumerWidget {
   }
 }
 
-/// The loaded basket. While it is empty, the order card is left out.
-class _Content extends ConsumerWidget {
+/// The loaded basket. While it is empty, the order bar is left out.
+class _Content extends StatelessWidget {
   const new({required this.state});
 
   final BasketState state;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final controller = ref.read(basketControllerProvider.notifier);
 
     return BasketBody(
       list: BasketRise(order: 1, child: _List(state: state)),
-      orderCard: state.isEmpty
+      orderBar: state.isEmpty
           ? null
           : BasketRise(
               order: 2,
-              child: OrderCard(
-                state: state,
-                onNotifyTap: controller.toggleNotifyMe,
-                onOrdered: () => AppToast.show(
+              child: OrderBar(
+                onTap: () => showOrderSheet(
                   context,
-                  title: texts.basketSaved,
-                  message: texts.basketSavedMore,
+                  onOrdered: () => AppToast.show(
+                    context,
+                    title: texts.basketSaved,
+                    message: texts.basketSavedMore,
+                  ),
                 ),
               ),
             ),

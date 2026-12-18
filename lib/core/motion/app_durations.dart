@@ -194,6 +194,10 @@ abstract final class AppDurations {
   static const orderLabelFade = Duration(milliseconds: 300);
   static const orderSpinLoop = Duration(milliseconds: 800);
 
+  /// 42
+  static const orderSheetEnter = Duration(milliseconds: 400);
+  static const orderSheetExit = Duration(milliseconds: 250);
+
   // Profile.
 
   /// The header and the cards rise in one after another, as on the Basket.

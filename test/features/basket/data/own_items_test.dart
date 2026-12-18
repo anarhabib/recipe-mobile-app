@@ -4,6 +4,7 @@ import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/basket/data/own_items.dart';
+import 'package:mise/features/basket/domain/entities/own_amount.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
 
 void main() {
@@ -32,11 +33,30 @@ void main() {
     final app = startApp();
     app.read(ownItemsProvider.notifier)
       ..add('çörək')
-      ..toggle(const OwnItem(name: 'çörək'))
+      ..toggle(bread)
       ..add('Salfet')
       ..add('Çörək');
 
     expect(app.read(ownItemsProvider), [bread, napkins]);
+  });
+
+  test('typing it again with an amount changes the amount', () {
+    final app = startApp();
+    app.read(ownItemsProvider.notifier)
+      ..add('çörək')
+      ..add('3 çörək');
+
+    expect(app.read(ownItemsProvider), [
+      bread.copyWith(amount: const OwnAmount(3, OwnUnit.piece)),
+    ]);
+  });
+
+  test('items saved before amounts existed are still read', () {
+    final phone = MemoryLocalStore({
+      StoreKey.ownItems: '[{"name":"Çörək","is_bought":false}]',
+    });
+
+    expect(startApp(phone).read(ownItemsProvider), [bread]);
   });
 
   test('can be ticked, unticked and removed', () {
@@ -59,10 +79,10 @@ void main() {
     startApp(phone).read(ownItemsProvider.notifier)
       ..add('Çörək')
       ..toggle(bread)
-      ..add('Salfet');
+      ..add('2 paket salfet');
 
     expect(startApp(phone).read(ownItemsProvider), [
-      napkins,
+      napkins.copyWith(amount: const OwnAmount(2, OwnUnit.pack)),
       bread.copyWith(isBought: true),
     ]);
   });

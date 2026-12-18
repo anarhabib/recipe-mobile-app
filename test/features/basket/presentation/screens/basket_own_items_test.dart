@@ -7,7 +7,7 @@ import 'package:mise/core/widgets/keep_at_home_button.dart';
 import 'package:mise/core/widgets/toast_island.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/basket/presentation/widgets/count_text.dart';
-import 'package:mise/features/basket/presentation/widgets/order_card.dart';
+import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
@@ -90,7 +90,7 @@ void main() {
 
     await tester.tap(input);
     await addItem(tester, 'Çörək');
-    expect(find.byType(OrderCard), findsOneWidget);
+    expect(find.byType(OrderBar), findsOneWidget);
     expect(find.text('Səbətin hələ boşdur.'), findsNothing);
     expect(find.text('məhsul alınacaq'), findsOneWidget);
     expect(tester.testTextInput.isVisible, isTrue);
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Siyahıya əlavə et'));
     await tester.pumpAndSettle();
     expect(ownNames(tester), ['Salfet', 'Çörək']);
-    expect(counts(tester), [2, 2]);
+    expect(counts(tester), [2]);
     expect(tester.testTextInput.isVisible, isTrue);
 
     await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -116,11 +116,11 @@ void main() {
       basket: const ExampleBasket(),
       ownItems: _twoItems,
     );
-    expect(counts(tester), [11, 11]);
+    expect(counts(tester), [11]);
 
     await tester.tap(find.text('Çörək'));
     await tester.pumpAndSettle();
-    expect(counts(tester), [10, 10]);
+    expect(counts(tester), [10]);
     expect(find.byType(KeepAtHomeButton), findsNothing);
 
     await tester.tap(find.bySemanticsLabel('Çörək: siyahıdan sil'));
@@ -157,20 +157,22 @@ void main() {
     await share(tester);
 
     expect(shared.single.split('\n'), [
-      'Alınacaqlar',
+      '🛒 Alınacaqlar',
+      'Şah plov, Mərci şorbası',
       '',
-      '- Çörək',
-      '- Quzu kürəyi: 500 q',
-      '- Qaysı: ≈ 1 paket · 250 q',
-      '- Qovrulmuş şabalıd: 120 q lazımdır',
-      '- Sarı kişmiş: ≈ 1 paket · 250 q',
-      '- Nazik lavaş: ≈ 1 paket · 10 vərəq',
-      '- Qırmızı mərci: ≈ 1 paket · 800 q',
-      '- Soğan: ≈ 150 q',
-      '- Tomat pastası: ≈ 1 banka · 370 q',
-      '- Kök: ≈ 100 q',
+      '▫️ Çörək',
+      '▫️ Quzu kürəyi: 500 q',
+      '▫️ Qaysı: ≈ 1 paket · 250 q',
+      '▫️ Qovrulmuş şabalıd: 120 q lazımdır',
+      '▫️ Sarı kişmiş: ≈ 1 paket · 250 q',
+      '▫️ Nazik lavaş: ≈ 1 paket · 10 vərəq',
+      '▫️ Qırmızı mərci: ≈ 1 paket · 800 q',
+      '▫️ Soğan: ≈ 150 q',
+      '▫️ Tomat pastası: ≈ 1 banka · 370 q',
+      '▫️ Kök: ≈ 100 q',
       '',
-      startsWith('≈ işarəli miqdarlar təxminidir.'),
+      '≈ təxmini miqdar',
+      'mise.',
     ]);
     expect(find.byType(ToastIsland), findsNothing);
   });
@@ -179,7 +181,20 @@ void main() {
     await openBasket(tester, language: 'en', ownItems: _twoItems);
     await share(tester);
 
-    expect(shared, ['To buy\n\n- Çörək']);
+    expect(shared, ['🛒 To buy\n\n▫️ Çörək\n\nmise.']);
+  });
+
+  testWidgets('an amount typed with the name is shown and shared', (
+    tester,
+  ) async {
+    await openBasket(tester);
+    await addItem(tester, '2 çörək');
+    await addItem(tester, 'süd 1,5 l');
+
+    expect(ownNames(tester), ['Süd', 'Çörək']);
+    expect(find.text('2 ədəd'), findsOneWidget);
+    await share(tester);
+    expect(shared.single, contains('▫️ Süd: 1,5 l\n▫️ Çörək: 2 ədəd\n'));
   });
 
   testWidgets('says when the share sheet could not open', (tester) async {
@@ -203,7 +218,10 @@ void main() {
   for (final language in ['az', 'ru', 'en']) {
     testWidgets('fits 360 px with a long name in $language', (tester) async {
       await openBasket(tester, language: language, size: const Size(360, 640));
-      await addItem(tester, 'Uzun adlı bir şey və onun yanında başqa bir şey');
+      await addItem(
+        tester,
+        '12 paket uzun adlı bir şey və onun yanında başqa bir şey',
+      );
 
       expect(tester.takeException(), isNull);
     });

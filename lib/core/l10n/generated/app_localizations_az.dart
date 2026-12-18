@@ -727,13 +727,25 @@ class AppLocalizationsAz extends AppLocalizations {
   String get shareList => 'Siyahını paylaş';
 
   @override
+  String get shareListEstimates => '≈ təxmini miqdar';
+
+  @override
   String get shareListError => 'Siyahını paylaşmaq alınmadı.';
 
   @override
   String get shareListErrorMore => 'Bir az sonra yenidən cəhd et.';
 
   @override
-  String get ownItemHint => 'Başqa nə lazımdır?';
+  String get ownItemHint => 'Məsələn: 2 çörək';
+
+  @override
+  String amountPacks(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString paket';
+  }
 
   @override
   String get ownItemAdd => 'Siyahıya əlavə et';

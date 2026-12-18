@@ -162,9 +162,11 @@
   "recipeKeptAtHome": "Saved.",
   "recipeKeptAtHomeMore": "Other recipes will have them ticked too. The list is in Profile.",
   "shareList": "Share the list",
+  "shareListEstimates": "≈ estimated amount",
   "shareListError": "Couldn't share the list.",
   "shareListErrorMore": "Try again in a moment.",
-  "ownItemHint": "What else do you need?",
+  "ownItemHint": "For example: 2 lemons",
+  "amountPacks": "{amount, plural, one{{amount} pack} other{{amount} packs}}",
   "ownItemAdd": "Add to the list",
   "ownItemRemove": "Remove {item} from the list"
 }

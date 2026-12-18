@@ -15,8 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OwnItem {
 
-/// As the user typed it. No two items have the same name.
- String get name; bool get isBought;
+/// What the user typed, without the amount. No two items have the same
+/// name.
+ String get name; OwnAmount? get amount; bool get isBought;
 /// Create a copy of OwnItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +29,20 @@ $OwnItemCopyWith<OwnItem> get copyWith => _$OwnItemCopyWithImpl<OwnItem>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as OwnItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnItem&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.isBought, _this.isBought) || other.isBought == _this.isBought));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnItem&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.isBought, _this.isBought) || other.isBought == _this.isBought));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OwnItem;
-  return Object.hash(runtimeType,_this.name,_this.isBought);
+  return Object.hash(runtimeType,_this.name,_this.amount,_this.isBought);
 }
 
 @override
 String toString() {
   final _this = this as OwnItem;
-  return 'OwnItem(name: ${_this.name}, isBought: ${_this.isBought})';
+  return 'OwnItem(name: ${_this.name}, amount: ${_this.amount}, isBought: ${_this.isBought})';
 }
 
 
@@ -52,11 +53,11 @@ abstract mixin class $OwnItemCopyWith<$Res>  {
   factory $OwnItemCopyWith(OwnItem value, $Res Function(OwnItem) _then) = _$OwnItemCopyWithImpl;
 @useResult
 $Res call({
- String name, bool isBought
+ String name, OwnAmount? amount, bool isBought
 });
 
 
-
+$OwnAmountCopyWith<$Res>? get amount;
 
 }
 /// @nodoc
@@ -69,14 +70,27 @@ class _$OwnItemCopyWithImpl<$Res>
 
 /// Create a copy of OwnItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? isBought = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? amount = freezed,Object? isBought = null,}) {
   return _then(OwnItem(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,isBought: null == isBought ? _self.isBought : isBought // ignore: cast_nullable_to_non_nullable
+as String,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as OwnAmount?,isBought: null == isBought ? _self.isBought : isBought // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
+/// Create a copy of OwnItem
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OwnAmountCopyWith<$Res>? get amount {
+    if (_self.amount == null) {
+    return null;
+  }
 
+  return $OwnAmountCopyWith<$Res>(_self.amount!, (value) {
+    return _then(_self.copyWith(amount: value));
+  });
+}
 }
 
 
@@ -158,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  bool isBought)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  OwnAmount? amount,  bool isBought)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OwnItem() when $default != null:
-return $default(_that.name,_that.isBought);case _:
+return $default(_that.name,_that.amount,_that.isBought);case _:
   return orElse();
 
 }
@@ -179,10 +193,10 @@ return $default(_that.name,_that.isBought);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  bool isBought)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  OwnAmount? amount,  bool isBought)  $default,) {final _that = this;
 switch (_that) {
 case _OwnItem():
-return $default(_that.name,_that.isBought);case _:
+return $default(_that.name,_that.amount,_that.isBought);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +213,10 @@ return $default(_that.name,_that.isBought);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  bool isBought)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  OwnAmount? amount,  bool isBought)?  $default,) {final _that = this;
 switch (_that) {
 case _OwnItem() when $default != null:
-return $default(_that.name,_that.isBought);case _:
+return $default(_that.name,_that.amount,_that.isBought);case _:
   return null;
 
 }
@@ -214,11 +228,13 @@ return $default(_that.name,_that.isBought);case _:
 
 
 class _OwnItem extends OwnItem {
-  const _OwnItem({required this.name, this.isBought = false}): super._();
+  const _OwnItem({required this.name, this.amount, this.isBought = false}): super._();
   
 
-/// As the user typed it. No two items have the same name.
+/// What the user typed, without the amount. No two items have the same
+/// name.
 @override final  String name;
+@override final  OwnAmount? amount;
 @override@JsonKey() final  bool isBought;
 
 /// Create a copy of OwnItem
@@ -231,18 +247,18 @@ _$OwnItemCopyWith<_OwnItem> get copyWith => __$OwnItemCopyWithImpl<_OwnItem>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnItem&&(identical(other.name, name) || other.name == name)&&(identical(other.isBought, isBought) || other.isBought == isBought));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnItem&&(identical(other.name, name) || other.name == name)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.isBought, isBought) || other.isBought == isBought));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,isBought);
+    return Object.hash(runtimeType,name,amount,isBought);
 }
 
 @override
 String toString() {
-    return 'OwnItem(name: $name, isBought: $isBought)';
+    return 'OwnItem(name: $name, amount: $amount, isBought: $isBought)';
 }
 
 
@@ -253,11 +269,11 @@ abstract mixin class _$OwnItemCopyWith<$Res> implements $OwnItemCopyWith<$Res> {
   factory _$OwnItemCopyWith(_OwnItem value, $Res Function(_OwnItem) _then) = __$OwnItemCopyWithImpl;
 @override @useResult
 $Res call({
- String name, bool isBought
+ String name, OwnAmount? amount, bool isBought
 });
 
 
-
+@override $OwnAmountCopyWith<$Res>? get amount;
 
 }
 /// @nodoc
@@ -270,15 +286,28 @@ class __$OwnItemCopyWithImpl<$Res>
 
 /// Create a copy of OwnItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? isBought = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? amount = freezed,Object? isBought = null,}) {
   return _then(_OwnItem(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,isBought: null == isBought ? _self.isBought : isBought // ignore: cast_nullable_to_non_nullable
+as String,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as OwnAmount?,isBought: null == isBought ? _self.isBought : isBought // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
 
+/// Create a copy of OwnItem
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OwnAmountCopyWith<$Res>? get amount {
+    if (_self.amount == null) {
+    return null;
+  }
 
+  return $OwnAmountCopyWith<$Res>(_self.amount!, (value) {
+    return _then(_self.copyWith(amount: value));
+  });
+}
 }
 
 // dart format on
