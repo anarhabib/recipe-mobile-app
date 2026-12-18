@@ -5,6 +5,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_body.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_error.dart';
@@ -46,10 +47,13 @@ class DiaryScreen extends ConsumerWidget {
                 state: state,
                 languageCode: languageCode,
                 onDaySelected: controller.selectDay,
+                onMealRemoved: controller.removeMeal,
               ),
               loading: () => const DiaryLoading(),
               error: (_, _) => DiaryError(
-                onRetry: () => ref.invalidate(diaryControllerProvider),
+                onRetry: () => ref
+                  ..invalidate(mealLogStoreProvider)
+                  ..invalidate(diaryControllerProvider),
               ),
             ),
           ],

@@ -8,7 +8,7 @@ part 'recipe_detail_state.freezed.dart';
 
 /// What Recipe detail shows: the recipe, how many people it is cooked for,
 /// which ingredients are already at home, and whether the rest went to the
-/// basket. Nothing here is saved yet; Phase 3 stores the pantry and basket.
+/// basket and the dish to the diary.
 @freezed
 abstract class RecipeDetailState with _$RecipeDetailState {
   const factory({
@@ -19,6 +19,9 @@ abstract class RecipeDetailState with _$RecipeDetailState {
     /// Ingredient ids ticked as "at home".
     @Default(<String>{}) Set<String> haveIds,
     @Default(false) bool inBasket,
+
+    /// Whether the dish was logged since this screen opened.
+    @Default(false) bool inDiary,
 
     /// Whether the last servings change went up, so numbers swap upward.
     @Default(true) bool servingsRose,

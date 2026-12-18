@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$RecipeDetailState {
 
  Recipe get recipe; Kitchen get kitchen; int get servings;/// Ingredient ids ticked as "at home".
- Set<String> get haveIds; bool get inBasket;/// Whether the last servings change went up, so numbers swap upward.
+ Set<String> get haveIds; bool get inBasket;/// Whether the dish was logged since this screen opened.
+ bool get inDiary;/// Whether the last servings change went up, so numbers swap upward.
  bool get servingsRose;
 /// Create a copy of RecipeDetailState
 /// with the given fields replaced by the non-null parameter values.
@@ -29,20 +30,20 @@ $RecipeDetailStateCopyWith<RecipeDetailState> get copyWith => _$RecipeDetailStat
 @override
 bool operator ==(Object other) {
   final _this = this as RecipeDetailState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecipeDetailState&&(identical(other.recipe, _this.recipe) || other.recipe == _this.recipe)&&(identical(other.kitchen, _this.kitchen) || other.kitchen == _this.kitchen)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.haveIds, _this.haveIds)&&(identical(other.inBasket, _this.inBasket) || other.inBasket == _this.inBasket)&&(identical(other.servingsRose, _this.servingsRose) || other.servingsRose == _this.servingsRose));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecipeDetailState&&(identical(other.recipe, _this.recipe) || other.recipe == _this.recipe)&&(identical(other.kitchen, _this.kitchen) || other.kitchen == _this.kitchen)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.haveIds, _this.haveIds)&&(identical(other.inBasket, _this.inBasket) || other.inBasket == _this.inBasket)&&(identical(other.inDiary, _this.inDiary) || other.inDiary == _this.inDiary)&&(identical(other.servingsRose, _this.servingsRose) || other.servingsRose == _this.servingsRose));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RecipeDetailState;
-  return Object.hash(runtimeType,_this.recipe,_this.kitchen,_this.servings,const DeepCollectionEquality().hash(_this.haveIds),_this.inBasket,_this.servingsRose);
+  return Object.hash(runtimeType,_this.recipe,_this.kitchen,_this.servings,const DeepCollectionEquality().hash(_this.haveIds),_this.inBasket,_this.inDiary,_this.servingsRose);
 }
 
 @override
 String toString() {
   final _this = this as RecipeDetailState;
-  return 'RecipeDetailState(recipe: ${_this.recipe}, kitchen: ${_this.kitchen}, servings: ${_this.servings}, haveIds: ${_this.haveIds}, inBasket: ${_this.inBasket}, servingsRose: ${_this.servingsRose})';
+  return 'RecipeDetailState(recipe: ${_this.recipe}, kitchen: ${_this.kitchen}, servings: ${_this.servings}, haveIds: ${_this.haveIds}, inBasket: ${_this.inBasket}, inDiary: ${_this.inDiary}, servingsRose: ${_this.servingsRose})';
 }
 
 
@@ -53,7 +54,7 @@ abstract mixin class $RecipeDetailStateCopyWith<$Res>  {
   factory $RecipeDetailStateCopyWith(RecipeDetailState value, $Res Function(RecipeDetailState) _then) = _$RecipeDetailStateCopyWithImpl;
 @useResult
 $Res call({
- Recipe recipe, Kitchen kitchen, int servings, Set<String> haveIds, bool inBasket, bool servingsRose
+ Recipe recipe, Kitchen kitchen, int servings, Set<String> haveIds, bool inBasket, bool inDiary, bool servingsRose
 });
 
 
@@ -70,13 +71,14 @@ class _$RecipeDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of RecipeDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? recipe = null,Object? kitchen = null,Object? servings = null,Object? haveIds = null,Object? inBasket = null,Object? servingsRose = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? recipe = null,Object? kitchen = null,Object? servings = null,Object? haveIds = null,Object? inBasket = null,Object? inDiary = null,Object? servingsRose = null,}) {
   return _then(RecipeDetailState(
 recipe: null == recipe ? _self.recipe : recipe // ignore: cast_nullable_to_non_nullable
 as Recipe,kitchen: null == kitchen ? _self.kitchen : kitchen // ignore: cast_nullable_to_non_nullable
 as Kitchen,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,haveIds: null == haveIds ? _self.haveIds : haveIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,inBasket: null == inBasket ? _self.inBasket : inBasket // ignore: cast_nullable_to_non_nullable
+as bool,inDiary: null == inDiary ? _self.inDiary : inDiary // ignore: cast_nullable_to_non_nullable
 as bool,servingsRose: null == servingsRose ? _self.servingsRose : servingsRose // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -181,10 +183,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool servingsRose)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool inDiary,  bool servingsRose)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RecipeDetailState() when $default != null:
-return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.servingsRose);case _:
+return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.inDiary,_that.servingsRose);case _:
   return orElse();
 
 }
@@ -202,10 +204,10 @@ return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.in
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool servingsRose)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool inDiary,  bool servingsRose)  $default,) {final _that = this;
 switch (_that) {
 case _RecipeDetailState():
-return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.servingsRose);case _:
+return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.inDiary,_that.servingsRose);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -222,10 +224,10 @@ return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.in
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool servingsRose)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Recipe recipe,  Kitchen kitchen,  int servings,  Set<String> haveIds,  bool inBasket,  bool inDiary,  bool servingsRose)?  $default,) {final _that = this;
 switch (_that) {
 case _RecipeDetailState() when $default != null:
-return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.servingsRose);case _:
+return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.inBasket,_that.inDiary,_that.servingsRose);case _:
   return null;
 
 }
@@ -237,7 +239,7 @@ return $default(_that.recipe,_that.kitchen,_that.servings,_that.haveIds,_that.in
 
 
 class _RecipeDetailState extends RecipeDetailState {
-  const _RecipeDetailState({required this.recipe, required this.kitchen, required this.servings,  Set<String> haveIds = const <String>{}, this.inBasket = false, this.servingsRose = true}): _haveIds = haveIds,super._();
+  const _RecipeDetailState({required this.recipe, required this.kitchen, required this.servings,  Set<String> haveIds = const <String>{}, this.inBasket = false, this.inDiary = false, this.servingsRose = true}): _haveIds = haveIds,super._();
   
 
 @override final  Recipe recipe;
@@ -253,6 +255,8 @@ class _RecipeDetailState extends RecipeDetailState {
 }
 
 @override@JsonKey() final  bool inBasket;
+/// Whether the dish was logged since this screen opened.
+@override@JsonKey() final  bool inDiary;
 /// Whether the last servings change went up, so numbers swap upward.
 @override@JsonKey() final  bool servingsRose;
 
@@ -266,18 +270,18 @@ _$RecipeDetailStateCopyWith<_RecipeDetailState> get copyWith => __$RecipeDetailS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecipeDetailState&&(identical(other.recipe, recipe) || other.recipe == recipe)&&(identical(other.kitchen, kitchen) || other.kitchen == kitchen)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.haveIds, _haveIds)&&(identical(other.inBasket, inBasket) || other.inBasket == inBasket)&&(identical(other.servingsRose, servingsRose) || other.servingsRose == servingsRose));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecipeDetailState&&(identical(other.recipe, recipe) || other.recipe == recipe)&&(identical(other.kitchen, kitchen) || other.kitchen == kitchen)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.haveIds, _haveIds)&&(identical(other.inBasket, inBasket) || other.inBasket == inBasket)&&(identical(other.inDiary, inDiary) || other.inDiary == inDiary)&&(identical(other.servingsRose, servingsRose) || other.servingsRose == servingsRose));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,recipe,kitchen,servings,const DeepCollectionEquality().hash(_haveIds),inBasket,servingsRose);
+    return Object.hash(runtimeType,recipe,kitchen,servings,const DeepCollectionEquality().hash(_haveIds),inBasket,inDiary,servingsRose);
 }
 
 @override
 String toString() {
-    return 'RecipeDetailState(recipe: $recipe, kitchen: $kitchen, servings: $servings, haveIds: $haveIds, inBasket: $inBasket, servingsRose: $servingsRose)';
+    return 'RecipeDetailState(recipe: $recipe, kitchen: $kitchen, servings: $servings, haveIds: $haveIds, inBasket: $inBasket, inDiary: $inDiary, servingsRose: $servingsRose)';
 }
 
 
@@ -288,7 +292,7 @@ abstract mixin class _$RecipeDetailStateCopyWith<$Res> implements $RecipeDetailS
   factory _$RecipeDetailStateCopyWith(_RecipeDetailState value, $Res Function(_RecipeDetailState) _then) = __$RecipeDetailStateCopyWithImpl;
 @override @useResult
 $Res call({
- Recipe recipe, Kitchen kitchen, int servings, Set<String> haveIds, bool inBasket, bool servingsRose
+ Recipe recipe, Kitchen kitchen, int servings, Set<String> haveIds, bool inBasket, bool inDiary, bool servingsRose
 });
 
 
@@ -305,13 +309,14 @@ class __$RecipeDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of RecipeDetailState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? recipe = null,Object? kitchen = null,Object? servings = null,Object? haveIds = null,Object? inBasket = null,Object? servingsRose = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? recipe = null,Object? kitchen = null,Object? servings = null,Object? haveIds = null,Object? inBasket = null,Object? inDiary = null,Object? servingsRose = null,}) {
   return _then(_RecipeDetailState(
 recipe: null == recipe ? _self.recipe : recipe // ignore: cast_nullable_to_non_nullable
 as Recipe,kitchen: null == kitchen ? _self.kitchen : kitchen // ignore: cast_nullable_to_non_nullable
 as Kitchen,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,haveIds: null == haveIds ? _self._haveIds : haveIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,inBasket: null == inBasket ? _self.inBasket : inBasket // ignore: cast_nullable_to_non_nullable
+as bool,inDiary: null == inDiary ? _self.inDiary : inDiary // ignore: cast_nullable_to_non_nullable
 as bool,servingsRose: null == servingsRose ? _self.servingsRose : servingsRose // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

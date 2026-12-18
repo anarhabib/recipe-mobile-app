@@ -11,10 +11,16 @@ import 'package:mise/features/nutrition/presentation/widgets/meal_row.dart';
 /// The meals of one day. The rows blur in one after another (animation 20).
 /// Give it a new `key` for another day, and they play again.
 class MealList extends StatelessWidget {
-  const new({required this.meals, required this.languageCode, super.key});
+  const new({
+    required this.meals,
+    required this.languageCode,
+    required this.onRemove,
+    super.key,
+  });
 
   final List<DiaryMeal> meals;
   final String languageCode;
+  final ValueChanged<DiaryMeal> onRemove;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +33,11 @@ class MealList extends StatelessWidget {
         for (final (index, meal) in meals.indexed)
           _MealRise(
             order: index,
-            child: MealRow(meal: meal, languageCode: languageCode),
+            child: MealRow(
+              meal: meal,
+              languageCode: languageCode,
+              onRemove: () => onRemove(meal),
+            ),
           ),
       ],
     );

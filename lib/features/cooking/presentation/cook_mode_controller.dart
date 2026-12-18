@@ -5,6 +5,7 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/features/cooking/domain/cooking_session.dart';
 import 'package:mise/features/cooking/domain/step_timer.dart';
+import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -39,6 +40,11 @@ class CookModeController extends _$CookModeController {
   void nextStep() => _move((session) => session.next());
 
   void previousStep() => _move((session) => session.previous());
+
+  /// Writes the finished dish into the diary.
+  Future<void> logMeal() {
+    return ref.read(mealLogStoreProvider.notifier).logNow(recipeId);
+  }
 
   /// Starts, pauses, continues or restarts the step's timer.
   void toggleTimer() {

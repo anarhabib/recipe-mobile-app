@@ -8,17 +8,17 @@ part of 'diary_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Loads this week's meals with their recipes, and remembers the picked
+/// Joins this week's meals with their recipes, and remembers the picked
 /// day. It starts on today.
 
 @ProviderFor(DiaryController)
 final diaryControllerProvider = DiaryControllerProvider._();
 
-/// Loads this week's meals with their recipes, and remembers the picked
+/// Joins this week's meals with their recipes, and remembers the picked
 /// day. It starts on today.
 final class DiaryControllerProvider
     extends $AsyncNotifierProvider<DiaryController, DiaryState> {
-  /// Loads this week's meals with their recipes, and remembers the picked
+  /// Joins this week's meals with their recipes, and remembers the picked
   /// day. It starts on today.
   DiaryControllerProvider._()
     : super(
@@ -39,9 +39,9 @@ final class DiaryControllerProvider
   DiaryController create() => DiaryController();
 }
 
-String _$diaryControllerHash() => r'eacb704d7b41e32a43e508c07b355f22a3ae892e';
+String _$diaryControllerHash() => r'2d87cf9642651671cd23c104aedab7c8603e8e4a';
 
-/// Loads this week's meals with their recipes, and remembers the picked
+/// Joins this week's meals with their recipes, and remembers the picked
 /// day. It starts on today.
 
 abstract class _$DiaryController extends $AsyncNotifier<DiaryState> {

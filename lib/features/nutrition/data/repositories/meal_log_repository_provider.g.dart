@@ -8,14 +8,12 @@ part of 'meal_log_repository_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where the app gets logged meals. Phase 3 swaps this one line for a
-/// repository that saves them on the phone.
+/// Where the app gets logged meals and saves them: on the phone.
 
 @ProviderFor(mealLogRepository)
 final mealLogRepositoryProvider = MealLogRepositoryProvider._();
 
-/// Where the app gets logged meals. Phase 3 swaps this one line for a
-/// repository that saves them on the phone.
+/// Where the app gets logged meals and saves them: on the phone.
 
 final class MealLogRepositoryProvider
     extends
@@ -25,8 +23,7 @@ final class MealLogRepositoryProvider
           MealLogRepository
         >
     with $Provider<MealLogRepository> {
-  /// Where the app gets logged meals. Phase 3 swaps this one line for a
-  /// repository that saves them on the phone.
+  /// Where the app gets logged meals and saves them: on the phone.
   MealLogRepositoryProvider._()
     : super(
         from: null,
@@ -61,4 +58,4 @@ final class MealLogRepositoryProvider
   }
 }
 
-String _$mealLogRepositoryHash() => r'12feb2444d4dedf30acf8a1bb282bcd32acbe92f';
+String _$mealLogRepositoryHash() => r'682916ac9f4e3b2e1966f0ff2230add6e4a592ef';

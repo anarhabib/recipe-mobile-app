@@ -254,6 +254,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get recipeInBasket => 'Səbətdədir · Bax';
 
   @override
+  String get recipeLogMeal => 'Gündəliyə yaz · 1 porsiya';
+
+  @override
+  String get recipeInDiary => 'Gündəlikdədir · Bax';
+
+  @override
   String get recipeLoading => 'Resept yüklənir';
 
   @override
@@ -393,6 +399,11 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get diaryNoMeals => 'Hələ yemək yazılmayıb.';
+
+  @override
+  String diaryRemoveMeal(String dish) {
+    return '$dish: gündəlikdən sil';
+  }
 
   @override
   String get mealBreakfast => 'Səhər yeməyi';

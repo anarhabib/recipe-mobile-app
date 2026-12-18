@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +30,13 @@ class CookModeScreen extends ConsumerWidget {
     }
   }
 
+  /// Logs the meal and shows it in the Diary.
+  void _finish(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(cookModeControllerProvider(recipeId).notifier);
+    unawaited(controller.logMeal());
+    context.goNamed(AppRoute.diary.name);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = cookModeControllerProvider(recipeId);
@@ -46,8 +55,7 @@ class CookModeScreen extends ConsumerWidget {
           session: session,
           languageCode: languageCode,
           controller: ref.read(provider.notifier),
-          // Writing the meal to the diary comes in Phase 3.
-          onDone: () => context.goNamed(AppRoute.diary.name),
+          onDone: () => _finish(context, ref),
         ),
         // The recipe is already in memory, so this shows only for a moment.
         loading: () => Semantics(

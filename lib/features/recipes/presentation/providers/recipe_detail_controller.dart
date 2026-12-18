@@ -2,6 +2,7 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -92,6 +93,16 @@ class RecipeDetailController extends _$RecipeDetailController {
             ],
           ),
         );
+  }
+
+  /// Writes one serving into the diary, whatever the stepper says: that is
+  /// how many people it is cooked for, not how much one person eats.
+  Future<void> logMeal() async {
+    final current = state.value;
+    if (current == null || current.inDiary) return;
+
+    state = AsyncData(current.copyWith(inDiary: true));
+    await ref.read(mealLogStoreProvider.notifier).logNow(current.recipe.id);
   }
 
   // A failure becomes Riverpod's error state, which the screen shows.

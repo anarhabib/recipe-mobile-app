@@ -4,13 +4,39 @@ import 'package:mise/app/router/app_router.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_theme.dart';
+import 'package:mise/core/utils/today.dart';
 
 /// The root widget: theme, language and the router.
-class App extends ConsumerWidget {
+///
+/// It also looks at the date again when the app comes back to the front, so
+/// the Diary moves on to a new day.
+class App extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<App> createState() => _AppState();
+}
+
+class _AppState extends ConsumerState<App> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      // On the same day the date is equal, and nothing is rebuilt.
+      onResume: () => ref.invalidate(todayProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       // The ribbon would cover the basket's number on Recipe detail.
       debugShowCheckedModeBanner: false,

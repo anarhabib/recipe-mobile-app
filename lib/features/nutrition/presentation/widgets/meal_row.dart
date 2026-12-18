@@ -8,47 +8,76 @@ import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
+import 'package:mise/features/nutrition/presentation/widgets/meal_remove_button.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
-/// its calories.
+/// its calories, with a cross to take it out.
 class MealRow extends StatelessWidget {
-  const new({required this.meal, required this.languageCode, super.key});
+  const new({
+    required this.meal,
+    required this.languageCode,
+    required this.onRemove,
+    super.key,
+  });
 
   final DiaryMeal meal;
   final String languageCode;
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
     final surface = Theme.of(context).colorScheme.surface;
+    final dish = meal.recipe.title.resolve(languageCode);
+
+    return GlassSurface(
+      borderRadius: DiaryLayout.mealRadius,
+      fill: surface.withValues(alpha: AppGlass.meshCardFill),
+      // See WeekStrip: no blur on the smooth gradient.
+      blurred: false,
+      child: Row(
+        children: [
+          Expanded(
+            child: _Content(meal: meal, dish: dish),
+          ),
+          MealRemoveButton(dish: dish, onTap: onRemove),
+        ],
+      ),
+    );
+  }
+}
+
+/// Everything before the cross. Screen readers hear it as one text.
+class _Content extends StatelessWidget {
+  const new({required this.meal, required this.dish});
+
+  final DiaryMeal meal;
+  final String dish;
+
+  @override
+  Widget build(BuildContext context) {
     final calories = meal.nutrition.calories.round();
 
     return MergeSemantics(
-      child: GlassSurface(
-        borderRadius: DiaryLayout.mealRadius,
-        fill: surface.withValues(alpha: AppGlass.meshCardFill),
-        // See WeekStrip: no blur on the smooth gradient.
-        blurred: false,
-        child: Padding(
-          padding: const .all(DiaryLayout.mealInset),
-          child: Row(
-            spacing: AppSpacing.gap12,
-            children: [
-              MealPhoto(recipe: meal.recipe),
-              Expanded(
-                child: _Names(
-                  slot: meal.log.slot,
-                  dish: meal.recipe.title.resolve(languageCode),
-                ),
-              ),
-              Padding(
-                padding: const .only(right: AppSpacing.gap6),
-                child: Text(
-                  AppLocalizations.of(context).diaryKcal(calories),
-                  style: AppTypography.labelStrong,
-                ),
-              ),
-            ],
-          ),
+      child: Padding(
+        // The cross has its own space at the end.
+        padding: const .fromLTRB(
+          DiaryLayout.mealInset,
+          DiaryLayout.mealInset,
+          0,
+          DiaryLayout.mealInset,
+        ),
+        child: Row(
+          spacing: AppSpacing.gap12,
+          children: [
+            MealPhoto(recipe: meal.recipe),
+            Expanded(
+              child: _Names(slot: meal.log.slot, dish: dish),
+            ),
+            Text(
+              AppLocalizations.of(context).diaryKcal(calories),
+              style: AppTypography.labelStrong,
+            ),
+          ],
         ),
       ),
     );

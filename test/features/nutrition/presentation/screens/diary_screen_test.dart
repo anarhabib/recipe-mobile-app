@@ -16,6 +16,7 @@ import 'package:mise/features/recipes/presentation/screens/discover_screen.dart'
 
 import '../../../../app/open_app.dart';
 import '../../../recipes/presentation/screens/discover_test_repositories.dart';
+import '../../example_week.dart';
 
 // A Friday.
 final _today = DateTime(2026, 12, 18);
@@ -36,7 +37,8 @@ Future<void> _openDiary(
     language: language,
     route: AppRoute.diary,
     recipes: recipes,
-    today: _today,
+    clock: () => _today,
+    mealLogs: ExampleWeek(today: _today),
   );
 }
 
@@ -133,7 +135,13 @@ void main() {
   testWidgets('plays its animations and ends on the right number', (
     tester,
   ) async {
-    await tester.pumpWidget(testApp(language: 'az', today: _today));
+    await tester.pumpWidget(
+      testApp(
+        language: 'az',
+        clock: () => _today,
+        mealLogs: ExampleWeek(today: _today),
+      ),
+    );
     goTo(tester, AppRoute.diary);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
