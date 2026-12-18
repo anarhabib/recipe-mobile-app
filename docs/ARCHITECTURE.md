@@ -186,7 +186,7 @@ Rule: no domain logic is merged without a unit test.
 
 - `main` is always runnable. Use one branch per task (`feat/recipe-detail`, `fix/timer-reset`).
 - Use small commits with conventional messages (`feat: add servings stepper`).
-- Add a GitHub Actions workflow in Phase 3: `flutter analyze` and `flutter test` on every push.
+- GitHub Actions (`.github/workflows/ci.yml`) runs the format check, `flutter analyze` and `flutter test` on every push. Merge a pull request only when it is green.
 
 ## 12. Languages
 

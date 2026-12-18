@@ -126,7 +126,7 @@ You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Ro
 One task per session, in this order. Split on 2026-12-18. The servings stepper, ingredient ticks, category switching and add to basket already work since Phase 2.
 - [x] **3.1 Saving on the phone:** `LocalStore` on Hive CE. The basket with its ticks, the Wolt switch, the language and "Welcome was seen" survive a restart.
 - [x] **3.2 Profile:** language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses. Early, because since 3.1 Welcome shows only once and it holds the only language switch.
-- [ ] **3.3 GitHub Actions:** run analyze and test on every push.
+- [x] **3.3 GitHub Actions:** run the format check, analyze and all tests on every push (`.github/workflows/ci.yml`).
 - [ ] **3.4 Diary with real meals:** save `MealLog`s with `LocalStore` in place of the example week. Log meal writes to the diary, and so does Done in cooking mode. Refresh `todayProvider` when the app comes back to the front.
 - [ ] **3.5 My pantry** (Anar's idea, 2026-12-18): the user picks the ingredients they have at home once, and every recipe knows about them. Opened from Profile, saved with `LocalStore`.
   - A screen to search all ingredients and tap the ones at home. Design it first; there is no HTML.
