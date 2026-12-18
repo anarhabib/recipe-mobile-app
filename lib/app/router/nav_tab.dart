@@ -44,7 +44,7 @@ class NavTab extends StatelessWidget {
   /// fly to.
   final Key? iconKey;
 
-  /// Sits on the circle's top right corner.
+  /// Sits on the circle's edge at the top right.
   final Widget? badge;
 
   @override
@@ -70,12 +70,14 @@ class NavTab extends StatelessWidget {
               duration: AppDurations.lensPress,
               child: Stack(
                 fit: .expand,
+                // The badge sticks out a little.
+                clipBehavior: .none,
                 children: [
                   _TabCircle(icon: icon, isActive: isActive, iconKey: iconKey),
                   if (badge != null)
                     Positioned(
-                      top: NavLayout.badgeInset,
-                      right: NavLayout.badgeInset,
+                      top: -NavLayout.badgeOut,
+                      right: -NavLayout.badgeOut,
                       child: badge,
                     ),
                 ],

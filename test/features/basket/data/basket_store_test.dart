@@ -41,6 +41,37 @@ void main() {
     expect(count(), 2);
   });
 
+  group('adding a recipe again', () {
+    Future<Set<String>> boughtAfter(BasketEntry again) async {
+      await store().add(again);
+
+      return container.read(basketStoreProvider).requireValue.single.boughtIds;
+    }
+
+    setUp(() async {
+      await store().add(plov);
+      store()
+        ..toggleBought(recipeId: 'plov', ingredientId: 'onion')
+        ..toggleBought(recipeId: 'plov', ingredientId: 'ghee');
+    });
+
+    test('keeps what is bought and still on the list', () async {
+      final again = plov.copyWith(ingredientIds: ['rice', 'onion']);
+
+      expect(await boughtAfter(again), {'onion'});
+    });
+
+    test('for more people starts the shopping again', () async {
+      expect(await boughtAfter(plov.copyWith(servings: 8)), isEmpty);
+    });
+
+    test('after everything was bought starts the shopping again', () async {
+      store().toggleBought(recipeId: 'plov', ingredientId: 'rice');
+
+      expect(await boughtAfter(plov), isEmpty);
+    });
+  });
+
   test('bought things are not counted', () async {
     await store().add(plov);
     await store().add(soup);

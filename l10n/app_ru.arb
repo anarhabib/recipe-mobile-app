@@ -132,5 +132,17 @@
   "favoriteButton": "В избранном",
   "favorites": "Избранное",
   "favoritesCount": "{count, plural, =0{Пока пусто} one{{count} рецепт} few{{count} рецепта} many{{count} рецептов} other{{count} рецепта}}",
-  "favoritesEmpty": "Пока нет избранных рецептов. В разделе «Обзор» смахните карточку вправо."
+  "favoritesEmpty": "Пока нет избранных рецептов. В разделе «Обзор» смахните карточку вправо.",
+  "pantry": "Есть дома",
+  "pantryCount": "{count, plural, =0{Пока пусто} one{{count} продукт} few{{count} продукта} many{{count} продуктов} other{{count} продукта}}",
+  "pantryIntro": "Выберите, что есть дома. В рецептах эти продукты будут уже отмечены и не попадут в корзину.",
+  "pantrySearch": "Найти продукт",
+  "pantrySearchClear": "Очистить поиск",
+  "pantryNotFound": "Такого продукта нет.",
+  "pantryLoading": "Продукты загружаются",
+  "pantryLoadError": "Не удалось загрузить продукты.",
+  "recipeKeepAtHome": "Запомнить · {count}",
+  "recipeKeepAtHomeLabel": "{count, plural, one{Запомнить, что {count} продукт есть дома} few{Запомнить, что {count} продукта есть дома} many{Запомнить, что {count} продуктов есть дома} other{Запомнить, что {count} продукта есть дома}}",
+  "recipeKeptAtHome": "Сохранено.",
+  "recipeKeptAtHomeMore": "В других рецептах они тоже будут отмечены. Список в профиле."
 }

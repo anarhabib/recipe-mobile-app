@@ -132,5 +132,17 @@
   "favoriteButton": "In favorites",
   "favorites": "Favorites",
   "favoritesCount": "{count, plural, =0{Nothing yet} one{{count} recipe} other{{count} recipes}}",
-  "favoritesEmpty": "No favorites yet. On Discover, swipe a card to the right."
+  "favoritesEmpty": "No favorites yet. On Discover, swipe a card to the right.",
+  "pantry": "My pantry",
+  "pantryCount": "{count, plural, =0{Nothing yet} one{{count} item} other{{count} items}}",
+  "pantryIntro": "Tap what you have at home. Recipes will have it ticked already and leave it out of the basket.",
+  "pantrySearch": "Find an ingredient",
+  "pantrySearchClear": "Clear the search",
+  "pantryNotFound": "No such ingredient.",
+  "pantryLoading": "Loading ingredients",
+  "pantryLoadError": "Couldn't load the ingredients.",
+  "recipeKeepAtHome": "Remember · {count}",
+  "recipeKeepAtHomeLabel": "{count, plural, one{Keep {count} item in my pantry} other{Keep {count} items in my pantry}}",
+  "recipeKeptAtHome": "Saved.",
+  "recipeKeptAtHomeMore": "Other recipes will have them ticked too. The list is in Profile."
 }

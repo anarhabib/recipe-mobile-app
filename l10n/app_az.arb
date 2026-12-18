@@ -736,5 +736,71 @@
   "favoritesEmpty": "Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.",
   "@favoritesEmpty": {
     "description": "Shown on Favorites when nothing is saved."
+  },
+  "pantry": "Evdə olanlar",
+  "@pantry": {
+    "description": "Row on Profile and the title of the screen with the ingredients the user has at home."
+  },
+  "pantryCount": "{count, plural, =0{Hələ boşdur} other{{count} məhsul}}",
+  "@pantryCount": {
+    "description": "How many ingredients are at home, on the Profile row.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "pantryIntro": "Evdə olanları seç. Reseptlərdə hazır işarələnəcək və səbətə düşməyəcək.",
+  "@pantryIntro": {
+    "description": "Under the title of the pantry screen."
+  },
+  "pantrySearch": "Məhsul axtar",
+  "@pantrySearch": {
+    "description": "Hint in the search field of the pantry."
+  },
+  "pantrySearchClear": "Axtarışı təmizlə",
+  "@pantrySearchClear": {
+    "description": "Screen reader name of the X in the search field."
+  },
+  "pantryNotFound": "Belə məhsul tapılmadı.",
+  "@pantryNotFound": {
+    "description": "Shown when the pantry search finds nothing."
+  },
+  "pantryLoading": "Məhsullar yüklənir",
+  "@pantryLoading": {
+    "description": "Screen reader text while the ingredients load."
+  },
+  "pantryLoadError": "Məhsulları yükləmək alınmadı.",
+  "@pantryLoadError": {
+    "description": "Shown when the ingredients can't be read."
+  },
+  "recipeKeepAtHome": "Yadda saxla · {count}",
+  "@recipeKeepAtHome": {
+    "description": "Small button next to the Ingredients title, after the user ticks something at home. Keeps the ticked ingredients in the pantry.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "recipeKeepAtHomeLabel": "{count, plural, other{{count} məhsulu evdə olanlara əlavə et}}",
+  "@recipeKeepAtHomeLabel": {
+    "description": "Screen reader name of the same button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "recipeKeptAtHome": "Yadda saxlanıldı.",
+  "@recipeKeptAtHome": {
+    "description": "Bold first sentence of the message after the ticked ingredients are kept."
+  },
+  "recipeKeptAtHomeMore": "Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.",
+  "@recipeKeptAtHomeMore": {
+    "description": "Second sentence of the same message."
   }
 }

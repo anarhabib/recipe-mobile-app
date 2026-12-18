@@ -112,11 +112,13 @@ class _Scrolling extends StatelessWidget {
               onOpenDiary: actions.openDiary,
             ),
           ),
-          const SizedBox(height: AppSpacing.gap22),
+          // The title is as tall as a button, so it brings its own space.
+          const SizedBox(height: AppSpacing.gap8),
           RecipeIngredients(
             state: state,
             languageCode: languageCode,
             onToggle: actions.toggleHave,
+            onKeepAtHome: actions.keepAtHome,
           ),
         ],
       ),

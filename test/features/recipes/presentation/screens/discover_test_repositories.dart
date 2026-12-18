@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
@@ -21,6 +22,13 @@ class FlakyRepository implements RecipeRepository {
   }
 
   @override
+  Future<Result<List<Ingredient>>> ingredients() {
+    if (failing) return Future.syncValue(const Err(DataFailure()));
+
+    return _seed.ingredients();
+  }
+
+  @override
   Future<Result<List<Recipe>>> recipes() => _seed.recipes();
 
   @override
@@ -33,6 +41,9 @@ class SlowRepository implements RecipeRepository {
 
   @override
   Future<Result<List<Kitchen>>> kitchens() => _never.future;
+
+  @override
+  Future<Result<List<Ingredient>>> ingredients() => _never.future;
 
   @override
   Future<Result<List<Recipe>>> recipes() => _never.future;

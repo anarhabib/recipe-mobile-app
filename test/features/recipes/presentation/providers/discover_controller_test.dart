@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
@@ -25,6 +26,9 @@ class _StubRepository implements RecipeRepository {
 
     return Ok(kitchenList);
   }
+
+  @override
+  Future<Result<List<Ingredient>>> ingredients() async => const Ok([]);
 
   @override
   Future<Result<List<Recipe>>> recipes() async {

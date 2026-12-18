@@ -27,6 +27,14 @@ Future<void> openRecipe(
     recipes: recipes,
     clock: clock,
   );
+  await reopenRecipe(tester, id: id);
+}
+
+/// Opens Recipe detail for [id] in the app that is already open.
+Future<void> reopenRecipe(
+  WidgetTester tester, {
+  String id = 'shah-plov',
+}) async {
   ProviderScope.containerOf(tester.element(find.byType(App)))
       .read(appRouterProvider)
       .goNamed(AppRoute.recipe.name, pathParameters: {'id': id});

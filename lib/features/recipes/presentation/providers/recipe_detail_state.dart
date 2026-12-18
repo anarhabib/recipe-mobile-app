@@ -18,6 +18,9 @@ abstract class RecipeDetailState with _$RecipeDetailState {
 
     /// Ingredient ids ticked as "at home".
     @Default(<String>{}) Set<String> haveIds,
+
+    /// Ingredient ids the user keeps in the pantry, for every recipe.
+    @Default(<String>{}) Set<String> pantryIds,
     @Default(false) bool inBasket,
 
     /// Whether the dish was logged since this screen opened.
@@ -37,6 +40,10 @@ abstract class RecipeDetailState with _$RecipeDetailState {
 
   /// How many ingredients are not at home and would go to the basket.
   int get missingCount => recipe.ingredients.where((line) => !has(line)).length;
+
+  /// The ticked ingredients the pantry doesn't know yet, which the screen
+  /// offers to keep there.
+  Set<String> get newAtHomeIds => haveIds.difference(pantryIds);
 
   /// The amount of [line] for [servings], rounded for the cook.
   double amountOf(RecipeIngredient line) {
