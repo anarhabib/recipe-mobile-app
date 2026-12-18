@@ -25,6 +25,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Профиль';
 
   @override
+  String get navSearch => 'Найти рецепт';
+
+  @override
+  String get navSearchHint => 'Плов, чечевица, базилик…';
+
+  @override
+  String get navSearchClose => 'Закрыть поиск';
+
+  @override
+  String navBackToTab(String tab) {
+    return 'Вернуться в раздел «$tab»';
+  }
+
+  @override
   String get logoWordmark => 'mise';
 
   @override

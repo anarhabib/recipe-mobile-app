@@ -1,0 +1,42 @@
+import 'dart:ui';
+
+/// Frosted glass values, from `docs/DESIGN.md` §1b.
+///
+/// Fill amounts are opacities from 0 to 1, used with a color from the theme:
+/// `colors.surface.withValues(alpha: AppGlass.lightFill)`.
+abstract final class AppGlass {
+  /// How much the background behind plain glass is blurred.
+  static const double blur = 20;
+
+  /// Tinted glass buttons blur a little less.
+  static const double tintedBlur = 16;
+
+  /// Plain glass: cards, chips and light buttons.
+  static const double lightFill = 0.55;
+
+  /// The tab bar, a little more solid so the icons stay readable.
+  static const double barFill = 0.62;
+
+  /// The open search field.
+  static const double fieldFill = 0.78;
+
+  /// Tinted glass buttons keep most of their color.
+  static const double tintedFill = 0.88;
+
+  /// Used instead of blur when the phone asks for high contrast.
+  static const double solidFill = 0.92;
+
+  /// The light edge and top highlight of every glass surface.
+  static const edge = Color(0xFFFFFFFF);
+
+  static const double plainBorder = 0.72;
+  static const double plainHighlight = 0.9;
+  static const double tintedBorder = 0.38;
+  static const double tintedHighlight = 0.5;
+
+  /// The faint dark line along the bottom of tinted buttons.
+  static const double tintedBottomLine = 0.08;
+
+  /// Width of the edge, the highlight and the bottom line.
+  static const double lineWidth = 1;
+}

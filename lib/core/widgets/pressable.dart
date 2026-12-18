@@ -13,6 +13,7 @@ class Pressable extends StatefulWidget {
     required this.onTap,
     required this.child,
     this.pressedScale = 0.96,
+    this.duration = AppDurations.press,
     this.semanticLabel,
     super.key,
   });
@@ -21,7 +22,12 @@ class Pressable extends StatefulWidget {
   final Widget child;
 
   /// How small [child] gets while pressed: 0.92 to 0.97 in the design.
+  /// Above 1 it grows instead, like the tab bar's lens (animation 32).
   final double pressedScale;
+
+  /// How long the scale takes. Tab bar buttons use the slower
+  /// [AppDurations.lensPress].
+  final Duration duration;
   final String? semanticLabel;
 
   @override
@@ -50,7 +56,7 @@ class _PressableState extends State<Pressable> {
         behavior: .opaque,
         child: AnimatedScale(
           scale: _isPressed ? widget.pressedScale : 1,
-          duration: ReducedMotion.duration(context, AppDurations.press),
+          duration: ReducedMotion.duration(context, widget.duration),
           curve: AppCurves.spring,
           child: widget.child,
         ),

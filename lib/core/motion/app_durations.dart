@@ -22,6 +22,16 @@ abstract final class AppDurations {
 
   /// 30
   static const navSlide = Duration(milliseconds: 500);
+  static const navCapsuleIntro = Duration(milliseconds: 700);
+  static const navCapsuleIntroDelay = Duration(milliseconds: 150);
+
+  /// 32
+  static const lensPress = Duration(milliseconds: 250);
+
+  /// 33
+  static const searchMorph = Duration(milliseconds: 600);
+  static const searchFade = Duration(milliseconds: 350);
+  static const searchFadeDelay = Duration(milliseconds: 200);
 
   /// 10
   static const flyToBasket = Duration(milliseconds: 800);

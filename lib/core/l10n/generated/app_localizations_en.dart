@@ -25,6 +25,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
+  String get navSearch => 'Search recipes';
+
+  @override
+  String get navSearchHint => 'Plov, lentils, basil…';
+
+  @override
+  String get navSearchClose => 'Close search';
+
+  @override
+  String navBackToTab(String tab) {
+    return 'Back to $tab';
+  }
+
+  @override
   String get logoWordmark => 'mise';
 
   @override

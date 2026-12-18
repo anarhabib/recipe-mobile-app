@@ -25,6 +25,20 @@ class AppLocalizationsAz extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
+  String get navSearch => 'Resept axtar';
+
+  @override
+  String get navSearchHint => 'Plov, mərci, reyhan…';
+
+  @override
+  String get navSearchClose => 'Axtarışı bağla';
+
+  @override
+  String navBackToTab(String tab) {
+    return '$tab bölməsinə qayıt';
+  }
+
+  @override
   String get logoWordmark => 'mise';
 
   @override

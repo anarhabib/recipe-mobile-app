@@ -63,7 +63,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.text('Kəşf'), findsNWidgets(2));
+      expect(find.text('Kəşf'), findsOneWidget);
     });
 
     testWidgets('sliding the knob to the end opens Discover', (tester) async {
@@ -74,7 +74,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.text('Kəşf'), findsNWidgets(2));
+      expect(find.text('Kəşf'), findsOneWidget);
     });
 
     testWidgets('a short slide springs back and stays on Welcome', (
@@ -96,7 +96,7 @@ void main() {
       await tester.tap(find.text('Keç'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Kəşf'), findsNWidgets(2));
+      expect(find.text('Kəşf'), findsOneWidget);
     });
 
     testWidgets('the switch changes the language at once', (tester) async {

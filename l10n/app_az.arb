@@ -20,6 +20,28 @@
   "@navProfile": {
     "description": "Bottom nav tab and the title of the Profile tab."
   },
+  "navSearch": "Resept axtar",
+  "@navSearch": {
+    "description": "Screen reader name of the round Search button next to the tab bar."
+  },
+  "navSearchHint": "Plov, mərci, reyhan…",
+  "@navSearchHint": {
+    "description": "Placeholder in the open search field in the tab bar. Example dishes and ingredients."
+  },
+  "navSearchClose": "Axtarışı bağla",
+  "@navSearchClose": {
+    "description": "Screen reader name of the close button in the open search field."
+  },
+  "navBackToTab": "{tab} bölməsinə qayıt",
+  "@navBackToTab": {
+    "description": "Screen reader name of the small circle that replaces the tabs while search is open. Tapping it closes search.",
+    "placeholders": {
+      "tab": {
+        "type": "String",
+        "example": "Kəşf"
+      }
+    }
+  },
   "logoWordmark": "mise",
   "@logoWordmark": {
     "description": "The lowercase wordmark in the logo, followed by a colored dot. Not translated."

@@ -127,6 +127,30 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get navProfile;
 
+  /// Screen reader name of the round Search button next to the tab bar.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept axtar'**
+  String get navSearch;
+
+  /// Placeholder in the open search field in the tab bar. Example dishes and ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Plov, mərci, reyhan…'**
+  String get navSearchHint;
+
+  /// Screen reader name of the close button in the open search field.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarışı bağla'**
+  String get navSearchClose;
+
+  /// Screen reader name of the small circle that replaces the tabs while search is open. Tapping it closes search.
+  ///
+  /// In az, this message translates to:
+  /// **'{tab} bölməsinə qayıt'**
+  String navBackToTab(String tab);
+
   /// The lowercase wordmark in the logo, followed by a colored dot. Not translated.
   ///
   /// In az, this message translates to:

@@ -17,17 +17,18 @@ void main() {
       expect(find.text('Bişirməyə başla'), findsOneWidget);
     });
 
-    // The Discover name shows twice: as the screen title and in the nav pill.
+    // The screen title. The tab bar has no text, only labels for screen
+    // readers.
     testWidgets('shows Russian when the language is Russian', (tester) async {
       await openApp(tester, language: 'ru', route: AppRoute.discover);
 
-      expect(find.text('Обзор'), findsNWidgets(2));
+      expect(find.text('Обзор'), findsOneWidget);
     });
 
     testWidgets('shows English when the language is English', (tester) async {
       await openApp(tester, language: 'en', route: AppRoute.discover);
 
-      expect(find.text('Discover'), findsNWidgets(2));
+      expect(find.text('Discover'), findsOneWidget);
     });
   });
 }
