@@ -6,7 +6,7 @@ You are working with Anar on **Mise**, a Flutter recipe, nutrition and ingredien
 1. `docs/PROGRESS.md`: where the last session stopped, the next step, and facts about this computer and Flutter version.
 2. `docs/ROADMAP.md`: what we're building, and the numbered task list.
 3. `docs/ARCHITECTURE.md`: folder structure, layers, packages and rules. Follow it exactly.
-4. `docs/DESIGN.md`: colors, type, spacing and the animation catalog. Every visual decision comes from here.
+4. `docs/DESIGN.md`: colors, glass, tab bar, real photos, type, spacing and the animation catalog. Every visual decision comes from here.
 5. `design/screens/*.dc.html`: the HTML reference for each screen (layout, copy, sizes). Read only the one for the screen you're building. It is a reference to translate, not code to embed. Never use a WebView.
 
 ## One task per session
@@ -41,6 +41,9 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - Before saying a step is done, run `dart format .`, `flutter analyze` (0 issues) and the relevant tests.
 - No secrets in code. Supabase keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored.
 - Accessibility: touch targets of at least 44 px, `Semantics` labels on icon-only buttons, text contrast of at least 4.5:1.
+- **Real food only.** Dishes are shown with the real photos in `assets/images/recipes/` (DESIGN.md §1d). Never add mock, stock-placeholder or AI food images. A new photo needs a free license (CC0, CC BY, CC BY-SA) and a row in `assets/images/recipes/CREDITS.md` in the same step.
+- **Real numbers only.** Calories and macros come from the seed's ingredients (USDA values per 100 g), calculated per serving. Never type a nutrition number into a widget or a test fixture that the seed can't produce. Recipe and nutrition fixes waiting to be made are in `docs/SEED_FIXES.md`.
+- **Glass look.** Floating surfaces use `GlassSurface` (DESIGN.md §1b), and buttons use the tinted glass from the same section. The tab bar is icon-only (§1c).
 
 ## Code style (readable Dart)
 Generated files (`*.g.dart`, `*.freezed.dart`, `lib/core/l10n/generated/`) are exempt from all of this.

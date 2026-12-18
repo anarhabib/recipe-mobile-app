@@ -101,6 +101,18 @@ Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Di
 - **Search** is the most used action, so it gets its own **separate 64 px glass circle**, tinted olive at 88% with a white icon, 12 px to the right of the pill. Total width is 350, sitting 28 px above the bottom.
 - **Search morph:** tapping Search shrinks the pill to a 64 px circle that shows only the active tab's icon (tap it to go back). At the same time, the Search circle stretches to 274 px and becomes a search field with a close button. Width animates over 0.6 s with softSpring (animation 33).
 
+## 1d. Real photos (no drawn or mock food pictures)
+
+Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and stock or AI images are not used for dishes.
+
+- **Files:** `assets/images/recipes/<recipe-id>.jpg` (for example `shah-plov.jpg`), 960 px on the long side. Credits and licenses are in `assets/images/recipes/CREDITS.md`. A new photo is added only with its credits row, and only with a license that allows commercial use (CC0, CC BY, CC BY-SA).
+- **Shape:** a circle with `BoxFit.cover` and a 6 px `AppColors.paper` (#FBFCF7) ring (8 px on Welcome), with the plate's soft olive shadow. Small thumbnails (Diary meals, kitchen selector, Basket groups) are 34–44 px: circles, or 14 px rounded squares in the Diary.
+- **No spin.** A spinning photo looks wrong, so the endless plate spin is gone. Entrances keep their scale and fade (animations 2 and 11) without rotation.
+- **Hero:** the photo flies from the Discover card to Recipe detail with `Hero(tag: 'photo-${recipe.id}')`.
+- **Loading:** `Image.asset` with `cacheWidth` set to the shown size × device pixel ratio, and `gaplessPlayback: true`. While loading, or if a recipe has no photo, show a circle in the recipe's first `plateColors` color. `FoodPlate` (drawn) is only that fallback now.
+- **Credits:** CC BY and CC BY-SA need the author and license in the app. Profile gets an "Image credits" screen (ROADMAP, Phase 3).
+- In the HTML screens the photos load from the design tool's `/_blob/...` addresses. In Flutter use the files above.
+
 ## 2. Typography
 
 Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_fonts` package: the Onest files it downloads have no ə.
@@ -119,7 +131,9 @@ Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_font
 | label | Inter | 14 | 500–600 | 0 |
 | caption | Inter | 12–13 | 400–500 | 0 |
 
-The copy in the HTML is English. Azerbaijani and Russian texts are often longer, so let text wrap and never give a text box a fixed width.
+The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/app_az.arb` and the seed. Russian and English texts can be longer, so let text wrap and never give a text box a fixed width.
+
+**Numbers in Azerbaijani:** thousands are split with a space (`1 093 kkal`), units are `q` (gram), `kkal`, `dəq` (minute), `porsiya`. Format with `intl` `NumberFormat` for the app's locale, never by hand. Every calorie or macro on screen is calculated from the seed (per serving), never typed into a widget.
 
 ## 3. Spacing, radius, sizes
 
@@ -152,7 +166,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | # | Screen | Animation | Duration / delay | Curve | Flutter approach |
 |---|---|---|---|---|---|
 | 1 | Welcome | **Splash morph:** a full olive screen shrinks to a 92 px rounded logo tile, holds, then fades and scales to 0.4 | 1.6 s total (0–30% hold, 30–62% shrink, 80–100% fade) | dramatic | `ClipRRect` with an animated rect and radius in an `AnimationController` |
-| 2 | Welcome | **Plate drop-in:** scale 0.6 to 1 and rotate -40° to 0°, then a slow endless spin | 1.1 s at 1.2 s delay, spin 48 s per turn | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `RotationTransition` and `ScaleTransition` |
+| 2 | Welcome | **Photo drop-in:** the round dish photo scales 0.6 to 1 and fades in. No rotation and no endless spin (§1d) | 1.1 s at 1.2 s delay | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `ScaleTransition` and `FadeTransition` |
 | 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
 | 4 | Welcome | **Floating tags:** rise in, then bob ±12 px forever | 0.7 s, then a 5 s loop | ease-in-out | `.animate(onPlay: (c) => c.repeat(reverse: true)).moveY()` |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
@@ -161,7 +175,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 8 | Home | **3D tilt:** the card stack tilts up to ±7° toward the finger and springs back on release | 0.35 s | smoothOut | `Transform` with `Matrix4.identity()..setEntry(3,2,0.001)..rotateX()..rotateY()` from `onPanUpdate` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
 | 10 | Home, Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
-| 11 | Recipe | **Hero entrance:** the plate spins in from -120° at 0.5 scale; the sheet slides up 120 px | 1.1 s; sheet 0.8 s at 0.2 s | spring / smoothOut | Use `Hero` for the plate from the Home card in the real app |
+| 11 | Recipe | **Hero entrance:** the dish photo grows in from 0.5 scale (no spin); the sheet slides up 120 px | 1.1 s; sheet 0.8 s at 0.2 s | spring / smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card |
 | 12 | Recipe | **Steam wisps:** three bars rise and fade in a loop | 3 s loop, staggered 1 s | ease-in-out | `flutter_animate` loop |
 | 13 | Recipe | **Calorie ring draw and macro bars fill** | ring 1.4 s at 0.8 s; bars 1 s at 0.9 / 1 / 1.1 s | smoothOut | `TweenAnimationBuilder<double>` and `CustomPainter` arc |
 | 14 | Recipe | **Number swap:** servings and amounts blur-swap up or down when +/− is tapped | 0.35 s | smoothOut | `AnimatedSwitcher` with fade, slide and blur |
@@ -202,3 +216,4 @@ The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted gla
 2. The CLAUDE.md in this package already tells Claude Code to follow this file.
 3. Build one screen at a time, starting with the theme. For example: "Read docs/DESIGN.md and create lib/core/theme/app_theme.dart with the colors, text styles and curves." Then: "Build the Welcome screen from design/screens/Main.dc.html with animations 1–5."
 4. To see a screen while you build, open the canvas link at the top of this file and press Play.
+5. The HTML shows real seed numbers at today's seed values. If `docs/SEED_FIXES.md` has been applied, the app's numbers will differ from the HTML: the seed wins.
