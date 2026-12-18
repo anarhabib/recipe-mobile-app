@@ -23,4 +23,7 @@ enum StoreKey {
 
   /// Every meal in the diary, oldest first, as JSON.
   mealLogs,
+
+  /// The ids of the ingredients at home, as a JSON list.
+  pantry,
 }

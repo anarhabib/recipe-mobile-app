@@ -31,6 +31,8 @@ class LightPage extends StatelessWidget {
             child: SafeArea(
               bottom: false,
               child: SingleChildScrollView(
+                // Scrolling puts the keyboard of a search field away.
+                keyboardDismissBehavior: .onDrag,
                 padding: .fromLTRB(side, AppSpacing.screenTop, side, bottom),
                 child: Column(
                   crossAxisAlignment: .stretch,

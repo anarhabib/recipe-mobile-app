@@ -639,4 +639,65 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'Пока нет избранных рецептов. В разделе «Обзор» смахните карточку вправо.';
+
+  @override
+  String get pantry => 'Есть дома';
+
+  @override
+  String pantryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count продукта',
+      many: '$count продуктов',
+      few: '$count продукта',
+      one: '$count продукт',
+      zero: 'Пока пусто',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryIntro =>
+      'Выберите, что есть дома. В рецептах эти продукты будут уже отмечены и не попадут в корзину.';
+
+  @override
+  String get pantrySearch => 'Найти продукт';
+
+  @override
+  String get pantrySearchClear => 'Очистить поиск';
+
+  @override
+  String get pantryNotFound => 'Такого продукта нет.';
+
+  @override
+  String get pantryLoading => 'Продукты загружаются';
+
+  @override
+  String get pantryLoadError => 'Не удалось загрузить продукты.';
+
+  @override
+  String recipeKeepAtHome(int count) {
+    return 'Запомнить · $count';
+  }
+
+  @override
+  String recipeKeepAtHomeLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Запомнить, что $count продукта есть дома',
+      many: 'Запомнить, что $count продуктов есть дома',
+      few: 'Запомнить, что $count продукта есть дома',
+      one: 'Запомнить, что $count продукт есть дома',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeKeptAtHome => 'Сохранено.';
+
+  @override
+  String get recipeKeptAtHomeMore =>
+      'В других рецептах они тоже будут отмечены. Список в профиле.';
 }

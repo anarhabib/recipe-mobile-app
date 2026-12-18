@@ -7,19 +7,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_detail_frame_view.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_loading.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_pull_sheet.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_content.dart';
@@ -69,6 +70,17 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     );
   }
 
+  void _keepAtHome() {
+    ref.read(_provider.notifier).keepInPantry();
+
+    final texts = AppLocalizations.of(context);
+    AppToast.show(
+      context,
+      title: texts.recipeKeptAtHome,
+      message: texts.recipeKeptAtHomeMore,
+    );
+  }
+
   void _addMissing(BuildContext button) {
     unawaited(
       FlyToTarget.fly(
@@ -87,6 +99,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       addServing: controller.addServing,
       removeServing: controller.removeServing,
       toggleHave: controller.toggleHave,
+      keepAtHome: _keepAtHome,
       howToMake: _howToMake,
       addMissing: _addMissing,
       openBasket: _openBasket,
@@ -120,7 +133,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       child: Scaffold(
         backgroundColor: AppMesh.base,
         body: LayoutBuilder(
-          builder: (context, constraints) => _Frame(
+          builder: (context, constraints) => RecipeDetailFrameView(
             frame: RecipeDetailLayout.frameFor(
               constraints.biggest,
               safeTop: MediaQuery.paddingOf(context).top,
@@ -144,50 +157,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Places the photo, the sheet over its bottom, and the top bar.
-class _Frame extends StatelessWidget {
-  const new({
-    required this.frame,
-    required this.photo,
-    required this.sheet,
-    required this.topBar,
-  });
-
-  final RecipeDetailFrame frame;
-  final Widget? photo;
-  final Widget sheet;
-  final Widget topBar;
-
-  @override
-  Widget build(BuildContext context) {
-    final photo = this.photo;
-
-    return Stack(
-      children: [
-        if (photo != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            height: frame.photoHeight,
-            child: photo,
-          ),
-        RecipePullSheet(frame: frame, child: sheet),
-        Positioned(
-          left:
-              AppSpacing.screenSide -
-              (AppSpacing.tapTarget - AppSpacing.iconButton) / 2,
-          right:
-              AppSpacing.screenSide -
-              (AppSpacing.tapTarget - AppSpacing.iconButton) / 2,
-          top: MediaQuery.paddingOf(context).top + AppSpacing.screenTop,
-          child: topBar,
-        ),
-      ],
     );
   }
 }

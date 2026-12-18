@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
@@ -144,6 +145,29 @@ void main() {
       expect(current().missingCount, 0);
       expect(current().inBasket, isFalse);
     });
+
+    test(
+      'starts with what is in the pantry, and offers to keep more',
+      () async {
+        container.read(pantryStoreProvider.notifier).toggle('saffron');
+
+        await load();
+        expect(current().haveIds, {'saffron'});
+        expect(current().newAtHomeIds, isEmpty);
+
+        controller()
+          ..toggleHave('saffron')
+          ..toggleHave('ghee');
+        expect(current().newAtHomeIds, {'ghee'});
+        // A tick is only for this recipe until it is kept.
+        expect(container.read(pantryStoreProvider), {'saffron'});
+
+        controller().keepInPantry();
+        expect(container.read(pantryStoreProvider), {'saffron', 'ghee'});
+        expect(current().newAtHomeIds, isEmpty);
+        expect(current().haveIds, {'ghee'});
+      },
+    );
 
     test('fails with NotFoundFailure for an unknown id', () async {
       final missing = recipeDetailControllerProvider('no-such-dish');

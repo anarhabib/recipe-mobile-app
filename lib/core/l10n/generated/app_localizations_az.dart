@@ -581,4 +581,59 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.';
+
+  @override
+  String get pantry => 'Evdə olanlar';
+
+  @override
+  String pantryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsul',
+      zero: 'Hələ boşdur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryIntro =>
+      'Evdə olanları seç. Reseptlərdə hazır işarələnəcək və səbətə düşməyəcək.';
+
+  @override
+  String get pantrySearch => 'Məhsul axtar';
+
+  @override
+  String get pantrySearchClear => 'Axtarışı təmizlə';
+
+  @override
+  String get pantryNotFound => 'Belə məhsul tapılmadı.';
+
+  @override
+  String get pantryLoading => 'Məhsullar yüklənir';
+
+  @override
+  String get pantryLoadError => 'Məhsulları yükləmək alınmadı.';
+
+  @override
+  String recipeKeepAtHome(int count) {
+    return 'Yadda saxla · $count';
+  }
+
+  @override
+  String recipeKeepAtHomeLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsulu evdə olanlara əlavə et',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeKeptAtHome => 'Yadda saxlanıldı.';
+
+  @override
+  String get recipeKeptAtHomeMore =>
+      'Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.';
 }

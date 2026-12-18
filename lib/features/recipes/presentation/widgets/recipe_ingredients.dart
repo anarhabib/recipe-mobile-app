@@ -3,10 +3,9 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/recipe_labels.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/ingredients_title.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_rise.dart';
 
 /// The Ingredients title with its hint, and one row per ingredient with
@@ -16,12 +15,14 @@ class RecipeIngredients extends StatelessWidget {
     required this.state,
     required this.languageCode,
     required this.onToggle,
+    required this.onKeepAtHome,
     super.key,
   });
 
   final RecipeDetailState state;
   final String languageCode;
   final ValueChanged<String> onToggle;
+  final VoidCallback onKeepAtHome;
 
   @override
   Widget build(BuildContext context) {
@@ -30,42 +31,36 @@ class RecipeIngredients extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: .stretch,
-      spacing: AppSpacing.gap8,
       children: [
-        Wrap(
-          alignment: .spaceBetween,
-          crossAxisAlignment: .end,
+        IngredientsTitle(
+          newCount: state.newAtHomeIds.length,
+          onKeep: onKeepAtHome,
+        ),
+        Column(
+          crossAxisAlignment: .stretch,
           spacing: AppSpacing.gap8,
           children: [
-            SectionTitle(texts.recipeIngredients),
-            Text(
-              texts.recipeIngredientsHint,
-              // Ink, not muted, for contrast on the sheet (see title row).
-              style: AppTypography.captionSmall.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+            for (final (index, line) in lines.indexed)
+              RecipeRise(
+                delay:
+                    AppDurations.ingredientDelay +
+                    AppDurations.ingredientStagger * index,
+                child: IngredientRow(
+                  name: line.ingredient.name.resolve(languageCode),
+                  amount: RecipeLabels.amount(
+                    texts,
+                    line.ingredient.unit,
+                    state.amountOf(line),
+                  ),
+                  icon: line.ingredient.icon,
+                  color: Color(line.ingredient.color),
+                  have: state.has(line),
+                  amountRose: state.servingsRose,
+                  onTap: () => onToggle(line.ingredient.id),
+                ),
               ),
-            ),
           ],
         ),
-        for (final (index, line) in lines.indexed)
-          RecipeRise(
-            delay:
-                AppDurations.ingredientDelay +
-                AppDurations.ingredientStagger * index,
-            child: IngredientRow(
-              name: line.ingredient.name.resolve(languageCode),
-              amount: RecipeLabels.amount(
-                texts,
-                line.ingredient.unit,
-                state.amountOf(line),
-              ),
-              icon: line.ingredient.icon,
-              color: Color(line.ingredient.color),
-              have: state.has(line),
-              amountRose: state.servingsRose,
-              onTap: () => onToggle(line.ingredient.id),
-            ),
-          ),
       ],
     );
   }

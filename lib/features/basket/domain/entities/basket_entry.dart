@@ -21,6 +21,22 @@ abstract class BasketEntry with _$BasketEntry {
   /// How many ingredients are still to buy.
   int get leftCount => ingredientIds.length - boughtIds.length;
 
+  /// Whether everything is bought, so this shopping is over.
+  bool get isFinished => leftCount == 0;
+
+  /// This entry with the ticks of [old], the same recipe's entry it
+  /// replaces, so changing the list doesn't forget what was bought.
+  ///
+  /// Nothing is kept when the shopping was over or when it is now for more
+  /// people: then more of everything has to be bought.
+  BasketEntry keepingBoughtOf(BasketEntry old) {
+    if (old.isFinished || servings > old.servings) return this;
+
+    return copyWith(
+      boughtIds: old.boughtIds.intersection(ingredientIds.toSet()),
+    );
+  }
+
   /// Ticks [ingredientId] as bought, or unticks it.
   BasketEntry withToggled(String ingredientId) {
     final bought = {...boughtIds};

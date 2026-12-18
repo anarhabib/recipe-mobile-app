@@ -4,12 +4,17 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/recipes/data/dtos/seed_dto.dart';
 import 'package:mise/features/recipes/data/sources/recipe_local_source.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 /// Everything in the seed file, turned into entities.
-typedef _Catalog = ({List<Kitchen> kitchens, List<Recipe> recipes});
+typedef _Catalog = ({
+  List<Kitchen> kitchens,
+  List<Ingredient> ingredients,
+  List<Recipe> recipes,
+});
 
 /// Recipes from `assets/seed/recipes.json`, until Supabase in Phase 4.
 ///
@@ -25,6 +30,11 @@ class FakeRecipeRepository implements RecipeRepository {
   @override
   Future<Result<List<Kitchen>>> kitchens() {
     return _read((catalog) => catalog.kitchens);
+  }
+
+  @override
+  Future<Result<List<Ingredient>>> ingredients() {
+    return _read((catalog) => catalog.ingredients);
   }
 
   @override
@@ -89,6 +99,7 @@ class FakeRecipeRepository implements RecipeRepository {
       kitchens: List.unmodifiable([
         for (final dto in seed.kitchens) dto.toEntity(),
       ]),
+      ingredients: List.unmodifiable(ingredientsById.values),
       recipes: List.unmodifiable([
         for (final dto in seed.recipes) dto.toEntity(ingredientsById),
       ]),

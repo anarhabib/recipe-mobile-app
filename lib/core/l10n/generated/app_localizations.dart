@@ -894,6 +894,78 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hələ sevimli resept yoxdur. Kəşf bölməsində kartı sağa sürüşdür.'**
   String get favoritesEmpty;
+
+  /// Row on Profile and the title of the screen with the ingredients the user has at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanlar'**
+  String get pantry;
+
+  /// How many ingredients are at home, on the Profile row.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =0{Hələ boşdur} other{{count} məhsul}}'**
+  String pantryCount(int count);
+
+  /// Under the title of the pantry screen.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanları seç. Reseptlərdə hazır işarələnəcək və səbətə düşməyəcək.'**
+  String get pantryIntro;
+
+  /// Hint in the search field of the pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsul axtar'**
+  String get pantrySearch;
+
+  /// Screen reader name of the X in the search field.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarışı təmizlə'**
+  String get pantrySearchClear;
+
+  /// Shown when the pantry search finds nothing.
+  ///
+  /// In az, this message translates to:
+  /// **'Belə məhsul tapılmadı.'**
+  String get pantryNotFound;
+
+  /// Screen reader text while the ingredients load.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsullar yüklənir'**
+  String get pantryLoading;
+
+  /// Shown when the ingredients can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsulları yükləmək alınmadı.'**
+  String get pantryLoadError;
+
+  /// Small button next to the Ingredients title, after the user ticks something at home. Keeps the ticked ingredients in the pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla · {count}'**
+  String recipeKeepAtHome(int count);
+
+  /// Screen reader name of the same button.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} məhsulu evdə olanlara əlavə et}}'**
+  String recipeKeepAtHomeLabel(int count);
+
+  /// Bold first sentence of the message after the ticked ingredients are kept.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxlanıldı.'**
+  String get recipeKeptAtHome;
+
+  /// Second sentence of the same message.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.'**
+  String get recipeKeptAtHomeMore;
 }
 
 class _AppLocalizationsDelegate

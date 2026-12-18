@@ -26,14 +26,15 @@ class BasketStore extends _$BasketStore {
   }
 
   /// Adds [entry]. A recipe that is already there is replaced, so adding it
-  /// again with other servings doesn't list it twice.
+  /// again with other servings doesn't list it twice. What was bought stays
+  /// ticked where that is still right.
   Future<void> add(BasketEntry entry) async {
     final entries = await future;
     final isNew = entries.every((old) => old.recipeId != entry.recipeId);
 
     _update([
       for (final old in entries)
-        if (old.recipeId == entry.recipeId) entry else old,
+        if (old.recipeId == entry.recipeId) entry.keepingBoughtOf(old) else old,
       if (isNew) entry,
     ]);
   }

@@ -1,0 +1,23 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mise/core/l10n/search_key.dart';
+
+void main() {
+  test('finds words without capitals or special letters', () {
+    expect(matchesSearch('Soğan', 'sogan'), isTrue);
+    expect(matchesSearch('İspanaq', 'isp'), isTrue);
+    expect(matchesSearch('İspanaq', 'İsp'), isTrue);
+    expect(matchesSearch('Qırmızı mərci', 'QIRMIZI'), isTrue);
+    expect(matchesSearch('Варёная фасоль', 'варен'), isTrue);
+  });
+
+  test('matches the start of any word, and not the middle', () {
+    expect(matchesSearch('Kərə yağı', 'yağ'), isTrue);
+    expect(matchesSearch('Kərə yağı', 'kere yag'), isTrue);
+    expect(matchesSearch('Soya sousu', 'su'), isFalse);
+  });
+
+  test('an empty query matches everything', () {
+    expect(matchesSearch('Duz', ''), isTrue);
+    expect(matchesSearch('Duz', '  '), isTrue);
+  });
+}

@@ -7,17 +7,19 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_language.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/profile/presentation/widgets/favorites_row.dart';
+import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
 import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
+import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_rise.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 
-/// The Profile tab: the app's language, the favorite recipes, and a small
-/// link to the photo credits at the bottom. The pantry and goals join it in
-/// their own tasks.
+/// The Profile tab: the app's language, the favorite recipes, the pantry,
+/// and a small link to the photo credits at the bottom. Goals join it in
+/// their own task.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -62,6 +64,8 @@ class _Content extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final texts = AppLocalizations.of(context);
+
     return Column(
       crossAxisAlignment: .start,
       children: [
@@ -74,9 +78,25 @@ class _Content extends ConsumerWidget {
         const SizedBox(height: AppSpacing.gap14),
         ProfileRise(
           order: 2,
-          child: FavoritesRow(
-            count: ref.watch(favoriteRecipesProvider).length,
+          child: ProfileLinkRow(
+            icon: Icons.favorite_rounded,
+            iconColor: AppPalette.of(context).tomato,
+            title: texts.favorites,
+            detail: texts.favoritesCount(
+              ref.watch(favoriteRecipesProvider).length,
+            ),
             onTap: () => unawaited(context.pushNamed(AppRoute.favorites.name)),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.gap10),
+        ProfileRise(
+          order: 3,
+          child: ProfileLinkRow(
+            icon: Icons.kitchen_outlined,
+            iconColor: Theme.of(context).colorScheme.primary,
+            title: texts.pantry,
+            detail: texts.pantryCount(ref.watch(pantryStoreProvider).length),
+            onTap: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
           ),
         ),
         const Spacer(),

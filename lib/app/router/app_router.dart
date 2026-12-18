@@ -9,6 +9,7 @@ import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
 import 'package:mise/features/profile/presentation/screens/photo_credits_screen.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
@@ -56,6 +57,12 @@ GoRouter appRouter(Ref ref) {
         name: AppRoute.favorites.name,
         pageBuilder: (context, state) =>
             fadePage(context, state, const FavoritesScreen()),
+      ),
+      GoRoute(
+        path: AppRoute.pantry.path,
+        name: AppRoute.pantry.name,
+        pageBuilder: (context, state) =>
+            fadePage(context, state, const PantryScreen()),
       ),
       GoRoute(
         path: AppRoute.category.path,

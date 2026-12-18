@@ -26,7 +26,7 @@ A Flutter app for Android and iOS where people browse recipes from many world ki
 | Favorites | Save recipes; works offline | MVP |
 | My pantry | Add ingredients you have at home; they are left out of what to buy | MVP |
 | What can I cook? | See the recipes you can make with what is at home, or with only a few things missing | MVP |
-| Basket (shopping list) | Add a recipe's missing ingredients, grouped by recipe, and tick them off | MVP (design ready) |
+| Basket (shopping list) | Add a recipe's missing ingredients, see what to buy in real pack sizes, tick them off, add your own items and share the list | MVP |
 | Account | Sign up and log in so data syncs across phones | v1.1 |
 | Meal planner | Put recipes on days of the week; see daily totals against a goal | v1.1 |
 | Nutrition goals | Set daily calorie and macro targets | v1.1 |
@@ -128,12 +128,22 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
 - [x] **3.2 Profile:** language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses. Early, because since 3.1 Welcome shows only once and it holds the only language switch.
 - [x] **3.3 GitHub Actions:** run the format check, analyze and all tests on every push (`.github/workflows/ci.yml`).
 - [x] **3.4 Diary with real meals:** save `MealLog`s with `LocalStore` in place of the example week. Log meal writes to the diary, and so does Done in cooking mode. Refresh `todayProvider` when the app comes back to the front.
-- [ ] **3.5 My pantry** (Anar's idea, 2026-12-18): the user picks the ingredients they have at home once, and every recipe knows about them. Opened from Profile, saved with `LocalStore`.
+- [x] **3.5 My pantry** (Anar's idea, 2026-12-18): the user picks the ingredients they have at home once, and every recipe knows about them. Opened from Profile, saved with `LocalStore`.
   - A screen to search all ingredients and tap the ones at home. Design it first; there is no HTML.
   - Every recipe starts with those ingredients already ticked as "at home", so they don't go into the basket. Ticking one on a recipe asks or offers to keep it in the pantry; decide this with the design.
   - Version 1 saves only *which* ingredients, without amounts.
   - Recipe detail also remembers that the recipe is in the basket: today, adding it again after leaving the screen clears its ticks.
 - [ ] **3.5a What can I cook?** (Anar's idea, 2026-12-18; needs 3.5): suggest recipes from the pantry. A plain Dart service in `domain/`, with unit tests, compares each recipe's ingredients with the pantry: first the recipes with nothing missing, then the ones with the fewest missing ("2 məhsul çatmır"). To decide: where it shows (a category chip on Discover fits the swipe deck), how many may be missing, and whether basics such as salt and water count.
+- [ ] **3.5b What to buy** (Anar's idea, 2026-12-19): a recipe needs 160 g of rice or one onion, but a market sells packs and kilos. The basket shows both: what to buy ("1 paket · 500 q") and, small under it, what is needed ("160 q lazımdır"). Recipe detail keeps the exact cooking amounts.
+  - The basket becomes **one combined list** instead of groups by recipe. Each ingredient is there once, with the recipes that need it in small text. Design it first; `Basket.dc.html` shows the old groups.
+  - A plain Dart service in `domain/`, with unit tests: add up the same ingredient over all recipes first, then round up once. Plov (400 g) and dolma (80 g) need one 500 g pack of basmati, not two.
+  - Each ingredient in the seed gets how it is sold: in packs (with the sizes), by weight (pieces become grams with `grams_per_unit`), or in bunches. Use real pack sizes, checked in a Baku market, never guessed ones.
+  - What is left over: when something is ticked as bought, offer to keep it in the pantry (3.5). The pantry still knows no amounts.
+  - To decide: whether water and salt are on the list at all (with 3.5a), and what happens to a tick when another recipe needs more of the same ingredient.
+  - No prices until a market gives real ones. Phase 7 replaces our pack sizes with the market's products and reuses the same calculation.
+- [ ] **3.5c Take the list with you** (Anar's idea, 2026-12-19; needs 3.5b):
+  - **Share:** a button in the basket opens the phone's own share sheet with the list as plain text, so the user can save it in their notes app or send it to someone (Google Keep, Apple Notes, WhatsApp). Only what is not bought yet, with the amounts to buy, in the app's language.
+  - **Own items:** the user can type their own things into the basket, such as bread or napkins, tick them and delete them. They are saved with the basket and shared with it. This is the app's own note, so there is no separate notes screen.
 - [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
 - [ ] **3.7 Search and filters** on the seed data, in all three languages.
 - [ ] **3.8 Cooking mode extras:** the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, and a sound or vibration when time is up.
@@ -162,7 +172,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 ### Phase 6: Polish and beta (weeks 16–19)
 - [ ] Empty states and dark mode.
 - [ ] Have native speakers check all Azerbaijani and Russian texts.
-- [ ] Merged shopping list from planned meals, minus the pantry.
+- [ ] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
 - [ ] Unit tests for all domain logic, widget tests for every screen, and one integration test.
 - [ ] Beta release through Google Play internal testing and TestFlight.
@@ -173,9 +183,9 @@ You learn: performance profiling, testing, and signing release builds.
 Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
 - [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.
 - [ ] Fallback if Wolt says no to a cart hand-off: sell the ingredients through a partner store and deliver with the Wolt Drive API (needs a merchant account, payments and a server).
-- [ ] Map our ingredients to market products and prices.
+- [ ] Map our ingredients to market products and prices, and pick the packs with the calculation from 3.5b.
 - [ ] Turn the "Order" button live: basket → cart (without pantry items) → checkout in the market's app or through their API, via a Supabase Edge Function.
-- [ ] Before any deal exists, share the basket as text to the market app, so users get value early.
+- Before any deal exists, the list can be shared as text (3.5c), so users get value early.
 
 You learn: calling third-party APIs through a server, deep links, and handling payments safely.
 

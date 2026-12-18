@@ -11,8 +11,9 @@ part of 'recipe_detail_controller.dart';
 /// Loads one recipe for Recipe detail and keeps what the user changes on
 /// it: servings, ingredients at home, and the basket button.
 ///
-/// One controller per recipe id. It is dropped when the screen closes, so
-/// the next visit starts fresh until Phase 3 saves these.
+/// One controller per recipe id. It is dropped when the screen closes. The
+/// next visit starts from what is saved: the recipe's place in the basket,
+/// or else the pantry.
 
 @ProviderFor(RecipeDetailController)
 final recipeDetailControllerProvider = RecipeDetailControllerFamily._();
@@ -20,15 +21,17 @@ final recipeDetailControllerProvider = RecipeDetailControllerFamily._();
 /// Loads one recipe for Recipe detail and keeps what the user changes on
 /// it: servings, ingredients at home, and the basket button.
 ///
-/// One controller per recipe id. It is dropped when the screen closes, so
-/// the next visit starts fresh until Phase 3 saves these.
+/// One controller per recipe id. It is dropped when the screen closes. The
+/// next visit starts from what is saved: the recipe's place in the basket,
+/// or else the pantry.
 final class RecipeDetailControllerProvider
     extends $AsyncNotifierProvider<RecipeDetailController, RecipeDetailState> {
   /// Loads one recipe for Recipe detail and keeps what the user changes on
   /// it: servings, ingredients at home, and the basket button.
   ///
-  /// One controller per recipe id. It is dropped when the screen closes, so
-  /// the next visit starts fresh until Phase 3 saves these.
+  /// One controller per recipe id. It is dropped when the screen closes. The
+  /// next visit starts from what is saved: the recipe's place in the basket,
+  /// or else the pantry.
   RecipeDetailControllerProvider._({
     required RecipeDetailControllerFamily super.from,
     required String super.argument,
@@ -67,13 +70,14 @@ final class RecipeDetailControllerProvider
 }
 
 String _$recipeDetailControllerHash() =>
-    r'38ef3a93bb0baa1c3699a13a269118dfcafb1a0e';
+    r'448ae9ea0c83b346db2917c9639af8ccaa016550';
 
 /// Loads one recipe for Recipe detail and keeps what the user changes on
 /// it: servings, ingredients at home, and the basket button.
 ///
-/// One controller per recipe id. It is dropped when the screen closes, so
-/// the next visit starts fresh until Phase 3 saves these.
+/// One controller per recipe id. It is dropped when the screen closes. The
+/// next visit starts from what is saved: the recipe's place in the basket,
+/// or else the pantry.
 
 final class RecipeDetailControllerFamily extends $Family
     with
@@ -96,8 +100,9 @@ final class RecipeDetailControllerFamily extends $Family
   /// Loads one recipe for Recipe detail and keeps what the user changes on
   /// it: servings, ingredients at home, and the basket button.
   ///
-  /// One controller per recipe id. It is dropped when the screen closes, so
-  /// the next visit starts fresh until Phase 3 saves these.
+  /// One controller per recipe id. It is dropped when the screen closes. The
+  /// next visit starts from what is saved: the recipe's place in the basket,
+  /// or else the pantry.
 
   RecipeDetailControllerProvider call(String recipeId) =>
       RecipeDetailControllerProvider._(argument: recipeId, from: this);
@@ -109,8 +114,9 @@ final class RecipeDetailControllerFamily extends $Family
 /// Loads one recipe for Recipe detail and keeps what the user changes on
 /// it: servings, ingredients at home, and the basket button.
 ///
-/// One controller per recipe id. It is dropped when the screen closes, so
-/// the next visit starts fresh until Phase 3 saves these.
+/// One controller per recipe id. It is dropped when the screen closes. The
+/// next visit starts from what is saved: the recipe's place in the basket,
+/// or else the pantry.
 
 abstract class _$RecipeDetailController
     extends $AsyncNotifier<RecipeDetailState> {

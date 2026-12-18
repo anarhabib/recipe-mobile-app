@@ -18,6 +18,9 @@ enum AppRoute {
   /// The saved recipes. Open it with `pushNamed` from Profile.
   favorites('/profile/favorites'),
 
+  /// The ingredients at home. Open it with `pushNamed` from Profile.
+  pantry('/profile/pantry'),
+
   /// Every recipe of one `MealCategory`, by its name. For world kitchens,
   /// give the kitchen's id as the query parameter `kitchen`.
   category('/category/:category'),

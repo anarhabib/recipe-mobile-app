@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_group_card.dart';
@@ -12,6 +13,7 @@ import 'package:mise/features/recipes/presentation/screens/discover_screen.dart'
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/keep_at_home_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
@@ -86,6 +88,67 @@ void main() {
 
       expect(find.byType(BasketScreen), findsOneWidget);
       expect(find.byType(RecipeDetailScreen), findsNothing);
+    });
+
+    testWidgets('a recipe in the basket opens as it was added', (tester) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+      await tester.tap(find.byType(IngredientRow).first);
+      await tester.tap(buttonNamed('Porsiyanı artır'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('səbətə at'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(buttonNamed('Geri'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RecipeDetailScreen), findsNothing);
+      await reopenRecipe(tester);
+
+      expect(find.text('Səbətdədir · Bax'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byType(IngredientRow).first),
+        isSemantics(isToggled: true, hasToggledState: true),
+      );
+    });
+
+    for (final language in ['az', 'ru', 'en']) {
+      testWidgets('the offer to keep a tick moves no row in $language', (
+        tester,
+      ) async {
+        // Narrow, and tall enough to show the first rows without scrolling.
+        setScreen(tester, const Size(360, 1100));
+        await openRecipe(tester, language: language);
+        final secondRow = find.byType(IngredientRow).at(1);
+        final place = tester.getTopLeft(secondRow);
+
+        await tester.tap(find.byType(IngredientRow).first);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(KeepAtHomeButton), findsOneWidget);
+        expect(tester.getTopLeft(secondRow), place);
+      });
+    }
+
+    testWidgets('a tick can be kept for every recipe', (tester) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+      expect(find.byType(KeepAtHomeButton), findsNothing);
+
+      await tester.tap(find.byType(IngredientRow).first);
+      await tester.pumpAndSettle();
+      await tester.tap(buttonNamed('1 məhsulu evdə olanlara əlavə et'));
+      await tester.pump();
+      expect(find.byType(AppToast), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+      expect(find.byType(KeepAtHomeButton), findsNothing);
+
+      goTo(tester, AppRoute.profile);
+      await tester.pumpAndSettle();
+      expect(find.text('1 məhsul'), findsOneWidget);
+      await reopenRecipe(tester);
+      expect(find.text('8 məhsulu səbətə at'), findsOneWidget);
     });
 
     testWidgets('the number on the basket follows what is added', (

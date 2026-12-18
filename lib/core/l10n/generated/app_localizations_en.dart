@@ -623,4 +623,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'No favorites yet. On Discover, swipe a card to the right.';
+
+  @override
+  String get pantry => 'My pantry';
+
+  @override
+  String pantryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '$count item',
+      zero: 'Nothing yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryIntro =>
+      'Tap what you have at home. Recipes will have it ticked already and leave it out of the basket.';
+
+  @override
+  String get pantrySearch => 'Find an ingredient';
+
+  @override
+  String get pantrySearchClear => 'Clear the search';
+
+  @override
+  String get pantryNotFound => 'No such ingredient.';
+
+  @override
+  String get pantryLoading => 'Loading ingredients';
+
+  @override
+  String get pantryLoadError => 'Couldn\'t load the ingredients.';
+
+  @override
+  String recipeKeepAtHome(int count) {
+    return 'Remember · $count';
+  }
+
+  @override
+  String recipeKeepAtHomeLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep $count items in my pantry',
+      one: 'Keep $count item in my pantry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeKeptAtHome => 'Saved.';
+
+  @override
+  String get recipeKeptAtHomeMore =>
+      'Other recipes will have them ticked too. The list is in Profile.';
 }

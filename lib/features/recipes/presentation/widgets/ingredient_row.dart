@@ -10,9 +10,9 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/draw_check.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/core/widgets/ingredient_tile.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
-import 'package:mise/features/recipes/presentation/widgets/ingredient_tile.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// One ingredient: its icon, name, amount and a tick. Tapping the row
