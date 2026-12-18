@@ -36,7 +36,7 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 
 ## Screens (final, from the design)
 
-The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **Basket** and **Profile**. Search lives inside Discover. The planner becomes part of Diary in v1.1.
+The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Diary**, **Basket** and **Profile**), plus a separate round **Search** button that turns into a search field. Every screen uses the frosted glass look (DESIGN.md §1b–1c). The planner becomes part of Diary in v1.1.
 
 1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
 2. **Discover** (`Home.dc.html`): greeting, search, kitchen selector, tonight's recipe card, today's kcal.
@@ -98,6 +98,7 @@ Foundation:
 
 Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:
 - [x] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.
+- [ ] **2.9a Glass look and tab bar:** `GlassSurface` (DESIGN.md §1b), soft color shapes behind the tabs in `ShellScaffold`, and the icon-only glass tab bar with the separate Search button (§1c, animations 30, 32 and 33). Replaces the dark label pill from 2.6 and 2.9. Search opens the field only; results come in Phase 3.
 - [ ] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
 - [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
 - [ ] **2.12 How to make:** animations 25–28.

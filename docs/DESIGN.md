@@ -24,7 +24,7 @@ Phone frame: 390 × 844 logical px, which maps 1:1 to Flutter logical pixels. Th
 
 Food illustration colors: rice `#F4EBD3`, greens `#5E8A22`, tomato `#E2502A`, avocado `#C9D77A`, carrot `#F29A38`, lamb `#8A4B2A`.
 
-Do not use gradients, emoji or colored left-border cards.
+Do not use gradient fills, emoji or colored left-border cards. The soft color circles behind the glass are solid shapes; the blur makes them soft.
 
 ```dart
 class AppColors {
@@ -42,6 +42,64 @@ class AppColors {
   static const darkTrack = Color(0xFF3A4628);
 }
 ```
+
+## 1b. Glass material (frosted glass like Apple's)
+
+Every floating surface is frosted glass: cards, chips, buttons, sheets and the tab bar. Glass only shows when there is color behind it, so every light screen has 3–4 large, soft color circles in the background (oliveLight, saffron and tomato at 40–80% opacity), placed behind the content.
+
+| Token | Value |
+|---|---|
+| `glassLight` fill | `#FBFCF7` at 55% opacity (sheets 72–74%, toasts 72%) |
+| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode and the Basket order sheet) |
+| Blur | sigma 20 (CSS `blur(20px) saturate(180%)`) |
+| Border | 1 px white at 72% opacity on light glass, 14% on dark glass |
+| Highlight | 1 px white inner line along the top edge, at 90% opacity on light glass, 16% on dark glass |
+| Shadow | `0 10 28` with ink at 10% opacity |
+
+```dart
+/// Frosted glass surface. Wrap any card, chip, button or sheet in it.
+class GlassSurface extends StatelessWidget {
+  const GlassSurface({super.key, required this.child, this.radius = 24, this.dark = false, this.opacity});
+  final Widget child;
+  final double radius;
+  final bool dark;
+  final double? opacity;
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = AppColors.surface.withValues(alpha: opacity ?? (dark ? 0.08 : 0.55));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.14 : 0.72)),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+```
+
+**Tinted glass buttons.** Primary buttons keep their color so they stay easy to spot and readable, but they are glass too: the fill is the button color at 86–90% opacity (ink, olive, saffron or oliveLight), with a 16 px blur, a 1 px white border at 38%, a white highlight along the top edge at 50%, and a faint dark line along the bottom edge. This is how Apple's prominent buttons look. Plain glass is for everything else.
+
+Adapt the sample to this project's style before using it: import `package:material_ui/material_ui.dart`, write the constructor as `const new(...)`, and read colors from the theme tokens.
+
+Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `RepaintBoundary`, and avoid stacking glass on glass. On low-end Android phones, fall back to the same color at 92% opacity with no blur (the check lives in `GlassSurface`).
+
+## 1c. Tab bar (glass, with Search as a separate button)
+
+Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
+
+- **Glass pill** 274 × 64, radius 32, with 4 icon-only tabs and no text labels: Discover (compass, `Icons.explore_outlined`), Diary (journal, `Icons.article_outlined`), Basket (`Icons.shopping_basket_outlined`) and Profile (`Icons.person_outline`); Search is `Icons.search`. Icons are 27 px with a 2 px stroke. Each tab still has an accessibility label (`Semantics(label: ...)` / `tooltip`).
+- **Active tab:** a glass capsule tinted oliveLight at 62%. The icon turns olive with a light olive fill, grows to 1.06, and a 5 px olive dot appears under it. The capsule slides between tabs (animation 30). The Basket tab shows a tomato count badge.
+- **Search** is the most used action, so it gets its own **separate 64 px glass circle**, tinted olive at 88% with a white icon, 12 px to the right of the pill. Total width is 350, sitting 28 px above the bottom.
+- **Search morph:** tapping Search shrinks the pill to a 64 px circle that shows only the active tab's icon (tap it to go back). At the same time, the Search circle stretches to 274 px and becomes a search field with a close button. Width animates over 0.6 s with softSpring (animation 33).
 
 ## 2. Typography
 
@@ -122,8 +180,10 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
 | 28 | Cook | **Done morph:** the last step's button bounces into "Done · log this meal" | 0.5 s | spring | Scale 0.6 → 1.15 → 1 |
 | 29 | All | **Press feedback:** buttons scale to 0.92–0.97 while pressed | 0.2 s | spring | A `GestureDetector` with an `AnimatedScale` wrapper widget |
-| 30 | All tabs | **Sliding nav pill:** the olive pill slides from the open tab to the tapped one and stretches to fit its label, which fades in. Added in task 2.9, not in the HTML | 0.5 s | spring; label fade smoothOut | `AnimatedPositioned` behind the items, `AnimatedContainer` item widths |
+| 30 | All tabs | **Sliding glass capsule:** the tinted glass capsule slides from the open tab to the tapped one, squashing slightly as it moves (scaleX 1.15 / scaleY 0.9 mid-way) and settling with a spring. On first show it grows from scaleX 0.35 / scaleY 1.25. Icon-only since the glass redesign (was a label pill in task 2.9) | 0.5 s slide; 0.7 s first show at 0.15 s | spring | `AnimatedPositioned` plus a `TweenSequence` scale on the capsule |
 | 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
+| 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
+| 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
 
 ## 5. Screens and navigation
 
@@ -134,7 +194,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
 6. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers
 
-Bottom nav is a floating dark pill (`ink`) with 4 items: Discover, Diary, Basket and Profile. The active item expands into a `oliveLight` pill with a label, and the pill slides between tabs (animation 30).
+The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted glass pill, plus Search as a separate round glass button that turns into a search field. It replaced the dark label pill on 2026-12-18.
 
 ## 6. Using this with Claude Code
 

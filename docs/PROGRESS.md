@@ -5,7 +5,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.10 Discover (not started)
+- **Current task:** 2.9a Glass look and tab bar (not started). The design changed on 2026-12-18: frosted glass everywhere and a new icon-only tab bar with a separate Search button. See DESIGN.md §1b, §1c and animations 30, 32, 33, and `design/screens/NavBar.dc.html`. After it: 2.10 Discover.
 - **Next step:** read `design/screens/Home.dc.html` and DESIGN.md §4 animations 6–10, then plan `SlidingPillSelector`, `ProgressRing`, `FlyToTarget`, a kitchens/recipes notifier on `recipeRepositoryProvider`, and Discover's loading and error states. `FoodPlate` takes `recipe.plateColors` as it is.
 - **Done before this:** 2.1 to 2.8 merged into `main`; 2.9 Welcome done on `feat/welcome` (not committed yet).
 - **Seed data:** `assets/seed/recipes.json`, listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
@@ -98,7 +98,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | The app language is a `Locale` provider with no setter yet | The switch comes in task 2.9; no unused code before then |
 | 2026-12-18 | `AppRoute` lists only routes that have a screen (the 4 tabs). Welcome, Recipe and Cook are added in their tasks, and the redirect to `/welcome` waits for Hive | No unused code |
 | 2026-12-18 | The bottom nav's olive pill slides between tabs (animation 30, added to DESIGN.md at Anar's request). `NavPill` and `NavItem` are in `app/router/`; items also have press feedback (29) | Anar asked for it in task 2.9. The pill's position is computed from the label width (`NavItem.openWidth`), so it needs no layout callbacks |
-| 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings | No icon package or custom painting for 4 icons |
+| 2026-12-18 | Glass redesign (Anar's request): every floating surface is frosted glass, and the bottom nav becomes an icon-only glass pill with Search as a separate round button. Nav icons become `explore_outlined`, `article_outlined`, `shopping_basket_outlined`, `person_outline` and `search`. Task 2.9a rebuilds `NavPill` and `NavItem` | Anar wanted the look of Apple's newest apps, with no words in the nav, and Search is the most used action |
+| 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings (replaced by the glass redesign) | No icon package or custom painting for 4 icons |
 | 2026-12-18 | Nav colors come from theme roles: `inverseSurface` (pill), `onInverseSurface` (icons), `primaryContainer` / `onPrimaryContainer` (open tab) | They are ink, surface, oliveLight and ink today, and dark mode can change them in one place |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
 | 2026-12-18 | The seed file copies the Supabase tables in snake_case, with each recipe's ingredients and steps nested inside it | One set of DTOs can read the seed now and Supabase in Phase 4 |

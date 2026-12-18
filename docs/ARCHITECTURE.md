@@ -53,7 +53,7 @@ recipe_app/
 │   │   └── router/
 │   │       ├── app_router.dart   ← GoRouter provider, all routes
 │   │       ├── routes.dart       ← route names and paths as constants
-│   │       └── shell_scaffold.dart ← floating pill bottom nav
+│   │       └── shell_scaffold.dart ← glass tab bar + separate Search button (DESIGN §1c)
 │   ├── core/
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart
@@ -69,6 +69,7 @@ recipe_app/
 │   │   │   ├── app_durations.dart
 │   │   │   └── reduced_motion.dart ← helper that reads disableAnimations
 │   │   ├── widgets/              ← shared building blocks
+│   │   │   ├── glass_surface.dart ← frosted glass for every floating surface (DESIGN §1b)
 │   │   │   ├── pressable.dart    ← press-to-scale wrapper (animation 29)
 │   │   │   ├── sliding_pill_selector.dart (animations 6, 17, 21)
 │   │   │   ├── progress_ring.dart  ← CustomPainter ring (13, 19, 26)
