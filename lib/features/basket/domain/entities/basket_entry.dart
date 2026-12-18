@@ -37,11 +37,13 @@ abstract class BasketEntry with _$BasketEntry {
     );
   }
 
-  /// Ticks [ingredientId] as bought, or unticks it.
-  BasketEntry withToggled(String ingredientId) {
-    final bought = {...boughtIds};
-    if (!bought.remove(ingredientId)) bought.add(ingredientId);
+  /// Ticks [ingredientId] as bought, or unticks it. Nothing changes when
+  /// this recipe doesn't need it.
+  BasketEntry withBought(String ingredientId, {required bool isBought}) {
+    if (!ingredientIds.contains(ingredientId)) return this;
 
-    return copyWith(boughtIds: bought);
+    final others = boughtIds.difference({ingredientId});
+
+    return copyWith(boughtIds: isBought ? {...others, ingredientId} : others);
   }
 }

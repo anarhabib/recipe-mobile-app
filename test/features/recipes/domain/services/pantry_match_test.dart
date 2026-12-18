@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:mise/features/recipes/domain/entities/sold_as.dart';
 import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 import '../recipe_builders.dart';
@@ -32,6 +33,19 @@ void main() {
 
       expect(PantryMatch.missingCount(recipe, {'rice', 'salt'}), 2);
       expect(PantryMatch.missingCount(recipe, {'rice', 'lamb', 'onion'}), 0);
+    });
+
+    test('never counts tap water', () {
+      final tea = testRecipe(
+        ingredients: [
+          RecipeIngredient(
+            ingredient: testIngredient(id: 'water', sold: const SoldAs.never()),
+            amount: 200,
+          ),
+        ],
+      );
+
+      expect(PantryMatch.missingCount(tea, {}), 0);
     });
 
     test('counts an ingredient that is listed twice once', () {

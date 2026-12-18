@@ -1,12 +1,39 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+
+import '../../recipes/domain/recipe_builders.dart';
 
 void main() {
   late ProviderContainer container;
 
-  setUp(() => container = ProviderContainer.test());
+  // All in grams and without a known pack size.
+  final plovRecipe = testRecipe(
+    id: 'plov',
+    ingredients: [
+      for (final id in ['rice', 'onion', 'ghee'])
+        RecipeIngredient(ingredient: testIngredient(id: id), amount: 10),
+    ],
+  );
+  final soupRecipe = testRecipe(
+    id: 'soup',
+    ingredients: [
+      RecipeIngredient(ingredient: testIngredient(id: 'onion'), amount: 10),
+    ],
+  );
+
+  setUp(() {
+    container = ProviderContainer.test(
+      overrides: [
+        basketRecipesProvider.overrideWithValue(
+          AsyncData([plovRecipe, soupRecipe]),
+        ),
+      ],
+    );
+  });
 
   BasketStore store() => container.read(basketStoreProvider.notifier);
   int count() => container.read(basketCountProvider);
@@ -22,13 +49,13 @@ void main() {
     ingredientIds: ['onion'],
   );
 
-  test('starts empty and counts everything that is added', () async {
+  test('starts empty and counts every ingredient once', () async {
     expect(count(), 0);
 
     await store().add(plov);
     await store().add(soup);
 
-    expect(count(), 4);
+    expect(count(), 3);
   });
 
   test('adding a recipe again replaces it in its place', () async {
@@ -51,8 +78,8 @@ void main() {
     setUp(() async {
       await store().add(plov);
       store()
-        ..toggleBought(recipeId: 'plov', ingredientId: 'onion')
-        ..toggleBought(recipeId: 'plov', ingredientId: 'ghee');
+        ..setBought('onion', isBought: true)
+        ..setBought('ghee', isBought: true);
     });
 
     test('keeps what is bought and still on the list', () async {
@@ -66,20 +93,20 @@ void main() {
     });
 
     test('after everything was bought starts the shopping again', () async {
-      store().toggleBought(recipeId: 'plov', ingredientId: 'rice');
+      store().setBought('rice', isBought: true);
 
       expect(await boughtAfter(plov), isEmpty);
     });
   });
 
-  test('bought things are not counted', () async {
+  test('a tick counts in every recipe that needs the ingredient', () async {
     await store().add(plov);
     await store().add(soup);
 
-    store().toggleBought(recipeId: 'plov', ingredientId: 'onion');
-    expect(count(), 3);
+    store().setBought('onion', isBought: true);
+    expect(count(), 2);
 
-    store().toggleBought(recipeId: 'plov', ingredientId: 'onion');
-    expect(count(), 4);
+    store().setBought('onion', isBought: false);
+    expect(count(), 3);
   });
 }

@@ -6,7 +6,8 @@ abstract final class PantryMatch {
   /// A recipe is suggested when at most this many ingredients are missing.
   static const maxMissing = 3;
 
-  /// How many of [recipe]'s ingredients are not in [pantryIds].
+  /// How many of [recipe]'s ingredients are not in [pantryIds]. Tap water is
+  /// never missing.
   static int missingCount(Recipe recipe, Set<String> pantryIds) {
     return _idsOf(recipe).difference(pantryIds).length;
   }
@@ -34,6 +35,9 @@ abstract final class PantryMatch {
   }
 
   static Set<String> _idsOf(Recipe recipe) {
-    return {for (final line in recipe.ingredients) line.ingredient.id};
+    return {
+      for (final line in recipe.ingredients)
+        if (line.ingredient.isShoppable) line.ingredient.id,
+    };
   }
 }

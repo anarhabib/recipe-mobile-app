@@ -550,12 +550,111 @@
       }
     }
   },
-  "basketServings": "{count} porsiya",
-  "@basketServings": {
-    "description": "How many people a recipe in the basket is for.",
+  "basketToBuy": "Alınacaqlar",
+  "@basketToBuy": {
+    "description": "Title of the shopping list on the Basket."
+  },
+  "basketBoughtHint": "Aldıqlarına toxun",
+  "@basketBoughtHint": {
+    "description": "Hint next to the title of the shopping list: a tap ticks something as bought."
+  },
+  "basketEstimates": "≈ işarəli miqdarlar təxminidir. Marketdə qablaşdırma fərqli ola bilər.",
+  "@basketEstimates": {
+    "description": "Under the title of the shopping list. Keep the sign ≈: it stands before every estimated amount."
+  },
+  "basketKeepAtHome": "İndi evdədir · {count}",
+  "@basketKeepAtHome": {
+    "description": "Small button that replaces the hint after something is bought. Puts the bought things into the pantry.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "basketNeeded": "{amount} lazımdır",
+  "@basketNeeded": {
+    "description": "Small text under what to buy: how much the recipes really need. {amount} already has its unit.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "480 q"
+      }
+    }
+  },
+  "buyPacks": "{count} paket · {size}",
+  "@buyPacks": {
+    "description": "What to buy: packs of one size. {size} already has its unit.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "size": {
+        "type": "String",
+        "example": "500 q"
+      }
+    }
+  },
+  "buyJars": "{count} banka · {size}",
+  "@buyJars": {
+    "description": "What to buy: jars or tins of one size.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "size": {
+        "type": "String",
+        "example": "500 q"
+      }
+    }
+  },
+  "buyBottles": "{count} şüşə · {size}",
+  "@buyBottles": {
+    "description": "What to buy: bottles of one size.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "size": {
+        "type": "String",
+        "example": "500 q"
+      }
+    }
+  },
+  "buyBunches": "Dəstə ilə",
+  "@buyBunches": {
+    "description": "What to buy: fresh herbs, which are sold in bunches without a weight."
+  },
+  "amountKilograms": "{amount} kq",
+  "@amountKilograms": {
+    "description": "A weight of 1 kg or more.",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountMillilitres": "{amount} ml",
+  "@amountMillilitres": {
+    "description": "The size of a bottle.",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "amountLitres": "{amount} l",
+  "@amountLitres": {
+    "description": "The size of a bottle of 1 litre or more.",
+    "placeholders": {
+      "amount": {
+        "type": "num",
+        "format": "decimalPattern"
       }
     }
   },

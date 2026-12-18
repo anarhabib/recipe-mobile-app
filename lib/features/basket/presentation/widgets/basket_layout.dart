@@ -1,5 +1,7 @@
 import 'package:flutter/painting.dart';
 import 'package:mise/core/theme/app_radii.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/keep_at_home_button.dart';
 
 /// Sizes and positions on the Basket, from `design/screens/Basket.dc.html`.
 ///
@@ -17,13 +19,20 @@ abstract final class BasketLayout {
   /// Height of the soft edge where the list goes under the order card.
   static const listFade = 24.0;
 
-  // Recipe cards: the photo's circle and the card's corner are concentric.
-  static const photo = 34.0;
-  static const groupInset = 13.0;
-  static final BorderRadius groupRadius = AppRadii.concentric(
-    const BorderRadius.all(Radius.circular(photo / 2)),
-    groupInset,
+  // The list's card: its corner runs parallel to the "now at home" pill.
+  // The pill is drawn inside a taller tap area, so the top needs less.
+  static const listInset = 18.0;
+  static const double listInsetTop =
+      listInset - (AppSpacing.tapTarget - KeepAtHomeButton.height) / 2;
+  static const listInsetBottom = 12.0;
+  static final BorderRadius listRadius = AppRadii.concentric(
+    const BorderRadius.all(Radius.circular(KeepAtHomeButton.height / 2)),
+    listInset,
   );
+
+  // An item's name gets a little more room than what to buy.
+  static const nameFlex = 5;
+  static const purchaseFlex = 4;
 
   // Item rows. The design fades bought rows to 50%; 70% on the name alone
   // keeps it readable (4.5:1), and the amount and tick stay as they are.
@@ -51,6 +60,6 @@ abstract final class BasketLayout {
   static const labelBlur = 6.0;
 
   // Loading, error and empty.
-  static const loadingGroupHeight = 260.0;
+  static const loadingListHeight = 260.0;
   static const stateTop = 56.0;
 }

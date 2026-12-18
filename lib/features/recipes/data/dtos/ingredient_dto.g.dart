@@ -32,6 +32,11 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
           fiber: $checkedConvert('fiber', (v) => (v as num).toDouble()),
           color: $checkedConvert('color', (v) => v as String),
           icon: $checkedConvert('icon', (v) => v as String),
+          sold: $checkedConvert(
+            'sold',
+            (v) =>
+                v == null ? null : SoldDto.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
@@ -54,4 +59,5 @@ Map<String, dynamic> _$IngredientDtoToJson(_IngredientDto instance) =>
       'fiber': instance.fiber,
       'color': instance.color,
       'icon': instance.icon,
+      'sold': instance.sold,
     };

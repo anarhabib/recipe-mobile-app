@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 import 'seed_json.dart';
@@ -136,6 +139,33 @@ void main() {
         final timer = step['timer_seconds'] as int?;
 
         expect(timer == null || timer > 0, isTrue);
+      }
+    }
+  });
+
+  test('every pack size has a source in PACK_SIZES.md', () {
+    final sources = File('assets/seed/PACK_SIZES.md')
+        .readAsStringSync()
+        // Git on Windows writes other line endings.
+        .replaceAll('\r\n', '\n');
+
+    for (final ingredient in ingredients) {
+      final id = ingredient['id'];
+      final sold = ingredient['sold'] as Json?;
+      if (sold == null) {
+        expect(sources, contains('(`$id`)\n'), reason: '$id');
+        continue;
+      }
+
+      expect(SoldDto.fromJson(sold).toEntity, returnsNormally);
+      final row = sources
+          .split('\n')
+          .singleWhere((it) => it.contains('(`$id`) |'));
+      final unit = sold['unit'] ?? 'g';
+      final sizes = (sold['sizes'] as List<Object?>?)?.join(', ');
+      if (sizes != null) expect(row, contains(': $sizes $unit |'));
+      if (unit == ingredient['unit'] && unit != 'g') {
+        expect(sold['grams_per_unit'], ingredient['grams_per_unit']);
       }
     }
   });

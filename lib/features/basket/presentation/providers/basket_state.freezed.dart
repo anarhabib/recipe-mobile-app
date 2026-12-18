@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BasketState {
 
- List<BasketGroup> get groups;/// Whether the count last went up, so its number swaps upward.
+ List<ShoppingItem> get items;/// Ingredient ids the user keeps in the pantry.
+ Set<String> get pantryIds;/// Whether the count last went up, so its number swaps upward.
  bool get leftRose;/// Tell the user when Wolt Market can be used.
  bool get notifyMe;
 /// Create a copy of BasketState
@@ -29,20 +30,20 @@ $BasketStateCopyWith<BasketState> get copyWith => _$BasketStateCopyWithImpl<Bask
 @override
 bool operator ==(Object other) {
   final _this = this as BasketState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BasketState&&const DeepCollectionEquality().equals(other.groups, _this.groups)&&(identical(other.leftRose, _this.leftRose) || other.leftRose == _this.leftRose)&&(identical(other.notifyMe, _this.notifyMe) || other.notifyMe == _this.notifyMe));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BasketState&&const DeepCollectionEquality().equals(other.items, _this.items)&&const DeepCollectionEquality().equals(other.pantryIds, _this.pantryIds)&&(identical(other.leftRose, _this.leftRose) || other.leftRose == _this.leftRose)&&(identical(other.notifyMe, _this.notifyMe) || other.notifyMe == _this.notifyMe));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BasketState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.groups),_this.leftRose,_this.notifyMe);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),const DeepCollectionEquality().hash(_this.pantryIds),_this.leftRose,_this.notifyMe);
 }
 
 @override
 String toString() {
   final _this = this as BasketState;
-  return 'BasketState(groups: ${_this.groups}, leftRose: ${_this.leftRose}, notifyMe: ${_this.notifyMe})';
+  return 'BasketState(items: ${_this.items}, pantryIds: ${_this.pantryIds}, leftRose: ${_this.leftRose}, notifyMe: ${_this.notifyMe})';
 }
 
 
@@ -53,7 +54,7 @@ abstract mixin class $BasketStateCopyWith<$Res>  {
   factory $BasketStateCopyWith(BasketState value, $Res Function(BasketState) _then) = _$BasketStateCopyWithImpl;
 @useResult
 $Res call({
- List<BasketGroup> groups, bool leftRose, bool notifyMe
+ List<ShoppingItem> items, Set<String> pantryIds, bool leftRose, bool notifyMe
 });
 
 
@@ -70,10 +71,11 @@ class _$BasketStateCopyWithImpl<$Res>
 
 /// Create a copy of BasketState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? groups = null,Object? leftRose = null,Object? notifyMe = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? pantryIds = null,Object? leftRose = null,Object? notifyMe = null,}) {
   return _then(BasketState(
-groups: null == groups ? _self.groups : groups // ignore: cast_nullable_to_non_nullable
-as List<BasketGroup>,leftRose: null == leftRose ? _self.leftRose : leftRose // ignore: cast_nullable_to_non_nullable
+items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
+as List<ShoppingItem>,pantryIds: null == pantryIds ? _self.pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,leftRose: null == leftRose ? _self.leftRose : leftRose // ignore: cast_nullable_to_non_nullable
 as bool,notifyMe: null == notifyMe ? _self.notifyMe : notifyMe // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -160,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<BasketGroup> groups,  bool leftRose,  bool notifyMe)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ShoppingItem> items,  Set<String> pantryIds,  bool leftRose,  bool notifyMe)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BasketState() when $default != null:
-return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
+return $default(_that.items,_that.pantryIds,_that.leftRose,_that.notifyMe);case _:
   return orElse();
 
 }
@@ -181,10 +183,10 @@ return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<BasketGroup> groups,  bool leftRose,  bool notifyMe)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ShoppingItem> items,  Set<String> pantryIds,  bool leftRose,  bool notifyMe)  $default,) {final _that = this;
 switch (_that) {
 case _BasketState():
-return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
+return $default(_that.items,_that.pantryIds,_that.leftRose,_that.notifyMe);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +203,10 @@ return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<BasketGroup> groups,  bool leftRose,  bool notifyMe)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ShoppingItem> items,  Set<String> pantryIds,  bool leftRose,  bool notifyMe)?  $default,) {final _that = this;
 switch (_that) {
 case _BasketState() when $default != null:
-return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
+return $default(_that.items,_that.pantryIds,_that.leftRose,_that.notifyMe);case _:
   return null;
 
 }
@@ -216,14 +218,23 @@ return $default(_that.groups,_that.leftRose,_that.notifyMe);case _:
 
 
 class _BasketState extends BasketState {
-  const _BasketState({required  List<BasketGroup> groups, this.leftRose = false, this.notifyMe = false}): _groups = groups,super._();
+  const _BasketState({required  List<ShoppingItem> items,  Set<String> pantryIds = const <String>{}, this.leftRose = false, this.notifyMe = false}): _items = items,_pantryIds = pantryIds,super._();
   
 
- final  List<BasketGroup> _groups;
-@override List<BasketGroup> get groups {
-  if (_groups is EqualUnmodifiableListView) return _groups;
+ final  List<ShoppingItem> _items;
+@override List<ShoppingItem> get items {
+  if (_items is EqualUnmodifiableListView) return _items;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_groups);
+  return EqualUnmodifiableListView(_items);
+}
+
+/// Ingredient ids the user keeps in the pantry.
+ final  Set<String> _pantryIds;
+/// Ingredient ids the user keeps in the pantry.
+@override@JsonKey() Set<String> get pantryIds {
+  if (_pantryIds is EqualUnmodifiableSetView) return _pantryIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_pantryIds);
 }
 
 /// Whether the count last went up, so its number swaps upward.
@@ -241,18 +252,18 @@ _$BasketStateCopyWith<_BasketState> get copyWith => __$BasketStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BasketState&&const DeepCollectionEquality().equals(other.groups, _groups)&&(identical(other.leftRose, leftRose) || other.leftRose == leftRose)&&(identical(other.notifyMe, notifyMe) || other.notifyMe == notifyMe));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BasketState&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.pantryIds, _pantryIds)&&(identical(other.leftRose, leftRose) || other.leftRose == leftRose)&&(identical(other.notifyMe, notifyMe) || other.notifyMe == notifyMe));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_groups),leftRose,notifyMe);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_pantryIds),leftRose,notifyMe);
 }
 
 @override
 String toString() {
-    return 'BasketState(groups: $groups, leftRose: $leftRose, notifyMe: $notifyMe)';
+    return 'BasketState(items: $items, pantryIds: $pantryIds, leftRose: $leftRose, notifyMe: $notifyMe)';
 }
 
 
@@ -263,7 +274,7 @@ abstract mixin class _$BasketStateCopyWith<$Res> implements $BasketStateCopyWith
   factory _$BasketStateCopyWith(_BasketState value, $Res Function(_BasketState) _then) = __$BasketStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<BasketGroup> groups, bool leftRose, bool notifyMe
+ List<ShoppingItem> items, Set<String> pantryIds, bool leftRose, bool notifyMe
 });
 
 
@@ -280,10 +291,11 @@ class __$BasketStateCopyWithImpl<$Res>
 
 /// Create a copy of BasketState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? groups = null,Object? leftRose = null,Object? notifyMe = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? pantryIds = null,Object? leftRose = null,Object? notifyMe = null,}) {
   return _then(_BasketState(
-groups: null == groups ? _self._groups : groups // ignore: cast_nullable_to_non_nullable
-as List<BasketGroup>,leftRose: null == leftRose ? _self.leftRose : leftRose // ignore: cast_nullable_to_non_nullable
+items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
+as List<ShoppingItem>,pantryIds: null == pantryIds ? _self._pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,leftRose: null == leftRose ? _self.leftRose : leftRose // ignore: cast_nullable_to_non_nullable
 as bool,notifyMe: null == notifyMe ? _self.notifyMe : notifyMe // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

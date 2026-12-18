@@ -6,13 +6,23 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
-/// A small glass pill that puts the [count] newly ticked ingredients into
-/// the pantry. It is drawn 36 px tall in a 48 px tap area.
+/// A small glass pill that puts [count] newly ticked ingredients into the
+/// pantry. It is drawn 36 px tall in a 48 px tap area.
 class KeepAtHomeButton extends StatelessWidget {
-  const new({required this.count, required this.onTap, super.key});
+  const new({
+    required this.text,
+    required this.count,
+    required this.onTap,
+    super.key,
+  });
 
+  /// How tall the pill is drawn.
+  static const height = 36.0;
+
+  final String text;
+
+  /// For screen readers.
   final int count;
   final VoidCallback onTap;
 
@@ -38,10 +48,8 @@ class KeepAtHomeButton extends StatelessWidget {
               fill: surface.withValues(alpha: AppGlass.meshCardFill),
               blurred: false,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: RecipeDetailLayout.keepHeight,
-                ),
-                child: _Label(text: texts.recipeKeepAtHome(count)),
+                constraints: const BoxConstraints(minHeight: height),
+                child: _Label(text: text),
               ),
             ),
           ),
@@ -54,6 +62,8 @@ class KeepAtHomeButton extends StatelessWidget {
 class _Label extends StatelessWidget {
   const new({required this.text});
 
+  static const _iconSize = 18.0;
+
   final String text;
 
   @override
@@ -65,10 +75,7 @@ class _Label extends StatelessWidget {
         spacing: AppSpacing.gap6,
         children: [
           // The pantry's icon on Profile.
-          const Icon(
-            Icons.kitchen_outlined,
-            size: RecipeDetailLayout.buttonIcon,
-          ),
+          const Icon(Icons.kitchen_outlined, size: _iconSize),
           Flexible(child: Text(text, style: AppTypography.caption)),
         ],
       ),

@@ -112,8 +112,7 @@ class RecipeDetailController extends _$RecipeDetailController {
             recipeId: current.recipe.id,
             servings: current.servings,
             ingredientIds: [
-              for (final line in current.recipe.ingredients)
-                if (!current.has(line)) line.ingredient.id,
+              for (final line in current.missing) line.ingredient.id,
             ],
           ),
         );

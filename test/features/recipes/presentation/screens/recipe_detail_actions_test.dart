@@ -6,14 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/count_badge.dart';
+import 'package:mise/core/widgets/keep_at_home_button.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_group_card.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/keep_at_home_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
@@ -194,7 +193,7 @@ void main() {
 
       await tester.tap(buttonNamed('Səbət, $total məhsul'));
       await tester.pumpAndSettle();
-      expect(find.byType(BasketGroupCard), findsNWidgets(2));
+      expect(find.byType(BasketItemRow), findsNWidgets(total + 1));
       expect(tester.takeException(), isNull);
     });
 

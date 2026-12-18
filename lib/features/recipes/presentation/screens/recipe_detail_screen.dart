@@ -12,7 +12,7 @@ import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';

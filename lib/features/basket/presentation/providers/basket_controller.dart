@@ -1,53 +1,58 @@
-import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/notify_me.dart';
-import 'package:mise/features/basket/domain/entities/basket_item.dart';
-import 'package:mise/features/basket/domain/services/shopping_list_builder.dart';
+import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'basket_controller.g.dart';
 
-/// Turns the app's basket into a shopping list for the screen.
+/// Shows the app's shopping list, and what to do with it.
 @riverpod
 class BasketController extends _$BasketController {
   @override
   Future<BasketState> build() async {
-    final repository = ref.watch(recipeRepositoryProvider);
-    final recipes = switch (await repository.recipes()) {
-      Ok(:final value) => value,
-      // It becomes Riverpod's error state, which the screen shows.
-      Err(:final failure) => throw failure,
-    };
-
     // Listens instead of watching: watching would load everything again,
-    // and forget the switch, at every tick.
-    ref.listen(basketStoreProvider, (_, next) {
-      final entries = next.value;
-      final current = state.value;
-      if (entries == null || current == null) return;
+    // and forget the last change, at every tick.
+    ref
+      ..listen(shoppingListProvider, (_, items) {
+        final current = state.value;
+        if (items == null || current == null) return;
 
-      state = AsyncData(
-        current.withGroups(ShoppingListBuilder.groups(entries, recipes)),
-      );
-    });
-    final entries = await ref.read(basketStoreProvider.future);
+        state = AsyncData(current.withItems(items));
+      })
+      ..listen(pantryStoreProvider, (_, pantryIds) {
+        final current = state.value;
+        if (current == null) return;
+
+        state = AsyncData(current.copyWith(pantryIds: pantryIds));
+      });
+
+    await ref.watch(basketRecipesProvider.future);
+    await ref.read(basketStoreProvider.future);
 
     return BasketState(
-      groups: ShoppingListBuilder.groups(entries, recipes),
+      items: ref.read(shoppingListProvider) ?? const [],
+      pantryIds: ref.read(pantryStoreProvider),
       notifyMe: ref.read(notifyMeProvider),
     );
   }
 
   /// Ticks [item] as bought, or unticks it.
-  void toggleBought(BasketItem item) {
+  void toggleBought(ShoppingItem item) {
     ref
         .read(basketStoreProvider.notifier)
-        .toggleBought(
-          recipeId: item.recipeId,
-          ingredientId: item.ingredient.id,
-        );
+        .setBought(item.ingredient.id, isBought: !item.isBought);
+  }
+
+  /// Keeps what was bought in the pantry, so the next recipes start with it
+  /// ticked as at home.
+  void keepBoughtAtHome() {
+    final current = state.value;
+    if (current == null) return;
+
+    ref.read(pantryStoreProvider.notifier).addAll(current.newAtHomeIds);
   }
 
   void toggleNotifyMe() {

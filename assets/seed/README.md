@@ -37,6 +37,12 @@ the same snake_case names, so one set of DTOs can read both.
   (`/recipe/shah-plov`) and Hero tags, so never change one.
 - Nutrition values are real (rounded USDA-style figures), so a recipe's
   calories may differ from the illustrative numbers in `design/screens/`.
+- `sold` says how the ingredient is sold, for the basket. `as` is `pack`,
+  `weight`, `piece`, `bunch` or `never` (tap water). A pack also has `in`
+  (`pack`, `jar` or `bottle`) and its usual `sizes`, in grams unless `unit` is
+  `ml`, `piece` or `sheet`; then `grams_per_unit` is the weight of one. Every
+  size has a source in `PACK_SIZES.md`. An ingredient without `sold` has no
+  known size, and the basket shows only the amount needed.
 - `icon` is an `IngredientIcon` code, such as `rice`. Its drawing is in
   `assets/icons/ingredients/`.
 - Colors are `#RRGGBB` strings. They are data for the ingredient dots, and

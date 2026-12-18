@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/core/utils/hex_color.dart';
+import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
@@ -25,13 +26,15 @@ abstract class IngredientDto with _$IngredientDto {
     required double fiber,
     required String color,
     required String icon,
+    SoldDto? sold,
   }) = _IngredientDto;
 
   const new _();
 
   factory fromJson(Map<String, Object?> json) => _$IngredientDtoFromJson(json);
 
-  /// Throws a [FormatException] for an unknown unit or icon, or a bad color.
+  /// Throws a [FormatException] for an unknown unit, icon or way of
+  /// selling, or a bad color.
   Ingredient toEntity() {
     final knownUnit = IngredientUnit.fromCode(unit);
     if (knownUnit == null) {
@@ -57,6 +60,7 @@ abstract class IngredientDto with _$IngredientDto {
       ),
       color: parseHexColor(color),
       icon: knownIcon,
+      sold: sold?.toEntity(),
     );
   }
 }

@@ -475,14 +475,86 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String basketServings(int count) {
+  String get basketToBuy => 'To buy';
+
+  @override
+  String get basketBoughtHint => 'Tap what you bought';
+
+  @override
+  String get basketEstimates =>
+      'Amounts marked ≈ are estimates. Packs in the shop may be different.';
+
+  @override
+  String basketKeepAtHome(int count) {
+    return 'Now at home · $count';
+  }
+
+  @override
+  String basketNeeded(String amount) {
+    return '$amount needed';
+  }
+
+  @override
+  String buyPacks(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servings',
-      one: '$count serving',
+      other: '$count packs',
+      one: '$count pack',
     );
-    return '$_temp0';
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String buyJars(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jars',
+      one: '$count jar',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String buyBottles(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bottles',
+      one: '$count bottle',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String get buyBunches => 'By the bunch';
+
+  @override
+  String amountKilograms(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString kg';
+  }
+
+  @override
+  String amountMillilitres(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString ml';
+  }
+
+  @override
+  String amountLitres(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString l';
   }
 
   @override

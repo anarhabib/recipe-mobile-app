@@ -28,9 +28,18 @@ abstract final class RecipeStart {
       );
     }
 
+    // Water is never in the basket, which doesn't mean it was ticked.
+    final shoppable = {
+      for (final line in recipe.ingredients)
+        if (line.ingredient.isShoppable) line.ingredient.id,
+    };
+
     return (
       servings: entry.servings,
-      haveIds: ids.difference(entry.ingredientIds.toSet()),
+      haveIds: {
+        ...shoppable.difference(entry.ingredientIds.toSet()),
+        ...ids.difference(shoppable).intersection(pantryIds),
+      },
       inBasket: true,
     );
   }

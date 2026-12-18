@@ -8,15 +8,15 @@ part of 'basket_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Turns the app's basket into a shopping list for the screen.
+/// Shows the app's shopping list, and what to do with it.
 
 @ProviderFor(BasketController)
 final basketControllerProvider = BasketControllerProvider._();
 
-/// Turns the app's basket into a shopping list for the screen.
+/// Shows the app's shopping list, and what to do with it.
 final class BasketControllerProvider
     extends $AsyncNotifierProvider<BasketController, BasketState> {
-  /// Turns the app's basket into a shopping list for the screen.
+  /// Shows the app's shopping list, and what to do with it.
   BasketControllerProvider._()
     : super(
         from: null,
@@ -36,9 +36,9 @@ final class BasketControllerProvider
   BasketController create() => BasketController();
 }
 
-String _$basketControllerHash() => r'02e021d0d52e4eb0c770fc5e8e11e422f58d312f';
+String _$basketControllerHash() => r'adc04e8ee46ff26bda7de468166796f29752f815';
 
-/// Turns the app's basket into a shopping list for the screen.
+/// Shows the app's shopping list, and what to do with it.
 
 abstract class _$BasketController extends $AsyncNotifier<BasketState> {
   FutureOr<BasketState> build();

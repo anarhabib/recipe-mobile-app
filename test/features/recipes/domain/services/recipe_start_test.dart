@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:mise/features/recipes/domain/entities/sold_as.dart';
 import 'package:mise/features/recipes/domain/services/recipe_start.dart';
 
 import '../../presentation/screens/recipe_detail_test_helpers.dart';
+import '../recipe_builders.dart';
 
 void main() {
   late Recipe plov;
@@ -41,6 +44,29 @@ void main() {
 
     expect(start.haveIds, {ids[0], ids[1]});
     expect(start.servings, 9);
+    expect(start.inBasket, isTrue);
+  });
+
+  test('water is not ticked just because it is never in the basket', () {
+    final soup = testRecipe(
+      id: 'soup',
+      ingredients: [
+        RecipeIngredient(ingredient: testIngredient(), amount: 100),
+        RecipeIngredient(
+          ingredient: testIngredient(id: 'water', sold: const SoldAs.never()),
+          amount: 500,
+        ),
+      ],
+    );
+    final start = RecipeStart.of(
+      soup,
+      pantryIds: const {},
+      basket: const [
+        BasketEntry(recipeId: 'soup', servings: 1, ingredientIds: ['rice']),
+      ],
+    );
+
+    expect(start.haveIds, isEmpty);
     expect(start.inBasket, isTrue);
   });
 

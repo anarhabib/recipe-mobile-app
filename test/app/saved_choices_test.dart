@@ -55,7 +55,7 @@ void main() {
     );
     final store = startApp().read(basketStoreProvider.notifier);
     await store.add(entry);
-    store.toggleBought(recipeId: 'plov', ingredientId: 'rice');
+    store.setBought('rice', isBought: true);
 
     final saved = await startApp().read(basketStoreProvider.future);
 

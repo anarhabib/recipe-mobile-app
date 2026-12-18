@@ -77,7 +77,6 @@ abstract final class RecipeDetailLayout {
 
   /// The amount and tick sit a little further from the end.
   static const double rowEndInset = AppSpacing.gap12 + AppGlass.lineWidth;
-  static const keepHeight = 36.0;
   static const rowHaveFill = 0.35;
   static const rowPressedScale = 0.98;
 

@@ -112,7 +112,7 @@ recipe_app/
 │       ├── nutrition/            ← diary, goals, rings, meal log
 │       ├── planner/              ← weekly meal plan (v1.1)
 │       ├── basket/               ← shopping list now, ordering later
-│       │   ├── domain/ (basket_item.dart, shopping_list_builder.dart, market.dart)
+│       │   ├── domain/ (shopping_item.dart, purchase_planner.dart, shopping_list_builder.dart, market.dart)
 │       │   ├── data/
 │       │   └── presentation/
 │       ├── ordering/             ← v2.0 only, behind a feature flag

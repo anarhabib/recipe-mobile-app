@@ -10,7 +10,7 @@ import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/basket_target.dart';
 import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/basket/data/shopping_list.dart';
 
 /// The light glass bar holding the 4 tab circles (`docs/DESIGN.md` §1c).
 ///
