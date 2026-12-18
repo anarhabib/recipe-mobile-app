@@ -25,9 +25,19 @@ abstract final class AppShadows {
     BoxShadow(color: Color(0x1A18200C), blurRadius: 28, offset: Offset(0, 10)),
   ];
 
-  /// The floating tab bar and its Search button.
+  /// The floating tab bar.
   static const glassBar = [
-    BoxShadow(color: Color(0x2E18200C), blurRadius: 32, offset: Offset(0, 12)),
+    BoxShadow(color: Color(0x2E18200C), blurRadius: 34, offset: Offset(0, 14)),
+  ];
+
+  /// Each glass circle of the tab bar, and the Search circle.
+  static const navCircle = [
+    BoxShadow(color: Color(0x2918200C), blurRadius: 24, offset: Offset(0, 10)),
+  ];
+
+  /// The white circle behind the open tab's icon.
+  static const navActive = [
+    BoxShadow(color: Color(0x3818200C), blurRadius: 22, offset: Offset(0, 8)),
   ];
 
   /// Tinted glass buttons.
@@ -47,6 +57,11 @@ abstract final class AppShadows {
   /// The plate on the olive recipe card. An olive shadow wouldn't show there.
   static const plateOnCard = [
     BoxShadow(color: Color(0x40000000), blurRadius: 40, offset: Offset(0, 20)),
+  ];
+
+  /// White text over a photo, such as the Welcome headline.
+  static const textOnPhoto = [
+    Shadow(color: Color(0x40000000), blurRadius: 18, offset: Offset(0, 2)),
   ];
 
   /// A sheet lying over a photo, such as on Recipe detail.

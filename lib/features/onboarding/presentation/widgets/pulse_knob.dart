@@ -4,8 +4,8 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 
-/// The round olive arrow on Start cooking. A ring keeps spreading out from
-/// it and fading (animation 5), to draw the eye to the button.
+/// The round white arrow knob on Start cooking. A white ring keeps
+/// spreading out from it and fading (animation 5), to draw the eye to it.
 class PulseKnob extends StatefulWidget {
   const new({super.key});
 
@@ -56,12 +56,12 @@ class _PulseKnobState extends State<PulseKnob>
         // A shadow with no blur draws a sharp ring around the circle.
         return DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.primary,
+            color: colors.surface,
             shape: .circle,
             boxShadow: [
               if (_pulse.isAnimating)
                 BoxShadow(
-                  color: colors.primary.withValues(alpha: ringOpacity),
+                  color: colors.surface.withValues(alpha: ringOpacity),
                   spreadRadius: WelcomeLayout.pulseSpread * progress,
                 ),
             ],
@@ -74,7 +74,7 @@ class _PulseKnobState extends State<PulseKnob>
         child: Icon(
           Icons.arrow_forward,
           size: WelcomeLayout.knobIcon,
-          color: colors.onPrimary,
+          color: colors.onSurface,
         ),
       ),
     );

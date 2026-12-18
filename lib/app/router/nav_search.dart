@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/nav_fade.dart';
 import 'package:mise/app/router/nav_layout.dart';
@@ -12,16 +14,15 @@ import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
-/// The round olive Search button next to the tab pill. Tapped, it stretches
-/// into a light search field (animation 33). The field doesn't search yet:
-/// results come in Phase 3.
+/// The dark glass Search circle at the right of the tab bar. Tapped, it
+/// stretches into a white search field (animation 33). The field doesn't
+/// search yet: results come in Phase 3.
 class NavSearch extends StatelessWidget {
   const new({
     required this.isSearching,
     required this.onOpen,
     required this.onClose,
-    required this.width,
-    required this.openWidth,
+    required this.progress,
     super.key,
   });
 
@@ -29,19 +30,18 @@ class NavSearch extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onClose;
 
-  /// The width right now, which changes during the search morph.
-  final double width;
-
-  /// The width of the open field.
-  final double openWidth;
+  /// How far search has opened, from 0 to 1. The spring can overshoot.
+  final double progress;
 
   @override
   Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
+    final width =
+        lerpDouble(NavLayout.searchClosed, NavLayout.searchOpen, progress) ??
+        NavLayout.searchClosed;
     final fill = isSearching
         ? colors.surface.withValues(alpha: AppGlass.fieldFill)
-        : colors.primary.withValues(alpha: AppGlass.tintedFill);
+        : AppGlass.darkCircle;
 
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: fill),
@@ -51,7 +51,7 @@ class NavSearch extends StatelessWidget {
         borderRadius: AppRadii.pill,
         fill: color,
         tinted: !isSearching,
-        shadows: AppShadows.glassBar,
+        shadows: AppShadows.navCircle,
         child: child!,
       ),
       child: SizedBox(
@@ -61,31 +61,43 @@ class NavSearch extends StatelessWidget {
           children: [
             NavFade(
               visible: !isSearching,
-              child: Pressable(
-                onTap: onOpen,
-                pressedScale: NavLayout.lensScale,
-                duration: AppDurations.lensPress,
-                semanticLabel: texts.navSearch,
-                child: SizedBox.square(
-                  dimension: NavLayout.closedWidth,
-                  child: Icon(
-                    Icons.search,
-                    size: NavLayout.searchIcon,
-                    color: colors.onPrimary,
-                  ),
-                ),
-              ),
+              child: _SearchButton(onOpen: onOpen),
             ),
             NavFade(
               visible: isSearching,
               child: OverflowBox(
                 alignment: .centerRight,
-                minWidth: openWidth,
-                maxWidth: openWidth,
+                minWidth: NavLayout.searchOpen,
+                maxWidth: NavLayout.searchOpen,
                 child: NavSearchField(isOpen: isSearching, onClose: onClose),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The closed Search circle: a white magnifier that opens the field.
+class _SearchButton extends StatelessWidget {
+  const new({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: onOpen,
+      pressedScale: NavLayout.lensScale,
+      duration: AppDurations.lensPress,
+      semanticLabel: AppLocalizations.of(context).navSearch,
+      child: SizedBox.square(
+        dimension: NavLayout.searchClosed,
+        child: Icon(
+          Icons.search,
+          size: NavLayout.searchIcon,
+          color: Theme.of(context).colorScheme.surface,
         ),
       ),
     );

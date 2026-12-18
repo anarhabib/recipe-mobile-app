@@ -58,37 +58,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Готовьте блюда кухонь мира, смотрите, что каждая тарелка даёт вашему телу, и заказывайте продукты домой.';
-
-  @override
-  String welcomeTagProtein(int grams) {
-    final intl.NumberFormat gramsNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String gramsString = gramsNumberFormat.format(grams);
-
-    return '$gramsString г белка';
-  }
-
-  @override
-  String welcomeTagKcal(int kcal) {
-    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String kcalString = kcalNumberFormat.format(kcal);
-
-    return '$kcalString ккал';
-  }
-
-  @override
-  String get welcomeTagKitchen => 'Азербайджанская кухня';
+      'Готовьте блюда кухонь мира и смотрите, что каждая тарелка даёт вашему телу.';
 
   @override
   String get welcomeStartCooking => 'Начать готовить';
-
-  @override
-  String welcomeStep(int current, int total) {
-    return 'Шаг $current из $total';
-  }
 
   @override
   String get discoverGreeting => 'Привет!';

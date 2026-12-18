@@ -69,7 +69,7 @@ class RecipePhoto extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: .circle,
-          color: AppColors.surface,
+          color: AppColors.paper,
           boxShadow: shadows,
         ),
         child: Padding(

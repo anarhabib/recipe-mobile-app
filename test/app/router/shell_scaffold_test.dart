@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_capsule.dart';
+import 'package:mise/app/router/nav_active_circle.dart';
+import 'package:mise/app/router/nav_bar.dart';
 import 'package:mise/app/router/nav_layout.dart';
-import 'package:mise/app/router/nav_pill.dart';
 import 'package:mise/app/router/nav_search.dart';
 import 'package:mise/app/router/nav_tab.dart';
 import 'package:mise/app/router/routes.dart';
@@ -65,7 +65,7 @@ void main() {
       }
     });
 
-    testWidgets('the capsule slides under the tapped tab', (tester) async {
+    testWidgets('the white circle slides under the tapped tab', (tester) async {
       await tester.pumpWidget(testApp());
       goTo(tester, AppRoute.discover);
       // flutter_animate keeps Welcome's entrance delays running after the
@@ -74,8 +74,8 @@ void main() {
       await tester.pumpAndSettle();
 
       double capsuleLeft() {
-        return tester.getRect(find.byType(NavCapsule)).left -
-            tester.getRect(find.byType(NavPill)).left;
+        return tester.getRect(find.byType(NavActiveCircle)).left -
+            tester.getRect(find.byType(NavBar)).left;
       }
 
       final start = capsuleLeft();
@@ -87,29 +87,40 @@ void main() {
       final end = capsuleLeft();
 
       expect(middle, greaterThan(start));
-      expect(end, greaterThan(start));
+      // Diary is the second tab: one circle and one gap further right.
+      expect(end - start, moreOrLessEquals(NavLayout.slot));
     });
 
-    testWidgets('Search turns into a field, and the tabs into a circle', (
-      tester,
-    ) async {
-      await _openApp(tester);
-      await _openSearch(tester);
+    testWidgets(
+      'Search turns into a field, and the bar folds around the open tab',
+      (tester) async {
+        await _openApp(tester);
+        await _openSearch(tester);
 
-      expect(tester.getSize(find.byType(NavPill)).width, NavLayout.closedWidth);
-      expect(tester.getSize(find.byType(NavSearch)).width, NavLayout.openWidth);
-      expect(find.text('Plov, mərci, reyhan…'), findsOneWidget);
-      expect(tester.testTextInput.isVisible, isTrue);
+        expect(tester.getSize(find.byType(NavBar)).width, NavLayout.height);
+        expect(
+          tester.getSize(find.byType(NavSearch)).width,
+          NavLayout.searchOpen,
+        );
+        expect(find.text('Plov, mərci, reyhan…'), findsOneWidget);
+        expect(tester.testTextInput.isVisible, isTrue);
 
-      // Hidden tabs are skipped by screen readers.
-      expect(find.semantics.byLabel('Gündəlik'), findsNothing);
+        // Hidden tabs are skipped by screen readers.
+        expect(find.semantics.byLabel('Gündəlik'), findsNothing);
 
-      await tester.tap(_button('Kəşf bölməsinə qayıt'));
-      await tester.pumpAndSettle();
+        await tester.tap(_button('Kəşf bölməsinə qayıt'));
+        await tester.pumpAndSettle();
 
-      expect(tester.getSize(find.byType(NavPill)).width, NavLayout.openWidth);
-      expect(find.semantics.byLabel('Gündəlik'), findsOneWidget);
-    });
+        // 4 circles, 3 gaps and the inset on both sides: 266.
+        expect(
+          tester.getSize(find.byType(NavBar)).width,
+          NavLayout.circle * 4 +
+              NavLayout.circleGap * 3 +
+              NavLayout.barInset * 2,
+        );
+        expect(find.semantics.byLabel('Gündəlik'), findsOneWidget);
+      },
+    );
 
     testWidgets('the close button closes search and forgets the text', (
       tester,

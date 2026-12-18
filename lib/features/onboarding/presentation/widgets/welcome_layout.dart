@@ -1,68 +1,49 @@
-import 'dart:ui';
-
-/// Sizes and positions of the Welcome picture, from
-/// `design/screens/Main.dc.html`.
+/// Sizes on Welcome, from `design/screens/Main.dc.html` (v3).
 ///
-/// They place the pieces of one illustration, so they are not part of the
-/// shared spacing scale in `AppSpacing`.
+/// They place the pieces of one screen, so they are not part of the shared
+/// spacing scale in `AppSpacing`.
 abstract final class WelcomeLayout {
-  /// The plate and its three tags are drawn in a box of the design's size,
-  /// then scaled down on phones that have less room.
-  static const heroSize = Size(390, 310);
-  static const plateSize = 300.0;
-  static const plateLeft = 62.0;
+  /// The photo settles from this zoom (animation 2).
+  static const photoSettle = 1.12;
 
-  static const proteinTagLeft = 18.0;
-  static const proteinTagTop = 82.0;
-  static const kcalTagRight = 16.0;
-  static const kcalTagTop = 22.0;
-  static const dishTagRight = 22.0;
-  static const dishTagTop = 252.0;
+  /// The dark shade over the photo: (opacity, pixels from the top) for the
+  /// headline, then (opacity, pixels from the bottom) for the paragraph and
+  /// the button. In pixels, not shares of the height, so the text is
+  /// always on the dark part: white stays at 4.5:1 over the white plates.
+  static const shadeTop = [(0.62, 0.0), (0.55, 280.0), (0.12, 400.0)];
+  static const shadeBottom = [(0.72, 230.0), (0.9, 0.0)];
 
-  /// Where each tag starts its bob, as a share of the loop, so the three
-  /// don't move together.
-  static const tagBobPhases = [0.0, 0.34, 0.46];
-  static const tagBobHeight = 12.0;
-  static const tagDotSize = 10.0;
-
-  /// The dark calorie tag is ink glass at this opacity.
-  static const darkTagFill = 0.78;
-
-  /// The big light-olive circle behind the plate. Its center is this far
-  /// right of the screen's middle.
-  static const bigBlobSize = 420.0;
-  static const bigBlobShift = 55.0;
-  static const bigBlobTop = 60.0;
-
-  /// The saffron circle that peeks in from the left edge.
-  static const smallBlobSize = 120.0;
-  static const smallBlobLeft = -44.0;
-  static const smallBlobTop = 300.0;
-  static const smallBlobOpacity = 0.9;
-
-  /// The photo lands from this size. It no longer turns (DESIGN.md §1d).
-  static const plateDropScale = 0.6;
-
-  /// The light ring around the Welcome photo is wider than elsewhere.
-  static const photoRing = 8.0;
+  /// The round dish photos inside the headline (animation 4), and their
+  /// white ring.
+  static const chipSize = 50.0;
+  static const chipRing = 2.0;
+  static const chipRingOpacity = 0.85;
+  static const chipPhotos = [
+    'assets/images/recipes/shah-plov.jpg',
+    'assets/images/recipes/pesto-gnocchi.jpg',
+  ];
 
   /// Each headline line rises this far out of this much blur.
   static const revealRise = 28.0;
   static const revealBlur = 8.0;
 
-  /// The pill with a fork and knife inside the headline.
-  static const headlinePill = Size(62, 40);
-  static const headlineIcon = 22.0;
-  static const bodyMaxWidth = 310.0;
+  /// The paragraph keeps clear of the right edge, as in the design.
+  static const bodyMaxWidth = 286.0;
+  static const bodyOpacity = 0.92;
 
-  static const knobSize = 52.0;
+  /// Start cooking: a 68 px dark glass track and a 56 px white knob, 6 px
+  /// from every edge, so the round ends are concentric.
+  static const trackHeight = 68.0;
+  static const knobSize = 56.0;
+  static const double knobInset = (trackHeight - knobSize) / 2;
   static const knobIcon = 22.0;
-  static const pulseSpread = 18.0;
-  static const pulseStartOpacity = 0.45;
+  static const pulseSpread = 16.0;
+  static const pulseStartOpacity = 0.5;
   static const chevronDimOpacity = 0.25;
+  static const chevronOpacity = 0.8;
 
-  static const stepDotSize = 6.0;
-  static const stepDotActiveWidth = 22.0;
+  /// Pressed, the whole button shrinks a little.
+  static const trackPressedScale = 0.97;
 
   /// How far the Start cooking knob must be dragged to count, as a share of
   /// the way.

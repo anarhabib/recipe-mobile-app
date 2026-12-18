@@ -59,6 +59,17 @@ void main() {
     expect(fillOf(tester).a, closeTo(AppGlass.solidFill, 0.01));
   });
 
+  testWidgets('clear glass stays clear with high contrast', (tester) async {
+    await pumpGlass(
+      tester,
+      highContrast: true,
+      fill: AppGlass.darkCircle.withValues(alpha: 0),
+    );
+
+    // The open tab's circle is clear so the white circle behind it shows.
+    expect(fillOf(tester).a, 0);
+  });
+
   testWidgets('a tinted fill keeps its color', (tester) async {
     final olive = AppTheme.light.colorScheme.primary.withValues(alpha: 0.88);
     await pumpGlass(tester, fill: olive);

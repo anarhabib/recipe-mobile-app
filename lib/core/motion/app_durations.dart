@@ -21,9 +21,12 @@ abstract final class AppDurations {
   static const checkDraw = Duration(milliseconds: 350);
 
   /// 30
-  static const navSlide = Duration(milliseconds: 500);
-  static const navCapsuleIntro = Duration(milliseconds: 700);
-  static const navCapsuleIntroDelay = Duration(milliseconds: 150);
+  static const navSlide = Duration(milliseconds: 550);
+  static const navCircleIntro = Duration(milliseconds: 700);
+  static const navCircleIntroDelay = Duration(milliseconds: 150);
+
+  /// A tab circle's glass fades to clear, and its icon turns ink.
+  static const navFill = Duration(milliseconds: 300);
 
   /// 32
   static const lensPress = Duration(milliseconds: 250);
@@ -47,20 +50,14 @@ abstract final class AppDurations {
   /// 1
   static const splash = Duration(milliseconds: 1600);
 
-  /// 2
-  static const plateDrop = Duration(milliseconds: 1100);
-  static const plateDropDelay = Duration(milliseconds: 1200);
+  /// 2: the full-screen photo settles after the splash.
+  static const photoSettle = Duration(milliseconds: 1400);
+  static const photoSettleDelay = Duration(milliseconds: 1100);
 
   /// 3
   static const headlineReveal = Duration(milliseconds: 800);
   static const headlineDelay = Duration(milliseconds: 1450);
   static const headlineStagger = Duration(milliseconds: 150);
-
-  /// 4
-  static const tagRise = Duration(milliseconds: 700);
-  static const tagBobLoop = Duration(seconds: 5);
-  static const tagDelay = Duration(milliseconds: 1800);
-  static const tagStagger = Duration(milliseconds: 200);
 
   /// 31
   static const knobSlide = Duration(milliseconds: 350);

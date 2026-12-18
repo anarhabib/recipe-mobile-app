@@ -190,38 +190,14 @@ abstract class AppLocalizations {
   /// Paragraph under the Welcome headline.
   ///
   /// In az, this message translates to:
-  /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.'**
+  /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör.'**
   String get welcomeBody;
-
-  /// Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.
-  ///
-  /// In az, this message translates to:
-  /// **'{grams} q zülal'**
-  String welcomeTagProtein(int grams);
-
-  /// Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.
-  ///
-  /// In az, this message translates to:
-  /// **'{kcal} kkal'**
-  String welcomeTagKcal(int kcal);
-
-  /// Small line above the dish name on a Welcome tag.
-  ///
-  /// In az, this message translates to:
-  /// **'Azərbaycan mətbəxi'**
-  String get welcomeTagKitchen;
 
   /// Main button on Welcome. Opens Discover.
   ///
   /// In az, this message translates to:
   /// **'Bişirməyə başla'**
   String get welcomeStartCooking;
-
-  /// Screen reader text for the page dots on Welcome.
-  ///
-  /// In az, this message translates to:
-  /// **'Addım {current} / {total}'**
-  String welcomeStep(int current, int total);
 
   /// Greeting at the top of Discover. No name until there are accounts.
   ///

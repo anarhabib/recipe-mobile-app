@@ -66,49 +66,13 @@
   "@welcomeHeadlineLine3": {
     "description": "Welcome headline, line 3 of 3."
   },
-  "welcomeBody": "Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.",
+  "welcomeBody": "Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör.",
   "@welcomeBody": {
     "description": "Paragraph under the Welcome headline."
-  },
-  "welcomeTagProtein": "{grams} q zülal",
-  "@welcomeTagProtein": {
-    "description": "Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.",
-    "placeholders": {
-      "grams": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "welcomeTagKcal": "{kcal} kkal",
-  "@welcomeTagKcal": {
-    "description": "Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.",
-    "placeholders": {
-      "kcal": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "welcomeTagKitchen": "Azərbaycan mətbəxi",
-  "@welcomeTagKitchen": {
-    "description": "Small line above the dish name on a Welcome tag."
   },
   "welcomeStartCooking": "Bişirməyə başla",
   "@welcomeStartCooking": {
     "description": "Main button on Welcome. Opens Discover."
-  },
-  "welcomeStep": "Addım {current} / {total}",
-  "@welcomeStep": {
-    "description": "Screen reader text for the page dots on Welcome.",
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
   },
   "discoverGreeting": "Salam!",
   "@discoverGreeting": {
