@@ -118,6 +118,8 @@ Set<String> _ingredientIdsOf(Json recipe) {
 
 /// Catches typos such as 36 instead of 3.6. Calories should be close to
 /// 4 per gram of protein and carbs and 9 per gram of fat (Atwater factors).
+/// Fiber gives only about 2 per gram, which matters for spices and dried
+/// herbs. `carbs` includes the fiber, as in USDA data.
 void _expectBelievableNutrition(Json ingredient) {
   final id = ingredient['id'];
   final protein = numberOf(ingredient, 'protein');
@@ -125,11 +127,12 @@ void _expectBelievableNutrition(Json ingredient) {
   final fat = numberOf(ingredient, 'fat');
   final calories = numberOf(ingredient, 'calories_per_100g');
 
-  final atwater = 4 * protein + 4 * carbs + 9 * fat;
+  final fiber = numberOf(ingredient, 'fiber');
+  final atwater = 4 * protein + 4 * (carbs - fiber) + 2 * fiber + 9 * fat;
   final allowed = calories * 0.2 > 20 ? calories * 0.2 : 20;
 
   expect(protein + carbs + fat, lessThanOrEqualTo(100), reason: '$id');
-  expect(numberOf(ingredient, 'fiber'), lessThanOrEqualTo(carbs));
+  expect(fiber, lessThanOrEqualTo(carbs));
   expect((calories - atwater).abs(), lessThanOrEqualTo(allowed), reason: '$id');
   expect(numberOf(ingredient, 'grams_per_unit'), greaterThan(0));
   if (ingredient['unit'] == 'g') {

@@ -12,7 +12,7 @@ void main() {
 
     expect(seed.version, 1);
     expect(seed.kitchens, hasLength(5));
-    expect(seed.ingredients, hasLength(42));
+    expect(seed.ingredients, hasLength(53));
     expect(seed.recipes, hasLength(10));
   });
 

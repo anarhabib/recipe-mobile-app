@@ -1,6 +1,6 @@
 # seed
 
-`recipes.json`: 5 kitchens, 10 recipes and 42 ingredients in three languages.
+`recipes.json`: 5 kitchens, 10 recipes and 53 ingredients in three languages.
 `FakeRecipeRepository` (task 2.8) reads it, and the app uses it until Supabase
 replaces it in Phase 4. `test/assets/seed/` checks it.
 

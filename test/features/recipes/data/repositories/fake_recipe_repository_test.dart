@@ -49,12 +49,12 @@ void main() {
       expect(recipes.last.id, 'menemen');
     });
 
-    test('Shah plov has its 8 ingredients and 6 timed steps', () async {
+    test('Shah plov has its 9 ingredients and 6 timed steps', () async {
       final plov = valueOf(await repository.recipeById('shah-plov'));
       final firstStep = plov.steps.first;
       final lavash = plov.ingredients.last;
 
-      expect(plov.ingredients, hasLength(8));
+      expect(plov.ingredients, hasLength(9));
       expect(plov.steps.map((step) => step.timer?.inSeconds), [
         1800,
         420,
@@ -65,7 +65,7 @@ void main() {
       ]);
       expect(firstStep.ingredientIds, ['basmati-rice', 'saffron']);
       expect(lavash.ingredient.unit, IngredientUnit.sheet);
-      expect(lavash.amount, 2);
+      expect(lavash.amount, 7);
     });
 
     test('gluten_free becomes Diet.glutenFree', () async {

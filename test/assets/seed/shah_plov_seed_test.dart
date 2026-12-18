@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'seed_json.dart';
 
-/// Shah plov as `design/screens/Recipe.dc.html` and `Cook.dc.html` show it.
+/// Shah plov as `design/screens/Recipe.dc.html` and `Cook.dc.html` show it,
+/// with the corrections from `docs/SEED_FIXES.md` (task 2.9c).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -14,14 +15,14 @@ void main() {
     plov = recipes.singleWhere((recipe) => recipe['id'] == 'shah-plov');
   });
 
-  test('is Azerbaijani, 75 min, medium, for 4 servings', () {
+  test('is Azerbaijani, 120 min, medium, for 6 servings', () {
     expect(plov['kitchen_id'], 'az');
-    expect(plov['time_minutes'], 75);
+    expect(plov['time_minutes'], 120);
     expect(plov['difficulty'], 'medium');
-    expect(plov['servings'], 4);
+    expect(plov['servings'], 6);
   });
 
-  test('has the 8 ingredients from the design', () {
+  test('has the 8 ingredients from the design, plus an onion', () {
     final amounts = {
       for (final line in listOf(plov, 'ingredients'))
         line['ingredient_id']: numberOf(line, 'amount'),
@@ -30,12 +31,13 @@ void main() {
     expect(amounts, {
       'basmati-rice': 400,
       'lamb-shoulder': 500,
-      'ghee': 80,
+      'onion': 1,
+      'ghee': 150,
       'dried-apricots': 100,
       'chestnuts': 120,
       'golden-raisins': 60,
       'saffron': 0.5,
-      'thin-lavash': 2,
+      'thin-lavash': 7,
     });
   });
 
