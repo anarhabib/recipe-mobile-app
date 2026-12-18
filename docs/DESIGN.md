@@ -5,17 +5,29 @@ The HTML source of every screen is in `design/screens/` (from the project root).
 
 Phone frame: 390 × 844 logical px, which maps 1:1 to Flutter logical pixels. There is no fake status bar: content starts 58 px from the top, so use `SafeArea` plus about 12 px of padding.
 
+## 0. Style direction (v3, 2026-12-18): photo-led and clean
+
+Anar's reference: real food photos carry the design, on a calm off-white page. This section wins over anything older below.
+
+- **Photos are the hero.** Welcome is one full-screen photo with the headline in white over it. Discover is a column of large photo cards (radius 30, about 250 px tall) with the title in white at the top left, a white 52 px circle with an ↗ arrow at the top right, and a small dark-glass pill at the bottom left (`746 kkal · 20 dəq · 40 q zülal`). Recipe detail has a full-width photo header (§1d).
+- **Calm page:** background `#F4F5F1`, cards solid white `#FFFFFF` with a 1 px `#E9EBE4` line and a very soft shadow. No colored background circles ("blobs") anymore.
+- **Glass only over photos:** buttons, pills and sheets that sit on a photo are dark glass (`rgba(30,32,26,.42–.58)`, blur 16–20, 1 px white line at 18–22%). The tab bar is dark glass (§1c). Light glass cards on light pages are replaced by white cards.
+- **Type:** headlines mix weights, a light line and a bold line (`Hər istəyə` 400 / `dadlı reseptlər` 800, Onest 32). White headline on Welcome is Onest 46, weights 600 and 800.
+- **Accents:** ink `#18200C` for selected chips and main buttons, white circles for icon buttons, olive and saffron only for small accents (the Diary ring card, the order button, the logo dot).
+- **Round photo chips** (34–50 px, white 2 px ring) sit inline in headlines and in the category chips.
+
 ## 1. Colors
 
 | Token | Hex | Used for |
 |---|---|---|
-| `background` | `#EEF1E4` | App background (light sage) |
-| `surface` | `#FBFCF7` | Cards, inputs, light buttons |
+| `background` | `#F4F5F1` | App background (calm off-white, v3) |
+| `surface` | `#FFFFFF` | Cards, inputs, light buttons (v3) |
+| `line` | `#E9EBE4` | 1 px card and chip borders (v3) |
 | `ink` | `#18200C` | Main text, dark buttons, nav bar, Cook mode background |
 | `muted` | `#5C6650` | Secondary text (passes 4.5:1 on background) |
 | `olive` | `#4E6A0F` | Primary brand color, hero card, primary buttons |
 | `oliveLight` | `#C9D77A` | Selected pills, active nav item, rings |
-| `oliveTint` | `#DCE6C2` | Big background blob on Welcome |
+| `oliveTint` | `#DCE6C2` | Small tinted fills (no longer a background blob) |
 | `track` | `#E4E9D6` | Progress tracks, dividers |
 | `saffron` | `#F0A830` | Accent: + button, timer, order button, badges |
 | `tomato` | `#D9481C` | Accent: notification dot, fat bar, logo dot |
@@ -28,8 +40,9 @@ Do not use gradient fills, emoji or colored left-border cards. The soft color ci
 
 ```dart
 class AppColors {
-  static const background = Color(0xFFEEF1E4);
-  static const surface = Color(0xFFFBFCF7);
+  static const background = Color(0xFFF4F5F1);
+  static const surface = Color(0xFFFFFFFF);
+  static const line = Color(0xFFE9EBE4);
   static const ink = Color(0xFF18200C);
   static const muted = Color(0xFF5C6650);
   static const olive = Color(0xFF4E6A0F);
@@ -44,6 +57,8 @@ class AppColors {
 ```
 
 ## 1b. Glass material (frosted glass like Apple's)
+
+**v3 update:** glass is now used only where something sits on a photo (buttons and pills on photos, sheets over the photo header) and for the tab bar. Cards on the light page are solid white (§0), and the soft color circles behind the tabs are removed.
 
 Every floating surface is frosted glass: cards, chips, buttons, sheets and the tab bar. Glass only shows when there is color behind it, so every light screen has 3–4 large, soft color circles in the background (oliveLight, saffron and tomato at 40–80% opacity), placed behind the content.
 
@@ -93,6 +108,8 @@ Adapt the sample to this project's style before using it: import `package:materi
 Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `RepaintBoundary`, and avoid stacking glass on glass. On low-end Android phones, fall back to the same color at 92% opacity with no blur (the check lives in `GlassSurface`).
 
 ## 1c. Tab bar (glass, with Search as a separate button)
+
+**v3 update:** the pill is **dark glass** (`rgba(30,32,26,.58)`, blur 20, 1 px white line at 18%) with **white icons**. The active tab is a **white 52 px circle** with the icon in ink, which slides between tabs (animation 30); there is no dot. The separate Search circle is white (92%) with an ink icon. Sizes and the search morph stay the same.
 
 Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
 
@@ -167,13 +184,13 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | # | Screen | Animation | Duration / delay | Curve | Flutter approach |
 |---|---|---|---|---|---|
 | 1 | Welcome | **Splash morph:** a full olive screen shrinks to a 92 px rounded logo tile, holds, then fades and scales to 0.4 | 1.6 s total (0–30% hold, 30–62% shrink, 80–100% fade) | dramatic | `ClipRRect` with an animated rect and radius in an `AnimationController` |
-| 2 | Welcome | **Photo drop-in:** the round dish photo scales 0.6 to 1 and fades in. No rotation and no endless spin (§1d) | 1.1 s at 1.2 s delay | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `ScaleTransition` and `FadeTransition` |
+| 2 | Welcome | **Photo settle:** the full-screen background photo scales from 1.12 to 1 and fades in after the splash (v3) | 1.4 s at 1.1 s delay | smoothOut | `ScaleTransition` and `FadeTransition` on the photo |
 | 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
-| 4 | Welcome | **Floating tags:** rise in, then bob ±12 px forever | 0.7 s, then a 5 s loop | ease-in-out | `.animate(onPlay: (c) => c.repeat(reverse: true)).moveY()` |
+| 4 | Welcome | **Photo chips in the headline:** two 50 px round dish photos sit inline with lines 1 and 2 and rise in with their line; no endless bobbing (v3) | with animation 3 | smoothOut | Part of each headline line's animation |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
-| 6 | Home | **Sliding category pill:** the highlight moves under the tapped meal category (Kasalar, Fit, Səhər, Doyumlu, Mətbəxlər) | 0.55 s | spring | `AnimatedPositioned` inside a `Stack` |
-| 7 | Home | **Card swap:** the recipe card enters from +60 px x and +4° rotation; the back card follows 80 ms later | 0.6 s / 0.7 s | smoothOut | `AnimatedSwitcher` with a custom transition and `ValueKey(kitchenId)` |
-| 8 | Home | **3D tilt:** the card stack tilts up to ±7° toward the finger and springs back on release | 0.35 s | smoothOut | `Transform` with `Matrix4.identity()..setEntry(3,2,0.001)..rotateX()..rotateY()` from `onPanUpdate` |
+| 6 | Home | **Category chip select:** the tapped chip fills ink with white text, the old one turns white; a small press scale | 0.3 s | smoothOut (press: spring) | `AnimatedContainer` per chip |
+| 7 | Home | **Card swap:** when the category changes, the photo cards rise 30 px from 0.96 scale and fade in, 80 ms apart | 0.6 s | smoothOut | `AnimatedSwitcher` keyed by category, staggered with `animateOnce` |
+| 8 | Home | *(removed in v3: no 3D tilt on the photo cards; a press scale of 0.97 instead)* | 0.25 s | smoothOut | `Pressable` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
 | 10 | Home, Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
 | 11 | Recipe | **Photo header entrance:** the full-width photo settles from 1.12 scale and fades in (no spin); the sheet slides up 120 px over it | 1.1 s; sheet 0.8 s at 0.2 s | smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card's round photo to the full-width header (the Hero animates the shape with `flightShuttleBuilder` / `ClipRRect` radius) |
