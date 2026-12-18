@@ -21,10 +21,10 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position:relative;width:350px;height:72px;font-family:Inter,sans-serif;color:#18200C">
-  <div class="bar" style="position:absolute;left:0;top:0;height:72px;width:{{barW}};box-sizing:border-box;padding:5px;border-radius:36px;transition:width .6s cubic-bezier(.34,1.3,.64,1)">
-  <div style="position:relative;width:100%;height:62px">
-  <span aria-hidden="true" style="position:absolute;top:2px;left:{{capLeft}};width:58px;height:58px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 22px rgba(24,32,12,.22),inset 0 -2px 0 rgba(24,32,12,.06);transition:left .55s cubic-bezier(.34,1.56,.64,1),transform .3s;animation:navCap .7s .15s cubic-bezier(.34,1.56,.64,1) both;z-index:1"></span>
-  <nav aria-label="Əsas menyu" style="position:absolute;inset:0;display:flex;align-items:center;padding:2px 0;box-sizing:border-box">
+  <div class="bar" style="position:absolute;left:0;top:2px;height:68px;width:{{barW}};box-sizing:border-box;padding:5px;border-radius:34px;transition:width .6s cubic-bezier(.34,1.3,.64,1)">
+  <div style="position:relative;width:100%;height:58px">
+  <span aria-hidden="true" style="position:absolute;top:0;left:{{capLeft}};width:58px;height:58px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 22px rgba(24,32,12,.22),inset 0 -2px 0 rgba(24,32,12,.06);transition:left .55s cubic-bezier(.34,1.56,.64,1),transform .3s;animation:navCap .7s .15s cubic-bezier(.34,1.56,.64,1) both;z-index:1"></span>
+  <nav aria-label="Əsas menyu" style="position:absolute;inset:0;display:flex;align-items:center">
     <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
       <a class="navtab glc" href="{{t.href}}" aria-label="{{t.label}}" aria-current="{{t.current}}" style="position:relative;flex:none;width:{{t.w}};height:58px;margin-right:{{t.mr}};opacity:{{t.op}};border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:{{t.bg}};transition:width .5s cubic-bezier(.34,1.3,.64,1),margin .5s cubic-bezier(.34,1.3,.64,1),opacity .3s,background .3s,transform .25s cubic-bezier(.34,1.56,.64,1);z-index:2">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.color}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:stroke .3s"><path d="{{t.d}}"/></svg>
@@ -34,14 +34,14 @@ body{margin:0}
   </nav>
   </div>
   </div>
-  <div class="glc" style="position:absolute;right:0;top:4px;height:64px;width:{{searchW}};border-radius:32px;overflow:hidden;background:{{searchBg}};transition:width .6s cubic-bezier(.34,1.3,.64,1),background .4s">
+  <div class="glc" style="position:absolute;right:0;top:2px;height:68px;width:{{searchW}};border-radius:34px;overflow:hidden;background:{{searchBg}};transition:width .6s cubic-bezier(.34,1.3,.64,1),background .4s">
     <sc-if value="{{notSearching}}" hint-placeholder-val="{{ true }}">
-      <button class="navtab" onClick="{{startSearch}}" aria-label="Resept axtar" style="width:62px;height:62px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
+      <button class="navtab" onClick="{{startSearch}}" aria-label="Resept axtar" style="width:66px;height:66px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       </button>
     </sc-if>
     <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
-      <label style="display:flex;align-items:center;gap:10px;height:62px;padding:0 8px 0 18px;animation:navFade .35s .25s ease both">
+      <label style="display:flex;align-items:center;gap:10px;height:66px;padding:0 10px 0 18px;animation:navFade .35s .25s ease both">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6650" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
         <span style="position:absolute;width:1px;height:1px;overflow:hidden">Resept və ya inqrediyent axtar</span>
         <input placeholder="Plov, mərci, reyhan…" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#18200C">
@@ -79,7 +79,7 @@ class Component extends DCLogic {
       capLeft: s ? '0px' : (idx * 66) + 'px',
       searching: s, notSearching: !s,
       barW: s ? '68px' : '266px',
-      searchW: s ? '270px' : '64px',
+      searchW: s ? '270px' : '68px',
       searchBg: s ? 'rgba(255,255,255,.92)' : glass,
       startSearch: () => this.setState({ searching: true }),
       stopSearch: () => this.setState({ searching: false })
