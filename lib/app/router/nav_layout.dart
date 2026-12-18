@@ -36,8 +36,10 @@ abstract final class NavLayout {
 
   static const double tabIcon = 24;
 
-  /// From the circle's top and right edge to the basket's number.
-  static const double badgeInset = 6;
+  /// How far the basket's number sticks out at the top and right. The middle
+  /// of its 20 px circle is then on the tab circle's edge, at 45°, clear of
+  /// the icon.
+  static const double badgeOut = 1.5;
   static const double searchIcon = 24;
   static const double fieldIcon = 20;
   static const double closeIcon = 16;
