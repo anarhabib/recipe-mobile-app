@@ -66,6 +66,28 @@ Generated files (`*.g.dart`, `*.freezed.dart`, `lib/core/l10n/generated/`) are e
 
 Folders follow `docs/ARCHITECTURE.md`, never `src/`: helpers go in `lib/core/utils/`, and types go in the feature's `domain/entities/`.
 
+## Testing & verification policy (Flutter): optimize for time and token cost
+
+Never run the full test suite (`flutter test` with no path) by default. Run the smallest check that gives confidence in the change:
+
+1. Start with static checks on the changed files only: `dart analyze <changed files>` (use `flutter analyze` only if many files changed).
+2. Run only the tests related to the change:
+   - Find the matching test file (same name under `test/`, e.g. `lib/foo/bar.dart` -> `test/foo/bar_test.dart`), or grep `test/` for the changed class or function name.
+   - Run it directly: `flutter test test/path/to/bar_test.dart`
+   - For a single case: `flutter test test/path/to/bar_test.dart --plain-name "case name"`
+3. If no related test exists, do not run the whole suite. Mention it, and add a test only if the change touches business logic.
+4. Skip tests entirely for UI-only tweaks (padding, colors, text, layout), comments, renames without behavior change, docs, assets, and l10n strings. Static analysis is enough.
+5. Run the full suite only when:
+   - I explicitly ask for it ("run all tests", "full check"), or
+   - the change touches shared/core code used across many features (models, repositories, DI/service locator, routing, theme, base widgets, pubspec dependencies), or
+   - I say the work is finished and ready to commit/merge.
+   In these cases, run it once at the end, not after every edit.
+6. Never re-run tests that already passed unless the code they cover has changed since.
+7. Keep output short: use `--reporter compact`, don't paste passing test logs, and report only failures with the relevant error lines.
+8. Don't run `flutter pub get`, `flutter clean`, build_runner, or builds unless the change requires it (new dependency, changed annotated or generated code).
+9. Don't read or explore files unrelated to the request. Make minimal, targeted edits and don't refactor surrounding code unless asked.
+10. In the final message, state in one line which checks you ran and which you skipped, and why.
+
 ## Git
 - **Never commit or push until Anar asks.**
 - After each working step, suggest the commit command with a conventional message (`feat: add servings stepper`), but don't run it.
