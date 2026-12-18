@@ -118,10 +118,6 @@
   "@discoverQuestion": {
     "description": "Line under the Discover greeting."
   },
-  "discoverSearchHint": "Yemək və ya inqrediyent axtar",
-  "@discoverSearchHint": {
-    "description": "Placeholder in the Discover search field."
-  },
   "discoverKitchens": "Mətbəxlər",
   "@discoverKitchens": {
     "description": "Section title above the kitchen selector on Discover."
@@ -182,24 +178,6 @@
   "discoverAddToBasket": "İnqrediyentləri səbətə əlavə et",
   "@discoverAddToBasket": {
     "description": "Screen reader name of the + button next to Cook this."
-  },
-  "discoverTodaySoFar": "Bu gün indiyədək",
-  "@discoverTodaySoFar": {
-    "description": "Small line on the card with today's calories."
-  },
-  "discoverTodayKcal": "{eaten} / {goal} kkal",
-  "@discoverTodayKcal": {
-    "description": "Calories eaten today against the daily goal.",
-    "placeholders": {
-      "eaten": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "goal": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
   },
   "discoverLoading": "Reseptlər yüklənir",
   "@discoverLoading": {

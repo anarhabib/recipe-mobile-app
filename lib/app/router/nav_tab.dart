@@ -16,6 +16,7 @@ class NavTab extends StatelessWidget {
     required this.label,
     required this.isActive,
     required this.onTap,
+    this.iconKey,
     super.key,
   });
 
@@ -28,6 +29,10 @@ class NavTab extends StatelessWidget {
   final String label;
   final bool isActive;
   final VoidCallback onTap;
+
+  /// Lets other widgets find the icon, such as the basket that added items
+  /// fly to.
+  final Key? iconKey;
 
   @override
   Widget build(BuildContext context) {
@@ -68,8 +73,12 @@ class NavTab extends StatelessWidget {
                     tween: ColorTween(end: iconColor),
                     duration: duration,
                     curve: AppCurves.smoothOut,
-                    builder: (context, color, _) =>
-                        Icon(icon, size: NavLayout.tabIcon, color: color),
+                    builder: (context, color, _) => Icon(
+                      icon,
+                      key: iconKey,
+                      size: NavLayout.tabIcon,
+                      color: color,
+                    ),
                   ),
                 ],
               ),

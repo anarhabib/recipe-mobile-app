@@ -10,6 +10,7 @@ import 'package:mise/features/onboarding/presentation/widgets/start_cooking_butt
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../../app/seeded_recipe_repository.dart';
@@ -94,7 +95,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.text('Kəşf'), findsOneWidget);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
     });
 
     testWidgets('sliding the knob to the end opens Discover', (tester) async {
@@ -105,7 +106,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.text('Kəşf'), findsOneWidget);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
     });
 
     testWidgets('a short slide springs back and stays on Welcome', (
@@ -127,7 +128,7 @@ void main() {
       await tester.tap(find.text('Keç'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Kəşf'), findsOneWidget);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
     });
 
     testWidgets('the switch changes the language at once', (tester) async {

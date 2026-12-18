@@ -23,7 +23,6 @@
   "welcomeStep": "Step {current} of {total}",
   "discoverGreeting": "Hello!",
   "discoverQuestion": "What are we cooking tonight?",
-  "discoverSearchHint": "Search a dish or ingredient",
   "discoverKitchens": "Kitchens",
   "discoverTonight": "Tonight: {kitchen} kitchen",
   "discoverNoRecipe": "No recipes from this kitchen yet.",
@@ -34,8 +33,6 @@
   "discoverSaveRecipe": "Save recipe",
   "discoverCookThis": "Cook this",
   "discoverAddToBasket": "Add ingredients to basket",
-  "discoverTodaySoFar": "Today so far",
-  "discoverTodayKcal": "{eaten} of {goal} kcal",
   "discoverLoading": "Loading recipes",
   "discoverLoadError": "Couldn't load the recipes.",
   "retry": "Try again"

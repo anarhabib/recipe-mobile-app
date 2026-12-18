@@ -97,9 +97,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get discoverQuestion => 'Что приготовим сегодня вечером?';
 
   @override
-  String get discoverSearchHint => 'Найти блюдо или продукт';
-
-  @override
   String get discoverKitchens => 'Кухни';
 
   @override
@@ -146,22 +143,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discoverAddToBasket => 'Добавить продукты в корзину';
-
-  @override
-  String get discoverTodaySoFar => 'Сегодня';
-
-  @override
-  String discoverTodayKcal(int eaten, int goal) {
-    final intl.NumberFormat eatenNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String eatenString = eatenNumberFormat.format(eaten);
-    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String goalString = goalNumberFormat.format(goal);
-
-    return '$eatenString из $goalString ккал';
-  }
 
   @override
   String get discoverLoading => 'Загружаем рецепты';

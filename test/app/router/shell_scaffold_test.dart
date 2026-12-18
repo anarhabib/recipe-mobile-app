@@ -7,6 +7,7 @@ import 'package:mise/app/router/nav_search.dart';
 import 'package:mise/app/router/nav_tab.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../open_app.dart';
 
@@ -39,12 +40,12 @@ void main() {
 
       // Only the screen title: the tabs have no text.
       expect(find.text('Gündəlik'), findsOneWidget);
-      expect(find.text('Kəşf'), findsNothing);
+      expect(find.byType(DiscoverScreen), findsNothing);
 
       await tester.tap(_button('Kəşf'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Kəşf'), findsOneWidget);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
     });
 
     testWidgets('every tab is a labeled button, and only one is open', (

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/nav_capsule.dart';
 import 'package:mise/app/router/nav_fade.dart';
@@ -8,6 +9,7 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
+import 'package:mise/core/widgets/basket_target.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
@@ -15,7 +17,7 @@ import 'package:mise/core/widgets/pressable.dart';
 ///
 /// While search is open, it shrinks to a circle that shows only the open
 /// tab's icon. Tapping that circle closes search.
-class NavPill extends StatelessWidget {
+class NavPill extends ConsumerWidget {
   const new({
     required this.tabs,
     required this.currentIndex,
@@ -46,8 +48,10 @@ class NavPill extends StatelessWidget {
   final double openWidth;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    // Dots added to the basket fly to its icon (animation 10).
+    final basketKey = ref.watch(basketTargetProvider);
     final slotWidth = (openWidth - NavLayout.capsuleInsetX * 2) / tabs.length;
 
     return GlassSurface(
@@ -84,6 +88,9 @@ class NavPill extends StatelessWidget {
                                 label: tabs[index].label,
                                 isActive: index == currentIndex,
                                 onTap: () => onTap(index),
+                                iconKey: index == basketTabIndex
+                                    ? basketKey
+                                    : null,
                               ),
                             ),
                         ],

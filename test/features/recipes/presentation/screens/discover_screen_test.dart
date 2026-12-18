@@ -1,12 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/router/nav_tab.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/widgets/basket_target.dart';
+import 'package:mise/core/widgets/recipe_photo.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_selector.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_card_stack.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_hero_card.dart';
 
 import '../../../../app/open_app.dart';
+import '../../../../app/seeded_recipe_repository.dart';
 import 'discover_test_repositories.dart';
 
 Future<void> _openDiscover(WidgetTester tester, {String language = 'az'}) {
@@ -33,6 +44,16 @@ void _setScreen(WidgetTester tester, Size size) {
   addTearDown(tester.view.reset);
 }
 
+// Tonight's first recipe, read the way the app reads it.
+Future<Recipe> _shahPlov() async {
+  final result = await seededRecipeRepository().recipeById('shah-plov');
+
+  return switch (result) {
+    Ok(:final value) => value,
+    Err(:final failure) => throw failure,
+  };
+}
+
 void main() {
   group('DiscoverScreen', () {
     testWidgets("shows the first kitchen and tonight's recipe", (tester) async {
@@ -47,14 +68,56 @@ void main() {
       );
     });
 
-    testWidgets("shows nutrition worked out from the recipe's ingredients", (
+    for (final language in ['az', 'ru', 'en']) {
+      testWidgets('shows the seed numbers per serving in $language', (
+        tester,
+      ) async {
+        final plov = await _shahPlov();
+        final perServing = NutritionCalculator.perServing(plov);
+        final number = NumberFormat.decimalPattern(language);
+
+        await _openDiscover(tester, language: language);
+
+        final kcal = number.format(perServing.calories.round());
+        final protein = number.format(perServing.protein.round());
+        expect(find.textContaining('${plov.timeMinutes} '), findsOneWidget);
+        expect(find.textContaining(kcal), findsOneWidget);
+        expect(find.textContaining(protein, findRichText: true), findsWidgets);
+      });
+    }
+
+    testWidgets("tonight's card shows the dish photo, ready to fly", (
       tester,
     ) async {
-      await _openDiscover(tester, language: 'en');
+      await _openDiscover(tester);
 
-      // Shah plov: 75 min, about 1,090 kcal per serving.
-      expect(find.textContaining('75 min ·'), findsOneWidget);
-      expect(find.textContaining('kcal', findRichText: true), findsWidgets);
+      final card = find.descendant(
+        of: find.byType(RecipeHeroCard),
+        matching: find.byType(RecipePhoto),
+      );
+      final photo = tester.widget<RecipePhoto>(card);
+      expect(photo.image, 'assets/images/recipes/shah-plov.jpg');
+      expect(photo.heroTag, 'photo-shah-plov');
+    });
+
+    testWidgets('every kitchen shows a photo of its tonight recipe', (
+      tester,
+    ) async {
+      await _openDiscover(tester);
+
+      final photos = tester.widgetList<RecipePhoto>(
+        find.descendant(
+          of: find.byType(KitchenSelector),
+          matching: find.byType(RecipePhoto),
+        ),
+      );
+      expect(photos.map((photo) => photo.image), [
+        'assets/images/recipes/shah-plov.jpg',
+        'assets/images/recipes/pesto-gnocchi.jpg',
+        'assets/images/recipes/salmon-poke-bowl.jpg',
+        'assets/images/recipes/black-bean-bowl.jpg',
+        'assets/images/recipes/red-lentil-soup.jpg',
+      ]);
     });
 
     testWidgets('tapping a kitchen shows its recipe', (tester) async {
@@ -72,16 +135,34 @@ void main() {
       );
     });
 
-    testWidgets('the today card opens the Diary', (tester) async {
+    testWidgets('has no search field of its own: search is in the tab bar', (
+      tester,
+    ) async {
       await _openDiscover(tester);
 
-      await tester.ensureVisible(find.text('Bu gün indiyədək'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Bu gün indiyədək'));
-      await tester.pumpAndSettle();
+      final field = find.descendant(
+        of: find.byType(DiscoverScreen),
+        matching: find.byType(TextField),
+      );
+      expect(field, findsNothing);
+      expect(find.byType(RecipeCardStack), findsOneWidget);
+    });
 
-      expect(find.byType(RecipeCardStack), findsNothing);
-      expect(find.text('Gündəlik'), findsNWidgets(2));
+    testWidgets('the + sends its dot to the basket tab icon', (tester) async {
+      await _openDiscover(tester);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(DiscoverScreen)),
+      );
+
+      final basketIcon = container.read(basketTargetProvider).currentContext;
+      expect(basketIcon, isNotNull);
+      expect(
+        find.ancestor(
+          of: find.byWidget(basketIcon!.widget),
+          matching: find.byType(NavTab),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows shapes while the recipes load', (tester) async {

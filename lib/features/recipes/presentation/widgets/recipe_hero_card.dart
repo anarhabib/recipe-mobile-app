@@ -3,14 +3,15 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/food_plate.dart';
+import 'package:mise/core/widgets/recipe_photo.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/like_button.dart';
 
-/// The olive card with tonight's recipe: its plate, protein and carbs, a
-/// heart, and the time, calories and title.
+/// The olive card with tonight's recipe: its photo, protein and carbs, a
+/// heart, and the time, calories and title. Every number is per serving and
+/// worked out from the recipe's ingredients.
 class RecipeHeroCard extends StatelessWidget {
   const new({required this.recipe, required this.languageCode, super.key});
 
@@ -33,7 +34,16 @@ class RecipeHeroCard extends StatelessWidget {
               Positioned(
                 right: DiscoverLayout.plateRight,
                 top: DiscoverLayout.plateTop,
-                child: _Plate(colors: recipe.plateColors),
+                child: RecipePhoto(
+                  image: recipe.image,
+                  fallbackColors: [
+                    for (final color in recipe.plateColors) Color(color),
+                  ],
+                  size: DiscoverLayout.plateSize,
+                  shadows: AppShadows.plateOnCard,
+                  // The photo flies to Recipe detail (task 2.11).
+                  heroTag: 'photo-${recipe.id}',
+                ),
               ),
               Positioned(
                 left: DiscoverLayout.cardPadding,
@@ -63,27 +73,6 @@ class RecipeHeroCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// The turning plate, half hidden by the card's right edge.
-class _Plate extends StatelessWidget {
-  const new({required this.colors});
-
-  final List<int> colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        shape: .circle,
-        boxShadow: AppShadows.plateOnCard,
-      ),
-      child: FoodPlate(
-        size: DiscoverLayout.plateSize,
-        colors: [for (final color in colors) Color(color)],
       ),
     );
   }

@@ -75,14 +75,8 @@ abstract final class AppDurations {
   /// Each block of Discover rises in, a little after the one above it.
   /// From `Home.dc.html`, not in the catalog.
   static const discoverRise = Duration(milliseconds: 600);
-  static const discoverSearchDelay = Duration(milliseconds: 80);
   static const discoverKitchensTitleDelay = Duration(milliseconds: 140);
   static const discoverKitchensDelay = Duration(milliseconds: 180);
-  static const discoverTodayDelay = Duration(milliseconds: 300);
-
-  /// Today's kcal ring and bar fill up. From `Home.dc.html`.
-  static const todayFill = Duration(milliseconds: 1200);
-  static const todayFillDelay = Duration(milliseconds: 500);
 
   /// 6
   static const kitchenPillSlide = Duration(milliseconds: 550);

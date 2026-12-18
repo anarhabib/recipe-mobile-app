@@ -101,7 +101,7 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
 - [x] **2.9a Glass look and tab bar:** `GlassSurface` (DESIGN.md §1b), soft color shapes behind the tabs in `ShellScaffold`, and the icon-only glass tab bar with the separate Search button (§1c, animations 30, 32 and 33). Replaces the dark label pill from 2.6 and 2.9. Search opens the field only; results come in Phase 3.
 - [x] **2.9b Real photos and real numbers:** add `image` (asset path) to every recipe in the seed and its DTO, list `assets/images/recipes/` in `pubspec.yaml`, build `RecipePhoto` (DESIGN.md §1d), and show the Shah plov photo on Welcome in place of the drawn plate, without the spin. Welcome's tags show the seed's real per-serving numbers in the app's language (`33 q zülal`, `1 093 kkal`). Seed test: every recipe's image file exists and has a row in `CREDITS.md`.
 - [x] **2.9c Seed fixes:** apply `docs/SEED_FIXES.md` to `assets/seed/recipes.json` (amounts, missing ingredients, servings, times, three nutrition values) and update its tests. Then the screens show the corrected numbers.
-- [ ] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
+- [x] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
 - [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
 - [ ] **2.12 How to make:** animations 25–28.
 - [ ] **2.13 Diary:** animations 17–20. Builds `RollingNumber`.

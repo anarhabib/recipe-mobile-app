@@ -97,9 +97,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get discoverQuestion => 'Bu axşam nə bişirək?';
 
   @override
-  String get discoverSearchHint => 'Yemək və ya inqrediyent axtar';
-
-  @override
   String get discoverKitchens => 'Mətbəxlər';
 
   @override
@@ -146,22 +143,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get discoverAddToBasket => 'İnqrediyentləri səbətə əlavə et';
-
-  @override
-  String get discoverTodaySoFar => 'Bu gün indiyədək';
-
-  @override
-  String discoverTodayKcal(int eaten, int goal) {
-    final intl.NumberFormat eatenNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String eatenString = eatenNumberFormat.format(eaten);
-    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String goalString = goalNumberFormat.format(goal);
-
-    return '$eatenString / $goalString kkal';
-  }
 
   @override
   String get discoverLoading => 'Reseptlər yüklənir';

@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 /// icon, and its name for screen readers.
 typedef NavTabInfo = ({IconData icon, IconData filledIcon, String label});
 
+/// Where the Basket tab is in [navTabs].
+const basketTabIndex = 2;
+
 /// The 4 tabs in the same order as the branches in `app_router.dart`.
 List<NavTabInfo> navTabs({
   required String discover,

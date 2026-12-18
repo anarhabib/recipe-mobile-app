@@ -23,7 +23,6 @@
   "welcomeStep": "Шаг {current} из {total}",
   "discoverGreeting": "Привет!",
   "discoverQuestion": "Что приготовим сегодня вечером?",
-  "discoverSearchHint": "Найти блюдо или продукт",
   "discoverKitchens": "Кухни",
   "discoverTonight": "На ужин: {kitchen} кухня",
   "discoverNoRecipe": "Рецептов этой кухни пока нет.",
@@ -34,8 +33,6 @@
   "discoverSaveRecipe": "Сохранить рецепт",
   "discoverCookThis": "Готовить",
   "discoverAddToBasket": "Добавить продукты в корзину",
-  "discoverTodaySoFar": "Сегодня",
-  "discoverTodayKcal": "{eaten} из {goal} ккал",
   "discoverLoading": "Загружаем рецепты",
   "discoverLoadError": "Не удалось загрузить рецепты.",
   "retry": "Повторить"

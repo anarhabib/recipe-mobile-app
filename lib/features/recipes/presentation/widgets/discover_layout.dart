@@ -8,15 +8,15 @@ abstract final class DiscoverLayout {
   // Each block rises this far as it fades in.
   static const riseDistance = 24.0;
 
-  // Search.
-  static const searchHeight = 52.0;
-  static const searchIcon = 18.0;
-
   // Kitchen selector.
   static const selectorSide = 14.0;
+  static const selectorPadding = 4.0;
   static const kitchenIcon = 56.0;
-  static const kitchenPlate = 38.0;
+  static const kitchenPhoto = 44.0;
   static const kitchenRingWidth = 3.0;
+
+  /// Opacity of the light olive pill behind the picked kitchen.
+  static const kitchenPillFill = 0.75;
 
   // Tonight's card stack: the olive card, the light card behind it, and the
   // buttons that hang below.
@@ -50,6 +50,10 @@ abstract final class DiscoverLayout {
   static const burstDots = 6;
   static const likePopScale = 1.4;
 
+  /// Opacity of the tinted glass on Cook this (ink) and + (saffron).
+  static const cookFill = 0.86;
+  static const plusFill = 0.9;
+
   static const cookArrow = 16.0;
   static const plusIcon = 18.0;
 
@@ -62,14 +66,8 @@ abstract final class DiscoverLayout {
   /// How strong the 3D perspective is: about 900 px away, as in the HTML.
   static const perspective = 0.001;
 
-  // Loading and error: where their content starts below the search, and
+  // Loading and error: where their content starts below the greeting, and
   // the gap between the kitchen and card shapes.
   static const stateTop = 56.0;
   static const loadingGap = 60.0;
-
-  // Today's kcal card.
-  static const todayRing = 44.0;
-  static const todayRingStroke = 6.0;
-  static const todayBarWidth = 72.0;
-  static const todayBarHeight = 6.0;
 }

@@ -235,12 +235,6 @@ abstract class AppLocalizations {
   /// **'Bu axşam nə bişirək?'**
   String get discoverQuestion;
 
-  /// Placeholder in the Discover search field.
-  ///
-  /// In az, this message translates to:
-  /// **'Yemək və ya inqrediyent axtar'**
-  String get discoverSearchHint;
-
   /// Section title above the kitchen selector on Discover.
   ///
   /// In az, this message translates to:
@@ -300,18 +294,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'İnqrediyentləri səbətə əlavə et'**
   String get discoverAddToBasket;
-
-  /// Small line on the card with today's calories.
-  ///
-  /// In az, this message translates to:
-  /// **'Bu gün indiyədək'**
-  String get discoverTodaySoFar;
-
-  /// Calories eaten today against the daily goal.
-  ///
-  /// In az, this message translates to:
-  /// **'{eaten} / {goal} kkal'**
-  String discoverTodayKcal(int eaten, int goal);
 
   /// Screen reader text while Discover loads.
   ///
