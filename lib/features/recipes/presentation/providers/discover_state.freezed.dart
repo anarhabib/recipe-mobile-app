@@ -1,0 +1,297 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'discover_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$DiscoverState {
+
+ List<Kitchen> get kitchens; List<Recipe> get recipes; String get selectedKitchenId;
+/// Create a copy of DiscoverState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DiscoverStateCopyWith<DiscoverState> get copyWith => _$DiscoverStateCopyWithImpl<DiscoverState>(this as DiscoverState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DiscoverState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _this.kitchens)&&const DeepCollectionEquality().equals(other.recipes, _this.recipes)&&(identical(other.selectedKitchenId, _this.selectedKitchenId) || other.selectedKitchenId == _this.selectedKitchenId));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as DiscoverState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.kitchens),const DeepCollectionEquality().hash(_this.recipes),_this.selectedKitchenId);
+}
+
+@override
+String toString() {
+  final _this = this as DiscoverState;
+  return 'DiscoverState(kitchens: ${_this.kitchens}, recipes: ${_this.recipes}, selectedKitchenId: ${_this.selectedKitchenId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DiscoverStateCopyWith<$Res>  {
+  factory $DiscoverStateCopyWith(DiscoverState value, $Res Function(DiscoverState) _then) = _$DiscoverStateCopyWithImpl;
+@useResult
+$Res call({
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId
+});
+
+
+
+
+}
+/// @nodoc
+class _$DiscoverStateCopyWithImpl<$Res>
+    implements $DiscoverStateCopyWith<$Res> {
+  _$DiscoverStateCopyWithImpl(this._self, this._then);
+
+  final DiscoverState _self;
+  final $Res Function(DiscoverState) _then;
+
+/// Create a copy of DiscoverState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,}) {
+  return _then(DiscoverState(
+kitchens: null == kitchens ? _self.kitchens : kitchens // ignore: cast_nullable_to_non_nullable
+as List<Kitchen>,recipes: null == recipes ? _self.recipes : recipes // ignore: cast_nullable_to_non_nullable
+as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DiscoverState].
+extension DiscoverStatePatterns on DiscoverState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DiscoverState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DiscoverState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DiscoverState value)  $default,){
+final _that = this;
+switch (_that) {
+case _DiscoverState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DiscoverState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DiscoverState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DiscoverState() when $default != null:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)  $default,) {final _that = this;
+switch (_that) {
+case _DiscoverState():
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId)?  $default,) {final _that = this;
+switch (_that) {
+case _DiscoverState() when $default != null:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _DiscoverState extends DiscoverState {
+  const _DiscoverState({required  List<Kitchen> kitchens, required  List<Recipe> recipes, required this.selectedKitchenId}): _kitchens = kitchens,_recipes = recipes,super._();
+  
+
+ final  List<Kitchen> _kitchens;
+@override List<Kitchen> get kitchens {
+  if (_kitchens is EqualUnmodifiableListView) return _kitchens;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_kitchens);
+}
+
+ final  List<Recipe> _recipes;
+@override List<Recipe> get recipes {
+  if (_recipes is EqualUnmodifiableListView) return _recipes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_recipes);
+}
+
+@override final  String selectedKitchenId;
+
+/// Create a copy of DiscoverState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DiscoverStateCopyWith<_DiscoverState> get copyWith => __$DiscoverStateCopyWithImpl<_DiscoverState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _kitchens)&&const DeepCollectionEquality().equals(other.recipes, _recipes)&&(identical(other.selectedKitchenId, selectedKitchenId) || other.selectedKitchenId == selectedKitchenId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_kitchens),const DeepCollectionEquality().hash(_recipes),selectedKitchenId);
+}
+
+@override
+String toString() {
+    return 'DiscoverState(kitchens: $kitchens, recipes: $recipes, selectedKitchenId: $selectedKitchenId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DiscoverStateCopyWith<$Res> implements $DiscoverStateCopyWith<$Res> {
+  factory _$DiscoverStateCopyWith(_DiscoverState value, $Res Function(_DiscoverState) _then) = __$DiscoverStateCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId
+});
+
+
+
+
+}
+/// @nodoc
+class __$DiscoverStateCopyWithImpl<$Res>
+    implements _$DiscoverStateCopyWith<$Res> {
+  __$DiscoverStateCopyWithImpl(this._self, this._then);
+
+  final _DiscoverState _self;
+  final $Res Function(_DiscoverState) _then;
+
+/// Create a copy of DiscoverState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,}) {
+  return _then(_DiscoverState(
+kitchens: null == kitchens ? _self._kitchens : kitchens // ignore: cast_nullable_to_non_nullable
+as List<Kitchen>,recipes: null == recipes ? _self._recipes : recipes // ignore: cast_nullable_to_non_nullable
+as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

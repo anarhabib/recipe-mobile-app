@@ -86,6 +86,15 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
+  /// A short line that needs weight, such as today's kcal on Discover.
+  static const bodyStrong = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 15,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
   static const label = TextStyle(
     fontFamily: bodyFont,
     fontSize: 14,
@@ -133,6 +142,15 @@ abstract final class AppTypography {
     fontSize: 12,
     height: 1.25,
     fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
+
+  /// Labels under small round buttons, such as the kitchens on Discover.
+  static const captionSmallStrong = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 12,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
     letterSpacing: 0,
   );
 

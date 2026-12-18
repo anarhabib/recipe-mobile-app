@@ -204,6 +204,114 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Addım {current} / {total}'**
   String welcomeStep(int current, int total);
+
+  /// Greeting at the top of Discover. No name until there are accounts.
+  ///
+  /// In az, this message translates to:
+  /// **'Salam!'**
+  String get discoverGreeting;
+
+  /// Line under the Discover greeting.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu axşam nə bişirək?'**
+  String get discoverQuestion;
+
+  /// Placeholder in the Discover search field.
+  ///
+  /// In az, this message translates to:
+  /// **'Yemək və ya inqrediyent axtar'**
+  String get discoverSearchHint;
+
+  /// Section title above the kitchen selector on Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətbəxlər'**
+  String get discoverKitchens;
+
+  /// Section title above tonight's recipe card. {kitchen} is the kitchen's name, such as Azərbaycan, and is not declined.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu axşam: {kitchen} mətbəxi'**
+  String discoverTonight(String kitchen);
+
+  /// Shown instead of the recipe card when a kitchen has no recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu mətbəxdən hələ resept yoxdur.'**
+  String get discoverNoRecipe;
+
+  /// Nutrient name next to an amount in grams.
+  ///
+  /// In az, this message translates to:
+  /// **'Zülal'**
+  String get macroProtein;
+
+  /// Nutrient name next to an amount in grams.
+  ///
+  /// In az, this message translates to:
+  /// **'Karbohidrat'**
+  String get macroCarbs;
+
+  /// An amount in grams, such as protein in a serving.
+  ///
+  /// In az, this message translates to:
+  /// **'{grams} q'**
+  String gramsShort(int grams);
+
+  /// Cooking time and calories per serving on the recipe card.
+  ///
+  /// In az, this message translates to:
+  /// **'{minutes} dəq · {kcal} kkal'**
+  String discoverRecipeMeta(int minutes, int kcal);
+
+  /// Screen reader name of the heart button on the recipe card.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti saxla'**
+  String get discoverSaveRecipe;
+
+  /// Dark button under the recipe card. Opens the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunu bişir'**
+  String get discoverCookThis;
+
+  /// Screen reader name of the + button next to Cook this.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyentləri səbətə əlavə et'**
+  String get discoverAddToBasket;
+
+  /// Small line on the card with today's calories.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün indiyədək'**
+  String get discoverTodaySoFar;
+
+  /// Calories eaten today against the daily goal.
+  ///
+  /// In az, this message translates to:
+  /// **'{eaten} / {goal} kkal'**
+  String discoverTodayKcal(int eaten, int goal);
+
+  /// Screen reader text while Discover loads.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlər yüklənir'**
+  String get discoverLoading;
+
+  /// Shown on Discover when the recipes can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptləri yükləmək alınmadı.'**
+  String get discoverLoadError;
+
+  /// Button that tries a failed action again.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən cəhd et'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

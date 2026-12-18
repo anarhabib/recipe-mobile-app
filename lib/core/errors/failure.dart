@@ -7,7 +7,10 @@
 /// `switch` over a [Failure] must handle them all. Dart requires the
 /// subclasses of a sealed class to be in the same file, which is why this
 /// file holds more than one public class.
-sealed class Failure {
+///
+/// It is an [Exception], so a notifier can throw it and Riverpod shows it
+/// as an error state.
+sealed class Failure implements Exception {
   const new([this.cause]);
 
   /// The exception behind the failure, for the logs. Never shown to a user.

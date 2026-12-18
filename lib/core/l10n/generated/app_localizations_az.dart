@@ -78,4 +78,86 @@ class AppLocalizationsAz extends AppLocalizations {
   String welcomeStep(int current, int total) {
     return 'Addım $current / $total';
   }
+
+  @override
+  String get discoverGreeting => 'Salam!';
+
+  @override
+  String get discoverQuestion => 'Bu axşam nə bişirək?';
+
+  @override
+  String get discoverSearchHint => 'Yemək və ya inqrediyent axtar';
+
+  @override
+  String get discoverKitchens => 'Mətbəxlər';
+
+  @override
+  String discoverTonight(String kitchen) {
+    return 'Bu axşam: $kitchen mətbəxi';
+  }
+
+  @override
+  String get discoverNoRecipe => 'Bu mətbəxdən hələ resept yoxdur.';
+
+  @override
+  String get macroProtein => 'Zülal';
+
+  @override
+  String get macroCarbs => 'Karbohidrat';
+
+  @override
+  String gramsShort(int grams) {
+    final intl.NumberFormat gramsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String gramsString = gramsNumberFormat.format(grams);
+
+    return '$gramsString q';
+  }
+
+  @override
+  String discoverRecipeMeta(int minutes, int kcal) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$minutesString dəq · $kcalString kkal';
+  }
+
+  @override
+  String get discoverSaveRecipe => 'Resepti saxla';
+
+  @override
+  String get discoverCookThis => 'Bunu bişir';
+
+  @override
+  String get discoverAddToBasket => 'İnqrediyentləri səbətə əlavə et';
+
+  @override
+  String get discoverTodaySoFar => 'Bu gün indiyədək';
+
+  @override
+  String discoverTodayKcal(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$eatenString / $goalString kkal';
+  }
+
+  @override
+  String get discoverLoading => 'Reseptlər yüklənir';
+
+  @override
+  String get discoverLoadError => 'Reseptləri yükləmək alınmadı.';
+
+  @override
+  String get retry => 'Yenidən cəhd et';
 }

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/nav_item.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -6,17 +7,18 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/basket_target.dart';
 
 /// The dark floating nav. An olive pill slides under the open tab and
 /// stretches to fit its label (animation 30 in `docs/DESIGN.md`).
-class NavPill extends StatelessWidget {
+class NavPill extends ConsumerWidget {
   const new({required this.currentIndex, required this.onTap, super.key});
 
   final int currentIndex;
   final ValueChanged<int> onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
@@ -28,6 +30,9 @@ class NavPill extends StatelessWidget {
       (icon: Icons.person_outline, label: texts.navProfile),
     ];
     final openWidth = NavItem.openWidth(context, tabs[currentIndex].label);
+    // Dots added to the basket fly to its icon.
+    const basketIndex = 2;
+    final basketKey = ref.watch(basketTargetProvider);
 
     // Every tab before the open one is closed, so its left edge is simple.
     const closedSlot = AppSpacing.navItem + AppSpacing.gap6;
@@ -68,6 +73,7 @@ class NavPill extends StatelessWidget {
                         ? openWidth
                         : AppSpacing.navItem,
                     onTap: () => onTap(index),
+                    iconKey: index == basketIndex ? basketKey : null,
                   ),
               ],
             ),
