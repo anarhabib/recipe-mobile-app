@@ -91,6 +91,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | Diary, Basket and Profile use a soft mesh gradient background with light glass cards (DESIGN.md §0) | Anar: on plain white the glass can't be seen |
 | 2026-12-18 | Design v3: photo-led and clean (DESIGN.md §0). Off-white page, white cards, no color blobs, glass only over photos, dark glass tab bar. Tasks 2.9d and 2.10a rebuild the finished Welcome, tab bar and Discover to match | Anar sent a reference and said "design must look like this mostly" |
 | 2026-12-18 | Recipe detail shows a full-width photo header instead of the round photo; the sheet overlaps it. Animation 11 becomes a scale-settle and fade | Anar's choice, from a reference screenshot ("I want this type full image") |
 | 2026-12-18 | Discover browses by meal category (Kasalar, Fit, Səhər, Doyumlu), and world kitchens become the last choice, Mətbəxlər, which opens a row of kitchen chips. Task 2.10a | Anar: "the part will be different, not the word kitchens… bowls, fit meals… user can choose world kitchen also" |
