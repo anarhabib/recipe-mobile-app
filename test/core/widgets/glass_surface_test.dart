@@ -10,6 +10,7 @@ void main() {
     WidgetTester tester, {
     bool highContrast = false,
     Color? fill,
+    bool dark = false,
   }) async {
     await tester.pumpWidget(
       MediaQuery(
@@ -20,6 +21,7 @@ void main() {
             child: GlassSurface(
               borderRadius: AppRadii.listCard,
               fill: fill,
+              dark: dark,
               child: const SizedBox.square(dimension: 100),
             ),
           ),
@@ -68,6 +70,17 @@ void main() {
 
     // The open tab's circle is clear so the white circle behind it shows.
     expect(fillOf(tester).a, 0);
+  });
+
+  testWidgets('dark glass turns dark, not white, with high contrast', (
+    tester,
+  ) async {
+    await pumpGlass(tester, dark: true);
+    expect(fillOf(tester).a, closeTo(AppGlass.darkFill, 0.01));
+
+    // White text lies on it, so a nearly solid white fill would hide it.
+    await pumpGlass(tester, dark: true, highContrast: true);
+    expect(fillOf(tester).computeLuminance(), lessThan(0.1));
   });
 
   testWidgets('a tinted fill keeps its color', (tester) async {

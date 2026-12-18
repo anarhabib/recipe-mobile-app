@@ -5,10 +5,11 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.12 How to make (not started): animations 25–28, `design/screens/Cook.dc.html`, the Cook row in DESIGN.md §5.
-- **Before that:** 2.10a Meal categories is done on `feat/meal-categories` (from `main` after PR #12). Committed and pushed, not merged yet. The same branch also has two changes to Recipe detail that Anar asked for: the pull-up sheet and ingredient icons. 2.9d is merged (PR #12).
-- **Next step:** open a PR for `feat/meal-categories` and merge it, then start 2.12: read `Cook.dc.html`. Recipe detail's How to make button does nothing yet; 2.12 gives it a route.
-- **Done before this:** 2.1 to 2.11 and 2.9d merged into `main` (PRs #8, #11 and #12), and the v3 design docs (PRs #9 and #10).
+- **Current task:** 2.13 Diary (not started): animations 17–20, `design/screens/Nutrition.dc.html`, builds `RollingNumber`.
+- **Before that:** 2.12 How to make is done on `feat/cook-mode` (from `main` after PR #13). Committed and pushed, not merged yet.
+- **Next step:** open a PR for `feat/cook-mode` and merge it, then start 2.13 from the new `main`.
+- **How to make (2.12):** `features/cooking/`. `domain/` has `StepTimer` (plain Dart, counts when `tick()` is called) and `CookingSession` (recipe, step, timer). `CookModeController` owns the one-second `Timer.periodic`. `CookModeScreen` puts `CookTopBar` and `CookSteps` into `CookFrame`. Route `AppRoute.cook` (`/recipe/:id/cook`, `cook_page.dart` slides it up). `GlassSurface(dark: true)` is the new dark glass, and `BlurSwap` has an `alignment`.
+- **Done before this:** 2.1 to 2.11, 2.9d and 2.10a merged into `main` (PRs #8, #11, #12 and #13), and the v3 design docs (PRs #9 and #10).
 - **Seed data:** `assets/seed/recipes.json` (5 kitchens, 10 recipes, 53 ingredients, corrected in 2.9c), listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
 - **Recipe data layer:** `recipeRepositoryProvider` (in `features/recipes/data/repositories/`) gives a `RecipeRepository` with `kitchens()`, `recipes()` and `recipeById(id)`, each a `Future<Result<…>>`. Entities are in `features/recipes/domain/entities/`, `LocalizedText` in `core/l10n/`, `Failure` and `Result` in `core/errors/`, `parseHexColor` in `core/utils/`.
 - **Glass and tab bar (2.9a, rebuilt in 2.9d):** `GlassSurface` (`core/widgets/`, with `GlassEdgePainter` and `OuterShadowPainter`) and its values in `core/theme/app_glass.dart`. `ShellScaffold` puts `MeshBackground` behind every tab and `GlassTabBar` at the bottom. The bar (§1c v3.1) is `NavBar` (light glass, 266 × 68, radius 34) holding 4 `NavTab` dark glass circles (58 px) with `NavActiveCircle` (white, slides with a spring) behind the open one, plus `NavSearch` (68 px circle that stretches into a 270 px white field, `NavSearchField`). One search `progress` (0–1) drives every width; narrower phones shrink the whole 350 px row with a `FittedBox`. Sizes in `NavLayout`. `NavBar` puts the basket key on the Basket tab's icon (fly-to-basket target).
@@ -98,11 +99,23 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **Never cross-fade two lists of recipe cards.** Menemen is in Fit and Səhər, so both lists would hold the Hero tag `photo-menemen`. Give the new list a new key instead.
 - **Testing Discover:** `discover_test_helpers.dart` has `openDiscover`, `chip(label)`, `pickChip` (scrolls the chip into view first) and `shownDishes`.
 - **Steam (animation 12):** PR #9 left its catalog row in DESIGN.md but the v3 `Recipe.dc.html` removed the steam, so 2.11 doesn't draw it. Ask Anar whether to delete the row.
+- **Claude Code on this PC:** very long shell commands are refused, so write files in smaller batches. Python needs `-X utf8` to print Azerbaijani letters.
+- **Testing a running timer:** `pumpAndSettle` doesn't wait for a `Timer.periodic`. Move the clock yourself with `pump(const Duration(minutes: 30))`; every second in between still ticks.
 
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-18 | The ingredient chips on How to make show white line icons instead of the HTML's color dots, and neither dark glass nor the white main button there has a shadow | Anar's request. White stays readable for dark ingredients such as raisins, and the shadow looked like a smudge under the label |
+| 2026-12-18 | The step timer counts real seconds in 2.12, not Phase 3. Keeping the screen on, background time and an alarm wait for Phase 3 | The ring (animation 26) has nothing to show without a countdown |
+| 2026-12-18 | A step without a time shows no ring, only the photo in its place | About 40% of the seed's steps have no timer, and the HTML only shows steps with one. An invented time would be a fake number |
+| 2026-12-18 | Changing the step stops and resets its timer | `Cook.dc.html` does this. Cooking the next step while the rice soaks would need several timers; a Phase 3 question for Anar |
+| 2026-12-18 | Done is white with ink text, not saffron as in `Cook.dc.html`. The small timer button stays saffron | DESIGN.md §0 wins: main buttons are white on photo screens and never saffron. §1 lists the timer as a saffron accent |
+| 2026-12-18 | Done opens the Diary tab and writes nothing | Same as the basket button: saving comes in Phase 3 |
+| 2026-12-18 | Swiping left or right also changes the step | ROADMAP's MVP table says "swipe or tap" |
+| 2026-12-18 | Small labels over the Cook photo are white, not the HTML's `#B5BFA3` | The gray-green is under 4.5:1 over a bright photo |
+| 2026-12-18 | On short phones (360 × 640) the timer ring stays 250 px and the step scrolls, so the chips can start below the buttons. Known limit | A smaller ring has no room for the 48 px timer button |
+| 2026-12-18 | An hour is shown as `60:00` | Like a kitchen timer, and the clock keeps its width |
 | 2026-12-18 | The Recipe sheet can be pulled up to just under the round buttons | Anar: "the ingredient tab can be bigger when user swipe it". Back and basket stay reachable |
 | 2026-12-18 | Ingredients show a line icon on a tint of their color. Similar ones share an icon (33 icons for 53 ingredients) | Anar: "not just colors before ingredients, maybe some icons". Lucide and Tabler are free to use; DESIGN.md rules out emoji |
 | 2026-12-18 | Discover shows every recipe of the category as a card, with no heading above them. `TonightRecipe` is gone | The v3 HTML and DESIGN.md §0 show a column of cards; the "one card and a heading" steps in ROADMAP were older |
@@ -256,6 +269,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-18:** Task 2.12 done on `feat/cook-mode`: How to make with the story progress bar, timer ring, directional step swap with chips, and the Done bounce (animations 25–28), opened from Recipe detail. Analyze and all 265 tests pass, including fit at 360 × 640 and 390 × 844 in all three languages. Checked with rendered screenshots, not yet on the emulator. Anar still has to check the new Azerbaijani: Bişirməni bağla, Addım, Taymer, Bişir, Vaxt bitdi, Başla, Fasilə, Davam, Yenidən, Əvvəlki addım, Növbəti addım, Hazırdır · gündəliyə yaz.
 - **2026-12-18:** After 2.10a, on the same branch and at Anar's request: the pull-up sheet on Recipe detail (38) and ingredient icons, with the new package `flutter_svg`. Analyze and all 229 tests pass. Checked on the emulator, together with 2.10a's Discover.
 - **2026-12-18:** Task 2.10a done on `feat/meal-categories`: `categories` in the seed, `CategoryFilter` with the calculated Fit rule, the category chips and world kitchen row (animations 6 and 34), large photo cards with a reveal and arrow loop (7, 8, 35), and the two-weight headline. The photo now flies to Recipe detail from the card's own corners. Nine old Discover widgets removed. Analyze and all 221 tests pass, including fit at 360 and 390 px in all three languages. Checked with screenshot tests. Anar still has to check the new Azerbaijani: Hər istəyə / dadlı reseptlər, Nə istəyirsən?, Kasalar, Fit, Səhər, Doyumlu, Dünya mətbəxləri, Burada hələ resept yoxdur.
 - **2026-12-18:** Task 2.9d done on `feat/photo-led-restyle`: v3 color tokens; the mesh gradient behind every tab instead of the color circles; the tab bar rebuilt as glass circles (§1c v3.1) with a sliding white circle and the search morph folding the bar around the open tab; Welcome rebuilt as one full-screen poke bowl photo with the white headline, two inline photo chips and a dark glass slide-to-start button. The old plate, floating tags and step dots are gone. Analyze and all 202 tests pass, including fit at 360 and 390 px in all three languages and tap sizes; checked with rendered screenshots, not yet on the emulator. Not committed. Anar still has to check the shorter Azerbaijani Welcome paragraph.

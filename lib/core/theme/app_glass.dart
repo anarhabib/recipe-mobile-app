@@ -35,6 +35,9 @@ abstract final class AppGlass {
   /// Dark glass buttons on a photo, such as Welcome's Start (§0).
   static const darkButton = Color(0x731E201A);
 
+  /// Dark glass on How to make: a faint light fill on the dark screen.
+  static const double darkFill = 0.08;
+
   /// Used instead of blur when the phone asks for high contrast.
   static const double solidFill = 0.92;
 
@@ -43,6 +46,8 @@ abstract final class AppGlass {
 
   static const double plainBorder = 0.72;
   static const double plainHighlight = 0.9;
+  static const double darkBorder = 0.14;
+  static const double darkHighlight = 0.16;
   static const double tintedBorder = 0.38;
   static const double tintedHighlight = 0.5;
 

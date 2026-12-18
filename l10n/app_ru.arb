@@ -59,5 +59,19 @@
   "recipeInBasket": "В корзине · Открыть",
   "recipeLoading": "Рецепт загружается",
   "recipeLoadError": "Не удалось загрузить рецепт.",
-  "recipeNotFound": "Такой рецепт не найден."
+  "recipeNotFound": "Такой рецепт не найден.",
+  "cookClose": "Закрыть готовку",
+  "cookStepOf": "Шаг {step} из {total}",
+  "cookStepCount": "{step} / {total}",
+  "cookStepTag": "Шаг {step} · {tag}",
+  "cookTimerReady": "Таймер",
+  "cookTimerRunning": "Готовится",
+  "cookTimerDone": "Время вышло",
+  "cookTimerStart": "Старт",
+  "cookTimerPause": "Пауза",
+  "cookTimerResume": "Продолжить",
+  "cookTimerRestart": "Заново",
+  "cookPrevious": "Предыдущий шаг",
+  "cookNext": "Следующий шаг",
+  "cookDone": "Готово · в дневник"
 }

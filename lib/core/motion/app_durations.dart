@@ -158,6 +158,16 @@ abstract final class AppDurations {
 
   // How to make.
 
+  /// The screen slides up over Recipe detail, and down again a little
+  /// faster. Not in the catalog.
+  static const cookEnter = Duration(milliseconds: 500);
+  static const cookReturn = Duration(milliseconds: 350);
+
+  /// The timer ring turns and grows in, and the dot on it pulses while the
+  /// timer runs. From `Cook.dc.html`, not in the catalog.
+  static const timerRingEnter = Duration(milliseconds: 900);
+  static const timerPulseLoop = Duration(milliseconds: 1600);
+
   /// 25
   static const storyProgress = Duration(milliseconds: 600);
 
@@ -166,6 +176,7 @@ abstract final class AppDurations {
 
   /// 27
   static const stepSwap = Duration(milliseconds: 550);
+  static const chipPopDelay = Duration(milliseconds: 150);
   static const chipPop = Duration(milliseconds: 450);
   static const chipStagger = Duration(milliseconds: 70);
 

@@ -288,4 +288,73 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recipeNotFound => 'Такой рецепт не найден.';
+
+  @override
+  String get cookClose => 'Закрыть готовку';
+
+  @override
+  String cookStepOf(int step, int total) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Шаг $stepString из $totalString';
+  }
+
+  @override
+  String cookStepCount(int step, int total) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$stepString / $totalString';
+  }
+
+  @override
+  String cookStepTag(int step, String tag) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+
+    return 'Шаг $stepString · $tag';
+  }
+
+  @override
+  String get cookTimerReady => 'Таймер';
+
+  @override
+  String get cookTimerRunning => 'Готовится';
+
+  @override
+  String get cookTimerDone => 'Время вышло';
+
+  @override
+  String get cookTimerStart => 'Старт';
+
+  @override
+  String get cookTimerPause => 'Пауза';
+
+  @override
+  String get cookTimerResume => 'Продолжить';
+
+  @override
+  String get cookTimerRestart => 'Заново';
+
+  @override
+  String get cookPrevious => 'Предыдущий шаг';
+
+  @override
+  String get cookNext => 'Следующий шаг';
+
+  @override
+  String get cookDone => 'Готово · в дневник';
 }

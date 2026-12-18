@@ -56,6 +56,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
   void _openBasket() => context.goNamed(AppRoute.basket.name);
 
+  void _howToMake() {
+    unawaited(
+      context.pushNamed(
+        AppRoute.cook.name,
+        pathParameters: {'id': widget.recipeId},
+      ),
+    );
+  }
+
   void _addMissing(BuildContext button) {
     unawaited(
       FlyToTarget.fly(
@@ -74,6 +83,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       addServing: controller.addServing,
       removeServing: controller.removeServing,
       toggleHave: controller.toggleHave,
+      howToMake: _howToMake,
       addMissing: _addMissing,
       openBasket: _openBasket,
     );

@@ -136,7 +136,7 @@ Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and sto
 
 ## 1e. Ingredient icons
 
-Every ingredient row starts with a line icon (22 px, ink) on a 36 px tile tinted with the ingredient's own color at 45%. Icons are 24 px SVGs with a 2 px round stroke from Lucide and Tabler, plus a few drawn in the same style, in `assets/icons/ingredients/` (sources and licenses in its README). No emoji, and no drawn food for dishes: those stay real photos.
+Every ingredient row starts with a line icon (22 px, ink) on a 36 px tile tinted with the ingredient's own color at 45%. Icons are 24 px SVGs with a 2 px round stroke from Lucide and Tabler, plus a few drawn in the same style, in `assets/icons/ingredients/` (sources and licenses in its README). No emoji, and no drawn food for dishes: those stay real photos. The chips on How to make show the same icon (18 px, white) without a tile.
 
 ## 2. Typography
 

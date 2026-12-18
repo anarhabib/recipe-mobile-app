@@ -42,6 +42,9 @@ enum IngredientIcon {
   /// How the value is written in the data, and the drawing's file name.
   final String code;
 
+  /// The path of its drawing.
+  String get asset => 'assets/icons/ingredients/$code.svg';
+
   /// The value written as [code], or `null` if the app doesn't know it.
   static IngredientIcon? fromCode(String code) {
     for (final value in values) {

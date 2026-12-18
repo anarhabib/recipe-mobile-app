@@ -1,0 +1,64 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/errors/failure.dart';
+import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_error.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_frame.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_steps.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_top_bar.dart';
+
+/// How to make: one step at a time, in large text on a dark screen, with a
+/// timer for the steps that need one.
+/// Design: `design/screens/Cook.dc.html`.
+class CookModeScreen extends ConsumerWidget {
+  const new({required this.recipeId, super.key});
+
+  final String recipeId;
+
+  void _close(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      // Opened from a link, so the recipe isn't underneath.
+      context.goNamed(AppRoute.recipe.name, pathParameters: {'id': recipeId});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = cookModeControllerProvider(recipeId);
+    final cooking = ref.watch(provider);
+    final languageCode = ref.watch(appLocaleProvider).languageCode;
+
+    return CookFrame(
+      session: cooking.value,
+      topBar: CookTopBar(
+        session: cooking.value,
+        languageCode: languageCode,
+        onClose: () => _close(context),
+      ),
+      body: cooking.when(
+        data: (session) => CookSteps(
+          session: session,
+          languageCode: languageCode,
+          controller: ref.read(provider.notifier),
+          // Writing the meal to the diary comes in Phase 3.
+          onDone: () => context.goNamed(AppRoute.diary.name),
+        ),
+        // The recipe is already in memory, so this shows only for a moment.
+        loading: () => Semantics(
+          label: AppLocalizations.of(context).recipeLoading,
+          child: const SizedBox.expand(),
+        ),
+        error: (error, _) => CookError(
+          notFound: error is NotFoundFailure,
+          onRetry: () => ref.invalidate(provider),
+        ),
+      ),
+    );
+  }
+}

@@ -25,6 +25,9 @@ abstract final class AppColors {
   static const darkSurface = Color(0xFF2C3620);
   static const darkTrack = Color(0xFF3A4628);
 
+  /// Longer text on dark screens, such as a step of How to make.
+  static const softOnDark = Color(0xFFD5DCC4);
+
   /// The dark shade over full-screen photos, such as Welcome's.
   static const photoShade = Color(0xFF0C0E0A);
 

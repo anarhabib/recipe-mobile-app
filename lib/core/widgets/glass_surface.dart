@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/glass_edge_painter.dart';
 import 'package:mise/core/widgets/outer_shadow_painter.dart';
@@ -11,6 +12,9 @@ import 'package:mise/core/widgets/outer_shadow_painter.dart';
 ///
 /// Plain glass is the light surface color at 55%. A [tinted] button keeps its
 /// own [fill] color, such as olive at 88%, with a softer edge.
+///
+/// [dark] glass, on dark screens, is a faint light fill with faint edges.
+/// Put light text on it.
 ///
 /// Glass that sits on other glass, such as a card inside a sheet, passes
 /// `blurred: false`: it keeps the fill and the light edges but doesn't blur
@@ -24,7 +28,8 @@ class GlassSurface extends StatelessWidget {
     required this.borderRadius,
     this.fill,
     this.tinted = false,
-    this.shadows = AppShadows.glass,
+    this.dark = false,
+    this.shadows,
     this.blurred = true,
     super.key,
   });
@@ -33,10 +38,14 @@ class GlassSurface extends StatelessWidget {
   final BorderRadius borderRadius;
 
   /// The color with its opacity. Null means the light surface at
-  /// [AppGlass.lightFill].
+  /// [AppGlass.lightFill], or at [AppGlass.darkFill] when [dark].
   final Color? fill;
   final bool tinted;
-  final List<BoxShadow> shadows;
+  final bool dark;
+
+  /// Null means a soft shadow, or none for [dark] glass: on a dark screen a
+  /// shadow shows as a smudge under the shape.
+  final List<BoxShadow>? shadows;
   final bool blurred;
 
   @override
@@ -45,11 +54,13 @@ class GlassSurface extends StatelessWidget {
     final color =
         fill ??
         Theme.of(context).colorScheme.surface
-            .withValues(alpha: AppGlass.lightFill);
+            .withValues(alpha: dark ? AppGlass.darkFill : AppGlass.lightFill);
     // Clear glass, such as the open tab's circle, stays clear: it shows
     // what lies behind it on purpose.
     final shownColor = highContrast && color.a > 0
-        ? color.withValues(alpha: AppGlass.solidFill)
+        ? (dark ? AppPalette.of(context).darkSurface : color).withValues(
+            alpha: AppGlass.solidFill,
+          )
         : color;
     final sigma = tinted ? AppGlass.tintedBlur : AppGlass.blur;
 
@@ -57,6 +68,7 @@ class GlassSurface extends StatelessWidget {
       foregroundPainter: GlassEdgePainter(
         borderRadius: borderRadius,
         tinted: tinted,
+        dark: dark,
       ),
       child: ColoredBox(color: shownColor, child: child),
     );
@@ -66,7 +78,7 @@ class GlassSurface extends StatelessWidget {
       child: CustomPaint(
         painter: OuterShadowPainter(
           borderRadius: borderRadius,
-          shadows: shadows,
+          shadows: shadows ?? (dark ? const [] : AppShadows.glass),
         ),
         child: ClipRRect(
           borderRadius: borderRadius,

@@ -326,5 +326,91 @@
   "recipeNotFound": "Bu resept tapılmadı.",
   "@recipeNotFound": {
     "description": "Shown on Recipe detail when no recipe has the id in the link."
+  },
+  "cookClose": "Bişirməni bağla",
+  "@cookClose": {
+    "description": "Screen reader name of the X button on How to make."
+  },
+  "cookStepOf": "Addım {step} / {total}",
+  "@cookStepOf": {
+    "description": "Screen reader text of the progress bar on How to make.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "cookStepCount": "{step} / {total}",
+  "@cookStepCount": {
+    "description": "Small counter at the top right of How to make.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "cookStepTag": "Addım {step} · {tag}",
+  "@cookStepTag": {
+    "description": "Label above the step title: the step number and a one-word name of the step.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "tag": {
+        "type": "String",
+        "example": "Hazırlıq"
+      }
+    }
+  },
+  "cookTimerReady": "Taymer",
+  "@cookTimerReady": {
+    "description": "Above the clock, before the step timer starts and while it is paused."
+  },
+  "cookTimerRunning": "Bişir",
+  "@cookTimerRunning": {
+    "description": "Above the clock while the step timer runs."
+  },
+  "cookTimerDone": "Vaxt bitdi",
+  "@cookTimerDone": {
+    "description": "Above the clock when the step timer reaches zero."
+  },
+  "cookTimerStart": "Başla",
+  "@cookTimerStart": {
+    "description": "Button that starts the step timer."
+  },
+  "cookTimerPause": "Fasilə",
+  "@cookTimerPause": {
+    "description": "Button that pauses the step timer."
+  },
+  "cookTimerResume": "Davam",
+  "@cookTimerResume": {
+    "description": "Button that continues a paused step timer."
+  },
+  "cookTimerRestart": "Yenidən",
+  "@cookTimerRestart": {
+    "description": "Button that restarts a finished step timer."
+  },
+  "cookPrevious": "Əvvəlki addım",
+  "@cookPrevious": {
+    "description": "Screen reader name of the round back arrow on How to make."
+  },
+  "cookNext": "Növbəti addım",
+  "@cookNext": {
+    "description": "Main button on How to make."
+  },
+  "cookDone": "Hazırdır · gündəliyə yaz",
+  "@cookDone": {
+    "description": "Main button on the last step. Opens the nutrition diary."
   }
 }

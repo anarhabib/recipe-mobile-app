@@ -58,8 +58,7 @@ class RecipeSheetContent extends StatelessWidget {
                 child: RecipeActions(
                   missingCount: state.missingCount,
                   inBasket: state.inBasket,
-                  // Opens How to make in task 2.12.
-                  onHowToMake: null,
+                  onHowToMake: actions.howToMake,
                   onAddMissing: actions.addMissing,
                   onOpenBasket: actions.openBasket,
                 ),
