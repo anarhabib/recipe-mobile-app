@@ -29,6 +29,14 @@ abstract final class NavLayout {
   static const double dot = 5;
   static const double dotGap = 4;
 
+  /// How far the open icon moves up, so the icon and its dot together are
+  /// centered while closed icons stay in the middle.
+  static const double activeLift = (dotGap + dot) / 2;
+
+  /// The dot's center, below the middle of the tab: under the lifted icon,
+  /// after the gap.
+  static const double dotOffset = tabIcon / 2 + dotGap + dot / 2 - activeLift;
+
   /// The open tab's icon grows a little.
   static const double activeIconScale = 1.06;
 
