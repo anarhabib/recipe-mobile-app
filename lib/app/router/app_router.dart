@@ -6,6 +6,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
@@ -18,14 +19,15 @@ part 'app_router.g.dart';
 /// keepAlive, because a new router would forget every tab's back stack.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  // Welcome opens on every start for now. Phase 3 saves in Hive that it was
-  // seen, and a redirect then skips it.
   final router = GoRouter(
     initialLocation: AppRoute.welcome.path,
     routes: [
       GoRoute(
         path: AppRoute.welcome.path,
         name: AppRoute.welcome.name,
+        // Only the first start shows Welcome.
+        redirect: (context, state) =>
+            ref.read(welcomeSeenProvider) ? AppRoute.discover.path : null,
         builder: (context, state) => const WelcomeScreen(),
       ),
       // Above the shell, so it covers the tab bar.

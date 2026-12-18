@@ -8,14 +8,12 @@ part of 'basket_repository_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where the app gets the basket. Phase 3 swaps this one line for a
-/// repository that saves it on the phone.
+/// Where the app gets the basket and saves it: on the phone.
 
 @ProviderFor(basketRepository)
 final basketRepositoryProvider = BasketRepositoryProvider._();
 
-/// Where the app gets the basket. Phase 3 swaps this one line for a
-/// repository that saves it on the phone.
+/// Where the app gets the basket and saves it: on the phone.
 
 final class BasketRepositoryProvider
     extends
@@ -25,8 +23,7 @@ final class BasketRepositoryProvider
           BasketRepository
         >
     with $Provider<BasketRepository> {
-  /// Where the app gets the basket. Phase 3 swaps this one line for a
-  /// repository that saves it on the phone.
+  /// Where the app gets the basket and saves it: on the phone.
   BasketRepositoryProvider._()
     : super(
         from: null,
@@ -60,4 +57,4 @@ final class BasketRepositoryProvider
   }
 }
 
-String _$basketRepositoryHash() => r'9cf618d0464e98df1aa41837b1a6275f3845ab74';
+String _$basketRepositoryHash() => r'01f87c645d1e7a8346c37bb5fadf684d65b4f391';

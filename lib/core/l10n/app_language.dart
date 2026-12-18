@@ -19,4 +19,10 @@ enum AppLanguage {
   final String nativeName;
 
   Locale get locale => Locale(name);
+
+  /// The language with this [code], such as `ru`. Azerbaijani when the code
+  /// is missing or unknown.
+  static AppLanguage fromCode(String? code) {
+    return values.firstWhere((value) => value.name == code, orElse: () => az);
+  }
 }

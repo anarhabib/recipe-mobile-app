@@ -7,6 +7,9 @@ class ExampleBasket implements BasketRepository {
   const new();
 
   @override
+  Future<Result<void>> save(List<BasketEntry> entries) async => const Ok(null);
+
+  @override
   Future<Result<List<BasketEntry>>> entries() async => const Ok([
     BasketEntry(
       recipeId: 'shah-plov',

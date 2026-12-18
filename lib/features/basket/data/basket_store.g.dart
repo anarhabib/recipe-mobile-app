@@ -13,7 +13,7 @@ part of 'basket_store.dart';
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// keepAlive, because it must not be forgotten when no screen shows it.
-/// Phase 3 also saves every change here.
+/// Every change is saved on the phone.
 
 @ProviderFor(BasketStore)
 final basketStoreProvider = BasketStoreProvider._();
@@ -23,7 +23,7 @@ final basketStoreProvider = BasketStoreProvider._();
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// keepAlive, because it must not be forgotten when no screen shows it.
-/// Phase 3 also saves every change here.
+/// Every change is saved on the phone.
 final class BasketStoreProvider
     extends $AsyncNotifierProvider<BasketStore, List<BasketEntry>> {
   /// The one basket of the app. Recipe detail adds to it, the Basket shows
@@ -31,7 +31,7 @@ final class BasketStoreProvider
   ///
   /// It is in `data/`, not `presentation/`, so other features may use it.
   /// keepAlive, because it must not be forgotten when no screen shows it.
-  /// Phase 3 also saves every change here.
+  /// Every change is saved on the phone.
   BasketStoreProvider._()
     : super(
         from: null,
@@ -51,14 +51,14 @@ final class BasketStoreProvider
   BasketStore create() => BasketStore();
 }
 
-String _$basketStoreHash() => r'60ad36501087cb02721d13e80f51af8b7dfd5123';
+String _$basketStoreHash() => r'045339df3f139c895c6052a47b527bfac97f40ad';
 
 /// The one basket of the app. Recipe detail adds to it, the Basket shows
 /// it, and the tab bar counts it.
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// keepAlive, because it must not be forgotten when no screen shows it.
-/// Phase 3 also saves every change here.
+/// Every change is saved on the phone.
 
 abstract class _$BasketStore extends $AsyncNotifier<List<BasketEntry>> {
   FutureOr<List<BasketEntry>> build();

@@ -121,13 +121,16 @@ Screens, each with its animations from DESIGN.md §4, its shared widgets and a w
 You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Row`, `Stack`, `Expanded`, `Padding`), `ListView`, `PageView`, `CustomPainter`, `ThemeData`, `AnimationController`, implicit animations, localization.
 
 ### Phase 3: Navigation, state, favorites, pantry and cooking logic (weeks 7–9)
-- [ ] Riverpod controllers for every screen. Screens become interactive: the servings stepper, ingredient ticks, category and kitchen switching.
-- [ ] Search and filters on the seed data, in all three languages.
-- [ ] Cooking mode: the countdown exists since 2.12. Still to do: the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, a sound or vibration when time is up, and Done writing the meal to the diary.
-- [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
-- [ ] Log meal writes to the diary. (Add to basket with its animation and badge was done in 2.14.)
-- [ ] Set up GitHub Actions to run analyze and test.
-- [ ] Profile: language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses.
+
+One task per session, in this order. Split on 2026-12-18. The servings stepper, ingredient ticks, category switching and add to basket already work since Phase 2.
+- [x] **3.1 Saving on the phone:** `LocalStore` on Hive CE. The basket with its ticks, the Wolt switch, the language and "Welcome was seen" survive a restart.
+- [ ] **3.2 Profile:** language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses. Early, because since 3.1 Welcome shows only once and it holds the only language switch.
+- [ ] **3.3 GitHub Actions:** run analyze and test on every push.
+- [ ] **3.4 Diary with real meals:** save `MealLog`s with `LocalStore` in place of the example week. Log meal writes to the diary, and so does Done in cooking mode. Refresh `todayProvider` when the app comes back to the front.
+- [ ] **3.5 My pantry:** ingredients at home, saved. Recipe detail marks them and leaves them out of the basket. Recipe detail also remembers that the recipe is in the basket: today, adding it again after leaving the screen clears its ticks.
+- [ ] **3.6 Favorites:** a heart on recipes, a saved list, and a place to see it.
+- [ ] **3.7 Search and filters** on the seed data, in all three languages.
+- [ ] **3.8 Cooking mode extras:** the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, and a sound or vibration when time is up.
 
 You learn: go_router, Riverpod (providers, notifiers, `AsyncValue`), Dart `Timer`, local storage, and separating UI from logic.
 

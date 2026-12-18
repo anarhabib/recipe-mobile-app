@@ -3,19 +3,40 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:logging/logging.dart';
+import 'package:mise/core/storage/hive_local_store.dart';
+import 'package:mise/core/storage/local_store.dart';
+import 'package:mise/core/storage/memory_local_store.dart';
 
 final _log = Logger('bootstrap');
 
-/// Prepares everything the app needs before the first frame.
+/// Prepares everything the app needs before the first frame, and returns
+/// the store with everything saved on the phone.
 ///
-/// Later tasks add Hive (Phase 3) and Supabase (Phase 4) here.
-Future<void> bootstrap() async {
+/// Phase 4 adds Supabase here.
+Future<LocalStore> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   _setUpLogging();
   _catchErrors();
   registerFontLicenses();
+
+  return await _openStore();
+}
+
+/// Opens the saved data. If the phone can't open it, the app still works,
+/// but forgets changes when it closes.
+Future<LocalStore> _openStore() async {
+  try {
+    await Hive.initFlutter();
+
+    return await HiveLocalStore.open();
+  } on Object catch (error, stack) {
+    _log.severe('Could not open the local storage', error, stack);
+
+    return MemoryLocalStore();
+  }
 }
 
 /// Sends every log line to the debug console, with its level and source.
