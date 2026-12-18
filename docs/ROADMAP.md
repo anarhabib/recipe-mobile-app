@@ -36,7 +36,7 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 
 ## Screens (final, from the design)
 
-The bottom nav is a floating dark pill with 4 tabs: **Discover**, **Diary**, **Basket** and **Profile**. Search lives inside Discover. The planner becomes part of Diary in v1.1.
+The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Diary**, **Basket** and **Profile**), plus a separate round **Search** button that turns into a search field. Every screen uses the frosted glass look (DESIGN.md §1b–1c). The planner becomes part of Diary in v1.1.
 
 1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
 2. **Discover** (`Home.dc.html`): greeting, search, kitchen selector, tonight's recipe card, today's kcal.
@@ -98,6 +98,9 @@ Foundation:
 
 Screens, each with its animations from DESIGN.md §4, its shared widgets and a widget test:
 - [x] **2.9 Welcome:** animations 1–5. Builds `Pressable` (29) and `FoodPlate`, and adds the language switch.
+- [ ] **2.9a Glass look and tab bar:** `GlassSurface` (DESIGN.md §1b), soft color shapes behind the tabs in `ShellScaffold`, and the icon-only glass tab bar with the separate Search button (§1c, animations 30, 32 and 33). Replaces the dark label pill from 2.6 and 2.9. Search opens the field only; results come in Phase 3.
+- [ ] **2.9b Real photos and real numbers:** add `image` (asset path) to every recipe in the seed and its DTO, list `assets/images/recipes/` in `pubspec.yaml`, build `RecipePhoto` (DESIGN.md §1d), and show the Shah plov photo on Welcome in place of the drawn plate, without the spin. Welcome's tags show the seed's real per-serving numbers in the app's language (`33 q zülal`, `1 093 kkal`). Seed test: every recipe's image file exists and has a row in `CREDITS.md`.
+- [ ] **2.9c Seed fixes:** apply `docs/SEED_FIXES.md` to `assets/seed/recipes.json` (amounts, missing ingredients, servings, times, three nutrition values) and update its tests. Then the screens show the corrected numbers.
 - [ ] **2.10 Discover:** animations 6–10. Builds `SlidingPillSelector`, `ProgressRing` and `FlyToTarget`.
 - [ ] **2.11 Recipe detail:** animations 11–16. Builds `BlurSwap` and `DrawCheck`.
 - [ ] **2.12 How to make:** animations 25–28.
@@ -113,6 +116,7 @@ You learn: widgets, `StatelessWidget` vs `StatefulWidget`, layout (`Column`, `Ro
 - [ ] Favorites, My pantry and the basket saved with Hive CE, so they survive a restart. Recipe detail marks pantry items.
 - [ ] Add to basket with the fly-to-basket animation and badge. Log meal writes to the diary.
 - [ ] Set up GitHub Actions to run analyze and test.
+- [ ] Profile: language switch, and an **Image credits** screen that lists every photo from `assets/images/recipes/CREDITS.md` (author, license, link). Required by the CC BY-SA licenses.
 
 You learn: go_router, Riverpod (providers, notifiers, `AsyncValue`), Dart `Timer`, local storage, and separating UI from logic.
 

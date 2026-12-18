@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="utf-8">
-<title>Mise · Ingredient basket</title>
+<title>Mise · Səbət</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#4E6A0F}a:hover{color:#18200C}
@@ -23,24 +23,28 @@ a{color:#4E6A0F}a:hover{color:#18200C}
 .pill{transition:left .5s cubic-bezier(.34,1.56,.64,1)}
 .sheen{animation:sheen 2.6s 1s ease-in-out infinite}
 .press{transition:transform .2s}.press:active{transform:scale(.96)}
+.gl{box-sizing:border-box;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(24,32,12,.10)}
+.gld{box-sizing:border-box;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.18)}
+.glt{box-sizing:border-box;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 22px rgba(24,32,12,.2)!important}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#EEF1E4;font-family:Inter,sans-serif;color:#18200C">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;isolation:isolate;background:#EEF1E4;font-family:Inter,sans-serif;color:#18200C">
+  <div aria-hidden="true" style="z-index:-1;position:absolute;width:260px;height:260px;right:-100px;top:40px;border-radius:50%;background:#F0A830;opacity:.55"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:240px;height:240px;left:-110px;top:300px;border-radius:50%;background:#C9D77A;opacity:.8"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:220px;height:220px;right:-40px;top:470px;border-radius:50%;background:#F27A52;opacity:.45"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:300px;height:300px;left:20px;top:640px;border-radius:50%;background:#4E6A0F;opacity:.9"></div>
   <div class="st" style="display:flex;align-items:center;gap:12px;padding:58px 20px 0">
-    <a href="Recipe.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:50%;background:#FBFCF7;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <a href="Recipe.dc.html" aria-label="Geri" class="gl" style="width:46px;height:46px;border-radius:50%;background:rgba(251,252,247,.55);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
     <div style="flex:1">
-      <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px">Basket</h1>
-      <div style="font-size:13px;color:#5C6650">{{left}} to buy · 2 recipes</div>
+      <h1 style="margin:0;font-family:'Onest',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px">Səbət</h1>
+      <div style="font-size:13px;color:#5C6650">{{left}} məhsul alınacaq · 2 resept</div>
     </div>
   </div>
 
   <div style="position:absolute;top:128px;left:0;right:0;height:440px;overflow-y:auto;padding:0 16px 20px;box-sizing:border-box">
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
-      <div class="st" style="background:#FBFCF7;border-radius:26px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
+      <div class="st gl" style="background:rgba(251,252,247,.55);border-radius:26px;padding:12px;margin-bottom:12px;animation-delay:{{g.delay}}">
         <div style="display:flex;align-items:center;gap:10px;padding:2px 4px 8px">
-          <span style="width:30px;height:30px;border-radius:50%;background:{{g.tint}}"></span>
-          <div style="flex:1;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px">{{g.title}}</div>
+          <img src="{{g.img}}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block">
+          <div style="flex:1;font-family:'Onest',sans-serif;font-weight:700;font-size:16px">{{g.title}}</div>
           <span style="font-size:12px;color:#5C6650">{{g.meta}}</span>
         </div>
         <sc-for list="{{g.items}}" as="it">
@@ -54,12 +58,12 @@ a{color:#4E6A0F}a:hover{color:#18200C}
     </sc-for>
   </div>
 
-  <div class="st" style="position:absolute;left:0;right:0;bottom:0;background:#18200C;color:#FBFCF7;border-radius:36px 36px 0 0;padding:22px 20px 30px;animation-delay:.2s">
+  <div class="st gld" style="position:absolute;left:0;right:0;bottom:0;background:rgba(24,32,12,.8);color:#FBFCF7;border-radius:36px 36px 0 0;padding:22px 20px 30px;animation-delay:.2s">
     <div style="display:flex;justify-content:space-between;align-items:baseline">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px">Order from</h2>
-      <span style="font-size:12px;color:#C9D77A;font-weight:600">Coming soon</span>
+      <h2 style="margin:0;font-family:'Onest',sans-serif;font-weight:700;font-size:18px">Haradan sifariş</h2>
+      <span style="font-size:12px;color:#C9D77A;font-weight:600">Tezliklə</span>
     </div>
-    <div style="position:relative;display:flex;margin-top:12px;background:#2C3620;border-radius:20px;padding:5px">
+    <div class="gld" style="position:relative;display:flex;margin-top:12px;background:rgba(251,252,247,.08);border-radius:20px;padding:5px">
       <span class="pill" style="position:absolute;top:5px;bottom:5px;width:calc((100% - 10px) / 2);left:{{mLeft}};border-radius:16px;background:#C9D77A"></span>
       <sc-for list="{{markets}}" as="m" hint-placeholder-count="2">
         <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="position:relative;flex:1;border:0;background:transparent;cursor:pointer;font:inherit;padding:10px 0;color:{{m.fg}};transition:color .3s">
@@ -69,21 +73,21 @@ a{color:#4E6A0F}a:hover{color:#18200C}
       </sc-for>
     </div>
     <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
-      <div style="flex:1;font-size:13px;line-height:1.35;color:#D5DCC4">Tell me when ordering opens</div>
-      <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Notify me when ordering opens" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
+      <div style="flex:1;font-size:13px;line-height:1.35;color:#D5DCC4">Sifariş açılanda xəbər ver</div>
+      <button onClick="{{toggleNotify}}" role="switch" aria-checked="{{notify}}" aria-label="Sifariş açılanda xəbər ver" style="width:56px;height:32px;border-radius:999px;border:0;cursor:pointer;padding:0;position:relative;background:{{swBg}};transition:background .3s">
         <span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FBFCF7;transform:translateX({{knobX}});animation:bounceA .55s cubic-bezier(.3,.7,.4,1);animation-name:{{knobAnim}};--from:{{knobFrom}};--to:{{knobX}};--kick:{{kick}}"></span>
       </button>
     </div>
-    <button onClick="{{order}}" class="press" style="position:relative;overflow:hidden;width:100%;height:56px;margin-top:16px;border-radius:999px;border:0;cursor:pointer;background:#F0A830;color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px">
+    <button onClick="{{order}}" class="press glt" style="position:relative;overflow:hidden;width:100%;height:56px;margin-top:16px;border-radius:999px;border:0;cursor:pointer;background:rgba(240,168,48,.9);color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px">
       <span class="sheen" style="position:absolute;top:0;bottom:0;left:0;width:60px;background:rgba(255,255,255,.35)"></span>
-      <span style="position:relative">Order {{left}} ingredients</span>
+      <span style="position:relative">{{left}} inqrediyenti sifariş et</span>
     </button>
   </div>
 
   <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position:absolute;left:20px;right:20px;top:60px;background:#FBFCF7;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.25);animation:toast .5s cubic-bezier(.34,1.4,.64,1) both">
+    <div role="status" class="gl" style="position:absolute;left:20px;right:20px;top:60px;background:rgba(251,252,247,.72);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(24,32,12,.25);animation:toast .5s cubic-bezier(.34,1.4,.64,1) both">
       <span style="width:36px;height:36px;border-radius:50%;background:#C9D77A;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span>
-      <div style="font-size:13px;line-height:1.35"><b>Ordering isn't open yet.</b> Your list is saved, and we'll ping you when {{marketName}} is live.</div>
+      <div style="font-size:13px;line-height:1.35"><b>Sifariş hələ açılmayıb.</b> Siyahın saxlanıldı, {{marketName}} qoşulan kimi xəbər verəcəyik.</div>
     </div>
   </sc-if>
 </div>
@@ -93,9 +97,10 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { done: {}, market: 0, notify: false, moved: false, toast: false }; }
   componentWillUnmount() { clearTimeout(this.t); }
   renderVals() {
+    const B = '/_blob/';
     const G = [
-      { id: 'plov', title: 'Shah plov', meta: '4 servings', tint: '#F0A830', items: [['Basmati rice', '400 g'], ['Lamb shoulder', '500 g'], ['Dried apricots', '100 g'], ['Chestnuts', '120 g'], ['Golden raisins', '60 g'], ['Thin lavash', '2 sheets']] },
-      { id: 'soup', title: 'Red lentil soup', meta: '2 servings', tint: '#E2502A', items: [['Red lentils', '200 g'], ['Onion', '1'], ['Tomato paste', '1 tbsp']] }
+      { id: 'plov', title: 'Şah plov', meta: '4 porsiya', img: B + 'b149eacd5208821dc8da33a4538b0b46', items: [['Basmati düyüsü', '400 q'], ['Quzu kürəyi', '500 q'], ['Qaysı', '100 q'], ['Şabalıd', '120 q'], ['Sarı kişmiş', '60 q'], ['Nazik lavaş', '2 vərəq']] },
+      { id: 'soup', title: 'Mərci şorbası', meta: '2 porsiya', img: B + '9653476429e84517ade4e0d8090972b7', items: [['Qırmızı mərci', '200 q'], ['Soğan', '1 ədəd'], ['Kök', '1 ədəd'], ['Tomat pastası', '1 x.q.']] }
     ];
     const done = this.state.done;
     let left = 0;
@@ -104,7 +109,7 @@ class Component extends DCLogic {
       return { name, qty, done: d, op: d ? 0.5 : 1, strike: d ? 'line-through' : 'none', fill: d ? '#4E6A0F' : 'transparent', dash: d ? 0 : 20,
         toggle: () => this.setState((s) => ({ done: { ...s.done, [key]: !s.done[key] } })) };
     }) }));
-    const M = [{ name: 'Bravo', note: 'Partner soon' }, { name: 'Wolt Market', note: 'Partner soon' }];
+    const M = [{ name: 'Bravo', note: 'Tezliklə tərəfdaş' }, { name: 'Wolt Market', note: 'Tezliklə tərəfdaş' }];
     const on = this.state.notify;
     return {
       groups, left,

@@ -5,8 +5,9 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 ## Where we are
 
 - **Phase:** 2 (foundation and static UI)
-- **Current task:** 2.10 Discover (not started)
-- **Next step:** read `design/screens/Home.dc.html` and DESIGN.md §4 animations 6–10, then plan `SlidingPillSelector`, `ProgressRing`, `FlyToTarget`, a kitchens/recipes notifier on `recipeRepositoryProvider`, and Discover's loading and error states. `FoodPlate` takes `recipe.plateColors` as it is.
+- **Current task:** 2.9a Glass look and tab bar (not started). Then 2.9b real photos and numbers, 2.9c seed fixes, then 2.10 Discover. Design update 2 on 2026-12-18: the HTML screens are now in Azerbaijani with the Onest font, real dish photos (`assets/images/recipes/`, DESIGN.md §1d) and real per-serving numbers from the seed; photos don't spin.
+- **Design update 1:** the design changed on 2026-12-18: frosted glass everywhere and a new icon-only tab bar with a separate Search button. See DESIGN.md §1b, §1c and animations 30, 32, 33, and `design/screens/NavBar.dc.html`. After it: 2.10 Discover.
+- **Next step:** read `design/screens/Home.dc.html` and DESIGN.md §4 animations 6–10, then plan `SlidingPillSelector`, `ProgressRing`, `FlyToTarget`, a kitchens/recipes notifier on `recipeRepositoryProvider`, and Discover's loading and error states. Discover shows `RecipePhoto` (from 2.9b); `FoodPlate` with `recipe.plateColors` is only the fallback.
 - **Done before this:** 2.1 to 2.8 merged into `main`; 2.9 Welcome done on `feat/welcome` (not committed yet).
 - **Seed data:** `assets/seed/recipes.json`, listed as one file in `pubspec.yaml`. Its shape and rules are in `assets/seed/README.md`, and `test/assets/seed/` checks it (ids, references, three languages, believable nutrition, Shah plov as designed).
 - **Recipe data layer:** `recipeRepositoryProvider` (in `features/recipes/data/repositories/`) gives a `RecipeRepository` with `kitchens()`, `recipes()` and `recipeById(id)`, each a `Future<Result<…>>`. Entities are in `features/recipes/domain/entities/`, `LocalizedText` in `core/l10n/`, `Failure` and `Result` in `core/errors/`, `parseHexColor` in `core/utils/`.
@@ -79,7 +80,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-18 | Where the HTML and the DESIGN.md catalog give different times or curves, the catalog wins. Springy curves in the HTML with 1.4 or 1.1 become `spring` | DESIGN.md is our spec, and a few shared curves look more consistent. If the Recipe plate (11) swings too far in task 2.11, try `plateDrop`, which is closer to the HTML |
-| 2026-12-18 | Plates spin once per 48 s on every screen. The HTML uses 30 s on Discover and 60 s on Recipe | The catalog only names 48 s, and the plate is one shared widget |
+| 2026-12-18 | Plates spin once per 48 s on every screen (replaced: real photos don't spin, DESIGN.md §1d). The HTML used 30 s on Discover and 60 s on Recipe | The catalog only names 48 s, and the plate is one shared widget |
 | 2026-12-18 | Times that are only in the HTML, such as the small entrance delays on Discover, are added to `AppDurations` in that screen's task | No unused guesses in the tokens |
 | 2026-12-18 | `h1` is 30 px everywhere | The design uses 28, 30 and 32 for the same kind of title. One size keeps the screens consistent |
 | 2026-12-18 | Corner radii are in their own file, `app_radii.dart` | Our rule is one public class per file |
@@ -98,7 +99,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | The app language is a `Locale` provider with no setter yet | The switch comes in task 2.9; no unused code before then |
 | 2026-12-18 | `AppRoute` lists only routes that have a screen (the 4 tabs). Welcome, Recipe and Cook are added in their tasks, and the redirect to `/welcome` waits for Hive | No unused code |
 | 2026-12-18 | The bottom nav's olive pill slides between tabs (animation 30, added to DESIGN.md at Anar's request). `NavPill` and `NavItem` are in `app/router/`; items also have press feedback (29) | Anar asked for it in task 2.9. The pill's position is computed from the label width (`NavItem.openWidth`), so it needs no layout callbacks |
-| 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings | No icon package or custom painting for 4 icons |
+| 2026-12-18 | Glass redesign (Anar's request): every floating surface is frosted glass, and the bottom nav becomes an icon-only glass pill with Search as a separate round button. Nav icons become `explore_outlined`, `article_outlined`, `shopping_basket_outlined`, `person_outline` and `search`. Task 2.9a rebuilds `NavPill` and `NavItem` | Anar wanted the look of Apple's newest apps, with no words in the nav, and Search is the most used action |
+| 2026-12-18 | Nav icons are Material outline icons (`home_outlined`, `schedule`, `shopping_basket_outlined`, `person_outline`), close to the HTML's line drawings (replaced by the glass redesign) | No icon package or custom painting for 4 icons |
 | 2026-12-18 | Nav colors come from theme roles: `inverseSurface` (pill), `onInverseSurface` (icons), `primaryContainer` / `onPrimaryContainer` (open tab) | They are ink, surface, oliveLight and ink today, and dark mode can change them in one place |
 | 2026-12-18 | Shared widgets are built in the first screen task that needs them | Each one can be seen working as soon as it is written |
 | 2026-12-18 | The seed file copies the Supabase tables in snake_case, with each recipe's ingredients and steps nested inside it | One set of DTOs can read the seed now and Supabase in Phase 4 |
@@ -128,7 +130,11 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 | 2026-12-18 | The Welcome page dots stay, though pages 2 and 3 don't exist yet | Anar's choice: they get their role when the diet and calorie goal questions are added |
 | 2026-12-18 | The splash tile uses `AppRadii.card` (32) instead of the HTML's 30 | Nearest token, as with the other radii |
 | 2026-12-18 | The language switch has no slide animation, only press feedback | DESIGN.md §4 has no entry for it. `SlidingPillSelector` (2.10) could be used later |
-| 2026-12-18 | The welcome tags show the design's example numbers (32 g, 540 kcal), formatted by `intl` | They illustrate the app and are not the seed's Shah plov values |
+| 2026-12-18 | The welcome tags show the design's example numbers (32 g, 540 kcal), formatted by `intl` (replaced by task 2.9b: real seed numbers) | They illustrate the app and are not the seed's Shah plov values |
+| 2026-12-18 | Real photos for every dish, from Wikimedia Commons, in `assets/images/recipes/` with `CREDITS.md`. Drawn plates stay only as the fallback, and photos don't spin (DESIGN.md §1d). Profile gets an Image credits screen | Anar: no mock images, real food. Most photos are CC BY-SA, which requires credits in the app |
+| 2026-12-18 | Every number on screen comes from the seed; the design HTML now shows seed values (Shah plov 1 093 kkal) | Anar: real calories and real ingredients |
+| 2026-12-18 | Recipe research found fixes (Shah plov serves 6, poke is Hawaiian, gnocchi kcal 11% low, missing ingredients). They are task 2.9c, listed in `docs/SEED_FIXES.md` | Kept out of other tasks so seed tests change in one place |
+| 2026-12-18 | The HTML screens use Azerbaijani copy and the Onest font | Azerbaijani is the main language; the design should look like the real app |
 
 ## If something looks broken
 

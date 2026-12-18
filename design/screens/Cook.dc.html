@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="utf-8">
-<title>Mise · How to make Shah plov</title>
+<title>Mise · Şah plov necə bişirilir</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#C9D77A}a:hover{color:#FBFCF7}
@@ -22,25 +22,29 @@ a{color:#C9D77A}a:hover{color:#FBFCF7}
 .seg{transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .press{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.press:active{transform:scale(.92)}
 .live{animation:pulse 1.6s ease-out infinite}
+.gl{box-sizing:border-box;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(24,32,12,.10)}
+.gld{box-sizing:border-box;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.18)}
+.glt{box-sizing:border-box;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 22px rgba(24,32,12,.2)!important}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#18200C;font-family:Inter,sans-serif;color:#FBFCF7">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;isolation:isolate;background:#18200C;font-family:Inter,sans-serif;color:#FBFCF7">
   <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:#222C14;left:-65px;top:-30px"></div>
+  <div aria-hidden="true" style="z-index:-1;position:absolute;width:260px;height:260px;right:-120px;top:120px;border-radius:50%;background:#4E6A0F;opacity:.9"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:200px;height:200px;left:-90px;top:330px;border-radius:50%;background:#F0A830;opacity:.35"></div><div aria-hidden="true" style="z-index:-1;position:absolute;width:260px;height:260px;right:-60px;top:640px;border-radius:50%;background:#4E6A0F;opacity:.7"></div>
 
   <div style="position:relative;padding:58px 20px 0;display:flex;flex-direction:column;gap:14px">
-    <div style="display:flex;gap:5px" aria-label="Step {{num}} of {{total}}">
+    <div style="display:flex;gap:5px" aria-label="Addım {{num}} / {{total}}">
       <sc-for list="{{segs}}" as="g" hint-placeholder-count="6">
         <span style="flex:1;height:4px;border-radius:2px;background:#3A4628;overflow:hidden"><span class="seg" style="display:block;height:4px;border-radius:2px;background:#C9D77A;width:{{g.w}}"></span></span>
       </sc-for>
     </div>
     <div style="display:flex;align-items:center;gap:12px">
-      <a href="Recipe.dc.html" aria-label="Close cooking mode" style="width:44px;height:44px;border-radius:50%;background:#2C3620;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <a href="Recipe.dc.html" aria-label="Bişirmə rejimini bağla" class="gld" style="width:44px;height:44px;border-radius:50%;background:rgba(251,252,247,.08);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
       <div style="flex:1">
-        <div style="font-size:12px;color:#B5BFA3">How to make</div>
-        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px">Shah plov</div>
+        <div style="font-size:12px;color:#B5BFA3">Necə bişirilir</div>
+        <div style="font-family:'Onest',sans-serif;font-weight:700;font-size:17px">Şah plov</div>
       </div>
-      <div style="font-size:13px;font-weight:600;background:#2C3620;border-radius:999px;padding:8px 12px">{{num}} / {{total}}</div>
+      <div class="gld" style="font-size:13px;font-weight:600;background:rgba(251,252,247,.08);border-radius:999px;padding:8px 12px">{{num}} / {{total}}</div>
     </div>
   </div>
 
@@ -53,8 +57,8 @@ a{color:#C9D77A}a:hover{color:#FBFCF7}
       </svg>
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
         <div style="font-size:12px;color:#B5BFA3;font-weight:500">{{timerLabel}}</div>
-        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:58px;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{clock}}</div>
-        <button onClick="{{toggleTimer}}" class="press" style="margin-top:8px;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:#F0A830;color:#18200C;font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px">
+        <div style="font-family:'Onest',sans-serif;font-weight:800;font-size:58px;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{clock}}</div>
+        <button onClick="{{toggleTimer}}" class="press glt" style="margin-top:8px;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:rgba(240,168,48,.9);color:#18200C;font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px">
           <sc-if value="{{running}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#18200C" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></sc-if>
           <sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#18200C" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></sc-if>
           <span>{{timerBtn}}</span>
@@ -65,23 +69,23 @@ a{color:#C9D77A}a:hover{color:#FBFCF7}
   </div>
 
   <div style="position:absolute;left:24px;right:24px;top:452px;--dx:{{dx}};animation:{{swap}} .55s cubic-bezier(.2,.8,.2,1) both">
-    <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#18200C;background:#C9D77A;border-radius:999px;padding:6px 12px">Step {{num}} · {{step.tag}}</div>
-    <h1 style="margin:12px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-1px">{{step.title}}</h1>
+    <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#18200C;background:#C9D77A;border-radius:999px;padding:6px 12px">Addım {{num}} · {{step.tag}}</div>
+    <h1 style="margin:12px 0 0;font-family:'Onest',sans-serif;font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-1px">{{step.title}}</h1>
     <p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:#D5DCC4">{{step.body}}</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
       <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
-        <span style="display:flex;align-items:center;gap:6px;background:#2C3620;border-radius:999px;padding:7px 12px 7px 7px;font-size:13px;animation:chip .45s cubic-bezier(.34,1.4,.64,1) both;animation-delay:{{c.delay}}"><span style="width:18px;height:18px;border-radius:50%;background:{{c.dot}}"></span>{{c.name}}</span>
+        <span class="gld" style="display:flex;align-items:center;gap:6px;background:rgba(251,252,247,.08);border-radius:999px;padding:7px 12px 7px 7px;font-size:13px;animation:chip .45s cubic-bezier(.34,1.4,.64,1) both;animation-delay:{{c.delay}}"><span style="width:18px;height:18px;border-radius:50%;background:{{c.dot}}"></span>{{c.name}}</span>
       </sc-for>
     </div>
   </div>
 
   <div style="position:absolute;left:20px;right:20px;bottom:32px;display:flex;gap:10px;align-items:center">
-    <button onClick="{{prev}}" aria-label="Previous step" class="press" style="width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:#2C3620;display:flex;align-items:center;justify-content:center;opacity:{{prevOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button onClick="{{prev}}" aria-label="Əvvəlki addım" class="press gld" style="width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:rgba(251,252,247,.08);display:flex;align-items:center;justify-content:center;opacity:{{prevOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFCF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{next}}" class="press" style="flex:1;height:56px;border-radius:999px;border:0;cursor:pointer;background:#C9D77A;color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px"><span>Next step</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button onClick="{{next}}" class="press glt" style="flex:1;height:56px;border-radius:999px;border:0;cursor:pointer;background:rgba(201,215,122,.9);color:#18200C;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px"><span>Növbəti addım</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </sc-if>
     <sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
-      <a href="Nutrition.dc.html" style="flex:1;height:56px;border-radius:999px;background:#F0A830;color:#18200C;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;animation:doneA .5s cubic-bezier(.34,1.56,.64,1) both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Done · log this meal</span></a>
+      <a href="Nutrition.dc.html" class="glt" style="flex:1;height:56px;border-radius:999px;background:rgba(240,168,48,.9);color:#18200C;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;animation:doneA .5s cubic-bezier(.34,1.56,.64,1) both"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hazırdır · gündəliyə yaz</span></a>
     </sc-if>
   </div>
 </div>
@@ -91,12 +95,12 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { i: 0, flip: false, dir: 1, left: null, running: false }; }
   steps() {
     return [
-      { tag: 'Prep', title: 'Rinse and soak the rice', body: 'Wash the basmati in cold water until it runs clear, then soak it in salted water with a pinch of saffron.', min: 30, chips: [['Basmati rice', '#F4EBD3'], ['Saffron', '#D9481C']] },
-      { tag: 'Boil', title: 'Parboil until just tender', body: 'Bring a large pot of salted water to a boil. Cook the rice until the outside is soft and the centre still has bite, then drain.', min: 7, chips: [['Basmati rice', '#F4EBD3']] },
-      { tag: 'Crust', title: 'Build the lavash shell', body: 'Brush a deep pot with ghee and line it with overlapping lavash so the sheets hang over the edge.', min: 3, chips: [['Thin lavash', '#E4D3A8'], ['Ghee', '#F7D58A']] },
-      { tag: 'Fry', title: 'Brown the lamb', body: 'Fry the lamb in ghee over medium heat until golden on every side. Season with salt and pepper.', min: 15, chips: [['Lamb shoulder', '#8A4B2A'], ['Ghee', '#F7D58A']] },
-      { tag: 'Layer', title: 'Fill and close the crown', body: 'Layer rice, lamb, apricots, chestnuts and raisins inside the shell. Fold the lavash over the top like a lid.', min: 5, chips: [['Dried apricots', '#F29A38'], ['Chestnuts', '#C27A2C'], ['Golden raisins', '#3A1F14']] },
-      { tag: 'Bake', title: 'Bake until the crust crackles', body: 'Bake at 180 °C until the lavash is deep gold. Turn it onto a platter and cut the crown at the table.', min: 40, chips: [['Ghee', '#F7D58A']] }
+      { tag: 'Hazırlıq', title: 'Düyünü yuyub isladın', body: 'Basmatini soyuq suda su şəffaf olana qədər yuyun, sonra bir çimdik zəfəranla duzlu suda isladın.', min: 30, chips: [['Basmati düyüsü', '#F4EBD3'], ['Zəfəran', '#D9481C']] },
+      { tag: 'Qaynatma', title: 'Yarıbişmiş qaynadın', body: 'Böyük qazanda duzlu suyu qaynadın. Düyünü üstü yumşalana, içi isə hələ bərk qalana qədər bişirin, sonra süzün.', min: 7, chips: [['Basmati düyüsü', '#F4EBD3']] },
+      { tag: 'Qazmaq', title: 'Lavaşdan qabıq qurun', body: 'Dərin qazanı əridilmiş yağla yağlayın və lavaşları kənardan sallanacaq şəkildə üst-üstə düzün.', min: 3, chips: [['Nazik lavaş', '#E4D3A8'], ['Əridilmiş yağ', '#F7D58A']] },
+      { tag: 'Qızartma', title: 'Əti qızardın', body: 'Quzu ətini əridilmiş yağda orta odda hər tərəfi qızarana qədər qızardın. Duz və istiot vurun.', min: 15, chips: [['Quzu kürəyi', '#8A4B2A'], ['Əridilmiş yağ', '#F7D58A']] },
+      { tag: 'Laylar', title: 'Doldurub tacı bağlayın', body: 'Qabığın içinə düyü, ət, qaysı, şabalıd və kişmişi lay-lay düzün. Lavaşı qapaq kimi üstə qatlayın.', min: 5, chips: [['Qaysı', '#F29A38'], ['Şabalıd', '#C27A2C'], ['Sarı kişmiş', '#3A1F14']] },
+      { tag: 'Bişirmə', title: 'Qabıq xırtıldayana qədər bişirin', body: '180 °C-də lavaş tünd qızılı rəng alana qədər bişirin. Böyük boşqaba çevirin və tacı süfrədə kəsin.', min: 40, chips: [['Əridilmiş yağ', '#F7D58A']] }
     ];
   }
   componentWillUnmount() { clearInterval(this.iv); }
@@ -136,8 +140,8 @@ class Component extends DCLogic {
       clock: mm + ':' + ss,
       ringOff: Math.round((1 - frac) * 1000) / 10,
       ringColor: done ? '#F0A830' : '#C9D77A',
-      timerLabel: done ? 'Time is up' : (this.state.running ? 'Cooking' : 'Timer'),
-      timerBtn: this.state.running ? 'Pause' : (done ? 'Restart' : (this.state.left === null ? 'Start' : 'Resume')),
+      timerLabel: done ? 'Vaxt bitdi' : (this.state.running ? 'Bişir' : 'Taymer'),
+      timerBtn: this.state.running ? 'Fasilə' : (done ? 'Yenidən' : (this.state.left === null ? 'Başla' : 'Davam')),
       running: this.state.running, paused: !this.state.running,
       toggleTimer: () => this.toggle(),
       swap: this.state.flip ? 'stepA' : 'stepB',

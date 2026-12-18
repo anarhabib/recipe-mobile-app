@@ -22,7 +22,7 @@ Read these files fully before doing anything, then summarize them back to me in
 - CLAUDE.md: how we work together (your rules)
 - docs/ROADMAP.md: features, screens, data model, phases
 - docs/ARCHITECTURE.md: folder structure, layers, packages, state, routing, testing
-- docs/DESIGN.md: colors, fonts, spacing, radii, and the catalog of 29 animations
+- docs/DESIGN.md: colors, glass material, tab bar, real photos, fonts, spacing, radii, and the catalog of 33 animations
 - design/screens/*.dc.html: the HTML reference for the 6 designed screens
   (Main = Welcome, Home = Discover, Recipe, Cook = How to make, Nutrition = Diary,
   Basket). Read them as a visual reference only. Translate them to Flutter widgets.

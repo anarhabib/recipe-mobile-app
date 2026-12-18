@@ -43,6 +43,7 @@ recipe_app/
 ├── assets/
 │   ├── fonts/                    ← Onest.ttf, Inter.ttf
 │   ├── images/
+│   │   └── recipes/              ← real dish photos <recipe-id>.jpg + CREDITS.md
 │   └── seed/recipes.json         ← fake data for Phases 2–3
 ├── l10n/                         ← app_az.arb (main), app_ru.arb, app_en.arb
 ├── lib/
@@ -53,7 +54,7 @@ recipe_app/
 │   │   └── router/
 │   │       ├── app_router.dart   ← GoRouter provider, all routes
 │   │       ├── routes.dart       ← route names and paths as constants
-│   │       └── shell_scaffold.dart ← floating pill bottom nav
+│   │       └── shell_scaffold.dart ← glass tab bar + separate Search button (DESIGN §1c)
 │   ├── core/
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart
@@ -69,6 +70,7 @@ recipe_app/
 │   │   │   ├── app_durations.dart
 │   │   │   └── reduced_motion.dart ← helper that reads disableAnimations
 │   │   ├── widgets/              ← shared building blocks
+│   │   │   ├── glass_surface.dart ← frosted glass for every floating surface (DESIGN §1b)
 │   │   │   ├── pressable.dart    ← press-to-scale wrapper (animation 29)
 │   │   │   ├── sliding_pill_selector.dart (animations 6, 17, 21)
 │   │   │   ├── progress_ring.dart  ← CustomPainter ring (13, 19, 26)
@@ -77,7 +79,8 @@ recipe_app/
 │   │   │   ├── draw_check.dart   (15)
 │   │   │   ├── fly_to_target.dart  ← overlay fly animation (10)
 │   │   │   ├── app_toast.dart    (24)
-│   │   │   └── food_plate.dart   ← drawn plate illustration placeholder
+│   │   │   ├── recipe_photo.dart ← round real photo with ring, Hero and color fallback (DESIGN §1d)
+│   │   │   └── food_plate.dart   ← drawn plate, only the fallback when a recipe has no photo
 │   │   ├── l10n/                 ← LocalizedText, app language, Azerbaijani search and sort
 │   │   ├── errors/               ← Failure types, Result<T>
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
@@ -147,7 +150,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 - Every animation in `docs/DESIGN.md` §4 is built from the shared widgets in `core/widgets/`, and its duration and curve come from `AppDurations` and `AppCurves`.
 - Every animation checks `MediaQuery.disableAnimationsOf(context)` and jumps to the end state when it is true.
 - Dispose every `AnimationController`, and keep 60 fps. Profile with DevTools on a real Android phone before calling an animation done.
-- Use `RepaintBoundary` around spinning plates and rings.
+- Use `RepaintBoundary` around animated rings and the glass tab bar. Photos don't spin (DESIGN §1d).
 
 ## 8. Data and backend
 

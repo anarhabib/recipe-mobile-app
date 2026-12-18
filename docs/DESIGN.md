@@ -24,7 +24,7 @@ Phone frame: 390 × 844 logical px, which maps 1:1 to Flutter logical pixels. Th
 
 Food illustration colors: rice `#F4EBD3`, greens `#5E8A22`, tomato `#E2502A`, avocado `#C9D77A`, carrot `#F29A38`, lamb `#8A4B2A`.
 
-Do not use gradients, emoji or colored left-border cards.
+Do not use gradient fills, emoji or colored left-border cards. The soft color circles behind the glass are solid shapes; the blur makes them soft.
 
 ```dart
 class AppColors {
@@ -43,11 +43,81 @@ class AppColors {
 }
 ```
 
+## 1b. Glass material (frosted glass like Apple's)
+
+Every floating surface is frosted glass: cards, chips, buttons, sheets and the tab bar. Glass only shows when there is color behind it, so every light screen has 3–4 large, soft color circles in the background (oliveLight, saffron and tomato at 40–80% opacity), placed behind the content.
+
+| Token | Value |
+|---|---|
+| `glassLight` fill | `#FBFCF7` at 55% opacity (sheets 72–74%, toasts 72%) |
+| `glassDark` fill | `#FBFCF7` at 8% opacity (on dark screens such as Cook mode and the Basket order sheet) |
+| Blur | sigma 20 (CSS `blur(20px) saturate(180%)`) |
+| Border | 1 px white at 72% opacity on light glass, 14% on dark glass |
+| Highlight | 1 px white inner line along the top edge, at 90% opacity on light glass, 16% on dark glass |
+| Shadow | `0 10 28` with ink at 10% opacity |
+
+```dart
+/// Frosted glass surface. Wrap any card, chip, button or sheet in it.
+class GlassSurface extends StatelessWidget {
+  const GlassSurface({super.key, required this.child, this.radius = 24, this.dark = false, this.opacity});
+  final Widget child;
+  final double radius;
+  final bool dark;
+  final double? opacity;
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = AppColors.surface.withValues(alpha: opacity ?? (dark ? 0.08 : 0.55));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.14 : 0.72)),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+```
+
+**Tinted glass buttons.** Primary buttons keep their color so they stay easy to spot and readable, but they are glass too: the fill is the button color at 86–90% opacity (ink, olive, saffron or oliveLight), with a 16 px blur, a 1 px white border at 38%, a white highlight along the top edge at 50%, and a faint dark line along the bottom edge. This is how Apple's prominent buttons look. Plain glass is for everything else.
+
+Adapt the sample to this project's style before using it: import `package:material_ui/material_ui.dart`, write the constructor as `const new(...)`, and read colors from the theme tokens.
+
+Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `RepaintBoundary`, and avoid stacking glass on glass. On low-end Android phones, fall back to the same color at 92% opacity with no blur (the check lives in `GlassSurface`).
+
+## 1c. Tab bar (glass, with Search as a separate button)
+
+Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
+
+- **Glass pill** 274 × 64, radius 32, with 4 icon-only tabs and no text labels: Discover (compass, `Icons.explore_outlined`), Diary (journal, `Icons.article_outlined`), Basket (`Icons.shopping_basket_outlined`) and Profile (`Icons.person_outline`); Search is `Icons.search`. Icons are 27 px with a 2 px stroke. Each tab still has an accessibility label (`Semantics(label: ...)` / `tooltip`).
+- **Active tab:** a glass capsule tinted oliveLight at 62%. The icon turns olive with a light olive fill, grows to 1.06, and a 5 px olive dot appears under it. The capsule slides between tabs (animation 30). The Basket tab shows a tomato count badge.
+- **Search** is the most used action, so it gets its own **separate 64 px glass circle**, tinted olive at 88% with a white icon, 12 px to the right of the pill. Total width is 350, sitting 28 px above the bottom.
+- **Search morph:** tapping Search shrinks the pill to a 64 px circle that shows only the active tab's icon (tap it to go back). At the same time, the Search circle stretches to 274 px and becomes a search field with a close button. Width animates over 0.6 s with softSpring (animation 33).
+
+## 1d. Real photos (no drawn or mock food pictures)
+
+Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and stock or AI images are not used for dishes.
+
+- **Files:** `assets/images/recipes/<recipe-id>.jpg` (for example `shah-plov.jpg`), 960 px on the long side. Credits and licenses are in `assets/images/recipes/CREDITS.md`. A new photo is added only with its credits row, and only with a license that allows commercial use (CC0, CC BY, CC BY-SA).
+- **Shape:** a circle with `BoxFit.cover` and a 6 px `AppColors.paper` (#FBFCF7) ring (8 px on Welcome), with the plate's soft olive shadow. Small thumbnails (Diary meals, kitchen selector, Basket groups) are 34–44 px: circles, or 14 px rounded squares in the Diary.
+- **No spin.** A spinning photo looks wrong, so the endless plate spin is gone. Entrances keep their scale and fade (animations 2 and 11) without rotation.
+- **Hero:** the photo flies from the Discover card to Recipe detail with `Hero(tag: 'photo-${recipe.id}')`.
+- **Loading:** `Image.asset` with `cacheWidth` set to the shown size × device pixel ratio, and `gaplessPlayback: true`. While loading, or if a recipe has no photo, show a circle in the recipe's first `plateColors` color. `FoodPlate` (drawn) is only that fallback now.
+- **Credits:** CC BY and CC BY-SA need the author and license in the app. Profile gets an "Image credits" screen (ROADMAP, Phase 3).
+- In the HTML screens the photos load from the design tool's `/_blob/...` addresses. In Flutter use the files above.
+
 ## 2. Typography
 
 Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_fonts` package: the Onest files it downloads have no ə.
 
-- **Display:** Onest, weights 700 and 800, with tight letter spacing. The HTML screens still show Bricolage Grotesque, which has no ə and no Russian letters. Onest is about 4% wider.
+- **Display:** Onest, weights 700 and 800, with tight letter spacing. The HTML screens now use Onest too, with Azerbaijani text, real dish photos and per-serving numbers from `assets/seed/recipes.json`.
 - **Body:** Inter, weights 400, 500 and 600.
 
 | Style | Font | Size / line height | Weight | Letter spacing |
@@ -61,7 +131,9 @@ Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_font
 | label | Inter | 14 | 500–600 | 0 |
 | caption | Inter | 12–13 | 400–500 | 0 |
 
-The copy in the HTML is English. Azerbaijani and Russian texts are often longer, so let text wrap and never give a text box a fixed width.
+The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/app_az.arb` and the seed. Russian and English texts can be longer, so let text wrap and never give a text box a fixed width.
+
+**Numbers in Azerbaijani:** thousands are split with a space (`1 093 kkal`), units are `q` (gram), `kkal`, `dəq` (minute), `porsiya`. Format with `intl` `NumberFormat` for the app's locale, never by hand. Every calorie or macro on screen is calculated from the seed (per serving), never typed into a widget.
 
 ## 3. Spacing, radius, sizes
 
@@ -94,7 +166,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | # | Screen | Animation | Duration / delay | Curve | Flutter approach |
 |---|---|---|---|---|---|
 | 1 | Welcome | **Splash morph:** a full olive screen shrinks to a 92 px rounded logo tile, holds, then fades and scales to 0.4 | 1.6 s total (0–30% hold, 30–62% shrink, 80–100% fade) | dramatic | `ClipRRect` with an animated rect and radius in an `AnimationController` |
-| 2 | Welcome | **Plate drop-in:** scale 0.6 to 1 and rotate -40° to 0°, then a slow endless spin | 1.1 s at 1.2 s delay, spin 48 s per turn | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `RotationTransition` and `ScaleTransition` |
+| 2 | Welcome | **Photo drop-in:** the round dish photo scales 0.6 to 1 and fades in. No rotation and no endless spin (§1d) | 1.1 s at 1.2 s delay | spring-ish `Cubic(0.2,0.9,0.25,1.15)` | `ScaleTransition` and `FadeTransition` |
 | 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
 | 4 | Welcome | **Floating tags:** rise in, then bob ±12 px forever | 0.7 s, then a 5 s loop | ease-in-out | `.animate(onPlay: (c) => c.repeat(reverse: true)).moveY()` |
 | 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
@@ -103,7 +175,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 8 | Home | **3D tilt:** the card stack tilts up to ±7° toward the finger and springs back on release | 0.35 s | smoothOut | `Transform` with `Matrix4.identity()..setEntry(3,2,0.001)..rotateX()..rotateY()` from `onPanUpdate` |
 | 9 | Home | **Like burst:** the heart scales to 1.4, and 6 dots shoot 30 px outward and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
 | 10 | Home, Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
-| 11 | Recipe | **Hero entrance:** the plate spins in from -120° at 0.5 scale; the sheet slides up 120 px | 1.1 s; sheet 0.8 s at 0.2 s | spring / smoothOut | Use `Hero` for the plate from the Home card in the real app |
+| 11 | Recipe | **Hero entrance:** the dish photo grows in from 0.5 scale (no spin); the sheet slides up 120 px | 1.1 s; sheet 0.8 s at 0.2 s | spring / smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card |
 | 12 | Recipe | **Steam wisps:** three bars rise and fade in a loop | 3 s loop, staggered 1 s | ease-in-out | `flutter_animate` loop |
 | 13 | Recipe | **Calorie ring draw and macro bars fill** | ring 1.4 s at 0.8 s; bars 1 s at 0.9 / 1 / 1.1 s | smoothOut | `TweenAnimationBuilder<double>` and `CustomPainter` arc |
 | 14 | Recipe | **Number swap:** servings and amounts blur-swap up or down when +/− is tapped | 0.35 s | smoothOut | `AnimatedSwitcher` with fade, slide and blur |
@@ -122,8 +194,10 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
 | 28 | Cook | **Done morph:** the last step's button bounces into "Done · log this meal" | 0.5 s | spring | Scale 0.6 → 1.15 → 1 |
 | 29 | All | **Press feedback:** buttons scale to 0.92–0.97 while pressed | 0.2 s | spring | A `GestureDetector` with an `AnimatedScale` wrapper widget |
-| 30 | All tabs | **Sliding nav pill:** the olive pill slides from the open tab to the tapped one and stretches to fit its label, which fades in. Added in task 2.9, not in the HTML | 0.5 s | spring; label fade smoothOut | `AnimatedPositioned` behind the items, `AnimatedContainer` item widths |
+| 30 | All tabs | **Sliding glass capsule:** the tinted glass capsule slides from the open tab to the tapped one, squashing slightly as it moves (scaleX 1.15 / scaleY 0.9 mid-way) and settling with a spring. On first show it grows from scaleX 0.35 / scaleY 1.25. Icon-only since the glass redesign (was a label pill in task 2.9) | 0.5 s slide; 0.7 s first show at 0.15 s | spring | `AnimatedPositioned` plus a `TweenSequence` scale on the capsule |
 | 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
+| 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
+| 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
 
 ## 5. Screens and navigation
 
@@ -134,7 +208,7 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 5. **Basket** (`Basket.dc.html`): grouped shopping list and markets (coming soon)
 6. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers
 
-Bottom nav is a floating dark pill (`ink`) with 4 items: Discover, Diary, Basket and Profile. The active item expands into a `oliveLight` pill with a label, and the pill slides between tabs (animation 30).
+The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted glass pill, plus Search as a separate round glass button that turns into a search field. It replaced the dark label pill on 2026-12-18.
 
 ## 6. Using this with Claude Code
 
@@ -142,3 +216,4 @@ Bottom nav is a floating dark pill (`ink`) with 4 items: Discover, Diary, Basket
 2. The CLAUDE.md in this package already tells Claude Code to follow this file.
 3. Build one screen at a time, starting with the theme. For example: "Read docs/DESIGN.md and create lib/core/theme/app_theme.dart with the colors, text styles and curves." Then: "Build the Welcome screen from design/screens/Main.dc.html with animations 1–5."
 4. To see a screen while you build, open the canvas link at the top of this file and press Play.
+5. The HTML shows real seed numbers at today's seed values. If `docs/SEED_FIXES.md` has been applied, the app's numbers will differ from the HTML: the seed wins.
