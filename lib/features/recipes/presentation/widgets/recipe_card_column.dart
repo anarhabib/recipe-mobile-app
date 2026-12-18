@@ -10,6 +10,7 @@ class RecipeCardColumn extends StatelessWidget {
   const new({
     required this.recipes,
     required this.kitchenOf,
+    required this.missingOf,
     required this.isFavorite,
     required this.languageCode,
     required this.onOpen,
@@ -18,6 +19,9 @@ class RecipeCardColumn extends StatelessWidget {
 
   final List<Recipe> recipes;
   final Kitchen? Function(Recipe recipe) kitchenOf;
+
+  /// How many ingredients are not at home, or null to not say it.
+  final int? Function(Recipe recipe) missingOf;
   final bool Function(Recipe recipe) isFavorite;
   final String languageCode;
   final ValueChanged<Recipe> onOpen;
@@ -33,6 +37,7 @@ class RecipeCardColumn extends StatelessWidget {
             key: ValueKey(recipe.id),
             recipe: recipe,
             kitchen: kitchenOf(recipe),
+            missing: missingOf(recipe),
             languageCode: languageCode,
             height: DiscoverLayout.cardHeight,
             index: index,

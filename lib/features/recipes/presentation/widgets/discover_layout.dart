@@ -13,6 +13,7 @@ abstract final class DiscoverLayout {
   // padding plus the 1 px border.
   static const chipHeight = 44.0;
   static const chipPhoto = 34.0;
+  static const chipIcon = 18.0;
   static const chipStart = 4.0;
   static const chipEnd = 14.0;
   static const chipPressScale = 0.94;

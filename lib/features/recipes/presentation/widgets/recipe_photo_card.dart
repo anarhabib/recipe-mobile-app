@@ -22,6 +22,7 @@ class RecipePhotoCard extends StatefulWidget {
     required this.height,
     required this.index,
     required this.onTap,
+    this.missing,
     this.showHeart = false,
     super.key,
   });
@@ -34,6 +35,10 @@ class RecipePhotoCard extends StatefulWidget {
   /// The card's place in the column. Later cards come in later.
   final int index;
   final VoidCallback onTap;
+
+  /// How many ingredients are not at home. When it is set, the card says
+  /// this in place of the kitchen.
+  final int? missing;
 
   /// Whether the card says that the recipe is a favorite. Not used in the
   /// swipe deck, which has its own heart button.
@@ -69,14 +74,14 @@ class _RecipePhotoCardState extends State<RecipePhotoCard>
   @override
   Widget build(BuildContext context) {
     final title = widget.recipe.title.resolve(widget.languageCode);
-    final kitchen = _kitchenLine(context);
+    final subtitle = _subtitle(context);
     final meta = _metaLine(context);
     final favorite = widget.showHeart
         ? AppLocalizations.of(context).favoriteButton
         : null;
 
     return Pressable(
-      semanticLabel: [title, ?kitchen, meta, ?favorite].join(', '),
+      semanticLabel: [title, ?subtitle, meta, ?favorite].join(', '),
       onTap: widget.onTap,
       onPressedChanged: (isPressed) => setState(() => _isPressed = isPressed),
       pressedScale: DiscoverLayout.cardPressScale,
@@ -88,7 +93,7 @@ class _RecipePhotoCardState extends State<RecipePhotoCard>
           child: PhotoCardFace(
             recipe: widget.recipe,
             title: title,
-            kitchen: kitchen,
+            subtitle: subtitle,
             meta: meta,
             motion: _motion,
             isPressed: _isPressed,
@@ -99,11 +104,15 @@ class _RecipePhotoCardState extends State<RecipePhotoCard>
     );
   }
 
-  String? _kitchenLine(BuildContext context) {
+  String? _subtitle(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+    final missing = widget.missing;
+    if (missing != null) return texts.pantryMissing(missing);
+
     final name = widget.kitchen?.name.resolve(widget.languageCode);
     if (name == null) return null;
 
-    return AppLocalizations.of(context).discoverCardKitchen(name);
+    return texts.discoverCardKitchen(name);
   }
 
   String _metaLine(BuildContext context) {

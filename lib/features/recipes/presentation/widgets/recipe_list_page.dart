@@ -25,6 +25,7 @@ class RecipeListPage extends ConsumerWidget {
     required this.recipesOf,
     required this.emptyText,
     required this.backTo,
+    this.missingOf,
     super.key,
   });
 
@@ -37,6 +38,9 @@ class RecipeListPage extends ConsumerWidget {
 
   /// Where Back goes when the page was opened from a link.
   final AppRoute backTo;
+
+  /// How many ingredients are not at home, for cards that say it.
+  final int? Function(DiscoverState state, Recipe recipe)? missingOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,6 +64,7 @@ class RecipeListPage extends ConsumerWidget {
             return RecipeCardColumn(
               recipes: recipes,
               kitchenOf: state.kitchenOf,
+              missingOf: (recipe) => missingOf?.call(state, recipe),
               isFavorite: (recipe) => favoriteIds.contains(recipe.id),
               languageCode: ref.watch(appLocaleProvider).languageCode,
               onOpen: (recipe) => unawaited(openRecipe(context, recipe)),

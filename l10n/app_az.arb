@@ -90,6 +90,10 @@
   "@discoverCategories": {
     "description": "Screen reader name of the meal category row."
   },
+  "categoryPantry": "Evdəkilərdən",
+  "@categoryPantry": {
+    "description": "First choice in the category row: what can be cooked with the ingredients at home."
+  },
   "categoryBowl": "Kasalar",
   "@categoryBowl": {
     "description": "Meal category: bowls."
@@ -774,6 +778,28 @@
   "pantryLoadError": "Məhsulları yükləmək alınmadı.",
   "@pantryLoadError": {
     "description": "Shown when the ingredients can't be read."
+  },
+  "pantryMissing": "{count, plural, =0{Hamısı evdədir} other{{count} məhsul çatmır}}",
+  "@pantryMissing": {
+    "description": "On a recipe card: how many of its ingredients are not at home.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pantryNotPicked": "Evdə olanları seç, nə bişirə biləcəyini göstərək.",
+  "@pantryNotPicked": {
+    "description": "On Discover, in place of the recipes, while the pantry is empty."
+  },
+  "pantryNoMatch": "Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.",
+  "@pantryNoMatch": {
+    "description": "On Discover, in place of the recipes, when every recipe misses too much."
+  },
+  "pantryChoose": "Evdə olanları seç",
+  "@pantryChoose": {
+    "description": "Button under both notes. Opens the pantry."
   },
   "recipeKeepAtHome": "Yadda saxla · {count}",
   "@recipeKeepAtHome": {

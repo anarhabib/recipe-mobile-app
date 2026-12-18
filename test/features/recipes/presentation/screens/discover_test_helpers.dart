@@ -1,23 +1,49 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/storage/memory_local_store.dart';
+import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/recipes/presentation/widgets/choice_pill.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import '../../../../app/open_app.dart';
 
-/// Opens Discover on a phone-sized screen with animations off.
+/// Everything for menemen, and all but two ingredients of the herb kuku.
+const menemenPantry = [
+  'eggs',
+  'tomato',
+  'green-pepper',
+  'olive-oil',
+  'salt',
+  'pul-biber',
+  'spinach',
+  'coriander',
+  'butter',
+];
+
+/// Opens Discover on a phone-sized screen with animations off. [pantry] is
+/// the ids of the ingredients at home.
 Future<void> openDiscover(
   WidgetTester tester, {
   String language = 'az',
   Size size = const Size(390, 844),
-}) {
+  List<String> pantry = const [],
+}) async {
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
-  return openApp(tester, language: language, route: AppRoute.discover);
+  final phone = MemoryLocalStore();
+  await phone.write(StoreKey.pantry, jsonEncode(pantry));
+  await openApp(
+    tester,
+    language: language,
+    route: AppRoute.discover,
+    store: phone,
+  );
 }
 
 /// A category or kitchen chip, found by its screen reader name.

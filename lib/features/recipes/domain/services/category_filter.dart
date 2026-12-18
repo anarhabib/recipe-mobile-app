@@ -2,6 +2,7 @@ import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 /// Chooses the recipes Discover shows for a [MealCategory].
 abstract final class CategoryFilter {
@@ -13,27 +14,30 @@ abstract final class CategoryFilter {
 
   /// The recipes of [category], in the order of [recipes].
   ///
-  /// For [MealCategory.kitchens] they are the recipes of the kitchen with
-  /// [kitchenId], or none when no kitchen is picked.
+  /// For [MealCategory.pantry] they are the ones that fit [pantryIds], the
+  /// closest first. For [MealCategory.kitchens] they are the recipes of the
+  /// kitchen with [kitchenId], or none when no kitchen is picked.
   static List<Recipe> recipesFor(
     List<Recipe> recipes,
     MealCategory category, {
     String? kitchenId,
+    Set<String> pantryIds = const {},
   }) {
-    bool matches(Recipe recipe) => switch (category) {
-      MealCategory.bowl => recipe.categories.contains(RecipeCategory.bowl),
-      MealCategory.fit => isFit(recipe),
-      MealCategory.breakfast => recipe.categories.contains(
-        RecipeCategory.breakfast,
-      ),
-      MealCategory.hearty => recipe.categories.contains(RecipeCategory.hearty),
-      MealCategory.kitchens => recipe.kitchenId == kitchenId,
-    };
+    List<Recipe> tagged(RecipeCategory tag) {
+      return recipes
+          .where((recipe) => recipe.categories.contains(tag))
+          .toList();
+    }
 
-    return [
-      for (final recipe in recipes)
-        if (matches(recipe)) recipe,
-    ];
+    return switch (category) {
+      .pantry => PantryMatch.closestFirst(recipes, pantryIds),
+      .bowl => tagged(.bowl),
+      .fit => recipes.where(isFit).toList(),
+      .breakfast => tagged(.breakfast),
+      .hearty => tagged(.hearty),
+      .kitchens =>
+        recipes.where((recipe) => recipe.kitchenId == kitchenId).toList(),
+    };
   }
 
   /// Whether one serving of [recipe] is light and high in protein. Both

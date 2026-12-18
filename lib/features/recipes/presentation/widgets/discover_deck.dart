@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
@@ -7,6 +11,7 @@ import 'package:mise/features/recipes/data/swipe_learned.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/pantry_deck_empty.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/swipe_deck.dart';
 import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
@@ -28,6 +33,12 @@ class DiscoverDeck extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final recipes = state.shown;
+    if (recipes.isEmpty && state.category == .pantry) {
+      return PantryDeckEmpty(
+        hasPantry: state.pantryIds.isNotEmpty,
+        onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
+      );
+    }
     if (recipes.isEmpty) {
       return Text(
         AppLocalizations.of(context).discoverNoRecipes,
@@ -41,8 +52,13 @@ class DiscoverDeck extends ConsumerWidget {
     return SwipeDeck(
       // A new key starts a new deck. The old cards leave at once: a dish can
       // be in two categories, and two photos with the same Hero tag on one
-      // screen would break the flight.
-      key: ValueKey((state.category, state.selectedKitchenId)),
+      // screen would break the flight. The ids are there for the pantry: when
+      // it changes, the closest recipes come first again.
+      key: ValueKey((
+        state.category,
+        state.selectedKitchenId,
+        recipes.map((recipe) => recipe.id).join(' '),
+      )),
       recipes: recipes,
       isFavorite: (recipe) => favoriteIds.contains(recipe.id),
       showNudge: !ref.read(swipeLearnedProvider),
@@ -54,6 +70,7 @@ class DiscoverDeck extends ConsumerWidget {
       cardBuilder: (recipe, depth) => RecipePhotoCard(
         recipe: recipe,
         kitchen: state.kitchenOf(recipe),
+        missing: state.missingOf(recipe),
         languageCode: languageCode,
         height: SwipeLayout.cardHeight,
         index: depth,

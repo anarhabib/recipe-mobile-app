@@ -76,6 +76,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoverCategories => 'What do you feel like?';
 
   @override
+  String get categoryPantry => 'From my pantry';
+
+  @override
   String get categoryBowl => 'Bowls';
 
   @override
@@ -657,6 +660,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantryLoadError => 'Couldn\'t load the ingredients.';
+
+  @override
+  String pantryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items missing',
+      one: '$count item missing',
+      zero: 'Everything is at home',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryNotPicked =>
+      'Pick what you have at home to see what you can cook.';
+
+  @override
+  String get pantryNoMatch =>
+      'No recipe is close enough yet. Add more of what you have at home.';
+
+  @override
+  String get pantryChoose => 'Choose ingredients';
 
   @override
   String recipeKeepAtHome(int count) {
