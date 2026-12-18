@@ -19,7 +19,6 @@
   "welcomeTagProtein": "{grams} г белка",
   "welcomeTagKcal": "{kcal} ккал",
   "welcomeTagKitchen": "Азербайджанская кухня",
-  "welcomeTagDish": "Шах-плов",
   "welcomeStartCooking": "Начать готовить",
   "welcomeStep": "Шаг {current} из {total}"
 }

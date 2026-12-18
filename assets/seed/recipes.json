@@ -81,6 +81,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#F4EBD3", "#F0A830", "#8A4B2A", "#D9481C", "#F7D58A"],
+      "image": "assets/images/recipes/shah-plov.jpg",
       "ingredients": [
         { "ingredient_id": "basmati-rice", "amount": 400 },
         { "ingredient_id": "lamb-shoulder", "amount": 500 },
@@ -175,6 +176,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian"],
       "plate_colors": ["#E4D3A8", "#5E8A22", "#C9D77A", "#F7D58A", "#FBFCF7"],
+      "image": "assets/images/recipes/qutab-greens.jpg",
       "ingredients": [
         { "ingredient_id": "flour", "amount": 300 },
         { "ingredient_id": "spinach", "amount": 200 },
@@ -243,6 +245,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#5E8A22", "#9DB33E", "#FBFCF7", "#8A4B2A", "#F4EBD3"],
+      "image": "assets/images/recipes/lamb-dolma.jpg",
       "ingredients": [
         { "ingredient_id": "grape-leaves", "amount": 200 },
         { "ingredient_id": "minced-lamb", "amount": 500 },
@@ -325,6 +328,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#5E8A22", "#F7D58A", "#C9D77A", "#C27A2C", "#FBFCF7"],
+      "image": "assets/images/recipes/kuku-herbs.jpg",
       "ingredients": [
         { "ingredient_id": "eggs", "amount": 6 },
         { "ingredient_id": "spinach", "amount": 100 },
@@ -394,6 +398,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#8A4B2A", "#E2502A", "#E4D3A8", "#5E8A22", "#F7D58A"],
+      "image": "assets/images/recipes/lula-kebab.jpg",
       "ingredients": [
         { "ingredient_id": "minced-lamb", "amount": 800 },
         { "ingredient_id": "onion", "amount": 2 },
@@ -460,6 +465,7 @@
       "servings": 2,
       "diets": [],
       "plate_colors": ["#F4EBD3", "#5E8A22", "#C9D77A", "#E2502A", "#FBFCF7"],
+      "image": "assets/images/recipes/pesto-gnocchi.jpg",
       "ingredients": [
         { "ingredient_id": "potato-gnocchi", "amount": 500 },
         { "ingredient_id": "basil", "amount": 40 },
@@ -517,6 +523,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#FBFCF7", "#F27A52", "#9DB33E", "#18200C", "#F0A830"],
+      "image": "assets/images/recipes/salmon-poke-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 150 },
         { "ingredient_id": "salmon", "amount": 250 },
@@ -585,6 +592,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#F7D58A", "#2B2A22", "#E2502A", "#5E8A22", "#C9D77A"],
+      "image": "assets/images/recipes/black-bean-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "black-beans", "amount": 400 },
         { "ingredient_id": "basmati-rice", "amount": 120 },
@@ -655,6 +663,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#D9771E", "#F29A38", "#5E8A22", "#FBFCF7"],
+      "image": "assets/images/recipes/red-lentil-soup.jpg",
       "ingredients": [
         { "ingredient_id": "red-lentils", "amount": 200 },
         { "ingredient_id": "onion", "amount": 1 },
@@ -722,6 +731,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#F7D58A", "#9DB33E", "#F29A38", "#FBFCF7"],
+      "image": "assets/images/recipes/menemen.jpg",
       "ingredients": [
         { "ingredient_id": "eggs", "amount": 4 },
         { "ingredient_id": "tomato", "amount": 3 },

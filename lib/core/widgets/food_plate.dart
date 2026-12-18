@@ -1,22 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_colors.dart';
 
 /// A drawn plate of food: a rim, a thin ring, and a wedge per color.
 ///
-/// It stands in for food photos until there are some. The plate turns once
-/// every 48 s, unless [spinning] is false or the user turned animations off.
-/// [toppings] is painted on top and turns with the plate.
-class FoodPlate extends StatefulWidget {
+/// Dishes are shown with real photos (`RecipePhoto`). This drawing only
+/// stands in while a photo loads, or for a recipe that has none. It never
+/// spins (`docs/DESIGN.md` §1d).
+class FoodPlate extends StatelessWidget {
   const new({
     required this.size,
     required this.colors,
     this.weights,
-    this.toppings,
-    this.spinning = true,
     super.key,
   });
 
@@ -25,73 +21,19 @@ class FoodPlate extends StatefulWidget {
 
   /// How big each wedge is compared with the others. Equal when null.
   final List<double>? weights;
-  final CustomPainter? toppings;
-  final bool spinning;
-
-  @override
-  State<FoodPlate> createState() => _FoodPlateState();
-}
-
-class _FoodPlateState extends State<FoodPlate>
-    with SingleTickerProviderStateMixin {
-  late final _spin = AnimationController(
-    vsync: this,
-    duration: AppDurations.plateSpinLoop,
-  );
-
-  // Runs again when the animation setting changes.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _updateSpin();
-  }
-
-  @override
-  void didUpdateWidget(FoodPlate oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _updateSpin();
-  }
-
-  void _updateSpin() {
-    final shouldSpin = widget.spinning && !ReducedMotion.isOn(context);
-
-    if (!shouldSpin) {
-      _spin.stop();
-    } else if (!_spin.isAnimating) {
-      _spin.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _spin.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
-    final weights = widget.weights;
+    final weights = this.weights;
     assert(
-      weights == null || weights.length == widget.colors.length,
+      weights == null || weights.length == colors.length,
       'Give one weight per color.',
     );
 
-    // The outer RepaintBoundary keeps the turning plate from repainting the
-    // rest of the screen. The inner one records the drawing once, so each
-    // frame only turns it.
     return ExcludeSemantics(
-      child: RepaintBoundary(
-        child: RotationTransition(
-          // The controller already runs at a constant speed.
-          turns: _spin,
-          child: RepaintBoundary(
-            child: CustomPaint(
-              size: Size.square(widget.size),
-              painter: _PlatePainter(colors: widget.colors, weights: weights),
-              foregroundPainter: widget.toppings,
-            ),
-          ),
-        ),
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: _PlatePainter(colors: colors, weights: weights),
       ),
     );
   }

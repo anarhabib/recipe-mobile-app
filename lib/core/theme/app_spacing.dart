@@ -30,4 +30,7 @@ abstract final class AppSpacing {
   static const double navBottom = 28;
 
   static const double ctaHeight = 56;
+
+  /// The light ring around a round dish photo. Welcome uses a wider one.
+  static const double photoRing = 6;
 }

@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 
-/// A small floating label next to the Welcome plate, light or dark.
+/// A small floating glass label next to the Welcome photo, light or dark.
 ///
 /// A pill by default. [isCard] gives it card corners, for two lines of text.
 class WelcomeTag extends StatelessWidget {
@@ -22,13 +24,14 @@ class WelcomeTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: isDark ? colors.inverseSurface : colors.surface,
-        borderRadius: isCard ? AppRadii.listCardSmall : AppRadii.pill,
-        // A light shadow would not show under the dark tag.
-        boxShadow: isDark ? null : AppShadows.soft,
-      ),
+    return GlassSurface(
+      borderRadius: isCard ? AppRadii.listCardSmall : AppRadii.pill,
+      // The dark tag is tinted glass: ink that stays dark behind light text.
+      fill: isDark
+          ? colors.inverseSurface.withValues(alpha: WelcomeLayout.darkTagFill)
+          : null,
+      tinted: isDark,
+      shadows: isDark ? AppShadows.glassTinted : AppShadows.glass,
       child: Padding(
         padding: const .symmetric(
           horizontal: AppSpacing.gap14,

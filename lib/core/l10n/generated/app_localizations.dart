@@ -193,13 +193,13 @@ abstract class AppLocalizations {
   /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör və inqrediyentləri evə sifariş et.'**
   String get welcomeBody;
 
-  /// Floating tag next to the Welcome plate.
+  /// Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.
   ///
   /// In az, this message translates to:
   /// **'{grams} q zülal'**
   String welcomeTagProtein(int grams);
 
-  /// Floating tag next to the Welcome plate: calories.
+  /// Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.
   ///
   /// In az, this message translates to:
   /// **'{kcal} kkal'**
@@ -210,12 +210,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Azərbaycan mətbəxi'**
   String get welcomeTagKitchen;
-
-  /// Dish name on a Welcome tag.
-  ///
-  /// In az, this message translates to:
-  /// **'Şah plov'**
-  String get welcomeTagDish;
 
   /// Main button on Welcome. Opens Discover.
   ///

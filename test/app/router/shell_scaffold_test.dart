@@ -1,8 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/nav_capsule.dart';
 import 'package:mise/app/router/nav_layout.dart';
 import 'package:mise/app/router/nav_pill.dart';
@@ -68,10 +65,8 @@ void main() {
     });
 
     testWidgets('the capsule slides under the tapped tab', (tester) async {
-      await tester.pumpWidget(const ProviderScope(child: App()));
-      ProviderScope.containerOf(tester.element(find.byType(App)))
-          .read(appRouterProvider)
-          .go(AppRoute.discover.path);
+      await tester.pumpWidget(testApp());
+      goTo(tester, AppRoute.discover);
       // flutter_animate keeps Welcome's entrance delays running after the
       // screen closes. Let them run out, or the test ends with timers left.
       await tester.pump(const Duration(seconds: 3));

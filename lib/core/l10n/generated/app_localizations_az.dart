@@ -83,9 +83,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get welcomeTagKitchen => 'Azərbaycan mətbəxi';
 
   @override
-  String get welcomeTagDish => 'Şah plov';
-
-  @override
   String get welcomeStartCooking => 'Bişirməyə başla';
 
   @override

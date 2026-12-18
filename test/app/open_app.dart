@@ -5,6 +5,10 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+
+import 'seeded_recipe_repository.dart';
 
 /// Turns animations off for one test, as the phone's setting does.
 ///
@@ -16,6 +20,32 @@ void turnOffAnimations(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 }
 
+/// The whole app with the real seed recipes, optionally in [language].
+///
+/// [recipes] replaces the seed recipes, such as with a repository that
+/// fails. Riverpod doesn't retry failed providers here, so no timers are
+/// left.
+Widget testApp({String? language, RecipeRepository? recipes}) {
+  return ProviderScope(
+    retry: (retryCount, error) => null,
+    overrides: [
+      recipeRepositoryProvider.overrideWithValue(
+        recipes ?? seededRecipeRepository(),
+      ),
+      if (language != null)
+        appLocaleProvider.overrideWithValue(Locale(language)),
+    ],
+    child: const App(),
+  );
+}
+
+/// Goes to [route] in the app that is open.
+void goTo(WidgetTester tester, AppRoute route) {
+  ProviderScope.containerOf(tester.element(find.byType(App)))
+      .read(appRouterProvider)
+      .go(route.path);
+}
+
 /// Opens the whole app with animations off, on [route].
 ///
 /// [language] sets the app language. Null keeps the app's own start
@@ -24,23 +54,11 @@ Future<void> openApp(
   WidgetTester tester, {
   String? language,
   AppRoute route = AppRoute.welcome,
+  RecipeRepository? recipes,
 }) async {
   turnOffAnimations(tester);
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        if (language != null)
-          appLocaleProvider.overrideWithValue(Locale(language)),
-      ],
-      child: const App(),
-    ),
-  );
+  await tester.pumpWidget(testApp(language: language, recipes: recipes));
 
-  if (route != AppRoute.welcome) {
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(App)),
-    );
-    container.read(appRouterProvider).go(route.path);
-  }
+  if (route != AppRoute.welcome) goTo(tester, route);
   await tester.pumpAndSettle();
 }

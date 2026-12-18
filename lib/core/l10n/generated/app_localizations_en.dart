@@ -83,9 +83,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTagKitchen => 'Azerbaijani kitchen';
 
   @override
-  String get welcomeTagDish => 'Shah plov';
-
-  @override
   String get welcomeStartCooking => 'Start cooking';
 
   @override

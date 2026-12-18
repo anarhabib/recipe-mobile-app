@@ -50,7 +50,6 @@ abstract final class AppDurations {
   /// 2
   static const plateDrop = Duration(milliseconds: 1100);
   static const plateDropDelay = Duration(milliseconds: 1200);
-  static const plateSpinLoop = Duration(seconds: 48);
 
   /// 3
   static const headlineReveal = Duration(milliseconds: 800);

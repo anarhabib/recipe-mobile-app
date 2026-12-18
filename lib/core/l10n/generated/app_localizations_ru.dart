@@ -83,9 +83,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get welcomeTagKitchen => 'Азербайджанская кухня';
 
   @override
-  String get welcomeTagDish => 'Шах-плов';
-
-  @override
   String get welcomeStartCooking => 'Начать готовить';
 
   @override

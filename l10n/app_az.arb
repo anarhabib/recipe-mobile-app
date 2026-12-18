@@ -72,7 +72,7 @@
   },
   "welcomeTagProtein": "{grams} q zülal",
   "@welcomeTagProtein": {
-    "description": "Floating tag next to the Welcome plate.",
+    "description": "Floating tag next to the Welcome photo: protein per serving of the dish, calculated from the seed.",
     "placeholders": {
       "grams": {
         "type": "int",
@@ -82,7 +82,7 @@
   },
   "welcomeTagKcal": "{kcal} kkal",
   "@welcomeTagKcal": {
-    "description": "Floating tag next to the Welcome plate: calories.",
+    "description": "Floating tag next to the Welcome photo: calories per serving of the dish, calculated from the seed.",
     "placeholders": {
       "kcal": {
         "type": "int",
@@ -93,10 +93,6 @@
   "welcomeTagKitchen": "Azərbaycan mətbəxi",
   "@welcomeTagKitchen": {
     "description": "Small line above the dish name on a Welcome tag."
-  },
-  "welcomeTagDish": "Şah plov",
-  "@welcomeTagDish": {
-    "description": "Dish name on a Welcome tag."
   },
   "welcomeStartCooking": "Bişirməyə başla",
   "@welcomeStartCooking": {

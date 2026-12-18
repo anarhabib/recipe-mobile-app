@@ -1,18 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/onboarding/presentation/providers/welcome_recipe.dart';
 import 'package:mise/features/onboarding/presentation/widgets/floating_tag.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_plate.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_tag.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 
-/// The Welcome picture: the spinning plate with three floating tags.
+/// The Welcome picture: the dish photo with three floating tags, which show
+/// the dish's real protein and calories per serving.
 ///
 /// It is laid out at the design's size and shrinks to fit smaller phones.
-class WelcomeHero extends StatelessWidget {
+/// Until the dish has loaded, or if it fails to, the tags are empty. They
+/// are built from the first frame anyway: their entrance animations start
+/// timers, which must not begin late.
+class WelcomeHero extends ConsumerWidget {
   const new({super.key});
 
   // The tags rise one after another.
@@ -21,7 +30,8 @@ class WelcomeHero extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recipe = ref.watch(welcomeRecipeProvider).value;
     const phases = WelcomeLayout.tagBobPhases;
 
     return FittedBox(
@@ -29,13 +39,13 @@ class WelcomeHero extends StatelessWidget {
       child: SizedBox.fromSize(
         size: WelcomeLayout.heroSize,
         child: Stack(
-          // The plate's shadow and the bobbing tags reach past the box.
+          // The photo's shadow and the bobbing tags reach past the box.
           clipBehavior: .none,
           children: [
-            const Positioned(
+            Positioned(
               left: WelcomeLayout.plateLeft,
               top: 0,
-              child: WelcomePlate(),
+              child: WelcomePlate(recipe: recipe),
             ),
             Positioned(
               left: WelcomeLayout.proteinTagLeft,
@@ -43,7 +53,9 @@ class WelcomeHero extends StatelessWidget {
               child: FloatingTag(
                 delay: _tagDelay(0),
                 phase: phases[0],
-                child: const _ProteinTag(),
+                child: recipe == null
+                    ? const SizedBox.shrink()
+                    : _ProteinTag(recipe: recipe),
               ),
             ),
             Positioned(
@@ -52,7 +64,9 @@ class WelcomeHero extends StatelessWidget {
               child: FloatingTag(
                 delay: _tagDelay(1),
                 phase: phases[1],
-                child: const _KcalTag(),
+                child: recipe == null
+                    ? const SizedBox.shrink()
+                    : _KcalTag(recipe: recipe),
               ),
             ),
             Positioned(
@@ -61,7 +75,9 @@ class WelcomeHero extends StatelessWidget {
               child: FloatingTag(
                 delay: _tagDelay(2),
                 phase: phases[2],
-                child: const _DishTag(),
+                child: recipe == null
+                    ? const SizedBox.shrink()
+                    : _DishTag(recipe: recipe),
               ),
             ),
           ],
@@ -71,16 +87,15 @@ class WelcomeHero extends StatelessWidget {
   }
 }
 
-// The numbers are the example plate's, as in the design.
-const _exampleProteinGrams = 32;
-const _exampleKcal = 540;
-
 class _ProteinTag extends StatelessWidget {
-  const new();
+  const new({required this.recipe});
+
+  final Recipe recipe;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final grams = NutritionCalculator.perServing(recipe).protein.round();
     const dotSize = WelcomeLayout.tagDotSize;
 
     return WelcomeTag(
@@ -96,7 +111,7 @@ class _ProteinTag extends StatelessWidget {
             child: const SizedBox.square(dimension: dotSize),
           ),
           Text(
-            texts.welcomeTagProtein(_exampleProteinGrams),
+            texts.welcomeTagProtein(grams),
             style: AppTypography.captionStrong,
           ),
         ],
@@ -106,28 +121,34 @@ class _ProteinTag extends StatelessWidget {
 }
 
 class _KcalTag extends StatelessWidget {
-  const new();
+  const new({required this.recipe});
+
+  final Recipe recipe;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final kcal = NutritionCalculator.perServing(recipe).calories.round();
 
     return WelcomeTag(
       isDark: true,
       child: Text(
-        texts.welcomeTagKcal(_exampleKcal),
+        texts.welcomeTagKcal(kcal),
         style: AppTypography.captionStrong,
       ),
     );
   }
 }
 
-class _DishTag extends StatelessWidget {
-  const new();
+class _DishTag extends ConsumerWidget {
+  const new({required this.recipe});
+
+  final Recipe recipe;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
+    final language = ref.watch(appLocaleProvider).languageCode;
 
     return WelcomeTag(
       isCard: true,
@@ -140,7 +161,7 @@ class _DishTag extends StatelessWidget {
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
-          Text(texts.welcomeTagDish, style: AppTypography.titleSmall),
+          Text(recipe.title.resolve(language), style: AppTypography.titleSmall),
         ],
       ),
     );
