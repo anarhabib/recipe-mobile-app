@@ -1,0 +1,81 @@
+import 'package:mise/core/errors/failure.dart';
+import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'recipe_detail_controller.g.dart';
+
+/// Loads one recipe for Recipe detail and keeps what the user changes on
+/// it: servings, ingredients at home, and the basket button.
+///
+/// One controller per recipe id. It is dropped when the screen closes, so
+/// the next visit starts fresh until Phase 3 saves these.
+@riverpod
+class RecipeDetailController extends _$RecipeDetailController {
+  @override
+  Future<RecipeDetailState> build(String recipeId) async {
+    final repository = ref.watch(recipeRepositoryProvider);
+    final recipe = _valueOf(await repository.recipeById(recipeId));
+    final kitchens = _valueOf(await repository.kitchens());
+
+    final kitchen = kitchens
+        .where((kitchen) => kitchen.id == recipe.kitchenId)
+        .firstOrNull;
+    if (kitchen == null) {
+      throw DataFailure(StateError('No kitchen ${recipe.kitchenId}'));
+    }
+
+    return RecipeDetailState(
+      recipe: recipe,
+      kitchen: kitchen,
+      servings: recipe.servings,
+    );
+  }
+
+  void addServing() {
+    final current = state.value;
+    if (current == null || !current.canAddServing) return;
+
+    state = AsyncData(
+      current.copyWith(servings: current.servings + 1, servingsRose: true),
+    );
+  }
+
+  void removeServing() {
+    final current = state.value;
+    if (current == null || !current.canRemoveServing) return;
+
+    state = AsyncData(
+      current.copyWith(servings: current.servings - 1, servingsRose: false),
+    );
+  }
+
+  /// Ticks the ingredient with [ingredientId] as at home, or unticks it.
+  void toggleHave(String ingredientId) {
+    final current = state.value;
+    if (current == null) return;
+
+    final haveIds = {...current.haveIds};
+    if (!haveIds.remove(ingredientId)) haveIds.add(ingredientId);
+
+    state = AsyncData(current.copyWith(haveIds: haveIds));
+  }
+
+  /// Marks the missing ingredients as sent to the basket. The basket itself
+  /// is filled in Phase 3.
+  void addMissingToBasket() {
+    final current = state.value;
+    if (current == null || current.missingCount == 0) return;
+
+    state = AsyncData(current.copyWith(inBasket: true));
+  }
+
+  // A failure becomes Riverpod's error state, which the screen shows.
+  static T _valueOf<T>(Result<T> result) {
+    return switch (result) {
+      Ok(:final value) => value,
+      Err(:final failure) => throw failure,
+    };
+  }
+}

@@ -98,10 +98,25 @@ abstract final class AppDurations {
 
   // Recipe detail.
 
-  /// 11
+  /// 11. The photo's flight is the route change, so [heroEnter] is also
+  /// how long opening Recipe detail takes.
   static const heroEnter = Duration(milliseconds: 1100);
   static const sheetRise = Duration(milliseconds: 800);
   static const sheetRiseDelay = Duration(milliseconds: 200);
+
+  /// Going back from Recipe detail. Not in the catalog: leaving should feel
+  /// quicker than arriving.
+  static const heroReturn = Duration(milliseconds: 450);
+
+  /// The nutrition card and each ingredient row rise in after the sheet.
+  /// From `Recipe.dc.html`, not in the catalog.
+  static const recipeRise = Duration(milliseconds: 500);
+  static const nutritionCardDelay = Duration(milliseconds: 600);
+  static const ingredientDelay = Duration(milliseconds: 700);
+  static const ingredientStagger = Duration(milliseconds: 60);
+
+  /// An ingredient row's fill changes when it is ticked. From the HTML.
+  static const rowFill = Duration(milliseconds: 250);
 
   /// 12
   static const steamLoop = Duration(seconds: 3);

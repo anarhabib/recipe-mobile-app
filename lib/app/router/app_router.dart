@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
@@ -25,6 +26,12 @@ GoRouter appRouter(Ref ref) {
         path: AppRoute.welcome.path,
         name: AppRoute.welcome.name,
         builder: (context, state) => const WelcomeScreen(),
+      ),
+      // Above the shell, so it covers the tab bar.
+      GoRoute(
+        path: AppRoute.recipe.path,
+        name: AppRoute.recipe.name,
+        pageBuilder: recipePage,
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

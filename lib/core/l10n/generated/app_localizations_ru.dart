@@ -152,4 +152,152 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get retry => 'Повторить';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String recipeMeta(String kitchen, int minutes, String difficulty) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$kitchen · $minutesString мин · $difficulty';
+  }
+
+  @override
+  String get difficultyEasy => 'Легко';
+
+  @override
+  String get difficultyMedium => 'Средне';
+
+  @override
+  String get difficultyHard => 'Сложно';
+
+  @override
+  String recipeServingsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'порции',
+      many: 'порций',
+      few: 'порции',
+      one: 'порция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeServingsLess => 'Меньше порций';
+
+  @override
+  String get recipeServingsMore => 'Больше порций';
+
+  @override
+  String get kcalUnit => 'ккал';
+
+  @override
+  String get macroFat => 'Жиры';
+
+  @override
+  String get recipeIngredients => 'Ингредиенты';
+
+  @override
+  String get recipeIngredientsHint => 'Отметьте, что есть дома';
+
+  @override
+  String amountGrams(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString г';
+  }
+
+  @override
+  String amountPieces(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString шт.';
+  }
+
+  @override
+  String amountSheets(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString листа',
+      many: '$amountString листов',
+      few: '$amountString листа',
+      one: '$amountString лист',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountTablespoons(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString ст. л.';
+  }
+
+  @override
+  String amountCloves(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      amount,
+      locale: localeName,
+      other: '$amountString зубчика',
+      many: '$amountString зубчиков',
+      few: '$amountString зубчика',
+      one: '$amountString зубчик',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeHowToMake => 'Как готовить';
+
+  @override
+  String recipeAddMissing(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'В корзину $countString продукта',
+      many: 'В корзину $countString продуктов',
+      few: 'В корзину $countString продукта',
+      one: 'В корзину $countString продукт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeAllAtHome => 'Всё есть дома';
+
+  @override
+  String get recipeInBasket => 'В корзине · Открыть';
+
+  @override
+  String get recipeLoading => 'Рецепт загружается';
+
+  @override
+  String get recipeLoadError => 'Не удалось загрузить рецепт.';
+
+  @override
+  String get recipeNotFound => 'Такой рецепт не найден.';
 }

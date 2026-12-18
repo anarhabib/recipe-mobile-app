@@ -52,7 +52,7 @@ final class AppLocaleProvider extends $NotifierProvider<AppLocale, Locale> {
   }
 }
 
-String _$appLocaleHash() => r'66b78a96ff272e5b7113c5360c504220d13794c2';
+String _$appLocaleHash() => r'5b3c2c6c19de63f4d583b4caa4f72f06cf8d8302';
 
 /// The language the app shows. It always starts as Azerbaijani, whatever
 /// language the phone uses.

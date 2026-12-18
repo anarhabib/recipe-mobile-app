@@ -15,6 +15,7 @@ class Pressable extends StatefulWidget {
     this.pressedScale = 0.96,
     this.duration = AppDurations.press,
     this.semanticLabel,
+    this.toggled,
     super.key,
   });
 
@@ -29,6 +30,10 @@ class Pressable extends StatefulWidget {
   /// [AppDurations.lensPress].
   final Duration duration;
   final String? semanticLabel;
+
+  /// For a button that is on or off, such as a ticked ingredient. Screen
+  /// readers say which. Null for a normal button.
+  final bool? toggled;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -47,6 +52,7 @@ class _PressableState extends State<Pressable> {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
+      toggled: widget.toggled,
       label: widget.semanticLabel,
       child: GestureDetector(
         onTap: widget.onTap,

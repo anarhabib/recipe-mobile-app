@@ -152,4 +152,125 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get retry => 'Yenidən cəhd et';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String recipeMeta(String kitchen, int minutes, String difficulty) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$kitchen · $minutesString dəq · $difficulty';
+  }
+
+  @override
+  String get difficultyEasy => 'Asan';
+
+  @override
+  String get difficultyMedium => 'Orta';
+
+  @override
+  String get difficultyHard => 'Çətin';
+
+  @override
+  String recipeServingsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'porsiya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeServingsLess => 'Porsiyanı azalt';
+
+  @override
+  String get recipeServingsMore => 'Porsiyanı artır';
+
+  @override
+  String get kcalUnit => 'kkal';
+
+  @override
+  String get macroFat => 'Yağ';
+
+  @override
+  String get recipeIngredients => 'İnqrediyentlər';
+
+  @override
+  String get recipeIngredientsHint => 'Evdə olanlara toxun';
+
+  @override
+  String amountGrams(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString q';
+  }
+
+  @override
+  String amountPieces(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString ədəd';
+  }
+
+  @override
+  String amountSheets(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString vərəq';
+  }
+
+  @override
+  String amountTablespoons(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString xörək qaşığı';
+  }
+
+  @override
+  String amountCloves(num amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString diş';
+  }
+
+  @override
+  String get recipeHowToMake => 'Necə bişirilir';
+
+  @override
+  String recipeAddMissing(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString məhsulu səbətə at';
+  }
+
+  @override
+  String get recipeAllAtHome => 'Hamısı evdə var';
+
+  @override
+  String get recipeInBasket => 'Səbətdədir · Bax';
+
+  @override
+  String get recipeLoading => 'Resept yüklənir';
+
+  @override
+  String get recipeLoadError => 'Resepti yükləmək alınmadı.';
+
+  @override
+  String get recipeNotFound => 'Bu resept tapılmadı.';
 }

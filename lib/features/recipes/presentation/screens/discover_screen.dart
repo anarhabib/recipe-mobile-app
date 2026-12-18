@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_body.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
@@ -39,8 +44,7 @@ class DiscoverScreen extends ConsumerWidget {
                 languageCode: languageCode,
                 onKitchenSelected: (kitchen) =>
                     controller.selectKitchen(kitchen.id),
-                // Recipe detail comes in task 2.11.
-                onCook: () {},
+                onCook: () => unawaited(_openRecipe(context, state.tonight)),
               ),
               loading: () => const DiscoverLoading(),
               error: (_, _) => DiscoverError(
@@ -52,6 +56,24 @@ class DiscoverScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Opens Recipe detail for [recipe].
+///
+/// The photo is decoded first, so the header is ready when the card's photo
+/// flies into it and the stand-in color never flashes.
+Future<void> _openRecipe(BuildContext context, Recipe? recipe) async {
+  if (recipe == null) return;
+
+  final image = recipe.image;
+  if (image != null) await precacheImage(AssetImage(image), context);
+  if (!context.mounted) return;
+
+  await context.pushNamed(
+    AppRoute.recipe.name,
+    pathParameters: {'id': recipe.id},
+    extra: recipe,
+  );
 }
 
 /// The screen's side padding.

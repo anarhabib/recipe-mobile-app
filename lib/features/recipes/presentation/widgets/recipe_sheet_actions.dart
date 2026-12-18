@@ -1,0 +1,18 @@
+import 'package:flutter/widgets.dart';
+
+/// What the buttons in the sheet do, handed down from the screen.
+class RecipeSheetActions {
+  const new({
+    required this.addServing,
+    required this.removeServing,
+    required this.toggleHave,
+    required this.addMissing,
+    required this.openBasket,
+  });
+
+  final VoidCallback addServing;
+  final VoidCallback removeServing;
+  final ValueChanged<String> toggleHave;
+  final ValueChanged<BuildContext> addMissing;
+  final VoidCallback openBasket;
+}
