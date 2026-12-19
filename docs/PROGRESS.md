@@ -131,7 +131,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-19 | The app is renamed from Mise to **Nush**, with the "nush." logo and an olive `n.` app icon (DESIGN.md §1f). The Dart package (`mise`), the app id (`com.mise.mise`) and the Hive box (`mise`) keep the old name | Anar picked the name and logo. Short, Azerbaijani, easy for foreigners. Renaming the package touches every import, a new app id is a new app on the phone, and a new box loses saved data |
+| 2026-12-19 | The app is renamed from Mise to **Nush**, with the "nush." logo and an olive `n.` app icon (DESIGN.md §1f). The Dart package (`mise`), the app id (`com.mise.mise`) and the Hive box (`mise`) keep the old name | Anar picked the name and logo. Short, Azerbaijani, easy for foreigners. Renaming the package touches every import, a new app id is a new app on the phone, and a new box loses saved data. They change before the store release (ROADMAP Phase 6, "Finish the Nush rename") |
 | 2026-12-19 | Search is a route inside each tab, not a panel over the tabs | Android's Back closes it, a link to the tab under it (such as "Bax" to the Diary) closes it too. `TabStack` turns off the Heroes of hidden tabs, because Discover's deck can hold the same dish as the results |
 | 2026-12-19 | Closing search forgets the words and filters. A tab button always opens the tab's first screen | Search is a quick look, and old filters would hide recipes without a reason the user can see |
 | 2026-12-19 | Search looks at the start of words in dish, ingredient and kitchen names in all three languages; every typed word must match. Water is skipped | Same rule as the pantry. Water is in most dishes, and `su` is how sumac starts |
