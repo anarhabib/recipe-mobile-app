@@ -41,11 +41,11 @@ void main() {
       ]);
     });
 
-    test('all 10 recipes load, Shah plov first', () async {
+    test('all 50 recipes load, a fit bowl first', () async {
       final recipes = valueOf(await repository.recipes());
 
-      expect(recipes, hasLength(10));
-      expect(recipes.first.id, 'shah-plov');
+      expect(recipes, hasLength(50));
+      expect(recipes.first.id, 'chicken-burrito-bowl');
       expect(recipes.last.id, 'menemen');
     });
 

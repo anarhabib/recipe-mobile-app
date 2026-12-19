@@ -42,10 +42,18 @@ abstract class DiscoverState with _$DiscoverState {
   /// The recipe whose photo stands for [choice] in the category row, or
   /// null when it has none. Mətbəxlər shows [collage] instead, and the pantry
   /// an icon.
+  ///
+  /// A bowl can also be fit, so a category skips the covers of the ones
+  /// before it and no photo is shown twice.
   Recipe? coverOf(MealCategory choice) {
     if (choice == .kitchens || choice == .pantry) return null;
 
-    return CategoryFilter.recipesFor(recipes, choice).firstOrNull;
+    final earlier = MealCategory.values.takeWhile((it) => it != choice);
+    final taken = {for (final category in earlier) ?coverOf(category)?.id};
+    final matching = CategoryFilter.recipesFor(recipes, choice);
+
+    return matching.where((it) => !taken.contains(it.id)).firstOrNull ??
+        matching.firstOrNull;
   }
 
   /// Four dishes for the Mətbəxlər chip: the first recipe of each of the

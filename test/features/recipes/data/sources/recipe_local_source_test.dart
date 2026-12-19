@@ -12,8 +12,8 @@ void main() {
 
     expect(seed.version, 1);
     expect(seed.kitchens, hasLength(5));
-    expect(seed.ingredients, hasLength(53));
-    expect(seed.recipes, hasLength(10));
+    expect(seed.ingredients, hasLength(96));
+    expect(seed.recipes, hasLength(50));
   });
 
   test('a file that is not JSON throws a FormatException', () {

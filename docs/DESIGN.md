@@ -291,7 +291,7 @@ The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted gla
 
 ## 7. Story cards for Instagram (2026-12-18)
 
-Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Nush. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links in Phase 6.
+Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Nush. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links, all in Phase 6.
 
 - **Size:** a card is drawn at 360 × 640 and saved at 1080 × 1920 (×3). Keep text and logos out of the top 80 px and the bottom 110 px, where Instagram draws its own buttons and the reply field.
 - **Brand mark:** the `nush` wordmark (Onest 800, ink or white) with a 6 px saffron dot after it, on every card, as in the logo (§1f). From Phase 8, a card made from a user's recipe also shows the author's `@name` (13 px, 600) before the wordmark, so the author is credited and Nush is seen.

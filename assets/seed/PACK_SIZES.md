@@ -1,8 +1,8 @@
 # Pack sizes
 
 How every ingredient is sold in Baku: the `sold` field in `recipes.json`,
-which the basket uses to say what to buy (task 3.5b). Checked on 2026-12-19 in
-the online catalogues of three Baku supermarkets: Bazarstore (bazarstore.az),
+which the basket uses to say what to buy (task 3.5b). Checked on 2026-12-19 and
+2026-12-20 in the online catalogues of three Baku supermarkets: Bazarstore (bazarstore.az),
 Araz (arazmarket.az) and Neptun (neptun.az). The last column is the product's
 name in its web address.
 
@@ -54,6 +54,26 @@ and says so. Real products from a market (Phase 7) will replace them.
 | Quru nanə (`dried-mint`) | pack: 50 g | Bazarstore `la-cusina-quru-nane-50-q`, Araz `nid-quru-nane-50qr-1769` |
 | Pul bibər (`pul-biber`) | pack: 15, 50 g | Bazarstore `nemetova-pul-biber-15-q`, `la-cusina-pul-biber-50-q`; Araz `aci-pul-biber-15qr-soyigit-11502`, `ilgim-pul-biber-50qr-1003` |
 | Limon (`lemon`) | by piece | Neptun `mvt-limon-turk-eded-079176` |
+| Toyuq budu (sümüksüz) (`chicken-thigh`) | by weight | Neptun `alfoor-toyuq-bud-butulka-kg-077675`, `fedek-toyuq-bud-butulka-kg-077633` |
+| Toyuq filesi (`chicken-breast`) | by weight | Neptun `elat-toyuq-file-kg-124257`, `fedek-toyuq-file-kg-077632` |
+| Toyuq əti (dərili) (`chicken-with-skin`) | by weight | Neptun `alfoor-toyuq-paket-kg-077639`, `fedek-toyuq-paket-kg-077631` |
+| Toyuq qiyməsi (`minced-chicken`) | by weight | Neptun `fedek-toyuq-fars-kg-089649` |
+| Yağsız quzu budu (`lean-lamb`) | by weight | Neptun `et-quzu-eti-kg-078738` |
+| Yağsız mal əti (`lean-beef`) | by weight | Neptun `et-dana-sumuklu-et-kg-078760` |
+| Yağsız mal qiyməsi (`minced-beef`) | by weight | Neptun `et-dana-fars-kg-078904` |
+| Bulqur (`bulgur`) | pack: 800 g | Araz `ankara-bulgur-800qr-10322`, `tac-bulqur-800-qr-10308` |
+| Badımcan (`eggplant`) | by weight | Neptun `mvt-badimcan-kg-078895` |
+| Qırmızı bolqar bibəri (`red-pepper`) | by weight | Neptun `mvt-biber-bolqar-sirin-kg-078885`, `mvt-biber-rengli-kg-078898`; Araz `biber-rengli-kq-8597` |
+| Kələm (`cabbage`) | by weight | Araz `kelem-dolmaliq-1-kq-8570` |
+| Balqabaqcıq (`zucchini`) | by weight | Neptun `mvt-kabacki-kg-078891`; Araz `kabak-kq-11279` |
+| Brokkoli (`broccoli`) | by weight | Neptun `mvt-brokli-kg-079235` |
+| Kərəviz (`celery`) | by weight | Neptun `mvt-kereviz-selderey-kg-098554` |
+| Cəfəri (`parsley`) | by the bunch | Araz `goyerti-m-11706` (category "Göyərti dəstəsi") |
+| Xama (`sour-cream`) | pack: 175, 180, 185, 200, 300, 325, 330, 350, 375, 400 g | Araz `milla-xama-20-175qr-1215`, `milla-xama-25-175qr-1316`, `azersud-xama-15-180qr-6217`, `doktor-milk-xama-15-180qr-1267`, `ehrmann-smetanovna-xama-15-185qr-966`, `ehrmann-smetanovna-xama-20-185qr-1115`, `burenkin-luq-xama-15-200-qr-1425`, `burenkin-luq-xama-20-200qr-1391`, `milla-xama-20-300qr-1241`, `milla-xama-25-300qr-1165`, `azersud-xama-15-325qr-1333`, `azersud-xama-20-325qr-1341`, `atena-xama-20-330qr-1521`, `atena-xama-25-330qr-1565`, `drmilk-xama-kaunasskaya-20-350qr-1105`, `smiltene-xama-20-350qr-11618`, `ehrmann-smetanovna-xama-15-375qr-1007`, `ehrmann-smetanovna-xama-20-375qr-1043`, `burenkin-luq-xama-15-400-qr-9865`, `burenkin-luq-xama-20-400qr-11055` |
+| Mozzarella (`mozzarella`) | pack: 200 g | Araz `azersud-rendel-mozzarella-pendir-200qr-2877`, `kaanlar-mozzarella-pendir-rende-200qr-5973` |
+| Feta pendiri (`feta`) | pack: 200, 500 g | Araz `akadia-feta-pendir-200-qr-11274`, `savuskin-sveza-feta-pendiri-200-qr-6128`, `akadia-feta-pendir-500qr-11269`, `nordex-tetra-feta-pendir-500-qr-11275` |
+| Şəkər (`sugar`) | pack: 800, 1500 g | Araz `richmond-seker-tozu-800qr-1014`, `qidam-seker-tozu-800qr-11512`, `azer-seker-seker-tozu-1500qr-2882`, `qidam-seker-tozu-paket-1500qr-1793`, `secme-seker-tozu-paket-1500qr-1744` |
+| Günəbaxan yağı (`sunflower-oil`) | bottle: 1000, 2000, 5000 ml | Araz `final-gunebaxan-yagi-1l-979`, `kirlangic-gunebaxan-yagi-1l-1040`, `komili-gunebaxan-yagi-1l-1814`, `mocuze-gunebaxan-yagi-1l-963`, `final-gunebaxan-yagi-2-lt-10964`, `mocuze-gunebaxan-yagi-2-l-1396`, `komili-2lt-gunebaxan-yagi-2186`, `final-5-lt-gunebaxan-yagi-1513`, `avedov-rafine-gunebaxan-yagi-5l-3-3096` |
 
 ## Not found yet
 
@@ -73,17 +93,42 @@ market, add its size to the seed and a row above.
 - Bişmiş qara lobya (`black-beans`)
 - Pekorino (`pecorino`)
 - Küncüt yağı (`sesame-oil`)
+- Təzə tunes (`tuna`)
+- Konserv tunes (öz suyunda) (`canned-tuna`)
+- Dəniz xanısı (file) (`sea-bass`)
+- Təmizlənmiş krevet (`shrimp`)
+- Bişmiş noxud (`chickpeas`)
+- Bişmiş ağ lobya (`white-beans`)
+- Bişmiş qırmızı lobya (`kidney-beans`)
+- Bərk tofu (`tofu`)
+- Qarğıdalı tortilyası (`corn-tortilla`)
+- Xiyar (`cucumber`)
+- Qırmızı kələm (`red-cabbage`)
+- Yaşıl lobya (`green-beans`)
+- Turp (`radish`)
+- Şampinyon (`mushrooms`)
+- Rukola (`arugula`)
+- Kahı (romen) (`romaine`)
+- Xalapenyo bibəri (`jalapeno`)
+- Zəncəfil (`ginger`)
+- Qoz ləpəsi (`walnuts`)
+- Qara gavalı qurusu (`prunes`)
+- Nar dənəsi (`pomegranate-seeds`)
+- Süzmə qatıq (`strained-yogurt`)
+- Üzüm sirkəsi (`vinegar`)
 
 Two more things to look at in a market:
 
 - **Herbs:** the catalogues sell them by the bunch, but don't say how much a
   bunch weighs. So the basket says "by the bunch" and the grams needed, not how
   many bunches.
-- **Canned black beans:** only dry black beans and other canned beans were
-  found, and our recipe counts cooked ones.
+- **Cooked beans and chickpeas:** our recipes count cooked ones. The catalogues
+  sell dry ones (800 g packs of chickpeas) and a few other cans, so a size
+  would mislead: 100 g of dry chickpeas gives about 240 g of cooked ones.
 
 ## Millilitres
 
 Bottles are in ml and our amounts are in grams. `grams_per_unit` is the weight
 of 1 ml, from the USDA weight of a tablespoon (14.8 ml): 13.5 g of olive oil
-gives 0.91, and 16 g of soy sauce gives 1.08.
+gives 0.91, 13.6 g of sunflower oil gives 0.92, and 16 g of soy sauce gives
+1.08.

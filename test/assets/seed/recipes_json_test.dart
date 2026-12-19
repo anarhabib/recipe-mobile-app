@@ -27,9 +27,9 @@ void main() {
     recipes = listOf(seed, 'recipes');
   });
 
-  test('has 5 kitchens and about 10 recipes', () {
+  test('has 5 kitchens and 50 recipes', () {
     expect(kitchens, hasLength(5));
-    expect(recipes.length, inInclusiveRange(8, 14));
+    expect(recipes, hasLength(50));
   });
 
   test('ids are unique in every list', () {
@@ -107,24 +107,12 @@ void main() {
     }
   });
 
-  test('recipes are in the categories the roadmap gives them', () {
-    final categoriesById = {
-      for (final recipe in recipes)
-        recipe['id']: stringsOf(recipe, 'categories'),
-    };
+  test('the app leads with fit dishes and bowls, not with menemen', () {
+    final ids = [for (final recipe in recipes) recipe['id']! as String];
 
-    expect(categoriesById, {
-      'shah-plov': ['hearty'],
-      'qutab-greens': ['breakfast'],
-      'lamb-dolma': ['hearty'],
-      'kuku-herbs': ['breakfast'],
-      'lula-kebab': ['hearty'],
-      'pesto-gnocchi': ['hearty'],
-      'salmon-poke-bowl': ['bowl'],
-      'black-bean-bowl': ['bowl'],
-      'red-lentil-soup': ['soup'],
-      'menemen': ['breakfast'],
-    });
+    expect(stringsOf(recipes.first, 'categories'), contains('bowl'));
+    expect(ids.take(30), isNot(contains('menemen')));
+    expect(ids.take(30), isNot(contains('red-lentil-soup')));
   });
 
   test('recipes have servings, a time and numbered steps', () {

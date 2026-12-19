@@ -15,6 +15,13 @@ const _header = '''
 
 const _license = '[CC0](https://creativecommons.org/publicdomain/zero/1.0/)';
 
+/// Where the photos come from. All of them state the license on the page.
+const _photoSites = {
+  'commons.wikimedia.org',
+  'www.flickr.com',
+  'wordpress.org',
+};
+
 void main() {
   group('PhotoCreditsParser', () {
     test('reads a row, with brackets inside the link and the author', () {
@@ -61,8 +68,7 @@ void main() {
       );
       for (final credit in credits) {
         expect(credit.originalLink.scheme, 'https');
-        expect(credit.originalLink.host, 'commons.wikimedia.org');
-        expect(credit.originalLink.path.toLowerCase(), endsWith('.jpg'));
+        expect(_photoSites, contains(credit.originalLink.host));
         expect(credit.licenseLink.scheme, 'https');
         expect(credit.licenseLink.host, 'creativecommons.org');
       }
