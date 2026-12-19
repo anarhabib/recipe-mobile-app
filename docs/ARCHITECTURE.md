@@ -173,7 +173,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 ## 8. Data and backend
 
 - The domain entities match the roadmap's data model (`docs/ROADMAP.md` §Data model).
-- Phases 2–3 use `assets/seed/recipes.json`, loaded by `FakeRecipeRepository`, with about 10 recipes across 5 kitchens. Plov must have the 6 cooking steps from the design.
+- Phases 2–3 use `assets/seed/recipes.json`, loaded by `FakeRecipeRepository`, with 50 recipes across 5 kitchens. Plov must have the 6 cooking steps from the design.
 - Phase 4 uses Supabase with Row Level Security on every user table. Keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored and never committed.
 - Phase 7 market ordering calls go through a Supabase Edge Function, so market API keys never ship in the app.
 

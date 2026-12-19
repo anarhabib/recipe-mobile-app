@@ -7,8 +7,10 @@ import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 
 import '../../domain/recipe_builders.dart';
 
@@ -119,6 +121,27 @@ void main() {
       // The Mexican kitchen has no recipe, so it is skipped.
       expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
       expect(state.kitchenOf(state.shown.first)?.id, 'jp');
+    });
+
+    test('a fit bowl is the cover of bowls only', () {
+      // One serving of 200 g: 200 kcal and 20 g of protein.
+      final fit = [RecipeIngredient(ingredient: testIngredient(), amount: 200)];
+      final bowl = testRecipe(
+        id: 'first',
+        categories: {.bowl},
+        ingredients: fit,
+      );
+      final kebab = testRecipe(id: 'second', ingredients: fit);
+      final state = DiscoverState(
+        kitchens: [testKitchen('az')],
+        recipes: [bowl, kebab],
+        selectedKitchenId: 'az',
+      );
+
+      expect(state.coverOf(MealCategory.bowl)?.id, 'first');
+      expect(state.coverOf(MealCategory.fit)?.id, 'second');
+      // No other hearty dish is left, so this one is shown again.
+      expect(state.coverOf(MealCategory.hearty)?.id, 'second');
     });
 
     test('a failed load becomes an error state with the failure', () async {

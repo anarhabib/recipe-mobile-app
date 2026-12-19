@@ -1,6 +1,6 @@
 # seed
 
-`recipes.json`: 5 kitchens, 10 recipes and 53 ingredients in three languages.
+`recipes.json`: 5 kitchens, 50 recipes and 96 ingredients in three languages.
 `FakeRecipeRepository` (task 2.8) reads it, and the app uses it until Supabase
 replaces it in Phase 4. `test/assets/seed/` checks it.
 
@@ -51,3 +51,8 @@ the same snake_case names, so one set of DTOs can read both.
   `assets/images/recipes/<id>.jpg`. Every photo needs a row in
   `assets/images/recipes/CREDITS.md`, and a test checks both. The DTOs treat
   a missing `image` as `null`.
+- Every recipe follows a source listed in `SOURCES.md`, with what we changed.
+  New ingredients have their USDA id there too.
+- The order of `recipes` matters: the app shows them in this order, and the
+  first dish of a category is its cover in Discover. So fit dishes and bowls
+  come first, and menemen and lentil soup last.
