@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Story-də paylaş pərdəsi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4E6A0F}a:hover{color:#18200C}
+button{font-family:inherit}
+@keyframes sheet{from{transform:translateY(120px);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#18200C;font-family:Inter,sans-serif;color:#18200C">
+  <img src="/_blob/acc4a4ef3341d4cb78d6ffe9ecbcd046" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.55);transform:scale(1.06)">
+  <div style="position:absolute;top:96px;left:24px;right:24px;color:#FFFFFF">
+    <div style="font-size:13px;color:rgba(255,255,255,.8)">Bitdi · 6 addım</div>
+    <div style="font-family:Onest,sans-serif;font-weight:800;font-size:34px;letter-spacing:-1px;line-height:1.05">Nuş olsun!</div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:560px;border-radius:36px 36px 0 0;background:radial-gradient(120% 60% at 100% 0%,#F3BE5E 0%,rgba(243,190,94,0) 72%),radial-gradient(90% 50% at 0% 45%,#BFD06A 0%,rgba(191,208,106,0) 74%),radial-gradient(110% 55% at 100% 100%,#F09A7C 0%,rgba(240,154,124,0) 72%),#F4F5F1;box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:sheet .7s cubic-bezier(.2,.8,.2,1) both;padding:10px 22px 0;box-sizing:border-box">
+    <div style="width:40px;height:5px;border-radius:3px;background:#C5CCB4;margin:0 auto 14px"></div>
+    <h2 style="margin:0;font-family:Onest,sans-serif;font-size:24px;letter-spacing:-.6px;line-height:1.1"><span style="font-weight:400">Story-də </span><span style="font-weight:800">paylaş</span></h2>
+
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="3">
+        <button onClick="{{card.pick}}" aria-label="{{card.name}}" aria-pressed="{{card.on}}" style="flex:1;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="display:block;width:100%;height:168px;border-radius:18px;overflow:hidden;position:relative;box-sizing:border-box;border:{{card.ring}};background:{{card.bg}}">
+            <span style="position:absolute;inset:{{card.inset}};border-radius:{{card.imgRadius}};overflow:hidden"><img src="{{card.img}}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;opacity:{{card.imgOpacity}}"></span>
+            <span style="position:absolute;left:8px;right:8px;bottom:8px;color:{{card.color}};font-family:Onest,sans-serif;font-weight:800;font-size:13px;line-height:1.15;text-align:left;white-space:pre-line">{{card.short}}</span>
+          </span>
+          <span style="font-size:12px;font-weight:{{card.weight}}">{{card.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:14px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:2px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:50px;border-bottom:1px solid rgba(24,32,12,.08)">
+        <span style="font-size:14px;font-weight:500">Öz şəklimi çək</span>
+        <span style="font-size:12px;color:#5C6650">Kamera açılır</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;height:50px">
+        <span style="font-size:14px;font-weight:500">Kalorini göstər</span>
+        <button onClick="{{toggleKcal}}" aria-label="Kalorini göstər" aria-pressed="{{showKcal}}" style="width:52px;height:32px;border-radius:16px;border:0;cursor:pointer;position:relative;background:{{switchBg}}"><span style="position:absolute;top:3px;left:{{knobLeft}};width:26px;height:26px;border-radius:13px;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .3s cubic-bezier(.3,.7,.4,1)"></span></button>
+      </div>
+    </div>
+
+    <button style="margin-top:16px;width:100%;height:58px;border-radius:29px;border:0;background:#18200C;color:#FFFFFF;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 22px;cursor:pointer">Instagram Story<span style="width:46px;height:46px;border-radius:23px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button style="flex:1;height:48px;border-radius:24px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);font-size:14px;font-weight:600;color:#18200C;cursor:pointer">Başqa tətbiq</button>
+      <button style="flex:1;height:48px;border-radius:24px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);font-size:14px;font-weight:600;color:#18200C;cursor:pointer">Şəkli saxla</button>
+    </div>
+    <sc-if value="{{isLink}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:10px;font-size:12px;color:#5C6650;text-align:center">Link kopyalanacaq. Instagram-da Link stikerinə yapışdır.</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const picked = this.state.picked ?? 0;
+const showKcal = this.state.showKcal ?? true;
+const base = [
+{ name: 'Bişirdim', short: 'Şah plov', img: '/_blob/acc4a4ef3341d4cb78d6ffe9ecbcd046', bg: '#18200C', imgOpacity: 1, inset: '0', imgRadius: '0', color: '#FFFFFF' },
+{ name: 'Resept + link', short: 'Bunu\nsınamalısan', img: '/_blob/acc4a4ef3341d4cb78d6ffe9ecbcd046', bg: 'linear-gradient(160deg,#F3BE5E,#F4F5F1 50%,#F09A7C)', imgOpacity: 1, inset: '10px 8px 52px 8px', imgRadius: '10px', color: '#18200C' },
+{ name: 'Bugünkü nəticə', short: showKcal ? '70 q zülal\n1 435 kkal' : '70 q zülal', img: '/_blob/c6b7cf82c1d5e9654ebdc7e7faaf8015', bg: '#18200C', imgOpacity: 0.35, inset: '0', imgRadius: '0', color: '#C9D77A' },
+];
+const cards = base.map((card, index) => ({
+...card,
+on: index === picked,
+ring: index === picked ? '3px solid #18200C' : '3px solid rgba(255,255,255,.7)',
+weight: index === picked ? 700 : 500,
+pick: () => this.setState({ picked: index }),
+}));
+return {
+cards,
+showKcal,
+isLink: picked === 1,
+switchBg: showKcal ? '#18200C' : '#C5CCB4',
+knobLeft: showKcal ? '23px' : '3px',
+toggleKcal: () => this.setState({ showKcal: !showKcal }),
+};
+}
+}
+</script>
+</body>
+</html>
