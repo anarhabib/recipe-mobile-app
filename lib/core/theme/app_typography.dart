@@ -115,7 +115,7 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  /// The "mise." wordmark at the top of Welcome.
+  /// The "nush." wordmark at the top of Welcome.
   static const logo = TextStyle(
     fontFamily: displayFont,
     fontSize: 26,

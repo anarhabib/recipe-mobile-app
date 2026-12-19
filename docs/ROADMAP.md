@@ -1,4 +1,4 @@
-# Mise: product roadmap (Flutter)
+# Nush: product roadmap (Flutter)
 
 A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), updated to match the finished design. Where they differ, `docs/DESIGN.md` wins for anything visual, and `docs/ARCHITECTURE.md` wins for code structure.
 
@@ -158,7 +158,7 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
 - [ ] **3.9 Share "I cooked it" to Instagram Stories** (Anar's idea, 2026-12-18; design: DESIGN.md §7). After Done in How to make, a share sheet offers the story cards. This task builds the shared parts and the first card:
   - `StoryCard` widgets are drawn at 360 × 640 and saved as a 1080 × 1920 PNG (`RepaintBoundary` → `toImage(pixelRatio: 3)`), off screen, so the picture never depends on the phone's size. Nothing important in the top 80 px or the bottom 110 px: Instagram puts its own buttons there.
   - Sending to Instagram: Android intent `com.instagram.share.ADD_TO_STORY`, iOS `instagram-stories://share` with the pasteboard, through our own small platform channel (no pub.dev package for this is kept up to date). Instagram takes a background picture and a sticker picture. It needs a Facebook App ID since 2023 (free, from Meta for Developers; it is public, so it lives in the app config, not in `env/`). When Instagram isn't installed, the sheet still has "Other app" (`share_plus`, the phone's share sheet) and "Save picture".
-  - Card "Bişirdim": the recipe's real photo full screen, name, time and the real per-serving kcal and protein, the `mise` wordmark. "Take my own photo" (`image_picker`, camera) sends the user's photo as the background and only the glass card as a sticker, which they can move in Instagram.
+  - Card "Bişirdim": the recipe's real photo full screen, name, time and the real per-serving kcal and protein, the `nush` wordmark. "Take my own photo" (`image_picker`, camera) sends the user's photo as the background and only the glass card as a sticker, which they can move in Instagram.
 - [ ] **3.10 Share today's result** (Anar's idea, 2026-12-18; needs 3.9): a share button on the Diary ring card makes the "Bugünkü nəticə" card: the day's protein large, the calorie and protein rings, and the day's meals with their photos. All numbers come from the diary (`DiaryCalculator`). A "Show calories" switch hides the calories, so only protein is shared.
 - [ ] **3.11 Recipe card "Bunu sınamalısan"** (Anar's idea, 2026-12-18; needs 3.9): a share button on Recipe detail. Light mesh card with the photo, kitchen, time, difficulty and the first ingredients, and an empty place under it for Instagram's link sticker. The link itself comes in Phase 6; until then the card goes without one.
 
@@ -189,6 +189,10 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [ ] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
 - [ ] Unit tests for all domain logic, widget tests for every screen, and one integration test.
+- [ ] **Finish the Nush rename** (Anar, 2026-12-19; must be done before the first store upload, because after it the app id can never change): everything that still says `mise` gets the new name.
+  1. App id: `com.mise.mise` becomes the final id (for example `az.nush.app`; to decide) in `android/app/build.gradle.kts` (`applicationId` and `namespace`), the Kotlin folder and `package` line of `MainActivity.kt`, and the iOS bundle id in Xcode.
+  2. Dart package: `name: mise` becomes `nush` in `pubspec.yaml`, and every `package:mise/` import becomes `package:nush/`. Run `dart format .`, `flutter analyze` and the full test suite.
+  3. Check that nothing user-facing or in the docs still says Mise (`grep -ri mise`), apart from history in the session log.
 - [ ] Beta release through Google Play internal testing and TestFlight.
 - [ ] **Recipe links** (needs 3.11 and the beta's store pages): a link like `<domain>/r/shah-plov` opens the recipe in the app (Android App Links and iOS Universal Links, package `app_links`, handled by go_router), and without the app a small web page shows the recipe's photo and name with the store buttons. Instagram doesn't let an app put a link sticker on a story by itself, so sharing the 3.11 card copies the link and a toast says "Link copied, paste it into Instagram's Link sticker". To decide: the domain.
 

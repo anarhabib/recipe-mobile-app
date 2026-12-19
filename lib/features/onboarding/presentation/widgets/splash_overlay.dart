@@ -4,7 +4,7 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/onboarding/presentation/widgets/mise_logo.dart';
+import 'package:mise/features/onboarding/presentation/widgets/nush_logo.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
 
 /// The splash morph (animation 1): a full olive screen with the logo shrinks
@@ -161,7 +161,7 @@ class _SplashLogo extends StatelessWidget {
               WelcomeLayout.splashLogoStartScale - scaleChange * shrink.value,
           child: child,
         ),
-        child: MiseLogo(
+        child: NushLogo(
           style: AppTypography.logoSplash,
           color: colors.onPrimary,
           dotColor: colors.secondary,

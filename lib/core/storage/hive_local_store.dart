@@ -6,7 +6,7 @@ import 'package:mise/core/storage/store_key.dart';
 class HiveLocalStore implements LocalStore {
   const new(this._box);
 
-  static const _boxName = 'mise';
+  static const _boxName = 'nush';
 
   final Box<String> _box;
 

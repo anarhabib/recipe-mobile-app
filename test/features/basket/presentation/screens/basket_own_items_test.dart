@@ -172,7 +172,7 @@ void main() {
       '▫️ Kök: ≈ 100 q',
       '',
       '≈ təxmini miqdar',
-      'mise.',
+      'nush.',
     ]);
     expect(find.byType(ToastIsland), findsNothing);
   });
@@ -181,7 +181,7 @@ void main() {
     await openBasket(tester, language: 'en', ownItems: _twoItems);
     await share(tester);
 
-    expect(shared, ['🛒 To buy\n\n▫️ Çörək\n\nmise.']);
+    expect(shared, ['🛒 To buy\n\n▫️ Çörək\n\nnush.']);
   });
 
   testWidgets('an amount typed with the name is shown and shared', (

@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// The app's name, shown in the phone's app switcher. Not translated.
   ///
   /// In az, this message translates to:
-  /// **'Mise'**
+  /// **'Nush'**
   String get appTitle;
 
   /// Bottom nav tab and the title of the Discover tab (recipes by meal category).
@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// The lowercase wordmark in the logo, followed by a colored dot. Not translated.
   ///
   /// In az, this message translates to:
-  /// **'mise'**
+  /// **'nush'**
   String get logoWordmark;
 
   /// Label of the language setting on Profile, and the screen reader name of both language switches.
