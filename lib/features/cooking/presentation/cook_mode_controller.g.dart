@@ -9,23 +9,26 @@ part of 'cook_mode_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Runs How to make for one recipe: moves between steps and counts the
-/// step's timer down every second.
+/// step's timer down every second. It rings when the time is up, shows the
+/// timer on the lock screen, and keeps the phone's screen on.
 ///
-/// It is dropped when the screen closes, which also stops the clock.
+/// It is dropped when the screen closes, which stops all of that.
 
 @ProviderFor(CookModeController)
 final cookModeControllerProvider = CookModeControllerFamily._();
 
 /// Runs How to make for one recipe: moves between steps and counts the
-/// step's timer down every second.
+/// step's timer down every second. It rings when the time is up, shows the
+/// timer on the lock screen, and keeps the phone's screen on.
 ///
-/// It is dropped when the screen closes, which also stops the clock.
+/// It is dropped when the screen closes, which stops all of that.
 final class CookModeControllerProvider
     extends $AsyncNotifierProvider<CookModeController, CookingSession> {
   /// Runs How to make for one recipe: moves between steps and counts the
-  /// step's timer down every second.
+  /// step's timer down every second. It rings when the time is up, shows the
+  /// timer on the lock screen, and keeps the phone's screen on.
   ///
-  /// It is dropped when the screen closes, which also stops the clock.
+  /// It is dropped when the screen closes, which stops all of that.
   CookModeControllerProvider._({
     required CookModeControllerFamily super.from,
     required String super.argument,
@@ -63,12 +66,13 @@ final class CookModeControllerProvider
 }
 
 String _$cookModeControllerHash() =>
-    r'f7f4b1daa3ed982cbf6b15bb6e286a673232dc46';
+    r'981eea4d6f638bca46d8f37bc346dcacd9006d22';
 
 /// Runs How to make for one recipe: moves between steps and counts the
-/// step's timer down every second.
+/// step's timer down every second. It rings when the time is up, shows the
+/// timer on the lock screen, and keeps the phone's screen on.
 ///
-/// It is dropped when the screen closes, which also stops the clock.
+/// It is dropped when the screen closes, which stops all of that.
 
 final class CookModeControllerFamily extends $Family
     with
@@ -89,9 +93,10 @@ final class CookModeControllerFamily extends $Family
       );
 
   /// Runs How to make for one recipe: moves between steps and counts the
-  /// step's timer down every second.
+  /// step's timer down every second. It rings when the time is up, shows the
+  /// timer on the lock screen, and keeps the phone's screen on.
   ///
-  /// It is dropped when the screen closes, which also stops the clock.
+  /// It is dropped when the screen closes, which stops all of that.
 
   CookModeControllerProvider call(String recipeId) =>
       CookModeControllerProvider._(argument: recipeId, from: this);
@@ -101,9 +106,10 @@ final class CookModeControllerFamily extends $Family
 }
 
 /// Runs How to make for one recipe: moves between steps and counts the
-/// step's timer down every second.
+/// step's timer down every second. It rings when the time is up, shows the
+/// timer on the lock screen, and keeps the phone's screen on.
 ///
-/// It is dropped when the screen closes, which also stops the clock.
+/// It is dropped when the screen closes, which stops all of that.
 
 abstract class _$CookModeController extends $AsyncNotifier<CookingSession> {
   late final _$args = ref.$arg as String;

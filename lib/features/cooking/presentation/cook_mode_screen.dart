@@ -12,6 +12,7 @@ import 'package:mise/features/cooking/presentation/widgets/cook_error.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_frame.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_steps.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_top_bar.dart';
+import 'package:mise/features/cooking/presentation/widgets/exact_alarm_sheet.dart';
 
 /// How to make: one step at a time, in large text on a dark screen, with a
 /// timer for the steps that need one.
@@ -37,6 +38,16 @@ class CookModeScreen extends ConsumerWidget {
     context.goNamed(AppRoute.diary.name);
   }
 
+  /// The first timer may also ask to let the phone ring on time.
+  Future<void> _toggleTimer(BuildContext context, WidgetRef ref) async {
+    final controller = ref.read(cookModeControllerProvider(recipeId).notifier);
+    final shouldAsk = await controller.toggleTimer();
+    if (!shouldAsk || !context.mounted) return;
+
+    final isAllowed = await showExactAlarmSheet(context);
+    if (isAllowed) await controller.openExactSettings();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = cookModeControllerProvider(recipeId);
@@ -55,6 +66,7 @@ class CookModeScreen extends ConsumerWidget {
           session: session,
           languageCode: languageCode,
           controller: ref.read(provider.notifier),
+          onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
           onDone: () => _finish(context, ref),
         ),
         // The recipe is already in memory, so this shows only for a moment.

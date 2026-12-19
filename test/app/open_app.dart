@@ -12,6 +12,10 @@ import 'package:mise/core/utils/link_opener.dart';
 import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:mise/features/cooking/data/screen_awake.dart';
+import 'package:mise/features/cooking/data/timer_alarm.dart';
+import 'package:mise/features/cooking/data/timer_notices.dart';
+import 'package:mise/features/cooking/domain/timer_notifier.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
@@ -20,6 +24,7 @@ import 'package:mise/features/recipes/data/repositories/recipe_repository_provid
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import 'disk_photo_credits.dart';
+import 'fake_timer_notifier.dart';
 import 'seeded_recipe_repository.dart';
 
 /// Turns animations off for one test, as the phone's setting does.
@@ -48,6 +53,10 @@ void turnOffAnimations(WidgetTester tester) {
 ///
 /// [credits] replaces the photo credits in `CREDITS.md`, and [openLink] the
 /// browser. [shareText] replaces the share sheet.
+///
+/// [keepAwake] and [ring] replace the phone's screen lock and the cooking
+/// timer's alarm. Null does nothing. [notifier] replaces the notifications,
+/// which aren't allowed by default.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
@@ -58,6 +67,9 @@ Widget testApp({
   PhotoCreditRepository? credits,
   LinkOpener? openLink,
   TextSharer? shareText,
+  ScreenAwake? keepAwake,
+  TimerAlarm? ring,
+  TimerNotifier? notifier,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -74,6 +86,11 @@ Widget testApp({
       ),
       if (openLink != null) linkOpenerProvider.overrideWithValue(openLink),
       if (shareText != null) textSharerProvider.overrideWithValue(shareText),
+      screenAwakeProvider.overrideWithValue(
+        keepAwake ?? ({required on}) async {},
+      ),
+      timerNoticesProvider.overrideWithValue(notifier ?? FakeTimerNotifier()),
+      timerAlarmProvider.overrideWithValue(ring ?? () async {}),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
         mealLogRepositoryProvider.overrideWithValue(mealLogs),
@@ -105,6 +122,9 @@ Future<void> openApp(
   PhotoCreditRepository? credits,
   LinkOpener? openLink,
   TextSharer? shareText,
+  ScreenAwake? keepAwake,
+  TimerAlarm? ring,
+  TimerNotifier? notifier,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
@@ -118,6 +138,9 @@ Future<void> openApp(
       credits: credits,
       openLink: openLink,
       shareText: shareText,
+      keepAwake: keepAwake,
+      ring: ring,
+      notifier: notifier,
     ),
   );
 

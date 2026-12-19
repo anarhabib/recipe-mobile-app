@@ -4,24 +4,35 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/utils/clock.dart';
+import 'package:mise/features/cooking/data/screen_awake.dart';
+import 'package:mise/features/cooking/data/timer_alarm.dart';
+import 'package:mise/features/cooking/domain/timer_notifier.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../app/open_app.dart';
 
 /// Opens How to make for [id] straight from a link, with animations off.
+///
+/// The time moves with `tester.pump`, unless [clock] says something else.
 Future<void> openCook(
   WidgetTester tester, {
   String id = 'shah-plov',
   String language = 'az',
   RecipeRepository? recipes,
   Clock? clock,
+  ScreenAwake? keepAwake,
+  TimerAlarm? ring,
+  TimerNotifier? notifier,
 }) async {
   await openApp(
     tester,
     language: language,
     route: AppRoute.discover,
     recipes: recipes,
-    clock: clock,
+    clock: clock ?? tester.binding.clock.now,
+    keepAwake: keepAwake,
+    ring: ring,
+    notifier: notifier,
   );
   goToCook(tester, id);
   await tester.pumpAndSettle();

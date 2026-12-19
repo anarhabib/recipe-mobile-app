@@ -357,6 +357,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cookTimerRestart => 'Again';
 
   @override
+  String get cookNoticeTimerChannel => 'Cooking timer';
+
+  @override
+  String get cookNoticeAlarmChannel => 'Timer alarm';
+
+  @override
+  String cookNoticeDone(String step) {
+    return 'Time\'s up: $step';
+  }
+
+  @override
+  String get cookExactTitle => 'Ring right on time?';
+
+  @override
+  String get cookExactText =>
+      'When the phone is locked, the alarm can be late. Turn on the permission for Nush on the next page.';
+
+  @override
+  String get cookExactAllow => 'Allow';
+
+  @override
+  String get cookExactLater => 'Not now';
+
+  @override
   String get cookPrevious => 'Previous step';
 
   @override

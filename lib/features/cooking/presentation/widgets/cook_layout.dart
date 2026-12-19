@@ -36,9 +36,8 @@ abstract final class CookLayout {
   static const double timerGap = 4;
   static const double timerIcon = 18;
 
-  static const double pulseInset = 26;
-  static const double pulseSize = 14;
-  static const double pulseSpread = 22;
+  static const double pulseSize = 8;
+  static const double pulseSpread = 7;
   static const double pulseOpacity = 0.6;
 
   /// How far the step text slides, and how blurry it starts.

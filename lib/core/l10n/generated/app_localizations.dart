@@ -541,6 +541,48 @@ abstract class AppLocalizations {
   /// **'Yenidən'**
   String get cookTimerRestart;
 
+  /// Name of the countdown notifications in the phone's settings.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirmə taymeri'**
+  String get cookNoticeTimerChannel;
+
+  /// Name of the "time is up" notifications in the phone's settings.
+  ///
+  /// In az, this message translates to:
+  /// **'Taymer siqnalı'**
+  String get cookNoticeAlarmChannel;
+
+  /// Notification title when a step's time is up.
+  ///
+  /// In az, this message translates to:
+  /// **'Vaxt bitdi: {step}'**
+  String cookNoticeDone(String step);
+
+  /// Title of the sheet that asks for the exact alarm permission.
+  ///
+  /// In az, this message translates to:
+  /// **'Taymer vaxtında çalsın?'**
+  String get cookExactTitle;
+
+  /// Why the exact alarm permission is needed. The phone's settings page opens next.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon kilidli olanda siqnal gecikə bilər. Növbəti səhifədə Nush üçün icazəni yandır.'**
+  String get cookExactText;
+
+  /// Button that opens the phone's settings page.
+  ///
+  /// In az, this message translates to:
+  /// **'İcazə ver'**
+  String get cookExactAllow;
+
+  /// Button that closes the sheet without allowing.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi yox'**
+  String get cookExactLater;
+
   /// Screen reader name of the round back arrow on How to make.
   ///
   /// In az, this message translates to:

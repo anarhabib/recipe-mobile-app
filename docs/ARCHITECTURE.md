@@ -29,6 +29,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Web links | `url_launcher` | Opens photo originals and licenses in the browser |
 | Sharing | `share_plus` | Opens the phone's share sheet with the shopping list |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
+| Timer alarm | `flutter_local_notifications`, `timezone` | The cooking timer on the lock screen and its alarm. Plain local notifications, no server and no cost |
 | Charts (if needed) | `fl_chart` | Weekly bars. The rings are custom painters |
 | Localization | `intl`, `material_ui` | Azerbaijani (main), Russian and English, using ARB files. See §12 |
 | Logging | `logging` | No `print` in committed code |

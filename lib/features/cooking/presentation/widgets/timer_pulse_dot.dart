@@ -5,8 +5,8 @@ import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
 
-/// A saffron dot on the ring while the timer runs. A soft ring keeps
-/// spreading out from it. With animations off the dot stays still.
+/// A saffron dot next to the label: the timer runs now.
+/// A soft ring keeps spreading out from it. With animations off it is still.
 class TimerPulseDot extends StatefulWidget {
   const new({super.key});
 
