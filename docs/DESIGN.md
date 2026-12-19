@@ -249,6 +249,10 @@ Suggested packages are `flutter_animate` for entrances and staggers, plus built-
 | 40 | Discover | **Swipe nudge:** the first card leans 46 px right, then left, then rests, to show that it moves. Plays each time Discover opens, until the first swipe ever. Off with reduced motion | `swipeNudge` after `swipeNudgeDelay` | easeInOut | `TweenSequence` |
 | 41 | Basket | **Own item:** something the user adds to the list rises 10 px out of a blur | 0.35 s (`ownItemRise`) | smoothOut | `BlurRise` |
 | 42 | Basket | **Order sheet:** the order card slides up over the Basket and the tab bar | `orderSheetEnter` / `orderSheetExit` | smoothOut | `showModalBottomSheet` |
+| 43 | Profile (Phase 8) | **Follow morph:** the ink "İzlə" pill becomes the light glass "İzləyirsən ✓"; the follower count rolls | 0.45 s; count 0.35 s | spring; count smoothOut | `BlurSwap` (16) and `RollingNumber` (18) |
+| 44 | Recipe (Phase 8) | **Cooked strip:** the photo tiles rise out of a blur, 60 ms apart | 0.35 s each | smoothOut | `BlurRise` (41) with a stagger |
+| 45 | New recipe (Phase 8) | **Publish and check:** "Dərc et" morphs into a spinner while the food check runs, then the island toast says the result | as 36 and 24 | softSpring / spring | Reuse the order button morph (36) and `AppToast` (24) |
+| 46 | New recipe (Phase 8) | **Live nutrition:** the calorie ring and macro bars move to the new values each time an ingredient or amount changes | as 13 and 18 | softSpring | `ProgressRing` and `RollingNumber` |
 
 ## 5. Screens and navigation
 
@@ -288,7 +292,7 @@ The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted gla
 Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Nush. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links in Phase 6.
 
 - **Size:** a card is drawn at 360 × 640 and saved at 1080 × 1920 (×3). Keep text and logos out of the top 80 px and the bottom 110 px, where Instagram draws its own buttons and the reply field.
-- **Brand mark:** the `nush` wordmark (Onest 800, ink or white) with a 6 px saffron dot after it, on every card, as in the logo (§1f).
+- **Brand mark:** the `nush` wordmark (Onest 800, ink or white) with a 6 px saffron dot after it, on every card, as in the logo (§1f). From Phase 8, a card made from a user's recipe also shows the author's `@name` (13 px, 600) before the wordmark, so the author is credited and Nush is seen.
 - **Three cards, one language (§0):**
   - *Bişirdim* (cooked): the real recipe photo full screen, dark shade at top and bottom, a dark-glass pill `nush | Bişirdim` at the top, then the date line, a two-weight headline (kitchen 400 / dish 800, white) and a dark-glass stat pill (time, kcal per serving, protein). Variant: the user's own photo as background, and only a small dark-glass card (photo, `Bişirdim`, dish, stats, wordmark), tilted −3°, sent to Instagram as a sticker.
   - *Bunu sınamalısan* (try this): the light mesh background, a two-weight headline, a white card (radius 30) with the photo, a dark-glass nutrition pill on it, the kitchen line, the dish and up to three ingredient chips plus an ink `+N` chip. Under it, "Resepti Nush-da aç" and an empty place for Instagram's link sticker.
@@ -296,3 +300,69 @@ Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram
 - **Share sheet:** opens over the finished How to make screen (and from Recipe detail and the Diary ring card, with that card picked). Light mesh sheet, radius 36 on top; three card previews to pick from (selected: 3 px ink ring); a glass group with "Öz şəklimi çək" and the "Kalorini göstər" switch; the ink main button "Instagram Story" with the white arrow knob; two light-glass buttons "Başqa tətbiq" and "Şəkli saxla".
 - **Numbers are real:** the same rule as everywhere: kcal and protein come from the seed through `NutritionCalculator` and `DiaryCalculator`, never typed into a card.
 
+## 8. Community (Phase 8, planned 2026-12-19)
+
+Anar's idea: people share their own recipes, follow friends and show what they cooked. Everything follows §0: the mesh gradient, light glass cards, real photos, ink main buttons. There are no HTML references yet: each screen below gets one before its task starts.
+
+**Rules for user content on screen**
+- A user's photo is real food, checked before others see it (ROADMAP Phase 8). A recipe without a photo can stay private and shows the color fallback (§1d), but it can't be shared with others.
+- Numbers on a user's recipe are calculated from its ingredients like ours, never typed.
+- The author is always visible: a 28 px round photo and `@name` (13 px, 600) under the title, and "Remiks: @leyla" after it when it is a remix.
+- User text is shown in the language it was written in, in every app language.
+
+**New recipe** (Profile → "Reseptlərim" → +, or "Remiks et"; a light page above the tabs). One scrolling column of glass cards, each with a section title:
+1. **Photo:** a 4:3 glass drop area (radius 30) with a camera icon and "Şəkil əlavə et" (camera or gallery). After picking, the photo fills it with a dark glass "Dəyiş" pill at the bottom left.
+2. **Name:** a 52 px glass text field.
+3. **Kitchen and category:** the 34 px choice pills from Search (§5.9).
+4. **Time and servings:** two steppers like the servings stepper on Recipe detail.
+5. **Ingredients:** rows like Recipe detail's (36 px icon tile, name, then an amount field and a unit pill at the end; row radius 23). "+ İnqrediyent" opens the ingredient search from My pantry (§5.8) as a sheet. Under it a quiet "Siyahıda yoxdur?" link sends a request; there is no free-text ingredient.
+6. **Nutrition:** a white card with the calorie ring and macro bars from Recipe detail, titled "1 porsiya", moving live (46).
+7. **Steps:** numbered glass rows (number in a 30 px ink circle), a text field, an optional "⏱ 10 dəq" pill, and a drag handle to reorder. "+ Addım" at the end.
+8. **Who sees it:** a sliding pill selector (17): Yalnız mən · Ailə · İzləyicilər · Hamı. For a new account "Hamı" is muted with one 12 px line under it: "3 resept dərc edəndən sonra açılır".
+- Bottom: the ink "Dərc et" button with the white arrow knob, and a light glass "Qaralama kimi saxla". Missing fields are named in a 12 px tomato line under the field, only after the first try to publish.
+- **While checking** (45): the button turns into a spinner, "Yoxlanılır…". A rejected recipe keeps a small dark glass pill "Dərc olunmadı" on its card in "Reseptlərim" with a "Niyə?" link that shows the reason and "Şəkli dəyiş".
+
+**Author profile** (`/u/:handle`, above the tabs; the own Profile tab gets the same header above its rows):
+- An 88 px round photo with a 3 px white ring, the name (Onest 28, 800), `@name` (muted) and up to two lines of bio.
+- One glass row with three numbers: Resept · İzləyici · Bişirilib.
+- An ink "İzlə" pill that becomes light glass "İzləyirsən ✓" (43). A 46 px glass ⋯ circle opens Şikayət et and Blokla.
+- Badges: a row of 34 px glass circles with line icons, the name under each in 11 px.
+- Recipes: a two-column grid of small photo cards (radius 24, 200 px tall, title in white at the top left, the dark glass kcal pill at the bottom left).
+
+**Dostlardan on Discover:** a category chip after Evdəkilərdən, with three overlapping 22 px round profile photos instead of a dish photo. The deck holds friends' recipes and cooked photos, and the line under a card's title says "@ali · 2 saat əvvəl" in place of the kitchen. Without anyone followed: "Hələ heç kimi izləmirsən" and an ink "Dost tap" button (invite link and people search). Search shows a row of people above the recipes when the words match a name.
+
+**On Recipe detail** (a user's recipe or ours):
+- **Bişirənlər:** after the ingredients, a sideways row of 72 px rounded photos (radius 18) of cooked posts, rising in (44). The first tile is light glass with a + and "Mən də bişirdim". The title line says "14 nəfər bişirib ›" and opens them all.
+- The ⋯ circle at the top has Remiks et, Paylaş and Şikayət et.
+
+**Report sheet:** a light mesh bottom sheet (radius 36): "Nə problemdir?", four glass rows with a radio circle (Yemək deyil, Təhqiredici, Spam və ya reklam, Oğurlanmış şəkil), an optional note, and an ink "Göndər". The island toast says "Təşəkkürlər, baxacağıq" and the post disappears for the reporter at once.
+
+**Weekly challenge:** a slim glass line on Discover under the chips, built like the Basket order bar (62 px, radius 31): a 44 px saffron circle with a flame icon, "Bu həftə: Qutab", "23 resept" and ›. It opens a `RecipeListPage` of the entries, most cooked first.
+
+**Profile rows** (Phase 8 adds them to the middle): Reseptlərim, Ailə (members as round photos, an invite link button, the family's recipes) and "Dostunu dəvət et" (the share sheet with the invite link).
+
+**Recipe web page** (`nush.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
+
+## 9. Nush Plus (Phase 9)
+
+Plus never makes the free app feel smaller: no locks on free things and no popups at start.
+
+- **Plus mark:** a small pill "Plus" (Onest 700, 12 px, ink with white text and a 4 px saffron dot, like the logo). It sits next to Plus features instead of a lock icon. No gold and no gradient fills.
+- **Profile:** a white card at the top of the rows: "Nush Plus", one line ("Şəkildən kalori, həftəlik menyu və daha çox") and an ink "7 gün pulsuz" pill. For a Plus user it says until when and links to managing the subscription.
+- **Paywall sheet** (opens only from a tap on a Plus feature or the Profile card): light mesh sheet, radius 36 on top.
+  - A 200 px real dish photo at the top with a shade, and the white two-weight headline `Nush` 400 / `Plus` 800.
+  - Four benefit rows (36 px icon tile, title, one muted line): Şəkildən kalori · Evdəkilərdən AI təklif · Həftəlik menyu və səbət · Ətraflı hesabatlar.
+  - Two glass plan cards side by side, the picked one with a 3 px ink ring: "Aylıq" and "İllik" with a small saffron "−N%" pill. Under them a quiet "Founder · ömürlük" row while it is offered.
+  - The ink button "7 gün pulsuz başla" with the arrow knob, and under it in 12 px muted: the price after the trial and "İstənilən vaxt ləğv et". Then three small links: Bərpa et · Şərtlər · Məxfilik.
+  - **Prices are never typed:** they come from the App Store through RevenueCat, in the user's currency, like the real-numbers rule for nutrition.
+  - "Kodun var?" opens Apple's offer code sheet (creator codes).
+
+## 10. Calories from a plate photo (Phase 10, Plus)
+
+- **Start:** the Diary's Add button gets a third choice, "Şəkil çək" with the Plus mark.
+- **Camera:** full screen and dark like How to make, a thin white circle as a guide and "Boşqabı çərçivəyə sal". A white 72 px shutter button.
+- **Our dish found:** the photo stays at the top, and a light mesh sheet asks "Şah plov?" with the round dish photo, "Bəli" (ink) and "Başqa yemək". Then a portion stepper in half steps ("1 porsiya") and the recipe's real numbers × the portion.
+- **Other food:** the sheet lists what was found as editable rows: the name (picked from our dishes and ingredients), grams with a stepper, and for oily dishes a three-pill "Yağ: az · orta · çox". The user can add or remove rows.
+- **Honest numbers:** every number here starts with ≈, a 12 px line says "Porsiya şəkildən təxmin edilir", and a photo meal keeps a small ≈ in the Diary.
+- **Limit reached:** the sheet says "Bugünkü limit bitdi, sabah yenidən cəhd et" and offers adding the meal by hand. Nothing else stops working.
+- The ink "Gündəliyə yaz" button logs it.

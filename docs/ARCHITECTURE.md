@@ -34,6 +34,12 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
+| App links (Phase 6) | `app_links` | `nush.pages.dev/r/…` opens the recipe, handled by go_router |
+| Photos (Phase 8) | `image_picker` | Camera and gallery for user recipes and cooked photos; resize and strip EXIF before upload (§13) |
+| Food check on the phone (Phase 8) | `google_mlkit_image_labeling` | Free, offline, iOS and Android |
+| Subscriptions (Phase 9) | `purchases_flutter` | RevenueCat |
+
+Add the later packages only when their phase starts, and check on pub.dev that each still supports iOS and is maintained.
 
 ## 3. Folder structure
 
@@ -89,6 +95,7 @@ recipe_app/
 │   │   ├── errors/               ← Failure types, Result<T>
 │   │   ├── storage/              ← LocalStore: saves on the phone with Hive CE
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
+│   │   ├── flags/                ← Phase 4: Feature enum and FeatureFlags (§13)
 │   │   └── env/                  ← reads --dart-define values
 │   └── features/
 │       ├── onboarding/
@@ -117,7 +124,11 @@ recipe_app/
 │       │   ├── data/
 │       │   └── presentation/
 │       ├── ordering/             ← v2.0 only, behind a feature flag
-│       └── profile/              ← account, settings, language
+│       ├── profile/              ← account, settings, language
+│       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges
+│       └── subscription/         ← Phase 9: plan, paywall, RevenueCat
+├── supabase/                     ← Phase 4: migrations/ (tables, RLS) and functions/ (Edge Functions, §13)
+├── web/                          ← Phase 6: the nush.pages.dev site on Cloudflare Pages
 └── test/                         ← mirrors lib/ exactly
     ├── features/recipes/domain/nutrition_calculator_test.dart
     ├── features/basket/domain/shopping_list_builder_test.dart
@@ -200,4 +211,42 @@ The app is in Azerbaijani (main), Russian and English.
 - **Units, difficulty and diets** are stored as fixed codes (`sheet`, `medium`, `halal`), not as text. Their labels live in the ARB files, because units need plurals: Russian says 1 лист, 2 листа, 5 листов, which a `{az, ru, en}` map can't hold.
 - **Numbers, dates and plurals** always go through `intl` with the current language. 1240 is `1.240` in Azerbaijani, `1 240` in Russian and `1,240` in English. Russian plurals need `one`, `few`, `many` and `other`.
 - **Letters:** Dart's `toUpperCase`, `toLowerCase` and `sort` don't know Azerbaijani. `I` becomes `i` instead of `ı`, and Ç, Ə, İ and Ş sort after Z. Never use them on text a user reads or searches; use the helpers in `lib/core/l10n/`.
+- **User-written text** (Phase 8: recipe names and steps, bios) is stored in the one language it was typed in, with `source_language`. `LocalizedText` puts the typed text in that field, and the other two fall back to it, so it shows as typed in every app language.
 - **Layout:** Azerbaijani and Russian texts are often longer than the English ones in `design/screens/`, so text boxes never have a fixed width.
+
+## 13. Community, AI and money (Phases 4 and 8–10)
+
+These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): free services only, a free limit stops a feature and never charges, food-only content, no ads.
+
+**Feature flags and plan (Phase 4)**
+- `core/flags/`: a `Feature` enum and `FeatureFlags.isOn(feature)`, which combines the cached `feature_flags` row with the user's plan. Widgets never compare plans themselves.
+- Defaults are in the code and off, so a first start without internet, or a missing row, is safe.
+- `profiles.plan` and `trust_level` are written only by Edge Functions with the service role. RLS refuses any update of them from the app. The app may read RevenueCat's customer info to unlock right after a purchase, but the server's plan is the truth.
+
+**Who may see what (Phase 8)**
+- RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
+- The app inserts a post with status `checking`. Only the moderation Edge Function moves it to `published` or `rejected`, and only auto-hide or Anar moves it to `hidden`.
+
+**Food-only check (Phase 8)**
+1. `community/data/`: ML Kit image labeling on the phone. No food label above the threshold → the photo is refused before upload.
+2. Edge Function `moderate-content`: the OpenAI Moderation API (`omni-moderation-latest`, free, text and images).
+3. The same function asks Gemini Flash whether the photo is food and fits the title and ingredients.
+- Every step writes a `moderation_log` row. If a service fails or its quota is out, the post stays `checking` (visible to the author and followers) and a daily job tries again. Never publish to everyone without all three passing.
+- Domain rules are plain Dart with unit tests: `TrustRules` (when an account becomes trusted), `ReportRules` (three reports from different people hide a post).
+
+**AI calls and limits (Phases 8 and 10)**
+- Every AI call goes through an Edge Function. Keys are Supabase secrets, never in the app and never in `env/dev.json`.
+- Each function counts in `usage_counters` and refuses above a per-user daily cap and a global daily cap set under the provider's free quota. It answers `limit_reached`, which becomes `Failure.limitReached`, and every screen that uses AI has a designed state for it.
+- Billing stays off on every provider account, so nothing can charge past a free plan.
+- AI returns names and grams only. Calories always come from our ingredient table through `NutritionCalculator` (`PortionEstimate` → `Nutrition`, unit tested), and photo estimates are flagged as estimates in `MealLog`.
+
+**Photos (Phase 8)**
+- Resized on the phone to 1080 px on the long side, JPEG, with EXIF (and GPS) removed, before upload. At about 200 KB a photo, Supabase's free 1 GB holds about 5 000 photos; when the bucket is 90% full, uploads say to try later and Anar decides what comes next.
+- Buckets: `recipe-photos`, `cooked-photos`, `avatars`. Deleting an account deletes its rows and photos.
+
+**Subscriptions (Phase 9)**
+- `subscription/data/`: RevenueCat through `purchases_flutter`; prices shown come from the store, never from code.
+- Edge Function `revenuecat-webhook` checks RevenueCat's signature header and writes `plan` and `plan_until`.
+
+**Website (Phase 6)**
+- `web/` is plain HTML on Cloudflare Pages: the landing page, privacy policy, terms, `.well-known/apple-app-site-association` and `assetlinks.json`, and the recipe pages (`/r/…`), which read only published public recipes through Supabase's public API.

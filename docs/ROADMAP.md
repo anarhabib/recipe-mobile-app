@@ -4,13 +4,30 @@ A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), u
 
 ## Overview
 
-A Flutter app for Android and iOS where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
+A Flutter app, iOS first and Android later from the same code, where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
 
 - **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
 - **Languages:** Azerbaijani (main), Russian and English, from the first version.
 - **Goal 1:** browse and search recipes by **meal category** (bowls, fit meals, breakfast, hearty dishes) and, as one of the choices, by **world kitchen** (Azerbaijani, Turkish, Italian, Mexican, Hawaiian and more).
 - **Goal 2:** organize food and nutrition: calories, protein, carbs and fat per recipe, logged into a daily diary and a weekly plan.
 - **Goal 3 (most important, built last):** turn a recipe into a basket and order the ingredients from a market. This waits for a market partner or a public ordering API.
+- **Goal 4 (Anar, 2026-12-19):** a community. People post their own recipes, follow friends and show what they cooked. This is also how Nush advertises itself: every shared recipe is a public web page and a story card that brings new people in.
+
+## Product rules (Anar, 2026-12-19)
+
+These hold for every phase. Check the free limits again when a phase that uses them starts, because they change.
+
+- **iOS first.** Anar works on Windows, so iOS builds and TestFlight uploads run on **Codemagic**'s free personal plan (250 macOS minutes a month, checked 2026-12-19). Android follows from the same code when Anar decides to pay Google Play's one-time 25 $.
+- **Nothing costs money except Apple's 99 $ a year.** Every service starts on its free plan:
+  - **Supabase** (accounts, database, photos, Edge Functions): 500 MB database, 1 GB files, 50 000 monthly users, 500 000 Edge Function calls (checked 2026-12-19). A free project pauses after a week without use, which stops mattering once the beta runs.
+  - **Cloudflare Pages**: the website, privacy policy, recipe pages and app links at `nush.pages.dev`. An own domain (about 10 $ a year) is optional, later.
+  - **Google ML Kit** on the phone, the **OpenAI Moderation API** (free, text and images) and **Gemini Flash** on its free quota.
+  - **RevenueCat** for subscriptions: free below 2 500 $ of revenue a month, then 1% (checked 2026-12-19). Apple keeps its share of each sale; join Apple's Small Business Program (free) for the lower rate.
+- **A free limit stops the feature, it never charges.** No card is added where a service can bill past its free plan (Codemagic, Gemini), or billing stays switched off. Our Edge Functions keep a daily cap below each free quota, and "limit reached" is a normal state in the app: the AI feature says to try again tomorrow and everything else keeps working.
+- **No ads.** Money comes only from **Nush Plus** (Phase 9). Brand recipes, recipe packs and market partnerships are later ideas, once there are users.
+- **Free stays complete.** Recipes, cooking, basket, diary, sharing and the whole community are free. Plus holds what costs us money per use (AI) and the deepest extras (automatic week menu, detailed reports).
+- **Food only.** People post structured recipes and food photos, never free posts. Every post is checked before others see it (Phase 8).
+- **Privacy.** AI services get only the food photo and the recipe text, never a name, email or location. Photos lose their EXIF data (with GPS) on the phone before upload. On Gemini's free plan Google may use what we send to improve its models, so move to the paid plan when there are many users; that is Anar's call when the time comes.
 
 ## Core features
 
@@ -32,6 +49,17 @@ A Flutter app for Android and iOS where people browse recipes from many world ki
 | Nutrition goals | Set daily calorie and macro targets | v1.1 |
 | Step videos | Short clips for hard steps in cooking mode | v1.2 |
 | Merged shopping list | Combine planned meals into one list, minus the pantry | v1.2 |
+| Recipe web pages | Every shared recipe has a page at `nush.pages.dev/r/…` that opens the app, or shows the recipe and the App Store button to people without it | v1.2 |
+| My recipes | Write an own recipe in a structured form: photo, ingredients picked from our list with amounts, steps; calories are calculated. Keep it private or share it from the profile | v1.3 |
+| Follow and profiles | A public profile (@name) with recipes and badges; follow people and see what they post and cook. No messages at first | v1.3 |
+| I cooked it too | Add an own photo under someone's recipe; the recipe shows how many people cooked it | v1.3 |
+| Remix | Copy a recipe into the form and change it; the original author stays credited | v1.3 |
+| Family recipes | A private collection that only invited family members see | v1.3 |
+| Weekly challenge | "Bu həftə: qutab": the most cooked entries show on Discover | v1.3 |
+| Invite links | Invite a friend with a personal link; the inviter gets a bonus | v1.3 |
+| Nush Plus | Subscription with a 7-day free trial, monthly or yearly, and a lifetime "Founder" option | v1.4 |
+| Calories from a plate photo | Plus. Exact for our recipes (only the portion is estimated); for other food the AI suggests and the user confirms | v1.5 |
+| AI kitchen help | Plus. "What can I cook from what's at home" with AI, ingredients from a fridge photo | v1.5 |
 | Ingredient ordering | Send the basket (without pantry items) to a market and pay | v2.0, after a partner deal |
 
 The basket is the bridge to ordering. Once it exists, ordering is just "send this basket to a market", so nothing has to be rebuilt.
@@ -46,7 +74,9 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
 5. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals.
 6. **Basket** (`Basket.dc.html`): grouped shopping list and the Wolt Market order card ("Tezliklə" until Phase 7).
-7. **Profile** (no HTML; DESIGN.md §5): language, favorites and photo credits now; My pantry, goals and settings later.
+7. **Profile** (no HTML; DESIGN.md §5): language, favorites and photo credits now; My pantry, goals and settings later. In Phase 8 it gets the public profile header and "My recipes" (DESIGN.md §8).
+8. **Community** (Phase 8, DESIGN.md §8): new recipe form, author profile, the Dostlardan chip on Discover, the "cooked it" strip on Recipe detail, the report sheet, the weekly challenge.
+9. **Nush Plus** (Phase 9, DESIGN.md §9): paywall sheet and the Plus row in Profile. **Plate photo** (Phase 10, DESIGN.md §10) in Diary.
 
 ## Data model (Supabase tables)
 
@@ -57,7 +87,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
 | ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`) |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
-| users | id, name, daily_calorie_goal, diet |
+| profiles | id (the auth user), handle (unique `@name`), display_name, avatar, bio, daily_calorie_goal, diet, **plan** (`free` or `plus`, from the first account), plan_until, trust_level (`new`, `trusted`), referral_code, referred_by, created_at. Only the server writes plan and trust_level |
 | favorites | user_id, recipe_id |
 | pantry_items | user_id, ingredient_id, amount (optional), added_at |
 | custom_meals | id, user_id, name (one language, as typed), servings |
@@ -65,6 +95,21 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | meal_logs | user_id, date, meal (breakfast, lunch, dinner, snack), recipe_id or custom_meal_id, servings |
 | meal_plans | user_id, date, meal, recipe_id, servings |
 | basket_items | user_id, ingredient_id, recipe_id, amount, checked |
+| feature_flags | key, enabled, plan_required (`free` or `plus`), min_app_version |
+| usage_counters | user_id, feature, day, count: keeps AI use under the daily caps |
+
+**Community tables (Phase 8).** A user's recipe goes into the same `recipes`, `recipe_ingredients` and `recipe_steps` tables as ours, so Discover, cooking mode, nutrition and the basket work for it unchanged. `recipes` gets: author_id (null for Nush's own recipes), visibility (`private`, `family`, `followers`, `public`), status (`draft`, `checking`, `published`, `hidden`, `rejected`), remix_of, family_id, challenge_id, source_language.
+
+| Table | Main fields |
+|---|---|
+| follows | follower_id, followee_id, created_at |
+| blocks | blocker_id, blocked_id |
+| cooked_posts | id, user_id, recipe_id, photo, note (optional, short), status, created_at |
+| reports | id, reporter_id, target_type (`recipe`, `cooked_post`, `profile`), target_id, reason (`not_food`, `offensive`, `spam`, `stolen_photo`), note, created_at |
+| families, family_members | id, name, owner_id; family_id, user_id |
+| challenges | id, title (three languages), starts_on, ends_on |
+| invites | code, owner_id, kind (`friend`, `creator`), uses |
+| moderation_log | target_type, target_id, step (`mlkit`, `openai`, `gemini`), result, created_at |
 
 A recipe's nutrition is calculated from its ingredients, so one table of ingredient nutrition feeds every recipe. The same ingredient list later maps to market products.
 
@@ -72,7 +117,7 @@ Every text a user reads in these tables (names, titles, step tags and texts) is 
 
 ## Roadmap, step by step
 
-There are 8 phases, about 19 weeks at roughly 10 hours a week. Each phase ends with something that runs on your phone and a list of Flutter skills you now know. Week counts are estimates.
+There are 11 phases (0 to 10). Phases 0 to 6 take about 19 weeks at roughly 10 hours a week. Phase 7 waits for a market partner, so after the beta the work goes on with Phases 8, 9 and 10, which are planned in less detail and get their task numbers when they start. Each phase ends with something that runs on your phone and a list of Flutter skills you now know. Week counts are estimates.
 
 ### Phase 0: Setup and Dart basics (weeks 1–2)
 - [x] Install the Flutter SDK, the Android SDK and emulator, and VS Code with the Flutter and Dart extensions.
@@ -168,7 +213,10 @@ You learn: go_router, Riverpod (providers, notifiers, `AsyncValue`), Dart `Timer
 - [ ] Create a Supabase project and tables from the data model, with RLS policies.
 - [ ] Load about 50 real recipes across 5 kitchens, with steps and ingredients, in all three languages.
 - [ ] Swap `Fake…Repository` for `Supabase…Repository`.
-- [ ] Add sign up and login (email, then Google), and sync favorites, pantry, basket and diary.
+- [ ] Add sign up and login (email, Google and **Sign in with Apple**: Apple requires it when an app offers Google sign-in), and sync favorites, pantry, basket and diary. Deleting the account inside the app is required by Apple too.
+- [ ] Every account has a `plan` (`free` from the start) and a `trust_level`. RLS lets nobody change their own plan; only the server writes it (Phase 9). Done now so the database never needs reshaping for Plus.
+- [ ] **Feature flags:** `FeatureFlags` reads `feature_flags` once at start and keeps them with `LocalStore`. Every new or Plus feature asks it, so a feature can be switched on, off or into Plus without a new app version. Defaults live in the code and are off, so a first start without internet is safe.
+- [ ] A unique `@name` is picked at sign-up, ready for the community.
 
 You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
 
@@ -193,12 +241,15 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
   1. App id: `com.mise.mise` becomes the final id (for example `az.nush.app`; to decide) in `android/app/build.gradle.kts` (`applicationId` and `namespace`), the Kotlin folder and `package` line of `MainActivity.kt`, and the iOS bundle id in Xcode.
   2. Dart package: `name: mise` becomes `nush` in `pubspec.yaml`, and every `package:mise/` import becomes `package:nush/`. Run `dart format .`, `flutter analyze` and the full test suite.
   3. Check that nothing user-facing or in the docs still says Mise (`grep -ri mise`), apart from history in the session log.
-- [ ] Beta release through Google Play internal testing and TestFlight.
-- [ ] **Recipe links** (needs 3.11 and the beta's store pages): a link like `<domain>/r/shah-plov` opens the recipe in the app (Android App Links and iOS Universal Links, package `app_links`, handled by go_router), and without the app a small web page shows the recipe's photo and name with the store buttons. Instagram doesn't let an app put a link sticker on a story by itself, so sharing the 3.11 card copies the link and a toast says "Link copied, paste it into Instagram's Link sticker". To decide: the domain.
+- [ ] **Website on Cloudflare Pages** (`nush.pages.dev`, free): a one-page landing, the privacy policy and the terms. TestFlight and the App Store need the privacy link, and the terms say what may be posted before Phase 8 opens the community.
+- [ ] **Free test on Anar's own iPhone** (Anar, 2026-12-19: set it up later, once many more features are done, and before buying the Apple Developer account): Codemagic builds an unsigned `.ipa` on its free plan, and **Sideloadly** on Windows signs and installs it with a free Apple ID over a USB cable. Limits of a free Apple ID: the app stops opening after 7 days and has to be installed again, and push notifications and Sign in with Apple don't work, so test those only after the paid account.
+- [ ] Beta release through **TestFlight**, built and uploaded by Codemagic (free personal plan, billing off). Google Play internal testing comes later.
+- [ ] **Recipe links** (needs 3.11 and the beta's store pages): a link like `<domain>/r/shah-plov` opens the recipe in the app (Android App Links and iOS Universal Links, package `app_links`, handled by go_router), and without the app a small web page shows the recipe's photo and name with the store buttons. Instagram doesn't let an app put a link sticker on a story by itself, so sharing the 3.11 card copies the link and a toast says "Link copied, paste it into Instagram's Link sticker". Decided (2026-12-19): the domain is `nush.pages.dev` on Cloudflare Pages, which also serves the `apple-app-site-association` and `assetlinks.json` files the app links need. The page has the photo as its link preview, so a recipe sent on WhatsApp shows it. An own domain later is optional.
 
 You learn: performance profiling, testing, and signing release builds.
 
 ### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
+This phase waits for a partner and needs users first, so Phases 8 to 10 may come before it.
 Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
 - [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.
 - [ ] Fallback if Wolt says no to a cart hand-off: sell the ingredients through a partner store and deliver with the Wolt Drive API (needs a merchant account, payments and a server).
@@ -207,6 +258,45 @@ Wolt's developer platform (developer.wolt.com) has two API families: **Marketpla
 - Before any deal exists, the list can be shared as text (3.5c), so users get value early.
 
 You learn: calling third-party APIs through a server, deep links, and handling payments safely.
+
+### Phase 8: Community: own recipes, friends and sharing (v1.3, after the beta)
+Design first: every screen here is in DESIGN.md §8 and gets its HTML reference before it is built. Code structure and moderation rules are in ARCHITECTURE.md §13.
+- [ ] **My recipes** (private first): the structured form. Photo, name, kitchen, category, time, servings, ingredients **picked from our ingredient list** with amounts, and steps with optional timers. Calories and macros update live from `NutritionCalculator` and can never be typed. An ingredient we don't have can't be typed in: "Siyahıda yoxdur?" sends us a request, so every number stays real. Needs the bigger ingredient list from Phase 5.
+- [ ] **Food-only check** (free, three layers, ARCHITECTURE.md §13):
+  1. On the phone, Google ML Kit image labeling: a photo without a food label is refused before upload, at no cost.
+  2. Edge Function: the OpenAI Moderation API checks the text and the photo for offensive, sexual or violent content.
+  3. Edge Function: Gemini Flash answers "is this food, and does it fit the title and ingredients?".
+  - The recipe is `checking` until all three pass, then `published`; otherwise `rejected` with the reason shown to the author. When a free quota is used up, the recipe stays visible to the author and their followers only and is checked again the next day.
+- [ ] **Profile and follow:** a public profile (`@name`, photo, short bio, recipes, how often they were cooked, badges) and a follow button. A **Dostlardan** chip on Discover shows the recipes and cooked photos of the people you follow. Block a user from their profile.
+- [ ] **Who sees it:** each recipe is for me, family, followers or everyone. A new account shares with followers only. It becomes `trusted`, and can share with everyone, after 7 days and 3 published recipes without an upheld report.
+- [ ] **Report and auto-hide:** a report sheet (not food, offensive, spam, stolen photo). Three reports from different people hide the post until Anar looks at it in the Supabase dashboard. What someone reported is hidden for them at once. With block, the food check and a contact email this covers Apple's rules for user content (guideline 1.2).
+- [ ] **I cooked it too:** after Done in How to make, the share sheet (3.9) also offers "Nush-da paylaş". The photo goes through the same check and shows in a strip on the recipe, with "14 nəfər bişirib".
+- [ ] **Remix:** "Remiks et" opens the form filled with someone's recipe; `remix_of` keeps "@leyla-nın reseptindən" on it.
+- [ ] **Family recipes:** a family group joined by an invite link; "Nənəmin dolması" is seen only by its members.
+- [ ] **Recipe pages, story cards and invites:** every public user recipe gets its `nush.pages.dev/r/…` page (Phase 6), and the story cards from 3.9 to 3.11 show the author's `@name` next to the logo. Each user has an invite link (`nush.pages.dev/i/<code>`); a friend who joins gives the inviter a bonus (a badge now, a Plus week once Phase 9 exists).
+- [ ] **Weekly challenge and badges:** "Bu həftə: qutab" as a slim card on Discover; the most cooked entries show there. Badges on the profile, such as the first recipe or 10 cooks.
+- Not planned yet: direct messages. They are the hardest part to keep safe, so they wait until the community needs them.
+
+You learn: user-generated content, Row Level Security by visibility, Supabase Storage, Edge Functions, on-device ML.
+
+### Phase 9: Nush Plus (v1.4)
+Screens in DESIGN.md §9. Nothing free becomes paid.
+- [ ] **RevenueCat and App Store Connect:** a monthly and a yearly subscription (with a discount), both with a **7-day free trial**, and a one-time lifetime **"Founder"** purchase for the first users. About 3–5 $ a month, set with Apple's price tiers for Azerbaijan. Package `purchases_flutter`.
+- [ ] **The plan comes from the server:** a RevenueCat webhook calls an Edge Function that writes `profiles.plan`. The app uses RevenueCat's customer info only to unlock at once after a purchase. Plus features ask `FeatureFlags` together with the plan.
+- [ ] **Paywall sheet and the Plus row in Profile**, with Restore purchases, the price after the trial and the terms and privacy links (Apple requires all three). The paywall opens only when someone taps a Plus thing, never by itself.
+- [ ] **Plus extras without AI first:** an automatic week menu for the user's goal, turned into the basket in one tap (the simple weekly planner from Phase 5 stays free); detailed nutrition reports; unlimited collections.
+- [ ] **Creator codes:** bloggers and cooks get their own App Store offer code; the subscriptions each code brings are counted, and their share is paid by hand at first.
+
+You learn: in-app purchases, webhooks, entitlement checks on the server.
+
+### Phase 10: AI in Plus (v1.5)
+Screens in DESIGN.md §10. Every AI call goes through an Edge Function with a daily cap per user and a global cap under Gemini's free quota.
+- [ ] **Calories from a plate photo.** If the dish is one of ours (or was just cooked), the user confirms it and the photo only estimates the portion, so the numbers are the recipe's own per serving × the portion. Otherwise Gemini suggests the dishes or ingredients with grams, the user corrects them ("plov, 1 boşqab, yağlı") and confirms. The AI only gives names and grams; calories always come from our ingredient table (USDA per 100 g), so the "real numbers" rule holds. Photo meals are marked ≈ in the Diary, because portions from a photo are often 20–40% off.
+- [ ] **What can I cook, with AI:** suggestions from the pantry and what's missing, our recipes first.
+- [ ] **Ingredients from a fridge photo** fill the pantry after the user confirms them.
+- Ideas for later: translating user recipes into the other two languages, brand recipes marked as sponsored, recipe packs from cooks with a revenue share, market partnerships (Phase 7).
+
+You learn: calling AI models safely through a server, quotas, and showing uncertain results honestly.
 
 ## Optional Claude Code skills
 
