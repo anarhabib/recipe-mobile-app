@@ -24,6 +24,10 @@ abstract final class DiscoverLayout {
   static const kitchenChipHeight = 34.0;
   static const kitchenChipSide = 13.0;
 
+  // The filters in search end in an arrow.
+  static const facetEnd = 10.0;
+  static const facetArrow = 18.0;
+
   // Photo cards.
   static const cardHeight = 250.0;
   static const cardPressScale = 0.97;

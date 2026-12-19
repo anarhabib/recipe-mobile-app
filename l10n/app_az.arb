@@ -971,5 +971,61 @@
         "example": "Çörək"
       }
     }
+  },
+  "searchResults": "{count} resept",
+  "@searchResults": {
+    "description": "Over the cards in search: how many recipes were found.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "searchNothingFound": "Uyğun resept tapılmadı.",
+  "@searchNothingFound": {
+    "description": "In search, in place of the cards."
+  },
+  "searchClearFilters": "Filtrləri sil",
+  "@searchClearFilters": {
+    "description": "Button in search that removes every picked filter."
+  },
+  "searchFilterCategory": "Kateqoriya",
+  "@searchFilterCategory": {
+    "description": "Filter in search: bowls, fit, breakfast or hearty. Keep it short."
+  },
+  "searchFilterKitchen": "Mətbəx",
+  "@searchFilterKitchen": {
+    "description": "Filter in search: a world kitchen. Keep it short."
+  },
+  "searchFilterCalories": "Kalori",
+  "@searchFilterCalories": {
+    "description": "Filter in search: the most calories in a serving. Keep it short."
+  },
+  "searchFilterDiet": "Pəhriz",
+  "@searchFilterDiet": {
+    "description": "Filter in search: halal, vegetarian or gluten-free. Keep it short."
+  },
+  "searchMaxCalories": "{kcal} kkal-a qədər",
+  "@searchMaxCalories": {
+    "description": "A choice in the calorie filter: at most this many per serving.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dietHalal": "Halal",
+  "@dietHalal": {
+    "description": "A diet a recipe fits."
+  },
+  "dietVegetarian": "Vegetarian",
+  "@dietVegetarian": {
+    "description": "A diet a recipe fits: no meat or fish."
+  },
+  "dietGlutenFree": "Qlütensiz",
+  "@dietGlutenFree": {
+    "description": "A diet a recipe fits."
   }
 }

@@ -845,4 +845,58 @@ class AppLocalizationsRu extends AppLocalizations {
   String ownItemRemove(String item) {
     return '$item: удалить из списка';
   }
+
+  @override
+  String searchResults(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString рецепта',
+      many: '$countString рецептов',
+      few: '$countString рецепта',
+      one: '$countString рецепт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchNothingFound => 'Подходящих рецептов нет.';
+
+  @override
+  String get searchClearFilters => 'Сбросить фильтры';
+
+  @override
+  String get searchFilterCategory => 'Категория';
+
+  @override
+  String get searchFilterKitchen => 'Кухня';
+
+  @override
+  String get searchFilterCalories => 'Калории';
+
+  @override
+  String get searchFilterDiet => 'Диета';
+
+  @override
+  String searchMaxCalories(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'До $kcalString ккал';
+  }
+
+  @override
+  String get dietHalal => 'Халяль';
+
+  @override
+  String get dietVegetarian => 'Вегетарианское';
+
+  @override
+  String get dietGlutenFree => 'Без глютена';
 }

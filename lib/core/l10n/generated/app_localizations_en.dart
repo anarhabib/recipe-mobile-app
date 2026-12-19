@@ -817,4 +817,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String ownItemRemove(String item) {
     return 'Remove $item from the list';
   }
+
+  @override
+  String searchResults(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString recipes',
+      one: '$countString recipe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchNothingFound => 'No matching recipes.';
+
+  @override
+  String get searchClearFilters => 'Clear filters';
+
+  @override
+  String get searchFilterCategory => 'Category';
+
+  @override
+  String get searchFilterKitchen => 'Kitchen';
+
+  @override
+  String get searchFilterCalories => 'Calories';
+
+  @override
+  String get searchFilterDiet => 'Diet';
+
+  @override
+  String searchMaxCalories(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Up to $kcalString kcal';
+  }
+
+  @override
+  String get dietHalal => 'Halal';
+
+  @override
+  String get dietVegetarian => 'Vegetarian';
+
+  @override
+  String get dietGlutenFree => 'Gluten-free';
 }

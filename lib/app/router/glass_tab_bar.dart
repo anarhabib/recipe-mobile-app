@@ -11,24 +11,25 @@ import 'package:mise/core/motion/reduced_motion.dart';
 /// The floating tab bar: the glass bar of tab circles plus the separate
 /// Search circle (`docs/DESIGN.md` §1c).
 ///
-/// It owns one piece of state, whether search is open, and morphs the two
-/// parts into each other when it changes (animation 33).
-class GlassTabBar extends StatefulWidget {
-  const new({required this.currentIndex, required this.onTap, super.key});
+/// The two parts morph into each other when search opens or closes
+/// (animation 33).
+class GlassTabBar extends StatelessWidget {
+  const new({
+    required this.currentIndex,
+    required this.onTap,
+    required this.isSearching,
+    required this.onSearchOpen,
+    required this.onSearchClose,
+    required this.onSearchChanged,
+    super.key,
+  });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
-
-  @override
-  State<GlassTabBar> createState() => _GlassTabBarState();
-}
-
-class _GlassTabBarState extends State<GlassTabBar> {
-  var _isSearching = false;
-
-  void _setSearching(bool isSearching) {
-    setState(() => _isSearching = isSearching);
-  }
+  final bool isSearching;
+  final VoidCallback onSearchOpen;
+  final VoidCallback onSearchClose;
+  final ValueChanged<String> onSearchChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,7 @@ class _GlassTabBarState extends State<GlassTabBar> {
         // One value drives every width, so the parts stay in step even when
         // the spring overshoots.
         child: TweenAnimationBuilder<double>(
-          tween: Tween(end: _isSearching ? 1 : 0),
+          tween: Tween(end: isSearching ? 1 : 0),
           duration: ReducedMotion.duration(context, AppDurations.searchMorph),
           curve: AppCurves.softSpring,
           builder: (context, progress, _) => Stack(
@@ -60,10 +61,10 @@ class _GlassTabBarState extends State<GlassTabBar> {
                 top: 0,
                 child: NavBar(
                   tabs: tabs,
-                  currentIndex: widget.currentIndex,
-                  onTap: widget.onTap,
-                  isSearching: _isSearching,
-                  onBack: () => _setSearching(false),
+                  currentIndex: currentIndex,
+                  onTap: onTap,
+                  isSearching: isSearching,
+                  onBack: onSearchClose,
                   progress: progress,
                 ),
               ),
@@ -71,9 +72,10 @@ class _GlassTabBarState extends State<GlassTabBar> {
                 right: 0,
                 top: 0,
                 child: NavSearch(
-                  isSearching: _isSearching,
-                  onOpen: () => _setSearching(true),
-                  onClose: () => _setSearching(false),
+                  isSearching: isSearching,
+                  onOpen: onSearchOpen,
+                  onClose: onSearchClose,
+                  onChanged: onSearchChanged,
                   progress: progress,
                 ),
               ),

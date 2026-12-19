@@ -5,6 +5,7 @@ import 'package:mise/app/router/fade_page.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
+import 'package:mise/app/router/tab_stack.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
@@ -15,6 +16,7 @@ import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/favorites_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/search_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -76,9 +78,13 @@ GoRouter appRouter(Ref ref) {
           ),
         ),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            ShellScaffold(navigationShell: navigationShell),
+      StatefulShellRoute(
+        navigatorContainerBuilder: (context, navigationShell, tabs) =>
+            TabStack(currentIndex: navigationShell.currentIndex, tabs: tabs),
+        builder: (context, state, navigationShell) => ShellScaffold(
+          navigationShell: navigationShell,
+          isSearching: AppRoute.isSearch(state.uri.path),
+        ),
         // One branch per tab, in the order of the nav pill.
         branches: [
           _tab(AppRoute.discover, const DiscoverScreen()),
@@ -101,6 +107,13 @@ StatefulShellBranch _tab(AppRoute route, Widget screen) {
         path: route.path,
         name: route.name,
         builder: (context, state) => screen,
+        routes: [
+          GoRoute(
+            path: AppRoute.searchSegment,
+            pageBuilder: (context, state) =>
+                fadePage(context, state, const SearchScreen()),
+          ),
+        ],
       ),
     ],
   );

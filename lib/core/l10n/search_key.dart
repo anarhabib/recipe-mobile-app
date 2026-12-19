@@ -14,9 +14,14 @@ const _simpler = {
 const _combiningDot = '\u0307';
 
 /// [text] as search compares it: lower case, without the special letters of
-/// Azerbaijani, so `sogan` finds `Soğan` and `isp` finds `İspanaq`.
+/// Azerbaijani, so `sogan` finds `Soğan` and `isp` finds `İspanaq`. A hyphen
+/// counts as a space, so `плов` finds `Шах-плов`.
 String searchKey(String text) {
-  final lower = text.trim().toLowerCase().replaceAll(_combiningDot, '');
+  final lower = text
+      .replaceAll('-', ' ')
+      .trim()
+      .toLowerCase()
+      .replaceAll(_combiningDot, '');
 
   return lower.split('').map((letter) => _simpler[letter] ?? letter).join();
 }

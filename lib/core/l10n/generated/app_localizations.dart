@@ -1110,6 +1110,72 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{item}: siyahıdan sil'**
   String ownItemRemove(String item);
+
+  /// Over the cards in search: how many recipes were found.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} resept'**
+  String searchResults(int count);
+
+  /// In search, in place of the cards.
+  ///
+  /// In az, this message translates to:
+  /// **'Uyğun resept tapılmadı.'**
+  String get searchNothingFound;
+
+  /// Button in search that removes every picked filter.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrləri sil'**
+  String get searchClearFilters;
+
+  /// Filter in search: bowls, fit, breakfast or hearty. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriya'**
+  String get searchFilterCategory;
+
+  /// Filter in search: a world kitchen. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətbəx'**
+  String get searchFilterKitchen;
+
+  /// Filter in search: the most calories in a serving. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'Kalori'**
+  String get searchFilterCalories;
+
+  /// Filter in search: halal, vegetarian or gluten-free. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'Pəhriz'**
+  String get searchFilterDiet;
+
+  /// A choice in the calorie filter: at most this many per serving.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal-a qədər'**
+  String searchMaxCalories(int kcal);
+
+  /// A diet a recipe fits.
+  ///
+  /// In az, this message translates to:
+  /// **'Halal'**
+  String get dietHalal;
+
+  /// A diet a recipe fits: no meat or fish.
+  ///
+  /// In az, this message translates to:
+  /// **'Vegetarian'**
+  String get dietVegetarian;
+
+  /// A diet a recipe fits.
+  ///
+  /// In az, this message translates to:
+  /// **'Qlütensiz'**
+  String get dietGlutenFree;
 }
 
 class _AppLocalizationsDelegate
