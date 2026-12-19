@@ -192,8 +192,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [ ] **Finish the Nush rename** (Anar, 2026-12-19; must be done before the first store upload, because after it the app id can never change): everything that still says `mise` gets the new name.
   1. App id: `com.mise.mise` becomes the final id (for example `az.nush.app`; to decide) in `android/app/build.gradle.kts` (`applicationId` and `namespace`), the Kotlin folder and `package` line of `MainActivity.kt`, and the iOS bundle id in Xcode.
   2. Dart package: `name: mise` becomes `nush` in `pubspec.yaml`, and every `package:mise/` import becomes `package:nush/`. Run `dart format .`, `flutter analyze` and the full test suite.
-  3. Saved data: open the new Hive box `nush`, copy what the old `mise` box holds once, then delete the old box, with a unit test. Users of the beta keep their basket, diary and pantry.
-  4. Check that nothing user-facing or in the docs still says Mise (`grep -ri mise`), apart from history in the session log.
+  3. Check that nothing user-facing or in the docs still says Mise (`grep -ri mise`), apart from history in the session log.
 - [ ] Beta release through Google Play internal testing and TestFlight.
 - [ ] **Recipe links** (needs 3.11 and the beta's store pages): a link like `<domain>/r/shah-plov` opens the recipe in the app (Android App Links and iOS Universal Links, package `app_links`, handled by go_router), and without the app a small web page shows the recipe's photo and name with the store buttons. Instagram doesn't let an app put a link sticker on a story by itself, so sharing the 3.11 card copies the link and a toast says "Link copied, paste it into Instagram's Link sticker". To decide: the domain.
 
