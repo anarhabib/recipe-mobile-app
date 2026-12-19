@@ -332,6 +332,30 @@ class AppLocalizationsAz extends AppLocalizations {
   String get cookTimerRestart => 'Yenidən';
 
   @override
+  String get cookNoticeTimerChannel => 'Bişirmə taymeri';
+
+  @override
+  String get cookNoticeAlarmChannel => 'Taymer siqnalı';
+
+  @override
+  String cookNoticeDone(String step) {
+    return 'Vaxt bitdi: $step';
+  }
+
+  @override
+  String get cookExactTitle => 'Taymer vaxtında çalsın?';
+
+  @override
+  String get cookExactText =>
+      'Telefon kilidli olanda siqnal gecikə bilər. Növbəti səhifədə Nush üçün icazəni yandır.';
+
+  @override
+  String get cookExactAllow => 'İcazə ver';
+
+  @override
+  String get cookExactLater => 'İndi yox';
+
+  @override
   String get cookPrevious => 'Əvvəlki addım';
 
   @override

@@ -29,4 +29,7 @@ enum StoreKey {
 
   /// What the user typed into the basket, newest first, as JSON.
   ownItems,
+
+  /// Whether the app has asked once for exact timer alarms.
+  exactAlarmAsked,
 }

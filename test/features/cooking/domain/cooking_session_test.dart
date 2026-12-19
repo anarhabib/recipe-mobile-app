@@ -18,6 +18,8 @@ RecipeStep _step(int number, {Duration? timer, List<String> ids = const []}) {
 
 void main() {
   const minute = Duration(minutes: 1);
+  final start = DateTime(2026, 12, 20, 18);
+  final oneSecondLater = start.add(const Duration(seconds: 1));
   final recipe =
       testRecipe(
         ingredients: [
@@ -59,14 +61,18 @@ void main() {
 
     test('a step opens with a full timer, also when the cook comes back', () {
       final first = CookingSession.start(recipe);
-      final half = first.copyWith(timer: first.timer?.start().tick());
+      final half = first.copyWith(
+        timer: first.timer?.start(start).tick(oneSecondLater),
+      );
 
       expect(half.next().previous().timer, first.timer);
     });
 
     test('progress is full before the step, and follows its timer', () {
       final last = CookingSession.start(recipe).next().next();
-      final ticking = last.copyWith(timer: last.timer?.start().tick());
+      final ticking = last.copyWith(
+        timer: last.timer?.start(start).tick(oneSecondLater),
+      );
 
       expect(ticking.progressOf(0), 1);
       expect(ticking.progressOf(2), closeTo(1 / 60, 0.001));

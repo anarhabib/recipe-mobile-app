@@ -12,6 +12,7 @@ class CookSteps extends StatelessWidget {
     required this.session,
     required this.languageCode,
     required this.controller,
+    required this.onToggleTimer,
     required this.onDone,
     super.key,
   });
@@ -19,6 +20,7 @@ class CookSteps extends StatelessWidget {
   final CookingSession session;
   final String languageCode;
   final CookModeController controller;
+  final VoidCallback onToggleTimer;
   final VoidCallback onDone;
 
   void _onSwipe(DragEndDetails details) {
@@ -40,7 +42,7 @@ class CookSteps extends StatelessWidget {
             child: CookBody(
               session: session,
               languageCode: languageCode,
-              onToggleTimer: controller.toggleTimer,
+              onToggleTimer: onToggleTimer,
             ),
           ),
         ),

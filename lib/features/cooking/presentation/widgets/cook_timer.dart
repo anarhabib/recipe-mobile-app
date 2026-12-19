@@ -40,12 +40,6 @@ class CookTimer extends StatelessWidget {
           children: [
             TimerRing(key: ValueKey(stepIndex), timer: timer),
             _Clock(timer: timer, onToggle: onToggle),
-            if (timer.isRunning)
-              const Positioned(
-                right: CookLayout.pulseInset,
-                top: CookLayout.pulseInset,
-                child: TimerPulseDot(),
-              ),
           ],
         ),
       ),
@@ -77,9 +71,16 @@ class _Clock extends StatelessWidget {
         Semantics(
           // Screen readers say "Time's up" by themselves.
           liveRegion: timer.isDone,
-          child: Text(
-            label,
-            style: AppTypography.captionSmall.copyWith(color: white),
+          child: Row(
+            mainAxisSize: .min,
+            spacing: AppSpacing.gap8,
+            children: [
+              if (timer.isRunning) const TimerPulseDot(),
+              Text(
+                label,
+                style: AppTypography.captionSmall.copyWith(color: white),
+              ),
+            ],
           ),
         ),
         Text(

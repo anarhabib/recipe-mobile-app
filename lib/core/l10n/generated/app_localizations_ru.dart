@@ -359,6 +359,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cookTimerRestart => 'Заново';
 
   @override
+  String get cookNoticeTimerChannel => 'Таймер готовки';
+
+  @override
+  String get cookNoticeAlarmChannel => 'Сигнал таймера';
+
+  @override
+  String cookNoticeDone(String step) {
+    return 'Время вышло: $step';
+  }
+
+  @override
+  String get cookExactTitle => 'Включить точный сигнал?';
+
+  @override
+  String get cookExactText =>
+      'Когда телефон заблокирован, сигнал может опоздать. На следующей странице включите разрешение для Nush.';
+
+  @override
+  String get cookExactAllow => 'Разрешить';
+
+  @override
+  String get cookExactLater => 'Не сейчас';
+
+  @override
   String get cookPrevious => 'Предыдущий шаг';
 
   @override
