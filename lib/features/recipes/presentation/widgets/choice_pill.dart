@@ -23,6 +23,7 @@ class ChoicePill extends StatelessWidget {
     required this.padding,
     required this.textStyle,
     required this.child,
+    this.isExpanded,
     super.key,
   });
 
@@ -35,6 +36,10 @@ class ChoicePill extends StatelessWidget {
   final TextStyle textStyle;
   final Widget child;
 
+  /// For a pill that opens more choices: whether they are open. Null for a
+  /// plain choice.
+  final bool? isExpanded;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -43,6 +48,7 @@ class ChoicePill extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
+      expanded: isExpanded,
       label: label,
       onTap: onTap,
       excludeSemantics: true,

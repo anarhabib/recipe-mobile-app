@@ -1,7 +1,9 @@
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/search_facet.dart';
 
 /// Turns recipe codes into words in the app's language.
 ///
@@ -39,6 +41,23 @@ abstract final class RecipeLabels {
       MealCategory.breakfast => texts.categoryBreakfast,
       MealCategory.hearty => texts.categoryHearty,
       MealCategory.kitchens => texts.categoryKitchens,
+    };
+  }
+
+  static String diet(AppLocalizations texts, Diet diet) {
+    return switch (diet) {
+      Diet.halal => texts.dietHalal,
+      Diet.vegetarian => texts.dietVegetarian,
+      Diet.glutenFree => texts.dietGlutenFree,
+    };
+  }
+
+  static String searchFacet(AppLocalizations texts, SearchFacet facet) {
+    return switch (facet) {
+      SearchFacet.category => texts.searchFilterCategory,
+      SearchFacet.kitchen => texts.searchFilterKitchen,
+      SearchFacet.calories => texts.searchFilterCalories,
+      SearchFacet.diet => texts.searchFilterDiet,
     };
   }
 }

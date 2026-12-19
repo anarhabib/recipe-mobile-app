@@ -152,7 +152,8 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
   - Decided (Anar): an own item can have an amount without an extra step. It is typed in the same line, before or after the name ("2 çörək", "süd 1 l"), and is never required.
   - Decided: own items are typed in the first row of the list, also while the basket is empty. The newest comes first. The same name is never listed twice: typing it again moves it up, unticked. They count in every "to buy" number, but are never offered to the pantry.
 - [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
-- [ ] **3.7 Search and filters** on the seed data, in all three languages.
+- [x] **3.7 Search and filters** on the seed data, in all three languages.
+  - Decided: results show over the open tab while the tab bar keeps the text field (`/search`, `/diary/search`, …). Words are looked for in dish, ingredient and kitchen names; filters are category, kitchen, calories per serving (300, 500, 800) and diet.
 - [ ] **3.8 Cooking mode extras:** the screen kept on (`wakelock_plus`), a timer that stays right while the app is in the background, and a sound or vibration when time is up.
 - [ ] **3.9 Share "I cooked it" to Instagram Stories** (Anar's idea, 2026-12-18; design: DESIGN.md §7). After Done in How to make, a share sheet offers the story cards. This task builds the shared parts and the first card:
   - `StoryCard` widgets are drawn at 360 × 640 and saved as a 1080 × 1920 PNG (`RepaintBoundary` → `toImage(pixelRatio: 3)`), off screen, so the picture never depends on the phone's size. Nothing important in the top 80 px or the bottom 110 px: Instagram puts its own buttons there.

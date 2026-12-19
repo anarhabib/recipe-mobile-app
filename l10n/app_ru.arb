@@ -168,5 +168,16 @@
   "ownItemHint": "Например: 2 лимона",
   "amountPacks": "{amount, plural, one{{amount} упаковка} few{{amount} упаковки} many{{amount} упаковок} other{{amount} упаковки}}",
   "ownItemAdd": "Добавить в список",
-  "ownItemRemove": "{item}: удалить из списка"
+  "ownItemRemove": "{item}: удалить из списка",
+  "searchResults": "{count, plural, one{{count} рецепт} few{{count} рецепта} many{{count} рецептов} other{{count} рецепта}}",
+  "searchNothingFound": "Подходящих рецептов нет.",
+  "searchClearFilters": "Сбросить фильтры",
+  "searchFilterCategory": "Категория",
+  "searchFilterKitchen": "Кухня",
+  "searchFilterCalories": "Калории",
+  "searchFilterDiet": "Диета",
+  "searchMaxCalories": "До {kcal} ккал",
+  "dietHalal": "Халяль",
+  "dietVegetarian": "Вегетарианское",
+  "dietGlutenFree": "Без глютена"
 }

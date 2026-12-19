@@ -1,4 +1,5 @@
 import 'package:mise/core/l10n/localized_text.dart';
+import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
@@ -46,6 +47,7 @@ Recipe testRecipe({
   String kitchenId = 'az',
   Set<RecipeCategory> categories = const {RecipeCategory.hearty},
   int servings = 1,
+  Set<Diet> diets = const {},
   List<RecipeIngredient> ingredients = const [],
 }) {
   return Recipe(
@@ -56,7 +58,7 @@ Recipe testRecipe({
     timeMinutes: 30,
     difficulty: Difficulty.easy,
     servings: servings,
-    diets: const {},
+    diets: diets,
     plateColors: const [0xFFF4EBD3, 0xFFF0A830, 0xFF8A4B2A],
     ingredients: ingredients,
     steps: const [],

@@ -15,13 +15,13 @@ import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
 /// The dark glass Search circle at the right of the tab bar. Tapped, it
-/// stretches into a white search field (animation 33). The field doesn't
-/// search yet: results come in Phase 3.
+/// stretches into a white search field (animation 33).
 class NavSearch extends StatelessWidget {
   const new({
     required this.isSearching,
     required this.onOpen,
     required this.onClose,
+    required this.onChanged,
     required this.progress,
     super.key,
   });
@@ -29,6 +29,9 @@ class NavSearch extends StatelessWidget {
   final bool isSearching;
   final VoidCallback onOpen;
   final VoidCallback onClose;
+
+  /// Told every time the typed text changes.
+  final ValueChanged<String> onChanged;
 
   /// How far search has opened, from 0 to 1. The spring can overshoot.
   final double progress;
@@ -69,7 +72,11 @@ class NavSearch extends StatelessWidget {
                 alignment: .centerRight,
                 minWidth: NavLayout.searchOpen,
                 maxWidth: NavLayout.searchOpen,
-                child: NavSearchField(isOpen: isSearching, onClose: onClose),
+                child: NavSearchField(
+                  isOpen: isSearching,
+                  onClose: onClose,
+                  onChanged: onChanged,
+                ),
               ),
             ),
           ],

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/nav_layout.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -9,10 +11,18 @@ import 'package:mise/core/widgets/pressable.dart';
 /// It takes the keyboard when search opens, and gives it back and forgets
 /// the text when search closes.
 class NavSearchField extends StatefulWidget {
-  const new({required this.isOpen, required this.onClose, super.key});
+  const new({
+    required this.isOpen,
+    required this.onClose,
+    required this.onChanged,
+    super.key,
+  });
 
   final bool isOpen;
   final VoidCallback onClose;
+
+  /// Told every time the typed text changes, but not when closing clears it.
+  final ValueChanged<String> onChanged;
 
   @override
   State<NavSearchField> createState() => _NavSearchFieldState();
@@ -29,11 +39,19 @@ class _NavSearchFieldState extends State<NavSearchField> {
     if (widget.isOpen == oldWidget.isOpen) return;
 
     if (widget.isOpen) {
-      _focus.requestFocus();
+      unawaited(_takeKeyboard());
     } else {
       _focus.unfocus();
       _text.clear();
     }
+  }
+
+  /// The search page opens in the same frame and takes the focus at its end,
+  /// so the field asks for it right after that.
+  Future<void> _takeKeyboard() async {
+    await WidgetsBinding.instance.endOfFrame;
+
+    if (mounted && widget.isOpen) _focus.requestFocus();
   }
 
   @override
@@ -63,6 +81,7 @@ class _NavSearchFieldState extends State<NavSearchField> {
             child: TextField(
               controller: _text,
               focusNode: _focus,
+              onChanged: widget.onChanged,
               style: theme.textTheme.bodyLarge,
               textInputAction: .search,
               decoration: InputDecoration(

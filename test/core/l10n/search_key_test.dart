@@ -16,6 +16,12 @@ void main() {
     expect(matchesSearch('Soya sousu', 'su'), isFalse);
   });
 
+  test('a hyphen separates words like a space', () {
+    expect(matchesSearch('Шах-плов', 'плов'), isTrue);
+    expect(matchesSearch('Шах-плов', 'шах плов'), isTrue);
+    expect(matchesSearch('Tex-Mex lobya kasası', 'tex-mex'), isTrue);
+  });
+
   test('an empty query matches everything', () {
     expect(matchesSearch('Duz', ''), isTrue);
     expect(matchesSearch('Duz', '  '), isTrue);

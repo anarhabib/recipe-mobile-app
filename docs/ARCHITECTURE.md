@@ -19,7 +19,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Purpose | Package | Notes |
 |---|---|---|
 | State management | `flutter_riverpod`, `riverpod_annotation`, `riverpod_generator` (dev) | `Notifier` / `AsyncNotifier` with code generation |
-| Routing | `go_router` | `StatefulShellRoute.indexedStack` for the bottom nav |
+| Routing | `go_router` | `StatefulShellRoute` for the bottom nav |
 | Models | `freezed_annotation`, `json_annotation`, `freezed` (dev), `json_serializable` (dev), `build_runner` (dev) | Immutable models plus JSON |
 | Fonts | no package | Onest and Inter, bundled in `assets/fonts/`. Not `google_fonts`: its Onest files have no ə |
 | Animation | `flutter_animate` | Entrances, staggers, blur reveals |
@@ -137,7 +137,8 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 
 ## 5. Routing (go_router)
 
-- `StatefulShellRoute.indexedStack` holds 4 branches: Discover `/`, Diary `/diary`, Basket `/basket` and Profile `/profile`. Each tab keeps its own back stack.
+- `StatefulShellRoute` with our `TabStack` holds 4 branches: Discover `/`, Diary `/diary`, Basket `/basket` and Profile `/profile`. Each tab keeps its own back stack.
+- Search is a page inside each tab (`/search`, `/diary/search`, …), so the tab bar with its text field stays on screen, and any `go` to another path closes it.
 - Full-screen routes push above the shell: `/welcome`, `/recipe/:id`, `/recipe/:id/cook`.
 - Route paths and names live in `routes.dart`. Never type a path string in a widget.
 - Use custom transitions with `CustomTransitionPage`: the recipe detail uses a `Hero` for the dish photo (`tag: 'photo-${recipe.id}'`, with the `Recipe` passed as `extra` so the photo is there on the first frame), and cooking mode slides up.

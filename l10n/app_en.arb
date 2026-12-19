@@ -168,5 +168,16 @@
   "ownItemHint": "For example: 2 lemons",
   "amountPacks": "{amount, plural, one{{amount} pack} other{{amount} packs}}",
   "ownItemAdd": "Add to the list",
-  "ownItemRemove": "Remove {item} from the list"
+  "ownItemRemove": "Remove {item} from the list",
+  "searchResults": "{count, plural, one{{count} recipe} other{{count} recipes}}",
+  "searchNothingFound": "No matching recipes.",
+  "searchClearFilters": "Clear filters",
+  "searchFilterCategory": "Category",
+  "searchFilterKitchen": "Kitchen",
+  "searchFilterCalories": "Calories",
+  "searchFilterDiet": "Diet",
+  "searchMaxCalories": "Up to {kcal} kcal",
+  "dietHalal": "Halal",
+  "dietVegetarian": "Vegetarian",
+  "dietGlutenFree": "Gluten-free"
 }

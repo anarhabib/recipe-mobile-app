@@ -754,4 +754,50 @@ class AppLocalizationsAz extends AppLocalizations {
   String ownItemRemove(String item) {
     return '$item: siyahıdan sil';
   }
+
+  @override
+  String searchResults(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString resept';
+  }
+
+  @override
+  String get searchNothingFound => 'Uyğun resept tapılmadı.';
+
+  @override
+  String get searchClearFilters => 'Filtrləri sil';
+
+  @override
+  String get searchFilterCategory => 'Kateqoriya';
+
+  @override
+  String get searchFilterKitchen => 'Mətbəx';
+
+  @override
+  String get searchFilterCalories => 'Kalori';
+
+  @override
+  String get searchFilterDiet => 'Pəhriz';
+
+  @override
+  String searchMaxCalories(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal-a qədər';
+  }
+
+  @override
+  String get dietHalal => 'Halal';
+
+  @override
+  String get dietVegetarian => 'Vegetarian';
+
+  @override
+  String get dietGlutenFree => 'Qlütensiz';
 }

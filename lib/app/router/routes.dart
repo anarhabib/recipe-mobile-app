@@ -35,4 +35,17 @@ enum AppRoute {
   new(this.path);
 
   final String path;
+
+  /// The last part of [searchPath].
+  static const searchSegment = 'search';
+
+  /// Search over this tab, such as `/diary/search`. Only the 4 tabs have it.
+  ///
+  /// It is a page inside the tab, under the tab bar. Back closes it, and so
+  /// does going to any other path.
+  String get searchPath =>
+      path.endsWith('/') ? '$path$searchSegment' : '$path/$searchSegment';
+
+  /// Whether [path] is the [searchPath] of a tab.
+  static bool isSearch(String path) => path.endsWith('/$searchSegment');
 }

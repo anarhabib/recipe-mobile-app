@@ -1,14 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
 import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
+import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
@@ -48,15 +47,15 @@ class DiscoverBody extends StatelessWidget {
             onSelected: onCategorySelected,
           ),
         ),
-        _KitchenSlot(
-          child: state.category == .kitchens
+        ChoiceRowSlot(
+          row: state.category == .kitchens
               ? KitchenChipRow(
                   kitchens: state.kitchens,
                   selectedId: state.selectedKitchenId,
                   languageCode: languageCode,
                   onSelected: onKitchenSelected,
                 )
-              : const SizedBox(width: double.infinity),
+              : null,
         ),
         const SizedBox(height: AppSpacing.gap8),
         Padding(
@@ -81,28 +80,6 @@ class DiscoverBody extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Grows to make room for the kitchens, so the cards below move smoothly
-/// (animation 34).
-class _KitchenSlot extends StatelessWidget {
-  const new({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    // AnimatedSize throws when its duration is zero, so it is left out when
-    // animations are off.
-    if (ReducedMotion.isOn(context)) return child;
-
-    return AnimatedSize(
-      duration: AppDurations.kitchenRowReveal,
-      curve: AppCurves.smoothOut,
-      alignment: .topCenter,
-      child: child,
     );
   }
 }
