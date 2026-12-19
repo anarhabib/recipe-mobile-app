@@ -271,3 +271,17 @@ The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted gla
 3. Build one screen at a time, starting with the theme. For example: "Read docs/DESIGN.md and create lib/core/theme/app_theme.dart with the colors, text styles and curves." Then: "Build the Welcome screen from design/screens/Main.dc.html with animations 1–5."
 4. To see a screen while you build, open the canvas link at the top of this file and press Play.
 5. The HTML shows real seed numbers at today's seed values. If `docs/SEED_FIXES.md` has been applied, the app's numbers will differ from the HTML: the seed wins.
+
+## 7. Story cards for Instagram (2026-12-18)
+
+Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Mise. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links in Phase 6.
+
+- **Size:** a card is drawn at 360 × 640 and saved at 1080 × 1920 (×3). Keep text and logos out of the top 80 px and the bottom 110 px, where Instagram draws its own buttons and the reply field.
+- **Brand mark:** the `mise` wordmark (Onest 800, ink or white) with a 6 px tomato dot after it, on every card. No other logo yet.
+- **Three cards, one language (§0):**
+  - *Bişirdim* (cooked): the real recipe photo full screen, dark shade at top and bottom, a dark-glass pill `mise | Bişirdim` at the top, then the date line, a two-weight headline (kitchen 400 / dish 800, white) and a dark-glass stat pill (time, kcal per serving, protein). Variant: the user's own photo as background, and only a small dark-glass card (photo, `Bişirdim`, dish, stats, wordmark), tilted −3°, sent to Instagram as a sticker.
+  - *Bunu sınamalısan* (try this): the light mesh background, a two-weight headline, a white card (radius 30) with the photo, a dark-glass nutrition pill on it, the kitchen line, the dish and up to three ingredient chips plus an ink `+N` chip. Under it, "Resepti Mise-da aç" and an empty place for Instagram's link sticker.
+  - *Bugünkü nəticə* (today): ink background with faint oliveLight and saffron glows, the date and wordmark, `Bu gün` 400 / `70 q` 800 in oliveLight / `zülal`, a dark-glass card with the calorie ring (saffron) and protein ring (oliveLight), and the day's meals as round photos (62 px, 2 px white ring) with slot and protein. With "Show calories" off, the calorie ring and numbers are left out.
+- **Share sheet:** opens over the finished How to make screen (and from Recipe detail and the Diary ring card, with that card picked). Light mesh sheet, radius 36 on top; three card previews to pick from (selected: 3 px ink ring); a glass group with "Öz şəklimi çək" and the "Kalorini göstər" switch; the ink main button "Instagram Story" with the white arrow knob; two light-glass buttons "Başqa tətbiq" and "Şəkli saxla".
+- **Numbers are real:** the same rule as everywhere: kcal and protein come from the seed through `NutritionCalculator` and `DiaryCalculator`, never typed into a card.
+

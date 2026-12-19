@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Story: Bişirdim</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4E6A0F}a:hover{color:#18200C}
+.gd{box-sizing:border-box;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.2)}
+@keyframes settle{from{transform:scale(1.08)}}
+@keyframes rise{from{opacity:0;filter:blur(8px);transform:translateY(14px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width:360px;height:640px;position:relative;overflow:hidden;background:#18200C;font-family:Inter,sans-serif;color:#FFFFFF">
+  <img src="/_blob/acc4a4ef3341d4cb78d6ffe9ecbcd046" alt="Şah plov" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 1.2s cubic-bezier(.2,.8,.2,1) both">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(rgba(24,32,12,.55),rgba(24,32,12,0))"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(rgba(24,32,12,0),rgba(24,32,12,.62) 45%,rgba(24,32,12,.82))"></div>
+
+  <div class="gd" style="position:absolute;top:88px;left:20px;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border-radius:18px;background:rgba(30,32,26,.46)">
+    <span style="font-family:Onest,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.5px">mise</span><span style="width:6px;height:6px;border-radius:3px;background:#D9481C;margin-left:-6px;margin-top:8px"></span>
+    <span style="width:1px;height:16px;background:rgba(255,255,255,.3)"></span>
+    <span style="font-size:13px;font-weight:500">Bişirdim</span>
+  </div>
+
+  <div style="position:absolute;left:22px;right:22px;bottom:122px;display:flex;flex-direction:column;gap:10px;animation:rise .7s .3s cubic-bezier(.2,.8,.2,1) both">
+    <div style="font-size:13px;color:rgba(255,255,255,.86);font-weight:500">Bu gün evdə bişirdim · 18 dekabr</div>
+    <h1 style="margin:0;font-family:Onest,sans-serif;line-height:1.02;letter-spacing:-1.5px;font-size:46px"><span style="font-weight:400;display:block;font-size:30px;letter-spacing:-.8px">Azərbaycan</span><span style="font-weight:800">Şah plov</span></h1>
+    <div class="gd" style="display:flex;align-self:flex-start;align-items:center;gap:0;height:44px;border-radius:22px;background:rgba(30,32,26,.5);padding:0 6px;margin-top:4px">
+      <div style="padding:0 12px;display:flex;flex-direction:column;line-height:1.1"><b style="font-size:15px">120</b><span style="font-size:10px;color:rgba(255,255,255,.78)">dəqiqə</span></div>
+      <span style="width:1px;height:22px;background:rgba(255,255,255,.22)"></span>
+      <div style="padding:0 12px;display:flex;flex-direction:column;line-height:1.1"><b style="font-size:15px">953</b><span style="font-size:10px;color:rgba(255,255,255,.78)">kkal / porsiya</span></div>
+      <span style="width:1px;height:22px;background:rgba(255,255,255,.22)"></span>
+      <div style="padding:0 12px;display:flex;flex-direction:column;line-height:1.1"><b style="font-size:15px">26 q</b><span style="font-size:10px;color:rgba(255,255,255,.78)">zülal</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
