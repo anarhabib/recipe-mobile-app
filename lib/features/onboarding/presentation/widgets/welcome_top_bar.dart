@@ -4,7 +4,7 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/onboarding/presentation/widgets/language_switch.dart';
-import 'package:mise/features/onboarding/presentation/widgets/mise_logo.dart';
+import 'package:mise/features/onboarding/presentation/widgets/nush_logo.dart';
 
 /// The top of Welcome, white over the photo: the logo, the language switch
 /// and Skip.
@@ -21,7 +21,7 @@ class WelcomeTopBar extends StatelessWidget {
     // read, so the contrast rule for text doesn't apply.
     return Row(
       children: [
-        MiseLogo(
+        NushLogo(
           style: AppTypography.logo,
           color: colors.surface,
           dotColor: colors.secondary,

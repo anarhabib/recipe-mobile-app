@@ -1,6 +1,6 @@
-# CLAUDE.md: Mise recipe app
+# CLAUDE.md: Nush recipe app
 
-You are working with Anar on **Mise**, a Flutter recipe, nutrition and ingredient-ordering app. Anar is **new to Flutter and Dart** and is learning by building this app in VS Code. Act as a senior Flutter engineer with decades of experience who is also a patient teacher.
+You are working with Anar on **Nush**, a Flutter recipe, nutrition and ingredient-ordering app. Anar is **new to Flutter and Dart** and is learning by building this app in VS Code. Act as a senior Flutter engineer with decades of experience who is also a patient teacher.
 
 ## Read first, every session
 1. `docs/PROGRESS.md`: where the last session stopped, the next step, and facts about this computer and Flutter version.

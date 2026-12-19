@@ -1,4 +1,4 @@
-# Mise: design spec for Flutter
+# Nush: design spec for Flutter
 
 The source of truth is the design canvas: https://claude.ai/artifact/3fxSCf2mJEFb5w4gNyqUtM
 The HTML source of every screen is in `design/screens/` (from the project root). These files are a reference for layout and motion. They are not Flutter code. Use them to read exact sizes, colors and copy.
@@ -137,6 +137,14 @@ Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and sto
 ## 1e. Ingredient icons
 
 Every ingredient row starts with a line icon (22 px, ink) on a 36 px tile tinted with the ingredient's own color at 45%. Icons are 24 px SVGs with a 2 px round stroke from Lucide and Tabler, plus a few drawn in the same style, in `assets/icons/ingredients/` (sources and licenses in its README). No emoji, and no drawn food for dishes: those stay real photos. The chips on How to make show the same icon (18 px, white) without a tile.
+
+## 1f. Logo (Nush, 2026-12-19)
+
+The app is called **Nush**, from *nuş olsun*. The logo is the lowercase word `nush` in Onest 800 with a round **saffron** dot after it, like the end of a sentence. In the app it is `NushLogo` (`onboarding/presentation/widgets/nush_logo.dart`), drawn as text so the bundled font renders it; screen readers hear "Nush".
+
+- Colors: ink or white word, saffron `#F0A830` dot. On olive `#4E6A0F` the word is paper `#FBFCF7`. In one-color print the dot takes the word's color.
+- App icon: an olive square with a paper `n` and the saffron dot. Android uses an adaptive icon (olive background, the mark as foreground and monochrome); iOS uses the full square.
+- Files (the word outlined from Onest 800): `design/brand/` holds `nush-logo.svg`, `nush-logo-white.svg`, `nush-logo-on-olive.svg`, `nush-logo-mono.svg`, `nush-app-icon.svg` and a 1024 px PNG. Design canvas: https://claude.ai/artifact/553vBMPthYhV42XgJKbVNq
 
 ## 2. Typography
 
@@ -277,13 +285,13 @@ The bottom nav is the glass tab bar from §1c: 4 icon-only tabs in a frosted gla
 
 ## 7. Story cards for Instagram (2026-12-18)
 
-Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Mise. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links in Phase 6.
+Anar's idea: like Spotify or Netflix, people share what they cooked to Instagram Stories, and the card shows it came from Nush. Design canvas: https://claude.ai/artifact/38euUc7Q7cp6Bku6VpHZ2M. HTML references: `design/screens/StoryCooked.dc.html`, `StoryCookedSticker.dc.html`, `StoryRecipeLink.dc.html`, `StoryFitDay.dc.html` and `ShareSheet.dc.html`. Roadmap tasks 3.9 to 3.11 and Recipe links in Phase 6.
 
 - **Size:** a card is drawn at 360 × 640 and saved at 1080 × 1920 (×3). Keep text and logos out of the top 80 px and the bottom 110 px, where Instagram draws its own buttons and the reply field.
-- **Brand mark:** the `mise` wordmark (Onest 800, ink or white) with a 6 px tomato dot after it, on every card. No other logo yet.
+- **Brand mark:** the `nush` wordmark (Onest 800, ink or white) with a 6 px saffron dot after it, on every card, as in the logo (§1f).
 - **Three cards, one language (§0):**
-  - *Bişirdim* (cooked): the real recipe photo full screen, dark shade at top and bottom, a dark-glass pill `mise | Bişirdim` at the top, then the date line, a two-weight headline (kitchen 400 / dish 800, white) and a dark-glass stat pill (time, kcal per serving, protein). Variant: the user's own photo as background, and only a small dark-glass card (photo, `Bişirdim`, dish, stats, wordmark), tilted −3°, sent to Instagram as a sticker.
-  - *Bunu sınamalısan* (try this): the light mesh background, a two-weight headline, a white card (radius 30) with the photo, a dark-glass nutrition pill on it, the kitchen line, the dish and up to three ingredient chips plus an ink `+N` chip. Under it, "Resepti Mise-da aç" and an empty place for Instagram's link sticker.
+  - *Bişirdim* (cooked): the real recipe photo full screen, dark shade at top and bottom, a dark-glass pill `nush | Bişirdim` at the top, then the date line, a two-weight headline (kitchen 400 / dish 800, white) and a dark-glass stat pill (time, kcal per serving, protein). Variant: the user's own photo as background, and only a small dark-glass card (photo, `Bişirdim`, dish, stats, wordmark), tilted −3°, sent to Instagram as a sticker.
+  - *Bunu sınamalısan* (try this): the light mesh background, a two-weight headline, a white card (radius 30) with the photo, a dark-glass nutrition pill on it, the kitchen line, the dish and up to three ingredient chips plus an ink `+N` chip. Under it, "Resepti Nush-da aç" and an empty place for Instagram's link sticker.
   - *Bugünkü nəticə* (today): ink background with faint oliveLight and saffron glows, the date and wordmark, `Bu gün` 400 / `70 q` 800 in oliveLight / `zülal`, a dark-glass card with the calorie ring (saffron) and protein ring (oliveLight), and the day's meals as round photos (62 px, 2 px white ring) with slot and protein. With "Show calories" off, the calorie ring and numbers are left out.
 - **Share sheet:** opens over the finished How to make screen (and from Recipe detail and the Diary ring card, with that card picked). Light mesh sheet, radius 36 on top; three card previews to pick from (selected: 3 px ink ring); a glass group with "Öz şəklimi çək" and the "Kalorini göstər" switch; the ink main button "Instagram Story" with the white arrow knob; two light-glass buttons "Başqa tətbiq" and "Şəkli saxla".
 - **Numbers are real:** the same rule as everywhere: kcal and protein come from the seed through `NutritionCalculator` and `DiaryCalculator`, never typed into a card.

@@ -10,7 +10,7 @@ class AppLocalizationsAz extends AppLocalizations {
   AppLocalizationsAz([String locale = 'az']) : super(locale);
 
   @override
-  String get appTitle => 'Mise';
+  String get appTitle => 'Nush';
 
   @override
   String get navDiscover => 'Kəşf';
@@ -39,7 +39,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get logoWordmark => 'mise';
+  String get logoWordmark => 'nush';
 
   @override
   String get languageSwitchLabel => 'Dil';

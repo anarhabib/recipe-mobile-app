@@ -1,4 +1,4 @@
-# Mise: app architecture
+# Nush: app architecture
 
 This is the structure for the Flutter app. It is built to grow from a learning project into a production app without being rewritten. Claude Code must follow it. If something here needs to change, Claude Code should propose the change and explain why before doing it.
 

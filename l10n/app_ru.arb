@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "appTitle": "Mise",
+  "appTitle": "Nush",
   "navDiscover": "Обзор",
   "navDiary": "Дневник",
   "navBasket": "Корзина",
@@ -9,7 +9,7 @@
   "navSearchHint": "Плов, чечевица, базилик…",
   "navSearchClose": "Закрыть поиск",
   "navBackToTab": "Вернуться в раздел «{tab}»",
-  "logoWordmark": "mise",
+  "logoWordmark": "nush",
   "languageSwitchLabel": "Язык",
   "welcomeSkip": "Пропустить",
   "welcomeHeadlineLine1": "Каждая кухня —",

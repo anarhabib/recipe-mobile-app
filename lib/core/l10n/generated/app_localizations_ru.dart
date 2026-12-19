@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Mise';
+  String get appTitle => 'Nush';
 
   @override
   String get navDiscover => 'Обзор';
@@ -39,7 +39,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get logoWordmark => 'mise';
+  String get logoWordmark => 'nush';
 
   @override
   String get languageSwitchLabel => 'Язык';

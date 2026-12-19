@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Mise",
+  "appTitle": "Nush",
   "navDiscover": "Discover",
   "navDiary": "Diary",
   "navBasket": "Basket",
@@ -9,7 +9,7 @@
   "navSearchHint": "Plov, lentils, basil…",
   "navSearchClose": "Close search",
   "navBackToTab": "Back to {tab}",
-  "logoWordmark": "mise",
+  "logoWordmark": "nush",
   "languageSwitchLabel": "Language",
   "welcomeSkip": "Skip",
   "welcomeHeadlineLine1": "Every kitchen,",

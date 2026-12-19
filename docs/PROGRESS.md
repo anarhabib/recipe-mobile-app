@@ -1,4 +1,4 @@
-# Mise: progress and handoff
+# Nush: progress and handoff
 
 Each task is done in a new Claude Code session, and a new session remembers nothing from the last one. This file is the memory between them. The task list itself is in `docs/ROADMAP.md`; this file says where we stopped and what a new session must know.
 
@@ -131,6 +131,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-19 | The app is renamed from Mise to **Nush**, with the "nush." logo and an olive `n.` app icon (DESIGN.md §1f). The Dart package (`mise`), the app id (`com.mise.mise`) and the Hive box (`mise`) keep the old name | Anar picked the name and logo. Short, Azerbaijani, easy for foreigners. Renaming the package touches every import, a new app id is a new app on the phone, and a new box loses saved data |
 | 2026-12-19 | Search is a route inside each tab, not a panel over the tabs | Android's Back closes it, a link to the tab under it (such as "Bax" to the Diary) closes it too. `TabStack` turns off the Heroes of hidden tabs, because Discover's deck can hold the same dish as the results |
 | 2026-12-19 | Closing search forgets the words and filters. A tab button always opens the tab's first screen | Search is a quick look, and old filters would hide recipes without a reason the user can see |
 | 2026-12-19 | Search looks at the start of words in dish, ingredient and kitchen names in all three languages; every typed word must match. Water is skipped | Same rule as the pantry. Water is in most dishes, and `su` is how sumac starts |
@@ -353,6 +354,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-19:** No code task. Renamed the app to Nush: app name on Android and iOS, the `nush.` logo (`NushLogo`), new launcher icons (Android adaptive), the texts, docs and design titles. Logo files in `design/brand/`.
 - **2026-12-19:** Task 3.7 done on `feat/search`: the tab bar's field finds recipes by dish, ingredient or kitchen in three languages, with filters for category, kitchen, calories and diet. 11 new texts. Analyze is clean and the tests of search, the tab bar and Discover pass; the full suite waits for the end of Phase 3. Checked with rendered screenshots, not yet on the emulator.
 - **2026-12-19:** No code task. Fixed the flaky Favorites test (PR #25: decode the photo with `tester.runAsync(precacheImage)` before tapping a card, since `openRecipe` waits for the photo in real time). Planned Instagram story cards (Anar picked "Bişirdim", the recipe card with a link and today's result): roadmap 3.9 to 3.11 and Recipe links in Phase 6, DESIGN.md §7, five `design/screens/Story*.dc.html` and `ShareSheet.dc.html`.
 - **2026-12-19:** Task 3.5c done on `feat/share-list`: the list can be shared as text, and the user can add, tick and remove their own items, with an amount if they type one. Analyze, all 524 tests and an Android debug build pass. Checked with rendered screenshots (az 390 px). Anar still has to check the new Azerbaijani texts.

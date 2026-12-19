@@ -6,6 +6,7 @@ import 'package:mise/core/storage/store_key.dart';
 class HiveLocalStore implements LocalStore {
   const new(this._box);
 
+  // The app's old name. Renaming the box would lose what people saved.
   static const _boxName = 'mise';
 
   final Box<String> _box;

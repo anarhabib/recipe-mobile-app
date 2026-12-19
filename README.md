@@ -1,4 +1,4 @@
-# Mise: Claude Code handoff package
+# Nush: Claude Code handoff package
 
 Everything Claude Code needs to build the app in VS Code, in one folder.
 

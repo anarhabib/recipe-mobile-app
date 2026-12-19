@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 
-/// The "mise." wordmark: the word, then a dot in an accent color.
+/// The "nush." wordmark: the word, then a dot in an accent color.
 ///
 /// Screen readers hear the app's name instead of the lowercase word.
-class MiseLogo extends StatelessWidget {
+class NushLogo extends StatelessWidget {
   const new({
     required this.style,
     required this.dotColor,
