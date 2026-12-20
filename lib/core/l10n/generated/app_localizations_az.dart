@@ -1595,4 +1595,34 @@ class AppLocalizationsAz extends AppLocalizations {
   String planAddedWhen(String day, String slot) {
     return '$day, $slot';
   }
+
+  @override
+  String get categoryGoals => 'Hədəfimə uyğun';
+
+  @override
+  String goalsLeft(int kcal, int protein) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+    final intl.NumberFormat proteinNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String proteinString = proteinNumberFormat.format(protein);
+
+    return 'Bu gün qalıb: $kcalString kkal · $proteinString q protein';
+  }
+
+  @override
+  String get goalsDayDone =>
+      'Bugünkü kalori hədəfinə çatmısan. Sabah yeni təkliflər olacaq.';
+
+  @override
+  String goalsNoneFit(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Qalan $kcalString kkal-a sığan yemək yoxdur.';
+  }
 }

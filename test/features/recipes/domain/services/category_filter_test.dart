@@ -85,6 +85,7 @@ void main() {
     test('lists every meal category in the order Discover shows them', () {
       expect(MealCategory.values, [
         MealCategory.pantry,
+        MealCategory.goals,
         MealCategory.bowl,
         MealCategory.fit,
         MealCategory.breakfast,

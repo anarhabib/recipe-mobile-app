@@ -379,5 +379,9 @@
   "planToday": "Сегодня",
   "recipePlan": "Добавить в план",
   "planAdded": "Добавлено в план",
-  "planAddedWhen": "{day}, {slot}"
+  "planAddedWhen": "{day}, {slot}",
+  "categoryGoals": "Под мою цель",
+  "goalsLeft": "Осталось на сегодня: {kcal} ккал · {protein} г белка",
+  "goalsDayDone": "Цель по калориям на сегодня достигнута. Завтра будут новые идеи.",
+  "goalsNoneFit": "Нет блюда, которое уложится в оставшиеся {kcal} ккал."
 }

@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/category_filter.dart';
 import 'package:mise/features/recipes/domain/services/healthy_check.dart';
@@ -23,6 +24,9 @@ abstract class DiscoverState with _$DiscoverState {
 
     /// Whether only healthy dishes are offered.
     @Default(false) bool healthyOnly,
+
+    /// What is left of today's goals, or null until it is known.
+    Nutrition? left,
   }) = _DiscoverState;
 
   const new _();
@@ -61,6 +65,7 @@ abstract class DiscoverState with _$DiscoverState {
     category,
     kitchenId: openKitchenId,
     pantryIds: pantryIds,
+    left: left,
   );
 
   /// How many of [recipe]'s ingredients are not at home. Null outside
@@ -73,12 +78,12 @@ abstract class DiscoverState with _$DiscoverState {
 
   /// The recipe whose photo stands for [choice] in the category row, or
   /// null when it has none. Mətbəxlər shows [collage] instead, and the pantry
-  /// an icon.
+  /// and goals an icon.
   ///
   /// A bowl can also be fit, so a category skips the covers of the ones
   /// before it and no photo is shown twice.
   Recipe? coverOf(MealCategory choice) {
-    if (choice == .kitchens || choice == .pantry) return null;
+    if (choice case .kitchens || .pantry || .goals) return null;
 
     final earlier = MealCategory.values.takeWhile((it) => it != choice);
     final taken = {for (final category in earlier) ?coverOf(category)?.id};

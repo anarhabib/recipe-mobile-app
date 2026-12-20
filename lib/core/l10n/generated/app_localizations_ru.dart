@@ -1706,4 +1706,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String planAddedWhen(String day, String slot) {
     return '$day, $slot';
   }
+
+  @override
+  String get categoryGoals => 'Под мою цель';
+
+  @override
+  String goalsLeft(int kcal, int protein) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+    final intl.NumberFormat proteinNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String proteinString = proteinNumberFormat.format(protein);
+
+    return 'Осталось на сегодня: $kcalString ккал · $proteinString г белка';
+  }
+
+  @override
+  String get goalsDayDone =>
+      'Цель по калориям на сегодня достигнута. Завтра будут новые идеи.';
+
+  @override
+  String goalsNoneFit(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Нет блюда, которое уложится в оставшиеся $kcalString ккал.';
+  }
 }
