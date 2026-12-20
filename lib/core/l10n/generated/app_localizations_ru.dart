@@ -1616,4 +1616,94 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ownMealLoadFailed =>
       'Ингредиенты не загрузились. Подключись к интернету и открой снова.';
+
+  @override
+  String diaryPlanSlot(String slot) {
+    return '$slot · План';
+  }
+
+  @override
+  String get diaryHasPlan => 'есть план';
+
+  @override
+  String get diaryWeekBack => 'Прошлая неделя';
+
+  @override
+  String get diaryWeekAhead => 'Следующая неделя';
+
+  @override
+  String get diaryPlanTotal => 'План на день';
+
+  @override
+  String diaryPlanGoal(int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '/ $goalString ккал';
+  }
+
+  @override
+  String get diaryAddPlan => 'В план';
+
+  @override
+  String diaryAddPlanTitle(String day) {
+    return 'План: $day';
+  }
+
+  @override
+  String get diaryPlans => 'План';
+
+  @override
+  String diaryPlanCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString блюд',
+      few: '$countString блюда',
+      one: '$countString блюдо',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diaryNoPlans => 'Плана пока нет. Добавьте блюдо кнопкой «В план».';
+
+  @override
+  String get diaryAteIt => 'Съедено';
+
+  @override
+  String diaryAteItLabel(String dish) {
+    return 'Отметить «$dish» как съеденное';
+  }
+
+  @override
+  String diaryRemovePlan(String dish) {
+    return 'Убрать «$dish» из плана';
+  }
+
+  @override
+  String get planSheetTitle => 'Добавить в план';
+
+  @override
+  String get planSheetButton => 'Добавить в план';
+
+  @override
+  String get planToday => 'Сегодня';
+
+  @override
+  String get recipePlan => 'Добавить в план';
+
+  @override
+  String get planAdded => 'Добавлено в план';
+
+  @override
+  String planAddedWhen(String day, String slot) {
+    return '$day, $slot';
+  }
 }

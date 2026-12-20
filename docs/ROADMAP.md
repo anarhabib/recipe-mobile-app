@@ -230,7 +230,7 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
   - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe (`meal_logs.recipe_id` can't be empty now, and `MealLogDto` and `MealsTable` are built on it);
   - a screen design first, including a meal without a photo.
   - Done (2026-12-20, from the cloud): design `design/screens/OwnMeal.dc.html`, the Add sheet, the own meal page, ingredient search over all 418, the amount sheet, ≈ everywhere, own meals in the Diary, goals and sync. The migration `own_meals` must be in `nush-dev` before this build runs with an account.
-- [ ] **5.5 Weekly planner** inside Diary.
+- [x] **5.5 Weekly planner** inside Diary.
 - [ ] **5.6 Recipes for my goals** (from Anar's wish, 2026-12-20): Discover suggests recipes that fit what is left of the day's goals.
 
 You learn: calculations in Dart, dates, forms and validation, and charts.

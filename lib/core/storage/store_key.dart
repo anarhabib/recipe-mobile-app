@@ -33,6 +33,10 @@ enum StoreKey {
   /// The meals the user put together, newest first, as JSON.
   ownMeals,
 
+  /// The planned meals, in the diary's JSON shape. Only on the phone for
+  /// now: the account has no table for them yet.
+  mealPlan,
+
   /// The ids of the ingredients at home, as a JSON list.
   pantry,
 

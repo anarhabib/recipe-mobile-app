@@ -78,7 +78,12 @@ GoRouter appRouter(Ref ref) {
         pageBuilder: (context, state) => fadePage(
           context,
           state,
-          OwnMealScreen(mealId: state.uri.queryParameters[AppRoute.ownMealId]),
+          OwnMealScreen(
+            mealId: state.uri.queryParameters[AppRoute.ownMealId],
+            planDay: DateTime.tryParse(
+              state.uri.queryParameters[AppRoute.ownMealPlanDay] ?? '',
+            ),
+          ),
         ),
       ),
       _above(AppRoute.signIn, const SignInScreen()),

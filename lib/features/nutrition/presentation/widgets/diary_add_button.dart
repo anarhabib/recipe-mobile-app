@@ -3,19 +3,23 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// The ink Add pill at the top of the Diary: 44 px tall in a 48 px tap area.
+/// On a coming day it says "Plan".
 class DiaryAddButton extends StatelessWidget {
-  const new({required this.onTap, super.key});
+  const new({required this.onTap, this.isPlanning = false, super.key});
 
   final VoidCallback onTap;
+  final bool isPlanning;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final light = colors.onInverseSurface;
+    final texts = AppLocalizations.of(context);
 
     return Pressable(
       onTap: onTap,
@@ -39,9 +43,12 @@ class DiaryAddButton extends StatelessWidget {
                   size: DiaryLayout.addIcon,
                   color: light,
                 ),
-                Text(
-                  AppLocalizations.of(context).diaryAdd,
-                  style: AppTypography.labelStrong.copyWith(color: light),
+                BlurSwap(
+                  child: Text(
+                    isPlanning ? texts.diaryAddPlan : texts.diaryAdd,
+                    key: ValueKey(isPlanning),
+                    style: AppTypography.labelStrong.copyWith(color: light),
+                  ),
                 ),
               ],
             ),

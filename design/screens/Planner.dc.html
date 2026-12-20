@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nush · Həftəlik plan (5.5)</title>
+<meta name="claude:search" content="A screen design board for a recipe app: four phone screens showing a weekly meal planner inside a food diary, with week switching, planned meals on future days, a day and meal-time picker, and marking a planned meal as eaten. Light mesh-gradient phone mockups with glass cards, in Azerbaijani.">
+<meta name="color-scheme" content="light">
+<!--
+  Task 5.5 "Weekly planner". A static reference, like the other screens:
+  read sizes, copy and layout from it, never embed it.
+  Calories per serving from assets/seed/recipes.json (USDA per 100 g):
+    Menemen 289, Göy kükü 230, Mərci şorbası 364, Havay pokesi 782,
+    Lülə kabab 844. The goal 2 100 kcal is the standard one.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#DADDD3;font-family:Inter,sans-serif;color:#18200C}
+  .board{display:flex;gap:28px;padding:28px;overflow-x:auto;align-items:flex-start;scroll-snap-type:x mandatory}.board>div{scroll-snap-align:start}
+  .label{font:600 13px Inter;color:#5C6650;margin:0 0 10px 4px;max-width:390px}
+  .phone{width:390px;height:844px;flex:none;position:relative;overflow:hidden;border-radius:36px;
+    background:radial-gradient(120% 60% at 100% 0%,#F3BE5E 0%,rgba(243,190,94,0) 72%),radial-gradient(90% 50% at 0% 45%,#BFD06A 0%,rgba(191,208,106,0) 74%),radial-gradient(110% 55% at 100% 100%,#F09A7C 0%,rgba(240,154,124,0) 72%),#F4F5F1}
+  .card{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);border-radius:23px;box-sizing:border-box}
+  .h1{margin:0;font-family:Onest;font-size:32px;letter-spacing:-1px;line-height:1.05}
+  .h1 .l{font-weight:400;display:block}.h1 .b{font-weight:800;display:block}
+  .h2{margin:0;font:700 18px Onest}
+  .muted{color:#5C6650}
+  .tile{width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}
+  .ico{width:22px;height:22px}
+  .back{position:absolute;top:58px;left:16px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(24,32,12,.12);z-index:3}
+  .main{position:absolute;left:16px;right:16px;bottom:28px;height:60px;border-radius:30px;background:rgba(24,32,12,.9);color:#FBFCF7;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 24px;font:600 16px Inter}
+  .knob{width:48px;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center}
+  .scrim{position:absolute;inset:0;background:rgba(24,32,12,.32)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:rgba(251,252,247,.94);border-radius:32px 32px 0 0;padding:10px 16px 28px;box-sizing:border-box}
+  .grab{width:40px;height:5px;border-radius:3px;background:#C8CCBE;margin:0 auto 16px}
+  .row{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px}
+  .pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;font:500 14px Inter;background:rgba(255,255,255,.6);border:1px solid #E9EBE4}
+  .pill.on{background:#18200C;color:#FBFCF7;border-color:#18200C}
+  .step{width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #E9EBE4;display:flex;align-items:center;justify-content:center;font:600 20px Inter}
+  .approx{color:#5C6650;font-weight:500}
+  .stand{position:relative;overflow:hidden;background:#4E6A0F}
+  .stand::before{content:"";position:absolute;inset:0;background:var(--mesh)}
+  .stand svg{position:relative}
+  .field{height:52px;border-radius:26px;background:#fff;border:1px solid #E9EBE4;display:flex;align-items:center;padding:0 18px;gap:10px;font:500 15px Inter}
+  .note{font-size:12px;line-height:1.45;color:#5C6650}
+</style>
+</head>
+<body>
+<div class="board">
+
+<div>
+  <p class="label">1 · Gündəlik, gələcək gün (Şənbə): halqalar yerinə planın cəmi, siyahıda "Plan". Həftə zolağında planı olan günlərin altında kiçik nöqtə. ‹ › həftələr arasında keçir (8 həftə geri, 4 həftə irəli).</p>
+  <div class="phone">
+    <div style="padding:58px 20px 0;display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="muted" style="font-size:13px">Şənbə, 19 dekabr</div><h1 class="h1"><span class="b">Boşqabın</span></h1></div>
+      <div style="height:44px;border-radius:22px;background:#18200C;color:#FBFCF7;display:flex;align-items:center;padding:0 16px;font:600 14px Inter">+ Plana</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 16px 0"><div class="step" style="width:40px;height:40px">‹</div><b style="font-size:14px">14–20 dekabr</b><div class="step" style="width:40px;height:40px">›</div></div>
+    <div class="card" style="display:flex;margin:10px 16px 0;border-radius:24px;padding:5px"><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">B.e.</div><div style="font-weight:700;font-size:16px">14</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">Ç.a.</div><div style="font-weight:700;font-size:16px">15</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">Ç.</div><div style="font-weight:700;font-size:16px">16</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">C.a.</div><div style="font-weight:700;font-size:16px">17</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">C.</div><div style="font-weight:700;font-size:16px">18</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;background:#18200C;color:#FBFCF7;"><div style="font-size:11px;opacity:.75">Ş.</div><div style="font-weight:700;font-size:16px">19</div><div style="height:5px;display:flex;justify-content:center"><span style='width:5px;height:5px;border-radius:50%;background:#FBFCF7'></span></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">B.</div><div style="font-weight:700;font-size:16px">20</div><div style="height:5px;display:flex;justify-content:center"><span style='width:5px;height:5px;border-radius:50%;background:#4E6A0F'></span></div></div></div>
+    <div style="margin:14px 16px 0;padding:18px 20px;border-radius:28px;background:rgba(30,32,26,.78);color:#FBFCF7">
+      <div style="font-size:12px;opacity:.8">Bu günün planı</div>
+      <div style="display:flex;align-items:baseline;gap:8px"><b style="font:800 30px Onest">1 146</b><span style="opacity:.8;font-size:13px">/ 2 100 kkal</span></div>
+      <div style="height:8px;border-radius:4px;background:rgba(251,252,247,.16);margin-top:10px"><div style="width:55%;height:8px;border-radius:4px;background:#C9D77A"></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px 10px"><h2 class="h2">Plan</h2><span class="muted" style="font-size:13px">2 yemək</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:0 16px">
+      <div class="card row"><div class="tile stand" style="--mesh:radial-gradient(70% 70% at 20% 20%,#F29A38,transparent 70%)"></div><div style="flex:1"><div class="muted" style="font-size:11px">Nahar · Plan</div><div style="font:600 14px Inter">Mərci şorbası</div></div><b style="font-size:14px">364 kkal</b></div>
+      <div class="card row"><div class="tile stand" style="--mesh:radial-gradient(70% 70% at 20% 20%,#E2502A,transparent 70%)"></div><div style="flex:1"><div class="muted" style="font-size:11px">Şam yeməyi · Plan</div><div style="font:600 14px Inter">Havay pokesi</div></div><b style="font-size:14px">782 kkal</b></div>
+    </div>
+    <p class="note" style="margin:12px 20px 0">Sola sürüşdürmək plandan silir. Toxunmaq resepti açır. Plan hələlik yalnız telefonda saxlanır (hesabla sinxron üçün server cədvəli lazımdır).</p>
+  </div>
+</div>
+
+<div>
+  <p class="label">2 · Bu gün: əvvəl yeyilənlər, altında bu günün planı. "✓ Yedim" yeməyi indiki vaxta gündəliyə yazır və plandan götürür.</p>
+  <div class="phone">
+    <div style="padding:58px 20px 0;display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="muted" style="font-size:13px">Cümə, 18 dekabr</div><h1 class="h1"><span class="b">Boşqabın</span></h1></div>
+      <div style="height:44px;border-radius:22px;background:#18200C;color:#FBFCF7;display:flex;align-items:center;padding:0 16px;font:600 14px Inter">+ Əlavə et</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 16px 0"><div class="step" style="width:40px;height:40px">‹</div><b style="font-size:14px">14–20 dekabr</b><div class="step" style="width:40px;height:40px">›</div></div>
+    <div class="card" style="display:flex;margin:10px 16px 0;border-radius:24px;padding:5px"><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">B.e.</div><div style="font-weight:700;font-size:16px">14</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">Ç.a.</div><div style="font-weight:700;font-size:16px">15</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">Ç.</div><div style="font-weight:700;font-size:16px">16</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">C.a.</div><div style="font-weight:700;font-size:16px">17</div><div style="height:5px;display:flex;justify-content:center"></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;background:#18200C;color:#FBFCF7;"><div style="font-size:11px;opacity:.75">C.</div><div style="font-weight:700;font-size:16px">18</div><div style="height:5px;display:flex;justify-content:center"><span style='width:5px;height:5px;border-radius:50%;background:#FBFCF7'></span></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">Ş.</div><div style="font-weight:700;font-size:16px">19</div><div style="height:5px;display:flex;justify-content:center"><span style='width:5px;height:5px;border-radius:50%;background:#4E6A0F'></span></div></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:18px;"><div style="font-size:11px;opacity:.75">B.</div><div style="font-weight:700;font-size:16px">20</div><div style="height:5px;display:flex;justify-content:center"><span style='width:5px;height:5px;border-radius:50%;background:#4E6A0F'></span></div></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px 10px"><h2 class="h2">Yeməklər</h2><span class="muted" style="font-size:13px">1 qeyd</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:0 16px"><div class="card row"><div class="tile stand" style="--mesh:radial-gradient(70% 70% at 20% 20%,#E2502A,transparent 70%)"></div><div style="flex:1"><div class="muted" style="font-size:11px">Səhər yeməyi</div><div style="font:600 14px Inter">Menemen</div></div><b style="font-size:14px">289 kkal</b></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px 10px"><h2 class="h2">Plan</h2><span class="muted" style="font-size:13px">1 yemək</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:0 16px"><div class="card row"><div class="tile stand" style="--mesh:radial-gradient(70% 70% at 20% 20%,#F0A830,transparent 70%)"></div><div style="flex:1"><div class="muted" style="font-size:11px">Şam yeməyi · Plan</div><div style="font:600 14px Inter">Lülə kabab</div></div><b style="font-size:14px">844 kkal</b><div class="step" style="width:auto;padding:0 12px;height:36px;border-radius:18px;font:600 13px Inter;background:#18200C;color:#FBFCF7;border:0;margin-left:6px">✓ Yedim</div></div></div>
+  </div>
+</div>
+
+<div>
+  <p class="label">3 · Resept səhifəsi: "Gündəliyə yaz" yanında "Plana əlavə et". Vərəqdə 14 gün (bu gündən) və yemək vaxtı. Gündəlikdə gələcək gün seçilibsə, o gün hazır seçilmiş olur.</p>
+  <div class="phone">
+    <div style="height:300px;background:#4E6A0F"></div>
+    <div class="scrim"></div>
+    <div class="sheet" style="height:430px">
+      <div class="grab"></div>
+      <h2 class="h2" style="font-size:22px;margin:0 4px 4px">Plana əlavə et</h2>
+      <div class="muted" style="margin:0 4px 14px;font-size:13px">Göy kükü · 230 kkal</div>
+      <div style="display:flex;gap:8px;overflow:hidden;margin-bottom:14px"><div class="pill" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">Bu gün</span><b>18</b></div><div class="pill on" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">Ş.</span><b>19</b></div><div class="pill" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">B.</span><b>20</b></div><div class="pill" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">B.e.</span><b>21</b></div><div class="pill" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">Ç.a.</span><b>22</b></div><div class="pill" style="flex:none;height:56px;flex-direction:column;justify-content:center;border-radius:18px;padding:0 12px"><span style="font-size:11px;opacity:.75">Ç.</span><b>23</b></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px"><span class="pill on">Səhər yeməyi</span><span class="pill">Nahar</span><span class="pill">Şam yeməyi</span><span class="pill">Qəlyanaltı</span></div>
+      <div class="main" style="position:static">Plana əlavə et<div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <p class="label">4 · Gələcək gündə "+ Plana": Əlavə et vərəqi plana yazır. Reseptlərdən → Kəşf et (oradan "Plana əlavə et"); öz yeməyin + düyməsi yemək vaxtını soruşur.</p>
+  <div class="phone">
+    <div class="scrim"></div>
+    <div class="sheet" style="height:470px">
+      <div class="grab"></div>
+      <h2 class="h2" style="font-size:22px;margin:0 4px 14px">Şənbəyə nə planlaşdıraq?</h2>
+      <div class="card row" style="margin-bottom:8px;background:#fff"><div class="tile" style="background:#DCE6C2"></div><div style="flex:1"><div style="font:600 15px Inter">Reseptlərdən</div><div class="muted" style="font-size:12px">Kəşf et bölməsindən yemək seç</div></div></div>
+      <div class="card row" style="background:#fff"><div class="tile" style="background:#F6E2B5"></div><div style="flex:1"><div style="font:600 15px Inter">Öz yeməyim</div><div class="muted" style="font-size:12px">İnqrediyentlərdən özün qur</div></div></div>
+      <h3 class="h2" style="font-size:16px;margin:22px 4px 10px">Mənim yeməklərim</h3>
+      <div class="card row"><div class="tile stand" style="--mesh:radial-gradient(70% 70% at 20% 20%,#F7D94A,transparent 70%)"></div><div style="flex:1"><div style="font:600 14px Inter">Bananlı yulaf</div></div><b style="font-size:14px">518 kkal</b><div class="step" style="width:40px;height:40px;margin-left:8px">+</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

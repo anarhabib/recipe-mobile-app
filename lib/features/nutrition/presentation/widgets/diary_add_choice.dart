@@ -21,3 +21,10 @@ class OpenOwnMeal extends DiaryAddChoice {
 
   final String id;
 }
+
+/// Plan a saved own meal: the Diary asks when.
+class PlanOwnMeal extends DiaryAddChoice {
+  const new(this.id);
+
+  final String id;
+}

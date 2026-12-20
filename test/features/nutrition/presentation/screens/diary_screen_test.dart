@@ -98,13 +98,14 @@ void main() {
     expect(_calories(tester), closeTo(1576, 2));
   });
 
-  testWidgets('a day to come has no meals', (tester) async {
+  testWidgets('a day to come shows its empty plan, not meals', (tester) async {
     await _openDiary(tester);
     await _pickDay(tester, 6);
 
-    expect(find.text('Hələ yemək yazılmayıb.'), findsOneWidget);
+    expect(find.text('Hələ yemək yazılmayıb.'), findsNothing);
+    expect(find.text('0 qeyd'), findsNothing);
     expect(_calories(tester), 0);
-    expect(find.text('0 qeyd'), findsOneWidget);
+    expect(find.text('0 yemək'), findsOneWidget);
   });
 
   testWidgets('a meal opens its recipe, and Back returns', (tester) async {

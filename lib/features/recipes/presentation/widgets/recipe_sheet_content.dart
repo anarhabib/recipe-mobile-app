@@ -7,6 +7,7 @@ import 'package:mise/features/recipes/presentation/providers/recipe_detail_state
 import 'package:mise/features/recipes/presentation/widgets/health_note.dart';
 import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
+import 'package:mise/features/recipes/presentation/widgets/plan_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_ingredients.dart';
@@ -113,10 +114,19 @@ class _Scrolling extends StatelessWidget {
           RiseIn(
             delay: AppDurations.nutritionCardDelay,
             order: 1,
-            child: LogMealButton(
-              inDiary: state.inDiary,
-              onLog: actions.logMeal,
-              onOpenDiary: actions.openDiary,
+            child: Row(
+              crossAxisAlignment: .start,
+              spacing: AppSpacing.gap8,
+              children: [
+                Expanded(
+                  child: LogMealButton(
+                    inDiary: state.inDiary,
+                    onLog: actions.logMeal,
+                    onOpenDiary: actions.openDiary,
+                  ),
+                ),
+                Expanded(child: PlanMealButton(onTap: actions.planMeal)),
+              ],
             ),
           ),
           // The title is as tall as a button, so it brings its own space.

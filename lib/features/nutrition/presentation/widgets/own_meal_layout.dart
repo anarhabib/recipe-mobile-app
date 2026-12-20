@@ -19,8 +19,6 @@ abstract final class OwnMealLayout {
 
   /// The sheet leaves the screen's top part free, so it reads as a sheet.
   static const sheetMaxShare = 0.86;
-  static const grabWidth = 40.0;
-  static const grabHeight = 5.0;
 
   // The numbers card on the own meal page.
   static const numbersPadding = 20.0;

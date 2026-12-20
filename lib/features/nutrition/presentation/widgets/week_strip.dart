@@ -18,8 +18,12 @@ class WeekStrip extends ConsumerWidget {
     required this.selectedIndex,
     required this.languageCode,
     required this.onSelected,
+    this.plannedDays = const {},
     super.key,
   });
+
+  /// The days with a planned meal get a dot.
+  final Set<DateTime> plannedDays;
 
   final List<DateTime> week;
   final int selectedIndex;
@@ -53,12 +57,14 @@ class WeekStrip extends ConsumerWidget {
             labelOf: (index) => [
               fullDate.format(week[index]),
               ?_resultText(texts, results[week[index]]),
+              if (plannedDays.contains(week[index])) texts.diaryHasPlan,
             ].join(', '),
             itemBuilder: (context, index, isSelected) => WeekDay(
               date: week[index],
               isSelected: isSelected,
               languageCode: languageCode,
               result: results[week[index]],
+              hasPlan: plannedDays.contains(week[index]),
             ),
           ),
         ),

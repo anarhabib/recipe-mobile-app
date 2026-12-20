@@ -13,12 +13,16 @@ class DiaryHeader extends StatelessWidget {
     required this.date,
     required this.languageCode,
     required this.onAdd,
+    this.isPlanning = false,
     super.key,
   });
 
   final DateTime date;
   final String languageCode;
   final VoidCallback onAdd;
+
+  /// A coming day is picked, so Add plans.
+  final bool isPlanning;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +56,7 @@ class DiaryHeader extends StatelessWidget {
                 ],
               ),
             ),
-            DiaryAddButton(onTap: onAdd),
+            DiaryAddButton(onTap: onAdd, isPlanning: isPlanning),
           ],
         ),
       ),

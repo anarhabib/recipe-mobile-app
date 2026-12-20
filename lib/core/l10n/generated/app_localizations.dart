@@ -2256,6 +2256,126 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.'**
   String get ownMealLoadFailed;
+
+  /// Above a planned meal's name.
+  ///
+  /// In az, this message translates to:
+  /// **'{slot} · Plan'**
+  String diaryPlanSlot(String slot);
+
+  /// Read after a week day that has planned meals.
+  ///
+  /// In az, this message translates to:
+  /// **'planı var'**
+  String get diaryHasPlan;
+
+  /// The ‹ button above the week strip.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlki həftə'**
+  String get diaryWeekBack;
+
+  /// The › button above the week strip.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti həftə'**
+  String get diaryWeekAhead;
+
+  /// Over the planned calories on a coming day.
+  ///
+  /// In az, this message translates to:
+  /// **'Günün planı'**
+  String get diaryPlanTotal;
+
+  /// After the planned calories: the day's calorie goal.
+  ///
+  /// In az, this message translates to:
+  /// **'/ {goal} kkal'**
+  String diaryPlanGoal(int goal);
+
+  /// The Diary's Add button on a coming day.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana'**
+  String get diaryAddPlan;
+
+  /// Title of the Add sheet on a coming day. day is the weekday name.
+  ///
+  /// In az, this message translates to:
+  /// **'{day} üçün plan'**
+  String diaryAddPlanTitle(String day);
+
+  /// Title of the picked day's planned meals.
+  ///
+  /// In az, this message translates to:
+  /// **'Plan'**
+  String get diaryPlans;
+
+  /// How many meals are planned on the picked day.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} yemək'**
+  String diaryPlanCount(int count);
+
+  /// Shown on a coming day with nothing planned.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ plan yoxdur. \"Plana\" ilə yemək əlavə et.'**
+  String get diaryNoPlans;
+
+  /// Button on today's planned meal: writes it into the diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Yedim'**
+  String get diaryAteIt;
+
+  /// Screen reader label of the Ate it button.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish} yedim, gündəliyə yaz'**
+  String diaryAteItLabel(String dish);
+
+  /// Screen reader action that removes a planned meal.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish} plandan sil'**
+  String diaryRemovePlan(String dish);
+
+  /// Title of the sheet that plans a dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana əlavə et'**
+  String get planSheetTitle;
+
+  /// The button at the bottom of the plan sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana əlavə et'**
+  String get planSheetButton;
+
+  /// The first day on the plan sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün'**
+  String get planToday;
+
+  /// Recipe detail button that plans the dish for a day.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana əlavə et'**
+  String get recipePlan;
+
+  /// Toast title after a dish was planned.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana əlavə olundu'**
+  String get planAdded;
+
+  /// Toast text after a dish was planned: the weekday and meal of the day.
+  ///
+  /// In az, this message translates to:
+  /// **'{day}, {slot}'**
+  String planAddedWhen(String day, String slot);
 }
 
 class _AppLocalizationsDelegate

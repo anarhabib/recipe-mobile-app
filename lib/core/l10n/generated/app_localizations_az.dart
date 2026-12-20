@@ -1512,4 +1512,87 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get ownMealLoadFailed =>
       'İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.';
+
+  @override
+  String diaryPlanSlot(String slot) {
+    return '$slot · Plan';
+  }
+
+  @override
+  String get diaryHasPlan => 'planı var';
+
+  @override
+  String get diaryWeekBack => 'Əvvəlki həftə';
+
+  @override
+  String get diaryWeekAhead => 'Növbəti həftə';
+
+  @override
+  String get diaryPlanTotal => 'Günün planı';
+
+  @override
+  String diaryPlanGoal(int goal) {
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '/ $goalString kkal';
+  }
+
+  @override
+  String get diaryAddPlan => 'Plana';
+
+  @override
+  String diaryAddPlanTitle(String day) {
+    return '$day üçün plan';
+  }
+
+  @override
+  String get diaryPlans => 'Plan';
+
+  @override
+  String diaryPlanCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString yemək';
+  }
+
+  @override
+  String get diaryNoPlans => 'Hələ plan yoxdur. \"Plana\" ilə yemək əlavə et.';
+
+  @override
+  String get diaryAteIt => 'Yedim';
+
+  @override
+  String diaryAteItLabel(String dish) {
+    return '$dish yedim, gündəliyə yaz';
+  }
+
+  @override
+  String diaryRemovePlan(String dish) {
+    return '$dish plandan sil';
+  }
+
+  @override
+  String get planSheetTitle => 'Plana əlavə et';
+
+  @override
+  String get planSheetButton => 'Plana əlavə et';
+
+  @override
+  String get planToday => 'Bu gün';
+
+  @override
+  String get recipePlan => 'Plana əlavə et';
+
+  @override
+  String get planAdded => 'Plana əlavə olundu';
+
+  @override
+  String planAddedWhen(String day, String slot) {
+    return '$day, $slot';
+  }
 }
