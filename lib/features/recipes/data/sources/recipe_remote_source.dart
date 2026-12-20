@@ -15,10 +15,13 @@ class RecipeRemoteSource {
   /// some out. So longer tables are read in pages of this many.
   static const _pageSize = 1000;
 
+  /// `recipe_ingredients!inner()` adds nothing to a row. It leaves out the
+  /// ingredients that no recipe uses: the server has hundreds of them for the
+  /// users' own meals.
   static const _ingredientColumns =
       'id, name, unit, grams_per_unit, calories_per_100g, protein, carbs, '
       'fat, fiber, saturates, sugars, salt, food_group, color, '
-      'icon, sold';
+      'icon, sold, recipe_ingredients!inner()';
 
   /// A recipe brings its ingredient lines along, under the name the DTO
   /// expects (`name:table(columns)`). Its steps are most of its size, so

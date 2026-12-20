@@ -11,6 +11,13 @@ Future<Json> loadSeed() async {
   return jsonDecode(text) as Json;
 }
 
+/// Reads the ingredients that no recipe uses, from `ingredients.json`.
+Future<List<Json>> loadMoreIngredients() async {
+  final text = await File('assets/seed/ingredients.json').readAsString();
+
+  return listOf(jsonDecode(text) as Json, 'ingredients');
+}
+
 /// The list of objects stored under [key], such as `recipes`.
 ///
 /// These helpers use `!`: a missing key throws and fails the test, which is

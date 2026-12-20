@@ -1,20 +1,31 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Writes `supabase/seed.sql` from `assets/seed/recipes.json`, so the recipes
-/// are typed in only one place.
+/// Writes `supabase/seed.sql` from `recipes.json` and `ingredients.json` in
+/// `assets/seed/`, so everything is typed in only one place.
 ///
 /// Run it after every change of the seed: `dart run tool/seed_to_sql.dart`.
 void main() {
   final seed = File('assets/seed/recipes.json').readAsStringSync();
+  final more = File('assets/seed/ingredients.json').readAsStringSync();
 
-  File('supabase/seed.sql').writeAsStringSync(seedToSql(seed));
+  File('supabase/seed.sql')
+      .writeAsStringSync(seedToSql(seed, moreIngredients: more));
 }
 
-/// The SQL that puts every recipe of [seedJson] into the database. Running
+/// The SQL that puts every recipe of [seedJson] into the database, and the
+/// ingredients of [moreIngredients] after the ones the recipes use. Running
 /// it again updates what is there.
-String seedToSql(String seedJson) {
-  final json = jsonEncode(jsonDecode(seedJson));
+String seedToSql(String seedJson, {required String moreIngredients}) {
+  final seed = jsonDecode(seedJson) as Map<String, Object?>;
+  final more = jsonDecode(moreIngredients) as Map<String, Object?>;
+  final json = jsonEncode({
+    ...seed,
+    'ingredients': [
+      ...seed['ingredients']! as List<Object?>,
+      ...more['ingredients']! as List<Object?>,
+    ],
+  });
   if (json.contains(_quote)) {
     throw const FormatException('The seed contains the SQL quote $_quote');
   }
@@ -26,7 +37,8 @@ String seedToSql(String seedJson) {
 const _quote = r'$seed$';
 
 const _template = '''
--- Made by tool/seed_to_sql.dart from assets/seed/recipes.json.
+-- Made by tool/seed_to_sql.dart from recipes.json and ingredients.json in
+-- assets/seed/.
 -- Don't change it by hand.
 
 begin;
@@ -46,7 +58,7 @@ on conflict (id) do update set
 insert into public.ingredients (
   id, position, name, unit, grams_per_unit, calories_per_100g,
   protein, carbs, fat, fiber, saturates, sugars, salt, food_group,
-  color, icon, sold
+  color, icon, sold, is_approximate
 )
 select
   i ->> 'id', n, i -> 'name', i ->> 'unit',
@@ -55,7 +67,8 @@ select
   (i ->> 'fat')::numeric, (i ->> 'fiber')::numeric,
   (i ->> 'saturates')::numeric, (i ->> 'sugars')::numeric,
   (i ->> 'salt')::numeric, i ->> 'food_group',
-  i ->> 'color', i ->> 'icon', i -> 'sold'
+  i ->> 'color', i ->> 'icon', i -> 'sold',
+  coalesce((i ->> 'approximate')::boolean, false)
 from seed,
   jsonb_array_elements(data -> 'ingredients') with ordinality as t (i, n)
 on conflict (id) do update set
@@ -74,7 +87,8 @@ on conflict (id) do update set
   food_group = excluded.food_group,
   color = excluded.color,
   icon = excluded.icon,
-  sold = excluded.sold;
+  sold = excluded.sold,
+  is_approximate = excluded.is_approximate;
 
 insert into public.recipes (
   id, position, kitchen_id, categories, title, time_minutes, difficulty,

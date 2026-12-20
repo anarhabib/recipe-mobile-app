@@ -85,7 +85,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | kitchens | id, name, short_name, image |
 | recipes | id, kitchen_id, categories (`bowl`, `breakfast`, `hearty`, `soup`; *fit* is calculated, not stored), title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
 | recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
-| ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`) |
+| ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`), is_approximate (the values are from a similar food, so the app shows ≈) |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
 | profiles | id (the auth user), handle (unique `@name`), display_name, avatar, bio, daily_calorie_goal, diet, **plan** (`free` or `plus`, from the first account), plan_until, trust_level (`new`, `trusted`), referral_code, referred_by, created_at. Only the server writes plan and trust_level |
 | favorites | user_id, recipe_id, seq (the order of adding, also in the next four) |
@@ -223,9 +223,10 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
 - [x] **5.1 Nutrition per serving** from the ingredients, with rolling numbers and rings on real values: already built in 2.11, 2.13 and 3.4 (`NutritionCalculator`, `ServingScaler`). The numbers are per serving, so the servings stepper changes the ingredients, not them.
 - [x] **5.2 Daily goals from the body** (Anar, 2026-12-20): after Welcome, and later from Profile, the user enters sex, age, height, weight and activity, and picks losing, keeping or gaining weight. Calories and the other goals are worked out with a published formula (`docs/NUTRITION_GOALS.md`), can be changed by hand, and fill the rings of the Diary and the bars of Recipe detail.
 - [x] **5.2b Healthy dishes, goal notifications and badges** (Anar, 2026-12-20): a switch that offers only healthy dishes (`docs/HEALTHY_FOOD.md`), notifications when the day is under or over the goal, colored days in the Diary, and a small badge for a week of reached goals.
-- [ ] **5.3 Bigger ingredient list:** far more than the recipes' own, with USDA values per 100 g and names in all three languages. Needed for 5.4 and for users' recipes (Phase 8).
+- [x] **5.3 Bigger ingredient list:** far more than the recipes' own, with USDA values per 100 g and names in all three languages. Needed for 5.4 and for users' recipes (Phase 8). Done (2026-12-20): 322 more, so 418 are in `nush-dev`. 17 local foods that USDA lacks have the values of a similar food (`is_approximate`).
+  - Decided (Anar, 2026-12-20): start with the 300–400 most used ingredients; the list lives on the server, so the app doesn't grow; Anar checks the Azerbaijani names. Ask Anar before writing anything to `nush-dev`. Each one also needs `saturates`, `sugars`, `salt` and `food_group` (`docs/HEALTHY_FOOD.md`).
 - [ ] **5.4 My own meals** (Anar's idea, 2026-12-18): the Diary's Add button offers "from recipes" or "my own meal". The user names the meal, searches ingredients, enters amounts and how many servings it makes, and sees calories, protein, carbs and fat update live. The numbers always come from the ingredients (`NutritionCalculator`), never typed in. Needs:
-  - the bigger ingredient list (5.3);
+  - the bigger ingredient list (5.3, done): search all 418, and show ≈ before every number made from an approximate one;
   - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe (`meal_logs.recipe_id` can't be empty now, and `MealLogDto` and `MealsTable` are built on it);
   - a screen design first, including a meal without a photo.
 - [ ] **5.5 Weekly planner** inside Diary.

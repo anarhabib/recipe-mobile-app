@@ -54,7 +54,7 @@ were not written down.
 
 ## Nutrition
 
-Every new ingredient uses the USDA FoodData Central values per 100 g (SR Legacy),
+Every new ingredient of a recipe uses the USDA FoodData Central values per 100 g (SR Legacy),
 raw unless the name says cooked. Open one at
 `https://fdc.nal.usda.gov/food-details/<id>/nutrients`.
 
@@ -209,3 +209,46 @@ portions in that file.
 | Sugar (`sugar`) | 169655 |  |
 | Wine vinegar (`vinegar`) | 172240 |  |
 | Sunflower oil (`sunflower-oil`) | 171025 |  |
+
+## Ingredients that no recipe uses
+
+`ingredients.json` has 322 more, for the users' own meals. Anar corrected
+some of the names and accepted the rest (2026-12-20).
+
+- **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April
+  2018), from the food with the ingredient's `usda_id`. `usda_food` is that
+  food's name, and it says whether the numbers are for raw, dry, cooked or
+  canned food. Nothing is typed by hand.
+- **Missing values:** `assumed` lists what USDA doesn't have. There the worst
+  case counts: no fiber, all carbs are sugar, all fat is saturated.
+- **Weights:** a `piece` is USDA's medium size and a `tbsp` its tablespoon, of
+  the same food. Only the yellow bell pepper has the weight of our red one.
+- **`food_group`** is our own sorting, as in the table above.
+
+### Approximate values
+
+USDA has no such food, and neither has any other table we may use yet. Anar
+wants them in the app (2026-12-20), so they take the values of the most similar
+USDA food. They have `"approximate": true`, and the app must show ≈ in front of
+every number made from them. A food table or a product label with the real
+values replaces them.
+
+| Ingredient | USDA id | Similar food | Why this one |
+|---|---|---|---|
+| Təndir çörəyi (`tandoor-bread`) | 174915 | Bread, pita, white, enriched | the same simple dough; naan has oil and milk |
+| Ayran (`ayran`) | 170874 | Milk, buttermilk, fluid, cultured, lowfat | thin, sour and salted; 40 kcal |
+| Motal pendiri (`motal`) | 173420 | Cheese, feta | salty cheese, often from sheep's milk |
+| Suluquni (`suluguni`) | 170845 | Cheese, mozzarella, whole milk | also a stretched cheese; suluguni is saltier |
+| Qaymaq (qatı) (`kaymak`) | 170859 | Cream, fluid, heavy whipping | **weak match:** thick qaymaq can have much more fat, so the real calories are probably higher |
+| Sucuk (`sujuk`) | 172940 | Thuringer, cervelat, summer sausage, beef, pork | fermented sausage; sucuk has no pork |
+| Basturma (`basturma`) | 170604 | Beef, cured, dried | salted, dried beef |
+| Kütüm (`kutum`) | 171952 | Fish, carp, raw | the same fish family |
+| Kilkə (`kilka`) | 175116 | Fish, herring, Atlantic, raw | the same fish family; raw, not salted |
+| Alça (`cherry-plum`) | 169949 | Plums, raw | a kind of plum, only more sour |
+| Zoğal (`cornelian-cherry`) | 173954 | Cherries, sour, red, raw | a small, sour fruit with a stone |
+| Əzgil (`medlar`) | 168163 | Quinces, raw | a relative of the quince |
+| Zirinc (quru) (`dried-barberries`) | 171724 | Currants, zante, dried | small dried berries; zirinc is less sweet |
+| Təzə tərxun (`tarragon`) | 170416 | Parsley, fresh | fresh green herb |
+| Kəvər (`kavar`) | 169994 | Chives, raw | the same plant family (*Allium*) |
+| Narşərab (`narsharab`) | 168820 | Molasses | thick boiled syrup; narşərab is more sour |
+| Doşab (`doshab`) | 168820 | Molasses | thick boiled syrup |
