@@ -11,10 +11,10 @@ import '../../recipes/domain/recipe_builders.dart';
 
 final _today = DateTime(2026, 12, 18);
 
-final _plov = testRecipe(
+final Recipe _plov = testRecipe(
   id: 'plov',
   ingredients: [
-    RecipeIngredient(ingredient: testIngredient(id: 'rice'), amount: 100),
+    RecipeIngredient(ingredient: testIngredient(), amount: 100),
     RecipeIngredient(ingredient: testIngredient(id: 'lamb'), amount: 100),
   ],
 );
@@ -90,9 +90,7 @@ void main() {
   test('counts an ingredient two recipes need once', () {
     final soup = testRecipe(
       id: 'soup',
-      ingredients: [
-        RecipeIngredient(ingredient: testIngredient(id: 'rice'), amount: 50),
-      ],
+      ingredients: [RecipeIngredient(ingredient: testIngredient(), amount: 50)],
     );
     final entries = _entries(
       [_plan('plov'), _plan('soup')],
