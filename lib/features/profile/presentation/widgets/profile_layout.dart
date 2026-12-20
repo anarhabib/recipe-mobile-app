@@ -33,6 +33,14 @@ abstract final class ProfileLayout {
     rowInset,
   );
 
+  // Account pages.
+  static const fieldInset = 20.0;
+  static const fieldIcon = 22.0;
+  static const brandIcon = 20.0;
+  static const spinner = 22.0;
+  static const spinnerStroke = 2.5;
+  static const stillSpinner = 0.75;
+
   // Photo credits: the photo sits the same distance from two edges.
   static const creditPhoto = 72.0;
   static const creditInset = 12.0;

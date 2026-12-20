@@ -21,6 +21,18 @@ enum AppRoute {
   /// The ingredients at home. Open it with `pushNamed` from Profile.
   pantry('/profile/pantry'),
 
+  /// Logging in, signing up and asking for a new password.
+  signIn('/profile/sign-in'),
+
+  /// Where the user picks their `@name`, once.
+  pickHandle('/profile/name'),
+
+  /// A new password, after the link in the "forgot password" email.
+  newPassword('/profile/new-password'),
+
+  /// Who is signed in, with logging out and deleting the account.
+  account('/profile/account'),
+
   /// Every recipe of one `MealCategory`, by its name. For world kitchens,
   /// give the kitchen's id as the query parameter `kitchen`.
   category('/category/:category'),

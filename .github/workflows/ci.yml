@@ -1,8 +1,13 @@
-# Checks the app on GitHub after every push, on any branch.
+# Checks the app on GitHub after every push, on any branch. When everything
+# passes, the branch gets a pull request, which is merged into main by itself.
 # Results are in the Actions tab, and as a tick or a cross next to the commit.
 name: CI
 
-on: push
+on:
+  push:
+  # A draft waits. It is merged once it is marked as ready.
+  pull_request:
+    types: [reopened, ready_for_review]
 
 # The checks only read the code, so they get no right to change anything.
 permissions:
@@ -37,3 +42,64 @@ jobs:
 
       - name: Test
         run: flutter test
+
+  merge:
+    name: Open and merge the pull request
+    needs: check
+    # Only our own branches. The repo is public, so anyone can open a pull
+    # request from a copy of it, and those are never merged by themselves.
+    if: >-
+      github.ref != 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Open a pull request if there is none, and merge it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHECKED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          found=$(gh api --method GET "repos/$GH_REPO/pulls" \
+            -f state=open -f base=main -f head="$OWNER:$BRANCH" \
+            --jq '.[] | "\(.number) \(.draft)"')
+          read -r number draft <<< "$found"
+          if [ "$draft" = "true" ]; then
+            echo "#$number is a draft, so it waits."
+            exit 0
+          fi
+
+          if [ -z "$number" ]; then
+            # The first line of the branch's first commit that main lacks.
+            title=$(gh api "repos/$GH_REPO/compare/main...$CHECKED" \
+              --jq '.commits[0].commit.message // "" | split("\n")[0]')
+            if [ -z "$title" ]; then
+              echo "main already has everything from $BRANCH."
+              exit 0
+            fi
+
+            # Needs Settings > Actions > General > "Allow GitHub Actions to
+            # create and approve pull requests".
+            number=$(gh api "repos/$GH_REPO/pulls" -f base=main \
+              -f head="$BRANCH" -f title="$title" \
+              -f body="Opened by itself after the checks passed." \
+              --jq '.number')
+          fi
+
+          # GitHub doesn't let a workflow change the workflows.
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$number/files" \
+            --jq '.[].filename')
+          if grep -q '^\.github/workflows/' <<< "$files"; then
+            echo "::notice::#$number changes a workflow. Merge it by hand."
+            exit 0
+          fi
+
+          # Only the commit that was checked, not one pushed in the meantime.
+          gh pr merge "$number" --merge --match-head-commit "$CHECKED"

@@ -39,11 +39,21 @@ class ProfileLinkRow extends StatelessWidget {
             spacing: AppSpacing.gap12,
             children: [
               _IconCircle(icon: icon, color: iconColor),
-              Expanded(child: Text(title, style: AppTypography.titleSmall)),
-              Text(
-                detail,
-                style: AppTypography.caption.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+              // With large text, a long detail goes under the title.
+              Expanded(
+                child: Wrap(
+                  alignment: .spaceBetween,
+                  crossAxisAlignment: .center,
+                  spacing: AppSpacing.gap12,
+                  children: [
+                    Text(title, style: AppTypography.titleSmall),
+                    Text(
+                      detail,
+                      style: AppTypography.caption.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const Icon(Icons.chevron_right_rounded),

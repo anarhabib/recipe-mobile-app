@@ -18,4 +18,48 @@ rows raise it by themselves, a new column doesn't. After adding one that the
 app reads, run:
 `update public.catalog_version set version = version + 1 where is_only;`
 
+`feature_flags` switches features without a new app version. Each app asks for
+it once per start. In the SQL editor, for example:
+
+```sql
+-- on for everyone with app version 1.4.0 or newer
+update public.feature_flags
+set enabled = true, plan_required = 'free', min_app_version = '1.4.0'
+where key = 'ordering';
+```
+
+`plan_required = 'plus'` makes it a Plus feature, and `enabled = false` switches
+it off. A new feature needs a value in `Feature` (`lib/core/flags/`) and a row
+here, added with a migration.
+
+## Accounts
+
+`profiles` has one row per account, made when the user picks the `@name`. The
+app may read its own row and write only `id` and `handle`; `plan` and
+`trust_level` belong to the server. `delete_my_account()` deletes the caller's
+account. The security advisor warns that signed-in users can call it: that is
+on purpose.
+
+Set up by hand in the dashboard of `nush-dev`:
+
+1. **Authentication > URL Configuration > Redirect URLs** (done 2026-12-20):
+   add
+   `nush://account`. Without it, links in emails and the Google page don't
+   come back to the app.
+2. **Email:** Supabase's own sender writes only to members of our Supabase
+   team, a few emails an hour. Before anyone else tests, set up a free email
+   service under **Authentication > Emails > SMTP Settings**.
+3. **Google** (done 2026-12-20, project *Nush App* in Google Cloud): make the consent screen and an OAuth client of
+   the type *Web application* with the redirect address
+   `https://fppumxfikohudnzwkgge.supabase.co/auth/v1/callback`. Put its client
+   id and secret into **Authentication > Sign In / Providers > Google**, then:
+   `update public.feature_flags set enabled = true where key = 'google_sign_in';`
+   The project is in *Testing*: only people listed under **Audience > Test
+   users** can sign in, 100 at most. Before release, complete **Branding** and
+   press **Publish app**.
+4. **Apple (Phase 6):** needs the paid Apple account: a Services ID with the
+   same redirect address, and a key. Its secret must be made again every 6
+   months. The switch is `apple_sign_in`. Never offer Google on iPhones in the
+   App Store before Apple works (App Store rule 4.8).
+
 Keys never go here. They live in `env/dev.json`, which git ignores.

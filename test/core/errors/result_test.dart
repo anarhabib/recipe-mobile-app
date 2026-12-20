@@ -9,6 +9,7 @@ String describe(Result<int> result) {
     Err(failure: NotFoundFailure(:final id)) => 'no $id',
     Err(failure: DataFailure()) => 'broken data',
     Err(failure: NetworkFailure()) => 'no internet',
+    Err(failure: AccountFailure(:final problem)) => problem.name,
   };
 }
 

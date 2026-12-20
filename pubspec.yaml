@@ -48,6 +48,7 @@ dependencies:
   json_annotation: ^4.12.0
   logging: ^1.3.0
   material_ui: ^1.1.0
+  package_info_plus: ^10.2.2
   riverpod_annotation: ^4.0.8
   share_plus: ^13.3.1
   supabase_flutter: ^2.18.5
@@ -87,6 +88,7 @@ flutter:
     # Only the photo credits. The photos themselves come from our server.
     - assets/images/recipes/CREDITS.md
     # Line icons for ingredients. Sources are in README.md there.
+    - assets/icons/brands/
     - assets/icons/ingredients/
 
   # One file per family holds every weight, from thin to black.

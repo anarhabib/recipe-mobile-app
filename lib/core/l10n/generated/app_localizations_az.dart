@@ -869,4 +869,159 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dietGlutenFree => 'Qlütensiz';
+
+  @override
+  String get account => 'Hesab';
+
+  @override
+  String get accountLogIn => 'Daxil ol';
+
+  @override
+  String get accountPickName => 'Ad seç';
+
+  @override
+  String get signInIntro => 'Hesab istəyə bağlıdır, Nush onsuz da işləyir.';
+
+  @override
+  String get signInGoogle => 'Google ilə davam et';
+
+  @override
+  String get signInApple => 'Apple ilə davam et';
+
+  @override
+  String get signInOr => 'və ya e-poçtla';
+
+  @override
+  String get signUpTitle => 'Qeydiyyat';
+
+  @override
+  String get signUpButton => 'Hesab yarat';
+
+  @override
+  String get signInToSignUp => 'Hesabın yoxdur? Qeydiyyatdan keç';
+
+  @override
+  String get signInToLogIn => 'Hesabın var? Daxil ol';
+
+  @override
+  String get signInForgot => 'Şifrəni unutmusan?';
+
+  @override
+  String get forgotTitle => 'Şifrəni yenilə';
+
+  @override
+  String get forgotIntro => 'E-poçtunu yaz, yeni şifrə üçün link göndərək.';
+
+  @override
+  String get forgotButton => 'Link göndər';
+
+  @override
+  String get fieldEmail => 'E-poçt';
+
+  @override
+  String get fieldPassword => 'Şifrə';
+
+  @override
+  String get fieldNewPassword => 'Şifrə, ən azı 8 simvol';
+
+  @override
+  String get passwordShow => 'Şifrəni göstər';
+
+  @override
+  String get passwordHide => 'Şifrəni gizlət';
+
+  @override
+  String get emailSentTitle => 'Poçtunu yoxla';
+
+  @override
+  String emailSentText(String email) {
+    return '$email ünvanına link göndərdik. Onu bu telefonda aç.';
+  }
+
+  @override
+  String get handleTitle => 'Adını seç';
+
+  @override
+  String get handleIntro =>
+      'Bu ad yalnız sənin olacaq: 3–20 kiçik latın hərfi, rəqəm və ya _. Hərflə başlasın.';
+
+  @override
+  String get handleHint => 'adın';
+
+  @override
+  String get handleSave => 'Yadda saxla';
+
+  @override
+  String get handleSavedMore => 'Hesabın hazırdır.';
+
+  @override
+  String get newPasswordTitle => 'Yeni şifrə';
+
+  @override
+  String get accountLogOut => 'Hesabdan çıx';
+
+  @override
+  String get accountDelete => 'Hesabı sil';
+
+  @override
+  String get accountDeleteTitle => 'Hesab silinsin?';
+
+  @override
+  String get accountDeleteText =>
+      'Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.';
+
+  @override
+  String get accountDeleted => 'Hesab silindi.';
+
+  @override
+  String get accountDeletedMore => 'Nush hesabsız da işləyir.';
+
+  @override
+  String get cancel => 'Ləğv et';
+
+  @override
+  String get accountError => 'Alınmadı.';
+
+  @override
+  String get problemBadEmail => 'E-poçt ünvanını yoxla.';
+
+  @override
+  String get problemShortPassword => 'Şifrə ən azı 8 simvol olmalıdır.';
+
+  @override
+  String get problemWrongLogin => 'E-poçt və ya şifrə səhvdir.';
+
+  @override
+  String get problemNotConfirmed => 'Əvvəlcə poçtuna göndərdiyimiz linki aç.';
+
+  @override
+  String get problemEmailTaken => 'Bu e-poçtla hesab var. Daxil ol.';
+
+  @override
+  String get problemEmailNotAllowed =>
+      'Bu ünvana hələ məktub göndərə bilmirik.';
+
+  @override
+  String get problemWeakPassword => 'Bu şifrəni tapmaq asandır. Başqasını yaz.';
+
+  @override
+  String get problemSamePassword => 'Bu, köhnə şifrəndir. Yenisini yaz.';
+
+  @override
+  String get problemBadHandle => '3–20 simvol yaz və hərflə başla.';
+
+  @override
+  String get problemHandleTaken => 'Bu ad tutulub. Başqasını seç.';
+
+  @override
+  String get problemTooMany => 'Çox cəhd oldu. Bir az sonra yenə yoxla.';
+
+  @override
+  String get problemLinkExpired => 'Link köhnəlib. Yenisini istə.';
+
+  @override
+  String get problemOffline => 'İnternet yoxdur. Yenidən cəhd et.';
+
+  @override
+  String get problemUnknown => 'Nəsə alınmadı. Yenidən cəhd et.';
 }

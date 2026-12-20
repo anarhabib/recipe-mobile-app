@@ -11,8 +11,12 @@ import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
+import 'package:mise/features/profile/presentation/screens/account_screen.dart';
+import 'package:mise/features/profile/presentation/screens/new_password_screen.dart';
 import 'package:mise/features/profile/presentation/screens/photo_credits_screen.dart';
+import 'package:mise/features/profile/presentation/screens/pick_handle_screen.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
+import 'package:mise/features/profile/presentation/screens/sign_in_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/favorites_screen.dart';
@@ -48,24 +52,13 @@ GoRouter appRouter(Ref ref) {
         name: AppRoute.cook.name,
         pageBuilder: cookPage,
       ),
-      GoRoute(
-        path: AppRoute.photoCredits.path,
-        name: AppRoute.photoCredits.name,
-        pageBuilder: (context, state) =>
-            fadePage(context, state, const PhotoCreditsScreen()),
-      ),
-      GoRoute(
-        path: AppRoute.favorites.path,
-        name: AppRoute.favorites.name,
-        pageBuilder: (context, state) =>
-            fadePage(context, state, const FavoritesScreen()),
-      ),
-      GoRoute(
-        path: AppRoute.pantry.path,
-        name: AppRoute.pantry.name,
-        pageBuilder: (context, state) =>
-            fadePage(context, state, const PantryScreen()),
-      ),
+      _above(AppRoute.photoCredits, const PhotoCreditsScreen()),
+      _above(AppRoute.favorites, const FavoritesScreen()),
+      _above(AppRoute.pantry, const PantryScreen()),
+      _above(AppRoute.signIn, const SignInScreen()),
+      _above(AppRoute.pickHandle, const PickHandleScreen()),
+      _above(AppRoute.newPassword, const NewPasswordScreen()),
+      _above(AppRoute.account, const AccountScreen()),
       GoRoute(
         path: AppRoute.category.path,
         name: AppRoute.category.name,
@@ -98,6 +91,15 @@ GoRouter appRouter(Ref ref) {
   ref.onDispose(router.dispose);
 
   return router;
+}
+
+/// A page above the tabs that fades in.
+GoRoute _above(AppRoute route, Widget screen) {
+  return GoRoute(
+    path: route.path,
+    name: route.name,
+    pageBuilder: (context, state) => fadePage(context, state, screen),
+  );
 }
 
 StatefulShellBranch _tab(AppRoute route, Widget screen) {

@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/opening/opening_splash.dart';
+import 'package:mise/app/router/account_steps.dart';
 import 'package:mise/app/router/app_router.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_theme.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/profile/data/account_store.dart';
+import 'package:mise/features/profile/domain/entities/account_state.dart';
 
 /// The root widget: theme, language and the router.
 ///
@@ -24,6 +31,8 @@ class _AppState extends ConsumerState<App> {
   @override
   void initState() {
     super.initState();
+    // Asks the server for the feature switches once, while the opening plays.
+    ref.read(featureFlagsProvider);
     _lifecycle = AppLifecycleListener(
       // On the same day the date is equal, and nothing is rebuilt.
       onResume: () => ref.invalidate(todayProvider),
@@ -36,8 +45,22 @@ class _AppState extends ConsumerState<App> {
     super.dispose();
   }
 
+  /// Opens the page the account needs next, such as picking a name after
+  /// the first sign-in.
+  void _followAccount(AccountState? before, AccountState now) {
+    final steps = accountSteps(before, now);
+    if (steps == null) return;
+
+    final router = ref.read(appRouterProvider)..goNamed(AppRoute.profile.name);
+    for (final step in steps) {
+      unawaited(router.pushNamed(step.name));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(accountStoreProvider, _followAccount);
+
     return MaterialApp.router(
       // The ribbon would cover the basket's number on Recipe detail.
       debugShowCheckedModeBanner: false,
