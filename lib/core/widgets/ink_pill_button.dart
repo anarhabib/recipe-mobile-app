@@ -4,8 +4,8 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
-/// A small ink button, as wide as its text, for notes on Discover such as
-/// an error.
+/// A small ink button, as wide as its text, for notes such as an error on
+/// Discover or the plan on the Basket.
 class InkPillButton extends StatelessWidget {
   const new({required this.label, required this.onTap, super.key});
 

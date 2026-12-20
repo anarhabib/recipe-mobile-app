@@ -2111,5 +2111,27 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "planToBasketTitle": "Planındakı yeməklər üçün",
+  "@planToBasketTitle": {
+    "description": "Title of the Basket card that adds what the meal plan needs."
+  },
+  "planToBasketText": "{dishes} yemək · {items} məhsul lazımdır",
+  "@planToBasketText": {
+    "description": "How many planned dishes and things to buy, not counting what is at home or already in the basket.",
+    "placeholders": {
+      "dishes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "items": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planToBasketAdd": "Səbətə at",
+  "@planToBasketAdd": {
+    "description": "Button on the plan card in the Basket."
   }
 }

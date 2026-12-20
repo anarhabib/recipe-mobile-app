@@ -383,5 +383,8 @@
   "categoryGoals": "For my goals",
   "goalsLeft": "Left today: {kcal} kcal · {protein} g protein",
   "goalsDayDone": "You've reached today's calorie goal. New ideas tomorrow.",
-  "goalsNoneFit": "No dish fits the {kcal} kcal left."
+  "goalsNoneFit": "No dish fits the {kcal} kcal left.",
+  "planToBasketTitle": "For the dishes in your plan",
+  "planToBasketText": "{dishes, plural, one{{dishes} dish} other{{dishes} dishes}} · {items, plural, one{{items} thing} other{{items} things}} to buy",
+  "planToBasketAdd": "Add"
 }

@@ -18,7 +18,10 @@ import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
 import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/order_sheet.dart';
+import 'package:mise/features/basket/presentation/widgets/plan_to_basket_card.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
+import 'package:mise/features/planner/data/plan_to_buy.dart';
+import 'package:mise/features/planner/domain/services/plan_shopping.dart';
 
 /// The Basket tab: one shopping list for all recipes, and the order bar.
 /// Design: `docs/DESIGN.md` §5 for the list, and
@@ -135,6 +138,7 @@ class _List extends ConsumerWidget {
     return Column(
       crossAxisAlignment: .stretch,
       children: [
+        const _FromPlan(),
         ShoppingListCard(
           state: state,
           languageCode: ref.watch(appLocaleProvider).languageCode,
@@ -158,6 +162,29 @@ class _List extends ConsumerWidget {
             onAction: () => context.goNamed(AppRoute.discover.name),
           ),
       ],
+    );
+  }
+}
+
+/// The plan's card, while the plan needs things that aren't in the list.
+class _FromPlan extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entries = ref.watch(planToBuyProvider);
+    if (entries.isEmpty) return const SizedBox.shrink();
+
+    final basket = ref.read(basketStoreProvider.notifier);
+
+    return PlanToBasketCard(
+      dishCount: entries.length,
+      itemCount: PlanShopping.itemCount(entries),
+      onAdd: () async {
+        for (final entry in entries) {
+          await basket.add(entry);
+        }
+      },
     );
   }
 }
