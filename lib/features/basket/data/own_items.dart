@@ -68,6 +68,9 @@ class OwnItems extends _$OwnItems {
     ]);
   }
 
+  /// Takes over the list from the account.
+  void replaceAll(List<OwnItem> items) => _save(items);
+
   void _save(List<OwnItem> items) {
     state = items;
     final dtos = [for (final item in items) OwnItemDto.fromEntity(item)];

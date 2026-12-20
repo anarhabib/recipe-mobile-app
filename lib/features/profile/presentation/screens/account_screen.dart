@@ -49,7 +49,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     if (!mounted) return;
 
     setState(() => _isDeleting = true);
-    final result = await ref.read(accountRepositoryProvider).deleteAccount();
+    final result = await ref
+        .read(accountStoreProvider.notifier)
+        .deleteAccount();
     // When it worked, the user is signed out and [_close] does the rest.
     if (!mounted || result is! Err<void>) return;
 

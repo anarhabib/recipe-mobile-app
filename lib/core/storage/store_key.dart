@@ -44,4 +44,12 @@ enum StoreKey {
 
   /// The signed-in user's profile, as JSON. Empty when nobody is signed in.
   userProfile,
+
+  /// What the account had at the last sync, one key per list, as JSON with
+  /// the user's id. Empty after the account was deleted.
+  syncedFavorites,
+  syncedPantry,
+  syncedBasket,
+  syncedOwnItems,
+  syncedMeals,
 }

@@ -51,6 +51,9 @@ class BasketStore extends _$BasketStore {
     ]);
   }
 
+  /// Takes over the list from the account.
+  void replaceAll(List<BasketEntry> entries) => _update(entries);
+
   /// Shows [entries] at once and saves them in the background. The
   /// repository logs a save that fails.
   void _update(List<BasketEntry> entries) {

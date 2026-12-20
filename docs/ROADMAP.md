@@ -88,13 +88,14 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`) |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
 | profiles | id (the auth user), handle (unique `@name`), display_name, avatar, bio, daily_calorie_goal, diet, **plan** (`free` or `plus`, from the first account), plan_until, trust_level (`new`, `trusted`), referral_code, referred_by, created_at. Only the server writes plan and trust_level |
-| favorites | user_id, recipe_id |
-| pantry_items | user_id, ingredient_id, amount (optional), added_at |
+| favorites | user_id, recipe_id, seq (the order of adding, also in the next four) |
+| pantry_items | user_id, ingredient_id, added_at (an amount can come later) |
 | custom_meals | id, user_id, name (one language, as typed), servings |
 | custom_meal_ingredients | custom_meal_id, ingredient_id, amount |
-| meal_logs | user_id, date, meal (breakfast, lunch, dinner, snack), recipe_id or custom_meal_id, servings |
+| meal_logs | user_id, id (text, made by the app from the meal), date, meal (breakfast, lunch, dinner, snack), recipe_id (custom_meal_id comes with custom meals), servings |
 | meal_plans | user_id, date, meal, recipe_id, servings |
-| basket_items | user_id, ingredient_id, recipe_id, amount, checked |
+| basket_recipes | user_id, recipe_id, servings, ingredient_ids, bought_ids. Amounts come from the recipe |
+| basket_own_items | user_id, name (as typed), amount, unit, is_bought |
 | feature_flags | key, enabled, plan_required (`free` or `plus`), min_app_version |
 | usage_counters | user_id, feature, day, count: keeps AI use under the daily caps |
 
@@ -212,7 +213,7 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
 - [x] **4.2 Recipes from Supabase:** swap `FakeRecipeRepository` for `SupabaseRecipeRepository`. Keys come from `env/dev.json`. The photos move to Supabase Storage, and the last loaded recipes and photos are kept on the phone. Last step, only after the app works from Supabase (Anar, 2026-12-20): delete `FakeRecipeRepository`, `RecipeLocalSource` and the photos from the app, and take the seed out of `pubspec.yaml`. So the very first start needs internet. `recipes.json` stays in the repo as the source of `seed.sql`, and the photo credits must still show in Profile. **Keep the app small (Anar):** saved photos get a size limit with the oldest deleted first, and cards load a smaller photo than Recipe detail. Measured before the task: the 50 photos are 7.7 MB of the app.
 - [x] **4.3 Feature flags:** `FeatureFlags` reads `feature_flags` once at start and keeps them with `LocalStore`. Every new or Plus feature asks it, so a feature can be switched on, off or into Plus without a new app version. Defaults live in the code and are off, so a first start without internet is safe.
 - [x] **4.4 Accounts with email:** sign up, log in, log out, and deleting the account inside the app (Apple requires it). `profiles` with a unique `@name` picked at sign-up, a `plan` (`free` from the start) and a `trust_level`. RLS lets nobody change their own plan; only the server writes it (Phase 9). Done now so the database never needs reshaping for Plus.
-- [ ] **4.5 Sync:** favorites, pantry, basket and diary go to the account. What is already on the phone is kept at the first login.
+- [x] **4.5 Sync:** favorites, pantry, basket and diary go to the account. What is already on the phone is kept at the first login.
 - [ ] **4.6 Google and Sign in with Apple:** Apple requires its own sign-in when an app offers Google. Testing it needs the paid Apple account (Phase 6). The app's side was built together with 4.4 (2026-12-20); Google is set up and switched on, Apple's button is off. Left: try a whole Google sign-in; before release, publish the Google project, which is in *Testing* (`supabase/README.md`). Apple in Phase 6: its keys, a test on an iPhone, and taking the app's permission back from Apple when an account is deleted (Apple requires it).
 - [x] **4.7 About 50 real recipes** across 5 kitchens, with steps, ingredients and free-license photos, in all three languages.
 

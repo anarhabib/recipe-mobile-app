@@ -50,6 +50,9 @@ class MealLogStore extends _$MealLogStore {
     _update([...logs]..remove(log));
   }
 
+  /// Takes over the list from the account.
+  void replaceAll(List<MealLog> logs) => _update(logs);
+
   /// Shows [logs] at once and saves them in the background. The repository
   /// logs a save that fails.
   void _update(List<MealLog> logs) {

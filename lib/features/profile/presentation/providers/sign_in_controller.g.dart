@@ -50,7 +50,7 @@ final class SignInControllerProvider
   }
 }
 
-String _$signInControllerHash() => r'd4eb623fba2130718315572da8751bdb6237304a';
+String _$signInControllerHash() => r'02023dd6547f5fbcaeefef58d0d786e32a03b892';
 
 /// Checks what was typed on the sign-in page and sends it.
 ///

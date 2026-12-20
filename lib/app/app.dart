@@ -6,6 +6,7 @@ import 'package:mise/app/opening/opening_splash.dart';
 import 'package:mise/app/router/account_steps.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/app/sync/account_sync.dart';
 import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -33,10 +34,18 @@ class _AppState extends ConsumerState<App> {
     super.initState();
     // Asks the server for the feature switches once, while the opening plays.
     ref.read(featureFlagsProvider);
+    // Listening keeps it at work while the app is open.
+    ref.listenManual(accountSyncProvider, (_, _) {});
     _lifecycle = AppLifecycleListener(
-      // On the same day the date is equal, and nothing is rebuilt.
-      onResume: () => ref.invalidate(todayProvider),
+      onResume: _onResume,
+      onHide: () => unawaited(ref.read(accountSyncProvider.notifier).onHide()),
     );
+  }
+
+  void _onResume() {
+    // On the same day the date is equal, and nothing is rebuilt.
+    ref.invalidate(todayProvider);
+    unawaited(ref.read(accountSyncProvider.notifier).onResume());
   }
 
   @override

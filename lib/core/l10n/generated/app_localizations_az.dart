@@ -880,7 +880,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get accountPickName => 'Ad seç';
 
   @override
-  String get signInIntro => 'Hesab istəyə bağlıdır, Nush onsuz da işləyir.';
+  String get signInIntro =>
+      'Hesabla sevimlilər, səbət, gündəlik və evdəki ərzaqlar bütün telefonlarında olur. Nush hesabsız da işləyir.';
 
   @override
   String get signInGoogle => 'Google ilə davam et';
@@ -968,7 +969,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get accountDeleteText =>
-      'Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.';
+      'Hesabın və orada saxlanan hər şey həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət, gündəlik və evdəki ərzaqlar qalacaq.';
 
   @override
   String get accountDeleted => 'Hesab silindi.';

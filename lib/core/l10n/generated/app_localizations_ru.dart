@@ -978,7 +978,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountPickName => 'Выбрать имя';
 
   @override
-  String get signInIntro => 'Аккаунт необязателен, Nush работает и без него.';
+  String get signInIntro =>
+      'С аккаунтом избранное, корзина, дневник и продукты дома будут на всех ваших телефонах. Nush работает и без него.';
 
   @override
   String get signInGoogle => 'Продолжить с Google';
@@ -1067,7 +1068,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountDeleteText =>
-      'Имя и аккаунт будут удалены навсегда. Избранное, корзина и дневник на этом телефоне останутся.';
+      'Аккаунт и всё, что в нём сохранено, будут удалены навсегда. Избранное, корзина, дневник и продукты дома останутся на этом телефоне.';
 
   @override
   String get accountDeleted => 'Аккаунт удалён.';

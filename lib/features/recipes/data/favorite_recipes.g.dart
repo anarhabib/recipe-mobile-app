@@ -44,7 +44,7 @@ final class FavoriteRecipesProvider
   }
 }
 
-String _$favoriteRecipesHash() => r'f0f386655c37adf171cc03bd20276d86e443cba5';
+String _$favoriteRecipesHash() => r'88b6287f37e7762f690015ff17a3495dc16ff1d3';
 
 /// The ids of the favorite recipes, newest first. Saved on the phone.
 

@@ -53,7 +53,7 @@ final class AccountStoreProvider
   }
 }
 
-String _$accountStoreHash() => r'8c3b420182dbccfd99f4c48fe1543e97c3fa151c';
+String _$accountStoreHash() => r'fbdf5a8e7bc107cf02fa26e3e03370c73298fd89';
 
 /// The app's one answer to "who is signed in".
 ///

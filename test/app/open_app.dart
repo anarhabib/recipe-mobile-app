@@ -11,6 +11,7 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/photos/photo_source.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
+import 'package:mise/core/sync/sync_remote.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/link_opener.dart';
 import 'package:mise/core/utils/text_sharer.dart';
@@ -32,6 +33,7 @@ import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
 import 'fake_photo.dart';
+import 'fake_sync_remote.dart';
 import 'fake_timer_notifier.dart';
 import 'seeded_recipe_repository.dart';
 
@@ -100,6 +102,7 @@ Widget testApp({
       accountRepositoryProvider.overrideWithValue(
         accounts ?? FakeAccountRepository(),
       ),
+      syncRemoteProvider.overrideWithValue(FakeSyncRemote()),
       recipeRepositoryProvider.overrideWithValue(
         recipes ?? seededRecipeRepository(),
       ),

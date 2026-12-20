@@ -48,7 +48,7 @@ final class MealLogStoreProvider
   MealLogStore create() => MealLogStore();
 }
 
-String _$mealLogStoreHash() => r'0ac11c4c26823ff7e0c1507dfafdafce8f1c6ac5';
+String _$mealLogStoreHash() => r'2981fb8b7e6e37be1093310c34bd48edf4ff78d4';
 
 /// Every meal in the diary. Recipe detail and How to make add to it, and
 /// the Diary shows it.

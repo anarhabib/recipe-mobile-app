@@ -1131,7 +1131,7 @@
   "@accountPickName": {
     "description": "On the account row, when the user has no @name yet."
   },
-  "signInIntro": "Hesab istəyə bağlıdır, Nush onsuz da işləyir.",
+  "signInIntro": "Hesabla sevimlilər, səbət, gündəlik və evdəki ərzaqlar bütün telefonlarında olur. Nush hesabsız da işləyir.",
   "@signInIntro": {
     "description": "Small text under the title of the sign-in page."
   },
@@ -1249,7 +1249,7 @@
   "@accountDeleteTitle": {
     "description": "Title of the sheet before an account is deleted."
   },
-  "accountDeleteText": "Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.",
+  "accountDeleteText": "Hesabın və orada saxlanan hər şey həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət, gündəlik və evdəki ərzaqlar qalacaq.",
   "@accountDeleteText": {
     "description": "What deleting the account does."
   },

@@ -43,6 +43,9 @@ class FavoriteRecipes extends _$FavoriteRecipes {
     ]);
   }
 
+  /// Takes over the list from the account.
+  void replaceAll(List<String> recipeIds) => _save(recipeIds);
+
   void _save(List<String> ids) {
     state = ids;
     unawaited(
