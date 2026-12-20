@@ -235,6 +235,11 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Defaults are in the code and off, so a first start without internet, or a missing row, is safe.
 - `profiles.plan` and `trust_level` are written only by Edge Functions with the service role. RLS refuses any update of them from the app. The app may read RevenueCat's customer info to unlock right after a purchase, but the server's plan is the truth.
 
+**Accounts (Phase 4)**
+- `AccountStore` (`profile/data/`) is the app's one answer to who is signed in. Every feature works without an account.
+- The app may insert only `id` and `handle` into `profiles` (column grants), and reads only its own row.
+- Deleting an account is the database function `delete_my_account()`, which can only delete its caller. Once users have photos (Phase 8) or sign in with Apple, an Edge Function must also delete the photos and take Apple's permission back.
+
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 - The app inserts a post with status `checking`. Only the moderation Edge Function moves it to `published` or `rejected`, and only auto-hide or Anar moves it to `hidden`.

@@ -41,4 +41,7 @@ enum StoreKey {
 
   /// The last feature switches from the server, as JSON.
   featureFlags,
+
+  /// The signed-in user's profile, as JSON. Empty when nobody is signed in.
+  userProfile,
 }

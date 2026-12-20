@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mise/core/flags/current_plan.dart';
 import 'package:mise/core/flags/feature.dart';
 import 'package:mise/core/flags/feature_access.dart';
 import 'package:mise/core/flags/feature_flags.dart';

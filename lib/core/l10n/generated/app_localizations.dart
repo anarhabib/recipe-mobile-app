@@ -1296,6 +1296,306 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Qlütensiz'**
   String get dietGlutenFree;
+
+  /// Title of the account page and the row on Profile that opens it.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab'**
+  String get account;
+
+  /// On the account row and the sign-in page: title and button for logging in.
+  ///
+  /// In az, this message translates to:
+  /// **'Daxil ol'**
+  String get accountLogIn;
+
+  /// On the account row, when the user has no @name yet.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad seç'**
+  String get accountPickName;
+
+  /// Small text under the title of the sign-in page.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab istəyə bağlıdır, Nush onsuz da işləyir.'**
+  String get signInIntro;
+
+  /// Button that signs in with a Google account.
+  ///
+  /// In az, this message translates to:
+  /// **'Google ilə davam et'**
+  String get signInGoogle;
+
+  /// Button that signs in with an Apple account.
+  ///
+  /// In az, this message translates to:
+  /// **'Apple ilə davam et'**
+  String get signInApple;
+
+  /// Between the Google and Apple buttons and the email field.
+  ///
+  /// In az, this message translates to:
+  /// **'və ya e-poçtla'**
+  String get signInOr;
+
+  /// Title of the sign-in page when making an account.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyat'**
+  String get signUpTitle;
+
+  /// Button that makes an account.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab yarat'**
+  String get signUpButton;
+
+  /// Link from logging in to signing up.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabın yoxdur? Qeydiyyatdan keç'**
+  String get signInToSignUp;
+
+  /// Link back to logging in.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabın var? Daxil ol'**
+  String get signInToLogIn;
+
+  /// Link that opens the form for a new password.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəni unutmusan?'**
+  String get signInForgot;
+
+  /// Title of the sign-in page when the password is forgotten.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəni yenilə'**
+  String get forgotTitle;
+
+  /// Under the title Reset password.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçtunu yaz, yeni şifrə üçün link göndərək.'**
+  String get forgotIntro;
+
+  /// Button that sends the email for a new password.
+  ///
+  /// In az, this message translates to:
+  /// **'Link göndər'**
+  String get forgotButton;
+
+  /// Placeholder of the email field.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt'**
+  String get fieldEmail;
+
+  /// Placeholder of the password field when logging in.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrə'**
+  String get fieldPassword;
+
+  /// Placeholder of the field for a new password.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrə, ən azı 8 simvol'**
+  String get fieldNewPassword;
+
+  /// Screen reader name of the eye in the password field.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəni göstər'**
+  String get passwordShow;
+
+  /// Screen reader name of the crossed eye in the password field.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəni gizlət'**
+  String get passwordHide;
+
+  /// Title after an email with a link was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Poçtunu yoxla'**
+  String get emailSentTitle;
+
+  /// After an email with a link was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'{email} ünvanına link göndərdik. Onu bu telefonda aç.'**
+  String emailSentText(String email);
+
+  /// Title of the page where the user picks their @name.
+  ///
+  /// In az, this message translates to:
+  /// **'Adını seç'**
+  String get handleTitle;
+
+  /// The rules of the @name.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu ad yalnız sənin olacaq: 3–20 kiçik latın hərfi, rəqəm və ya _. Hərflə başlasın.'**
+  String get handleIntro;
+
+  /// Placeholder after the @ in the name field.
+  ///
+  /// In az, this message translates to:
+  /// **'adın'**
+  String get handleHint;
+
+  /// Button that saves the @name or the new password.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get handleSave;
+
+  /// Second line of the message after the @name was saved.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabın hazırdır.'**
+  String get handleSavedMore;
+
+  /// Title of the page for a new password.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni şifrə'**
+  String get newPasswordTitle;
+
+  /// Button on the account page.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabdan çıx'**
+  String get accountLogOut;
+
+  /// Link on the account page, and the button that confirms it.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı sil'**
+  String get accountDelete;
+
+  /// Title of the sheet before an account is deleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab silinsin?'**
+  String get accountDeleteTitle;
+
+  /// What deleting the account does.
+  ///
+  /// In az, this message translates to:
+  /// **'Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.'**
+  String get accountDeleteText;
+
+  /// First line of the message after deleting.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab silindi.'**
+  String get accountDeleted;
+
+  /// Second line of the message after deleting.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush hesabsız da işləyir.'**
+  String get accountDeletedMore;
+
+  /// Closes a question without doing anything.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get cancel;
+
+  /// First line of the message when deleting the account failed.
+  ///
+  /// In az, this message translates to:
+  /// **'Alınmadı.'**
+  String get accountError;
+
+  /// The typed email has a mistake.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt ünvanını yoxla.'**
+  String get problemBadEmail;
+
+  /// The new password is too short.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrə ən azı 8 simvol olmalıdır.'**
+  String get problemShortPassword;
+
+  /// Logging in was refused.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt və ya şifrə səhvdir.'**
+  String get problemWrongLogin;
+
+  /// The email isn't confirmed yet.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlcə poçtuna göndərdiyimiz linki aç.'**
+  String get problemNotConfirmed;
+
+  /// Signing up with an email that has an account.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu e-poçtla hesab var. Daxil ol.'**
+  String get problemEmailTaken;
+
+  /// The server may not send to this email.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu ünvana hələ məktub göndərə bilmirik.'**
+  String get problemEmailNotAllowed;
+
+  /// The server calls the password weak.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu şifrəni tapmaq asandır. Başqasını yaz.'**
+  String get problemWeakPassword;
+
+  /// The new password is the old one.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu, köhnə şifrəndir. Yenisini yaz.'**
+  String get problemSamePassword;
+
+  /// The @name breaks the rules.
+  ///
+  /// In az, this message translates to:
+  /// **'3–20 simvol yaz və hərflə başla.'**
+  String get problemBadHandle;
+
+  /// Somebody has the @name.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu ad tutulub. Başqasını seç.'**
+  String get problemHandleTaken;
+
+  /// The server asks to wait.
+  ///
+  /// In az, this message translates to:
+  /// **'Çox cəhd oldu. Bir az sonra yenə yoxla.'**
+  String get problemTooMany;
+
+  /// A link from an email no longer works.
+  ///
+  /// In az, this message translates to:
+  /// **'Link köhnəlib. Yenisini istə.'**
+  String get problemLinkExpired;
+
+  /// The server wasn't reached.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet yoxdur. Yenidən cəhd et.'**
+  String get problemOffline;
+
+  /// Any other problem with the account.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəsə alınmadı. Yenidən cəhd et.'**
+  String get problemUnknown;
 }
 
 class _AppLocalizationsDelegate

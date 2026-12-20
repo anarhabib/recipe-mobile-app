@@ -939,4 +939,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dietGlutenFree => 'Gluten-free';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get accountLogIn => 'Log in';
+
+  @override
+  String get accountPickName => 'Pick a name';
+
+  @override
+  String get signInIntro =>
+      'An account is optional. Nush also works without one.';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get signInApple => 'Continue with Apple';
+
+  @override
+  String get signInOr => 'or with email';
+
+  @override
+  String get signUpTitle => 'Sign up';
+
+  @override
+  String get signUpButton => 'Create account';
+
+  @override
+  String get signInToSignUp => 'No account? Sign up';
+
+  @override
+  String get signInToLogIn => 'Have an account? Log in';
+
+  @override
+  String get signInForgot => 'Forgot your password?';
+
+  @override
+  String get forgotTitle => 'Reset password';
+
+  @override
+  String get forgotIntro =>
+      'Enter your email and we\'ll send a link for a new password.';
+
+  @override
+  String get forgotButton => 'Send the link';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldNewPassword => 'Password, at least 8 characters';
+
+  @override
+  String get passwordShow => 'Show the password';
+
+  @override
+  String get passwordHide => 'Hide the password';
+
+  @override
+  String get emailSentTitle => 'Check your email';
+
+  @override
+  String emailSentText(String email) {
+    return 'We sent a link to $email. Open it on this phone.';
+  }
+
+  @override
+  String get handleTitle => 'Pick your name';
+
+  @override
+  String get handleIntro =>
+      'This name will be yours alone: 3–20 small Latin letters, digits or _. Start with a letter.';
+
+  @override
+  String get handleHint => 'yourname';
+
+  @override
+  String get handleSave => 'Save';
+
+  @override
+  String get handleSavedMore => 'Your account is ready.';
+
+  @override
+  String get newPasswordTitle => 'New password';
+
+  @override
+  String get accountLogOut => 'Log out';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteText =>
+      'Your name and account will be gone for good. Favorites, basket and diary stay on this phone.';
+
+  @override
+  String get accountDeleted => 'Account deleted.';
+
+  @override
+  String get accountDeletedMore => 'Nush also works without an account.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get accountError => 'That didn\'t work.';
+
+  @override
+  String get problemBadEmail => 'Check the email address.';
+
+  @override
+  String get problemShortPassword =>
+      'The password needs at least 8 characters.';
+
+  @override
+  String get problemWrongLogin => 'Wrong email or password.';
+
+  @override
+  String get problemNotConfirmed =>
+      'First open the link we sent to your email.';
+
+  @override
+  String get problemEmailTaken =>
+      'There is an account with this email. Log in.';
+
+  @override
+  String get problemEmailNotAllowed =>
+      'We can\'t send emails to this address yet.';
+
+  @override
+  String get problemWeakPassword =>
+      'This password is easy to guess. Try another.';
+
+  @override
+  String get problemSamePassword =>
+      'That\'s your old password. Choose a new one.';
+
+  @override
+  String get problemBadHandle => 'Use 3–20 characters and start with a letter.';
+
+  @override
+  String get problemHandleTaken => 'This name is taken. Pick another.';
+
+  @override
+  String get problemTooMany => 'Too many tries. Try again later.';
+
+  @override
+  String get problemLinkExpired => 'The link has expired. Ask for a new one.';
+
+  @override
+  String get problemOffline => 'No internet. Try again.';
+
+  @override
+  String get problemUnknown => 'Something went wrong. Try again.';
 }

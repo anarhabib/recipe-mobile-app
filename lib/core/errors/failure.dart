@@ -1,3 +1,5 @@
+import 'package:mise/core/errors/account_problem.dart';
+
 /// Why something the app asked for didn't work.
 ///
 /// A failure holds no text for the user: every screen turns the failure's
@@ -42,4 +44,14 @@ final class NotFoundFailure extends Failure {
 
   @override
   String toString() => 'NotFoundFailure($id)';
+}
+
+/// The server refused something about the account, such as a wrong password.
+final class AccountFailure extends Failure {
+  const new(this.problem, [super.cause]);
+
+  final AccountProblem problem;
+
+  @override
+  String toString() => 'AccountFailure(${problem.name}, $cause)';
 }

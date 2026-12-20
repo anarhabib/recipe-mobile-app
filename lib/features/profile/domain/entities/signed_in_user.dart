@@ -1,0 +1,9 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'signed_in_user.freezed.dart';
+
+/// Who is signed in, as the sign-in service knows them.
+@freezed
+abstract class SignedInUser with _$SignedInUser {
+  const factory({required String id, required String email}) = _SignedInUser;
+}

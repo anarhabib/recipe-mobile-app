@@ -88,6 +88,7 @@ flutter:
     # Only the photo credits. The photos themselves come from our server.
     - assets/images/recipes/CREDITS.md
     # Line icons for ingredients. Sources are in README.md there.
+    - assets/icons/brands/
     - assets/icons/ingredients/
 
   # One file per family holds every weight, from thin to black.

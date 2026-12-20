@@ -5,6 +5,7 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/opening/opening_photos.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/flags/feature.dart';
 import 'package:mise/core/flags/flag_source.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/photos/photo_source.dart';
@@ -21,12 +22,15 @@ import 'package:mise/features/cooking/data/timer_notices.dart';
 import 'package:mise/features/cooking/domain/timer_notifier.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
+import 'package:mise/features/profile/domain/repositories/account_repository.dart';
 import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import 'disk_photo_credits.dart';
+import 'fake_account_repository.dart';
 import 'fake_photo.dart';
 import 'fake_timer_notifier.dart';
 import 'seeded_recipe_repository.dart';
@@ -64,6 +68,9 @@ void turnOffAnimations(WidgetTester tester) {
 ///
 /// [photos] replaces the photos, and then the opening waits for them as in
 /// the real app. Null doesn't wait, so screens can be tested while loading.
+///
+/// [accounts] is the server's side of signing in. Null has nobody signed in.
+/// [features] are the switched-on ones; all others are off.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
@@ -78,12 +85,21 @@ Widget testApp({
   TimerAlarm? ring,
   TimerNotifier? notifier,
   PhotoSource? photos,
+  AccountRepository? accounts,
+  Set<Feature> features = const {},
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
     overrides: [
-      // No internet in tests: every feature with a switch is off.
-      flagSourceProvider.overrideWithValue(() async => const []),
+      flagSourceProvider.overrideWithValue(
+        () async => [
+          for (final feature in features)
+            {'key': feature.code, 'enabled': true, 'plan_required': 'free'},
+        ],
+      ),
+      accountRepositoryProvider.overrideWithValue(
+        accounts ?? FakeAccountRepository(),
+      ),
       recipeRepositoryProvider.overrideWithValue(
         recipes ?? seededRecipeRepository(),
       ),
@@ -137,6 +153,8 @@ Future<void> openApp(
   ScreenAwake? keepAwake,
   TimerAlarm? ring,
   TimerNotifier? notifier,
+  AccountRepository? accounts,
+  Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
@@ -153,6 +171,8 @@ Future<void> openApp(
       keepAwake: keepAwake,
       ring: ring,
       notifier: notifier,
+      accounts: accounts,
+      features: features,
     ),
   );
 

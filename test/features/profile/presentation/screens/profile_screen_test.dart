@@ -3,10 +3,12 @@ import 'package:mise/app/router/nav_bar.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/features/profile/domain/entities/user_profile.dart';
 import 'package:mise/features/profile/presentation/screens/photo_credits_screen.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
 import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
 
+import '../../../../app/fake_account_repository.dart';
 import '../../../../app/open_app.dart';
 import '../profile_test_helpers.dart';
 
@@ -73,7 +75,16 @@ void main() {
 
   testWidgets('fits very large text', (tester) async {
     setScreen(tester, phoneSizes.last);
-    await openApp(tester, language: 'ru', route: AppRoute.profile);
+    await openApp(
+      tester,
+      language: 'ru',
+      route: AppRoute.profile,
+      accounts: FakeAccountRepository(
+        user: anna,
+        // As long as a name can be.
+        profile: UserProfile(id: anna.id, handle: 'm' * 20),
+      ),
+    );
 
     tester.platformDispatcher.textScaleFactorTestValue = 1.6;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

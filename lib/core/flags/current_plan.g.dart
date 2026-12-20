@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'user_plan.dart';
+part of 'current_plan.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,20 +8,17 @@ part of 'user_plan.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The plan of the user. Everyone is on the free one until accounts come:
-/// task 4.4 reads it from the user's profile.
+/// The plan in the user's profile. Free without an account.
 
 @ProviderFor(currentPlan)
 final currentPlanProvider = CurrentPlanProvider._();
 
-/// The plan of the user. Everyone is on the free one until accounts come:
-/// task 4.4 reads it from the user's profile.
+/// The plan in the user's profile. Free without an account.
 
 final class CurrentPlanProvider
     extends $FunctionalProvider<UserPlan, UserPlan, UserPlan>
     with $Provider<UserPlan> {
-  /// The plan of the user. Everyone is on the free one until accounts come:
-  /// task 4.4 reads it from the user's profile.
+  /// The plan in the user's profile. Free without an account.
   CurrentPlanProvider._()
     : super(
         from: null,
@@ -55,4 +52,4 @@ final class CurrentPlanProvider
   }
 }
 
-String _$currentPlanHash() => r'eda2ad6b364e681260740a2b3d28dafef1546d8b';
+String _$currentPlanHash() => r'c3a74fbd4d5cf34997fdcef297092fd9b2389629';

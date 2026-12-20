@@ -967,4 +967,161 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dietGlutenFree => 'Без глютена';
+
+  @override
+  String get account => 'Аккаунт';
+
+  @override
+  String get accountLogIn => 'Войти';
+
+  @override
+  String get accountPickName => 'Выбрать имя';
+
+  @override
+  String get signInIntro => 'Аккаунт необязателен, Nush работает и без него.';
+
+  @override
+  String get signInGoogle => 'Продолжить с Google';
+
+  @override
+  String get signInApple => 'Продолжить с Apple';
+
+  @override
+  String get signInOr => 'или по эл. почте';
+
+  @override
+  String get signUpTitle => 'Регистрация';
+
+  @override
+  String get signUpButton => 'Создать аккаунт';
+
+  @override
+  String get signInToSignUp => 'Нет аккаунта? Зарегистрируйся';
+
+  @override
+  String get signInToLogIn => 'Есть аккаунт? Войди';
+
+  @override
+  String get signInForgot => 'Не помнишь пароль?';
+
+  @override
+  String get forgotTitle => 'Сброс пароля';
+
+  @override
+  String get forgotIntro =>
+      'Напиши свою почту, и мы пришлём ссылку для нового пароля.';
+
+  @override
+  String get forgotButton => 'Отправить ссылку';
+
+  @override
+  String get fieldEmail => 'Эл. почта';
+
+  @override
+  String get fieldPassword => 'Пароль';
+
+  @override
+  String get fieldNewPassword => 'Пароль, минимум 8 символов';
+
+  @override
+  String get passwordShow => 'Показать пароль';
+
+  @override
+  String get passwordHide => 'Скрыть пароль';
+
+  @override
+  String get emailSentTitle => 'Проверь почту';
+
+  @override
+  String emailSentText(String email) {
+    return 'Мы отправили ссылку на $email. Открой её на этом телефоне.';
+  }
+
+  @override
+  String get handleTitle => 'Выбери имя';
+
+  @override
+  String get handleIntro =>
+      'Это имя будет только твоим: 3–20 строчных латинских букв, цифр или _. Начни с буквы.';
+
+  @override
+  String get handleHint => 'имя';
+
+  @override
+  String get handleSave => 'Сохранить';
+
+  @override
+  String get handleSavedMore => 'Аккаунт готов.';
+
+  @override
+  String get newPasswordTitle => 'Новый пароль';
+
+  @override
+  String get accountLogOut => 'Выйти из аккаунта';
+
+  @override
+  String get accountDelete => 'Удалить аккаунт';
+
+  @override
+  String get accountDeleteTitle => 'Удалить аккаунт?';
+
+  @override
+  String get accountDeleteText =>
+      'Имя и аккаунт будут удалены навсегда. Избранное, корзина и дневник на этом телефоне останутся.';
+
+  @override
+  String get accountDeleted => 'Аккаунт удалён.';
+
+  @override
+  String get accountDeletedMore => 'Nush работает и без аккаунта.';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get accountError => 'Не получилось.';
+
+  @override
+  String get problemBadEmail => 'Проверь адрес почты.';
+
+  @override
+  String get problemShortPassword => 'В пароле должно быть минимум 8 символов.';
+
+  @override
+  String get problemWrongLogin => 'Неверная почта или пароль.';
+
+  @override
+  String get problemNotConfirmed => 'Сначала открой ссылку из нашего письма.';
+
+  @override
+  String get problemEmailTaken => 'Аккаунт с этой почтой уже есть. Войди.';
+
+  @override
+  String get problemEmailNotAllowed =>
+      'Мы пока не можем отправлять письма на этот адрес.';
+
+  @override
+  String get problemWeakPassword =>
+      'Этот пароль легко угадать. Придумай другой.';
+
+  @override
+  String get problemSamePassword => 'Это старый пароль. Придумай новый.';
+
+  @override
+  String get problemBadHandle => 'Напиши 3–20 символов, начни с буквы.';
+
+  @override
+  String get problemHandleTaken => 'Это имя занято. Выбери другое.';
+
+  @override
+  String get problemTooMany => 'Слишком много попыток. Попробуй позже.';
+
+  @override
+  String get problemLinkExpired => 'Ссылка устарела. Запроси новую.';
+
+  @override
+  String get problemOffline => 'Нет интернета. Попробуй ещё раз.';
+
+  @override
+  String get problemUnknown => 'Что-то не получилось. Попробуй ещё раз.';
 }

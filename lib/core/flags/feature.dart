@@ -5,7 +5,13 @@
 /// table `feature_flags` has a row that switches it on.
 enum Feature {
   /// Ordering the basket from a market (Phase 7).
-  ordering('ordering');
+  ordering('ordering'),
+
+  /// "Continue with Google" on the sign-in page.
+  googleSignIn('google_sign_in'),
+
+  /// "Continue with Apple". Needs the paid Apple account (Phase 6).
+  appleSignIn('apple_sign_in');
 
   new(this.code);
 

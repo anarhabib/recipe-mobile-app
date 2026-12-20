@@ -1,4 +1,5 @@
 import 'package:mise/core/flags/app_version.dart';
+import 'package:mise/core/flags/current_plan.dart';
 import 'package:mise/core/flags/feature.dart';
 import 'package:mise/core/flags/feature_access.dart';
 import 'package:mise/core/flags/feature_flag.dart';

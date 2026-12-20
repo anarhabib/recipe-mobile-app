@@ -12,14 +12,15 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/profile/presentation/widgets/account_row.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
 import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 
-/// The Profile tab: the app's language, the favorite recipes, the pantry,
-/// and a small link to the photo credits at the bottom. Goals join it in
-/// their own task.
+/// The Profile tab: the app's language, the account, the favorite recipes,
+/// the pantry, and a small link to the photo credits at the bottom. Goals
+/// join it in their own task.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -76,8 +77,10 @@ class _Content extends ConsumerWidget {
           child: LanguageRow(selected: selected, onSelected: onSelected),
         ),
         const SizedBox(height: AppSpacing.gap14),
+        const RiseIn(order: 2, child: AccountRow()),
+        const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 2,
+          order: 3,
           child: ProfileLinkRow(
             icon: Icons.favorite_rounded,
             iconColor: AppPalette.of(context).tomato,
@@ -90,7 +93,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 3,
+          order: 4,
           child: ProfileLinkRow(
             icon: Icons.kitchen_outlined,
             iconColor: Theme.of(context).colorScheme.primary,

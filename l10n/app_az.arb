@@ -1118,5 +1118,211 @@
   "dietGlutenFree": "Qlütensiz",
   "@dietGlutenFree": {
     "description": "A diet a recipe fits."
+  },
+  "account": "Hesab",
+  "@account": {
+    "description": "Title of the account page and the row on Profile that opens it."
+  },
+  "accountLogIn": "Daxil ol",
+  "@accountLogIn": {
+    "description": "On the account row and the sign-in page: title and button for logging in."
+  },
+  "accountPickName": "Ad seç",
+  "@accountPickName": {
+    "description": "On the account row, when the user has no @name yet."
+  },
+  "signInIntro": "Hesab istəyə bağlıdır, Nush onsuz da işləyir.",
+  "@signInIntro": {
+    "description": "Small text under the title of the sign-in page."
+  },
+  "signInGoogle": "Google ilə davam et",
+  "@signInGoogle": {
+    "description": "Button that signs in with a Google account."
+  },
+  "signInApple": "Apple ilə davam et",
+  "@signInApple": {
+    "description": "Button that signs in with an Apple account."
+  },
+  "signInOr": "və ya e-poçtla",
+  "@signInOr": {
+    "description": "Between the Google and Apple buttons and the email field."
+  },
+  "signUpTitle": "Qeydiyyat",
+  "@signUpTitle": {
+    "description": "Title of the sign-in page when making an account."
+  },
+  "signUpButton": "Hesab yarat",
+  "@signUpButton": {
+    "description": "Button that makes an account."
+  },
+  "signInToSignUp": "Hesabın yoxdur? Qeydiyyatdan keç",
+  "@signInToSignUp": {
+    "description": "Link from logging in to signing up."
+  },
+  "signInToLogIn": "Hesabın var? Daxil ol",
+  "@signInToLogIn": {
+    "description": "Link back to logging in."
+  },
+  "signInForgot": "Şifrəni unutmusan?",
+  "@signInForgot": {
+    "description": "Link that opens the form for a new password."
+  },
+  "forgotTitle": "Şifrəni yenilə",
+  "@forgotTitle": {
+    "description": "Title of the sign-in page when the password is forgotten."
+  },
+  "forgotIntro": "E-poçtunu yaz, yeni şifrə üçün link göndərək.",
+  "@forgotIntro": {
+    "description": "Under the title Reset password."
+  },
+  "forgotButton": "Link göndər",
+  "@forgotButton": {
+    "description": "Button that sends the email for a new password."
+  },
+  "fieldEmail": "E-poçt",
+  "@fieldEmail": {
+    "description": "Placeholder of the email field."
+  },
+  "fieldPassword": "Şifrə",
+  "@fieldPassword": {
+    "description": "Placeholder of the password field when logging in."
+  },
+  "fieldNewPassword": "Şifrə, ən azı 8 simvol",
+  "@fieldNewPassword": {
+    "description": "Placeholder of the field for a new password."
+  },
+  "passwordShow": "Şifrəni göstər",
+  "@passwordShow": {
+    "description": "Screen reader name of the eye in the password field."
+  },
+  "passwordHide": "Şifrəni gizlət",
+  "@passwordHide": {
+    "description": "Screen reader name of the crossed eye in the password field."
+  },
+  "emailSentTitle": "Poçtunu yoxla",
+  "@emailSentTitle": {
+    "description": "Title after an email with a link was sent."
+  },
+  "emailSentText": "{email} ünvanına link göndərdik. Onu bu telefonda aç.",
+  "@emailSentText": {
+    "description": "After an email with a link was sent.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "a@example.com"
+      }
+    }
+  },
+  "handleTitle": "Adını seç",
+  "@handleTitle": {
+    "description": "Title of the page where the user picks their @name."
+  },
+  "handleIntro": "Bu ad yalnız sənin olacaq: 3–20 kiçik latın hərfi, rəqəm və ya _. Hərflə başlasın.",
+  "@handleIntro": {
+    "description": "The rules of the @name."
+  },
+  "handleHint": "adın",
+  "@handleHint": {
+    "description": "Placeholder after the @ in the name field."
+  },
+  "handleSave": "Yadda saxla",
+  "@handleSave": {
+    "description": "Button that saves the @name or the new password."
+  },
+  "handleSavedMore": "Hesabın hazırdır.",
+  "@handleSavedMore": {
+    "description": "Second line of the message after the @name was saved."
+  },
+  "newPasswordTitle": "Yeni şifrə",
+  "@newPasswordTitle": {
+    "description": "Title of the page for a new password."
+  },
+  "accountLogOut": "Hesabdan çıx",
+  "@accountLogOut": {
+    "description": "Button on the account page."
+  },
+  "accountDelete": "Hesabı sil",
+  "@accountDelete": {
+    "description": "Link on the account page, and the button that confirms it."
+  },
+  "accountDeleteTitle": "Hesab silinsin?",
+  "@accountDeleteTitle": {
+    "description": "Title of the sheet before an account is deleted."
+  },
+  "accountDeleteText": "Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.",
+  "@accountDeleteText": {
+    "description": "What deleting the account does."
+  },
+  "accountDeleted": "Hesab silindi.",
+  "@accountDeleted": {
+    "description": "First line of the message after deleting."
+  },
+  "accountDeletedMore": "Nush hesabsız da işləyir.",
+  "@accountDeletedMore": {
+    "description": "Second line of the message after deleting."
+  },
+  "cancel": "Ləğv et",
+  "@cancel": {
+    "description": "Closes a question without doing anything."
+  },
+  "accountError": "Alınmadı.",
+  "@accountError": {
+    "description": "First line of the message when deleting the account failed."
+  },
+  "problemBadEmail": "E-poçt ünvanını yoxla.",
+  "@problemBadEmail": {
+    "description": "The typed email has a mistake."
+  },
+  "problemShortPassword": "Şifrə ən azı 8 simvol olmalıdır.",
+  "@problemShortPassword": {
+    "description": "The new password is too short."
+  },
+  "problemWrongLogin": "E-poçt və ya şifrə səhvdir.",
+  "@problemWrongLogin": {
+    "description": "Logging in was refused."
+  },
+  "problemNotConfirmed": "Əvvəlcə poçtuna göndərdiyimiz linki aç.",
+  "@problemNotConfirmed": {
+    "description": "The email isn't confirmed yet."
+  },
+  "problemEmailTaken": "Bu e-poçtla hesab var. Daxil ol.",
+  "@problemEmailTaken": {
+    "description": "Signing up with an email that has an account."
+  },
+  "problemEmailNotAllowed": "Bu ünvana hələ məktub göndərə bilmirik.",
+  "@problemEmailNotAllowed": {
+    "description": "The server may not send to this email."
+  },
+  "problemWeakPassword": "Bu şifrəni tapmaq asandır. Başqasını yaz.",
+  "@problemWeakPassword": {
+    "description": "The server calls the password weak."
+  },
+  "problemSamePassword": "Bu, köhnə şifrəndir. Yenisini yaz.",
+  "@problemSamePassword": {
+    "description": "The new password is the old one."
+  },
+  "problemBadHandle": "3–20 simvol yaz və hərflə başla.",
+  "@problemBadHandle": {
+    "description": "The @name breaks the rules."
+  },
+  "problemHandleTaken": "Bu ad tutulub. Başqasını seç.",
+  "@problemHandleTaken": {
+    "description": "Somebody has the @name."
+  },
+  "problemTooMany": "Çox cəhd oldu. Bir az sonra yenə yoxla.",
+  "@problemTooMany": {
+    "description": "The server asks to wait."
+  },
+  "problemLinkExpired": "Link köhnəlib. Yenisini istə.",
+  "@problemLinkExpired": {
+    "description": "A link from an email no longer works."
+  },
+  "problemOffline": "İnternet yoxdur. Yenidən cəhd et.",
+  "@problemOffline": {
+    "description": "The server wasn't reached."
+  },
+  "problemUnknown": "Nəsə alınmadı. Yenidən cəhd et.",
+  "@problemUnknown": {
+    "description": "Any other problem with the account."
   }
 }

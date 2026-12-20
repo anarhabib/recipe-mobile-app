@@ -1,0 +1,37 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/core/flags/user_plan.dart';
+import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
+import 'package:mise/features/profile/domain/entities/user_profile.dart';
+
+part 'account_state.freezed.dart';
+
+/// The account of this phone. The app works without one.
+@freezed
+abstract class AccountState with _$AccountState {
+  const factory({
+    /// Null when nobody is signed in.
+    SignedInUser? user,
+
+    /// Null while it isn't loaded yet, or couldn't be.
+    UserProfile? profile,
+    @Default(false) bool isLoading,
+
+    /// The user came from the "forgot password" email and must pick a new
+    /// password.
+    @Default(false) bool needsNewPassword,
+
+    /// The link from an email was too old, so nobody was signed in.
+    @Default(false) bool hasExpiredLink,
+  }) = _AccountState;
+
+  const new _();
+
+  bool get isSignedIn => user != null;
+
+  String? get handle => profile?.handle;
+
+  UserPlan get plan => profile?.plan ?? UserPlan.free;
+
+  /// Signed in, and the server says there is no name yet.
+  bool get needsHandle => profile != null && handle == null;
+}
