@@ -96,7 +96,7 @@ class _Clock extends StatelessWidget {
   }
 }
 
-/// The ring turns, grows and fades in once when it first appears.
+/// The ring grows a little and fades in once when it first appears.
 class _RingEnter extends StatelessWidget {
   const new({required this.child});
 
@@ -109,16 +109,12 @@ class _RingEnter extends StatelessWidget {
       duration: ReducedMotion.duration(context, AppDurations.timerRingEnter),
       child: child,
       builder: (context, time, child) {
-        // The movement springs past its end; the fade must not.
-        final moved = AppCurves.plateDrop.transform(time);
-        final scale = lerpDouble(CookLayout.ringEnterScale, 1, moved) ?? 1;
+        final progress = AppCurves.smoothOut.transform(time);
+        final scale = lerpDouble(CookLayout.ringEnterScale, 1, progress) ?? 1;
 
         return Opacity(
-          opacity: AppCurves.smoothOut.transform(time),
-          child: Transform.rotate(
-            angle: CookLayout.ringEnterTurn * (1 - moved),
-            child: Transform.scale(scale: scale, child: child),
-          ),
+          opacity: progress,
+          child: Transform.scale(scale: scale, child: child),
         );
       },
     );

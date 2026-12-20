@@ -9,10 +9,6 @@ abstract final class DiaryLayout {
   /// Side padding of the cards. Texts outside them use the screen's 20 px.
   static const cardSide = 16.0;
 
-  // Entrances: the blocks, and the meal rows (animation 20).
-  static const riseDistance = 22.0;
-  static const mealRise = 8.0;
-
   static const addHeight = 44.0;
   static const addIcon = 18.0;
 

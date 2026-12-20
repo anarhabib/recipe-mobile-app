@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_action_button.dart';
@@ -27,9 +26,7 @@ class LogMealButton extends StatelessWidget {
 
     return BlurSwap(
       scaleFrom: RecipeDetailLayout.morphScale,
-      blur: RecipeDetailLayout.morphBlur,
       duration: AppDurations.buttonMorph,
-      scaleCurve: AppCurves.spring,
       child: inDiary
           ? RecipeActionButton(
               key: const ValueKey('in diary'),

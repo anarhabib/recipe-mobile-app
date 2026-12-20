@@ -163,24 +163,23 @@ void main() {
     ]);
   });
 
-  testWidgets('See all shows a heart only on favorites', (tester) async {
+  testWidgets('the heart on a listed card adds and removes it', (tester) async {
     await openDiscover(tester);
     await pickChip(tester, 'Doyumlu');
-    await _drag(tester, 200);
     expect(find.byType(PhotoCardHeart), findsNothing);
 
     await tester.tap(find.text('Hamısına bax'));
     await tester.pumpAndSettle();
 
-    final card = find.ancestor(
-      of: find.byType(PhotoCardHeart),
-      matching: find.byType(RecipePhotoCard),
-    );
-    expect(tester.widget<RecipePhotoCard>(card).recipe.id, 'shah-plov');
-    expect(
-      find.bySemanticsLabel(RegExp('Şah plov.*Sevimlilərdə')),
-      findsOneWidget,
-    );
+    final heart = find.bySemanticsLabel(RegExp('Şah plov.*Sevimlilərdə'));
+    await tester.tap(heart);
+    await tester.pumpAndSettle();
+    expect(_favorites(tester), ['shah-plov']);
+
+    // Still the list: the tap didn't open the recipe.
+    await tester.tap(heart);
+    await tester.pumpAndSettle();
+    expect(_favorites(tester), isEmpty);
   });
 
   testWidgets('See all lists the picked kitchen', (tester) async {
@@ -206,6 +205,16 @@ void main() {
     await tester.tap(find.text('Sevimlilər'));
     await tester.pumpAndSettle();
     expect(listedDishes(tester), ['menemen', 'shah-plov']);
+
+    // Removed by mistake: the card stays, and the heart brings it back.
+    final heart = find.byType(PhotoCardHeart).first;
+    await tester.tap(heart);
+    await tester.pumpAndSettle();
+    expect(_favorites(tester), ['shah-plov']);
+    expect(listedDishes(tester), ['menemen', 'shah-plov']);
+    await tester.tap(heart);
+    await tester.pumpAndSettle();
+    expect(_favorites(tester), ['menemen', 'shah-plov']);
 
     // The card decodes its photo before it opens the recipe, and the file is
     // read in real time, which the test's fake clock never passes. Decoding

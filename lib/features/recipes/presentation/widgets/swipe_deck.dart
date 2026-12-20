@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
 import 'package:mise/features/recipes/domain/services/swipe_judge.dart';
@@ -82,7 +83,7 @@ class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
       width: width,
     );
     if (choice == null) {
-      return _motion.springBack(
+      return _motion.glideBack(
         ReducedMotion.duration(context, AppDurations.swipeBack),
       );
     }
@@ -136,13 +137,16 @@ class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
               onHorizontalDragCancel: () => _letGo(0, width),
               child: _cards(width),
             ),
-            SwipeButtons(
-              isFavorite: isFavorite,
-              likes: _likes,
-              onSkip: () => unawaited(_swipe(.skip, width)),
-              onFavorite: () => isFavorite && !_isLeaving
-                  ? widget.onUnfavorite(_top)
-                  : unawaited(_swipe(.favorite, width)),
+            RiseIn(
+              order: 2,
+              child: SwipeButtons(
+                isFavorite: isFavorite,
+                likes: _likes,
+                onSkip: () => unawaited(_swipe(.skip, width)),
+                onFavorite: () => isFavorite && !_isLeaving
+                    ? widget.onUnfavorite(_top)
+                    : unawaited(_swipe(.favorite, width)),
+              ),
             ),
           ],
         );

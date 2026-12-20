@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_mesh.dart';
@@ -63,9 +62,7 @@ class RecipeActions extends StatelessWidget {
               flex: RecipeDetailLayout.basketFlex,
               child: BlurSwap(
                 scaleFrom: RecipeDetailLayout.morphScale,
-                blur: RecipeDetailLayout.morphBlur,
                 duration: AppDurations.buttonMorph,
-                scaleCurve: AppCurves.spring,
                 child: _BasketButton(
                   key: ValueKey((inBasket, missingCount == 0)),
                   missingCount: missingCount,

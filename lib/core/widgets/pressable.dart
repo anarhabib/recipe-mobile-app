@@ -4,7 +4,7 @@ import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 
 /// Makes [child] a button that shrinks a little while a finger is on it
-/// (animation 29 in `docs/DESIGN.md`).
+/// and springs back softly (animation 29 in `docs/DESIGN.md`).
 ///
 /// Screen readers hear a button. Give [semanticLabel] when [child] has no
 /// text, such as an icon-only button.
@@ -12,8 +12,7 @@ class Pressable extends StatefulWidget {
   const new({
     required this.onTap,
     required this.child,
-    this.pressedScale = 0.96,
-    this.duration = AppDurations.press,
+    this.pressedScale = 0.97,
     this.semanticLabel,
     this.toggled,
     this.onPressedChanged,
@@ -23,13 +22,10 @@ class Pressable extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
 
-  /// How small [child] gets while pressed: 0.92 to 0.97 in the design.
-  /// Above 1 it grows instead, like the tab bar's lens (animation 32).
+  /// How small [child] gets while pressed: 0.97, or 0.98 for rows and big
+  /// cards.
   final double pressedScale;
 
-  /// How long the scale takes. Tab bar buttons use the slower
-  /// [AppDurations.lensPress].
-  final Duration duration;
   final String? semanticLabel;
 
   /// For a button that is on or off, such as a ticked ingredient. Screen
@@ -68,8 +64,11 @@ class _PressableState extends State<Pressable> {
         behavior: .opaque,
         child: AnimatedScale(
           scale: _isPressed ? widget.pressedScale : 1,
-          duration: ReducedMotion.duration(context, widget.duration),
-          curve: AppCurves.spring,
+          duration: ReducedMotion.duration(
+            context,
+            _isPressed ? AppDurations.press : AppDurations.pressRelease,
+          ),
+          curve: _isPressed ? AppCurves.smoothOut : AppCurves.tapSpring,
           child: widget.child,
         ),
       ),

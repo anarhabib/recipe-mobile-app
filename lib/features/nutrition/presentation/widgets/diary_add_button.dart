@@ -19,7 +19,6 @@ class DiaryAddButton extends StatelessWidget {
 
     return Pressable(
       onTap: onTap,
-      pressedScale: 0.95,
       child: SizedBox(
         height: AppSpacing.tapTarget,
         child: Center(

@@ -59,7 +59,6 @@ class _OrderButtonState extends State<OrderButton> {
           borderRadius: AppRadii.pill,
           boxShadow: AppShadows.darkButton,
         ),
-        // The stretching knob overshoots a little; the pill cuts it off.
         child: ClipRRect(
           borderRadius: AppRadii.pill,
           child: LayoutBuilder(

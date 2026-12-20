@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
@@ -9,7 +9,6 @@ import 'package:mise/features/recipes/presentation/widgets/category_selector.dar
 import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
 import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
 
 /// Discover below the headline: the meal categories, the world kitchens
@@ -38,8 +37,8 @@ class DiscoverBody extends StatelessWidget {
       crossAxisAlignment: .stretch,
       children: [
         const SizedBox(height: AppSpacing.gap16),
-        DiscoverRise(
-          delay: AppDurations.discoverCategoriesDelay,
+        RiseIn(
+          order: 1,
           child: CategorySelector(
             selected: state.category,
             coverOf: state.coverOf,
@@ -63,13 +62,16 @@ class DiscoverBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
-              CategoryTitle(
-                title: CategoryTitle.textOf(
-                  AppLocalizations.of(context),
-                  state,
-                  languageCode,
+              RiseIn(
+                order: 1,
+                child: CategoryTitle(
+                  title: CategoryTitle.textOf(
+                    AppLocalizations.of(context),
+                    state,
+                    languageCode,
+                  ),
+                  onSeeAll: state.shown.isEmpty ? null : onSeeAll,
                 ),
-                onSeeAll: state.shown.isEmpty ? null : onSeeAll,
               ),
               DiscoverDeck(
                 state: state,

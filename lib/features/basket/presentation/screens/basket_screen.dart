@@ -7,6 +7,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/shopping_list_text.dart';
 import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/presentation/providers/basket_controller.dart';
@@ -15,7 +16,6 @@ import 'package:mise/features/basket/presentation/widgets/basket_body.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_header.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_rise.dart';
 import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/order_sheet.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
@@ -101,10 +101,10 @@ class _Content extends StatelessWidget {
     final texts = AppLocalizations.of(context);
 
     return BasketBody(
-      list: BasketRise(order: 1, child: _List(state: state)),
+      list: RiseIn(order: 1, child: _List(state: state)),
       orderBar: state.isEmpty
           ? null
-          : BasketRise(
+          : RiseIn(
               order: 2,
               child: OrderBar(
                 onTap: () => showOrderSheet(

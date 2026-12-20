@@ -91,7 +91,6 @@ class _RingPainter extends CustomPainter {
 
     canvas.drawOval(ring, stroke..color = trackColor);
 
-    // Springy curves go a little past the end, but never past a full ring.
     final sweep = progress.clamp(0.0, 1.0) * 2 * math.pi;
     if (sweep <= 0) return;
 

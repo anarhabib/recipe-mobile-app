@@ -23,7 +23,7 @@ class ChoiceRow extends StatelessWidget {
       builder: (context, shown, row) => Opacity(
         opacity: shown,
         child: Transform.translate(
-          offset: Offset(0, DiscoverLayout.riseDistance * (1 - shown)),
+          offset: Offset(0, DiscoverLayout.choiceRise * (1 - shown)),
           child: row,
         ),
       ),

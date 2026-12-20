@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_rise.dart';
+import 'package:mise/core/widgets/nush_badge.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 
-/// The greeting and the two-weight headline at the top of Discover.
+/// The top of Discover: the greeting with the small logo, and the
+/// two-weight headline.
 ///
 /// The design greets the user by name, with an avatar and a bell. Those wait
 /// for accounts and notifications.
@@ -20,11 +21,20 @@ class DiscoverHeader extends StatelessWidget {
       crossAxisAlignment: .start,
       spacing: AppSpacing.gap16,
       children: [
-        DiscoverRise(
-          child: Text(texts.discoverGreeting, style: AppTypography.labelStrong),
+        // The badge doesn't rise: the opening lands on it.
+        Row(
+          mainAxisAlignment: .spaceBetween,
+          children: [
+            RiseIn(
+              child: Text(
+                texts.discoverGreeting,
+                style: AppTypography.labelStrong,
+              ),
+            ),
+            const NushBadge(),
+          ],
         ),
-        DiscoverRise(
-          delay: AppDurations.discoverHeadlineDelay,
+        RiseIn(
           child: Text.rich(
             TextSpan(
               children: [

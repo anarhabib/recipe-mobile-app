@@ -35,7 +35,7 @@ class NavBar extends ConsumerWidget {
   /// Closes search.
   final VoidCallback onBack;
 
-  /// How far search has opened, from 0 to 1. The spring can overshoot.
+  /// How far search has opened, from 0 to 1.
   final double progress;
 
   @override

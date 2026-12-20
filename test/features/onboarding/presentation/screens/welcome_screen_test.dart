@@ -1,11 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
-import 'package:mise/features/onboarding/presentation/widgets/pulse_knob.dart';
-import 'package:mise/features/onboarding/presentation/widgets/splash_overlay.dart';
-import 'package:mise/features/onboarding/presentation/widgets/start_cooking_button.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
+import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
@@ -54,73 +53,63 @@ void main() {
       }
     }
 
-    testWidgets('the poke bowl photo from the seed fills the screen', (
-      tester,
-    ) async {
-      final bowl = await _seedRecipe('salmon-poke-bowl');
+    testWidgets('each page presents its features', (tester) async {
       _setScreen(tester, const Size(390, 844));
-
       await openApp(tester);
-
-      final photo = find.byWidgetPredicate(
-        (widget) =>
-            widget is Image &&
-            widget.image is AssetImage &&
-            (widget.image as AssetImage).assetName == bowl.image,
+      final pages = welcomePages(
+        AppLocalizations.of(tester.element(find.byType(WelcomeScreen))),
       );
-      expect(photo, findsOneWidget);
-      expect(tester.getSize(photo), const Size(390, 844));
-      // Screen readers name it from the seed, in the app's language.
-      expect(find.bySemanticsLabel(bowl.title.resolve('az')), findsOneWidget);
-    });
 
-    testWidgets('the headline holds two dish photos', (tester) async {
-      await openApp(tester);
-
-      for (final image in WelcomeLayout.chipPhotos) {
-        final chip = find.byWidgetPredicate(
-          (widget) =>
-              widget is Image &&
-              widget.image is ResizeImage &&
-              (widget.image as ResizeImage).imageProvider == AssetImage(image),
+      for (final (index, page) in pages.indexed) {
+        expect(
+          find.textContaining(page.bold, findRichText: true),
+          findsOneWidget,
         );
-        expect(chip, findsOneWidget);
-        expect(tester.getSize(chip).width, WelcomeLayout.chipSize);
+        for (final (_, text) in page.features) {
+          expect(find.text(text), findsOneWidget);
+        }
+        if (index < pages.length - 1) {
+          await tester.tap(find.text('Növbəti'));
+          await tester.pumpAndSettle();
+        }
       }
     });
 
-    testWidgets('Start cooking opens Discover', (tester) async {
-      await openApp(tester);
-
-      await tester.tap(find.text('Bişirməyə başla'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.byType(DiscoverScreen), findsOneWidget);
-    });
-
-    testWidgets('sliding the knob to the end opens Discover', (tester) async {
-      await openApp(tester);
-
-      final trackWidth = tester.getSize(find.byType(StartCookingButton)).width;
-      await tester.drag(find.byType(PulseKnob), Offset(trackWidth, 0));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.byType(DiscoverScreen), findsOneWidget);
-    });
-
-    testWidgets('a short slide springs back and stays on Welcome', (
+    testWidgets('screen readers name only the dish of the open page', (
       tester,
     ) async {
-      await openApp(tester);
-      final knobStart = tester.getTopLeft(find.byType(PulseKnob));
+      final bowl = await _seedRecipe(welcomeRecipeIds.first);
+      final menemen = await _seedRecipe(welcomeRecipeIds.last);
 
-      await tester.drag(find.byType(PulseKnob), const Offset(40, 0));
+      await openApp(tester);
+
+      final bowlName = find.bySemanticsLabel(bowl.title.resolve('az'));
+      final menemenName = find.bySemanticsLabel(menemen.title.resolve('az'));
+      expect(bowlName, findsOneWidget);
+      expect(menemenName, findsNothing);
+    });
+
+    testWidgets('the button on the last page opens Discover', (tester) async {
+      await openApp(tester);
+
+      await tester.tap(find.text('Növbəti'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Növbəti'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Başla'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(WelcomeScreen), findsOneWidget);
-      expect(tester.getTopLeft(find.byType(PulseKnob)), knobStart);
+      expect(find.byType(WelcomeScreen), findsNothing);
+      expect(find.byType(DiscoverScreen), findsOneWidget);
+    });
+
+    testWidgets('swiping turns the page', (tester) async {
+      await openApp(tester);
+
+      await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel('Səhifə 2 / 3'), findsOneWidget);
     });
 
     testWidgets('Skip opens Discover', (tester) async {
@@ -138,7 +127,7 @@ void main() {
       await tester.tap(_language('Русский'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Начать готовить'), findsOneWidget);
+      expect(find.text('Далее'), findsOneWidget);
       expect(
         tester.getSemantics(_language('Русский')),
         isSemantics(isButton: true, isSelected: true, hasTapAction: true),
@@ -154,39 +143,6 @@ void main() {
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    });
-
-    testWidgets('the splash is skipped when animations are off', (
-      tester,
-    ) async {
-      await openApp(tester);
-
-      final splash = find.descendant(
-        of: find.byType(SplashOverlay),
-        matching: find.byType(IgnorePointer),
-      );
-      expect(splash, findsNothing);
-    });
-  });
-
-  group('WelcomeScreen with animations on', () {
-    testWidgets('the splash plays, then gets out of the way', (tester) async {
-      await tester.pumpWidget(testApp());
-
-      final splash = find.descendant(
-        of: find.byType(SplashOverlay),
-        matching: find.byType(IgnorePointer),
-      );
-      expect(splash, findsOneWidget);
-
-      // Long enough for the splash, the plate, the headline and the tags.
-      await tester.pump(const Duration(seconds: 3));
-
-      expect(splash, findsNothing);
-      expect(tester.takeException(), isNull);
-
-      // The loops never end, so the test removes the screen itself.
-      await tester.pumpWidget(const SizedBox());
     });
   });
 }

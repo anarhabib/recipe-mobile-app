@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 /// Sizes of How to make, from `design/screens/Cook.dc.html`.
 abstract final class CookLayout {
   /// The photo covers this share of the screen's height, from the top.
@@ -23,10 +21,7 @@ abstract final class CookLayout {
   static const double timerSize = 250;
   static const double ringSize = 238;
   static const double ringWidth = 14;
-  static const double ringEnterScale = 0.8;
-
-  /// The ring starts turned back by 30 degrees.
-  static const double ringEnterTurn = -math.pi / 6;
+  static const double ringEnterScale = 0.96;
 
   /// The fine dashes along the empty ring.
   static const double dashLength = 2;
@@ -40,9 +35,8 @@ abstract final class CookLayout {
   static const double pulseSpread = 7;
   static const double pulseOpacity = 0.6;
 
-  /// How far the step text slides, and how blurry it starts.
-  static const double stepShift = 40;
-  static const double stepBlur = 10;
+  /// How far the step text slides.
+  static const double stepShift = 24;
 
   /// On a step without a timer the photo shows in the ring's place, but
   /// never takes more than this share of the space.
@@ -51,16 +45,14 @@ abstract final class CookLayout {
   static const double chipIcon = 18;
   static const double chipPad = 7;
   static const double chipRise = 10;
-  static const double chipScale = 0.9;
 
   static const double backIcon = 28;
   static const double actionIcon = 20;
   static const double disabledOpacity = 0.4;
   static const double bottomGap = 32;
 
-  /// The last step's button: it starts small, gets too big, then settles.
-  static const double doneStart = 0.6;
-  static const double donePeak = 1.15;
+  /// The last step's button: it grows from this size.
+  static const double doneStart = 0.96;
 
   /// A sideways swipe faster than this (pixels per second) changes the step.
   static const double swipeSpeed = 300;

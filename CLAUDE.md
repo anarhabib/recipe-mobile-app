@@ -33,6 +33,14 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - Never hard-code colors, text styles, spacing, durations or curves in widgets. Use `AppColors`, `AppTypography`, `AppSpacing`, `AppRadii`, `AppDurations` and `AppCurves` from `lib/core/`.
 - **Three languages:** Azerbaijani (main), Russian and English. Never write user-facing text in a widget. Add it to all three ARB files in the same step, and ask Anar to check the Azerbaijani. Follow `docs/ARCHITECTURE.md` §12.
 - Every animation follows `docs/DESIGN.md` §4 (duration, curve, behavior) and respects `MediaQuery.disableAnimationsOf(context)`.
+- **Motion (v4, approved by Anar).** Calm, never toy-like, the same on every new page (DESIGN.md §0 and §4):
+  - Content enters only with `RiseIn` (fade and 16 px rise), one block after another with `order`. Nothing on a page may pop in without it.
+  - Every tappable thing is a `Pressable`. Changing numbers and labels use `BlurSwap` or `RollingNumber`.
+  - `smoothOut` is the default curve. A very light spring (`softSpring` for slides, `tapSpring` for sizes) is allowed only on what a finger just touched. Never use one for opacity, blur, entrances, pages or sheets.
+  - No wobble, spin, parallax, confetti or endless loop (except the Cook timer's dot and spinners).
+  - Reuse a shared widget before writing a new animation. A new one first gets a row in DESIGN.md §4.
+  - A page above the tabs is a `LightPage` with `onBack`: its Back button stays in place while the page scrolls. Never put a way back inside the scrolling part. These pages have no tab bar.
+  - Main actions are normal buttons, never sliders. `NushBadge` stands at most once on a screen, small and at one side.
 - One public widget or class per file, and `const` constructors wherever possible. Size limits are in "Code style" below.
 - Import Material from `package:material_ui/material_ui.dart`, never `package:flutter/material.dart` (deprecated in our Flutter version).
 - Use null safety properly: no `!` unless you explain why it is safe.

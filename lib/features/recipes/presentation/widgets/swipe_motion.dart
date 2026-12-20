@@ -6,7 +6,7 @@ import 'package:mise/features/recipes/domain/services/swipe_judge.dart';
 import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// Where the top card of the deck is: under the finger, flying away,
-/// springing back (39), or nudging to show that it can be swiped (40).
+/// gliding back (39), or nudging to show that it can be swiped (40).
 class SwipeMotion {
   new({required TickerProvider vsync})
     // Its value is a distance in pixels, so it has no limits.
@@ -77,7 +77,7 @@ class SwipeMotion {
     );
   }
 
-  void springBack(Duration duration) {
+  void glideBack(Duration duration) {
     _drag.animateTo(0, duration: duration, curve: AppCurves.softSpring);
   }
 

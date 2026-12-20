@@ -101,7 +101,6 @@ class _StepSwap extends StatelessWidget {
 
     return BlurSwap(
       slideFrom: Offset(shift, 0),
-      blur: CookLayout.stepBlur,
       duration: AppDurations.stepSwap,
       alignment: .topLeft,
       // As wide as the screen, so short and long steps share an edge.

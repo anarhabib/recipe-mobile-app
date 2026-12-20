@@ -44,7 +44,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(currentScale(tester), 0.96);
+    expect(currentScale(tester), 0.97);
 
     await gesture.up();
     await tester.pumpAndSettle();

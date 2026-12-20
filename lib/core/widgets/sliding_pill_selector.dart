@@ -47,7 +47,7 @@ class SlidingPillSelector extends StatelessWidget {
           children: [
             AnimatedPositioned(
               duration: ReducedMotion.duration(context, duration),
-              curve: AppCurves.spring,
+              curve: AppCurves.softSpring,
               left: selectedIndex * slotWidth,
               top: 0,
               bottom: 0,
@@ -86,7 +86,6 @@ class SlidingPillSelector extends StatelessWidget {
       excludeSemantics: true,
       child: Pressable(
         onTap: () => onSelected(index),
-        pressedScale: 0.92,
         child: itemBuilder(context, index, isSelected),
       ),
     );

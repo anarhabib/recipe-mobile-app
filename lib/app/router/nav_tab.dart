@@ -66,8 +66,6 @@ class NavTab extends StatelessWidget {
             height: NavLayout.circle,
             child: Pressable(
               onTap: onTap,
-              pressedScale: NavLayout.lensScale,
-              duration: AppDurations.lensPress,
               child: Stack(
                 fit: .expand,
                 // The badge sticks out a little.

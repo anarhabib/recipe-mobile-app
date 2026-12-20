@@ -12,6 +12,7 @@ class RecipeCardColumn extends StatelessWidget {
     required this.kitchenOf,
     required this.missingOf,
     required this.isFavorite,
+    required this.onFavorite,
     required this.languageCode,
     required this.onOpen,
     super.key,
@@ -23,6 +24,9 @@ class RecipeCardColumn extends StatelessWidget {
   /// How many ingredients are not at home, or null to not say it.
   final int? Function(Recipe recipe) missingOf;
   final bool Function(Recipe recipe) isFavorite;
+
+  /// Adds a recipe to the favorites, or removes it.
+  final ValueChanged<Recipe> onFavorite;
   final String languageCode;
   final ValueChanged<Recipe> onOpen;
 
@@ -41,7 +45,8 @@ class RecipeCardColumn extends StatelessWidget {
             languageCode: languageCode,
             height: DiscoverLayout.cardHeight,
             index: index,
-            showHeart: isFavorite(recipe),
+            isFavorite: isFavorite(recipe),
+            onFavorite: () => onFavorite(recipe),
             onTap: () => onOpen(recipe),
           ),
       ],

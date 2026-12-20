@@ -52,6 +52,8 @@ class SearchResults extends ConsumerWidget {
             kitchenOf: state.kitchenOf,
             missingOf: (_) => null,
             isFavorite: (recipe) => favoriteIds.contains(recipe.id),
+            onFavorite: (recipe) =>
+                ref.read(favoriteRecipesProvider.notifier).toggle(recipe.id),
             languageCode: languageCode,
             onOpen: (recipe) => _open(context, recipe),
           ),

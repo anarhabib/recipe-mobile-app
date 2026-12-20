@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,7 @@ import 'package:mise/app/router/glass_tab_bar.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
 
 /// The frame around the 4 tabs: the shared mesh gradient behind them
@@ -34,33 +36,39 @@ class ShellScaffold extends ConsumerWidget {
 
     // extendBody lets the tab run under the floating bar instead of stopping
     // above it.
-    return Scaffold(
-      extendBody: true,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: MeshBackground()),
-          navigationShell,
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: .only(bottom: keyboard),
-        child: SafeArea(
-          minimum: const .only(
-            left: AppSpacing.screenSide,
-            right: AppSpacing.screenSide,
-            bottom: AppSpacing.navBottom,
-          ),
-          child: Center(
-            heightFactor: 1,
-            child: GlassTabBar(
-              currentIndex: navigationShell.currentIndex,
-              onTap: _openTab,
-              isSearching: isSearching,
-              onSearchOpen: () => _openSearch(context, ref),
-              onSearchClose: () => _openTab(navigationShell.currentIndex),
-              onSearchChanged: (query) => ref
-                  .read(recipeSearchControllerProvider.notifier)
-                  .search(query),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // Dark status bar icons on the light background.
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        extendBody: true,
+        body: Stack(
+          children: [
+            const Positioned.fill(child: MeshBackground()),
+            navigationShell,
+          ],
+        ),
+        bottomNavigationBar: Padding(
+          padding: .only(bottom: keyboard),
+          child: SafeArea(
+            minimum: const .only(
+              left: AppSpacing.screenSide,
+              right: AppSpacing.screenSide,
+              bottom: AppSpacing.navBottom,
+            ),
+            child: Center(
+              heightFactor: 1,
+              child: RiseIn(
+                child: GlassTabBar(
+                  currentIndex: navigationShell.currentIndex,
+                  onTap: _openTab,
+                  isSearching: isSearching,
+                  onSearchOpen: () => _openSearch(context, ref),
+                  onSearchClose: () => _openTab(navigationShell.currentIndex),
+                  onSearchChanged: (query) => ref
+                      .read(recipeSearchControllerProvider.notifier)
+                      .search(query),
+                ),
+              ),
             ),
           ),
         ),

@@ -8,7 +8,7 @@ import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 import 'package:mise/features/basket/presentation/widgets/order_spinner.dart';
 
 /// The white knob on the order button: an arrow, or a spinner while
-/// [isSending]. A new [width] stretches it with a spring.
+/// [isSending]. A new [width] stretches it smoothly.
 class OrderKnob extends StatelessWidget {
   const new({
     required this.width,
@@ -31,7 +31,7 @@ class OrderKnob extends StatelessWidget {
 
     return AnimatedContainer(
       duration: ReducedMotion.duration(context, AppDurations.orderMorph),
-      curve: AppCurves.softSpring,
+      curve: AppCurves.smoothOut,
       onEnd: onStretched,
       width: width,
       alignment: .center,

@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/widgets/light_page.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/pantry/presentation/providers/pantry_ingredients.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_chips.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_header.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_rise.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_search_field.dart';
 
 /// My pantry: tap the ingredients that are at home. Every recipe then
@@ -45,10 +45,11 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
     final languageCode = ref.watch(appLocaleProvider).languageCode;
 
     return LightPage(
+      onBack: _goBack,
       children: [
-        PantryRise(child: PantryHeader(onBack: _goBack)),
-        PantryRise(order: 1, child: PantrySearchField(controller: _search)),
-        PantryRise(
+        const RiseIn(child: PantryHeader()),
+        RiseIn(order: 1, child: PantrySearchField(controller: _search)),
+        RiseIn(
           order: 2,
           child: ingredients.when(
             data: (all) => ValueListenableBuilder(

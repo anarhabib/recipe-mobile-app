@@ -44,12 +44,6 @@ abstract final class NavLayout {
   static const double fieldIcon = 20;
   static const double closeIcon = 16;
 
-  /// The white circle grows from this size the first time it shows.
-  static const double introScale = 0.4;
-
-  /// The lens press: tab bar buttons grow while pressed (animation 32).
-  static const double lensScale = 1.12;
-
   /// The round close button in the search field is drawn at 44 px inside a
   /// 48 px tap area.
   static const double closeButton = 44;

@@ -14,7 +14,7 @@ void main() {
 
       await openApp(tester);
 
-      expect(find.text('Bişirməyə başla'), findsOneWidget);
+      expect(find.text('Növbəti'), findsOneWidget);
     });
 
     // Discover greets in the app's language. The tab bar has no text.

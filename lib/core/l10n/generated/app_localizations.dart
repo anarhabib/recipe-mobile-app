@@ -169,35 +169,95 @@ abstract class AppLocalizations {
   /// **'Keç'**
   String get welcomeSkip;
 
-  /// Welcome headline, line 1 of 3. The three lines read as one sentence.
+  /// Welcome page 1 headline, line 1 of 2, in a lighter weight. Keep it short.
   ///
   /// In az, this message translates to:
-  /// **'Hər mətbəx,'**
-  String get welcomeHeadlineLine1;
+  /// **'Hər istəyə'**
+  String get welcomeRecipesLight;
 
-  /// Welcome headline, line 2 of 3. Shown in olive after a fork-and-knife pill. Keep it short.
+  /// Welcome page 1 headline, line 2 of 2, bold.
   ///
   /// In az, this message translates to:
-  /// **'bir boşqab,'**
-  String get welcomeHeadlineLine2;
+  /// **'bir resept.'**
+  String get welcomeRecipesBold;
 
-  /// Welcome headline, line 3 of 3.
+  /// Welcome page 1: the swipe deck.
   ///
   /// In az, this message translates to:
-  /// **'addım-addım.'**
-  String get welcomeHeadlineLine3;
+  /// **'Dünya mətbəxlərindən reseptləri sürüşdürərək seç.'**
+  String get welcomeRecipesFind;
 
-  /// Paragraph under the Welcome headline.
+  /// Welcome page 1: cooking mode.
   ///
   /// In az, this message translates to:
-  /// **'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör.'**
-  String get welcomeBody;
+  /// **'Addım-addım bişir, taymer vaxtı özü saysın.'**
+  String get welcomeRecipesCook;
 
-  /// Main button on Welcome. Opens Discover.
+  /// Welcome page 2 headline, line 1 of 2.
   ///
   /// In az, this message translates to:
-  /// **'Bişirməyə başla'**
-  String get welcomeStartCooking;
+  /// **'Nə yediyini'**
+  String get welcomeDiaryLight;
+
+  /// Welcome page 2 headline, line 2 of 2, bold.
+  ///
+  /// In az, this message translates to:
+  /// **'rəqəmlə gör.'**
+  String get welcomeDiaryBold;
+
+  /// Welcome page 2: nutrition per serving.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər porsiyanın kalorisi, zülalı, yağı və karbohidratı.'**
+  String get welcomeDiaryNutrition;
+
+  /// Welcome page 2: the diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Yediyini bir toxunuşla gündəliyə yaz.'**
+  String get welcomeDiaryLog;
+
+  /// Welcome page 3 headline, line 1 of 2.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə lazımdırsa,'**
+  String get welcomeBasketLight;
+
+  /// Welcome page 3 headline, line 2 of 2, bold.
+  ///
+  /// In az, this message translates to:
+  /// **'səbətdədir.'**
+  String get welcomeBasketBold;
+
+  /// Welcome page 3: the shopping list.
+  ///
+  /// In az, this message translates to:
+  /// **'Çatmayan məhsullar bir siyahıya yığılır.'**
+  String get welcomeBasketList;
+
+  /// Welcome page 3: My pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə olanları seç, onlarla nə bişəcəyini gör.'**
+  String get welcomeBasketPantry;
+
+  /// Main button on Welcome. Opens its next page.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti'**
+  String get welcomeNext;
+
+  /// Main button on the last page of Welcome. Opens Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Başla'**
+  String get welcomeStart;
+
+  /// What screen readers say for the page dots on Welcome.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhifə {page} / {count}'**
+  String welcomePage(int page, int count);
 
   /// Greeting at the top of Discover. No name until there are accounts.
   ///

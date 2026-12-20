@@ -150,7 +150,7 @@ void main() {
       testApp(language: 'az', basket: const ExampleBasket()),
     );
     goTo(tester, AppRoute.basket);
-    await tester.pump();
+    await drawFirstFrames(tester);
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(seconds: 3));
 

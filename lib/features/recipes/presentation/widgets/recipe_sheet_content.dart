@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
@@ -8,7 +9,6 @@ import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_ingredients.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_rise.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_title_row.dart';
 
@@ -96,7 +96,7 @@ class _Scrolling extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          RecipeRise(
+          RiseIn(
             delay: AppDurations.nutritionCardDelay,
             child: NutritionCard(
               nutrition: NutritionCalculator.perServing(state.recipe),
@@ -104,8 +104,9 @@ class _Scrolling extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.gap10),
-          RecipeRise(
+          RiseIn(
             delay: AppDurations.nutritionCardDelay,
+            order: 1,
             child: LogMealButton(
               inDiary: state.inDiary,
               onLog: actions.logMeal,

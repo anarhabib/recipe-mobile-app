@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/app/opening/opening_splash.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -45,6 +46,9 @@ class _AppState extends ConsumerState<App> {
       locale: ref.watch(appLocaleProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      // Above every screen, so it plays at each start.
+      builder: (context, screens) =>
+          OpeningSplash(child: screens ?? const SizedBox.shrink()),
       routerConfig: ref.watch(appRouterProvider),
     );
   }

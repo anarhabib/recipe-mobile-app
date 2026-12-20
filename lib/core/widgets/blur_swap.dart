@@ -19,7 +19,6 @@ class BlurSwap extends StatelessWidget {
     this.scaleFrom = 1,
     this.blur = 4,
     this.duration = AppDurations.numberSwap,
-    this.scaleCurve = AppCurves.smoothOut,
     this.alignment = Alignment.center,
     super.key,
   });
@@ -34,10 +33,6 @@ class BlurSwap extends StatelessWidget {
   /// How blurry the new child starts, as a blur sigma.
   final double blur;
   final Duration duration;
-
-  /// The curve of the scale. A springy curve is fine here, but never for
-  /// the fade or the blur, which break above 1.
-  final Curve scaleCurve;
 
   /// Where both children sit while they swap. Text blocks of different
   /// heights need the top, or the new one would jump at the end.
@@ -56,7 +51,6 @@ class BlurSwap extends StatelessWidget {
         slideFrom: slideFrom,
         scaleFrom: scaleFrom,
         blur: blur,
-        scaleCurve: scaleCurve,
         child: child,
       ),
       child: child,
@@ -70,7 +64,6 @@ class _BlurIn extends StatelessWidget {
     required this.slideFrom,
     required this.scaleFrom,
     required this.blur,
-    required this.scaleCurve,
     required this.child,
   });
 
@@ -78,7 +71,6 @@ class _BlurIn extends StatelessWidget {
   final Offset slideFrom;
   final double scaleFrom;
   final double blur;
-  final Curve scaleCurve;
   final Widget child;
 
   @override
@@ -94,7 +86,7 @@ class _BlurIn extends StatelessWidget {
         if (smooth <= 0) return Opacity(opacity: 0, child: child);
 
         final left = 1 - smooth;
-        final scale = lerpDouble(scaleFrom, 1, scaleCurve.transform(time));
+        final scale = lerpDouble(scaleFrom, 1, smooth);
         final sigma = blur * left;
 
         final moved = Transform.translate(

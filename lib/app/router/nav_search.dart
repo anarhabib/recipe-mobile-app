@@ -33,7 +33,7 @@ class NavSearch extends StatelessWidget {
   /// Told every time the typed text changes.
   final ValueChanged<String> onChanged;
 
-  /// How far search has opened, from 0 to 1. The spring can overshoot.
+  /// How far search has opened, from 0 to 1.
   final double progress;
 
   @override
@@ -96,8 +96,6 @@ class _SearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pressable(
       onTap: onOpen,
-      pressedScale: NavLayout.lensScale,
-      duration: AppDurations.lensPress,
       semanticLabel: AppLocalizations.of(context).navSearch,
       child: SizedBox.square(
         dimension: NavLayout.searchClosed,

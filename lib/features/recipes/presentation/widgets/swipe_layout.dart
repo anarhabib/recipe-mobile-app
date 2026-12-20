@@ -22,7 +22,7 @@ abstract final class SwipeLayout {
   static const flyWidths = 1.5;
 
   /// How far the first card nudges to each side, in pixels.
-  static const nudge = 46.0;
+  static const nudge = 28.0;
 
   // The stamp on the dragged card.
   static const stampIcon = 26.0;
@@ -33,9 +33,6 @@ abstract final class SwipeLayout {
   static const buttonIcon = 26.0;
   static const hintArrow = 18.0;
 
-  // Like burst (9).
-  static const burstDots = 6;
-  static const burstDot = 7.0;
-  static const burstDistance = 44.0;
-  static const burstHeart = 1.4;
+  /// The heart grows this much for a moment after a like (9).
+  static const likeScale = 1.15;
 }

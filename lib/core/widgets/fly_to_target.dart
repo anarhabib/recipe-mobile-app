@@ -92,11 +92,11 @@ class _FlyingDotState extends State<_FlyingDot>
   );
   late final _progress = CurvedAnimation(parent: _flight, curve: AppCurves.fly);
 
-  // It swells near the top of the arc, then shrinks and fades into the
-  // target.
+  // It keeps its size up to the top of the arc, then shrinks and fades into
+  // the target.
   static final TweenSequence<double> _scale = TweenSequence([
-    TweenSequenceItem(tween: Tween<double>(begin: 1, end: 1.3), weight: 45),
-    TweenSequenceItem(tween: Tween<double>(begin: 1.3, end: 0.3), weight: 55),
+    TweenSequenceItem(tween: ConstantTween<double>(1), weight: 45),
+    TweenSequenceItem(tween: Tween<double>(begin: 1, end: 0.4), weight: 55),
   ]);
   static final TweenSequence<double> _opacity = TweenSequence([
     TweenSequenceItem(tween: ConstantTween<double>(1), weight: 45),
