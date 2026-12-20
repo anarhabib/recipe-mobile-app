@@ -12,6 +12,7 @@ class RecipeSheetActions {
     required this.openBasket,
     required this.logMeal,
     required this.openDiary,
+    required this.planMeal,
   });
 
   final VoidCallback addServing;
@@ -23,4 +24,5 @@ class RecipeSheetActions {
   final VoidCallback openBasket;
   final VoidCallback logMeal;
   final VoidCallback openDiary;
+  final VoidCallback planMeal;
 }

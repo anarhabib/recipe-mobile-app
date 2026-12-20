@@ -17,7 +17,10 @@ mixin _$DiaryState {
 
 /// Monday to Sunday.
  List<DateTime> get week; List<DiaryMeal> get weekMeals;/// The picked day's place in [week], from 0.
- int get selectedIndex;
+ int get selectedIndex;/// The day it is now, at midnight.
+ DateTime get today;/// The meals planned in [week]. Past days' plans are left out.
+ List<DiaryMeal> get weekPlans;/// Weeks from this one: -1 is last week.
+ int get weekOffset;
 /// Create a copy of DiaryState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,20 +32,20 @@ $DiaryStateCopyWith<DiaryState> get copyWith => _$DiaryStateCopyWithImpl<DiarySt
 @override
 bool operator ==(Object other) {
   final _this = this as DiaryState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryState&&const DeepCollectionEquality().equals(other.week, _this.week)&&const DeepCollectionEquality().equals(other.weekMeals, _this.weekMeals)&&(identical(other.selectedIndex, _this.selectedIndex) || other.selectedIndex == _this.selectedIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryState&&const DeepCollectionEquality().equals(other.week, _this.week)&&const DeepCollectionEquality().equals(other.weekMeals, _this.weekMeals)&&(identical(other.selectedIndex, _this.selectedIndex) || other.selectedIndex == _this.selectedIndex)&&(identical(other.today, _this.today) || other.today == _this.today)&&const DeepCollectionEquality().equals(other.weekPlans, _this.weekPlans)&&(identical(other.weekOffset, _this.weekOffset) || other.weekOffset == _this.weekOffset));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DiaryState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.week),const DeepCollectionEquality().hash(_this.weekMeals),_this.selectedIndex);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.week),const DeepCollectionEquality().hash(_this.weekMeals),_this.selectedIndex,_this.today,const DeepCollectionEquality().hash(_this.weekPlans),_this.weekOffset);
 }
 
 @override
 String toString() {
   final _this = this as DiaryState;
-  return 'DiaryState(week: ${_this.week}, weekMeals: ${_this.weekMeals}, selectedIndex: ${_this.selectedIndex})';
+  return 'DiaryState(week: ${_this.week}, weekMeals: ${_this.weekMeals}, selectedIndex: ${_this.selectedIndex}, today: ${_this.today}, weekPlans: ${_this.weekPlans}, weekOffset: ${_this.weekOffset})';
 }
 
 
@@ -53,7 +56,7 @@ abstract mixin class $DiaryStateCopyWith<$Res>  {
   factory $DiaryStateCopyWith(DiaryState value, $Res Function(DiaryState) _then) = _$DiaryStateCopyWithImpl;
 @useResult
 $Res call({
- List<DateTime> week, List<DiaryMeal> weekMeals, int selectedIndex
+ List<DateTime> week, List<DiaryMeal> weekMeals, int selectedIndex, DateTime today, List<DiaryMeal> weekPlans, int weekOffset
 });
 
 
@@ -70,11 +73,14 @@ class _$DiaryStateCopyWithImpl<$Res>
 
 /// Create a copy of DiaryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? week = null,Object? weekMeals = null,Object? selectedIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? week = null,Object? weekMeals = null,Object? selectedIndex = null,Object? today = null,Object? weekPlans = null,Object? weekOffset = null,}) {
   return _then(DiaryState(
 week: null == week ? _self.week : week // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,weekMeals: null == weekMeals ? _self.weekMeals : weekMeals // ignore: cast_nullable_to_non_nullable
 as List<DiaryMeal>,selectedIndex: null == selectedIndex ? _self.selectedIndex : selectedIndex // ignore: cast_nullable_to_non_nullable
+as int,today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
+as DateTime,weekPlans: null == weekPlans ? _self.weekPlans : weekPlans // ignore: cast_nullable_to_non_nullable
+as List<DiaryMeal>,weekOffset: null == weekOffset ? _self.weekOffset : weekOffset // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -160,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex,  DateTime today,  List<DiaryMeal> weekPlans,  int weekOffset)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiaryState() when $default != null:
-return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
+return $default(_that.week,_that.weekMeals,_that.selectedIndex,_that.today,_that.weekPlans,_that.weekOffset);case _:
   return orElse();
 
 }
@@ -181,10 +187,10 @@ return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex,  DateTime today,  List<DiaryMeal> weekPlans,  int weekOffset)  $default,) {final _that = this;
 switch (_that) {
 case _DiaryState():
-return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
+return $default(_that.week,_that.weekMeals,_that.selectedIndex,_that.today,_that.weekPlans,_that.weekOffset);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +207,10 @@ return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DateTime> week,  List<DiaryMeal> weekMeals,  int selectedIndex,  DateTime today,  List<DiaryMeal> weekPlans,  int weekOffset)?  $default,) {final _that = this;
 switch (_that) {
 case _DiaryState() when $default != null:
-return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
+return $default(_that.week,_that.weekMeals,_that.selectedIndex,_that.today,_that.weekPlans,_that.weekOffset);case _:
   return null;
 
 }
@@ -216,7 +222,7 @@ return $default(_that.week,_that.weekMeals,_that.selectedIndex);case _:
 
 
 class _DiaryState extends DiaryState {
-  const _DiaryState({required  List<DateTime> week, required  List<DiaryMeal> weekMeals, required this.selectedIndex}): _week = week,_weekMeals = weekMeals,super._();
+  const _DiaryState({required  List<DateTime> week, required  List<DiaryMeal> weekMeals, required this.selectedIndex, required this.today,  List<DiaryMeal> weekPlans = const <DiaryMeal>[], this.weekOffset = 0}): _week = week,_weekMeals = weekMeals,_weekPlans = weekPlans,super._();
   
 
 /// Monday to Sunday.
@@ -237,6 +243,19 @@ class _DiaryState extends DiaryState {
 
 /// The picked day's place in [week], from 0.
 @override final  int selectedIndex;
+/// The day it is now, at midnight.
+@override final  DateTime today;
+/// The meals planned in [week]. Past days' plans are left out.
+ final  List<DiaryMeal> _weekPlans;
+/// The meals planned in [week]. Past days' plans are left out.
+@override@JsonKey() List<DiaryMeal> get weekPlans {
+  if (_weekPlans is EqualUnmodifiableListView) return _weekPlans;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_weekPlans);
+}
+
+/// Weeks from this one: -1 is last week.
+@override@JsonKey() final  int weekOffset;
 
 /// Create a copy of DiaryState
 /// with the given fields replaced by the non-null parameter values.
@@ -248,18 +267,18 @@ _$DiaryStateCopyWith<_DiaryState> get copyWith => __$DiaryStateCopyWithImpl<_Dia
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryState&&const DeepCollectionEquality().equals(other.week, _week)&&const DeepCollectionEquality().equals(other.weekMeals, _weekMeals)&&(identical(other.selectedIndex, selectedIndex) || other.selectedIndex == selectedIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryState&&const DeepCollectionEquality().equals(other.week, _week)&&const DeepCollectionEquality().equals(other.weekMeals, _weekMeals)&&(identical(other.selectedIndex, selectedIndex) || other.selectedIndex == selectedIndex)&&(identical(other.today, today) || other.today == today)&&const DeepCollectionEquality().equals(other.weekPlans, _weekPlans)&&(identical(other.weekOffset, weekOffset) || other.weekOffset == weekOffset));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_week),const DeepCollectionEquality().hash(_weekMeals),selectedIndex);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_week),const DeepCollectionEquality().hash(_weekMeals),selectedIndex,today,const DeepCollectionEquality().hash(_weekPlans),weekOffset);
 }
 
 @override
 String toString() {
-    return 'DiaryState(week: $week, weekMeals: $weekMeals, selectedIndex: $selectedIndex)';
+    return 'DiaryState(week: $week, weekMeals: $weekMeals, selectedIndex: $selectedIndex, today: $today, weekPlans: $weekPlans, weekOffset: $weekOffset)';
 }
 
 
@@ -270,7 +289,7 @@ abstract mixin class _$DiaryStateCopyWith<$Res> implements $DiaryStateCopyWith<$
   factory _$DiaryStateCopyWith(_DiaryState value, $Res Function(_DiaryState) _then) = __$DiaryStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<DateTime> week, List<DiaryMeal> weekMeals, int selectedIndex
+ List<DateTime> week, List<DiaryMeal> weekMeals, int selectedIndex, DateTime today, List<DiaryMeal> weekPlans, int weekOffset
 });
 
 
@@ -287,11 +306,14 @@ class __$DiaryStateCopyWithImpl<$Res>
 
 /// Create a copy of DiaryState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? week = null,Object? weekMeals = null,Object? selectedIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? week = null,Object? weekMeals = null,Object? selectedIndex = null,Object? today = null,Object? weekPlans = null,Object? weekOffset = null,}) {
   return _then(_DiaryState(
 week: null == week ? _self._week : week // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,weekMeals: null == weekMeals ? _self._weekMeals : weekMeals // ignore: cast_nullable_to_non_nullable
 as List<DiaryMeal>,selectedIndex: null == selectedIndex ? _self.selectedIndex : selectedIndex // ignore: cast_nullable_to_non_nullable
+as int,today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
+as DateTime,weekPlans: null == weekPlans ? _self._weekPlans : weekPlans // ignore: cast_nullable_to_non_nullable
+as List<DiaryMeal>,weekOffset: null == weekOffset ? _self.weekOffset : weekOffset // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

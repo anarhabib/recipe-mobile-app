@@ -1592,7 +1592,11 @@
   "goalWeeks": "{count, plural, other{{count} həftə hədəfdə}}",
   "@goalWeeks": {
     "description": "Small badge: how many weeks the calorie goal was reached every day.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "dayReached": "hədəfə çatılıb",
   "@dayReached": {
@@ -1606,28 +1610,36 @@
   "@noteSalt": {
     "description": "Small note on Recipe detail.",
     "placeholders": {
-      "grams": { "type": "String" }
+      "grams": {
+        "type": "String"
+      }
     }
   },
   "noteSaturates": "Doymuş yağı çoxdur: porsiyada {grams} q",
   "@noteSaturates": {
     "description": "Small note on Recipe detail.",
     "placeholders": {
-      "grams": { "type": "String" }
+      "grams": {
+        "type": "String"
+      }
     }
   },
   "noteLess": "Daha sağlam olması üçün azalda bilərsən: {what}",
   "@noteLess": {
     "description": "Last line of the note on a healthy dish. what is one or more ingredients, such as: Soy sauce, Feta.",
     "placeholders": {
-      "what": { "type": "String" }
+      "what": {
+        "type": "String"
+      }
     }
   },
   "noteSugar": "Şəkəri çoxdur: porsiyada {grams} q",
   "@noteSugar": {
     "description": "Small note on Recipe detail.",
     "placeholders": {
-      "grams": { "type": "String" }
+      "grams": {
+        "type": "String"
+      }
     }
   },
   "diaryAddTitle": "Nə əlavə edək?",
@@ -1947,5 +1959,125 @@
   "ownMealLoadFailed": "İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.",
   "@ownMealLoadFailed": {
     "description": "Shown on the own meal page when the ingredients can't be read."
+  },
+  "diaryPlanSlot": "{slot} · Plan",
+  "@diaryPlanSlot": {
+    "description": "Above a planned meal's name.",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryHasPlan": "planı var",
+  "@diaryHasPlan": {
+    "description": "Read after a week day that has planned meals."
+  },
+  "diaryWeekBack": "Əvvəlki həftə",
+  "@diaryWeekBack": {
+    "description": "The ‹ button above the week strip."
+  },
+  "diaryWeekAhead": "Növbəti həftə",
+  "@diaryWeekAhead": {
+    "description": "The › button above the week strip."
+  },
+  "diaryPlanTotal": "Günün planı",
+  "@diaryPlanTotal": {
+    "description": "Over the planned calories on a coming day."
+  },
+  "diaryPlanGoal": "/ {goal} kkal",
+  "@diaryPlanGoal": {
+    "description": "After the planned calories: the day's calorie goal.",
+    "placeholders": {
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryAddPlan": "Plana",
+  "@diaryAddPlan": {
+    "description": "The Diary's Add button on a coming day."
+  },
+  "diaryAddPlanTitle": "{day} üçün plan",
+  "@diaryAddPlanTitle": {
+    "description": "Title of the Add sheet on a coming day. day is the weekday name.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryPlans": "Plan",
+  "@diaryPlans": {
+    "description": "Title of the picked day's planned meals."
+  },
+  "diaryPlanCount": "{count} yemək",
+  "@diaryPlanCount": {
+    "description": "How many meals are planned on the picked day.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryNoPlans": "Hələ plan yoxdur. \"Plana\" ilə yemək əlavə et.",
+  "@diaryNoPlans": {
+    "description": "Shown on a coming day with nothing planned."
+  },
+  "diaryAteIt": "Yedim",
+  "@diaryAteIt": {
+    "description": "Button on today's planned meal: writes it into the diary."
+  },
+  "diaryAteItLabel": "{dish} yedim, gündəliyə yaz",
+  "@diaryAteItLabel": {
+    "description": "Screen reader label of the Ate it button.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryRemovePlan": "{dish} plandan sil",
+  "@diaryRemovePlan": {
+    "description": "Screen reader action that removes a planned meal.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "planSheetTitle": "Plana əlavə et",
+  "@planSheetTitle": {
+    "description": "Title of the sheet that plans a dish."
+  },
+  "planSheetButton": "Plana əlavə et",
+  "@planSheetButton": {
+    "description": "The button at the bottom of the plan sheet."
+  },
+  "planToday": "Bu gün",
+  "@planToday": {
+    "description": "The first day on the plan sheet."
+  },
+  "recipePlan": "Plana əlavə et",
+  "@recipePlan": {
+    "description": "Recipe detail button that plans the dish for a day."
+  },
+  "planAdded": "Plana əlavə olundu",
+  "@planAdded": {
+    "description": "Toast title after a dish was planned."
+  },
+  "planAddedWhen": "{day}, {slot}",
+  "@planAddedWhen": {
+    "description": "Toast text after a dish was planned: the weekday and meal of the day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
   }
 }

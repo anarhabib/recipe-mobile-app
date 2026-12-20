@@ -20,6 +20,7 @@ class WeekDay extends StatelessWidget {
     required this.isSelected,
     required this.languageCode,
     this.result,
+    this.hasPlan = false,
     super.key,
   });
 
@@ -27,6 +28,9 @@ class WeekDay extends StatelessWidget {
   final bool isSelected;
   final String languageCode;
   final DayResult? result;
+
+  /// Shows a small dot under the number.
+  final bool hasPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,22 @@ class WeekDay extends StatelessWidget {
               ],
             ),
           ),
+          if (hasPlan)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: DiaryLayout.planDotBottom,
+              child: Center(
+                child: Container(
+                  width: DiaryLayout.planDot,
+                  height: DiaryLayout.planDot,
+                  decoration: BoxDecoration(
+                    color: isSelected ? color : colors.primary,
+                    shape: .circle,
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             top: DiaryLayout.resultTop,
             right: DiaryLayout.resultRight,

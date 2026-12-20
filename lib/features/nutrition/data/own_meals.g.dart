@@ -50,7 +50,7 @@ final class OwnMealsProvider
   }
 }
 
-String _$ownMealsHash() => r'186e34305023b0782183e2e6c4521d9421a8c18e';
+String _$ownMealsHash() => r'24a61f147516048b5a0c4ef4809f05ad741fafef';
 
 /// The meals the user put together, the newest first, hidden ones too.
 /// Saved on the phone and in the account. They are the user's own data, so

@@ -6,21 +6,28 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/core/widgets/ask_plan.dart';
 import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/data/own_meals.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_add_sheet.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_body.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_error.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_header.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_loading.dart';
+import 'package:mise/features/planner/data/meal_plan_store.dart';
+import 'package:mise/features/planner/data/plan_day.dart';
 
-/// The Diary tab: this week's days, nutrition rings and meals.
-/// Design: `design/screens/Nutrition.dc.html`.
+/// The Diary tab: a week's days, nutrition rings, meals and plan.
+/// Design: `design/screens/Nutrition.dc.html` and `Planner.dc.html`.
 class DiaryScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -32,33 +39,74 @@ class DiaryScreen extends ConsumerWidget {
         pathParameters: {'id': recipe.id},
         extra: recipe,
       ),
-      OwnDiaryDish(:final summary) => _openOwn(context, summary.meal.id),
+      OwnDiaryDish(:final summary) => _openOwn(context, id: summary.meal.id),
     };
     unawaited(opening);
   }
 
-  static Future<Object?> _openOwn(BuildContext context, String? id) {
+  static Future<Object?> _openOwn(
+    BuildContext context, {
+    String? id,
+    DateTime? planDay,
+  }) {
+    final day = planDay?.toIso8601String().substring(0, _dateLength);
+
     return context.pushNamed(
       AppRoute.ownMeal.name,
-      queryParameters: {AppRoute.ownMealId: ?id},
+      queryParameters: {AppRoute.ownMealId: ?id, AppRoute.ownMealPlanDay: ?day},
     );
   }
 
-  static Future<void> _add(BuildContext context) async {
-    final choice = await showDiaryAddSheet(context);
+  /// `yyyy-mm-dd`.
+  static const _dateLength = 10;
+
+  /// [planDay] is the coming day picked, or null to log what was eaten.
+  static Future<void> _add(
+    BuildContext context,
+    WidgetRef ref,
+    DateTime? planDay,
+  ) async {
+    final choice = await showDiaryAddSheet(context, planDay: planDay);
     if (!context.mounted) return;
 
     switch (choice) {
       case AddFromRecipes():
-        // Dishes are picked on Discover.
+        // Dishes are picked on Discover, and planned from their page.
+        ref.read(planDayProvider.notifier).set(planDay);
         context.goNamed(AppRoute.discover.name);
       case AddNewOwnMeal():
-        unawaited(_openOwn(context, null));
+        unawaited(_openOwn(context, planDay: planDay));
       case OpenOwnMeal(:final id):
-        unawaited(_openOwn(context, id));
+        unawaited(_openOwn(context, id: id));
+      case PlanOwnMeal(:final id):
+        await _planOwn(context, ref, id, planDay);
       case null:
         break;
     }
+  }
+
+  static Future<void> _planOwn(
+    BuildContext context,
+    WidgetRef ref,
+    String id,
+    DateTime? planDay,
+  ) async {
+    final meals = ref.read(ownMealsProvider).where((meal) => meal.id == id);
+    if (meals.isEmpty) return;
+
+    final languageCode = ref.read(appLocaleProvider).languageCode;
+    final plan = await askPlan(
+      context,
+      dish: MealDish.own(id),
+      name: meals.first.name,
+      now: ref.read(clockProvider)(),
+      languageCode: languageCode,
+      preferredDay: planDay,
+    );
+    if (plan == null || !context.mounted) return;
+
+    ref.read(mealPlanStoreProvider.notifier).add(plan);
+    showPlanned(context, plan, languageCode);
   }
 
   @override
@@ -67,6 +115,9 @@ class DiaryScreen extends ConsumerWidget {
     final controller = ref.read(diaryControllerProvider.notifier);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
     final today = ref.watch(todayProvider);
+    final planDay = diary.value?.isAhead ?? false
+        ? diary.value?.selectedDay
+        : null;
 
     // The tab runs under the floating nav, and the bottom padding already
     // includes it, so the last meal can scroll above the nav.
@@ -83,15 +134,21 @@ class DiaryScreen extends ConsumerWidget {
             DiaryHeader(
               date: diary.value?.selectedDay ?? today,
               languageCode: languageCode,
-              onAdd: () => unawaited(_add(context)),
+              isPlanning: planDay != null,
+              onAdd: () => unawaited(_add(context, ref, planDay)),
             ),
             diary.when(
               data: (state) => DiaryBody(
                 state: state,
                 languageCode: languageCode,
-                onDaySelected: controller.selectDay,
-                onMealOpened: (meal) => _openMeal(context, meal),
-                onMealRemoved: controller.removeMeal,
+                actions: DiaryActions(
+                  selectDay: controller.selectDay,
+                  moveWeek: controller.moveWeek,
+                  openMeal: (meal) => _openMeal(context, meal),
+                  removeMeal: controller.removeMeal,
+                  removePlan: controller.removePlan,
+                  eatPlanned: (plan) => unawaited(controller.eatPlanned(plan)),
+                ),
               ),
               loading: () => const DiaryLoading(),
               error: (_, _) => DiaryError(

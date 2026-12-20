@@ -10,9 +10,14 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/theme/app_palette.dart';
+import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/ask_plan.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:mise/features/planner/data/meal_plan_store.dart';
+import 'package:mise/features/planner/data/plan_day.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
@@ -92,6 +97,29 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     unawaited(ref.read(_provider.notifier).addMissingToBasket());
   }
 
+  /// Starts on the coming day the Diary was planning, if any, and then
+  /// forgets it.
+  Future<void> _planMeal() async {
+    final recipe = ref.read(_provider).value?.recipe;
+    if (recipe == null) return;
+
+    final languageCode = ref.read(appLocaleProvider).languageCode;
+    final planDay = ref.read(planDayProvider.notifier);
+    final plan = await askPlan(
+      context,
+      dish: MealDish.recipe(recipe.id),
+      name: recipe.title.resolve(languageCode),
+      now: ref.read(clockProvider)(),
+      languageCode: languageCode,
+      preferredDay: ref.read(planDayProvider),
+    );
+    if (plan == null || !mounted) return;
+
+    ref.read(mealPlanStoreProvider.notifier).add(plan);
+    planDay.set(null);
+    showPlanned(context, plan, languageCode);
+  }
+
   RecipeSheetActions get _actions {
     final controller = ref.read(_provider.notifier);
 
@@ -105,6 +133,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       openBasket: _openBasket,
       logMeal: controller.logMeal,
       openDiary: _openDiary,
+      planMeal: () => unawaited(_planMeal()),
     );
   }
 

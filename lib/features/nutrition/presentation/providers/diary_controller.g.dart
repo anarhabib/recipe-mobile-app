@@ -8,18 +8,18 @@ part of 'diary_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Joins this week's meals with their recipes and own meals, and remembers
-/// the picked day. It starts on today.
+/// Joins one week's meals and planned meals with their recipes and own
+/// meals, and remembers the picked week and day. It starts on today.
 
 @ProviderFor(DiaryController)
 final diaryControllerProvider = DiaryControllerProvider._();
 
-/// Joins this week's meals with their recipes and own meals, and remembers
-/// the picked day. It starts on today.
+/// Joins one week's meals and planned meals with their recipes and own
+/// meals, and remembers the picked week and day. It starts on today.
 final class DiaryControllerProvider
     extends $AsyncNotifierProvider<DiaryController, DiaryState> {
-  /// Joins this week's meals with their recipes and own meals, and remembers
-  /// the picked day. It starts on today.
+  /// Joins one week's meals and planned meals with their recipes and own
+  /// meals, and remembers the picked week and day. It starts on today.
   DiaryControllerProvider._()
     : super(
         from: null,
@@ -39,10 +39,10 @@ final class DiaryControllerProvider
   DiaryController create() => DiaryController();
 }
 
-String _$diaryControllerHash() => r'9d49d75c9c2d24b8759b20371f9c1d7578f78457';
+String _$diaryControllerHash() => r'592eae9c7cdb68bf45eede8d4b41c07479ad0b91';
 
-/// Joins this week's meals with their recipes and own meals, and remembers
-/// the picked day. It starts on today.
+/// Joins one week's meals and planned meals with their recipes and own
+/// meals, and remembers the picked week and day. It starts on today.
 
 abstract class _$DiaryController extends $AsyncNotifier<DiaryState> {
   FutureOr<DiaryState> build();

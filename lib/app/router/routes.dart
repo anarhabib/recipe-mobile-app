@@ -41,7 +41,8 @@ enum AppRoute {
   account('/profile/account'),
 
   /// Putting a meal together from ingredients. To change a saved one, give
-  /// its id as the query parameter [ownMealId].
+  /// its id as the query parameter [ownMealId]; to plan a new one instead
+  /// of logging it, give the day as [ownMealPlanDay].
   ownMeal('/own-meal'),
 
   /// Every recipe of one `MealCategory`, by its name. For world kitchens,
@@ -63,6 +64,10 @@ enum AppRoute {
 
   /// The query parameter of [ownMeal] with the meal's id.
   static const ownMealId = 'id';
+
+  /// The query parameter of [ownMeal] with the day to plan it on, as
+  /// `yyyy-mm-dd`.
+  static const ownMealPlanDay = 'plan';
 
   /// The last part of [searchPath].
   static const searchSegment = 'search';

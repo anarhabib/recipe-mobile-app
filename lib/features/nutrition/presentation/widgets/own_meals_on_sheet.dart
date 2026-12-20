@@ -8,15 +8,23 @@ import 'package:mise/core/widgets/swipe_to_remove.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meals.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_pick_row.dart';
 
 /// "My meals" on the Add sheet. + writes one serving down and closes the
-/// sheet; a swipe to the left takes a meal off the list.
+/// sheet, or, when [isPlanning], closes it to ask when to plan the meal. A
+/// swipe to the left takes a meal off the list.
 class OwnMealsOnSheet extends ConsumerWidget {
-  const new({required this.meals, required this.onOpen, super.key});
+  const new({
+    required this.meals,
+    required this.onOpen,
+    this.isPlanning = false,
+    super.key,
+  });
 
   final List<OwnMealSummary> meals;
   final ValueChanged<String> onOpen;
+  final bool isPlanning;
 
   /// The choices above it rise first.
   static const _firstOrder = 2;
@@ -49,6 +57,11 @@ class OwnMealsOnSheet extends ConsumerWidget {
                 summary: summary,
                 onOpen: () => onOpen(summary.meal.id),
                 onLog: () async {
+                  if (isPlanning) {
+                    navigator.pop(PlanOwnMeal(summary.meal.id));
+
+                    return;
+                  }
                   await ref
                       .read(mealLogStoreProvider.notifier)
                       .logOwnNow(summary.meal.id);

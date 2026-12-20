@@ -28,6 +28,19 @@ abstract final class DiaryLayout {
   static const resultRight = 1.0;
   static const resultIcon = 10.0;
   static const BorderRadius dayRadius = AppRadii.listCardSmall;
+
+  // A day with a plan: a dot in the day's bottom padding.
+  static const planDot = 5.0;
+  static const planDotBottom = 1.5;
+
+  // The "Ate it" pill at the end of today's planned meal, in a 44 px tap
+  // area.
+  static const ateItHeight = 34.0;
+  static const ateItIcon = 16.0;
+
+  // The week switch and the plan card.
+  static const planBarHeight = 8.0;
+  static const planTrackAlpha = 0.16;
   static final BorderRadius weekRadius = AppRadii.concentric(
     dayRadius,
     weekInset,

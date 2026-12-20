@@ -2,39 +2,39 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/goal_weeks_badge.dart';
 import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
+import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
+import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
+import 'package:mise/features/nutrition/presentation/widgets/week_switch.dart';
 
 /// The Diary under its header: the week, the rings and the picked day's
-/// meals.
+/// meals. A coming day shows its plan instead (`Planner.dc.html`).
 class DiaryBody extends StatelessWidget {
   const new({
     required this.state,
     required this.languageCode,
-    required this.onDaySelected,
-    required this.onMealOpened,
-    required this.onMealRemoved,
+    required this.actions,
     super.key,
   });
 
   final DiaryState state;
   final String languageCode;
-  final ValueChanged<int> onDaySelected;
-  final ValueChanged<DiaryMeal> onMealOpened;
-  final ValueChanged<DiaryMeal> onMealRemoved;
+  final DiaryActions actions;
 
   @override
   Widget build(BuildContext context) {
-    final meals = state.meals;
+    final showsPlans =
+        state.isAhead || (state.canPlan && state.plans.isNotEmpty);
 
     return Padding(
       padding: const .symmetric(horizontal: DiaryLayout.cardSide),
@@ -43,31 +43,129 @@ class DiaryBody extends StatelessWidget {
         children: [
           RiseIn(
             order: 1,
-            child: WeekStrip(
-              week: state.week,
-              selectedIndex: state.selectedIndex,
+            child: _Week(
+              state: state,
               languageCode: languageCode,
-              onSelected: onDaySelected,
+              actions: actions,
             ),
           ),
           const _WeeksBadge(),
           const SizedBox(height: AppSpacing.gap14),
           RiseIn(
             order: 2,
-            child: RingCard(eaten: state.eaten, languageCode: languageCode),
+            child: _DayCard(state: state, lang: languageCode),
           ),
-          const SizedBox(height: AppSpacing.gap18),
-          _MealsTitle(count: meals.length),
-          const SizedBox(height: AppSpacing.gap10),
+          if (!state.isAhead)
+            _Meals(state: state, languageCode: languageCode, actions: actions),
+          if (showsPlans)
+            PlanSection(
+              state: state,
+              languageCode: languageCode,
+              actions: actions,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The picked day's meals under their title.
+class _Meals extends StatelessWidget {
+  const new({
+    required this.state,
+    required this.languageCode,
+    required this.actions,
+  });
+
+  final DiaryState state;
+  final String languageCode;
+  final DiaryActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final meals = state.meals;
+
+    return Padding(
+      padding: const .only(top: AppSpacing.gap18),
+      child: Column(
+        crossAxisAlignment: .stretch,
+        spacing: AppSpacing.gap10,
+        children: [
+          DiaryListTitle(
+            title: AppLocalizations.of(context).diaryMeals,
+            count: AppLocalizations.of(context).diaryMealCount(meals.length),
+          ),
           MealList(
-            key: ValueKey(state.selectedIndex),
+            key: ValueKey((state.weekOffset, state.selectedIndex)),
             meals: meals,
             languageCode: languageCode,
-            onOpen: onMealOpened,
-            onRemove: onMealRemoved,
+            onOpen: actions.openMeal,
+            onRemove: actions.removeMeal,
           ),
         ],
       ),
+    );
+  }
+}
+
+/// ‹ The dates › over the week's days. The arrows stop at the limits.
+class _Week extends StatelessWidget {
+  const new({
+    required this.state,
+    required this.languageCode,
+    required this.actions,
+  });
+
+  final DiaryState state;
+  final String languageCode;
+  final DiaryActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: .stretch,
+      spacing: AppSpacing.gap8,
+      children: [
+        WeekSwitch(
+          week: state.week,
+          languageCode: languageCode,
+          onBack: state.canGoBack ? () => actions.moveWeek(-1) : null,
+          onAhead: state.canGoAhead ? () => actions.moveWeek(1) : null,
+        ),
+        WeekStrip(
+          week: state.week,
+          selectedIndex: state.selectedIndex,
+          plannedDays: state.plannedDays,
+          languageCode: languageCode,
+          onSelected: actions.selectDay,
+        ),
+      ],
+    );
+  }
+}
+
+/// The rings for today and past days; the planned total for coming ones.
+class _DayCard extends StatelessWidget {
+  const new({required this.state, required this.lang});
+
+  final DiaryState state;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlurSwap(
+      alignment: .topCenter,
+      child: state.isAhead
+          ? PlanCard(
+              key: const ValueKey('plan'),
+              planned: state.planned,
+              languageCode: lang,
+            )
+          : RingCard(
+              key: const ValueKey('rings'),
+              eaten: state.eaten,
+              languageCode: lang,
+            ),
     );
   }
 }
@@ -86,32 +184,6 @@ class _WeeksBadge extends ConsumerWidget {
       child: Align(
         alignment: .centerLeft,
         child: RiseIn(order: 1, child: GoalWeeksBadge(weeks: weeks)),
-      ),
-    );
-  }
-}
-
-class _MealsTitle extends StatelessWidget {
-  const new({required this.count});
-
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-
-    return Padding(
-      // Lines the texts up with the header above the cards.
-      padding: const .symmetric(
-        horizontal: AppSpacing.screenSide - DiaryLayout.cardSide,
-      ),
-      child: Row(
-        crossAxisAlignment: .baseline,
-        textBaseline: .alphabetic,
-        children: [
-          Expanded(child: SectionTitle(texts.diaryMeals)),
-          Text(texts.diaryMealCount(count), style: AppTypography.caption),
-        ],
       ),
     );
   }
