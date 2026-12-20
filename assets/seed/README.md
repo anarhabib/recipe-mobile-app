@@ -4,6 +4,19 @@
 It is the source of `supabase/seed.sql` and isn't in the app.
 `test/assets/seed/` checks it.
 
+`ingredients.json`: 322 more ingredients that no recipe uses, one per line,
+for the users' own meals. They are in the same database table, but the app
+loads only the ones that recipes use. They have no `sold`. Instead of it:
+
+- `usda_id`: the food in USDA SR Legacy that the numbers come from. Add an
+  ingredient without numbers, run `tool/usda_values.dart`, and it fills them
+  in, together with `usda_food`, the food's name.
+- `approximate`: `true` when it is only a similar food (`SOURCES.md`).
+- `assumed`: the values USDA doesn't have, where the worst case counts.
+
+When a recipe starts to use one of them, move it to `recipes.json` and give it
+a `sold`. An id is in only one of the two files.
+
 ## Shape
 
 The file copies the Supabase tables in `docs/ROADMAP.md` (Data model), with

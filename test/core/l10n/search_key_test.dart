@@ -22,6 +22,13 @@ void main() {
     expect(matchesSearch('Tex-Mex lobya kasası', 'tex-mex'), isTrue);
   });
 
+  test('brackets and commas separate words like a space', () {
+    expect(matchesSearch('Qarabaşaq (qreçka, quru)', 'qrecka'), isTrue);
+    expect(matchesSearch('Qarabaşaq (qreçka, quru)', 'qarabasaq q'), isTrue);
+    expect(matchesSearch('Xurma (finik)', 'finik'), isTrue);
+    expect(matchesSearch('Xurma (finik)', 'xurma (f'), isTrue);
+  });
+
   test('an empty query matches everything', () {
     expect(matchesSearch('Duz', ''), isTrue);
     expect(matchesSearch('Duz', '  '), isTrue);

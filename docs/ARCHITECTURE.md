@@ -53,7 +53,7 @@ recipe_app/
 │   ├── fonts/                    ← Onest.ttf, Inter.ttf
 │   ├── images/
 │   │   └── recipes/              ← original dish photos <recipe-id>.jpg + CREDITS.md. Only CREDITS.md goes into the app
-│   └── seed/recipes.json         ← our recipes, the source of supabase/seed.sql. Not in the app
+│   └── seed/                     ← recipes.json and ingredients.json, the source of supabase/seed.sql. Not in the app
 ├── l10n/                         ← app_az.arb (main), app_ru.arb, app_en.arb
 ├── lib/
 │   ├── main.dart                 ← 10 lines: bootstrap() and runApp
@@ -186,7 +186,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 ## 8. Data and backend
 
 - The domain entities match the roadmap's data model (`docs/ROADMAP.md` §Data model).
-- Recipes come from Supabase through `SupabaseRecipeRepository`. The last loaded ones are saved on the phone and shown first. At each start the app asks only for `catalog_version`, a number that database triggers raise with every change, and downloads the list for the next start when it has changed. The list has no steps (they are most of a recipe's size): `recipeSteps(id)` loads them when a recipe opens and keeps the last 100 recipes' steps for cooking without internet. Long tables are read in pages of 1 000, the most the server sends at once. What comes after about 2 000 recipes is in `docs/ROADMAP.md` (Phase 6). `assets/seed/recipes.json` is where recipes are written, and `tool/seed_to_sql.dart` turns it into `supabase/seed.sql`.
+- Recipes come from Supabase through `SupabaseRecipeRepository`. The last loaded ones are saved on the phone and shown first. At each start the app asks only for `catalog_version`, a number that database triggers raise with every change, and downloads the list for the next start when it has changed. The list has no steps (they are most of a recipe's size): `recipeSteps(id)` loads them when a recipe opens and keeps the last 100 recipes' steps for cooking without internet. Long tables are read in pages of 1 000, the most the server sends at once. What comes after about 2 000 recipes is in `docs/ROADMAP.md` (Phase 6). The table `ingredients` also has hundreds that no recipe uses, for the users' own meals; the recipe list leaves them out, so they don't reach the pantry or the saved catalog. `assets/seed/recipes.json` is where recipes are written, and `tool/seed_to_sql.dart` turns it into `supabase/seed.sql`.
 - Phase 4 uses Supabase with Row Level Security on every user table. Keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored and never committed.
 - Phase 7 market ordering calls go through a Supabase Edge Function, so market API keys never ship in the app.
 

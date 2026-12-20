@@ -52,6 +52,9 @@ So the app must never say that the FDA or WHO approved a dish.
 - The limits are the ones for a whole meal, also for a small dish.
 - 80 g for a portion of vegetables is the WHO's; the FDA measures half a cup.
 - Dry lentils and raw fish have their own portion, worked back from the cooked one.
+- The portion of whole grain is for dry grain. Cooked buckwheat, oats and the like are `other`, or the water in them would count as grain.
+- Fruit juice, honey, syrup and sweetened food (jam, chocolate, ketchup, fruit yogurt) are `added-sugar`. The WHO counts the sugar of juice, honey and syrup as free sugar too. Of sweetened food all the sugar counts, also the part from its milk or fruit.
+- Potatoes and sweet potatoes are `other`, as the WHO doesn't count them as vegetables.
 
 ## What it can't know
 

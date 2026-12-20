@@ -4,8 +4,9 @@ The database of Nush.
 
 - `migrations/`: the tables and their access rules, one file per change, in
   order. Never change a file that has already run; add a new one.
-- `seed.sql`: our recipes. Made from `assets/seed/recipes.json` with
-  `dart run tool/seed_to_sql.dart`. Don't change it by hand.
+- `seed.sql`: our recipes and ingredients. Made from `recipes.json` and
+  `ingredients.json` in `assets/seed/` with `dart run tool/seed_to_sql.dart`.
+  Don't change it by hand.
 
 The dish photos are in the public storage bucket `catalog-photos`, in the
 folders `card` and `full`. `dart run tool/make_photos.dart` makes both in
