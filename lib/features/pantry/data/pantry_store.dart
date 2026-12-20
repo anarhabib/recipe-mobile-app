@@ -42,6 +42,9 @@ class PantryStore extends _$PantryStore {
     _save({...state, ...ingredientIds});
   }
 
+  /// Takes over the list from the account.
+  void replaceAll(Set<String> ingredientIds) => _save(ingredientIds);
+
   void _save(Set<String> ids) {
     state = ids;
     unawaited(

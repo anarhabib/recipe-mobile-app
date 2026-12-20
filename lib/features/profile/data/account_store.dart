@@ -5,6 +5,7 @@ import 'package:logging/logging.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/core/sync/synced_copy.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/domain/entities/account_change.dart';
 import 'package:mise/features/profile/domain/entities/account_state.dart';
@@ -82,6 +83,16 @@ class AccountStore extends _$AccountStore {
     if (result is Ok && ref.mounted) {
       state = state.copyWith(needsNewPassword: false);
     }
+
+    return result;
+  }
+
+  /// Deletes the account and everything in it. The lists on this phone stay,
+  /// and a next account can take them over.
+  Future<Result<void>> deleteAccount() async {
+    final store = ref.read(localStoreProvider);
+    final result = await ref.read(accountRepositoryProvider).deleteAccount();
+    if (result is Ok) SyncedCopy.forgetAll(store);
 
     return result;
   }

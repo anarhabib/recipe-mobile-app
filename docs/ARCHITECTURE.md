@@ -60,6 +60,7 @@ recipe_app/
 │   ├── bootstrap.dart            ← init Hive, Supabase, logging, error handlers
 │   ├── app/
 │   │   ├── app.dart              ← MaterialApp.router, theme, localization
+│   │   ├── sync/                 ← `AccountSync`: when to sync, and which lists
 │   │   ├── opening/              ← the opening at every start (animation 1): `OpeningSplash`
 │   │   └── router/
 │   │       ├── app_router.dart   ← GoRouter provider, all routes
@@ -102,6 +103,7 @@ recipe_app/
 │   │   ├── errors/               ← Failure types, Result<T>
 │   │   ├── photos/               ← dish photos from the server, their sizes, the cache and the new tries
 │   │   ├── storage/              ← LocalStore: saves on the phone with Hive CE
+│   │   ├── sync/                 ← keeps the phone's lists and the account the same (§13)
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
 │   │   ├── flags/                ← Feature enum and FeatureFlags (§13)
 │   │   └── env/                  ← reads --dart-define values
@@ -239,6 +241,12 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - `AccountStore` (`profile/data/`) is the app's one answer to who is signed in. Every feature works without an account.
 - The app may insert only `id` and `handle` into `profiles` (column grants), and reads only its own row.
 - Deleting an account is the database function `delete_my_account()`, which can only delete its caller. Once users have photos (Phase 8) or sign in with Apple, an Edge Function must also delete the photos and take Apple's permission back.
+
+**Sync (Phase 4)**
+- The phone's lists stay the ones the app reads and writes; without an account nothing changes. `AccountSync` copies them to the account in the background.
+- For each list the phone saves what the server last had (`SyncedCopy`). `RowMerge` compares the phone, that copy and the server, so it can tell a new row from one that was removed elsewhere. Changes are kept per row; when two phones change the same row, the later sync wins.
+- A new list needs: a table with RLS (`user_id` points to `auth.users`, never to `profiles`), a `SyncedTable` in the feature's `data/`, two `StoreKey`s (the new copy also in `SyncedCopy`), and a line in `syncedTables`.
+- Logging out leaves the lists on the phone. Another account gets only rows that were never sent.
 
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.

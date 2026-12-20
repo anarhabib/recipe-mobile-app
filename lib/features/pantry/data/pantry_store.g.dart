@@ -53,7 +53,7 @@ final class PantryStoreProvider
   }
 }
 
-String _$pantryStoreHash() => r'4b3a675b26a257a585b7d1e5c397136e826aa557';
+String _$pantryStoreHash() => r'7ecd02be30eca5ec3dd3f8d07e9154f8556fe9e5';
 
 /// The ids of the ingredients the user has at home, without amounts. Saved
 /// on the phone.

@@ -951,7 +951,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'An account is optional. Nush also works without one.';
+      'With an account, your favorites, basket, diary and pantry are on all your phones. Nush also works without one.';
 
   @override
   String get signInGoogle => 'Continue with Google';
@@ -1040,7 +1040,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteText =>
-      'Your name and account will be gone for good. Favorites, basket and diary stay on this phone.';
+      'Your account and everything saved in it will be gone for good. Favorites, basket, diary and pantry stay on this phone.';
 
   @override
   String get accountDeleted => 'Account deleted.';

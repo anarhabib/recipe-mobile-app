@@ -1318,7 +1318,7 @@ abstract class AppLocalizations {
   /// Small text under the title of the sign-in page.
   ///
   /// In az, this message translates to:
-  /// **'Hesab istəyə bağlıdır, Nush onsuz da işləyir.'**
+  /// **'Hesabla sevimlilər, səbət, gündəlik və evdəki ərzaqlar bütün telefonlarında olur. Nush hesabsız da işləyir.'**
   String get signInIntro;
 
   /// Button that signs in with a Google account.
@@ -1486,7 +1486,7 @@ abstract class AppLocalizations {
   /// What deleting the account does.
   ///
   /// In az, this message translates to:
-  /// **'Adın və hesabın həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət və gündəlik qalacaq.'**
+  /// **'Hesabın və orada saxlanan hər şey həmişəlik silinəcək. Bu telefondakı sevimlilər, səbət, gündəlik və evdəki ərzaqlar qalacaq.'**
   String get accountDeleteText;
 
   /// First line of the message after deleting.
