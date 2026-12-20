@@ -8,8 +8,8 @@ part of 'meal_log_store.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Every meal in the diary. Recipe detail and How to make add to it, and
-/// the Diary shows it.
+/// Every meal in the diary. Recipe detail, How to make and own meals add to
+/// it, and the Diary shows it.
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// Every change is saved on the phone.
@@ -17,15 +17,15 @@ part of 'meal_log_store.dart';
 @ProviderFor(MealLogStore)
 final mealLogStoreProvider = MealLogStoreProvider._();
 
-/// Every meal in the diary. Recipe detail and How to make add to it, and
-/// the Diary shows it.
+/// Every meal in the diary. Recipe detail, How to make and own meals add to
+/// it, and the Diary shows it.
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// Every change is saved on the phone.
 final class MealLogStoreProvider
     extends $AsyncNotifierProvider<MealLogStore, List<MealLog>> {
-  /// Every meal in the diary. Recipe detail and How to make add to it, and
-  /// the Diary shows it.
+  /// Every meal in the diary. Recipe detail, How to make and own meals add to
+  /// it, and the Diary shows it.
   ///
   /// It is in `data/`, not `presentation/`, so other features may use it.
   /// Every change is saved on the phone.
@@ -48,10 +48,10 @@ final class MealLogStoreProvider
   MealLogStore create() => MealLogStore();
 }
 
-String _$mealLogStoreHash() => r'2981fb8b7e6e37be1093310c34bd48edf4ff78d4';
+String _$mealLogStoreHash() => r'e958e6dd406b5de078718200820aeb4ee890e281';
 
-/// Every meal in the diary. Recipe detail and How to make add to it, and
-/// the Diary shows it.
+/// Every meal in the diary. Recipe detail, How to make and own meals add to
+/// it, and the Diary shows it.
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// Every change is saved on the phone.

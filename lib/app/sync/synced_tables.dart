@@ -3,6 +3,7 @@ import 'package:mise/features/basket/data/basket_table.dart';
 import 'package:mise/features/basket/data/own_items_table.dart';
 import 'package:mise/features/nutrition/data/daily_goals_table.dart';
 import 'package:mise/features/nutrition/data/meals_table.dart';
+import 'package:mise/features/nutrition/data/own_meals_table.dart';
 import 'package:mise/features/pantry/data/pantry_table.dart';
 import 'package:mise/features/recipes/data/favorites_table.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,6 +18,8 @@ List<SyncedTable> syncedTables(Ref ref) {
     PantryTable(ref),
     BasketTable(ref),
     OwnItemsTable(ref),
+    // Before the diary, whose meals can point to them.
+    OwnMealsTable(ref),
     MealsTable(ref),
     DailyGoalsTable(ref),
   ];

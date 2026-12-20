@@ -11,7 +11,7 @@ import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
-/// its calories. A tap opens the recipe.
+/// its calories. A tap opens the recipe or the own meal.
 class MealRow extends StatelessWidget {
   const new({
     required this.meal,
@@ -27,7 +27,7 @@ class MealRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = Theme.of(context).colorScheme.surface;
-    final dish = meal.recipe.title.resolve(languageCode);
+    final dish = meal.nameIn(languageCode);
 
     return GlassSurface(
       borderRadius: DiaryLayout.mealRadius,
@@ -54,6 +54,7 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
     final calories = meal.nutrition.calories.round();
 
     return Padding(
@@ -66,12 +67,18 @@ class _Content extends StatelessWidget {
       child: Row(
         spacing: AppSpacing.gap12,
         children: [
-          MealPhoto(recipe: meal.recipe),
+          MealPhoto(dish: meal.dish),
           Expanded(
-            child: _Names(slot: meal.log.slot, dish: dish),
+            child: _Names(
+              slot: meal.log.slot,
+              dish: dish,
+              isOwn: meal.recipe == null,
+            ),
           ),
           Text(
-            AppLocalizations.of(context).diaryKcal(calories),
+            meal.isApproximate
+                ? texts.diaryKcalApprox(calories)
+                : texts.diaryKcal(calories),
             style: AppTypography.labelStrong,
           ),
         ],
@@ -80,12 +87,13 @@ class _Content extends StatelessWidget {
   }
 }
 
-/// The meal of the day over the dish's name.
+/// The meal of the day over the dish's name. An own meal says so.
 class _Names extends StatelessWidget {
-  const new({required this.slot, required this.dish});
+  const new({required this.slot, required this.dish, required this.isOwn});
 
   final MealSlot slot;
   final String dish;
+  final bool isOwn;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +109,7 @@ class _Names extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         Text(
-          slotName,
+          isOwn ? texts.diaryOwnSlot(slotName) : slotName,
           style: AppTypography.micro.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),

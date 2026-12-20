@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DiaryMeal {
 
- MealLog get log; Recipe get recipe;/// For the servings that were eaten, not per serving.
+ MealLog get log; DiaryDish get dish;/// For the servings that were eaten, not per serving.
  Nutrition get nutrition;
 /// Create a copy of DiaryMeal
 /// with the given fields replaced by the non-null parameter values.
@@ -28,20 +28,20 @@ $DiaryMealCopyWith<DiaryMeal> get copyWith => _$DiaryMealCopyWithImpl<DiaryMeal>
 @override
 bool operator ==(Object other) {
   final _this = this as DiaryMeal;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryMeal&&(identical(other.log, _this.log) || other.log == _this.log)&&(identical(other.recipe, _this.recipe) || other.recipe == _this.recipe)&&(identical(other.nutrition, _this.nutrition) || other.nutrition == _this.nutrition));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryMeal&&(identical(other.log, _this.log) || other.log == _this.log)&&(identical(other.dish, _this.dish) || other.dish == _this.dish)&&(identical(other.nutrition, _this.nutrition) || other.nutrition == _this.nutrition));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DiaryMeal;
-  return Object.hash(runtimeType,_this.log,_this.recipe,_this.nutrition);
+  return Object.hash(runtimeType,_this.log,_this.dish,_this.nutrition);
 }
 
 @override
 String toString() {
   final _this = this as DiaryMeal;
-  return 'DiaryMeal(log: ${_this.log}, recipe: ${_this.recipe}, nutrition: ${_this.nutrition})';
+  return 'DiaryMeal(log: ${_this.log}, dish: ${_this.dish}, nutrition: ${_this.nutrition})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $DiaryMealCopyWith<$Res>  {
   factory $DiaryMealCopyWith(DiaryMeal value, $Res Function(DiaryMeal) _then) = _$DiaryMealCopyWithImpl;
 @useResult
 $Res call({
- MealLog log, Recipe recipe, Nutrition nutrition
+ MealLog log, DiaryDish dish, Nutrition nutrition
 });
 
 
-$MealLogCopyWith<$Res> get log;$RecipeCopyWith<$Res> get recipe;$NutritionCopyWith<$Res> get nutrition;
+$MealLogCopyWith<$Res> get log;$DiaryDishCopyWith<$Res> get dish;$NutritionCopyWith<$Res> get nutrition;
 
 }
 /// @nodoc
@@ -69,11 +69,11 @@ class _$DiaryMealCopyWithImpl<$Res>
 
 /// Create a copy of DiaryMeal
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? log = null,Object? recipe = null,Object? nutrition = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? log = null,Object? dish = null,Object? nutrition = null,}) {
   return _then(DiaryMeal(
 log: null == log ? _self.log : log // ignore: cast_nullable_to_non_nullable
-as MealLog,recipe: null == recipe ? _self.recipe : recipe // ignore: cast_nullable_to_non_nullable
-as Recipe,nutrition: null == nutrition ? _self.nutrition : nutrition // ignore: cast_nullable_to_non_nullable
+as MealLog,dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
+as DiaryDish,nutrition: null == nutrition ? _self.nutrition : nutrition // ignore: cast_nullable_to_non_nullable
 as Nutrition,
   ));
 }
@@ -90,10 +90,10 @@ $MealLogCopyWith<$Res> get log {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RecipeCopyWith<$Res> get recipe {
+$DiaryDishCopyWith<$Res> get dish {
   
-  return $RecipeCopyWith<$Res>(_self.recipe, (value) {
-    return _then(_self.copyWith(recipe: value));
+  return $DiaryDishCopyWith<$Res>(_self.dish, (value) {
+    return _then(_self.copyWith(dish: value));
   });
 }/// Create a copy of DiaryMeal
 /// with the given fields replaced by the non-null parameter values.
@@ -186,10 +186,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( MealLog log,  Recipe recipe,  Nutrition nutrition)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( MealLog log,  DiaryDish dish,  Nutrition nutrition)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiaryMeal() when $default != null:
-return $default(_that.log,_that.recipe,_that.nutrition);case _:
+return $default(_that.log,_that.dish,_that.nutrition);case _:
   return orElse();
 
 }
@@ -207,10 +207,10 @@ return $default(_that.log,_that.recipe,_that.nutrition);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( MealLog log,  Recipe recipe,  Nutrition nutrition)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( MealLog log,  DiaryDish dish,  Nutrition nutrition)  $default,) {final _that = this;
 switch (_that) {
 case _DiaryMeal():
-return $default(_that.log,_that.recipe,_that.nutrition);case _:
+return $default(_that.log,_that.dish,_that.nutrition);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -227,10 +227,10 @@ return $default(_that.log,_that.recipe,_that.nutrition);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( MealLog log,  Recipe recipe,  Nutrition nutrition)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( MealLog log,  DiaryDish dish,  Nutrition nutrition)?  $default,) {final _that = this;
 switch (_that) {
 case _DiaryMeal() when $default != null:
-return $default(_that.log,_that.recipe,_that.nutrition);case _:
+return $default(_that.log,_that.dish,_that.nutrition);case _:
   return null;
 
 }
@@ -241,12 +241,12 @@ return $default(_that.log,_that.recipe,_that.nutrition);case _:
 /// @nodoc
 
 
-class _DiaryMeal implements DiaryMeal {
-  const _DiaryMeal({required this.log, required this.recipe, required this.nutrition});
+class _DiaryMeal extends DiaryMeal {
+  const _DiaryMeal({required this.log, required this.dish, required this.nutrition}): super._();
   
 
 @override final  MealLog log;
-@override final  Recipe recipe;
+@override final  DiaryDish dish;
 /// For the servings that were eaten, not per serving.
 @override final  Nutrition nutrition;
 
@@ -260,18 +260,18 @@ _$DiaryMealCopyWith<_DiaryMeal> get copyWith => __$DiaryMealCopyWithImpl<_DiaryM
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryMeal&&(identical(other.log, log) || other.log == log)&&(identical(other.recipe, recipe) || other.recipe == recipe)&&(identical(other.nutrition, nutrition) || other.nutrition == nutrition));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryMeal&&(identical(other.log, log) || other.log == log)&&(identical(other.dish, dish) || other.dish == dish)&&(identical(other.nutrition, nutrition) || other.nutrition == nutrition));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,log,recipe,nutrition);
+    return Object.hash(runtimeType,log,dish,nutrition);
 }
 
 @override
 String toString() {
-    return 'DiaryMeal(log: $log, recipe: $recipe, nutrition: $nutrition)';
+    return 'DiaryMeal(log: $log, dish: $dish, nutrition: $nutrition)';
 }
 
 
@@ -282,11 +282,11 @@ abstract mixin class _$DiaryMealCopyWith<$Res> implements $DiaryMealCopyWith<$Re
   factory _$DiaryMealCopyWith(_DiaryMeal value, $Res Function(_DiaryMeal) _then) = __$DiaryMealCopyWithImpl;
 @override @useResult
 $Res call({
- MealLog log, Recipe recipe, Nutrition nutrition
+ MealLog log, DiaryDish dish, Nutrition nutrition
 });
 
 
-@override $MealLogCopyWith<$Res> get log;@override $RecipeCopyWith<$Res> get recipe;@override $NutritionCopyWith<$Res> get nutrition;
+@override $MealLogCopyWith<$Res> get log;@override $DiaryDishCopyWith<$Res> get dish;@override $NutritionCopyWith<$Res> get nutrition;
 
 }
 /// @nodoc
@@ -299,11 +299,11 @@ class __$DiaryMealCopyWithImpl<$Res>
 
 /// Create a copy of DiaryMeal
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? log = null,Object? recipe = null,Object? nutrition = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? log = null,Object? dish = null,Object? nutrition = null,}) {
   return _then(_DiaryMeal(
 log: null == log ? _self.log : log // ignore: cast_nullable_to_non_nullable
-as MealLog,recipe: null == recipe ? _self.recipe : recipe // ignore: cast_nullable_to_non_nullable
-as Recipe,nutrition: null == nutrition ? _self.nutrition : nutrition // ignore: cast_nullable_to_non_nullable
+as MealLog,dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
+as DiaryDish,nutrition: null == nutrition ? _self.nutrition : nutrition // ignore: cast_nullable_to_non_nullable
 as Nutrition,
   ));
 }
@@ -321,10 +321,10 @@ $MealLogCopyWith<$Res> get log {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RecipeCopyWith<$Res> get recipe {
+$DiaryDishCopyWith<$Res> get dish {
   
-  return $RecipeCopyWith<$Res>(_self.recipe, (value) {
-    return _then(_self.copyWith(recipe: value));
+  return $DiaryDishCopyWith<$Res>(_self.dish, (value) {
+    return _then(_self.copyWith(dish: value));
   });
 }/// Create a copy of DiaryMeal
 /// with the given fields replaced by the non-null parameter values.

@@ -40,6 +40,10 @@ enum AppRoute {
   /// Who is signed in, with logging out and deleting the account.
   account('/profile/account'),
 
+  /// Putting a meal together from ingredients. To change a saved one, give
+  /// its id as the query parameter [ownMealId].
+  ownMeal('/own-meal'),
+
   /// Every recipe of one `MealCategory`, by its name. For world kitchens,
   /// give the kitchen's id as the query parameter `kitchen`.
   category('/category/:category'),
@@ -56,6 +60,9 @@ enum AppRoute {
   final String path;
 
   static const firstStart = 'first';
+
+  /// The query parameter of [ownMeal] with the meal's id.
+  static const ownMealId = 'id';
 
   /// The last part of [searchPath].
   static const searchSegment = 'search';

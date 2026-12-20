@@ -1,0 +1,88 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
+import 'package:mise/features/nutrition/presentation/widgets/own_meal_lines.dart';
+import 'package:mise/features/nutrition/presentation/widgets/own_meal_numbers.dart';
+import 'package:mise/features/nutrition/presentation/widgets/own_meal_servings.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+
+/// Everything on the own meal page below the name: the numbers, the
+/// servings, the ingredients and the button. Each block rises in after the
+/// one before.
+class OwnMealBody extends StatelessWidget {
+  const new({
+    required this.summary,
+    required this.languageCode,
+    required this.servingsRose,
+    required this.problem,
+    required this.saveLabel,
+    required this.onServings,
+    required this.onAdd,
+    required this.onChange,
+    required this.onRemove,
+    required this.onSave,
+    super.key,
+  });
+
+  final OwnMealSummary summary;
+  final String languageCode;
+  final bool servingsRose;
+
+  /// What is missing before saving, or null.
+  final String? problem;
+  final String saveLabel;
+  final ValueChanged<int> onServings;
+  final VoidCallback onAdd;
+  final ValueChanged<RecipeIngredient> onChange;
+  final ValueChanged<RecipeIngredient> onRemove;
+  final VoidCallback onSave;
+
+  @override
+  Widget build(BuildContext context) {
+    final problem = this.problem;
+
+    return Column(
+      crossAxisAlignment: .stretch,
+      spacing: AppSpacing.gap18,
+      children: [
+        RiseIn(
+          order: 2,
+          child: OwnMealNumbers(summary: summary, languageCode: languageCode),
+        ),
+        RiseIn(
+          order: 3,
+          child: OwnMealServings(
+            summary: summary,
+            rose: servingsRose,
+            onChanged: onServings,
+          ),
+        ),
+        RiseIn(
+          order: 4,
+          child: OwnMealLines(
+            summary: summary,
+            languageCode: languageCode,
+            onAdd: onAdd,
+            onChange: onChange,
+            onRemove: onRemove,
+          ),
+        ),
+        if (problem != null)
+          Text(
+            problem,
+            textAlign: .center,
+            style: AppTypography.labelStrong.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        RiseIn(
+          order: 5,
+          child: GoalsButton(label: saveLabel, onTap: onSave),
+        ),
+      ],
+    );
+  }
+}

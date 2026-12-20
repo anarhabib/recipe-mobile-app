@@ -1277,4 +1277,239 @@ class AppLocalizationsAz extends AppLocalizations {
   String noteSugar(String grams) {
     return 'Şəkəri çoxdur: porsiyada $grams q';
   }
+
+  @override
+  String get diaryAddTitle => 'Nə əlavə edək?';
+
+  @override
+  String get diaryAddRecipes => 'Reseptlərdən';
+
+  @override
+  String get diaryAddRecipesText => 'Kəşf et bölməsindən yemək seç';
+
+  @override
+  String get diaryAddOwn => 'Öz yeməyim';
+
+  @override
+  String get diaryAddOwnText => 'İnqrediyentlərdən özün qur';
+
+  @override
+  String get ownMealsTitle => 'Mənim yeməklərim';
+
+  @override
+  String ownMealHide(String meal) {
+    return '$meal: siyahıdan götür';
+  }
+
+  @override
+  String ownMealPerServing(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal · 1 porsiya';
+  }
+
+  @override
+  String ownMealPerServingApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kkal · 1 porsiya';
+  }
+
+  @override
+  String ownMealLogOne(String meal) {
+    return '$meal: 1 porsiyanı gündəliyə yaz';
+  }
+
+  @override
+  String diaryKcalApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kkal';
+  }
+
+  @override
+  String diaryOwnSlot(String slot) {
+    return '$slot · Öz yeməyim';
+  }
+
+  @override
+  String get ownMealTitleLight => 'Öz';
+
+  @override
+  String get ownMealTitleBold => 'yeməyim';
+
+  @override
+  String get ownMealName => 'Yeməyin adı';
+
+  @override
+  String get ownMealNameHint => 'Məsələn, səhər yulafı';
+
+  @override
+  String get approxSign => '≈';
+
+  @override
+  String approxBefore(String text) {
+    return '≈ $text';
+  }
+
+  @override
+  String get ownMealKcalServing => 'kkal · 1 porsiyada';
+
+  @override
+  String ownMealGrams(int grams) {
+    return '$grams q';
+  }
+
+  @override
+  String get ownMealServings => 'Neçə porsiya alınır';
+
+  @override
+  String ownMealTotal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Hamısı $kcalString kkal';
+  }
+
+  @override
+  String ownMealTotalApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Hamısı ≈$kcalString kkal';
+  }
+
+  @override
+  String ownMealServingsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'porsiya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownMealServingsLess => 'Bir porsiya az';
+
+  @override
+  String get ownMealServingsMore => 'Bir porsiya çox';
+
+  @override
+  String get ownMealIngredients => 'İnqrediyentlər';
+
+  @override
+  String ownMealChangeAmount(String ingredient, String amount) {
+    return '$ingredient, $amount. Miqdarı dəyiş';
+  }
+
+  @override
+  String ownMealApproxName(String ingredient) {
+    return '$ingredient ≈';
+  }
+
+  @override
+  String ownMealRemoveIngredient(String ingredient) {
+    return '$ingredient: yeməkdən çıxar';
+  }
+
+  @override
+  String ownMealApproxNote(String ingredients) {
+    return '≈ $ingredients: USDA-da dəyər yoxdur, oxşar məhsulun dəyəri götürülüb.';
+  }
+
+  @override
+  String get ownMealAddIngredient => 'İnqrediyent əlavə et';
+
+  @override
+  String ownMealPer100g(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal / 100 q';
+  }
+
+  @override
+  String ownMealPer100gApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kkal / 100 q';
+  }
+
+  @override
+  String get ownMealSearch => 'İnqrediyent axtar';
+
+  @override
+  String get ownMealNotFound => 'Belə inqrediyent tapılmadı.';
+
+  @override
+  String get ownMealAmountLess => 'Azalt';
+
+  @override
+  String get ownMealAmountMore => 'Artır';
+
+  @override
+  String get ownMealAmountDone => 'Hazırdır';
+
+  @override
+  String ownMealUnitWeighs(String unit, int grams) {
+    return '1 $unit ≈ $grams q';
+  }
+
+  @override
+  String ownMealAmountNumbers(int kcal, int protein, int carbs, int fat) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kkal · zülal $protein q · karb. $carbs q · yağ $fat q';
+  }
+
+  @override
+  String get unitShortGram => 'q';
+
+  @override
+  String get unitShortPiece => 'ədəd';
+
+  @override
+  String get unitShortSheet => 'vərəq';
+
+  @override
+  String get unitShortTablespoon => 'x.q.';
+
+  @override
+  String get unitShortClove => 'diş';
+
+  @override
+  String get ownMealProblem =>
+      'Yeməyə ad ver və ən azı bir inqrediyent əlavə et.';
+
+  @override
+  String get ownMealLog => 'Gündəliyə əlavə et';
+
+  @override
+  String get ownMealSave => 'Yadda saxla';
+
+  @override
+  String get ownMealLoadFailed =>
+      'İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.';
 }

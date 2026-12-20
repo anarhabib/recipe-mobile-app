@@ -33,6 +33,7 @@ abstract class IngredientDto with _$IngredientDto {
     double? salt,
     String? foodGroup,
     SoldDto? sold,
+    @Default(false) bool isApproximate,
   }) = _IngredientDto;
 
   const new _();
@@ -88,6 +89,7 @@ abstract class IngredientDto with _$IngredientDto {
       color: parseHexColor(color),
       icon: knownIcon,
       sold: sold?.toEntity(),
+      isApproximate: isApproximate,
     );
   }
 }

@@ -46,7 +46,7 @@ class MealList extends StatelessWidget {
             order: index,
             child: SwipeToRemove(
               semanticLabel: AppLocalizations.of(context)
-                  .diaryRemoveMeal(meal.recipe.title.resolve(languageCode)),
+                  .diaryRemoveMeal(meal.nameIn(languageCode)),
               onRemove: () => onRemove(meal),
               showsHint: index == 0,
               gapBelow: AppSpacing.gap8,

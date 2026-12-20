@@ -1,18 +1,42 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 
 part 'diary_meal.freezed.dart';
 
-/// A logged meal with its recipe and what was eaten, ready to show.
+/// A logged meal with its dish and what was eaten, ready to show.
 @freezed
 abstract class DiaryMeal with _$DiaryMeal {
   const factory({
     required MealLog log,
-    required Recipe recipe,
+    required DiaryDish dish,
 
     /// For the servings that were eaten, not per serving.
     required Nutrition nutrition,
   }) = _DiaryMeal;
+
+  const new _();
+
+  /// The recipe, or null for an own meal.
+  Recipe? get recipe => switch (dish) {
+    RecipeDiaryDish(:final recipe) => recipe,
+    OwnDiaryDish() => null,
+  };
+
+  /// The dish's name as the user reads it. An own meal has only the name
+  /// the user typed.
+  String nameIn(String languageCode) => switch (dish) {
+    RecipeDiaryDish(:final recipe) => recipe.title.resolve(languageCode),
+    OwnDiaryDish(:final summary) => summary.meal.name,
+  };
+
+  /// True when the numbers are made from a similar food's, shown with ≈.
+  bool get isApproximate => switch (dish) {
+    RecipeDiaryDish(:final recipe) => recipe.ingredients.any(
+      (line) => line.ingredient.isApproximate,
+    ),
+    OwnDiaryDish(:final summary) => summary.isApproximate,
+  };
 }

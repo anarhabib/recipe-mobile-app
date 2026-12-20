@@ -30,6 +30,9 @@ enum StoreKey {
   /// Every meal in the diary, oldest first, as JSON.
   mealLogs,
 
+  /// The meals the user put together, newest first, as JSON.
+  ownMeals,
+
   /// The ids of the ingredients at home, as a JSON list.
   pantry,
 
@@ -72,4 +75,5 @@ enum StoreKey {
   syncedOwnItems,
   syncedMeals,
   syncedGoals,
+  syncedOwnMeals,
 }

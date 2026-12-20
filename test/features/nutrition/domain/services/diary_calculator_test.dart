@@ -1,7 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 
 import '../../../recipes/domain/recipe_builders.dart';
@@ -17,7 +21,7 @@ void main() {
     return MealLog(
       date: DateTime(2026, 12, 18),
       slot: slot,
-      recipeId: id,
+      dish: MealDish.recipe(id),
       servings: servings,
     );
   }
@@ -62,5 +66,44 @@ void main() {
     expect(DiaryCalculator.total(meals).calories, 600);
     expect(DiaryCalculator.total(meals).protein, 60);
     expect(DiaryCalculator.total([]).calories, 0);
+  });
+
+  test('finds own meals and counts their servings', () {
+    final own = OwnMealCalculator.summarize(
+      const OwnMeal(
+        id: 'mine',
+        name: 'Mine',
+        servings: 2,
+        lines: [OwnMealLine(ingredientId: 'rice', amount: 400)],
+      ),
+      {'rice': testIngredient()},
+    );
+    final ownLog = MealLog(
+      date: DateTime(2026, 12, 18),
+      slot: MealSlot.lunch,
+      dish: const MealDish.own('mine'),
+    );
+
+    final meals = DiaryCalculator.meals(
+      [ownLog, log(MealSlot.lunch, id: 'mine')],
+      [recipe],
+      ownMeals: [own],
+    );
+
+    // A recipe with the same id as an own meal is not mixed up with it.
+    expect(meals, hasLength(1));
+    expect(meals.single.nameIn('az'), 'Mine');
+    expect(meals.single.recipe, isNull);
+    expect(meals.single.nutrition.calories, 200);
+  });
+
+  test('leaves out a meal whose own meal is gone', () {
+    final ownLog = MealLog(
+      date: DateTime(2026, 12, 18),
+      slot: MealSlot.lunch,
+      dish: const MealDish.own('gone'),
+    );
+
+    expect(DiaryCalculator.meals([ownLog], [recipe]), isEmpty);
   });
 }

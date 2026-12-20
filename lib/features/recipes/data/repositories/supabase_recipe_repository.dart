@@ -44,6 +44,11 @@ class SupabaseRecipeRepository implements RecipeRepository {
   }
 
   @override
+  Future<Result<List<Ingredient>>> allIngredients() {
+    return _read((catalog) => catalog.allIngredients);
+  }
+
+  @override
   Future<Result<List<Recipe>>> recipes() {
     return _read((catalog) => catalog.recipes);
   }

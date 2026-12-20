@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$MealLog {
 
 /// The day, at midnight.
- DateTime get date; MealSlot get slot; String get recipeId; double get servings;
+ DateTime get date; MealSlot get slot; MealDish get dish; double get servings;
 /// Create a copy of MealLog
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +28,20 @@ $MealLogCopyWith<MealLog> get copyWith => _$MealLogCopyWithImpl<MealLog>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as MealLog;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealLog&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.slot, _this.slot) || other.slot == _this.slot)&&(identical(other.recipeId, _this.recipeId) || other.recipeId == _this.recipeId)&&(identical(other.servings, _this.servings) || other.servings == _this.servings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealLog&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.slot, _this.slot) || other.slot == _this.slot)&&(identical(other.dish, _this.dish) || other.dish == _this.dish)&&(identical(other.servings, _this.servings) || other.servings == _this.servings));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MealLog;
-  return Object.hash(runtimeType,_this.date,_this.slot,_this.recipeId,_this.servings);
+  return Object.hash(runtimeType,_this.date,_this.slot,_this.dish,_this.servings);
 }
 
 @override
 String toString() {
   final _this = this as MealLog;
-  return 'MealLog(date: ${_this.date}, slot: ${_this.slot}, recipeId: ${_this.recipeId}, servings: ${_this.servings})';
+  return 'MealLog(date: ${_this.date}, slot: ${_this.slot}, dish: ${_this.dish}, servings: ${_this.servings})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $MealLogCopyWith<$Res>  {
   factory $MealLogCopyWith(MealLog value, $Res Function(MealLog) _then) = _$MealLogCopyWithImpl;
 @useResult
 $Res call({
- DateTime date, MealSlot slot, String recipeId, double servings
+ DateTime date, MealSlot slot, MealDish dish, double servings
 });
 
 
-
+$MealDishCopyWith<$Res> get dish;
 
 }
 /// @nodoc
@@ -69,16 +69,25 @@ class _$MealLogCopyWithImpl<$Res>
 
 /// Create a copy of MealLog
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? slot = null,Object? recipeId = null,Object? servings = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? slot = null,Object? dish = null,Object? servings = null,}) {
   return _then(MealLog(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,slot: null == slot ? _self.slot : slot // ignore: cast_nullable_to_non_nullable
-as MealSlot,recipeId: null == recipeId ? _self.recipeId : recipeId // ignore: cast_nullable_to_non_nullable
-as String,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
+as MealSlot,dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
+as MealDish,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }
-
+/// Create a copy of MealLog
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MealDishCopyWith<$Res> get dish {
+  
+  return $MealDishCopyWith<$Res>(_self.dish, (value) {
+    return _then(_self.copyWith(dish: value));
+  });
+}
 }
 
 
@@ -160,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  MealSlot slot,  String recipeId,  double servings)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  MealSlot slot,  MealDish dish,  double servings)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MealLog() when $default != null:
-return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
+return $default(_that.date,_that.slot,_that.dish,_that.servings);case _:
   return orElse();
 
 }
@@ -181,10 +190,10 @@ return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  MealSlot slot,  String recipeId,  double servings)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  MealSlot slot,  MealDish dish,  double servings)  $default,) {final _that = this;
 switch (_that) {
 case _MealLog():
-return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
+return $default(_that.date,_that.slot,_that.dish,_that.servings);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +210,10 @@ return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  MealSlot slot,  String recipeId,  double servings)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  MealSlot slot,  MealDish dish,  double servings)?  $default,) {final _that = this;
 switch (_that) {
 case _MealLog() when $default != null:
-return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
+return $default(_that.date,_that.slot,_that.dish,_that.servings);case _:
   return null;
 
 }
@@ -216,13 +225,13 @@ return $default(_that.date,_that.slot,_that.recipeId,_that.servings);case _:
 
 
 class _MealLog implements MealLog {
-  const _MealLog({required this.date, required this.slot, required this.recipeId, this.servings = 1});
+  const _MealLog({required this.date, required this.slot, required this.dish, this.servings = 1});
   
 
 /// The day, at midnight.
 @override final  DateTime date;
 @override final  MealSlot slot;
-@override final  String recipeId;
+@override final  MealDish dish;
 @override@JsonKey() final  double servings;
 
 /// Create a copy of MealLog
@@ -235,18 +244,18 @@ _$MealLogCopyWith<_MealLog> get copyWith => __$MealLogCopyWithImpl<_MealLog>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealLog&&(identical(other.date, date) || other.date == date)&&(identical(other.slot, slot) || other.slot == slot)&&(identical(other.recipeId, recipeId) || other.recipeId == recipeId)&&(identical(other.servings, servings) || other.servings == servings));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealLog&&(identical(other.date, date) || other.date == date)&&(identical(other.slot, slot) || other.slot == slot)&&(identical(other.dish, dish) || other.dish == dish)&&(identical(other.servings, servings) || other.servings == servings));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,date,slot,recipeId,servings);
+    return Object.hash(runtimeType,date,slot,dish,servings);
 }
 
 @override
 String toString() {
-    return 'MealLog(date: $date, slot: $slot, recipeId: $recipeId, servings: $servings)';
+    return 'MealLog(date: $date, slot: $slot, dish: $dish, servings: $servings)';
 }
 
 
@@ -257,11 +266,11 @@ abstract mixin class _$MealLogCopyWith<$Res> implements $MealLogCopyWith<$Res> {
   factory _$MealLogCopyWith(_MealLog value, $Res Function(_MealLog) _then) = __$MealLogCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime date, MealSlot slot, String recipeId, double servings
+ DateTime date, MealSlot slot, MealDish dish, double servings
 });
 
 
-
+@override $MealDishCopyWith<$Res> get dish;
 
 }
 /// @nodoc
@@ -274,17 +283,26 @@ class __$MealLogCopyWithImpl<$Res>
 
 /// Create a copy of MealLog
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? slot = null,Object? recipeId = null,Object? servings = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? slot = null,Object? dish = null,Object? servings = null,}) {
   return _then(_MealLog(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,slot: null == slot ? _self.slot : slot // ignore: cast_nullable_to_non_nullable
-as MealSlot,recipeId: null == recipeId ? _self.recipeId : recipeId // ignore: cast_nullable_to_non_nullable
-as String,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
+as MealSlot,dish: null == dish ? _self.dish : dish // ignore: cast_nullable_to_non_nullable
+as MealDish,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }
 
-
+/// Create a copy of MealLog
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MealDishCopyWith<$Res> get dish {
+  
+  return $MealDishCopyWith<$Res>(_self.dish, (value) {
+    return _then(_self.copyWith(dish: value));
+  });
+}
 }
 
 // dart format on

@@ -32,6 +32,10 @@ abstract class Ingredient with _$Ingredient {
 
     /// How a market sells it. Null when no real pack size is known yet.
     SoldAs? sold,
+
+    /// True when USDA doesn't have it and its numbers are a similar food's,
+    /// so every number made from it is shown with ≈.
+    @Default(false) bool isApproximate,
   }) = _Ingredient;
 
   const new _();

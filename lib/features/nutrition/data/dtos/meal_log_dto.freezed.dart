@@ -18,7 +18,10 @@ mixin _$MealLogDto {
 
 /// Only the day, such as `2026-12-18`. Without a time and a time zone,
 /// a meal stays on its day when the user travels.
- String get date; MealSlot get slot; String get recipeId; double get servings;
+ String get date; MealSlot get slot;/// A recipe's id, or `own:` and an own meal's id. Diaries saved before
+/// own meals, and older app versions, keep working with only recipes:
+/// they find no recipe with such an id and leave the meal out.
+ String get recipeId; double get servings;
 /// Create a copy of MealLogDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -227,6 +230,9 @@ class _MealLogDto extends MealLogDto {
 /// a meal stays on its day when the user travels.
 @override final  String date;
 @override final  MealSlot slot;
+/// A recipe's id, or `own:` and an own meal's id. Diaries saved before
+/// own meals, and older app versions, keep working with only recipes:
+/// they find no recipe with such an id and leave the meal out.
 @override final  String recipeId;
 @override final  double servings;
 

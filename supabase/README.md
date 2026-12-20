@@ -42,7 +42,7 @@ account. The security advisor warns that signed-in users can call it: that is
 on purpose.
 
 `favorites`, `pantry_items`, `basket_recipes`, `basket_own_items`,
-`meal_logs` and `daily_goals` hold what a user keeps in the account. Everyone reads and writes
+`meal_logs`, `daily_goals` and `own_meals` hold what a user keeps in the account. Everyone reads and writes
 only their own rows, and deleting the account deletes them.
 
 Set up by hand in the dashboard of `nush-dev`:

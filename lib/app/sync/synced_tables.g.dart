@@ -58,4 +58,4 @@ final class SyncedTablesProvider
   }
 }
 
-String _$syncedTablesHash() => r'9b410684065c16cfdf8c38b93bfcffd2e81e515c';
+String _$syncedTablesHash() => r'948264550c12654c067f2d3755f7edcdf58d6174';

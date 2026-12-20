@@ -1,4 +1,5 @@
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
@@ -41,7 +42,11 @@ class ExampleWeek implements MealLogRepository {
 
     return [
       for (final (index, recipeId) in recipeIds.indexed)
-        MealLog(date: date, slot: _slots[index], recipeId: recipeId),
+        MealLog(
+          date: date,
+          slot: _slots[index],
+          dish: MealDish.recipe(recipeId),
+        ),
     ];
   }
 }

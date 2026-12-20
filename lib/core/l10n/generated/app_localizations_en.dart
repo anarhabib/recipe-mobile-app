@@ -1355,4 +1355,240 @@ class AppLocalizationsEn extends AppLocalizations {
   String noteSugar(String grams) {
     return 'A lot of sugar: $grams g per serving';
   }
+
+  @override
+  String get diaryAddTitle => 'What shall we add?';
+
+  @override
+  String get diaryAddRecipes => 'From recipes';
+
+  @override
+  String get diaryAddRecipesText => 'Pick a dish on Discover';
+
+  @override
+  String get diaryAddOwn => 'My own meal';
+
+  @override
+  String get diaryAddOwnText => 'Put it together from ingredients';
+
+  @override
+  String get ownMealsTitle => 'My meals';
+
+  @override
+  String ownMealHide(String meal) {
+    return '$meal: take off the list';
+  }
+
+  @override
+  String ownMealPerServing(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal · 1 serving';
+  }
+
+  @override
+  String ownMealPerServingApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kcal · 1 serving';
+  }
+
+  @override
+  String ownMealLogOne(String meal) {
+    return '$meal: log 1 serving';
+  }
+
+  @override
+  String diaryKcalApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kcal';
+  }
+
+  @override
+  String diaryOwnSlot(String slot) {
+    return '$slot · My own meal';
+  }
+
+  @override
+  String get ownMealTitleLight => 'My own';
+
+  @override
+  String get ownMealTitleBold => 'meal';
+
+  @override
+  String get ownMealName => 'Meal name';
+
+  @override
+  String get ownMealNameHint => 'For example, morning oats';
+
+  @override
+  String get approxSign => '≈';
+
+  @override
+  String approxBefore(String text) {
+    return '≈ $text';
+  }
+
+  @override
+  String get ownMealKcalServing => 'kcal · per serving';
+
+  @override
+  String ownMealGrams(int grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get ownMealServings => 'How many servings it makes';
+
+  @override
+  String ownMealTotal(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal in all';
+  }
+
+  @override
+  String ownMealTotalApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kcal in all';
+  }
+
+  @override
+  String ownMealServingsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'servings',
+      one: 'serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownMealServingsLess => 'One serving less';
+
+  @override
+  String get ownMealServingsMore => 'One serving more';
+
+  @override
+  String get ownMealIngredients => 'Ingredients';
+
+  @override
+  String ownMealChangeAmount(String ingredient, String amount) {
+    return '$ingredient, $amount. Change the amount';
+  }
+
+  @override
+  String ownMealApproxName(String ingredient) {
+    return '$ingredient ≈';
+  }
+
+  @override
+  String ownMealRemoveIngredient(String ingredient) {
+    return '$ingredient: take out of the meal';
+  }
+
+  @override
+  String ownMealApproxNote(String ingredients) {
+    return '≈ $ingredients: USDA has no values, so a similar food\'s are used.';
+  }
+
+  @override
+  String get ownMealAddIngredient => 'Add an ingredient';
+
+  @override
+  String ownMealPer100g(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal / 100 g';
+  }
+
+  @override
+  String ownMealPer100gApprox(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈$kcalString kcal / 100 g';
+  }
+
+  @override
+  String get ownMealSearch => 'Search ingredients';
+
+  @override
+  String get ownMealNotFound => 'No such ingredient.';
+
+  @override
+  String get ownMealAmountLess => 'Less';
+
+  @override
+  String get ownMealAmountMore => 'More';
+
+  @override
+  String get ownMealAmountDone => 'Done';
+
+  @override
+  String ownMealUnitWeighs(String unit, int grams) {
+    return '1 $unit ≈ $grams g';
+  }
+
+  @override
+  String ownMealAmountNumbers(int kcal, int protein, int carbs, int fat) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '$kcalString kcal · protein $protein g · carbs $carbs g · fat $fat g';
+  }
+
+  @override
+  String get unitShortGram => 'g';
+
+  @override
+  String get unitShortPiece => 'pcs';
+
+  @override
+  String get unitShortSheet => 'sheets';
+
+  @override
+  String get unitShortTablespoon => 'tbsp';
+
+  @override
+  String get unitShortClove => 'cloves';
+
+  @override
+  String get ownMealProblem =>
+      'Give the meal a name and add at least one ingredient.';
+
+  @override
+  String get ownMealLog => 'Add to diary';
+
+  @override
+  String get ownMealSave => 'Save';
+
+  @override
+  String get ownMealLoadFailed =>
+      'The ingredients didn\'t load. Connect to the internet and open this again.';
 }

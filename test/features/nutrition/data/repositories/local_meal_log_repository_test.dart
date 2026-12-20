@@ -6,6 +6,7 @@ import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/nutrition/data/repositories/local_meal_log_repository.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 
@@ -24,7 +25,7 @@ void main() {
   final meal = MealLog(
     date: DateTime(2026, 12, 8),
     slot: MealSlot.dinner,
-    recipeId: 'shah-plov',
+    dish: const MealDish.recipe('shah-plov'),
     servings: 1.5,
   );
   const mealJson =
@@ -54,6 +55,15 @@ void main() {
 
     // Equal only when it is local midnight, as the Diary's days are.
     expect(logs, [meal]);
+  });
+
+  test('keeps an own meal apart from recipes', () async {
+    final own = meal.copyWith(dish: const MealDish.own('k3x9'));
+    final store = MemoryLocalStore();
+    await LocalMealLogRepository(store).save([own]);
+
+    expect(store.read(StoreKey.mealLogs), contains('"recipe_id":"own:k3x9"'));
+    expect(await load(store.read(StoreKey.mealLogs)), [own]);
   });
 
   for (final broken in ['not json', '{}']) {

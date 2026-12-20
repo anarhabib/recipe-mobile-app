@@ -1,8 +1,10 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/week_days.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
@@ -12,40 +14,57 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'diary_controller.g.dart';
 
-/// Joins this week's meals with their recipes, and remembers the picked
-/// day. It starts on today.
+/// Joins this week's meals with their recipes and own meals, and remembers
+/// the picked day. It starts on today.
 @riverpod
 class DiaryController extends _$DiaryController {
+  // What the week's meals are made of. They are kept between changes, so
+  // a change needs no new loading.
+  List<DateTime> _week = const [];
+  List<Recipe> _recipes = const [];
+  List<MealLog> _logs = const [];
+  List<OwnMealSummary> _ownMeals = const [];
+
   @override
   Future<DiaryState> build() async {
     final today = ref.watch(todayProvider);
     final repository = ref.watch(recipeRepositoryProvider);
-    final week = WeekDays.containing(today);
     final todayIndex = today.weekday - DateTime.monday;
 
-    final recipes = _valueOf(await repository.recipes());
-
-    // Listens instead of watching: watching would show the loading shapes
-    // and forget the picked day at every change.
-    ref.listen(mealLogStoreProvider, (previous, next) {
-      final logs = next.value;
-      if (logs == null) return;
-
-      // Meals are always logged for today, so a new one shows today.
-      final isAdded = logs.length > (previous?.value?.length ?? 0);
-      _showMeals(
-        _mealsIn(week, logs, recipes),
-        selectedIndex: isAdded ? todayIndex : null,
-      );
-    });
-
-    final logs = await ref.read(mealLogStoreProvider.future);
+    _week = WeekDays.containing(today);
+    _recipes = _valueOf(await repository.recipes());
+    _ownMeals = await ref.read(ownMealSummariesProvider.future);
+    _logs = await ref.read(mealLogStoreProvider.future);
+    _listenToChanges(todayIndex);
 
     return DiaryState(
-      week: week,
-      weekMeals: _mealsIn(week, logs, recipes),
+      week: _week,
+      weekMeals: _weekMeals(),
       selectedIndex: todayIndex,
     );
+  }
+
+  /// Listens instead of watching: watching would show the loading shapes
+  /// and forget the picked day at every change.
+  void _listenToChanges(int todayIndex) {
+    ref
+      ..listen(mealLogStoreProvider, (previous, next) {
+        final logs = next.value;
+        if (logs == null) return;
+
+        // Meals are always logged for today, so a new one shows today.
+        final isAdded = logs.length > (previous?.value?.length ?? 0);
+        _logs = logs;
+        _showMeals(_weekMeals(), selectedIndex: isAdded ? todayIndex : null);
+      })
+      // A changed own meal shows its new numbers on every day.
+      ..listen(ownMealSummariesProvider, (_, next) {
+        final ownMeals = next.value;
+        if (ownMeals == null) return;
+
+        _ownMeals = ownMeals;
+        _showMeals(_weekMeals());
+      });
   }
 
   /// Shows the day at [index] of the week, from 0 for Monday.
@@ -82,17 +101,13 @@ class DiaryController extends _$DiaryController {
     };
   }
 
-  static List<DiaryMeal> _mealsIn(
-    List<DateTime> week,
-    List<MealLog> logs,
-    List<Recipe> recipes,
-  ) {
-    final days = week.toSet();
+  List<DiaryMeal> _weekMeals() {
+    final days = _week.toSet();
     final weekLogs = [
-      for (final log in logs)
+      for (final log in _logs)
         if (days.contains(log.date)) log,
     ];
 
-    return DiaryCalculator.meals(weekLogs, recipes);
+    return DiaryCalculator.meals(weekLogs, _recipes, ownMeals: _ownMeals);
   }
 }

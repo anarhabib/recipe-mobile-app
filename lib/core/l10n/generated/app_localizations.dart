@@ -691,7 +691,7 @@ abstract class AppLocalizations {
   /// **'Boşqabın'**
   String get diaryTitle;
 
-  /// Button at the top of the Diary. Opens Discover to pick a dish.
+  /// Button at the top of the Diary. Opens a sheet: from recipes or my own meal.
   ///
   /// In az, this message translates to:
   /// **'Əlavə et'**
@@ -1956,6 +1956,306 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Şəkəri çoxdur: porsiyada {grams} q'**
   String noteSugar(String grams);
+
+  /// Title of the sheet the Diary's Add button opens.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə əlavə edək?'**
+  String get diaryAddTitle;
+
+  /// Choice on the Add sheet: pick a dish on Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlərdən'**
+  String get diaryAddRecipes;
+
+  /// Line under diaryAddRecipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Kəşf et bölməsindən yemək seç'**
+  String get diaryAddRecipesText;
+
+  /// Choice on the Add sheet: put a meal together from ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz yeməyim'**
+  String get diaryAddOwn;
+
+  /// Line under diaryAddOwn.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyentlərdən özün qur'**
+  String get diaryAddOwnText;
+
+  /// Heading of the saved own meals on the Add sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənim yeməklərim'**
+  String get ownMealsTitle;
+
+  /// Screen reader text of the swipe that takes an own meal off the list. The diary keeps it.
+  ///
+  /// In az, this message translates to:
+  /// **'{meal}: siyahıdan götür'**
+  String ownMealHide(String meal);
+
+  /// Calories of one serving of an own meal on the Add sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal · 1 porsiya'**
+  String ownMealPerServing(int kcal);
+
+  /// Like ownMealPerServing, for a meal with an approximate ingredient. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'≈{kcal} kkal · 1 porsiya'**
+  String ownMealPerServingApprox(int kcal);
+
+  /// Screen reader name of the + on a saved own meal.
+  ///
+  /// In az, this message translates to:
+  /// **'{meal}: 1 porsiyanı gündəliyə yaz'**
+  String ownMealLogOne(String meal);
+
+  /// Calories of a meal in the Diary made with an approximate ingredient. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'≈{kcal} kkal'**
+  String diaryKcalApprox(int kcal);
+
+  /// Above an own meal's name in the Diary. slot is Breakfast, Lunch, Dinner or Snack.
+  ///
+  /// In az, this message translates to:
+  /// **'{slot} · Öz yeməyim'**
+  String diaryOwnSlot(String slot);
+
+  /// First, light line of the own meal page's headline.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz'**
+  String get ownMealTitleLight;
+
+  /// Second, bold line of the own meal page's headline.
+  ///
+  /// In az, this message translates to:
+  /// **'yeməyim'**
+  String get ownMealTitleBold;
+
+  /// Label of the name field on the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməyin adı'**
+  String get ownMealName;
+
+  /// Hint in the empty name field.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn, səhər yulafı'**
+  String get ownMealNameHint;
+
+  /// The sign before an approximate number. Keep it.
+  ///
+  /// In az, this message translates to:
+  /// **'≈'**
+  String get approxSign;
+
+  /// An approximate line of numbers. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ {text}'**
+  String approxBefore(String text);
+
+  /// Under the big calorie number on the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal · 1 porsiyada'**
+  String get ownMealKcalServing;
+
+  /// Grams of protein, carbs or fat on the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'{grams} q'**
+  String ownMealGrams(int grams);
+
+  /// Label next to the servings stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Neçə porsiya alınır'**
+  String get ownMealServings;
+
+  /// Calories of all servings together, under ownMealServings.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı {kcal} kkal'**
+  String ownMealTotal(int kcal);
+
+  /// Like ownMealTotal, with an approximate ingredient. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı ≈{kcal} kkal'**
+  String ownMealTotalApprox(int kcal);
+
+  /// Small word under the number of servings.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{porsiya}}'**
+  String ownMealServingsUnit(int count);
+
+  /// Screen reader name of − on the servings stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir porsiya az'**
+  String get ownMealServingsLess;
+
+  /// Screen reader name of + on the servings stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir porsiya çox'**
+  String get ownMealServingsMore;
+
+  /// Heading of the ingredient list on the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyentlər'**
+  String get ownMealIngredients;
+
+  /// Screen reader text of an ingredient row on the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'{ingredient}, {amount}. Miqdarı dəyiş'**
+  String ownMealChangeAmount(String ingredient, String amount);
+
+  /// An approximate ingredient's name in the list. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'{ingredient} ≈'**
+  String ownMealApproxName(String ingredient);
+
+  /// Screen reader text of the swipe that removes an ingredient.
+  ///
+  /// In az, this message translates to:
+  /// **'{ingredient}: yeməkdən çıxar'**
+  String ownMealRemoveIngredient(String ingredient);
+
+  /// Note under the ingredient list. ingredients is a comma-separated list of names. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ {ingredients}: USDA-da dəyər yoxdur, oxşar məhsulun dəyəri götürülüb.'**
+  String ownMealApproxNote(String ingredients);
+
+  /// Button under the ingredient list. Opens the search.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyent əlavə et'**
+  String get ownMealAddIngredient;
+
+  /// Calories in 100 g, under an ingredient in the search.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal / 100 q'**
+  String ownMealPer100g(int kcal);
+
+  /// Like ownMealPer100g, for an approximate ingredient. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'≈{kcal} kkal / 100 q'**
+  String ownMealPer100gApprox(int kcal);
+
+  /// Hint in the search field of the ingredient sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyent axtar'**
+  String get ownMealSearch;
+
+  /// Shown when the ingredient search finds nothing.
+  ///
+  /// In az, this message translates to:
+  /// **'Belə inqrediyent tapılmadı.'**
+  String get ownMealNotFound;
+
+  /// Screen reader name of − on the amount sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Azalt'**
+  String get ownMealAmountLess;
+
+  /// Screen reader name of + on the amount sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Artır'**
+  String get ownMealAmountMore;
+
+  /// Button of the amount sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırdır'**
+  String get ownMealAmountDone;
+
+  /// How much one piece, spoon or clove weighs, on the amount sheet. Keep the sign ≈.
+  ///
+  /// In az, this message translates to:
+  /// **'1 {unit} ≈ {grams} q'**
+  String ownMealUnitWeighs(String unit, int grams);
+
+  /// What the chosen amount of an ingredient has, on the amount sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal · zülal {protein} q · karb. {carbs} q · yağ {fat} q'**
+  String ownMealAmountNumbers(int kcal, int protein, int carbs, int fat);
+
+  /// Short unit word under a number: grams.
+  ///
+  /// In az, this message translates to:
+  /// **'q'**
+  String get unitShortGram;
+
+  /// Short unit word under a number: pieces.
+  ///
+  /// In az, this message translates to:
+  /// **'ədəd'**
+  String get unitShortPiece;
+
+  /// Short unit word under a number: sheets, such as lavash.
+  ///
+  /// In az, this message translates to:
+  /// **'vərəq'**
+  String get unitShortSheet;
+
+  /// Short unit word under a number: tablespoons.
+  ///
+  /// In az, this message translates to:
+  /// **'x.q.'**
+  String get unitShortTablespoon;
+
+  /// Short unit word under a number: garlic cloves.
+  ///
+  /// In az, this message translates to:
+  /// **'diş'**
+  String get unitShortClove;
+
+  /// Shown when saving an own meal without a name or ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməyə ad ver və ən azı bir inqrediyent əlavə et.'**
+  String get ownMealProblem;
+
+  /// Main button on the page of a new own meal: saves it and logs one serving.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəliyə əlavə et'**
+  String get ownMealLog;
+
+  /// Main button on the page of a saved own meal.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get ownMealSave;
+
+  /// Shown on the own meal page when the ingredients can't be read.
+  ///
+  /// In az, this message translates to:
+  /// **'İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.'**
+  String get ownMealLoadFailed;
 }
 
 class _AppLocalizationsDelegate
