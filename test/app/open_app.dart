@@ -5,6 +5,7 @@ import 'package:mise/app/app.dart';
 import 'package:mise/app/opening/opening_photos.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/flags/flag_source.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/photos/photo_source.dart';
 import 'package:mise/core/storage/local_store.dart';
@@ -81,6 +82,8 @@ Widget testApp({
   return ProviderScope(
     retry: (retryCount, error) => null,
     overrides: [
+      // No internet in tests: every feature with a switch is off.
+      flagSourceProvider.overrideWithValue(() async => const []),
       recipeRepositoryProvider.overrideWithValue(
         recipes ?? seededRecipeRepository(),
       ),

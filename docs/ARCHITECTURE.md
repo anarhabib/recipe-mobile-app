@@ -103,7 +103,7 @@ recipe_app/
 │   │   ├── photos/               ← dish photos from the server, their sizes, the cache and the new tries
 │   │   ├── storage/              ← LocalStore: saves on the phone with Hive CE
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
-│   │   ├── flags/                ← Phase 4: Feature enum and FeatureFlags (§13)
+│   │   ├── flags/                ← Feature enum and FeatureFlags (§13)
 │   │   └── env/                  ← reads --dart-define values
 │   └── features/
 │       ├── onboarding/
@@ -231,7 +231,7 @@ The app is in Azerbaijani (main), Russian and English.
 These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): free services only, a free limit stops a feature and never charges, food-only content, no ads.
 
 **Feature flags and plan (Phase 4)**
-- `core/flags/`: a `Feature` enum and `FeatureFlags.isOn(feature)`, which combines the cached `feature_flags` row with the user's plan. Widgets never compare plans themselves.
+- `core/flags/`: a `Feature` enum and `FeatureFlags.isOn(feature)`, which combines the cached `feature_flags` row with the app's version and the user's plan. `accessTo(feature)` also tells *off* from *needs Plus*, for the paywall. Widgets ask `featureFlagsProvider` and never compare plans or versions themselves.
 - Defaults are in the code and off, so a first start without internet, or a missing row, is safe.
 - `profiles.plan` and `trust_level` are written only by Edge Functions with the service role. RLS refuses any update of them from the app. The app may read RevenueCat's customer info to unlock right after a purchase, but the server's plan is the truth.
 

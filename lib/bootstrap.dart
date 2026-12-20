@@ -6,16 +6,18 @@ import 'package:flutter/widgets.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:mise/core/env/env.dart';
+import 'package:mise/core/flags/app_version.dart';
 import 'package:mise/core/storage/hive_local_store.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 final _log = Logger('bootstrap');
 
 /// Prepares everything the app needs before the first frame, and returns
-/// the store with everything saved on the phone.
-Future<LocalStore> bootstrap() async {
+/// the store with everything saved on the phone, and the app's version.
+Future<({LocalStore store, AppVersion version})> bootstrap() async {
   Env.check();
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -24,7 +26,21 @@ Future<LocalStore> bootstrap() async {
   registerFontLicenses();
   await _connect();
 
-  return await _openStore();
+  return (store: await _openStore(), version: await _readVersion());
+}
+
+/// The version in `pubspec.yaml`, which the phone knows. Without it the app
+/// still works, only features that ask for a version stay off.
+Future<AppVersion> _readVersion() async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+
+    return AppVersion.tryParse(info.version) ?? AppVersion.unknown;
+  } on Object catch (error, stack) {
+    _log.severe('Could not read the app version', error, stack);
+
+    return AppVersion.unknown;
+  }
 }
 
 /// Prepares the connection to our server. Nothing is sent yet, so it also

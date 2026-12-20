@@ -38,4 +38,7 @@ enum StoreKey {
 
   /// The steps of the last opened recipes, as JSON. Limited in number.
   recipeSteps,
+
+  /// The last feature switches from the server, as JSON.
+  featureFlags,
 }

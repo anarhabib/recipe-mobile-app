@@ -2,17 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/app.dart';
 import 'package:mise/bootstrap.dart';
+import 'package:mise/core/flags/app_version.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 
 Future<void> main() async {
-  final store = await bootstrap();
+  final (:store, :version) = await bootstrap();
 
   runApp(
     ProviderScope(
       // Riverpod would try again by itself and show "loading" for many seconds.
       // Screens say at once what is wrong, and offer to try again.
       retry: (_, _) => null,
-      overrides: [localStoreProvider.overrideWithValue(store)],
+      overrides: [
+        localStoreProvider.overrideWithValue(store),
+        appVersionProvider.overrideWithValue(version),
+      ],
       child: const App(),
     ),
   );

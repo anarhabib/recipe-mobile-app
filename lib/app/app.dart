@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/opening/opening_splash.dart';
 import 'package:mise/app/router/app_router.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_theme.dart';
@@ -24,6 +25,8 @@ class _AppState extends ConsumerState<App> {
   @override
   void initState() {
     super.initState();
+    // Asks the server for the feature switches once, while the opening plays.
+    ref.read(featureFlagsProvider);
     _lifecycle = AppLifecycleListener(
       // On the same day the date is equal, and nothing is rebuilt.
       onResume: () => ref.invalidate(todayProvider),
