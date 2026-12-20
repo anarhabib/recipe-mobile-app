@@ -124,7 +124,11 @@
   },
   "discoverGreeting": "Salam!",
   "@discoverGreeting": {
-    "description": "Greeting at the top of Discover. No name until there are accounts."
+    "description": "Greeting at the top of Discover. Shown when nobody is signed in."
+  },
+  "discoverGreetingTo": "Salam,",
+  "@discoverGreetingTo": {
+    "description": "Greeting at the top of Discover for a signed-in user. The name follows it in bold, with an exclamation mark: Salam, Anar!"
   },
   "discoverHeadlineLight": "Hər istəyə",
   "@discoverHeadlineLight": {

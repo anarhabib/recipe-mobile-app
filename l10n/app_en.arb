@@ -28,6 +28,7 @@
   "welcomeStart": "Start",
   "welcomePage": "Page {page} of {count}",
   "discoverGreeting": "Hello!",
+  "discoverGreetingTo": "Hello,",
   "discoverHeadlineLight": "For every craving,",
   "discoverHeadlineBold": "tasty recipes",
   "discoverCategories": "What do you feel like?",
