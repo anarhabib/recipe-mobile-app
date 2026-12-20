@@ -4,12 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_error.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_frame.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_loading.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_steps.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_top_bar.dart';
 import 'package:mise/features/cooking/presentation/widgets/exact_alarm_sheet.dart';
@@ -69,15 +68,9 @@ class CookModeScreen extends ConsumerWidget {
           onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
           onDone: () => _finish(context, ref),
         ),
-        // The recipe is already in memory, so this shows only for a moment.
-        loading: () => Semantics(
-          label: AppLocalizations.of(context).recipeLoading,
-          child: const SizedBox.expand(),
-        ),
-        error: (error, _) => CookError(
-          notFound: error is NotFoundFailure,
-          onRetry: () => ref.invalidate(provider),
-        ),
+        loading: CookLoading.new,
+        error: (error, _) =>
+            CookError(error: error, onRetry: () => ref.invalidate(provider)),
       ),
     );
   }

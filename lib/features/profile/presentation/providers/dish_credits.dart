@@ -23,12 +23,16 @@ Future<List<DishCredit>> dishCredits(Ref ref) async {
     Ok(:final value) => value,
     Err() => const <Recipe>[],
   };
-  final namesByImage = {
-    for (final recipe in recipes) recipe.image: recipe.title,
+  final recipesByPhoto = {
+    for (final recipe in recipes) recipe.photoFile: recipe,
   };
 
   return [
     for (final credit in credits)
-      DishCredit(credit: credit, dishName: namesByImage[credit.image]),
+      DishCredit(
+        credit: credit,
+        dishName: recipesByPhoto[credit.image]?.title,
+        image: recipesByPhoto[credit.image]?.image ?? credit.image,
+      ),
   ];
 }

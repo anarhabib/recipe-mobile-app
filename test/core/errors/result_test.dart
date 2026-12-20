@@ -8,6 +8,7 @@ String describe(Result<int> result) {
     Ok(:final value) => 'value $value',
     Err(failure: NotFoundFailure(:final id)) => 'no $id',
     Err(failure: DataFailure()) => 'broken data',
+    Err(failure: NetworkFailure()) => 'no internet',
   };
 }
 
@@ -16,6 +17,7 @@ void main() {
     expect(describe(const Ok(3)), 'value 3');
     expect(describe(const Err(NotFoundFailure('plov'))), 'no plov');
     expect(describe(const Err(DataFailure())), 'broken data');
+    expect(describe(const Err(NetworkFailure())), 'no internet');
   });
 
   test('a failure keeps its cause for the logs', () {

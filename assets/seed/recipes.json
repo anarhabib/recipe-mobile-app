@@ -4,7 +4,7 @@
     {
       "id": "az",
       "name": { "az": "Azərbaycan", "ru": "Азербайджанская", "en": "Azerbaijani" },
-      "short_name": { "az": "Azərbaycan", "ru": "Азербайджан", "en": "Azeri" }
+      "short_name": { "az": "Azərbaycan", "ru": "Азербайджан", "en": "Azerbaijani" }
     },
     {
       "id": "it",
@@ -136,7 +136,7 @@
       "servings": 2,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9974F", "#2B2A22", "#F0A830", "#9DB33E", "#E2502A"],
-      "image": "assets/images/recipes/chicken-burrito-bowl.jpg",
+      "image": "chicken-burrito-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-breast", "amount": 240 },
         { "ingredient_id": "long-grain-rice", "amount": 65 },
@@ -212,7 +212,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#F27A52", "#9DB33E", "#C9D77A", "#E2802A", "#18200C"],
-      "image": "assets/images/recipes/salmon-avocado-bowl.jpg",
+      "image": "salmon-avocado-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "salmon", "amount": 260 },
         { "ingredient_id": "avocado", "amount": 1 },
@@ -273,7 +273,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E4C98A", "#F0A830", "#E2502A", "#9DB33E", "#E2802A"],
-      "image": "assets/images/recipes/chickpea-bowl.jpg",
+      "image": "chickpea-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "chickpeas", "amount": 320 },
         { "ingredient_id": "spinach", "amount": 80 },
@@ -338,7 +338,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian"],
       "plate_colors": ["#C9974F", "#9DB33E", "#FBFCF7", "#E2502A", "#B7C9A0"],
-      "image": "assets/images/recipes/tofu-rice-bowl.jpg",
+      "image": "tofu-rice-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 100 },
         { "ingredient_id": "tofu", "amount": 200 },
@@ -414,7 +414,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9702E", "#E9D8B4", "#5E8A22", "#9B2F2A", "#F0C9A8"],
-      "image": "assets/images/recipes/chicken-kebab.jpg",
+      "image": "chicken-kebab.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-thigh", "amount": 800 },
         { "ingredient_id": "onion", "amount": 2 },
@@ -483,7 +483,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#F27A52", "#F0A830", "#9DB33E", "#FBFCF7", "#18200C"],
-      "image": "assets/images/recipes/shrimp-edamame-bowl.jpg",
+      "image": "shrimp-edamame-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 100 },
         { "ingredient_id": "shrimp", "amount": 260 },
@@ -558,7 +558,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9974F", "#A8722E", "#B3122A", "#5E8A22", "#E9D8B4"],
-      "image": "assets/images/recipes/fish-levengi.jpg",
+      "image": "fish-levengi.jpg",
       "ingredients": [
         { "ingredient_id": "sea-bass", "amount": 700 },
         { "ingredient_id": "walnuts", "amount": 100 },
@@ -642,7 +642,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#B3122A", "#9DB33E", "#FBFCF7", "#F0C9A8", "#18200C"],
-      "image": "assets/images/recipes/tuna-edamame-bowl.jpg",
+      "image": "tuna-edamame-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 100 },
         { "ingredient_id": "tuna", "amount": 240 },
@@ -716,7 +716,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#D9331C", "#4A2B4F", "#9DB33E", "#8A4B2A", "#FBFCF7"],
-      "image": "assets/images/recipes/three-sisters-dolma.jpg",
+      "image": "three-sisters-dolma.jpg",
       "ingredients": [
         { "ingredient_id": "lean-lamb", "amount": 650 },
         { "ingredient_id": "eggplant", "amount": 900 },
@@ -801,7 +801,7 @@
       "servings": 2,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#FBFCF7", "#E2502A", "#5E8A22", "#F0C9A8", "#7A2E6B"],
-      "image": "assets/images/recipes/tuna-white-bean-salad.jpg",
+      "image": "tuna-white-bean-salad.jpg",
       "ingredients": [
         { "ingredient_id": "canned-tuna", "amount": 200 },
         { "ingredient_id": "white-beans", "amount": 300 },
@@ -861,7 +861,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#E2502A", "#5E8A22", "#E2802A", "#C9974F", "#FBFCF7"],
-      "image": "assets/images/recipes/chicken-vegetable-bowl.jpg",
+      "image": "chicken-vegetable-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 110 },
         { "ingredient_id": "chicken-breast", "amount": 280 },
@@ -947,7 +947,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9D77A", "#8A4B2A", "#E2502A", "#C27A2C", "#5E8A22"],
-      "image": "assets/images/recipes/cabbage-dolma.jpg",
+      "image": "cabbage-dolma.jpg",
       "ingredients": [
         { "ingredient_id": "lean-lamb", "amount": 600 },
         { "ingredient_id": "cabbage", "amount": 880 },
@@ -1033,7 +1033,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#F7D58A", "#FBFCF7", "#E9D8B4", "#C9974F", "#5E8A22"],
-      "image": "assets/images/recipes/oyakodon.jpg",
+      "image": "oyakodon.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 110 },
         { "ingredient_id": "chicken-thigh", "amount": 260 },
@@ -1117,7 +1117,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#4F7A22", "#F7D58A", "#FBFCF7", "#E9D8B4", "#9DB33E"],
-      "image": "assets/images/recipes/spinach-chighirtma.jpg",
+      "image": "spinach-chighirtma.jpg",
       "ingredients": [
         { "ingredient_id": "spinach", "amount": 1400 },
         { "ingredient_id": "onion", "amount": 2 },
@@ -1188,7 +1188,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#8A2E1E", "#5E8A22", "#E2502A", "#F7E08A", "#C98A6A"],
-      "image": "assets/images/recipes/beef-tagliata.jpg",
+      "image": "beef-tagliata.jpg",
       "ingredients": [
         { "ingredient_id": "lean-beef", "amount": 720 },
         { "ingredient_id": "arugula", "amount": 80 },
@@ -1257,7 +1257,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#8A4B2A", "#FBFCF7", "#9DB33E", "#E9D8B4", "#F27A52"],
-      "image": "assets/images/recipes/gyudon.jpg",
+      "image": "gyudon.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 130 },
         { "ingredient_id": "lean-beef", "amount": 280 },
@@ -1342,7 +1342,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian"],
       "plate_colors": ["#FBFCF7", "#5E8A22", "#9DB33E", "#E4C98A", "#F4EBD3"],
-      "image": "assets/images/recipes/dovga.jpg",
+      "image": "dovga.jpg",
       "ingredients": [
         { "ingredient_id": "yogurt", "amount": 800 },
         { "ingredient_id": "sour-cream", "amount": 160 },
@@ -1418,7 +1418,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#E2702A", "#E2502A", "#F4EBD3", "#5E8A22", "#F0C9A8"],
-      "image": "assets/images/recipes/chicken-shish.jpg",
+      "image": "chicken-shish.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-breast", "amount": 640 },
         { "ingredient_id": "strained-yogurt", "amount": 120 },
@@ -1480,7 +1480,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#8A5A3A", "#F7D58A", "#5E8A22", "#FBFCF7", "#F0A830"],
-      "image": "assets/images/recipes/soboro-don.jpg",
+      "image": "soboro-don.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 110 },
         { "ingredient_id": "minced-chicken", "amount": 230 },
@@ -1564,7 +1564,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#E2502A", "#F7D58A", "#E9D8B4", "#C9702E", "#5E8A22"],
-      "image": "assets/images/recipes/chicken-chighirtma.jpg",
+      "image": "chicken-chighirtma.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-thigh", "amount": 600 },
         { "ingredient_id": "eggs", "amount": 4 },
@@ -1635,7 +1635,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#E2502A", "#FBFCF7", "#5E8A22", "#E9C46A", "#B7C9A0"],
-      "image": "assets/images/recipes/sea-bass-tomato.jpg",
+      "image": "sea-bass-tomato.jpg",
       "ingredients": [
         { "ingredient_id": "sea-bass", "amount": 700 },
         { "ingredient_id": "cherry-tomatoes", "amount": 400 },
@@ -1707,7 +1707,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#B3122A", "#5E8A22", "#FBFCF7", "#F0C9A8", "#18200C"],
-      "image": "assets/images/recipes/tekkadon.jpg",
+      "image": "tekkadon.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 150 },
         { "ingredient_id": "tuna", "amount": 250 },
@@ -1779,7 +1779,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9702E", "#F7D58A", "#5E8A22", "#E2502A", "#E9D8B4"],
-      "image": "assets/images/recipes/roast-chicken-herbs.jpg",
+      "image": "roast-chicken-herbs.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-with-skin", "amount": 600 },
         { "ingredient_id": "sour-cream", "amount": 40 },
@@ -1838,7 +1838,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#C9702E", "#F27A52", "#5E8A22", "#F0A830", "#9DB33E"],
-      "image": "assets/images/recipes/teriyaki-salmon.jpg",
+      "image": "teriyaki-salmon.jpg",
       "ingredients": [
         { "ingredient_id": "salmon", "amount": 480 },
         { "ingredient_id": "soy-sauce", "amount": 3 },
@@ -1912,7 +1912,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#FBFCF7", "#7A2E6B", "#9DB33E", "#E9D8B4", "#F27A52"],
-      "image": "assets/images/recipes/fish-tacos.jpg",
+      "image": "fish-tacos.jpg",
       "ingredients": [
         { "ingredient_id": "sea-bass", "amount": 560 },
         { "ingredient_id": "corn-tortilla", "amount": 8 },
@@ -1987,7 +1987,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#FBFCF7", "#F0A830", "#C9421E", "#E9C46A", "#5E8A22"],
-      "image": "assets/images/recipes/cilbir.jpg",
+      "image": "cilbir.jpg",
       "ingredients": [
         { "ingredient_id": "strained-yogurt", "amount": 300 },
         { "ingredient_id": "eggs", "amount": 4 },
@@ -2059,7 +2059,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian"],
       "plate_colors": ["#C9531E", "#5E8A22", "#E2502A", "#E9C46A", "#9DB33E"],
-      "image": "assets/images/recipes/kisir.jpg",
+      "image": "kisir.jpg",
       "ingredients": [
         { "ingredient_id": "bulgur", "amount": 260 },
         { "ingredient_id": "chickpeas", "amount": 270 },
@@ -2136,7 +2136,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#D9771E", "#E4C98A", "#8A4B2A", "#F7D58A", "#7E9A4A"],
-      "image": "assets/images/recipes/piti.jpg",
+      "image": "piti.jpg",
       "ingredients": [
         { "ingredient_id": "lean-lamb", "amount": 650 },
         { "ingredient_id": "lamb-tail-fat", "amount": 40 },
@@ -2197,7 +2197,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#8A4B2A", "#C9974F", "#E9D8B4", "#9DB33E", "#FBFCF7"],
-      "image": "assets/images/recipes/yakitori.jpg",
+      "image": "yakitori.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-thigh", "amount": 700 },
         { "ingredient_id": "spring-onion", "amount": 120 },
@@ -2266,7 +2266,7 @@
       "servings": 2,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#3A2434", "#E2502A", "#8A4B2A", "#9DB33E", "#E9C46A"],
-      "image": "assets/images/recipes/karniyarik.jpg",
+      "image": "karniyarik.jpg",
       "ingredients": [
         { "ingredient_id": "eggplant", "amount": 600 },
         { "ingredient_id": "minced-beef", "amount": 240 },
@@ -2340,7 +2340,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2331C", "#FBFCF7", "#3F7A22", "#E9C46A", "#C9D77A"],
-      "image": "assets/images/recipes/caprese-salad.jpg",
+      "image": "caprese-salad.jpg",
       "ingredients": [
         { "ingredient_id": "mozzarella", "amount": 180 },
         { "ingredient_id": "tomato", "amount": 3 },
@@ -2384,7 +2384,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#B3321A", "#9DB33E", "#FBFCF7", "#E9C46A", "#5E8A22"],
-      "image": "assets/images/recipes/tortilla-soup.jpg",
+      "image": "tortilla-soup.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-breast", "amount": 440 },
         { "ingredient_id": "tomato", "amount": 4 },
@@ -2460,7 +2460,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#F4EBD3", "#8A4B2A", "#FBFCF7", "#B3122A", "#C27A2C"],
-      "image": "assets/images/recipes/yarpag-khangal.jpg",
+      "image": "yarpag-khangal.jpg",
       "ingredients": [
         { "ingredient_id": "flour", "amount": 240 },
         { "ingredient_id": "eggs", "amount": 1 },
@@ -2545,7 +2545,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#6E3A22", "#FBFCF7", "#5E8A22", "#E2502A", "#E9D8B4"],
-      "image": "assets/images/recipes/kofte.jpg",
+      "image": "kofte.jpg",
       "ingredients": [
         { "ingredient_id": "minced-beef", "amount": 600 },
         { "ingredient_id": "onion", "amount": 2 },
@@ -2619,7 +2619,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#B3421E", "#C9702E", "#5E8A22", "#E9D8B4", "#F0A830"],
-      "image": "assets/images/recipes/chicken-cacciatore.jpg",
+      "image": "chicken-cacciatore.jpg",
       "ingredients": [
         { "ingredient_id": "chicken-with-skin", "amount": 640 },
         { "ingredient_id": "tomato", "amount": 4 },
@@ -2694,7 +2694,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#F7D58A", "#E9D8B4", "#5E8A22", "#FBFCF7"],
-      "image": "assets/images/recipes/huevos-rancheros.jpg",
+      "image": "huevos-rancheros.jpg",
       "ingredients": [
         { "ingredient_id": "eggs", "amount": 4 },
         { "ingredient_id": "tomato", "amount": 3 },
@@ -2765,7 +2765,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#C9531E", "#E2802A", "#9DB33E", "#E9D8B4", "#5E8A22"],
-      "image": "assets/images/recipes/minestrone.jpg",
+      "image": "minestrone.jpg",
       "ingredients": [
         { "ingredient_id": "white-beans", "amount": 400 },
         { "ingredient_id": "tomato", "amount": 3 },
@@ -2840,7 +2840,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#7A1E12", "#E2502A", "#2B2A22", "#FBFCF7", "#5E8A22"],
-      "image": "assets/images/recipes/three-bean-chili.jpg",
+      "image": "three-bean-chili.jpg",
       "ingredients": [
         { "ingredient_id": "kidney-beans", "amount": 300 },
         { "ingredient_id": "black-beans", "amount": 250 },
@@ -2916,7 +2916,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#FBFCF7", "#7FA84A", "#5E8A22", "#7A3B2A", "#F7D58A"],
-      "image": "assets/images/recipes/ovduq.jpg",
+      "image": "ovduq.jpg",
       "ingredients": [
         { "ingredient_id": "yogurt", "amount": 800 },
         { "ingredient_id": "water", "amount": 400 },
@@ -2990,7 +2990,7 @@
       "servings": 2,
       "diets": ["halal"],
       "plate_colors": ["#FBFCF7", "#F27A52", "#9DB33E", "#18200C", "#F0A830"],
-      "image": "assets/images/recipes/salmon-poke-bowl.jpg",
+      "image": "salmon-poke-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "sushi-rice", "amount": 150 },
         { "ingredient_id": "salmon", "amount": 250 },
@@ -3062,7 +3062,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#F7D58A", "#2B2A22", "#E2502A", "#5E8A22", "#C9D77A"],
-      "image": "assets/images/recipes/black-bean-bowl.jpg",
+      "image": "black-bean-bowl.jpg",
       "ingredients": [
         { "ingredient_id": "black-beans", "amount": 400 },
         { "ingredient_id": "long-grain-rice", "amount": 120 },
@@ -3136,7 +3136,7 @@
       "servings": 4,
       "diets": ["halal"],
       "plate_colors": ["#8A4B2A", "#E2502A", "#E4D3A8", "#5E8A22", "#F7D58A"],
-      "image": "assets/images/recipes/lula-kebab.jpg",
+      "image": "lula-kebab.jpg",
       "ingredients": [
         { "ingredient_id": "minced-lamb", "amount": 800 },
         { "ingredient_id": "lamb-tail-fat", "amount": 50 },
@@ -3219,7 +3219,7 @@
       "servings": 4,
       "diets": ["halal", "gluten_free"],
       "plate_colors": ["#5E8A22", "#9DB33E", "#FBFCF7", "#8A4B2A", "#F4EBD3"],
-      "image": "assets/images/recipes/lamb-dolma.jpg",
+      "image": "lamb-dolma.jpg",
       "ingredients": [
         { "ingredient_id": "grape-leaves", "amount": 200 },
         { "ingredient_id": "minced-lamb", "amount": 500 },
@@ -3305,7 +3305,7 @@
       "servings": 6,
       "diets": ["halal"],
       "plate_colors": ["#F4EBD3", "#F0A830", "#8A4B2A", "#D9481C", "#F7D58A"],
-      "image": "assets/images/recipes/shah-plov.jpg",
+      "image": "shah-plov.jpg",
       "ingredients": [
         { "ingredient_id": "basmati-rice", "amount": 400 },
         { "ingredient_id": "lamb-shoulder", "amount": 500 },
@@ -3402,7 +3402,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#5E8A22", "#F7D58A", "#C9D77A", "#C27A2C", "#FBFCF7"],
-      "image": "assets/images/recipes/kuku-herbs.jpg",
+      "image": "kuku-herbs.jpg",
       "ingredients": [
         { "ingredient_id": "eggs", "amount": 6 },
         { "ingredient_id": "spinach", "amount": 100 },
@@ -3472,7 +3472,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian"],
       "plate_colors": ["#E4D3A8", "#5E8A22", "#C9D77A", "#F7D58A", "#FBFCF7"],
-      "image": "assets/images/recipes/qutab-greens.jpg",
+      "image": "qutab-greens.jpg",
       "ingredients": [
         { "ingredient_id": "flour", "amount": 300 },
         { "ingredient_id": "salt", "amount": 5 },
@@ -3545,7 +3545,7 @@
       "servings": 4,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#7FA84A", "#9DB33E", "#E9D8B4", "#5E8A22"],
-      "image": "assets/images/recipes/choban-salad.jpg",
+      "image": "choban-salad.jpg",
       "ingredients": [
         { "ingredient_id": "tomato", "amount": 4 },
         { "ingredient_id": "cucumber", "amount": 400 },
@@ -3606,7 +3606,7 @@
       "servings": 2,
       "diets": [],
       "plate_colors": ["#F4EBD3", "#5E8A22", "#C9D77A", "#E2502A", "#FBFCF7"],
-      "image": "assets/images/recipes/pesto-gnocchi.jpg",
+      "image": "pesto-gnocchi.jpg",
       "ingredients": [
         { "ingredient_id": "potato-gnocchi", "amount": 400 },
         { "ingredient_id": "basil", "amount": 40 },
@@ -3666,7 +3666,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#D9771E", "#F29A38", "#5E8A22", "#FBFCF7"],
-      "image": "assets/images/recipes/red-lentil-soup.jpg",
+      "image": "red-lentil-soup.jpg",
       "ingredients": [
         { "ingredient_id": "red-lentils", "amount": 100 },
         { "ingredient_id": "water", "amount": 1000 },
@@ -3740,7 +3740,7 @@
       "servings": 2,
       "diets": ["halal", "vegetarian", "gluten_free"],
       "plate_colors": ["#E2502A", "#F7D58A", "#9DB33E", "#F29A38", "#FBFCF7"],
-      "image": "assets/images/recipes/menemen.jpg",
+      "image": "menemen.jpg",
       "ingredients": [
         { "ingredient_id": "eggs", "amount": 4 },
         { "ingredient_id": "tomato", "amount": 3 },

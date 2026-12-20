@@ -32,4 +32,10 @@ enum StoreKey {
 
   /// Whether the app has asked once for exact timer alarms.
   exactAlarmAsked,
+
+  /// The last recipes from the server, as JSON. Replaced when they change.
+  recipeCatalog,
+
+  /// The steps of the last opened recipes, as JSON. Limited in number.
+  recipeSteps,
 }

@@ -2,12 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/food_plate.dart';
+import 'package:mise/core/widgets/catalog_photo.dart';
+import 'package:mise/core/widgets/dish_mesh.dart';
 
 /// A dish's real photo as a round plate with a light ring
 /// (`docs/DESIGN.md` §1d). Photos never spin.
 ///
-/// While the photo loads, or when there is none, a drawn plate in the
+/// While the photo loads, or when there is none, a soft mesh in the
 /// recipe's [fallbackColors] stands in for it.
 class RecipePhoto extends StatelessWidget {
   const new({
@@ -21,7 +22,7 @@ class RecipePhoto extends StatelessWidget {
     super.key,
   });
 
-  /// The asset path, such as `assets/images/recipes/shah-plov.jpg`.
+  /// The file name, such as `shah-plov.jpg`.
   final String? image;
   final List<Color> fallbackColors;
 
@@ -40,27 +41,19 @@ class RecipePhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final photoSize = size - ringWidth * 2;
-    final fallback = FoodPlate(size: photoSize, colors: fallbackColors);
-    final path = image;
 
-    // Decoded at the size it is shown, not the photo's full 960 px.
+    // Decoded at the size it is shown, not at the photo's full size.
     final cacheSize = (photoSize * MediaQuery.devicePixelRatioOf(context))
         .round();
 
-    final photo = path == null
-        ? fallback
-        : Image.asset(
-            path,
-            width: photoSize,
-            height: photoSize,
-            fit: .cover,
-            cacheWidth: cacheSize,
-            gaplessPlayback: true,
-            excludeFromSemantics: true,
-            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
-                frame == null && !wasSynchronouslyLoaded ? fallback : child,
-            errorBuilder: (context, error, stackTrace) => fallback,
-          );
+    final photo = SizedBox.square(
+      dimension: photoSize,
+      child: CatalogPhoto(
+        file: image,
+        decodeWidth: cacheSize,
+        standIn: ({required isMissing}) => DishMesh(colors: fallbackColors),
+      ),
+    );
 
     final plate = Semantics(
       image: semanticLabel != null,

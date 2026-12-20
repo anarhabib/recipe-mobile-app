@@ -216,17 +216,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_favorites(tester), ['menemen', 'shah-plov']);
 
-    // The card decodes its photo before it opens the recipe, and the file is
-    // read in real time, which the test's fake clock never passes. Decoding
-    // it here first makes the tap open the recipe every time.
-    final firstCard = find.byType(RecipePhotoCard).first;
-    await tester.runAsync(
-      () => precacheImage(
-        const AssetImage('assets/images/recipes/menemen.jpg'),
-        tester.element(firstCard),
-      ),
-    );
-    await tester.tap(firstCard);
+    await tester.tap(find.byType(RecipePhotoCard).first);
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.favorite_rounded).last);
     await tester.pumpAndSettle();

@@ -2,16 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/opening/opening_cover.dart';
+import 'package:mise/app/opening/opening_offline.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/photos/photo_attempt.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
+import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/core/widgets/dish_stand_in.dart';
 import 'package:mise/core/widgets/nush_badge.dart';
 import 'package:mise/core/widgets/nush_logo.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
+import '../failing_photos.dart';
 import '../open_app.dart';
 
 /// What the phone has saved after Welcome was finished once.
@@ -89,5 +94,106 @@ void main() {
 
     expect(cover, findsNothing);
     expect(find.byType(NushBadge), findsOneWidget);
+  });
+
+  group('while photos are missing', () {
+    const covers = [
+      'shah-plov.jpg',
+      'kuku-herbs.jpg',
+      'salmon-poke-bowl.jpg',
+      'black-bean-bowl.jpg',
+      'red-lentil-soup.jpg',
+      'menemen.jpg',
+      'qutab-greens.jpg',
+      'lamb-dolma.jpg',
+      'lula-kebab.jpg',
+      'pesto-gnocchi.jpg',
+    ];
+
+    setUp(() => PaintingBinding.instance.imageCache.clear());
+
+    Future<void> start(
+      WidgetTester tester,
+      FailingPhotos photos, {
+      LocalStore? store,
+    }) async {
+      turnOffAnimations(tester);
+      await tester.pumpWidget(
+        testApp(
+          language: 'en',
+          store: store ?? _storeAfterWelcome(),
+          photos: photos.photo,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('one missing photo does not stop the app', (tester) async {
+      await start(tester, FailingPhotos({covers.first}));
+
+      expect(cover, findsNothing);
+      expect(find.byType(DishStandIn), findsWidgets);
+    });
+
+    testWidgets('without photos the olive stays, and opens by itself', (
+      tester,
+    ) async {
+      final photos = FailingPhotos({...covers});
+      await start(tester, photos);
+      expect(cover, findsOneWidget);
+      expect(find.byType(OpeningOffline), findsOneWidget);
+
+      photos.missing.clear();
+      await tester.pump(PhotoAttempt.waits.first);
+      await tester.pumpAndSettle();
+
+      expect(cover, findsNothing);
+      expect(find.byType(OpeningOffline), findsNothing);
+    });
+
+    Future<LocalStore> storeWithRecipes() async {
+      final store = _storeAfterWelcome();
+      await store.write(StoreKey.recipeCatalog, '{}');
+
+      return store;
+    }
+
+    testWidgets('saved recipes open with the photos that are there', (
+      tester,
+    ) async {
+      final missing = {...covers}..remove('salmon-poke-bowl.jpg');
+      await start(
+        tester,
+        FailingPhotos(missing),
+        store: await storeWithRecipes(),
+      );
+
+      expect(cover, findsNothing);
+      expect(find.byType(OpeningOffline), findsNothing);
+    });
+
+    testWidgets('saved recipes without any photo keep the olive', (
+      tester,
+    ) async {
+      await start(
+        tester,
+        FailingPhotos({...covers}),
+        store: await storeWithRecipes(),
+      );
+
+      expect(cover, findsOneWidget);
+      expect(find.byType(OpeningOffline), findsOneWidget);
+    });
+
+    testWidgets('the button tries at once', (tester) async {
+      final photos = FailingPhotos({...covers});
+      await start(tester, photos);
+
+      photos.missing.clear();
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+
+      expect(cover, findsNothing);
+    });
   });
 }

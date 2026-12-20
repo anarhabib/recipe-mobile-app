@@ -6,7 +6,7 @@ part 'photo_credit.freezed.dart';
 @freezed
 abstract class PhotoCredit with _$PhotoCredit {
   const factory({
-    /// The photo's path in the app, the same as its recipe's `image`.
+    /// The photo's file name, the same as its recipe's `photoFile`.
     required String image,
 
     /// The photo's name on Wikimedia Commons.

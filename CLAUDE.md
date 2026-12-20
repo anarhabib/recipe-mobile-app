@@ -21,7 +21,7 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - **Explain every piece of code line by line** in plain English, the first time a concept appears: what the line does, which Flutter or Dart concept it is, and why it is written this way. Later, explain only what is new.
 - Before writing code, say in 2–3 sentences what you're about to build and which file it goes in.
 - After the code, give:
-  1. The command to run (`flutter run`, `flutter test …`, `dart run build_runner build -d`).
+  1. The command to run (`flutter run --dart-define-from-file=env/dev.json`, `flutter test …`, `dart run build_runner build -d`).
   2. What Anar should see on screen.
   3. A tiny exercise to try (change a color, a padding or a duration) so they learn by touching the code.
 - When there is an error, explain what the error message means before fixing it.
@@ -47,6 +47,10 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - Logic goes in `domain/` as plain Dart, with unit tests. Widgets stay dumb.
 - Add packages with `flutter pub add`. Never invent versions.
 - Before saying a step is done, run `dart format .`, `flutter analyze` (0 issues) and the relevant tests.
+- **Small on the phone.** The app takes as little space as possible, both the download and what it saves later (Anar, 2026-12-20):
+  - Before adding a package, font or asset, say how much it adds, and prefer what we already have. Remove assets and packages that nothing uses.
+  - Photos come from the server, in the size the screen needs. Never bundle one. A new photo: `dart run tool/make_photos.dart`, then Anar uploads it to the `catalog-photos` bucket.
+  - Everything saved from the internet has a size limit, and the oldest goes first. The user's own data (favorites, basket, diary, pantry) is never deleted for space.
 - No secrets in code. Supabase keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored.
 - Accessibility: touch targets of at least 44 px, `Semantics` labels on icon-only buttons, text contrast of at least 4.5:1.
 - **Real food only.** Dishes are shown with the real photos in `assets/images/recipes/` (DESIGN.md §1d). Never add mock, stock-placeholder or AI food images. A new photo needs a free license (CC0, CC BY, CC BY-SA) and a row in `assets/images/recipes/CREDITS.md` in the same step.

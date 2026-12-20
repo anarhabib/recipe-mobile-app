@@ -8,7 +8,7 @@ import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
 
 part 'recipe.freezed.dart';
 
-/// A dish, with everything needed to show and cook it.
+/// A dish, with everything needed to show it.
 @freezed
 abstract class Recipe with _$Recipe {
   const factory({
@@ -29,8 +29,17 @@ abstract class Recipe with _$Recipe {
     required List<int> plateColors,
     required List<RecipeIngredient> ingredients,
 
-    /// In cooking order.
-    required List<RecipeStep> steps,
+    /// In cooking order. Empty until it is cooked: the steps are loaded with
+    /// `RecipeRepository.recipeSteps`.
+    @Default(<RecipeStep>[]) List<RecipeStep> steps,
+
+    /// The photo's file name, such as `shah-plov.jpg?v=2`. The version grows
+    /// when the photo is replaced, so the app loads the new one at once.
     String? image,
   }) = _Recipe;
+
+  const new _();
+
+  /// [image] without its version, as the photo credits know it.
+  String? get photoFile => image?.split('?').first;
 }

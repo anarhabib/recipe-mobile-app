@@ -1,14 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/widgets/dish_photo.dart';
 import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_shade.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 
 /// The full-screen dish photos behind Welcome, with a dark shade so the
 /// white text on them stays readable. Each page's photo fades in over the
-/// last one while the pages are swiped (animation 2). Until the photos have
-/// loaded, the screen stays dark.
+/// last one while the pages are swiped (animation 2). The opening waits for
+/// the photos, see `openingPhotos`.
 class WelcomePhotos extends ConsumerWidget {
   const new({required this.pages, required this.openPage, super.key});
 
@@ -58,19 +59,13 @@ class _Photo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = recipe?.image;
-    if (image == null) return const SizedBox.shrink();
+    final recipe = this.recipe;
+    if (recipe == null) return const SizedBox.shrink();
 
     return Semantics(
       image: true,
-      label: recipe?.title.resolve(language),
-      child: Image.asset(
-        image,
-        fit: .cover,
-        gaplessPlayback: true,
-        excludeFromSemantics: true,
-        errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
-      ),
+      label: recipe.title.resolve(language),
+      child: DishPhoto(recipe: recipe, size: .full),
     );
   }
 }

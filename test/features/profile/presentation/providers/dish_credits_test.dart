@@ -9,6 +9,7 @@ import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
+import '../../../recipes/domain/recipe_builders.dart';
 import '../../photo_credit_fakes.dart';
 
 class _FailingRecipes extends Fake implements RecipeRepository {
@@ -16,8 +17,15 @@ class _FailingRecipes extends Fake implements RecipeRepository {
   Future<Result<List<Recipe>>> recipes() async => const Err(DataFailure());
 }
 
+class _VersionedRecipes extends Fake implements RecipeRepository {
+  @override
+  Future<Result<List<Recipe>>> recipes() async {
+    return Ok([testRecipe(id: 'plov').copyWith(image: 'shah-plov.jpg?v=2')]);
+  }
+}
+
 void main() {
-  const plov = 'assets/images/recipes/shah-plov.jpg';
+  const plov = 'shah-plov.jpg';
 
   ProviderContainer container(
     FakePhotoCredits credits, {
@@ -40,6 +48,18 @@ void main() {
     final dishes = await container(credits).read(dishCreditsProvider.future);
 
     expect(dishes.single.nameIn('en'), 'Shah plov');
+  });
+
+  test('the photo is shown in its newest version', () async {
+    final app = container(
+      FakePhotoCredits([creditFor(plov)]),
+      recipes: _VersionedRecipes(),
+    );
+
+    final dishes = await app.read(dishCreditsProvider.future);
+
+    expect(dishes.single.image, '$plov?v=2');
+    expect(dishes.single.nameIn('en'), 'plov');
   });
 
   test('a photo no recipe uses is still credited', () async {

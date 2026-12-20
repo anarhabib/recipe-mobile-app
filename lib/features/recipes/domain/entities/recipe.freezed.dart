@@ -18,8 +18,11 @@ mixin _$Recipe {
  String get id; String get kitchenId;/// The kinds of dish it is, such as a bowl. Fit is not stored here.
  Set<RecipeCategory> get categories; LocalizedText get title; int get timeMinutes; Difficulty get difficulty;/// How many people the ingredient amounts feed.
  int get servings; Set<Diet> get diets;/// The colors of the drawn plate, as ARGB (`0xFFRRGGBB`).
- List<int> get plateColors; List<RecipeIngredient> get ingredients;/// In cooking order.
- List<RecipeStep> get steps; String? get image;
+ List<int> get plateColors; List<RecipeIngredient> get ingredients;/// In cooking order. Empty until it is cooked: the steps are loaded with
+/// `RecipeRepository.recipeSteps`.
+ List<RecipeStep> get steps;/// The photo's file name, such as `shah-plov.jpg?v=2`. The version grows
+/// when the photo is replaced, so the app loads the new one at once.
+ String? get image;
 /// Create a copy of Recipe
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -235,8 +238,8 @@ return $default(_that.id,_that.kitchenId,_that.categories,_that.title,_that.time
 /// @nodoc
 
 
-class _Recipe implements Recipe {
-  const _Recipe({required this.id, required this.kitchenId, required  Set<RecipeCategory> categories, required this.title, required this.timeMinutes, required this.difficulty, required this.servings, required  Set<Diet> diets, required  List<int> plateColors, required  List<RecipeIngredient> ingredients, required  List<RecipeStep> steps, this.image}): _categories = categories,_diets = diets,_plateColors = plateColors,_ingredients = ingredients,_steps = steps;
+class _Recipe extends Recipe {
+  const _Recipe({required this.id, required this.kitchenId, required  Set<RecipeCategory> categories, required this.title, required this.timeMinutes, required this.difficulty, required this.servings, required  Set<Diet> diets, required  List<int> plateColors, required  List<RecipeIngredient> ingredients,  List<RecipeStep> steps = const <RecipeStep>[], this.image}): _categories = categories,_diets = diets,_plateColors = plateColors,_ingredients = ingredients,_steps = steps,super._();
   
 
 @override final  String id;
@@ -278,15 +281,19 @@ class _Recipe implements Recipe {
   return EqualUnmodifiableListView(_ingredients);
 }
 
-/// In cooking order.
+/// In cooking order. Empty until it is cooked: the steps are loaded with
+/// `RecipeRepository.recipeSteps`.
  final  List<RecipeStep> _steps;
-/// In cooking order.
-@override List<RecipeStep> get steps {
+/// In cooking order. Empty until it is cooked: the steps are loaded with
+/// `RecipeRepository.recipeSteps`.
+@override@JsonKey() List<RecipeStep> get steps {
   if (_steps is EqualUnmodifiableListView) return _steps;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_steps);
 }
 
+/// The photo's file name, such as `shah-plov.jpg?v=2`. The version grows
+/// when the photo is replaced, so the app loads the new one at once.
 @override final  String? image;
 
 /// Create a copy of Recipe

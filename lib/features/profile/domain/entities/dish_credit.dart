@@ -10,6 +10,9 @@ abstract class DishCredit with _$DishCredit {
   const factory({
     required PhotoCredit credit,
 
+    /// The photo to show, with its version when a recipe uses it.
+    required String image,
+
     /// Null when no recipe uses the photo, or the recipes can't be read. The
     /// credit is shown anyway, because the license asks for it.
     LocalizedText? dishName,

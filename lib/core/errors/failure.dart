@@ -26,6 +26,14 @@ final class DataFailure extends Failure {
   String toString() => 'DataFailure($cause)';
 }
 
+/// The server couldn't be reached: no internet, or it took too long.
+final class NetworkFailure extends Failure {
+  const new([super.cause]);
+
+  @override
+  String toString() => 'NetworkFailure($cause)';
+}
+
 /// Nothing exists with the id the app asked for.
 final class NotFoundFailure extends Failure {
   const new(this.id);

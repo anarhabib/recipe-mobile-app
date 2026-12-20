@@ -1,15 +1,27 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/photos/photo_source.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 
 /// Opens Recipe detail for [recipe].
 ///
-/// The photo is decoded first, so the header is ready when the card's photo
-/// flies into it and the stand-in color never flashes.
+/// The card's photo is decoded first, so it can fly into the header and the
+/// stand-in color never flashes. On a slow connection the recipe opens
+/// without it after a moment.
 Future<void> openRecipe(BuildContext context, Recipe recipe) async {
   final image = recipe.image;
-  if (image != null) await precacheImage(AssetImage(image), context);
+  if (image != null) {
+    final photoSource = ProviderScope.containerOf(context)
+        .read(photoSourceProvider);
+    await precacheImage(
+      photoSource(image, .card),
+      context,
+      onError: (error, stackTrace) {},
+    ).timeout(AppDurations.photoWait, onTimeout: () {});
+  }
   if (!context.mounted) return;
 
   await context.pushNamed(

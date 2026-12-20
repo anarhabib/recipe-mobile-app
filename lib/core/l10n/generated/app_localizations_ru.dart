@@ -177,6 +177,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get discoverLoadError => 'Не удалось загрузить рецепты.';
 
   @override
+  String get openingOffline => 'Нет интернета, или он слишком медленный.';
+
+  @override
+  String get discoverOffline => 'Чтобы загрузить рецепты, нужен интернет.';
+
+  @override
   String get retry => 'Повторить';
 
   @override
@@ -332,6 +338,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recipeNotFound => 'Такой рецепт не найден.';
+
+  @override
+  String get cookOffline => 'Чтобы загрузить шаги рецепта, нужен интернет.';
 
   @override
   String get cookClose => 'Закрыть готовку';

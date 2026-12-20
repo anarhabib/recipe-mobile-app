@@ -155,13 +155,16 @@ void main() {
       final seed = seededRecipeRepository();
       when(recipes.kitchens).thenAnswer((_) => seed.kitchens());
       when(recipes.recipes).thenAnswer((_) => seed.recipes());
-      when(() => recipes.recipeById(any()))
-          .thenAnswer((_) async => const Err(DataFailure()));
-      await openCook(tester, recipes: recipes);
-      expect(find.text('Resepti yükləmək alınmadı.'), findsOneWidget);
-
       when(() => recipes.recipeById(any())).thenAnswer(
         (call) => seed.recipeById(call.positionalArguments.first as String),
+      );
+      when(() => recipes.recipeSteps(any()))
+          .thenAnswer((_) async => const Err(NetworkFailure()));
+      await openCook(tester, recipes: recipes);
+      expect(find.textContaining('internet lazımdır'), findsOneWidget);
+
+      when(() => recipes.recipeSteps(any())).thenAnswer(
+        (call) => seed.recipeSteps(call.positionalArguments.first as String),
       );
       await _tap(tester, 'Yenidən cəhd et');
       expect(find.text('1 / 6'), findsOneWidget);

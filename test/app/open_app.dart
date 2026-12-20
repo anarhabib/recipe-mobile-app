@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/app.dart';
+import 'package:mise/app/opening/opening_photos.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/photos/photo_source.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/utils/clock.dart';
@@ -24,6 +26,7 @@ import 'package:mise/features/recipes/data/repositories/recipe_repository_provid
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import 'disk_photo_credits.dart';
+import 'fake_photo.dart';
 import 'fake_timer_notifier.dart';
 import 'seeded_recipe_repository.dart';
 
@@ -57,6 +60,9 @@ void turnOffAnimations(WidgetTester tester) {
 /// [keepAwake] and [ring] replace the phone's screen lock and the cooking
 /// timer's alarm. Null does nothing. [notifier] replaces the notifications,
 /// which aren't allowed by default.
+///
+/// [photos] replaces the photos, and then the opening waits for them as in
+/// the real app. Null doesn't wait, so screens can be tested while loading.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
@@ -70,6 +76,7 @@ Widget testApp({
   ScreenAwake? keepAwake,
   TimerAlarm? ring,
   TimerNotifier? notifier,
+  PhotoSource? photos,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -77,6 +84,8 @@ Widget testApp({
       recipeRepositoryProvider.overrideWithValue(
         recipes ?? seededRecipeRepository(),
       ),
+      photoSourceProvider.overrideWithValue(photos ?? FakePhoto.new),
+      if (photos == null) openingPhotosProvider.overrideWith((ref) => const {}),
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
       if (basket != null) basketRepositoryProvider.overrideWithValue(basket),

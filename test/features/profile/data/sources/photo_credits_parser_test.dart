@@ -33,7 +33,7 @@ void main() {
       );
 
       final credit = credits.single;
-      expect(credit.image, 'assets/images/recipes/egg.jpg');
+      expect(credit.image, 'egg.jpg');
       expect(credit.originalTitle, 'Egg (1).jpg');
       expect('${credit.originalLink}', 'https://a.org/Egg_(1).jpg');
       expect(credit.author, 'Aron (عارون)');

@@ -75,10 +75,10 @@ void main() {
         ),
       );
       expect(photos.map((photo) => photo.image), [
-        'assets/images/recipes/salmon-poke-bowl.jpg',
-        'assets/images/recipes/red-lentil-soup.jpg',
-        'assets/images/recipes/qutab-greens.jpg',
-        'assets/images/recipes/shah-plov.jpg',
+        'salmon-poke-bowl.jpg',
+        'red-lentil-soup.jpg',
+        'qutab-greens.jpg',
+        'shah-plov.jpg',
       ]);
       final collage = tester.widget<KitchenCollage>(
         find.byType(KitchenCollage),

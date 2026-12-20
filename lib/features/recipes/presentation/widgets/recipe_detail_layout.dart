@@ -17,7 +17,6 @@ typedef RecipeDetailFrame = ({
 abstract final class RecipeDetailLayout {
   // Top: the round buttons over the full-width photo.
   static const headerIcon = 22.0;
-  static const headerFill = 0.16;
 
   /// How far the basket's number sticks out of its button.
   static const badgeOut = 2.0;

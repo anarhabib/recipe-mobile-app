@@ -224,6 +224,14 @@
   "@discoverLoadError": {
     "description": "Shown on Discover when the recipes can't be read."
   },
+  "openingOffline": "İnternet yoxdur və ya çox zəifdir.",
+  "@openingOffline": {
+    "description": "Under the logo at app start, while the first photos can't be loaded"
+  },
+  "discoverOffline": "Reseptləri yükləmək üçün internet lazımdır.",
+  "@discoverOffline": {
+    "description": "Shown instead of the recipes when the server can't be reached"
+  },
   "retry": "Yenidən cəhd et",
   "@retry": {
     "description": "Button that tries a failed action again."
@@ -387,6 +395,7 @@
   "@recipeNotFound": {
     "description": "Shown on Recipe detail when no recipe has the id in the link."
   },
+  "cookOffline": "Bu reseptin addımlarını yükləmək üçün internet lazımdır.",
   "cookClose": "Bişirməni bağla",
   "@cookClose": {
     "description": "Screen reader name of the X button on How to make."
