@@ -67,7 +67,7 @@ Future<void> _seeAll(BuildContext context, DiscoverState state) async {
     AppRoute.category.name,
     pathParameters: {'category': state.category.name},
     queryParameters: {
-      if (state.category == .kitchens) 'kitchen': state.selectedKitchenId,
+      if (state.category == .kitchens) 'kitchen': state.openKitchenId,
     },
   );
 }

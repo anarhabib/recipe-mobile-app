@@ -483,7 +483,7 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     final String goalString = goalNumberFormat.format(goal);
 
-    return '$name: $amount, дневная норма $goalString';
+    return '$name: $amount, цель на день $goalString';
   }
 
   @override
@@ -1128,4 +1128,255 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get problemUnknown => 'Что-то не получилось. Попробуй ещё раз.';
+
+  @override
+  String get goals => 'Цели на день';
+
+  @override
+  String get goalsIntro =>
+      'Сколько вы хотите съедать за день. Рассчитайте по росту и весу или измените сами.';
+
+  @override
+  String get goalsCalculate => 'Рассчитать для меня';
+
+  @override
+  String get goalsReset => 'Вернуть стандартные цели';
+
+  @override
+  String get goalCalories => 'Калории';
+
+  @override
+  String get gramsUnit => 'г';
+
+  @override
+  String goalLess(String name) {
+    return '$name: уменьшить';
+  }
+
+  @override
+  String goalMore(String name) {
+    return '$name: увеличить';
+  }
+
+  @override
+  String get bodyTitle => 'Настройте под себя, если хотите';
+
+  @override
+  String get bodyIntro =>
+      'Это необязательно: в Nush есть блюда на любой вкус. Если хотите, посчитаем, сколько калорий вам нужно в день. Ответы остаются только на этом телефоне.';
+
+  @override
+  String get bodySex => 'Пол';
+
+  @override
+  String get bodyFemale => 'Женский';
+
+  @override
+  String get bodyMale => 'Мужской';
+
+  @override
+  String get bodyAge => 'Возраст';
+
+  @override
+  String get bodyYears => 'лет';
+
+  @override
+  String get bodyHeight => 'Рост';
+
+  @override
+  String get bodyCm => 'см';
+
+  @override
+  String get bodyWeight => 'Вес';
+
+  @override
+  String get bodyKg => 'кг';
+
+  @override
+  String get bodyActivity => 'Как часто вы занимаетесь спортом?';
+
+  @override
+  String get activityNone => 'Не занимаюсь';
+
+  @override
+  String get activityNoneMore => 'Почти весь день сижу';
+
+  @override
+  String get activitySome => '1–2 раза в неделю';
+
+  @override
+  String get activitySomeMore => 'Зал, бег, футбол: около часа';
+
+  @override
+  String get activityRegular => '3–4 раза в неделю';
+
+  @override
+  String get activityDaily => '5–7 раз в неделю';
+
+  @override
+  String get activityHard => 'Тяжёлый физический труд';
+
+  @override
+  String get activityHardMore => 'Или две тренировки в день';
+
+  @override
+  String get healthyOnly => 'Только полезные блюда';
+
+  @override
+  String get healthyOnlyMore =>
+      'Блюда, где много овощей. Если в блюде много соли, сахара или жира, это указано в рецепте. Соль, которую добавите сами, не учтена';
+
+  @override
+  String get bodyAim => 'Цель';
+
+  @override
+  String get aimLose => 'Похудеть';
+
+  @override
+  String aimLoseMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Дефицит: до $kcalString ккал в день меньше';
+  }
+
+  @override
+  String get aimKeep => 'Сохранить вес';
+
+  @override
+  String get aimKeepMore => 'Столько, сколько вы тратите';
+
+  @override
+  String get aimGain => 'Набрать вес';
+
+  @override
+  String aimGainMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Профицит: на $kcalString ккал в день больше';
+  }
+
+  @override
+  String bodyResult(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈ $kcalString ккал в день';
+  }
+
+  @override
+  String bodyMaintenance(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Чтобы сохранить вес: ≈ $kcalString ккал';
+  }
+
+  @override
+  String get bodyUnderweight =>
+      'Ваш вес ниже нормы для роста, поэтому дефицит мы не предлагаем.';
+
+  @override
+  String get bodyProblem =>
+      'Ответьте на все вопросы. Возраст 18–80, рост 120–230 см, вес 35–250 кг.';
+
+  @override
+  String get bodySave => 'Установить мои цели';
+
+  @override
+  String get bodySkip => 'Не сейчас';
+
+  @override
+  String get bodyNote =>
+      'Это приблизительный расчёт по формуле Миффлина — Сан Жеора, а не совет врача. При беременности, кормлении грудью или болезни сначала поговорите с врачом.';
+
+  @override
+  String get goalNotices => 'Уведомления о цели';
+
+  @override
+  String get goalNoticesMore =>
+      'Если цель превышена или вечером ещё не достигнута';
+
+  @override
+  String get goalPassedTitle => 'Цель на день превышена';
+
+  @override
+  String goalPassedBody(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Сегодня $eatenString ккал при цели $goalString. Один день ничего не испортит.';
+  }
+
+  @override
+  String goalShortTitle(int left) {
+    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String leftString = leftNumberFormat.format(left);
+
+    return 'До цели осталось $leftString ккал';
+  }
+
+  @override
+  String get goalShortBody => 'Если что-то не записали, добавьте в дневник.';
+
+  @override
+  String get goalEmptyTitle => 'Что вы сегодня ели?';
+
+  @override
+  String get goalEmptyBody =>
+      'Запишите в дневник и узнайте, сколько осталось до цели.';
+
+  @override
+  String goalWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count недель в цели',
+      few: '$count недели в цели',
+      one: '$count неделя в цели',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dayReached => 'цель выполнена';
+
+  @override
+  String get dayMissed => 'мимо цели';
+
+  @override
+  String noteSalt(String grams) {
+    return 'Много соли: $grams г на порцию';
+  }
+
+  @override
+  String noteSaturates(String grams) {
+    return 'Много насыщенных жиров: $grams г на порцию';
+  }
+
+  @override
+  String noteLess(String what) {
+    return 'Чтобы блюдо было полезнее, можно уменьшить: $what';
+  }
+
+  @override
+  String noteSugar(String grams) {
+    return 'Много сахара: $grams г на порцию';
+  }
 }

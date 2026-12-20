@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:logging/logging.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/notices/phone_notices.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/features/cooking/data/timer_notice_details.dart';
 import 'package:mise/features/cooking/domain/timer_notifier.dart';
@@ -18,32 +18,27 @@ class PhoneTimerNotifier implements TimerNotifier {
   static final _log = Logger('PhoneTimerNotifier');
 
   /// The alarm has the same id as the countdown, so it takes its place.
-  static const _id = 1;
+  static const int _id = NoticeId.timer;
 
   final AppLocalizations Function() _texts;
   final Clock _clock;
-  final _plugin = FlutterLocalNotificationsPlugin();
-  late final Future<void> _ready = _initialize();
 
   /// Grows with every call, so an older [show] notices that it is outdated.
   int _call = 0;
-
-  AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _plugin.resolvePlatformSpecificImplementation();
 
   @override
   Future<NoticeAccess> show(TimerNotice notice) async {
     final call = ++_call;
 
     try {
-      await _ready;
+      await PhoneNotices.ready;
       final access = await _askAccess();
       if (access == .none || call != _call) return access;
 
       await _showCountdown(notice);
       await _planAlarm(notice, access);
       // Paused while this was working.
-      if (call != _call) await _plugin.cancel(id: _id);
+      if (call != _call) await PhoneNotices.plugin.cancel(id: _id);
 
       return access;
     } on PlatformException catch (error) {
@@ -58,8 +53,8 @@ class PhoneTimerNotifier implements TimerNotifier {
     _call++;
 
     try {
-      await _ready;
-      await _plugin.cancel(id: _id);
+      await PhoneNotices.ready;
+      await PhoneNotices.plugin.cancel(id: _id);
     } on PlatformException catch (error) {
       _log.warning('Could not clear the timer', error);
     }
@@ -68,50 +63,27 @@ class PhoneTimerNotifier implements TimerNotifier {
   @override
   Future<void> openExactSettings() async {
     try {
-      await _android?.requestExactAlarmsPermission();
+      await PhoneNotices.android?.requestExactAlarmsPermission();
     } on PlatformException catch (error) {
       _log.warning('Could not open the settings', error);
     }
   }
 
-  Future<void> _initialize() async {
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('ic_stat_nush'),
-        // The permission is asked when the first timer starts.
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-    );
-  }
-
   Future<NoticeAccess> _askAccess() async {
-    final android = _android;
-    if (android != null) {
-      final isAllowed = await android.requestNotificationsPermission();
-      if (isAllowed != true) return .none;
+    if (!await PhoneNotices.askPermission()) return .none;
 
-      final isExact = await android.canScheduleExactNotifications();
+    final android = PhoneNotices.android;
+    if (android == null) return .exact;
 
-      return isExact ?? false ? .exact : .inexact;
-    }
+    final isExact = await android.canScheduleExactNotifications();
 
-    final isAllowed = await _plugin
-        .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-        >()
-        ?.requestPermissions(alert: true, sound: true);
-
-    return isAllowed ?? false ? .exact : .none;
+    return isExact ?? false ? .exact : .inexact;
   }
 
   Future<void> _showCountdown(TimerNotice notice) async {
     if (defaultTargetPlatform != .android) return;
 
-    await _plugin.show(
+    await PhoneNotices.plugin.show(
       id: _id,
       title: notice.stepTitle,
       body: notice.recipeTitle,
@@ -125,7 +97,7 @@ class PhoneTimerNotifier implements TimerNotifier {
     if (!rings.isAfter(_clock())) return;
 
     final texts = _texts();
-    await _plugin.zonedSchedule(
+    await PhoneNotices.plugin.zonedSchedule(
       id: _id,
       scheduledDate: tz.TZDateTime.from(rings, tz.UTC),
       title: texts.cookNoticeDone(notice.stepTitle),

@@ -19,7 +19,8 @@ mixin _$Ingredient {
 /// the unit is grams. Nutrition needs grams.
  double get gramsPerUnit;/// Energy and nutrients in 100 g.
  Nutrition get nutritionPer100g;/// The tint behind the ingredient's icon, as ARGB (`0xFFRRGGBB`).
- int get color; IngredientIcon get icon;/// How a market sells it. Null when no real pack size is known yet.
+ int get color; IngredientIcon get icon;/// For `HealthyCheck`. Null when it isn't known.
+ HealthFacts? get healthPer100g;/// How a market sells it. Null when no real pack size is known yet.
  SoldAs? get sold;
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
@@ -32,20 +33,20 @@ $IngredientCopyWith<Ingredient> get copyWith => _$IngredientCopyWithImpl<Ingredi
 @override
 bool operator ==(Object other) {
   final _this = this as Ingredient;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Ingredient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.nutritionPer100g, _this.nutritionPer100g) || other.nutritionPer100g == _this.nutritionPer100g)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.sold, _this.sold) || other.sold == _this.sold));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Ingredient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.nutritionPer100g, _this.nutritionPer100g) || other.nutritionPer100g == _this.nutritionPer100g)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.healthPer100g, _this.healthPer100g) || other.healthPer100g == _this.healthPer100g)&&(identical(other.sold, _this.sold) || other.sold == _this.sold));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Ingredient;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.nutritionPer100g,_this.color,_this.icon,_this.sold);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.nutritionPer100g,_this.color,_this.icon,_this.healthPer100g,_this.sold);
 }
 
 @override
 String toString() {
   final _this = this as Ingredient;
-  return 'Ingredient(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, nutritionPer100g: ${_this.nutritionPer100g}, color: ${_this.color}, icon: ${_this.icon}, sold: ${_this.sold})';
+  return 'Ingredient(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, nutritionPer100g: ${_this.nutritionPer100g}, color: ${_this.color}, icon: ${_this.icon}, healthPer100g: ${_this.healthPer100g}, sold: ${_this.sold})';
 }
 
 
@@ -56,11 +57,11 @@ abstract mixin class $IngredientCopyWith<$Res>  {
   factory $IngredientCopyWith(Ingredient value, $Res Function(Ingredient) _then) = _$IngredientCopyWithImpl;
 @useResult
 $Res call({
- String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, SoldAs? sold
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold
 });
 
 
-$LocalizedTextCopyWith<$Res> get name;$NutritionCopyWith<$Res> get nutritionPer100g;$SoldAsCopyWith<$Res>? get sold;
+$LocalizedTextCopyWith<$Res> get name;$NutritionCopyWith<$Res> get nutritionPer100g;$HealthFactsCopyWith<$Res>? get healthPer100g;$SoldAsCopyWith<$Res>? get sold;
 
 }
 /// @nodoc
@@ -73,7 +74,7 @@ class _$IngredientCopyWithImpl<$Res>
 
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? sold = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,}) {
   return _then(Ingredient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -82,7 +83,8 @@ as IngredientUnit,gramsPerUnit: null == gramsPerUnit ? _self.gramsPerUnit : gram
 as double,nutritionPer100g: null == nutritionPer100g ? _self.nutritionPer100g : nutritionPer100g // ignore: cast_nullable_to_non_nullable
 as Nutrition,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
-as IngredientIcon,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
+as IngredientIcon,healthPer100g: freezed == healthPer100g ? _self.healthPer100g : healthPer100g // ignore: cast_nullable_to_non_nullable
+as HealthFacts?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
 as SoldAs?,
   ));
 }
@@ -103,6 +105,18 @@ $NutritionCopyWith<$Res> get nutritionPer100g {
   
   return $NutritionCopyWith<$Res>(_self.nutritionPer100g, (value) {
     return _then(_self.copyWith(nutritionPer100g: value));
+  });
+}/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HealthFactsCopyWith<$Res>? get healthPer100g {
+    if (_self.healthPer100g == null) {
+    return null;
+  }
+
+  return $HealthFactsCopyWith<$Res>(_self.healthPer100g!, (value) {
+    return _then(_self.copyWith(healthPer100g: value));
   });
 }/// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
@@ -198,10 +212,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  SoldAs? sold)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Ingredient() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold);case _:
   return orElse();
 
 }
@@ -219,10 +233,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  SoldAs? sold)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold)  $default,) {final _that = this;
 switch (_that) {
 case _Ingredient():
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -239,10 +253,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  SoldAs? sold)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold)?  $default,) {final _that = this;
 switch (_that) {
 case _Ingredient() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold);case _:
   return null;
 
 }
@@ -254,7 +268,7 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 
 
 class _Ingredient extends Ingredient {
-  const _Ingredient({required this.id, required this.name, required this.unit, required this.gramsPerUnit, required this.nutritionPer100g, required this.color, required this.icon, this.sold}): super._();
+  const _Ingredient({required this.id, required this.name, required this.unit, required this.gramsPerUnit, required this.nutritionPer100g, required this.color, required this.icon, this.healthPer100g, this.sold}): super._();
   
 
 @override final  String id;
@@ -268,6 +282,8 @@ class _Ingredient extends Ingredient {
 /// The tint behind the ingredient's icon, as ARGB (`0xFFRRGGBB`).
 @override final  int color;
 @override final  IngredientIcon icon;
+/// For `HealthyCheck`. Null when it isn't known.
+@override final  HealthFacts? healthPer100g;
 /// How a market sells it. Null when no real pack size is known yet.
 @override final  SoldAs? sold;
 
@@ -281,18 +297,18 @@ _$IngredientCopyWith<_Ingredient> get copyWith => __$IngredientCopyWithImpl<_Ing
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ingredient&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.nutritionPer100g, nutritionPer100g) || other.nutritionPer100g == nutritionPer100g)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.sold, sold) || other.sold == sold));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ingredient&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.nutritionPer100g, nutritionPer100g) || other.nutritionPer100g == nutritionPer100g)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.healthPer100g, healthPer100g) || other.healthPer100g == healthPer100g)&&(identical(other.sold, sold) || other.sold == sold));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,nutritionPer100g,color,icon,sold);
+    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,nutritionPer100g,color,icon,healthPer100g,sold);
 }
 
 @override
 String toString() {
-    return 'Ingredient(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, nutritionPer100g: $nutritionPer100g, color: $color, icon: $icon, sold: $sold)';
+    return 'Ingredient(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, nutritionPer100g: $nutritionPer100g, color: $color, icon: $icon, healthPer100g: $healthPer100g, sold: $sold)';
 }
 
 
@@ -303,11 +319,11 @@ abstract mixin class _$IngredientCopyWith<$Res> implements $IngredientCopyWith<$
   factory _$IngredientCopyWith(_Ingredient value, $Res Function(_Ingredient) _then) = __$IngredientCopyWithImpl;
 @override @useResult
 $Res call({
- String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, SoldAs? sold
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold
 });
 
 
-@override $LocalizedTextCopyWith<$Res> get name;@override $NutritionCopyWith<$Res> get nutritionPer100g;@override $SoldAsCopyWith<$Res>? get sold;
+@override $LocalizedTextCopyWith<$Res> get name;@override $NutritionCopyWith<$Res> get nutritionPer100g;@override $HealthFactsCopyWith<$Res>? get healthPer100g;@override $SoldAsCopyWith<$Res>? get sold;
 
 }
 /// @nodoc
@@ -320,7 +336,7 @@ class __$IngredientCopyWithImpl<$Res>
 
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? sold = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,}) {
   return _then(_Ingredient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -329,7 +345,8 @@ as IngredientUnit,gramsPerUnit: null == gramsPerUnit ? _self.gramsPerUnit : gram
 as double,nutritionPer100g: null == nutritionPer100g ? _self.nutritionPer100g : nutritionPer100g // ignore: cast_nullable_to_non_nullable
 as Nutrition,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
-as IngredientIcon,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
+as IngredientIcon,healthPer100g: freezed == healthPer100g ? _self.healthPer100g : healthPer100g // ignore: cast_nullable_to_non_nullable
+as HealthFacts?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
 as SoldAs?,
   ));
 }
@@ -351,6 +368,18 @@ $NutritionCopyWith<$Res> get nutritionPer100g {
   
   return $NutritionCopyWith<$Res>(_self.nutritionPer100g, (value) {
     return _then(_self.copyWith(nutritionPer100g: value));
+  });
+}/// Create a copy of Ingredient
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HealthFactsCopyWith<$Res>? get healthPer100g {
+    if (_self.healthPer100g == null) {
+    return null;
+  }
+
+  return $HealthFactsCopyWith<$Res>(_self.healthPer100g!, (value) {
+    return _then(_self.copyWith(healthPer100g: value));
   });
 }/// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.

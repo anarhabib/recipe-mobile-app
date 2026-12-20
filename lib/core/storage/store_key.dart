@@ -21,6 +21,12 @@ enum StoreKey {
   /// Whether the user has swiped a recipe card once.
   swipeLearned,
 
+  /// Whether the user has swiped a row to the left once.
+  removeLearned,
+
+  /// Whether only healthy dishes are offered.
+  healthyOnly,
+
   /// Every meal in the diary, oldest first, as JSON.
   mealLogs,
 
@@ -29,6 +35,19 @@ enum StoreKey {
 
   /// What the user typed into the basket, newest first, as JSON.
   ownItems,
+
+  /// The goals for a day that aren't standard, as JSON.
+  dailyGoals,
+
+  /// Whether the phone tells about the calorie goal.
+  goalNotices,
+
+  /// The last days of the weeks in which the goal was always reached, as a
+  /// JSON list.
+  goalWeeks,
+
+  /// The user's height, weight and so on, as JSON. Never leaves the phone.
+  bodyProfile,
 
   /// Whether the app has asked once for exact timer alarms.
   exactAlarmAsked,
@@ -52,4 +71,5 @@ enum StoreKey {
   syncedBasket,
   syncedOwnItems,
   syncedMeals,
+  syncedGoals,
 }

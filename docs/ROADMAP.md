@@ -220,13 +220,16 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
 You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
 
 ### Phase 5: Nutrition, goals and meal planner (weeks 13–15)
-- [ ] Calculate nutrition per serving from ingredients; the servings stepper rescales it.
-- [ ] **My own meals** (Anar's idea, 2026-12-18): the Diary's Add button offers "from recipes" or "my own meal". The user names the meal, searches ingredients, enters amounts and how many servings it makes, and sees calories, protein, carbs and fat update live. The numbers always come from the ingredients (`NutritionCalculator`), never typed in. Needs:
-  - a much bigger ingredient list than the seed's 53, with USDA values per 100 g and names in all three languages;
-  - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe;
+- [x] **5.1 Nutrition per serving** from the ingredients, with rolling numbers and rings on real values: already built in 2.11, 2.13 and 3.4 (`NutritionCalculator`, `ServingScaler`). The numbers are per serving, so the servings stepper changes the ingredients, not them.
+- [x] **5.2 Daily goals from the body** (Anar, 2026-12-20): after Welcome, and later from Profile, the user enters sex, age, height, weight and activity, and picks losing, keeping or gaining weight. Calories and the other goals are worked out with a published formula (`docs/NUTRITION_GOALS.md`), can be changed by hand, and fill the rings of the Diary and the bars of Recipe detail.
+- [x] **5.2b Healthy dishes, goal notifications and badges** (Anar, 2026-12-20): a switch that offers only healthy dishes (`docs/HEALTHY_FOOD.md`), notifications when the day is under or over the goal, colored days in the Diary, and a small badge for a week of reached goals.
+- [ ] **5.3 Bigger ingredient list:** far more than the recipes' own, with USDA values per 100 g and names in all three languages. Needed for 5.4 and for users' recipes (Phase 8).
+- [ ] **5.4 My own meals** (Anar's idea, 2026-12-18): the Diary's Add button offers "from recipes" or "my own meal". The user names the meal, searches ingredients, enters amounts and how many servings it makes, and sees calories, protein, carbs and fat update live. The numbers always come from the ingredients (`NutritionCalculator`), never typed in. Needs:
+  - the bigger ingredient list (5.3);
+  - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe (`meal_logs.recipe_id` can't be empty now, and `MealLogDto` and `MealsTable` are built on it);
   - a screen design first, including a meal without a photo.
-- [ ] Add daily goals and diary rings with real data, plus a weekly planner inside Diary.
-- [ ] Add rolling numbers and ring animations on real values.
+- [ ] **5.5 Weekly planner** inside Diary.
+- [ ] **5.6 Recipes for my goals** (from Anar's wish, 2026-12-20): Discover suggests recipes that fit what is left of the day's goals.
 
 You learn: calculations in Dart, dates, forms and validation, and charts.
 

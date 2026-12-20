@@ -548,7 +548,7 @@
   },
   "diaryEnergy": "Enerji",
   "@diaryEnergy": {
-    "description": "Name of the outer ring: calories as a share of a day's need."
+    "description": "Name of the outer ring: calories as a share of the day's goal."
   },
   "diaryFiber": "Lif",
   "@diaryFiber": {
@@ -556,7 +556,7 @@
   },
   "diaryOfGoal": "/ {goal}",
   "@diaryOfGoal": {
-    "description": "Follows an amount, such as 55 q / 50. The goal is what an adult needs in a day.",
+    "description": "Follows an amount, such as 55 q / 50. The goal is the user's own, or the standard one.",
     "placeholders": {
       "goal": {
         "type": "int",
@@ -564,7 +564,7 @@
       }
     }
   },
-  "diaryGoalLabel": "{name}: {amount}, gündəlik norma {goal}",
+  "diaryGoalLabel": "{name}: {amount}, gündəlik hədəf {goal}",
   "@diaryGoalLabel": {
     "description": "Screen reader text for one ring. {amount} already has its unit.",
     "placeholders": {
@@ -1328,5 +1328,306 @@
   "problemUnknown": "Nəsə alınmadı. Yenidən cəhd et.",
   "@problemUnknown": {
     "description": "Any other problem with the account."
+  },
+  "goals": "Gündəlik hədəflər",
+  "@goals": {
+    "description": "Row on Profile, and the title of the page with the user's goals for a day."
+  },
+  "goalsIntro": "Gündə nə qədər yemək istədiyin. Boy və çəkinə görə hesabla, ya da özün dəyiş.",
+  "@goalsIntro": {
+    "description": "Under the title of the daily goals page."
+  },
+  "goalsCalculate": "Mənə uyğun hesabla",
+  "@goalsCalculate": {
+    "description": "Button on the daily goals page. Opens the questions about the body."
+  },
+  "goalsReset": "Standart hədəflərə qayıt",
+  "@goalsReset": {
+    "description": "Link under the goals, shown when they aren't standard."
+  },
+  "goalCalories": "Kalori",
+  "@goalCalories": {
+    "description": "Name of the calorie goal."
+  },
+  "gramsUnit": "q",
+  "@gramsUnit": {
+    "description": "Tiny text under a goal's number: grams. As short as a symbol."
+  },
+  "goalLess": "{name}: azalt",
+  "@goalLess": {
+    "description": "Screen reader text of the minus button of a goal.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Zülal"
+      }
+    }
+  },
+  "goalMore": "{name}: artır",
+  "@goalMore": {
+    "description": "Screen reader text of the plus button of a goal.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Zülal"
+      }
+    }
+  },
+  "bodyTitle": "İstəsən, özünə uyğunlaşdır",
+  "@bodyTitle": {
+    "description": "Title of the page that asks about the user's body."
+  },
+  "bodyIntro": "Bu, məcburi deyil: Nush-da hər zövqə yemək var. İstəsən, gündə neçə kalori lazım olduğunu hesablayaq. Cavabların yalnız bu telefonda qalır.",
+  "@bodyIntro": {
+    "description": "Under the title of the body page."
+  },
+  "bodySex": "Cins",
+  "@bodySex": {
+    "description": "Question on the body page."
+  },
+  "bodyFemale": "Qadın",
+  "@bodyFemale": {
+    "description": "Answer to the question about sex."
+  },
+  "bodyMale": "Kişi",
+  "@bodyMale": {
+    "description": "Answer to the question about sex."
+  },
+  "bodyAge": "Yaş",
+  "@bodyAge": {
+    "description": "Name of a number field."
+  },
+  "bodyYears": "yaş",
+  "@bodyYears": {
+    "description": "Unit after the age. Keep it very short."
+  },
+  "bodyHeight": "Boy",
+  "@bodyHeight": {
+    "description": "Name of a number field."
+  },
+  "bodyCm": "sm",
+  "@bodyCm": {
+    "description": "Unit after the height: centimeters."
+  },
+  "bodyWeight": "Çəki",
+  "@bodyWeight": {
+    "description": "Name of a number field."
+  },
+  "bodyKg": "kq",
+  "@bodyKg": {
+    "description": "Unit after the weight: kilograms."
+  },
+  "bodyActivity": "Nə qədər idman edirsən?",
+  "@bodyActivity": {
+    "description": "Question on the body page: how much the user moves."
+  },
+  "activityNone": "İdman etmirəm",
+  "@activityNone": {
+    "description": "Answer 1 of 5: how often the user does sport."
+  },
+  "activityNoneMore": "Günüm əsasən oturaq keçir",
+  "@activityNoneMore": {
+    "description": "Explains answer 1."
+  },
+  "activitySome": "Həftədə 1–2 dəfə",
+  "@activitySome": {
+    "description": "Answer 2 of 5."
+  },
+  "activitySomeMore": "Zal, qaçış, futbol: təxminən 1 saat",
+  "@activitySomeMore": {
+    "description": "Explains answer 2: what counts as once."
+  },
+  "activityRegular": "Həftədə 3–4 dəfə",
+  "@activityRegular": {
+    "description": "Answer 3 of 5."
+  },
+  "activityDaily": "Həftədə 5–7 dəfə",
+  "@activityDaily": {
+    "description": "Answer 4 of 5."
+  },
+  "activityHard": "Ağır fiziki iş",
+  "@activityHard": {
+    "description": "Answer 5 of 5."
+  },
+  "activityHardMore": "Və ya gündə 2 dəfə məşq",
+  "@activityHardMore": {
+    "description": "Explains answer 5."
+  },
+  "healthyOnly": "Yalnız sağlam yeməklər",
+  "@healthyOnly": {
+    "description": "Switch on Profile and after Welcome. Healthy is not the same as low in calories."
+  },
+  "healthyOnlyMore": "Tərəvəzi bol yeməklər. Duzu, şəkəri və ya yağı çoxdursa, reseptdə yazılır. Özün atdığın duz hesaba girmir",
+  "@healthyOnlyMore": {
+    "description": "Under the switch: what counts as healthy."
+  },
+  "bodyAim": "Məqsəd",
+  "@bodyAim": {
+    "description": "Question on the body page: lose, keep or gain weight."
+  },
+  "aimLose": "Arıqlamaq",
+  "@aimLose": {
+    "description": "Answer to the question about the aim."
+  },
+  "aimLoseMore": "Defisit: gündə {kcal} kkal-a qədər az",
+  "@aimLoseMore": {
+    "description": "Explains losing weight.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "aimKeep": "Çəkini saxlamaq",
+  "@aimKeep": {
+    "description": "Answer to the question about the aim."
+  },
+  "aimKeepMore": "Nə qədər xərcləyirsənsə, o qədər",
+  "@aimKeepMore": {
+    "description": "Explains keeping the weight."
+  },
+  "aimGain": "Çəki artırmaq",
+  "@aimGain": {
+    "description": "Answer to the question about the aim."
+  },
+  "aimGainMore": "Profisit: gündə {kcal} kkal çox",
+  "@aimGainMore": {
+    "description": "Explains gaining weight.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bodyResult": "≈ {kcal} kkal gündə",
+  "@bodyResult": {
+    "description": "The calorie goal worked out from the answers.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bodyMaintenance": "Çəkini saxlamaq üçün ≈ {kcal} kkal",
+  "@bodyMaintenance": {
+    "description": "Under the calorie goal: what keeps the weight as it is.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bodyUnderweight": "Çəkin boyuna görə normadan azdır, ona görə defisit təklif etmirik.",
+  "@bodyUnderweight": {
+    "description": "Shown when someone underweight picks losing weight."
+  },
+  "bodyProblem": "Bütün sualları cavabla. Yaş 18–80, boy 120–230 sm, çəki 35–250 kq arasında olmalıdır.",
+  "@bodyProblem": {
+    "description": "Shown after the button was tapped with missing or impossible answers."
+  },
+  "bodySave": "Hədəflərimi qur",
+  "@bodySave": {
+    "description": "Main button of the body page."
+  },
+  "bodySkip": "İndi yox",
+  "@bodySkip": {
+    "description": "Link that skips the questions after Welcome. They stay in Profile."
+  },
+  "bodyNote": "Bu, Mifflin–St Jeor düsturu ilə təxmini hesabdır, həkim məsləhəti deyil. Hamiləsənsə, əmizdirirsənsə və ya xəstəliyin varsa, əvvəlcə həkimlə danış.",
+  "@bodyNote": {
+    "description": "Small text at the bottom of the body page."
+  },
+  "goalNotices": "Hədəf bildirişləri",
+  "@goalNotices": {
+    "description": "Switch on the daily goals page."
+  },
+  "goalNoticesMore": "Hədəfi keçəndə və ya axşam ona çatmayanda",
+  "@goalNoticesMore": {
+    "description": "Explains the switch."
+  },
+  "goalPassedTitle": "Günlük hədəfi keçdin",
+  "@goalPassedTitle": {
+    "description": "Notification after a meal."
+  },
+  "goalPassedBody": "Bu gün {eaten} kkal, hədəfin {goal} kkal. Bir gün heç nəyi pozmur.",
+  "@goalPassedBody": {
+    "description": "Notification after a meal. Kind, without blame.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "goalShortTitle": "Hədəfinə {left} kkal qalıb",
+  "@goalShortTitle": {
+    "description": "Notification in the evening.",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "goalShortBody": "Yediyin bir şeyi yazmamısansa, gündəliyə əlavə et.",
+  "@goalShortBody": {
+    "description": "Notification in the evening."
+  },
+  "goalEmptyTitle": "Bu gün nə yedin?",
+  "@goalEmptyTitle": {
+    "description": "Notification in the evening when the diary is empty."
+  },
+  "goalEmptyBody": "Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.",
+  "@goalEmptyBody": {
+    "description": "Notification in the evening when the diary is empty."
+  },
+  "goalWeeks": "{count, plural, other{{count} həftə hədəfdə}}",
+  "@goalWeeks": {
+    "description": "Small badge: how many weeks the calorie goal was reached every day.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dayReached": "hədəfə çatılıb",
+  "@dayReached": {
+    "description": "Screen reader, after a date in the Diary."
+  },
+  "dayMissed": "hədəfdən kənar",
+  "@dayMissed": {
+    "description": "Screen reader, after a date in the Diary."
+  },
+  "noteSalt": "Duzu çoxdur: porsiyada {grams} q",
+  "@noteSalt": {
+    "description": "Small note on Recipe detail.",
+    "placeholders": {
+      "grams": { "type": "String" }
+    }
+  },
+  "noteSaturates": "Doymuş yağı çoxdur: porsiyada {grams} q",
+  "@noteSaturates": {
+    "description": "Small note on Recipe detail.",
+    "placeholders": {
+      "grams": { "type": "String" }
+    }
+  },
+  "noteLess": "Daha sağlam olması üçün azalda bilərsən: {what}",
+  "@noteLess": {
+    "description": "Last line of the note on a healthy dish. what is one or more ingredients, such as: Soy sauce, Feta.",
+    "placeholders": {
+      "what": { "type": "String" }
+    }
+  },
+  "noteSugar": "Şəkəri çoxdur: porsiyada {grams} q",
+  "@noteSugar": {
+    "description": "Small note on Recipe detail.",
+    "placeholders": {
+      "grams": { "type": "String" }
+    }
   }
 }

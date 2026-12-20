@@ -32,7 +32,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   // `go`, not `push`: the back button should not return to Welcome.
   void _finish() {
     ref.read(welcomeSeenProvider.notifier).markSeen();
-    context.goNamed(AppRoute.discover.name);
+    // The goals are asked once, and that page leads to Discover.
+    context.goNamed(
+      AppRoute.body.name,
+      queryParameters: {AppRoute.firstStart: 'true'},
+    );
   }
 
   void _next() {

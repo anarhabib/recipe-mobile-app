@@ -26,7 +26,10 @@ class SearchScreen extends ConsumerWidget {
         side: 0,
         children: discover.when(
           data: (state) => [
-            SearchFilters(kitchens: state.kitchens, languageCode: languageCode),
+            SearchFilters(
+              kitchens: state.offeredKitchens,
+              languageCode: languageCode,
+            ),
             Padding(
               padding: const .symmetric(horizontal: AppSpacing.screenSide),
               child: SearchResults(state: state, languageCode: languageCode),

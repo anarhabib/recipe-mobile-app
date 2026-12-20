@@ -21,6 +21,13 @@ enum AppRoute {
   /// The ingredients at home. Open it with `pushNamed` from Profile.
   pantry('/profile/pantry'),
 
+  /// The goals for a day. Open it with `pushNamed` from Profile.
+  goals('/profile/goals'),
+
+  /// The user's body and aim, to work out the goals from. After Welcome,
+  /// give it the query parameter [firstStart].
+  body('/profile/goals/body'),
+
   /// Logging in, signing up and asking for a new password.
   signIn('/profile/sign-in'),
 
@@ -47,6 +54,8 @@ enum AppRoute {
   new(this.path);
 
   final String path;
+
+  static const firstStart = 'first';
 
   /// The last part of [searchPath].
   static const searchSegment = 'search';

@@ -45,13 +45,16 @@ on conflict (id) do update set
 
 insert into public.ingredients (
   id, position, name, unit, grams_per_unit, calories_per_100g,
-  protein, carbs, fat, fiber, color, icon, sold
+  protein, carbs, fat, fiber, saturates, sugars, salt, food_group,
+  color, icon, sold
 )
 select
   i ->> 'id', n, i -> 'name', i ->> 'unit',
   (i ->> 'grams_per_unit')::numeric, (i ->> 'calories_per_100g')::numeric,
   (i ->> 'protein')::numeric, (i ->> 'carbs')::numeric,
   (i ->> 'fat')::numeric, (i ->> 'fiber')::numeric,
+  (i ->> 'saturates')::numeric, (i ->> 'sugars')::numeric,
+  (i ->> 'salt')::numeric, i ->> 'food_group',
   i ->> 'color', i ->> 'icon', i -> 'sold'
 from seed,
   jsonb_array_elements(data -> 'ingredients') with ordinality as t (i, n)
@@ -65,6 +68,10 @@ on conflict (id) do update set
   carbs = excluded.carbs,
   fat = excluded.fat,
   fiber = excluded.fiber,
+  saturates = excluded.saturates,
+  sugars = excluded.sugars,
+  salt = excluded.salt,
+  food_group = excluded.food_group,
   color = excluded.color,
   icon = excluded.icon,
   sold = excluded.sold;

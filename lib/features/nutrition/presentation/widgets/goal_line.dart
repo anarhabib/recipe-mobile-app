@@ -5,7 +5,7 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// What one ring means: a dot in its color, the nutrient's name, and the
-/// [amount] eaten next to a day's need.
+/// [amount] eaten next to the day's goal.
 class GoalLine extends StatelessWidget {
   const new({
     required this.name,

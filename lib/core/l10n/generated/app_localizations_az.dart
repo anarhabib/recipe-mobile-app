@@ -457,7 +457,7 @@ class AppLocalizationsAz extends AppLocalizations {
     );
     final String goalString = goalNumberFormat.format(goal);
 
-    return '$name: $amount, gündəlik norma $goalString';
+    return '$name: $amount, gündəlik hədəf $goalString';
   }
 
   @override
@@ -1028,4 +1028,253 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get problemUnknown => 'Nəsə alınmadı. Yenidən cəhd et.';
+
+  @override
+  String get goals => 'Gündəlik hədəflər';
+
+  @override
+  String get goalsIntro =>
+      'Gündə nə qədər yemək istədiyin. Boy və çəkinə görə hesabla, ya da özün dəyiş.';
+
+  @override
+  String get goalsCalculate => 'Mənə uyğun hesabla';
+
+  @override
+  String get goalsReset => 'Standart hədəflərə qayıt';
+
+  @override
+  String get goalCalories => 'Kalori';
+
+  @override
+  String get gramsUnit => 'q';
+
+  @override
+  String goalLess(String name) {
+    return '$name: azalt';
+  }
+
+  @override
+  String goalMore(String name) {
+    return '$name: artır';
+  }
+
+  @override
+  String get bodyTitle => 'İstəsən, özünə uyğunlaşdır';
+
+  @override
+  String get bodyIntro =>
+      'Bu, məcburi deyil: Nush-da hər zövqə yemək var. İstəsən, gündə neçə kalori lazım olduğunu hesablayaq. Cavabların yalnız bu telefonda qalır.';
+
+  @override
+  String get bodySex => 'Cins';
+
+  @override
+  String get bodyFemale => 'Qadın';
+
+  @override
+  String get bodyMale => 'Kişi';
+
+  @override
+  String get bodyAge => 'Yaş';
+
+  @override
+  String get bodyYears => 'yaş';
+
+  @override
+  String get bodyHeight => 'Boy';
+
+  @override
+  String get bodyCm => 'sm';
+
+  @override
+  String get bodyWeight => 'Çəki';
+
+  @override
+  String get bodyKg => 'kq';
+
+  @override
+  String get bodyActivity => 'Nə qədər idman edirsən?';
+
+  @override
+  String get activityNone => 'İdman etmirəm';
+
+  @override
+  String get activityNoneMore => 'Günüm əsasən oturaq keçir';
+
+  @override
+  String get activitySome => 'Həftədə 1–2 dəfə';
+
+  @override
+  String get activitySomeMore => 'Zal, qaçış, futbol: təxminən 1 saat';
+
+  @override
+  String get activityRegular => 'Həftədə 3–4 dəfə';
+
+  @override
+  String get activityDaily => 'Həftədə 5–7 dəfə';
+
+  @override
+  String get activityHard => 'Ağır fiziki iş';
+
+  @override
+  String get activityHardMore => 'Və ya gündə 2 dəfə məşq';
+
+  @override
+  String get healthyOnly => 'Yalnız sağlam yeməklər';
+
+  @override
+  String get healthyOnlyMore =>
+      'Tərəvəzi bol yeməklər. Duzu, şəkəri və ya yağı çoxdursa, reseptdə yazılır. Özün atdığın duz hesaba girmir';
+
+  @override
+  String get bodyAim => 'Məqsəd';
+
+  @override
+  String get aimLose => 'Arıqlamaq';
+
+  @override
+  String aimLoseMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Defisit: gündə $kcalString kkal-a qədər az';
+  }
+
+  @override
+  String get aimKeep => 'Çəkini saxlamaq';
+
+  @override
+  String get aimKeepMore => 'Nə qədər xərcləyirsənsə, o qədər';
+
+  @override
+  String get aimGain => 'Çəki artırmaq';
+
+  @override
+  String aimGainMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Profisit: gündə $kcalString kkal çox';
+  }
+
+  @override
+  String bodyResult(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈ $kcalString kkal gündə';
+  }
+
+  @override
+  String bodyMaintenance(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Çəkini saxlamaq üçün ≈ $kcalString kkal';
+  }
+
+  @override
+  String get bodyUnderweight =>
+      'Çəkin boyuna görə normadan azdır, ona görə defisit təklif etmirik.';
+
+  @override
+  String get bodyProblem =>
+      'Bütün sualları cavabla. Yaş 18–80, boy 120–230 sm, çəki 35–250 kq arasında olmalıdır.';
+
+  @override
+  String get bodySave => 'Hədəflərimi qur';
+
+  @override
+  String get bodySkip => 'İndi yox';
+
+  @override
+  String get bodyNote =>
+      'Bu, Mifflin–St Jeor düsturu ilə təxmini hesabdır, həkim məsləhəti deyil. Hamiləsənsə, əmizdirirsənsə və ya xəstəliyin varsa, əvvəlcə həkimlə danış.';
+
+  @override
+  String get goalNotices => 'Hədəf bildirişləri';
+
+  @override
+  String get goalNoticesMore => 'Hədəfi keçəndə və ya axşam ona çatmayanda';
+
+  @override
+  String get goalPassedTitle => 'Günlük hədəfi keçdin';
+
+  @override
+  String goalPassedBody(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Bu gün $eatenString kkal, hədəfin $goalString kkal. Bir gün heç nəyi pozmur.';
+  }
+
+  @override
+  String goalShortTitle(int left) {
+    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String leftString = leftNumberFormat.format(left);
+
+    return 'Hədəfinə $leftString kkal qalıb';
+  }
+
+  @override
+  String get goalShortBody =>
+      'Yediyin bir şeyi yazmamısansa, gündəliyə əlavə et.';
+
+  @override
+  String get goalEmptyTitle => 'Bu gün nə yedin?';
+
+  @override
+  String get goalEmptyBody =>
+      'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.';
+
+  @override
+  String goalWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count həftə hədəfdə',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dayReached => 'hədəfə çatılıb';
+
+  @override
+  String get dayMissed => 'hədəfdən kənar';
+
+  @override
+  String noteSalt(String grams) {
+    return 'Duzu çoxdur: porsiyada $grams q';
+  }
+
+  @override
+  String noteSaturates(String grams) {
+    return 'Doymuş yağı çoxdur: porsiyada $grams q';
+  }
+
+  @override
+  String noteLess(String what) {
+    return 'Daha sağlam olması üçün azalda bilərsən: $what';
+  }
+
+  @override
+  String noteSugar(String grams) {
+    return 'Şəkəri çoxdur: porsiyada $grams q';
+  }
 }

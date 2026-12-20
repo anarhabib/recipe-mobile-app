@@ -9,6 +9,7 @@ import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/notify_me.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 
@@ -70,7 +71,7 @@ void main() {
 
     await tester.tap(find.text('Keç'));
     await tester.pumpAndSettle();
-    expect(find.byType(DiscoverScreen), findsOneWidget);
+    expect(find.byType(BodyScreen), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await openApp(tester, store: phone);

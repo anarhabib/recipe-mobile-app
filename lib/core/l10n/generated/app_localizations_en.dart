@@ -483,7 +483,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     final String goalString = goalNumberFormat.format(goal);
 
-    return '$name: $amount, daily need $goalString';
+    return '$name: $amount, daily goal $goalString';
   }
 
   @override
@@ -1104,4 +1104,255 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get problemUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get goals => 'Daily goals';
+
+  @override
+  String get goalsIntro =>
+      'How much you want to eat in a day. Work it out from your height and weight, or change it yourself.';
+
+  @override
+  String get goalsCalculate => 'Work it out for me';
+
+  @override
+  String get goalsReset => 'Back to the standard goals';
+
+  @override
+  String get goalCalories => 'Calories';
+
+  @override
+  String get gramsUnit => 'g';
+
+  @override
+  String goalLess(String name) {
+    return '$name: less';
+  }
+
+  @override
+  String goalMore(String name) {
+    return '$name: more';
+  }
+
+  @override
+  String get bodyTitle => 'Make it yours, if you like';
+
+  @override
+  String get bodyIntro =>
+      'You don\'t have to: Nush has food for every taste. If you like, we work out how many calories you need in a day. Your answers stay on this phone.';
+
+  @override
+  String get bodySex => 'Sex';
+
+  @override
+  String get bodyFemale => 'Female';
+
+  @override
+  String get bodyMale => 'Male';
+
+  @override
+  String get bodyAge => 'Age';
+
+  @override
+  String get bodyYears => 'years';
+
+  @override
+  String get bodyHeight => 'Height';
+
+  @override
+  String get bodyCm => 'cm';
+
+  @override
+  String get bodyWeight => 'Weight';
+
+  @override
+  String get bodyKg => 'kg';
+
+  @override
+  String get bodyActivity => 'How often do you do sport?';
+
+  @override
+  String get activityNone => 'I don\'t do sport';
+
+  @override
+  String get activityNoneMore => 'I sit most of the day';
+
+  @override
+  String get activitySome => '1–2 times a week';
+
+  @override
+  String get activitySomeMore => 'Gym, running, football: about an hour';
+
+  @override
+  String get activityRegular => '3–4 times a week';
+
+  @override
+  String get activityDaily => '5–7 times a week';
+
+  @override
+  String get activityHard => 'Hard physical work';
+
+  @override
+  String get activityHardMore => 'Or training twice a day';
+
+  @override
+  String get healthyOnly => 'Only healthy dishes';
+
+  @override
+  String get healthyOnlyMore =>
+      'Dishes with plenty of vegetables. If one has a lot of salt, sugar or fat, the recipe says so. Salt you add yourself is not counted';
+
+  @override
+  String get bodyAim => 'Aim';
+
+  @override
+  String get aimLose => 'Lose weight';
+
+  @override
+  String aimLoseMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Deficit: up to $kcalString kcal a day less';
+  }
+
+  @override
+  String get aimKeep => 'Keep my weight';
+
+  @override
+  String get aimKeepMore => 'As much as you burn';
+
+  @override
+  String get aimGain => 'Gain weight';
+
+  @override
+  String aimGainMore(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Surplus: $kcalString kcal a day more';
+  }
+
+  @override
+  String bodyResult(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '≈ $kcalString kcal a day';
+  }
+
+  @override
+  String bodyMaintenance(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'To keep your weight: ≈ $kcalString kcal';
+  }
+
+  @override
+  String get bodyUnderweight =>
+      'Your weight is low for your height, so we don\'t suggest a deficit.';
+
+  @override
+  String get bodyProblem =>
+      'Answer every question. Age 18–80, height 120–230 cm, weight 35–250 kg.';
+
+  @override
+  String get bodySave => 'Set my goals';
+
+  @override
+  String get bodySkip => 'Not now';
+
+  @override
+  String get bodyNote =>
+      'This is an estimate with the Mifflin–St Jeor formula, not medical advice. If you are pregnant, breastfeeding or ill, talk to a doctor first.';
+
+  @override
+  String get goalNotices => 'Goal notifications';
+
+  @override
+  String get goalNoticesMore =>
+      'When you pass the goal, or are short of it in the evening';
+
+  @override
+  String get goalPassedTitle => 'You passed today\'s goal';
+
+  @override
+  String goalPassedBody(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$eatenString kcal today, and your goal is $goalString. One day changes nothing.';
+  }
+
+  @override
+  String goalShortTitle(int left) {
+    final intl.NumberFormat leftNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String leftString = leftNumberFormat.format(left);
+
+    return '$leftString kcal left to your goal';
+  }
+
+  @override
+  String get goalShortBody =>
+      'If you forgot to write something down, add it to the diary.';
+
+  @override
+  String get goalEmptyTitle => 'What did you eat today?';
+
+  @override
+  String get goalEmptyBody =>
+      'Write it in the diary and see how far your goal is.';
+
+  @override
+  String goalWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks on target',
+      one: '1 week on target',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dayReached => 'goal reached';
+
+  @override
+  String get dayMissed => 'goal missed';
+
+  @override
+  String noteSalt(String grams) {
+    return 'A lot of salt: $grams g per serving';
+  }
+
+  @override
+  String noteSaturates(String grams) {
+    return 'A lot of saturated fat: $grams g per serving';
+  }
+
+  @override
+  String noteLess(String what) {
+    return 'For a healthier dish, use less of this: $what';
+  }
+
+  @override
+  String noteSugar(String grams) {
+    return 'A lot of sugar: $grams g per serving';
+  }
 }

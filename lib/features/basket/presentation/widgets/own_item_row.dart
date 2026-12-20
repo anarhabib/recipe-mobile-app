@@ -6,19 +6,20 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/draw_check.dart';
 import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/core/widgets/remove_button.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/core/widgets/swipe_to_remove.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_item_name.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// Something the user typed in. A tap ticks it off, and the cross removes
-/// it. A new one rises in (animation 41).
+/// Something the user typed in. A tap ticks it off, and a swipe to
+/// the left removes it. A new one rises in (animation 41).
 class OwnItemRow extends StatelessWidget {
   const new({
     required this.item,
     required this.onTap,
     required this.onRemove,
+    this.showsHint = false,
     super.key,
   });
 
@@ -26,25 +27,24 @@ class OwnItemRow extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onRemove;
 
+  /// Whether this row shows how it is removed.
+  final bool showsHint;
+
   @override
   Widget build(BuildContext context) {
     return RiseIn(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: AppPalette.of(context).track)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: _Tick(item: item, onTap: onTap),
+      child: SwipeToRemove(
+        semanticLabel: AppLocalizations.of(context).ownItemRemove(item.name),
+        onRemove: onRemove,
+        showsHint: showsHint,
+        isClipped: true,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: AppPalette.of(context).track),
             ),
-            // Not inside the tick, so screen readers find both.
-            RemoveButton(
-              semanticLabel: AppLocalizations.of(context)
-                  .ownItemRemove(item.name),
-              onTap: onRemove,
-            ),
-          ],
+          ),
+          child: _Tick(item: item, onTap: onTap),
         ),
       ),
     );

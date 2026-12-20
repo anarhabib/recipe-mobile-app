@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/domain/entities/food_group.dart';
+import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
@@ -127,6 +129,37 @@ void main() {
       // The Mexican kitchen has no recipe, so it is skipped.
       expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
       expect(state.kitchenOf(state.shown.first)?.id, 'jp');
+    });
+
+    test('healthy only leaves out other dishes and empty kitchens', () {
+      final salad = testIngredient(
+        health: const HealthFacts(
+          group: FoodGroup.vegetable,
+          saturates: 0,
+          sugars: 1,
+          salt: 0,
+        ),
+      );
+      final state = DiscoverState(
+        kitchens: [testKitchen('az'), testKitchen('jp')],
+        recipes: [
+          testRecipe(id: 'plov'),
+          testRecipe(
+            id: 'salad',
+            kitchenId: 'jp',
+            ingredients: [RecipeIngredient(ingredient: salad, amount: 300)],
+          ),
+        ],
+        selectedKitchenId: 'az',
+        category: .kitchens,
+        healthyOnly: true,
+      );
+
+      expect(state.offered.map((recipe) => recipe.id), ['salad']);
+      expect(state.offeredKitchens.map((kitchen) => kitchen.id), ['jp']);
+      // Azerbaijani was picked, but it has nothing to show now.
+      expect(state.openKitchenId, 'jp');
+      expect(state.shown.map((recipe) => recipe.id), ['salad']);
     });
 
     test('a fit bowl is the cover of bowls only', () {

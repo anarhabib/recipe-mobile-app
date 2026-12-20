@@ -16,10 +16,10 @@ import 'package:mise/features/profile/domain/entities/account_state.dart';
 import 'package:mise/features/profile/presentation/back_to_profile.dart';
 import 'package:mise/features/profile/presentation/widgets/account_button.dart';
 import 'package:mise/features/profile/presentation/widgets/account_glass_button.dart';
-import 'package:mise/features/profile/presentation/widgets/account_header.dart';
 import 'package:mise/features/profile/presentation/widgets/account_problem_note.dart';
 import 'package:mise/features/profile/presentation/widgets/account_text_link.dart';
 import 'package:mise/features/profile/presentation/widgets/delete_account_sheet.dart';
+import 'package:mise/features/profile/presentation/widgets/user_header.dart';
 
 /// Who is signed in, with logging out and deleting the account.
 class AccountScreen extends ConsumerStatefulWidget {
@@ -92,17 +92,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
     final texts = AppLocalizations.of(context);
     final account = ref.watch(accountStoreProvider);
-    final handle = account.handle;
 
     return LightPage(
       onBack: () => backToProfile(context),
       children: [
-        RiseIn(
-          child: AccountHeader(
-            title: handle == null ? texts.account : '@$handle',
-            text: account.user?.email,
-          ),
-        ),
+        RiseIn(child: UserHeader(account: account, showsEmail: true)),
         if (account.needsHandle)
           RiseIn(
             order: 1,

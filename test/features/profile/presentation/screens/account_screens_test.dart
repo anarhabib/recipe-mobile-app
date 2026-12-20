@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show TextField;
+import 'package:material_ui/material_ui.dart' show Icons, TextField;
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/account_problem.dart';
 import 'package:mise/core/errors/failure.dart';
@@ -190,7 +190,7 @@ void main() {
   testWidgets('logging out closes the account page', (tester) async {
     server.user = anna;
     await openApp(tester, route: AppRoute.profile, accounts: server);
-    await tap(tester, find.byType(AccountRow));
+    await tap(tester, find.byIcon(Icons.settings_outlined));
     expect(find.text('anna@example.com'), findsOneWidget);
 
     await tap(tester, find.text('Hesabdan çıx'));

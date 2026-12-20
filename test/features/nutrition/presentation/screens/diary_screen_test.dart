@@ -13,6 +13,7 @@ import 'package:mise/features/nutrition/presentation/widgets/week_day.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../recipes/presentation/screens/discover_test_repositories.dart';
@@ -106,6 +107,22 @@ void main() {
     expect(find.text('0 qeyd'), findsOneWidget);
   });
 
+  testWidgets('a meal opens its recipe, and Back returns', (tester) async {
+    await _openDiary(tester);
+    await tester.tap(find.text('Menemen'));
+    await tester.pumpAndSettle();
+
+    final page = tester.widget<RecipeDetailScreen>(
+      find.byType(RecipeDetailScreen),
+    );
+    expect(page.recipeId, 'menemen');
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(RecipeDetailScreen), findsNothing);
+    expect(find.byType(MealRow), findsNWidgets(3));
+  });
+
   testWidgets('Add opens Discover', (tester) async {
     await _openDiary(tester);
     await tester.tap(find.text('Əlavə et'));
@@ -186,7 +203,7 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     expect(
-      find.semantics.byLabel('Enerji: 52%, gündəlik norma 2.000'),
+      find.semantics.byLabel('Enerji: 52%, gündəlik hədəf 2.000'),
       findsOne,
     );
     expect(find.semantics.byLabel('14 dekabr, bazar ertəsi'), findsOne);

@@ -1,6 +1,7 @@
 import 'package:flutter/painting.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/row_icon.dart';
 
 /// Sizes and positions on Profile and Photo credits. The screens have no
 /// HTML design, so they follow the Diary and the Basket.
@@ -24,14 +25,15 @@ abstract final class ProfileLayout {
   );
 
   // Rows that open another screen.
-  static const rowCircle = 44.0;
-  static const rowIcon = 22.0;
   static const rowInset = 10.0;
   static const rowPressedScale = 0.98;
   static final BorderRadius rowRadius = AppRadii.concentric(
-    const BorderRadius.all(Radius.circular(rowCircle / 2)),
+    const BorderRadius.all(Radius.circular(RowIcon.size / 2)),
     rowInset,
   );
+
+  /// The round photo of the user.
+  static const avatar = 88.0;
 
   // Account pages.
   static const fieldInset = 20.0;

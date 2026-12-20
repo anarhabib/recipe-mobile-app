@@ -1,6 +1,7 @@
 import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
@@ -23,6 +24,7 @@ Ingredient testIngredient({
   IngredientUnit unit = IngredientUnit.gram,
   double gramsPerUnit = 1,
   SoldAs? sold,
+  HealthFacts? health,
 }) {
   return Ingredient(
     id: id,
@@ -38,6 +40,7 @@ Ingredient testIngredient({
     ),
     color: 0xFFF4EBD3,
     icon: IngredientIcon.rice,
+    healthPer100g: health,
     sold: sold,
   );
 }

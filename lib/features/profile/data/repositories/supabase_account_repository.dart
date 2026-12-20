@@ -10,6 +10,7 @@ import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
 import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
 import 'package:mise/features/profile/domain/entities/user_profile.dart';
 import 'package:mise/features/profile/domain/repositories/account_repository.dart';
+import 'package:mise/features/profile/domain/services/avatar_url.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Accounts with Supabase Auth, and the table `profiles`.
@@ -192,11 +193,13 @@ class SupabaseAccountRepository implements AccountRepository {
     if (user == null) return null;
 
     final fullName = user.userMetadata?['full_name'];
+    final photo = user.userMetadata?['avatar_url'];
 
     return SignedInUser(
       id: user.id,
       email: user.email ?? '',
       fullName: fullName is String ? fullName : null,
+      photoUrl: photo is String ? AvatarUrl.sharp(photo) : null,
     );
   }
 }

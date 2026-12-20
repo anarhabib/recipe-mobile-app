@@ -49,8 +49,8 @@ class DiscoverBody extends StatelessWidget {
         ChoiceRowSlot(
           row: state.category == .kitchens
               ? KitchenChipRow(
-                  kitchens: state.kitchens,
-                  selectedId: state.selectedKitchenId,
+                  kitchens: state.offeredKitchens,
+                  selectedId: state.openKitchenId,
                   languageCode: languageCode,
                   onSelected: onKitchenSelected,
                 )

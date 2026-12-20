@@ -10,7 +10,9 @@ import 'package:mise/core/utils/clock.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
@@ -88,7 +90,7 @@ void main() {
     expect(server.rowsOf(_annaId, 'favorites'), hasLength(2));
   });
 
-  test('all five lists arrive on another phone', () async {
+  test('all six lists arrive on another phone', () async {
     final app = startAsAnna();
     await pumpEventQueue();
     const entry = BasketEntry(
@@ -105,6 +107,7 @@ void main() {
       ..add('çörək')
       ..add('süd 1 l');
     await app.read(basketStoreProvider.notifier).add(entry);
+    app.read(dailyGoalsStoreProvider.notifier).raise(Nutrient.protein);
     // The same meal twice on one day.
     await app.read(mealLogStoreProvider.notifier).logNow('plov');
     await app.read(mealLogStoreProvider.notifier).logNow('plov');
@@ -117,6 +120,7 @@ void main() {
     expect(other.read(pantryStoreProvider), {'salt'});
     expect(other.read(ownItemsProvider), app.read(ownItemsProvider));
     expect(other.read(basketStoreProvider).value, [entry]);
+    expect(other.read(dailyGoalsStoreProvider).picked, {Nutrient.protein: 55});
     expect(
       other.read(mealLogStoreProvider).value,
       app.read(mealLogStoreProvider).value,

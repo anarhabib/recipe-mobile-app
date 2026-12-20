@@ -7,7 +7,9 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
 import 'package:mise/app/router/tab_stack.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
+import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
@@ -55,6 +57,20 @@ GoRouter appRouter(Ref ref) {
       _above(AppRoute.photoCredits, const PhotoCreditsScreen()),
       _above(AppRoute.favorites, const FavoritesScreen()),
       _above(AppRoute.pantry, const PantryScreen()),
+      _above(AppRoute.goals, const GoalsScreen()),
+      GoRoute(
+        path: AppRoute.body.path,
+        name: AppRoute.body.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          BodyScreen(
+            isFirstStart: state.uri.queryParameters.containsKey(
+              AppRoute.firstStart,
+            ),
+          ),
+        ),
+      ),
       _above(AppRoute.signIn, const SignInScreen()),
       _above(AppRoute.pickHandle, const PickHandleScreen()),
       _above(AppRoute.newPassword, const NewPasswordScreen()),

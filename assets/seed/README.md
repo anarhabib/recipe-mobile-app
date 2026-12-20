@@ -15,6 +15,8 @@ the same snake_case names, so one set of DTOs can read both.
   in the Discover selector, about 72 px wide).
 - `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, `icon`, and
   `calories_per_100g`, `protein`, `carbs`, `fat` and `fiber`, all per 100 g.
+  For `docs/HEALTHY_FOOD.md` also `saturates`, `sugars` (all sugars) and
+  `salt` per 100 g, and `food_group`, a `FoodGroup` code such as `pulse`.
 - `recipes`: `id`, `kitchen_id`, `categories`, `title`, `time_minutes`,
   `difficulty`, `servings`, `diets`, `plate_colors`, then
   - `ingredients`: `ingredient_id` and `amount`, in the ingredient's `unit`,
@@ -53,6 +55,9 @@ the same snake_case names, so one set of DTOs can read both.
   a missing `image` as `null`.
 - Every recipe follows a source listed in `SOURCES.md`, with what we changed.
   New ingredients have their USDA id there too.
+- Healthy is never stored either. For every new recipe, follow "Adding a
+  recipe" in `docs/HEALTHY_FOOD.md`: the app decides from `saturates`,
+  `sugars`, `salt` and `food_group`, and advises what to use less of.
 - The order of `recipes` matters: the app shows them in this order, and the
   first dish of a category is its cover in Discover. So fit dishes and bowls
   come first, and menemen and lentil soup last.

@@ -4,6 +4,7 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/health_note.dart';
 import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
@@ -102,6 +103,11 @@ class _Scrolling extends StatelessWidget {
               nutrition: NutritionCalculator.perServing(state.recipe),
               languageCode: languageCode,
             ),
+          ),
+          RiseIn(
+            delay: AppDurations.nutritionCardDelay,
+            order: 1,
+            child: HealthNote(recipe: state.recipe, languageCode: languageCode),
           ),
           const SizedBox(height: AppSpacing.gap10),
           RiseIn(

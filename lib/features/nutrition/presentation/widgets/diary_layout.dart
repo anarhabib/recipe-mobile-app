@@ -17,6 +17,16 @@ abstract final class DiaryLayout {
   static const dayPadding = 8.0;
   static const dayGap = 2.0;
   static const dayNameAlpha = 0.75;
+
+  // How the day went: a tint behind the day and a tiny badge on its corner.
+  // It stays clear of the strip's round corner on the first and last day.
+  static const dayTintGap = 1.5;
+  static const reachedAlpha = 0.6;
+  static const missedAlpha = 0.18;
+  static const resultBadge = 14.0;
+  static const resultTop = -0.5;
+  static const resultRight = 1.0;
+  static const resultIcon = 10.0;
   static const BorderRadius dayRadius = AppRadii.listCardSmall;
   static final BorderRadius weekRadius = AppRadii.concentric(
     dayRadius,
@@ -43,6 +53,8 @@ abstract final class DiaryLayout {
   // Meal rows: the photo sits the same distance from three edges.
   static const mealPhoto = 44.0;
   static const mealInset = 9.0;
+  static const mealEnd = 18.0;
+  static const mealPressedScale = 0.98;
   static const BorderRadius mealPhotoRadius = AppRadii.tile;
   static final BorderRadius mealRadius = AppRadii.concentric(
     mealPhotoRadius,
