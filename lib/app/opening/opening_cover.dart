@@ -5,16 +5,24 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/opening/opening_motion.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_logo.dart';
+import 'package:mise/core/widgets/nush_loader.dart';
 
 /// The olive area of the opening with the logo in its middle. It starts as
 /// the whole screen and ends exactly on [badge]. Without a badge it fades
 /// away instead.
 class OpeningCover extends StatelessWidget {
-  const new({required this.motion, required this.badge, super.key});
+  const new({
+    required this.motion,
+    required this.badge,
+    required this.isLoading,
+    super.key,
+  });
 
   final OpeningMotion motion;
   final Rect? badge;
+
+  /// Whether the logo's dots show that the app is still loading.
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +57,7 @@ class OpeningCover extends StatelessWidget {
               ],
             );
           },
-          child: const _Logo(),
+          child: _Logo(isLoading: isLoading),
         ),
       ),
     );
@@ -119,16 +127,19 @@ class _OliveArea extends StatelessWidget {
 }
 
 class _Logo extends StatelessWidget {
-  const new();
+  const new({required this.isLoading});
+
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    return NushLogo(
+    return NushLoader(
       style: AppTypography.logoOpening,
       color: colors.onPrimary,
       dotColor: colors.secondary,
+      isLoading: isLoading,
     );
   }
 }

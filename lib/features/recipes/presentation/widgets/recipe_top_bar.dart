@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/count_badge.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
@@ -75,7 +75,8 @@ class RecipeTopBar extends StatelessWidget {
   }
 }
 
-/// A 46 px glass circle in a 48 px tap area, on the olive background.
+/// A 46 px dark glass circle in a 48 px tap area. A photo can be any color,
+/// so the glass is dark enough for the white icon on a white plate too.
 class _RoundButton extends StatelessWidget {
   const new({
     required this.icon,
@@ -105,9 +106,9 @@ class _RoundButton extends StatelessWidget {
         child: Center(
           child: GlassSurface(
             borderRadius: AppRadii.pill,
-            fill: onPrimary.withValues(alpha: RecipeDetailLayout.headerFill),
+            fill: AppGlass.darkCircle,
             tinted: true,
-            shadows: AppShadows.glassTinted,
+            shadows: const [],
             child: SizedBox.square(
               dimension: AppSpacing.iconButton,
               child: Icon(

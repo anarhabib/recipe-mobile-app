@@ -65,7 +65,7 @@ Json seedJson({Json? ingredient}) {
       {
         'id': 'az',
         'name': textJson('Azerbaijani'),
-        'short_name': textJson('Azeri'),
+        'short_name': textJson('Azerbaijani'),
       },
     ],
     'ingredients': [ingredient ?? ingredientJson()],

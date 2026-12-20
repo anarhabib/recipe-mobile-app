@@ -20,8 +20,7 @@ import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.
 import 'package:mise/features/recipes/data/has_saved_recipes.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
 
-/// The app's first frames are slow to draw (up to 100 ms), so the opening
-/// holds still until they are over.
+/// The app's first frames are slow to draw, so the opening waits for them.
 const _slowFrames = 4;
 
 /// The opening (animation 1), at every start of the app: an olive screen
@@ -185,7 +184,11 @@ class _OpeningSplashState extends ConsumerState<OpeningSplash>
             // Touches reach the screen as soon as it can be seen.
             child: IgnorePointer(
               ignoring: _isRevealed,
-              child: OpeningCover(motion: _motion, badge: _badge),
+              child: OpeningCover(
+                motion: _motion,
+                badge: _badge,
+                isLoading: _load != null && !_isOffline,
+              ),
             ),
           ),
         if (_isOffline)

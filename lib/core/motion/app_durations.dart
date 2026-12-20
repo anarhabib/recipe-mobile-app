@@ -30,8 +30,13 @@ abstract final class AppDurations {
   /// The longest a tapped card waits for its photo before the recipe opens.
   static const photoWait = Duration(milliseconds: 300);
 
-  /// A spinner waits this long, so a quick load never shows one. Not in the
-  /// catalog.
+  /// 49: the logo's dots while something loads: one round, and how fast they
+  /// leave at the end.
+  static const loaderLoop = Duration(milliseconds: 1600);
+  static const loaderLeave = Duration(milliseconds: 200);
+
+  /// A loading sign waits this long, so a quick load never shows one. Not in
+  /// the catalog.
   static const spinnerDelay = Duration(milliseconds: 500);
 
   /// 29

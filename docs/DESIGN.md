@@ -256,6 +256,7 @@ Entrances use our `RiseIn` (the wait is part of the animation, so it starts when
 | 46 | New recipe (Phase 8) | **Live nutrition:** the calorie ring and macro bars move to the new values each time an ingredient or amount changes | as 13 and 18 | smoothOut | `ProgressRing` and `RollingNumber` |
 | 47 | All photos | **Photo arrives:** a dish photo from the server fades in over its stand-in. A full-size photo fades in over the card's smaller one. No movement | 0.3 s | smoothOut | `CatalogPhoto` |
 | 48 | Dishes without a photo | **Stand-in:** the icons of the three main ingredients rise in one after another. Not again at every new try | 0.4 s, 0.1 s apart | smoothOut | `DishStandIn`, `RiseIn` |
+| 49 | Opening, How to make | **Loading:** the logo's saffron dot becomes three, one after another, then starts again: nush. nush.. nush... The logo doesn't move, and the first new dot takes half a second, so a quick load shows none. It is the only loading sign with a loop, besides the order button's spinner. Animations off: three still dots | 1.6 s loop, 0.2 s out | smoothOut | `NushLoader` |
 
 ## 5. Screens and navigation
 

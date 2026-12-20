@@ -24,7 +24,8 @@ abstract final class AppGlass {
   /// The open search field.
   static const double fieldFill = 0.92;
 
-  /// The tab circles and the closed Search circle: dark glass (§1c v3.1).
+  /// The tab circles, the closed Search circle (§1c v3.1) and the round
+  /// buttons over a recipe's photo: dark glass.
   /// The design says 34%; 52% keeps the white icons at 3:1 over the
   /// lightest background, which icons need.
   static const darkCircle = Color(0x852E2C24);
