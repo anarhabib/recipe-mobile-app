@@ -1,6 +1,8 @@
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:mise/features/recipes/domain/services/goal_fit.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
@@ -15,13 +17,16 @@ abstract final class CategoryFilter {
   /// The recipes of [category], in the order of [recipes].
   ///
   /// For [MealCategory.pantry] they are the ones that fit [pantryIds], the
-  /// closest first. For [MealCategory.kitchens] they are the recipes of the
-  /// kitchen with [kitchenId], or none when no kitchen is picked.
+  /// closest first. For [MealCategory.goals] they fit [left], what is left
+  /// of today's goals, the best first. For [MealCategory.kitchens] they are
+  /// the recipes of the kitchen with [kitchenId], or none when no kitchen is
+  /// picked.
   static List<Recipe> recipesFor(
     List<Recipe> recipes,
     MealCategory category, {
     String? kitchenId,
     Set<String> pantryIds = const {},
+    Nutrition? left,
   }) {
     List<Recipe> tagged(RecipeCategory tag) {
       return recipes
@@ -31,6 +36,7 @@ abstract final class CategoryFilter {
 
     return switch (category) {
       .pantry => PantryMatch.closestFirst(recipes, pantryIds),
+      .goals => GoalFit.suggest(recipes, left),
       .bowl => tagged(.bowl),
       .fit => recipes.where(isFit).toList(),
       .breakfast => tagged(.breakfast),

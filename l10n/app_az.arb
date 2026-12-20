@@ -2079,5 +2079,37 @@
         "type": "String"
       }
     }
+  },
+  "categoryGoals": "Hədəfimə uyğun",
+  "@categoryGoals": {
+    "description": "Category chip: dishes that fit what is left of today's goals."
+  },
+  "goalsLeft": "Bu gün qalıb: {kcal} kkal · {protein} q protein",
+  "@goalsLeft": {
+    "description": "Above the For my goals deck: what is left of today's goals.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "protein": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "goalsDayDone": "Bugünkü kalori hədəfinə çatmısan. Sabah yeni təkliflər olacaq.",
+  "@goalsDayDone": {
+    "description": "For my goals when almost no calories are left today."
+  },
+  "goalsNoneFit": "Qalan {kcal} kkal-a sığan yemək yoxdur.",
+  "@goalsNoneFit": {
+    "description": "For my goals when every dish has more calories than are left.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

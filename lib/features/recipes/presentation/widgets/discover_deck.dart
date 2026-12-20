@@ -11,6 +11,7 @@ import 'package:mise/features/recipes/data/swipe_learned.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/goals_deck_empty.dart';
 import 'package:mise/features/recipes/presentation/widgets/pantry_deck_empty.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/swipe_deck.dart';
@@ -38,6 +39,9 @@ class DiscoverDeck extends ConsumerWidget {
         hasPantry: state.pantryIds.isNotEmpty,
         onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
       );
+    }
+    if (recipes.isEmpty && state.category == .goals) {
+      return GoalsDeckEmpty(left: state.left);
     }
     if (recipes.isEmpty) {
       return Text(

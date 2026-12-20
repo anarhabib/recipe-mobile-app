@@ -1,9 +1,11 @@
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/nutrition/data/today_left.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/recipes/data/healthy_only.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -17,8 +19,10 @@ class DiscoverController extends _$DiscoverController {
   Future<DiscoverState> build() async {
     // Listened to, not watched: watching would load everything again and
     // forget the picked category at every change.
-    ref.listen(pantryStoreProvider, (_, ids) => _usePantry(ids));
-    ref.listen(healthyOnlyProvider, (_, isOn) => _useHealthyOnly(isOn: isOn));
+    ref
+      ..listen(pantryStoreProvider, (_, ids) => _usePantry(ids))
+      ..listen(healthyOnlyProvider, (_, isOn) => _useHealthyOnly(isOn: isOn))
+      ..listen(todayLeftProvider, (_, left) => _useLeft(left.value));
 
     final repository = ref.watch(recipeRepositoryProvider);
     final kitchens = _valueOf(await repository.kitchens());
@@ -34,6 +38,7 @@ class DiscoverController extends _$DiscoverController {
       selectedKitchenId: kitchens.first.id,
       pantryIds: ref.read(pantryStoreProvider),
       healthyOnly: ref.read(healthyOnlyProvider),
+      left: ref.read(todayLeftProvider).value,
     );
   }
 
@@ -49,6 +54,13 @@ class DiscoverController extends _$DiscoverController {
     if (current == null) return;
 
     state = AsyncData(current.copyWith(healthyOnly: isOn));
+  }
+
+  void _useLeft(Nutrition? left) {
+    final current = state.value;
+    if (current == null || left == null) return;
+
+    state = AsyncData(current.copyWith(left: left));
   }
 
   /// Shows the recipes of [category].

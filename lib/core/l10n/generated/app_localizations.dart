@@ -2376,6 +2376,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{day}, {slot}'**
   String planAddedWhen(String day, String slot);
+
+  /// Category chip: dishes that fit what is left of today's goals.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfimə uyğun'**
+  String get categoryGoals;
+
+  /// Above the For my goals deck: what is left of today's goals.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün qalıb: {kcal} kkal · {protein} q protein'**
+  String goalsLeft(int kcal, int protein);
+
+  /// For my goals when almost no calories are left today.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugünkü kalori hədəfinə çatmısan. Sabah yeni təkliflər olacaq.'**
+  String get goalsDayDone;
+
+  /// For my goals when every dish has more calories than are left.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalan {kcal} kkal-a sığan yemək yoxdur.'**
+  String goalsNoneFit(int kcal);
 }
 
 class _AppLocalizationsDelegate

@@ -379,5 +379,9 @@
   "planToday": "Today",
   "recipePlan": "Add to plan",
   "planAdded": "Added to the plan",
-  "planAddedWhen": "{day}, {slot}"
+  "planAddedWhen": "{day}, {slot}",
+  "categoryGoals": "For my goals",
+  "goalsLeft": "Left today: {kcal} kcal · {protein} g protein",
+  "goalsDayDone": "You've reached today's calorie goal. New ideas tomorrow.",
+  "goalsNoneFit": "No dish fits the {kcal} kcal left."
 }

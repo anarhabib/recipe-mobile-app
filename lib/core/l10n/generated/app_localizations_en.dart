@@ -1680,4 +1680,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String planAddedWhen(String day, String slot) {
     return '$day, $slot';
   }
+
+  @override
+  String get categoryGoals => 'For my goals';
+
+  @override
+  String goalsLeft(int kcal, int protein) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+    final intl.NumberFormat proteinNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String proteinString = proteinNumberFormat.format(protein);
+
+    return 'Left today: $kcalString kcal · $proteinString g protein';
+  }
+
+  @override
+  String get goalsDayDone =>
+      'You\'ve reached today\'s calorie goal. New ideas tomorrow.';
+
+  @override
+  String goalsNoneFit(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'No dish fits the $kcalString kcal left.';
+  }
 }

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/core/utils/clock.dart';
+import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:mise/features/recipes/presentation/widgets/choice_pill.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
@@ -24,12 +26,14 @@ const menemenPantry = [
 ];
 
 /// Opens Discover on a phone-sized screen with animations off. [pantry] is
-/// the ids of the ingredients at home.
+/// the ids of the ingredients at home; [mealLogs] and [clock] give a diary.
 Future<void> openDiscover(
   WidgetTester tester, {
   String language = 'az',
   Size size = const Size(390, 844),
   List<String> pantry = const [],
+  MealLogRepository? mealLogs,
+  Clock? clock,
 }) async {
   tester.view
     ..physicalSize = size
@@ -43,6 +47,8 @@ Future<void> openDiscover(
     language: language,
     route: AppRoute.discover,
     store: phone,
+    mealLogs: mealLogs,
+    clock: clock,
   );
 }
 
