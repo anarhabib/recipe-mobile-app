@@ -20,8 +20,9 @@ const _testRecipeIds = [
   'menemen',
 ];
 
-/// [_testRecipeIds] from the real seed, read straight from disk instead of
-/// the server. The rest is left out, so a new recipe doesn't break the tests
+/// [_testRecipeIds] from the real seed, with every ingredient of both seed
+/// files, read straight from disk instead of the server. The other recipes
+/// are left out, so a new recipe doesn't break the tests
 /// of the screens. `test/assets/seed/` checks the whole file.
 RecipeRepository seededRecipeRepository() {
   return SupabaseRecipeRepository(
@@ -61,17 +62,21 @@ class _DiskSource implements RecipeRemoteSource {
       for (final id in _testRecipeIds)
         allRecipes.singleWhere((recipe) => recipe['id'] == id),
     ];
-    final usedIds = {
-      for (final recipe in recipes)
-        for (final line in _listOf(recipe, 'ingredients'))
-          line['ingredient_id'],
-    };
+    // Like the server: every ingredient, also the ones no recipe uses.
+    // `RecipeCatalog` leaves those out of `ingredients()`.
     final ingredients = [
-      for (final ingredient in _listOf(seed, 'ingredients'))
-        if (usedIds.contains(ingredient['id'])) ingredient,
+      ..._listOf(seed, 'ingredients'),
+      for (final ingredient in _listOf(_readMoreIngredients(), 'ingredients'))
+        {...ingredient, 'is_approximate': ingredient['approximate'] ?? false},
     ];
 
     return {...seed, 'recipes': recipes, 'ingredients': ingredients};
+  }
+
+  static _Json _readMoreIngredients() {
+    final text = File('assets/seed/ingredients.json').readAsStringSync();
+
+    return jsonDecode(text) as _Json;
   }
 
   static List<_Json> _listOf(_Json json, String key) {

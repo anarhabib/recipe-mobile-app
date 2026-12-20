@@ -1,0 +1,43 @@
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/widgets/dish_mesh.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
+
+/// What is in the place of an own meal's photo, which it never has: the
+/// olive glow in its ingredients' colors with its heaviest ingredient's
+/// icon (DESIGN.md §1d, `design/screens/OwnMeal.dc.html`).
+class OwnMealStandIn extends StatelessWidget {
+  const new({required this.summary, super.key});
+
+  final OwnMealSummary summary;
+
+  /// The icon's width as a share of the box.
+  static const _iconShare = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = summary.icon;
+    final white = Theme.of(context).colorScheme.onPrimary;
+
+    return DishMesh(
+      colors: [for (final color in summary.colors) Color(color)],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          if (icon == null) return const SizedBox.expand();
+
+          final size = box.biggest.shortestSide * _iconShare;
+
+          return Center(
+            child: SvgPicture.asset(
+              icon.asset,
+              width: size,
+              height: size,
+              excludeFromSemantics: true,
+              colorFilter: .mode(white, .srcIn),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

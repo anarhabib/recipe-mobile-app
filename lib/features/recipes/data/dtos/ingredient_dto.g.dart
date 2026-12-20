@@ -44,6 +44,10 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
             (v) =>
                 v == null ? null : SoldDto.fromJson(v as Map<String, dynamic>),
           ),
+          isApproximate: $checkedConvert(
+            'is_approximate',
+            (v) => v as bool? ?? false,
+          ),
         );
         return val;
       },
@@ -51,6 +55,7 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
         'gramsPerUnit': 'grams_per_unit',
         'caloriesPer100g': 'calories_per_100g',
         'foodGroup': 'food_group',
+        'isApproximate': 'is_approximate',
       },
     );
 
@@ -72,4 +77,5 @@ Map<String, dynamic> _$IngredientDtoToJson(_IngredientDto instance) =>
       'salt': instance.salt,
       'food_group': instance.foodGroup,
       'sold': instance.sold,
+      'is_approximate': instance.isApproximate,
     };

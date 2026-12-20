@@ -14,6 +14,10 @@ abstract interface class RecipeRepository {
   /// Every ingredient the recipes use, in the order of the data.
   Future<Result<List<Ingredient>>> ingredients();
 
+  /// Every ingredient the server has, also the ones no recipe uses, for the
+  /// users' own meals.
+  Future<Result<List<Ingredient>>> allIngredients();
+
   /// Every recipe without its steps, in the order of the data.
   Future<Result<List<Recipe>>> recipes();
 

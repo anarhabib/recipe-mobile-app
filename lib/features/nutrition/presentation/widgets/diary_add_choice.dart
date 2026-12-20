@@ -1,0 +1,23 @@
+// A sealed class and its kinds must be in one file, like `Failure`.
+
+/// What the user picked on the Add sheet.
+sealed class DiaryAddChoice {
+  const new();
+}
+
+/// Pick a dish on Discover.
+class AddFromRecipes extends DiaryAddChoice {
+  const new();
+}
+
+/// Put a new meal together.
+class AddNewOwnMeal extends DiaryAddChoice {
+  const new();
+}
+
+/// Open a saved own meal, to change it.
+class OpenOwnMeal extends DiaryAddChoice {
+  const new(this.id);
+
+  final String id;
+}

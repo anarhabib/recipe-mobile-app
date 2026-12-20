@@ -60,7 +60,7 @@ int _calories(WidgetTester tester) {
 List<String> _dishes(WidgetTester tester) {
   return [
     for (final row in tester.widgetList<MealRow>(find.byType(MealRow)))
-      row.meal.recipe.id,
+      ?row.meal.recipe?.id,
   ];
 }
 
@@ -123,9 +123,13 @@ void main() {
     expect(find.byType(MealRow), findsNWidgets(3));
   });
 
-  testWidgets('Add opens Discover', (tester) async {
+  testWidgets('Add offers recipes, which opens Discover', (tester) async {
     await _openDiary(tester);
     await tester.tap(find.text('Əlavə et'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nə əlavə edək?'), findsOneWidget);
+
+    await tester.tap(find.text('Reseptlərdən'));
     await tester.pumpAndSettle();
 
     expect(find.byType(DiscoverScreen), findsOneWidget);

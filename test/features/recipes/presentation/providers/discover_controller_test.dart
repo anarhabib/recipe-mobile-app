@@ -36,6 +36,9 @@ class _StubRepository implements RecipeRepository {
   Future<Result<List<Ingredient>>> ingredients() async => const Ok([]);
 
   @override
+  Future<Result<List<Ingredient>>> allIngredients() async => const Ok([]);
+
+  @override
   Future<Result<List<Recipe>>> recipes() async {
     return Ok([
       testRecipe(id: 'plov'),

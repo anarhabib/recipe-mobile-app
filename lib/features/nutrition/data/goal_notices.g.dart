@@ -51,7 +51,7 @@ final class GoalNoticesProvider
   GoalNotices create() => GoalNotices();
 }
 
-String _$goalNoticesHash() => r'ff45faa06ac87eb751801b910ef935893957b908';
+String _$goalNoticesHash() => r'3d99bcb8104aa7ff3a7078fd3e637ded2930a8e0';
 
 /// Keeps the notifications about the calorie goal right. It starts again
 /// with every meal, goal, language and day. `App` holds it.

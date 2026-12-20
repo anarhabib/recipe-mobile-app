@@ -56,7 +56,7 @@ void main() {
     expect(find.text('1 qeyd'), findsOneWidget);
     expect(find.text('Nahar'), findsOneWidget);
     final row = tester.widget<MealRow>(find.byType(MealRow));
-    expect(row.meal.recipe.id, 'shah-plov');
+    expect(row.meal.recipe?.id, 'shah-plov');
     expect(row.meal.log.servings, 1);
   });
 

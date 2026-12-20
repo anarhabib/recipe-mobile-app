@@ -10,6 +10,7 @@ import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
+import 'package:mise/features/nutrition/presentation/screens/own_meal_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
@@ -69,6 +70,15 @@ GoRouter appRouter(Ref ref) {
               AppRoute.firstStart,
             ),
           ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoute.ownMeal.path,
+        name: AppRoute.ownMeal.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          OwnMealScreen(mealId: state.uri.queryParameters[AppRoute.ownMealId]),
         ),
       ),
       _above(AppRoute.signIn, const SignInScreen()),

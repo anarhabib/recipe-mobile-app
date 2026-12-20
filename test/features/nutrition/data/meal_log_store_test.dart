@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 
@@ -26,7 +27,7 @@ void main() {
       MealLog(
         date: DateTime(2026, 12, 18),
         slot: MealSlot.lunch,
-        recipeId: 'menemen',
+        dish: const MealDish.recipe('menemen'),
       ),
     ]);
   });

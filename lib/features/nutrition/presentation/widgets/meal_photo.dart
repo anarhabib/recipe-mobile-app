@@ -1,13 +1,15 @@
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/nutrition/presentation/widgets/own_meal_stand_in.dart';
 
-/// A dish's photo as a small rounded square.
+/// A dish's photo as a small rounded square. An own meal has its colors
+/// instead.
 class MealPhoto extends StatelessWidget {
-  const new({required this.recipe, super.key});
+  const new({required this.dish, super.key});
 
-  final Recipe recipe;
+  final DiaryDish dish;
 
   // Most photos are wider than tall and the square is cut from the middle,
   // so more than the square's own width must be decoded to stay sharp.
@@ -22,7 +24,13 @@ class MealPhoto extends StatelessWidget {
       borderRadius: DiaryLayout.mealPhotoRadius,
       child: SizedBox.square(
         dimension: size,
-        child: DishPhoto(recipe: recipe, decodeWidth: pixels.round()),
+        child: switch (dish) {
+          RecipeDiaryDish(:final recipe) => DishPhoto(
+            recipe: recipe,
+            decodeWidth: pixels.round(),
+          ),
+          OwnDiaryDish(:final summary) => OwnMealStandIn(summary: summary),
+        },
       ),
     );
   }

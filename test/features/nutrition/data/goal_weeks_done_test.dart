@@ -9,6 +9,7 @@ import 'package:mise/features/nutrition/data/goal_days.dart';
 import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 
@@ -41,7 +42,7 @@ void main() {
         MealLog(
           date: DateTime(today.year, today.month, today.day - ago),
           slot: .lunch,
-          recipeId: 'shah-plov',
+          dish: const MealDish.recipe('shah-plov'),
         ),
     ]);
     await pumpEventQueue();

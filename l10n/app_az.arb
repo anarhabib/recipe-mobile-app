@@ -526,7 +526,7 @@
   },
   "diaryAdd": "Əlavə et",
   "@diaryAdd": {
-    "description": "Button at the top of the Diary. Opens Discover to pick a dish."
+    "description": "Button at the top of the Diary. Opens a sheet: from recipes or my own meal."
   },
   "diaryWeek": "Həftənin günləri",
   "@diaryWeek": {
@@ -1629,5 +1629,323 @@
     "placeholders": {
       "grams": { "type": "String" }
     }
+  },
+  "diaryAddTitle": "Nə əlavə edək?",
+  "@diaryAddTitle": {
+    "description": "Title of the sheet the Diary's Add button opens."
+  },
+  "diaryAddRecipes": "Reseptlərdən",
+  "@diaryAddRecipes": {
+    "description": "Choice on the Add sheet: pick a dish on Discover."
+  },
+  "diaryAddRecipesText": "Kəşf et bölməsindən yemək seç",
+  "@diaryAddRecipesText": {
+    "description": "Line under diaryAddRecipes."
+  },
+  "diaryAddOwn": "Öz yeməyim",
+  "@diaryAddOwn": {
+    "description": "Choice on the Add sheet: put a meal together from ingredients."
+  },
+  "diaryAddOwnText": "İnqrediyentlərdən özün qur",
+  "@diaryAddOwnText": {
+    "description": "Line under diaryAddOwn."
+  },
+  "ownMealsTitle": "Mənim yeməklərim",
+  "@ownMealsTitle": {
+    "description": "Heading of the saved own meals on the Add sheet."
+  },
+  "ownMealHide": "{meal}: siyahıdan götür",
+  "@ownMealHide": {
+    "description": "Screen reader text of the swipe that takes an own meal off the list. The diary keeps it.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealPerServing": "{kcal} kkal · 1 porsiya",
+  "@ownMealPerServing": {
+    "description": "Calories of one serving of an own meal on the Add sheet.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealPerServingApprox": "≈{kcal} kkal · 1 porsiya",
+  "@ownMealPerServingApprox": {
+    "description": "Like ownMealPerServing, for a meal with an approximate ingredient. Keep the sign ≈.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealLogOne": "{meal}: 1 porsiyanı gündəliyə yaz",
+  "@ownMealLogOne": {
+    "description": "Screen reader name of the + on a saved own meal.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryKcalApprox": "≈{kcal} kkal",
+  "@diaryKcalApprox": {
+    "description": "Calories of a meal in the Diary made with an approximate ingredient. Keep the sign ≈.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "diaryOwnSlot": "{slot} · Öz yeməyim",
+  "@diaryOwnSlot": {
+    "description": "Above an own meal's name in the Diary. slot is Breakfast, Lunch, Dinner or Snack.",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealTitleLight": "Öz",
+  "@ownMealTitleLight": {
+    "description": "First, light line of the own meal page's headline."
+  },
+  "ownMealTitleBold": "yeməyim",
+  "@ownMealTitleBold": {
+    "description": "Second, bold line of the own meal page's headline."
+  },
+  "ownMealName": "Yeməyin adı",
+  "@ownMealName": {
+    "description": "Label of the name field on the own meal page."
+  },
+  "ownMealNameHint": "Məsələn, səhər yulafı",
+  "@ownMealNameHint": {
+    "description": "Hint in the empty name field."
+  },
+  "approxSign": "≈",
+  "@approxSign": {
+    "description": "The sign before an approximate number. Keep it."
+  },
+  "approxBefore": "≈ {text}",
+  "@approxBefore": {
+    "description": "An approximate line of numbers. Keep the sign ≈.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealKcalServing": "kkal · 1 porsiyada",
+  "@ownMealKcalServing": {
+    "description": "Under the big calorie number on the own meal page."
+  },
+  "ownMealGrams": "{grams} q",
+  "@ownMealGrams": {
+    "description": "Grams of protein, carbs or fat on the own meal page.",
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealServings": "Neçə porsiya alınır",
+  "@ownMealServings": {
+    "description": "Label next to the servings stepper."
+  },
+  "ownMealTotal": "Hamısı {kcal} kkal",
+  "@ownMealTotal": {
+    "description": "Calories of all servings together, under ownMealServings.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealTotalApprox": "Hamısı ≈{kcal} kkal",
+  "@ownMealTotalApprox": {
+    "description": "Like ownMealTotal, with an approximate ingredient. Keep the sign ≈.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealServingsUnit": "{count, plural, other{porsiya}}",
+  "@ownMealServingsUnit": {
+    "description": "Small word under the number of servings.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealServingsLess": "Bir porsiya az",
+  "@ownMealServingsLess": {
+    "description": "Screen reader name of − on the servings stepper."
+  },
+  "ownMealServingsMore": "Bir porsiya çox",
+  "@ownMealServingsMore": {
+    "description": "Screen reader name of + on the servings stepper."
+  },
+  "ownMealIngredients": "İnqrediyentlər",
+  "@ownMealIngredients": {
+    "description": "Heading of the ingredient list on the own meal page."
+  },
+  "ownMealChangeAmount": "{ingredient}, {amount}. Miqdarı dəyiş",
+  "@ownMealChangeAmount": {
+    "description": "Screen reader text of an ingredient row on the own meal page.",
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealApproxName": "{ingredient} ≈",
+  "@ownMealApproxName": {
+    "description": "An approximate ingredient's name in the list. Keep the sign ≈.",
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealRemoveIngredient": "{ingredient}: yeməkdən çıxar",
+  "@ownMealRemoveIngredient": {
+    "description": "Screen reader text of the swipe that removes an ingredient.",
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealApproxNote": "≈ {ingredients}: USDA-da dəyər yoxdur, oxşar məhsulun dəyəri götürülüb.",
+  "@ownMealApproxNote": {
+    "description": "Note under the ingredient list. ingredients is a comma-separated list of names. Keep the sign ≈.",
+    "placeholders": {
+      "ingredients": {
+        "type": "String"
+      }
+    }
+  },
+  "ownMealAddIngredient": "İnqrediyent əlavə et",
+  "@ownMealAddIngredient": {
+    "description": "Button under the ingredient list. Opens the search."
+  },
+  "ownMealPer100g": "{kcal} kkal / 100 q",
+  "@ownMealPer100g": {
+    "description": "Calories in 100 g, under an ingredient in the search.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealPer100gApprox": "≈{kcal} kkal / 100 q",
+  "@ownMealPer100gApprox": {
+    "description": "Like ownMealPer100g, for an approximate ingredient. Keep the sign ≈.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ownMealSearch": "İnqrediyent axtar",
+  "@ownMealSearch": {
+    "description": "Hint in the search field of the ingredient sheet."
+  },
+  "ownMealNotFound": "Belə inqrediyent tapılmadı.",
+  "@ownMealNotFound": {
+    "description": "Shown when the ingredient search finds nothing."
+  },
+  "ownMealAmountLess": "Azalt",
+  "@ownMealAmountLess": {
+    "description": "Screen reader name of − on the amount sheet."
+  },
+  "ownMealAmountMore": "Artır",
+  "@ownMealAmountMore": {
+    "description": "Screen reader name of + on the amount sheet."
+  },
+  "ownMealAmountDone": "Hazırdır",
+  "@ownMealAmountDone": {
+    "description": "Button of the amount sheet."
+  },
+  "ownMealUnitWeighs": "1 {unit} ≈ {grams} q",
+  "@ownMealUnitWeighs": {
+    "description": "How much one piece, spoon or clove weighs, on the amount sheet. Keep the sign ≈.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealAmountNumbers": "{kcal} kkal · zülal {protein} q · karb. {carbs} q · yağ {fat} q",
+  "@ownMealAmountNumbers": {
+    "description": "What the chosen amount of an ingredient has, on the amount sheet.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "carbs": {
+        "type": "int"
+      },
+      "fat": {
+        "type": "int"
+      }
+    }
+  },
+  "unitShortGram": "q",
+  "@unitShortGram": {
+    "description": "Short unit word under a number: grams."
+  },
+  "unitShortPiece": "ədəd",
+  "@unitShortPiece": {
+    "description": "Short unit word under a number: pieces."
+  },
+  "unitShortSheet": "vərəq",
+  "@unitShortSheet": {
+    "description": "Short unit word under a number: sheets, such as lavash."
+  },
+  "unitShortTablespoon": "x.q.",
+  "@unitShortTablespoon": {
+    "description": "Short unit word under a number: tablespoons."
+  },
+  "unitShortClove": "diş",
+  "@unitShortClove": {
+    "description": "Short unit word under a number: garlic cloves."
+  },
+  "ownMealProblem": "Yeməyə ad ver və ən azı bir inqrediyent əlavə et.",
+  "@ownMealProblem": {
+    "description": "Shown when saving an own meal without a name or ingredients."
+  },
+  "ownMealLog": "Gündəliyə əlavə et",
+  "@ownMealLog": {
+    "description": "Main button on the page of a new own meal: saves it and logs one serving."
+  },
+  "ownMealSave": "Yadda saxla",
+  "@ownMealSave": {
+    "description": "Main button on the page of a saved own meal."
+  },
+  "ownMealLoadFailed": "İnqrediyentlər yüklənmədi. İnternetə qoşul və yenidən aç.",
+  "@ownMealLoadFailed": {
+    "description": "Shown on the own meal page when the ingredients can't be read."
   }
 }

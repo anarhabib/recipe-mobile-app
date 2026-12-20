@@ -4,14 +4,15 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/services/meal_slot_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'meal_log_store.g.dart';
 
-/// Every meal in the diary. Recipe detail and How to make add to it, and
-/// the Diary shows it.
+/// Every meal in the diary. Recipe detail, How to make and own meals add to
+/// it, and the Diary shows it.
 ///
 /// It is in `data/`, not `presentation/`, so other features may use it.
 /// Every change is saved on the phone.
@@ -29,7 +30,14 @@ class MealLogStore extends _$MealLogStore {
 
   /// Writes down one serving of a recipe as eaten now. The hour decides
   /// whether it is breakfast, lunch, dinner or a snack.
-  Future<void> logNow(String recipeId) async {
+  Future<void> logNow(String recipeId) => _logNow(MealDish.recipe(recipeId));
+
+  /// The same for one serving of the user's own meal with [ownMealId].
+  Future<void> logOwnNow(String ownMealId) {
+    return _logNow(MealDish.own(ownMealId));
+  }
+
+  Future<void> _logNow(MealDish dish) async {
     final now = ref.read(clockProvider)();
     // The app may have been open since yesterday.
     ref.invalidate(todayProvider);
@@ -37,7 +45,7 @@ class MealLogStore extends _$MealLogStore {
     final log = MealLog(
       date: DateTime(now.year, now.month, now.day),
       slot: MealSlotPicker.at(now),
-      recipeId: recipeId,
+      dish: dish,
     );
     _update([...await future, log]);
   }

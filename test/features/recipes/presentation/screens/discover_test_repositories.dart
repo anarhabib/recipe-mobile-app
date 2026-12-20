@@ -33,6 +33,9 @@ class FlakyRepository implements RecipeRepository {
   }
 
   @override
+  Future<Result<List<Ingredient>>> allIngredients() => _seed.allIngredients();
+
+  @override
   Future<Result<List<Recipe>>> recipes() => _seed.recipes();
 
   @override
@@ -52,6 +55,9 @@ class SlowRepository implements RecipeRepository {
 
   @override
   Future<Result<List<Ingredient>>> ingredients() => _never.future;
+
+  @override
+  Future<Result<List<Ingredient>>> allIngredients() => _never.future;
 
   @override
   Future<Result<List<Recipe>>> recipes() => _never.future;

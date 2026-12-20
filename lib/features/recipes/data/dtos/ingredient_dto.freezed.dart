@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$IngredientDto {
 
- String get id; LocalizedText get name; String get unit; double get gramsPerUnit;@JsonKey(name: 'calories_per_100g') double get caloriesPer100g; double get protein; double get carbs; double get fat; double get fiber; String get color; String get icon; double? get saturates; double? get sugars; double? get salt; String? get foodGroup; SoldDto? get sold;
+ String get id; LocalizedText get name; String get unit; double get gramsPerUnit;@JsonKey(name: 'calories_per_100g') double get caloriesPer100g; double get protein; double get carbs; double get fat; double get fiber; String get color; String get icon; double? get saturates; double? get sugars; double? get salt; String? get foodGroup; SoldDto? get sold; bool get isApproximate;
 /// Create a copy of IngredientDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $IngredientDtoCopyWith<IngredientDto> get copyWith => _$IngredientDtoCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as IngredientDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IngredientDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.caloriesPer100g, _this.caloriesPer100g) || other.caloriesPer100g == _this.caloriesPer100g)&&(identical(other.protein, _this.protein) || other.protein == _this.protein)&&(identical(other.carbs, _this.carbs) || other.carbs == _this.carbs)&&(identical(other.fat, _this.fat) || other.fat == _this.fat)&&(identical(other.fiber, _this.fiber) || other.fiber == _this.fiber)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.saturates, _this.saturates) || other.saturates == _this.saturates)&&(identical(other.sugars, _this.sugars) || other.sugars == _this.sugars)&&(identical(other.salt, _this.salt) || other.salt == _this.salt)&&(identical(other.foodGroup, _this.foodGroup) || other.foodGroup == _this.foodGroup)&&(identical(other.sold, _this.sold) || other.sold == _this.sold));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IngredientDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.caloriesPer100g, _this.caloriesPer100g) || other.caloriesPer100g == _this.caloriesPer100g)&&(identical(other.protein, _this.protein) || other.protein == _this.protein)&&(identical(other.carbs, _this.carbs) || other.carbs == _this.carbs)&&(identical(other.fat, _this.fat) || other.fat == _this.fat)&&(identical(other.fiber, _this.fiber) || other.fiber == _this.fiber)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.saturates, _this.saturates) || other.saturates == _this.saturates)&&(identical(other.sugars, _this.sugars) || other.sugars == _this.sugars)&&(identical(other.salt, _this.salt) || other.salt == _this.salt)&&(identical(other.foodGroup, _this.foodGroup) || other.foodGroup == _this.foodGroup)&&(identical(other.sold, _this.sold) || other.sold == _this.sold)&&(identical(other.isApproximate, _this.isApproximate) || other.isApproximate == _this.isApproximate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as IngredientDto;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.caloriesPer100g,_this.protein,_this.carbs,_this.fat,_this.fiber,_this.color,_this.icon,_this.saturates,_this.sugars,_this.salt,_this.foodGroup,_this.sold);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.caloriesPer100g,_this.protein,_this.carbs,_this.fat,_this.fiber,_this.color,_this.icon,_this.saturates,_this.sugars,_this.salt,_this.foodGroup,_this.sold,_this.isApproximate);
 }
 
 @override
 String toString() {
   final _this = this as IngredientDto;
-  return 'IngredientDto(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, caloriesPer100g: ${_this.caloriesPer100g}, protein: ${_this.protein}, carbs: ${_this.carbs}, fat: ${_this.fat}, fiber: ${_this.fiber}, color: ${_this.color}, icon: ${_this.icon}, saturates: ${_this.saturates}, sugars: ${_this.sugars}, salt: ${_this.salt}, foodGroup: ${_this.foodGroup}, sold: ${_this.sold})';
+  return 'IngredientDto(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, caloriesPer100g: ${_this.caloriesPer100g}, protein: ${_this.protein}, carbs: ${_this.carbs}, fat: ${_this.fat}, fiber: ${_this.fiber}, color: ${_this.color}, icon: ${_this.icon}, saturates: ${_this.saturates}, sugars: ${_this.sugars}, salt: ${_this.salt}, foodGroup: ${_this.foodGroup}, sold: ${_this.sold}, isApproximate: ${_this.isApproximate})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $IngredientDtoCopyWith<$Res>  {
   factory $IngredientDtoCopyWith(IngredientDto value, $Res Function(IngredientDto) _then) = _$IngredientDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, LocalizedText name, String unit, double gramsPerUnit,@JsonKey(name: 'calories_per_100g') double caloriesPer100g, double protein, double carbs, double fat, double fiber, String color, String icon, double? saturates, double? sugars, double? salt, String? foodGroup, SoldDto? sold
+ String id, LocalizedText name, String unit, double gramsPerUnit,@JsonKey(name: 'calories_per_100g') double caloriesPer100g, double protein, double carbs, double fat, double fiber, String color, String icon, double? saturates, double? sugars, double? salt, String? foodGroup, SoldDto? sold, bool isApproximate
 });
 
 
@@ -71,7 +71,7 @@ class _$IngredientDtoCopyWithImpl<$Res>
 
 /// Create a copy of IngredientDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? caloriesPer100g = null,Object? protein = null,Object? carbs = null,Object? fat = null,Object? fiber = null,Object? color = null,Object? icon = null,Object? saturates = freezed,Object? sugars = freezed,Object? salt = freezed,Object? foodGroup = freezed,Object? sold = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? caloriesPer100g = null,Object? protein = null,Object? carbs = null,Object? fat = null,Object? fiber = null,Object? color = null,Object? icon = null,Object? saturates = freezed,Object? sugars = freezed,Object? salt = freezed,Object? foodGroup = freezed,Object? sold = freezed,Object? isApproximate = null,}) {
   return _then(IngredientDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -89,7 +89,8 @@ as double?,sugars: freezed == sugars ? _self.sugars : sugars // ignore: cast_nul
 as double?,salt: freezed == salt ? _self.salt : salt // ignore: cast_nullable_to_non_nullable
 as double?,foodGroup: freezed == foodGroup ? _self.foodGroup : foodGroup // ignore: cast_nullable_to_non_nullable
 as String?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
-as SoldDto?,
+as SoldDto?,isApproximate: null == isApproximate ? _self.isApproximate : isApproximate // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of IngredientDto
@@ -195,10 +196,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold,  bool isApproximate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _IngredientDto() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold,_that.isApproximate);case _:
   return orElse();
 
 }
@@ -216,10 +217,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.calories
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold,  bool isApproximate)  $default,) {final _that = this;
 switch (_that) {
 case _IngredientDto():
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold,_that.isApproximate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -236,10 +237,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.calories
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  String unit,  double gramsPerUnit, @JsonKey(name: 'calories_per_100g')  double caloriesPer100g,  double protein,  double carbs,  double fat,  double fiber,  String color,  String icon,  double? saturates,  double? sugars,  double? salt,  String? foodGroup,  SoldDto? sold,  bool isApproximate)?  $default,) {final _that = this;
 switch (_that) {
 case _IngredientDto() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.caloriesPer100g,_that.protein,_that.carbs,_that.fat,_that.fiber,_that.color,_that.icon,_that.saturates,_that.sugars,_that.salt,_that.foodGroup,_that.sold,_that.isApproximate);case _:
   return null;
 
 }
@@ -251,7 +252,7 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.calories
 @JsonSerializable()
 
 class _IngredientDto extends IngredientDto {
-  const _IngredientDto({required this.id, required this.name, required this.unit, required this.gramsPerUnit, @JsonKey(name: 'calories_per_100g') required this.caloriesPer100g, required this.protein, required this.carbs, required this.fat, required this.fiber, required this.color, required this.icon, this.saturates, this.sugars, this.salt, this.foodGroup, this.sold}): super._();
+  const _IngredientDto({required this.id, required this.name, required this.unit, required this.gramsPerUnit, @JsonKey(name: 'calories_per_100g') required this.caloriesPer100g, required this.protein, required this.carbs, required this.fat, required this.fiber, required this.color, required this.icon, this.saturates, this.sugars, this.salt, this.foodGroup, this.sold, this.isApproximate = false}): super._();
   factory _IngredientDto.fromJson(Map<String, dynamic> json) => _$IngredientDtoFromJson(json);
 
 @override final  String id;
@@ -270,6 +271,7 @@ class _IngredientDto extends IngredientDto {
 @override final  double? salt;
 @override final  String? foodGroup;
 @override final  SoldDto? sold;
+@override@JsonKey() final  bool isApproximate;
 
 /// Create a copy of IngredientDto
 /// with the given fields replaced by the non-null parameter values.
@@ -284,18 +286,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IngredientDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.caloriesPer100g, caloriesPer100g) || other.caloriesPer100g == caloriesPer100g)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.carbs, carbs) || other.carbs == carbs)&&(identical(other.fat, fat) || other.fat == fat)&&(identical(other.fiber, fiber) || other.fiber == fiber)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.saturates, saturates) || other.saturates == saturates)&&(identical(other.sugars, sugars) || other.sugars == sugars)&&(identical(other.salt, salt) || other.salt == salt)&&(identical(other.foodGroup, foodGroup) || other.foodGroup == foodGroup)&&(identical(other.sold, sold) || other.sold == sold));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IngredientDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.caloriesPer100g, caloriesPer100g) || other.caloriesPer100g == caloriesPer100g)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.carbs, carbs) || other.carbs == carbs)&&(identical(other.fat, fat) || other.fat == fat)&&(identical(other.fiber, fiber) || other.fiber == fiber)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.saturates, saturates) || other.saturates == saturates)&&(identical(other.sugars, sugars) || other.sugars == sugars)&&(identical(other.salt, salt) || other.salt == salt)&&(identical(other.foodGroup, foodGroup) || other.foodGroup == foodGroup)&&(identical(other.sold, sold) || other.sold == sold)&&(identical(other.isApproximate, isApproximate) || other.isApproximate == isApproximate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,caloriesPer100g,protein,carbs,fat,fiber,color,icon,saturates,sugars,salt,foodGroup,sold);
+    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,caloriesPer100g,protein,carbs,fat,fiber,color,icon,saturates,sugars,salt,foodGroup,sold,isApproximate);
 }
 
 @override
 String toString() {
-    return 'IngredientDto(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, caloriesPer100g: $caloriesPer100g, protein: $protein, carbs: $carbs, fat: $fat, fiber: $fiber, color: $color, icon: $icon, saturates: $saturates, sugars: $sugars, salt: $salt, foodGroup: $foodGroup, sold: $sold)';
+    return 'IngredientDto(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, caloriesPer100g: $caloriesPer100g, protein: $protein, carbs: $carbs, fat: $fat, fiber: $fiber, color: $color, icon: $icon, saturates: $saturates, sugars: $sugars, salt: $salt, foodGroup: $foodGroup, sold: $sold, isApproximate: $isApproximate)';
 }
 
 
@@ -306,7 +308,7 @@ abstract mixin class _$IngredientDtoCopyWith<$Res> implements $IngredientDtoCopy
   factory _$IngredientDtoCopyWith(_IngredientDto value, $Res Function(_IngredientDto) _then) = __$IngredientDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, LocalizedText name, String unit, double gramsPerUnit,@JsonKey(name: 'calories_per_100g') double caloriesPer100g, double protein, double carbs, double fat, double fiber, String color, String icon, double? saturates, double? sugars, double? salt, String? foodGroup, SoldDto? sold
+ String id, LocalizedText name, String unit, double gramsPerUnit,@JsonKey(name: 'calories_per_100g') double caloriesPer100g, double protein, double carbs, double fat, double fiber, String color, String icon, double? saturates, double? sugars, double? salt, String? foodGroup, SoldDto? sold, bool isApproximate
 });
 
 
@@ -323,7 +325,7 @@ class __$IngredientDtoCopyWithImpl<$Res>
 
 /// Create a copy of IngredientDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? caloriesPer100g = null,Object? protein = null,Object? carbs = null,Object? fat = null,Object? fiber = null,Object? color = null,Object? icon = null,Object? saturates = freezed,Object? sugars = freezed,Object? salt = freezed,Object? foodGroup = freezed,Object? sold = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? caloriesPer100g = null,Object? protein = null,Object? carbs = null,Object? fat = null,Object? fiber = null,Object? color = null,Object? icon = null,Object? saturates = freezed,Object? sugars = freezed,Object? salt = freezed,Object? foodGroup = freezed,Object? sold = freezed,Object? isApproximate = null,}) {
   return _then(_IngredientDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -341,7 +343,8 @@ as double?,sugars: freezed == sugars ? _self.sugars : sugars // ignore: cast_nul
 as double?,salt: freezed == salt ? _self.salt : salt // ignore: cast_nullable_to_non_nullable
 as double?,foodGroup: freezed == foodGroup ? _self.foodGroup : foodGroup // ignore: cast_nullable_to_non_nullable
 as String?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
-as SoldDto?,
+as SoldDto?,isApproximate: null == isApproximate ? _self.isApproximate : isApproximate // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

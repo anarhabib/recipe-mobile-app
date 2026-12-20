@@ -49,7 +49,7 @@ void main() {
 
     final state = container.read(diaryControllerProvider).requireValue;
     expect(state.selectedDay, DateTime(2026, 12, 17));
-    expect(state.meals[1].recipe.id, 'shah-plov');
+    expect(state.meals[1].recipe?.id, 'shah-plov');
   });
 
   test('picking a day does nothing while the diary loads', () {

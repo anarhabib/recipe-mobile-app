@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 
@@ -13,6 +14,10 @@ abstract class MealLogDto with _$MealLogDto {
     /// a meal stays on its day when the user travels.
     required String date,
     required MealSlot slot,
+
+    /// A recipe's id, or `own:` and an own meal's id. Diaries saved before
+    /// own meals, and older app versions, keep working with only recipes:
+    /// they find no recipe with such an id and leave the meal out.
     required String recipeId,
     required double servings,
   }) = _MealLogDto;
@@ -25,10 +30,16 @@ abstract class MealLogDto with _$MealLogDto {
     return MealLogDto(
       date: log.date.toIso8601String().substring(0, _dateLength),
       slot: log.slot,
-      recipeId: log.recipeId,
+      recipeId: switch (log.dish) {
+        RecipeDish(:final id) => id,
+        OwnDish(:final id) => '$ownPrefix$id',
+      },
       servings: log.servings,
     );
   }
+
+  /// Marks an own meal in [recipeId].
+  static const ownPrefix = 'own:';
 
   /// The length of `2026-12-18`.
   static const _dateLength = 10;
@@ -40,7 +51,9 @@ abstract class MealLogDto with _$MealLogDto {
     return MealLog(
       date: DateTime(day.year, day.month, day.day),
       slot: slot,
-      recipeId: recipeId,
+      dish: recipeId.startsWith(ownPrefix)
+          ? MealDish.own(recipeId.substring(ownPrefix.length))
+          : MealDish.recipe(recipeId),
       servings: servings,
     );
   }

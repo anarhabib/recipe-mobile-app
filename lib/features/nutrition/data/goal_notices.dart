@@ -1,3 +1,4 @@
+import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -7,7 +8,9 @@ import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/goal_notices_on.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
 import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/goal_day.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
@@ -55,16 +58,24 @@ class GoalNotices extends _$GoalNotices {
     await notifier.plan(evenings);
   }
 
-  /// Null when the recipes can't be read.
+  /// Null when the recipes or the ingredients can't be read.
   Future<double?> _eatenOn(DateTime date) async {
     final repository = ref.watch(recipeRepositoryProvider);
     final logs = await ref.watch(mealLogStoreProvider.future);
+    final recipes = await repository.recipes();
+    final List<OwnMealSummary> ownMeals;
+    try {
+      ownMeals = await ref.watch(ownMealSummariesProvider.future);
+    } on Failure {
+      return null;
+    }
 
-    return switch (await repository.recipes()) {
+    return switch (recipes) {
       Ok(:final value) => DiaryCalculator.total(
         DiaryCalculator.meals(
           logs.where((log) => log.date == date).toList(),
           value,
+          ownMeals: ownMeals,
         ),
       ).calories,
       Err() => null,
