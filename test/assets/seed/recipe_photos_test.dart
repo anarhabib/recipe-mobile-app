@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'seed_json.dart';
@@ -18,14 +17,12 @@ void main() {
     credits = File('$_photoFolder/CREDITS.md').readAsStringSync();
   });
 
-  test('every recipe has its own photo in the asset bundle', () async {
+  test('every recipe has its own photo next to the credits', () {
     for (final recipe in recipes) {
       final image = recipe['image'];
 
-      expect(image, '$_photoFolder/${recipe['id']}.jpg');
-      // Loading from the bundle also proves pubspec.yaml lists the folder.
-      final bytes = await rootBundle.load(image! as String);
-      expect(bytes.lengthInBytes, greaterThan(0), reason: '$image');
+      expect(image, '${recipe['id']}.jpg');
+      expect(File('$_photoFolder/$image').existsSync(), isTrue);
     }
   });
 

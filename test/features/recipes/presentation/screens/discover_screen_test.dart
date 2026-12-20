@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/errors/failure.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
@@ -98,6 +99,16 @@ void main() {
 
       expect(find.byType(DiscoverError), findsNothing);
       expect(find.byType(RecipePhotoCard), findsWidgets);
+    });
+
+    testWidgets('without internet, the error says so', (tester) async {
+      await openApp(
+        tester,
+        route: AppRoute.discover,
+        recipes: FlakyRepository(failure: const NetworkFailure()),
+      );
+
+      expect(find.textContaining('internet lazımdır'), findsOneWidget);
     });
 
     testWidgets('the cards come in with animations on', (tester) async {

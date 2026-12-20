@@ -177,6 +177,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get discoverLoadError => 'Reseptləri yükləmək alınmadı.';
 
   @override
+  String get openingOffline => 'İnternet yoxdur və ya çox zəifdir.';
+
+  @override
+  String get discoverOffline => 'Reseptləri yükləmək üçün internet lazımdır.';
+
+  @override
   String get retry => 'Yenidən cəhd et';
 
   @override
@@ -305,6 +311,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get recipeNotFound => 'Bu resept tapılmadı.';
+
+  @override
+  String get cookOffline =>
+      'Bu reseptin addımlarını yükləmək üçün internet lazımdır.';
 
   @override
   String get cookClose => 'Bişirməni bağla';

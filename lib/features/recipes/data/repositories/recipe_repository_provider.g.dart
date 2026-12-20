@@ -8,14 +8,12 @@ part of 'recipe_repository_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where the app gets recipes. Phase 4 swaps this one line for the
-/// Supabase repository. Kept alive, so the seed file is read only once.
+/// Where the app gets recipes. Kept alive, so they are loaded only once.
 
 @ProviderFor(recipeRepository)
 final recipeRepositoryProvider = RecipeRepositoryProvider._();
 
-/// Where the app gets recipes. Phase 4 swaps this one line for the
-/// Supabase repository. Kept alive, so the seed file is read only once.
+/// Where the app gets recipes. Kept alive, so they are loaded only once.
 
 final class RecipeRepositoryProvider
     extends
@@ -25,8 +23,7 @@ final class RecipeRepositoryProvider
           RecipeRepository
         >
     with $Provider<RecipeRepository> {
-  /// Where the app gets recipes. Phase 4 swaps this one line for the
-  /// Supabase repository. Kept alive, so the seed file is read only once.
+  /// Where the app gets recipes. Kept alive, so they are loaded only once.
   RecipeRepositoryProvider._()
     : super(
         from: null,
@@ -60,4 +57,4 @@ final class RecipeRepositoryProvider
   }
 }
 
-String _$recipeRepositoryHash() => r'296435c54069d0313c1114dd86c975ee5c23f729';
+String _$recipeRepositoryHash() => r'253b85044f05fb50a2a06b16069c5a32e6f7a90e';

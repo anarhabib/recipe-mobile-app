@@ -11,6 +11,9 @@ abstract final class AppMesh {
   static const sage = Color(0xFFBFD06A);
   static const peach = Color(0xFFF09A7C);
 
+  /// From the top right, over the middle left, to the bottom right.
+  static const List<Color> glows = [saffron, sage, peach];
+
   /// Where each glow is fully transparent, as a share of its radius.
   static const double fade = 0.72;
   static const double sageFade = 0.74;

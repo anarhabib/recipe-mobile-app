@@ -1,7 +1,18 @@
 # env
 
 Reads the settings passed in when the app starts, with
-`--dart-define-from-file=env/dev.json`. The Supabase keys arrive this way in
-Phase 4.
+`flutter run --dart-define-from-file=env/dev.json`. F5 in VS Code does it by
+itself (`.vscode/launch.json`).
 
-Never write a key or password in the code.
+`env/dev.json` is ignored by git. It looks like this, with the values from the
+Supabase project's API settings:
+
+```json
+{
+  "SUPABASE_URL": "https://<project>.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_…"
+}
+```
+
+Only the *publishable* key goes there. A secret key or password never goes into
+the app.

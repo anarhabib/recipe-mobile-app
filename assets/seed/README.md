@@ -1,8 +1,8 @@
 # seed
 
 `recipes.json`: 5 kitchens, 50 recipes and 96 ingredients in three languages.
-`FakeRecipeRepository` (task 2.8) reads it, and the app uses it until Supabase
-replaces it in Phase 4. `test/assets/seed/` checks it.
+It is the source of `supabase/seed.sql` and isn't in the app.
+`test/assets/seed/` checks it.
 
 ## Shape
 
@@ -47,8 +47,8 @@ the same snake_case names, so one set of DTOs can read both.
   `assets/icons/ingredients/`.
 - Colors are `#RRGGBB` strings. They are data for the ingredient dots, and
   for the colored circle shown while a photo loads or when a recipe has none.
-- `image` is the asset path of the recipe's real photo,
-  `assets/images/recipes/<id>.jpg`. Every photo needs a row in
+- `image` is the file name of the recipe's real photo, `<id>.jpg`. The
+  original is in `assets/images/recipes/`. Every photo needs a row in
   `assets/images/recipes/CREDITS.md`, and a test checks both. The DTOs treat
   a missing `image` as `null`.
 - Every recipe follows a source listed in `SOURCES.md`, with what we changed.

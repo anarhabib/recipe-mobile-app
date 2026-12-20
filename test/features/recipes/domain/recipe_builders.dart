@@ -61,7 +61,6 @@ Recipe testRecipe({
     diets: diets,
     plateColors: const [0xFFF4EBD3, 0xFFF0A830, 0xFF8A4B2A],
     ingredients: ingredients,
-    steps: const [],
   );
 }
 

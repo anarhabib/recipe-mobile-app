@@ -16,6 +16,7 @@ import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
+import '../../../../app/fake_photo.dart';
 import '../../../../app/open_app.dart';
 import 'recipe_detail_test_helpers.dart';
 
@@ -254,8 +255,8 @@ void main() {
       final flying = find.byWidgetPredicate(
         (widget) =>
             widget is Image &&
-            widget.image is AssetImage &&
-            (widget.image as AssetImage).assetName.contains('salmon-poke-bowl'),
+            widget.image is FakePhoto &&
+            (widget.image as FakePhoto).file == 'salmon-poke-bowl.jpg',
       );
       final clip = tester.widget<ClipRRect>(
         find.ancestor(of: flying, matching: find.byType(ClipRRect)).first,

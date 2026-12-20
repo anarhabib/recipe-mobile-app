@@ -75,7 +75,8 @@ class RecipeListPage extends ConsumerWidget {
             );
           },
           loading: () => const DiscoverLoading(),
-          error: (_, _) => DiscoverError(
+          error: (error, _) => DiscoverError(
+            error: error,
             onRetry: () => ref.invalidate(discoverControllerProvider),
           ),
         ),

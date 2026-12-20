@@ -40,11 +40,17 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       steps: $checkedConvert(
         'steps',
-        (v) => (v as List<dynamic>)
-            .map((e) => RecipeStepDto.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => RecipeStepDto.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <RecipeStepDto>[],
       ),
       image: $checkedConvert('image', (v) => v as String?),
+      photoVersion: $checkedConvert(
+        'photo_version',
+        (v) => (v as num?)?.toInt(),
+      ),
     );
     return val;
   },
@@ -52,6 +58,7 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
     'kitchenId': 'kitchen_id',
     'timeMinutes': 'time_minutes',
     'plateColors': 'plate_colors',
+    'photoVersion': 'photo_version',
   },
 );
 
@@ -69,4 +76,5 @@ Map<String, dynamic> _$RecipeDtoToJson(_RecipeDto instance) =>
       'ingredients': instance.ingredients,
       'steps': instance.steps,
       'image': instance.image,
+      'photo_version': instance.photoVersion,
     };

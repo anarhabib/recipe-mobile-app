@@ -1,14 +1,12 @@
 import 'dart:convert';
-
-import 'package:flutter/services.dart';
+import 'dart:io';
 
 /// One JSON object, as `jsonDecode` returns it.
 typedef Json = Map<String, Object?>;
 
-/// Reads `assets/seed/recipes.json` the way the app will: from the asset
-/// bundle. This also proves the file is listed in `pubspec.yaml`.
+/// Reads `assets/seed/recipes.json`, the source of `supabase/seed.sql`.
 Future<Json> loadSeed() async {
-  final text = await rootBundle.loadString('assets/seed/recipes.json');
+  final text = await File('assets/seed/recipes.json').readAsString();
 
   return jsonDecode(text) as Json;
 }

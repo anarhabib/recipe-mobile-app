@@ -373,6 +373,18 @@ abstract class AppLocalizations {
   /// **'Reseptləri yükləmək alınmadı.'**
   String get discoverLoadError;
 
+  /// Under the logo at app start, while the first photos can't be loaded
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet yoxdur və ya çox zəifdir.'**
+  String get openingOffline;
+
+  /// Shown instead of the recipes when the server can't be reached
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptləri yükləmək üçün internet lazımdır.'**
+  String get discoverOffline;
+
   /// Button that tries a failed action again.
   ///
   /// In az, this message translates to:
@@ -534,6 +546,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu resept tapılmadı.'**
   String get recipeNotFound;
+
+  /// No description provided for @cookOffline.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu reseptin addımlarını yükləmək üçün internet lazımdır.'**
+  String get cookOffline;
 
   /// Screen reader name of the X button on How to make.
   ///

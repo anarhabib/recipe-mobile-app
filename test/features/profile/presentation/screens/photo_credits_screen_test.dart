@@ -20,7 +20,7 @@ class _SlowCredits implements PhotoCreditRepository {
   Future<Result<List<PhotoCredit>>> credits() => Completer<Never>().future;
 }
 
-const _plov = 'assets/images/recipes/shah-plov.jpg';
+const _plov = 'shah-plov.jpg';
 
 void main() {
   const route = AppRoute.photoCredits;

@@ -33,8 +33,9 @@ class SearchScreen extends ConsumerWidget {
             ),
           ],
           loading: () => const [DiscoverLoading()],
-          error: (_, _) => [
+          error: (error, _) => [
             DiscoverError(
+              error: error,
               onRetry: () => ref.invalidate(discoverControllerProvider),
             ),
           ],

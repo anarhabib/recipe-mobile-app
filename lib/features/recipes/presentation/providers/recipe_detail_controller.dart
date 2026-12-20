@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
@@ -23,6 +25,8 @@ class RecipeDetailController extends _$RecipeDetailController {
   Future<RecipeDetailState> build(String recipeId) async {
     final repository = ref.watch(recipeRepositoryProvider);
     final recipe = _valueOf(await repository.recipeById(recipeId));
+    // Not waited for: How to make then opens at once, also without internet.
+    unawaited(repository.recipeSteps(recipeId));
     final kitchens = _valueOf(await repository.kitchens());
 
     final kitchen = kitchens

@@ -12,12 +12,16 @@ import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
 class CreditCard extends StatelessWidget {
   const new({
     required this.credit,
+    required this.image,
     required this.name,
     required this.onLinkTap,
     super.key,
   });
 
   final PhotoCredit credit;
+
+  /// The photo's file name on the server.
+  final String image;
 
   /// The dish on the photo, in the app's language.
   final String name;
@@ -32,7 +36,7 @@ class CreditCard extends StatelessWidget {
         crossAxisAlignment: .start,
         spacing: AppSpacing.gap12,
         children: [
-          CreditPhoto(image: credit.image),
+          CreditPhoto(image: image),
           Expanded(
             child: Column(
               crossAxisAlignment: .start,

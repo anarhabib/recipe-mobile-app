@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/data/repositories/fake_recipe_repository.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 
+import '../../../../app/seeded_recipe_repository.dart';
 import '../recipe_builders.dart';
 
 void main() {
@@ -59,8 +59,6 @@ void main() {
   });
 
   group('with the real seed file', () {
-    TestWidgetsFlutterBinding.ensureInitialized();
-
     // Per-serving estimates worked out outside the app: the recipe research
     // in docs/SEED_FIXES.md for plov, gnocchi and soup, and the hand sums of
     // task 2.7 for the bowls. They are rounded, so 12% is allowed.
@@ -74,7 +72,7 @@ void main() {
 
     for (final MapEntry(key: id, value: calories) in expectedCalories.entries) {
       test('$id has about $calories kcal per serving', () async {
-        final result = await FakeRecipeRepository().recipeById(id);
+        final result = await seededRecipeRepository().recipeById(id);
         final recipe = switch (result) {
           Ok(:final value) => value,
           Err(:final failure) => fail('$failure'),

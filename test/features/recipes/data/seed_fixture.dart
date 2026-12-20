@@ -1,11 +1,7 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
-
 /// One JSON object, as `jsonDecode` returns it.
 typedef Json = Map<String, Object?>;
 
-/// A three-language text, as the seed stores it.
+/// A three-language text, as the server stores it.
 Json textJson(String english) {
   return {'az': 'az $english', 'ru': 'ru $english', 'en': english};
 }
@@ -62,10 +58,9 @@ Json stepJson() {
   };
 }
 
-/// A valid seed file with one kitchen, one ingredient and one recipe.
+/// A valid answer of the server: one kitchen, one ingredient, one recipe.
 Json seedJson({Json? ingredient}) {
   return {
-    'version': 1,
     'kitchens': [
       {
         'id': 'az',
@@ -76,30 +71,4 @@ Json seedJson({Json? ingredient}) {
     'ingredients': [ingredient ?? ingredientJson()],
     'recipes': [recipeJson()],
   };
-}
-
-/// An asset bundle that returns [text] for every file, so a test can feed
-/// the app any seed file, broken or not.
-class FakeSeedBundle extends CachingAssetBundle {
-  new(this.text);
-
-  /// Makes a bundle from a JSON value.
-  factory json(Object? json) => FakeSeedBundle(jsonEncode(json));
-
-  final String text;
-
-  /// How many times the file was read.
-  int loads = 0;
-
-  @override
-  Future<ByteData> load(String key) async {
-    loads++;
-
-    return ByteData.sublistView(Uint8List.fromList(utf8.encode(text)));
-  }
-
-  @override
-  Future<String> loadString(String key, {bool cache = true}) {
-    return super.loadString(key, cache: false);
-  }
 }

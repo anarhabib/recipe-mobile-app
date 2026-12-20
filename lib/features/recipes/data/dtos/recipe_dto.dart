@@ -12,8 +12,8 @@ import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 part 'recipe_dto.freezed.dart';
 part 'recipe_dto.g.dart';
 
-/// A recipe exactly as the JSON stores it, with its ingredient lines and
-/// steps nested inside.
+/// A recipe exactly as the JSON stores it, with its ingredient lines
+/// nested inside. The server sends the steps separately.
 @freezed
 abstract class RecipeDto with _$RecipeDto {
   const factory({
@@ -27,8 +27,9 @@ abstract class RecipeDto with _$RecipeDto {
     required List<String> diets,
     required List<String> plateColors,
     required List<RecipeIngredientDto> ingredients,
-    required List<RecipeStepDto> steps,
+    @Default(<RecipeStepDto>[]) List<RecipeStepDto> steps,
     String? image,
+    int? photoVersion,
   }) = _RecipeDto;
 
   const new _();
@@ -51,8 +52,14 @@ abstract class RecipeDto with _$RecipeDto {
         for (final line in ingredients) line.toEntity(ingredientsById),
       ],
       steps: [for (final step in steps) step.toEntity()],
-      image: image,
+      image: _image(),
     );
+  }
+
+  String? _image() {
+    final version = photoVersion;
+
+    return image == null || version == null ? image : '$image?v=$version';
   }
 
   Difficulty _difficulty() {

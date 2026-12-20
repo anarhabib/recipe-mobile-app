@@ -15,6 +15,7 @@ import 'package:mise/features/cooking/domain/step_alarm.dart';
 import 'package:mise/features/cooking/domain/step_timer.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'cook_mode_controller.g.dart';
@@ -40,19 +41,27 @@ class CookModeController extends _$CookModeController {
     );
     ref.onDispose(_alarm.stop);
 
-    final result = await ref
-        .watch(recipeRepositoryProvider)
-        .recipeById(recipeId);
+    return CookingSession.start(await _loadRecipe());
+  }
 
-    final recipe = switch (result) {
-      Ok(:final value) => value,
-      Err(:final failure) => throw failure,
-    };
-    if (recipe.steps.isEmpty) {
+  /// The recipe together with its steps.
+  Future<Recipe> _loadRecipe() async {
+    final repository = ref.watch(recipeRepositoryProvider);
+    final recipe = _valueOf(await repository.recipeById(recipeId));
+    final steps = _valueOf(await repository.recipeSteps(recipeId));
+    if (steps.isEmpty) {
       throw DataFailure(StateError('No steps in $recipeId'));
     }
 
-    return CookingSession.start(recipe);
+    return recipe.copyWith(steps: steps);
+  }
+
+  // A failure becomes Riverpod's error state, which the screen shows.
+  static T _valueOf<T>(Result<T> result) {
+    return switch (result) {
+      Ok(:final value) => value,
+      Err(:final failure) => throw failure,
+    };
   }
 
   void nextStep() => _move((session) => session.next());

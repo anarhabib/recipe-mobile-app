@@ -23,7 +23,7 @@ class RecipeHeaderPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final photo = DishPhoto(recipe: recipe);
+    final photo = DishPhoto(recipe: recipe, size: .full);
 
     return Semantics(
       image: true,

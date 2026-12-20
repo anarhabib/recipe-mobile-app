@@ -44,7 +44,7 @@ abstract final class PhotoCreditsParser {
     final (licenseName, licenseLink) = _parseLink(license);
 
     return PhotoCredit(
-      image: '$photoFolder/$file',
+      image: file,
       originalTitle: originalTitle,
       originalLink: originalLink,
       author: author,

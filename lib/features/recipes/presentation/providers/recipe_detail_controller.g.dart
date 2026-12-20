@@ -70,7 +70,7 @@ final class RecipeDetailControllerProvider
 }
 
 String _$recipeDetailControllerHash() =>
-    r'4d134c055bdaba501e5bc1c9f22e6d097c6bbdc0';
+    r'aefda8bcc86ccbc69f48d4ccb8bf01689d5a03f3';
 
 /// Loads one recipe for Recipe detail and keeps what the user changes on
 /// it: servings, ingredients at home, and the basket button.

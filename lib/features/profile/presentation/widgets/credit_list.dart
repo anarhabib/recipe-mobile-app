@@ -28,6 +28,7 @@ class CreditList extends StatelessWidget {
             order: index + 1,
             child: CreditCard(
               credit: dish.credit,
+              image: dish.image,
               name: dish.nameIn(languageCode),
               onLinkTap: onLinkTap,
             ),

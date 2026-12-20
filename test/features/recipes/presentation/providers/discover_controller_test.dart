@@ -8,6 +8,7 @@ import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
@@ -44,6 +45,11 @@ class _StubRepository implements RecipeRepository {
   @override
   Future<Result<Recipe>> recipeById(String id) async {
     return Err(NotFoundFailure(id));
+  }
+
+  @override
+  Future<Result<List<RecipeStep>>> recipeSteps(String id) async {
+    return const Ok([]);
   }
 }
 

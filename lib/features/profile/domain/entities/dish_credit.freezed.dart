@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DishCredit {
 
- PhotoCredit get credit;/// Null when no recipe uses the photo, or the recipes can't be read. The
+ PhotoCredit get credit;/// The photo to show, with its version when a recipe uses it.
+ String get image;/// Null when no recipe uses the photo, or the recipes can't be read. The
 /// credit is shown anyway, because the license asks for it.
  LocalizedText? get dishName;
 /// Create a copy of DishCredit
@@ -29,20 +30,20 @@ $DishCreditCopyWith<DishCredit> get copyWith => _$DishCreditCopyWithImpl<DishCre
 @override
 bool operator ==(Object other) {
   final _this = this as DishCredit;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DishCredit&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.dishName, _this.dishName) || other.dishName == _this.dishName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DishCredit&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.dishName, _this.dishName) || other.dishName == _this.dishName));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DishCredit;
-  return Object.hash(runtimeType,_this.credit,_this.dishName);
+  return Object.hash(runtimeType,_this.credit,_this.image,_this.dishName);
 }
 
 @override
 String toString() {
   final _this = this as DishCredit;
-  return 'DishCredit(credit: ${_this.credit}, dishName: ${_this.dishName})';
+  return 'DishCredit(credit: ${_this.credit}, image: ${_this.image}, dishName: ${_this.dishName})';
 }
 
 
@@ -53,7 +54,7 @@ abstract mixin class $DishCreditCopyWith<$Res>  {
   factory $DishCreditCopyWith(DishCredit value, $Res Function(DishCredit) _then) = _$DishCreditCopyWithImpl;
 @useResult
 $Res call({
- PhotoCredit credit, LocalizedText? dishName
+ PhotoCredit credit, String image, LocalizedText? dishName
 });
 
 
@@ -70,10 +71,11 @@ class _$DishCreditCopyWithImpl<$Res>
 
 /// Create a copy of DishCredit
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? credit = null,Object? dishName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? credit = null,Object? image = null,Object? dishName = freezed,}) {
   return _then(DishCredit(
 credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
-as PhotoCredit,dishName: freezed == dishName ? _self.dishName : dishName // ignore: cast_nullable_to_non_nullable
+as PhotoCredit,image: null == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
+as String,dishName: freezed == dishName ? _self.dishName : dishName // ignore: cast_nullable_to_non_nullable
 as LocalizedText?,
   ));
 }
@@ -180,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PhotoCredit credit,  LocalizedText? dishName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PhotoCredit credit,  String image,  LocalizedText? dishName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DishCredit() when $default != null:
-return $default(_that.credit,_that.dishName);case _:
+return $default(_that.credit,_that.image,_that.dishName);case _:
   return orElse();
 
 }
@@ -201,10 +203,10 @@ return $default(_that.credit,_that.dishName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PhotoCredit credit,  LocalizedText? dishName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PhotoCredit credit,  String image,  LocalizedText? dishName)  $default,) {final _that = this;
 switch (_that) {
 case _DishCredit():
-return $default(_that.credit,_that.dishName);case _:
+return $default(_that.credit,_that.image,_that.dishName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -221,10 +223,10 @@ return $default(_that.credit,_that.dishName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PhotoCredit credit,  LocalizedText? dishName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PhotoCredit credit,  String image,  LocalizedText? dishName)?  $default,) {final _that = this;
 switch (_that) {
 case _DishCredit() when $default != null:
-return $default(_that.credit,_that.dishName);case _:
+return $default(_that.credit,_that.image,_that.dishName);case _:
   return null;
 
 }
@@ -236,10 +238,12 @@ return $default(_that.credit,_that.dishName);case _:
 
 
 class _DishCredit extends DishCredit {
-  const _DishCredit({required this.credit, this.dishName}): super._();
+  const _DishCredit({required this.credit, required this.image, this.dishName}): super._();
   
 
 @override final  PhotoCredit credit;
+/// The photo to show, with its version when a recipe uses it.
+@override final  String image;
 /// Null when no recipe uses the photo, or the recipes can't be read. The
 /// credit is shown anyway, because the license asks for it.
 @override final  LocalizedText? dishName;
@@ -254,18 +258,18 @@ _$DishCreditCopyWith<_DishCredit> get copyWith => __$DishCreditCopyWithImpl<_Dis
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DishCredit&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.dishName, dishName) || other.dishName == dishName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DishCredit&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.image, image) || other.image == image)&&(identical(other.dishName, dishName) || other.dishName == dishName));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,credit,dishName);
+    return Object.hash(runtimeType,credit,image,dishName);
 }
 
 @override
 String toString() {
-    return 'DishCredit(credit: $credit, dishName: $dishName)';
+    return 'DishCredit(credit: $credit, image: $image, dishName: $dishName)';
 }
 
 
@@ -276,7 +280,7 @@ abstract mixin class _$DishCreditCopyWith<$Res> implements $DishCreditCopyWith<$
   factory _$DishCreditCopyWith(_DishCredit value, $Res Function(_DishCredit) _then) = __$DishCreditCopyWithImpl;
 @override @useResult
 $Res call({
- PhotoCredit credit, LocalizedText? dishName
+ PhotoCredit credit, String image, LocalizedText? dishName
 });
 
 
@@ -293,10 +297,11 @@ class __$DishCreditCopyWithImpl<$Res>
 
 /// Create a copy of DishCredit
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? credit = null,Object? dishName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? credit = null,Object? image = null,Object? dishName = freezed,}) {
   return _then(_DishCredit(
 credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
-as PhotoCredit,dishName: freezed == dishName ? _self.dishName : dishName // ignore: cast_nullable_to_non_nullable
+as PhotoCredit,image: null == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
+as String,dishName: freezed == dishName ? _self.dishName : dishName // ignore: cast_nullable_to_non_nullable
 as LocalizedText?,
   ));
 }

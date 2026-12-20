@@ -20,6 +20,20 @@ abstract final class AppDurations {
   static const openingHoldShort = Duration(milliseconds: 200);
   static const openingLand = Duration(milliseconds: 950);
 
+  /// The first photos still aren't there after this long: the opening says
+  /// that the internet is missing or slow, and keeps waiting.
+  static const openingPatience = Duration(seconds: 8);
+
+  /// 47: a photo from the server fades in when it has loaded.
+  static const photoFade = Duration(milliseconds: 300);
+
+  /// The longest a tapped card waits for its photo before the recipe opens.
+  static const photoWait = Duration(milliseconds: 300);
+
+  /// A spinner waits this long, so a quick load never shows one. Not in the
+  /// catalog.
+  static const spinnerDelay = Duration(milliseconds: 500);
+
   /// 29
   static const press = Duration(milliseconds: 150);
   static const pressRelease = Duration(milliseconds: 300);

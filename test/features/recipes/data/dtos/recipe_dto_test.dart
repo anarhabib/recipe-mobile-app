@@ -3,6 +3,7 @@ import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
 import 'package:mise/features/recipes/data/dtos/recipe_dto.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 
 import '../seed_fixture.dart';
@@ -23,6 +24,18 @@ void main() {
     expect(recipe.ingredients.single.ingredient, lavash);
     expect(recipe.ingredients.single.amount, 1);
     expect(recipe.steps.single.timer, const Duration(seconds: 90));
+  });
+
+  test('the photo name carries its version', () {
+    Recipe read(Json photo) =>
+        RecipeDto.fromJson({...recipeJson(), ...photo})
+            .toEntity(ingredientsById);
+
+    final replaced = read({'image': 'wrap.jpg', 'photo_version': 2});
+    expect(replaced.image, 'wrap.jpg?v=2');
+    expect(replaced.photoFile, 'wrap.jpg');
+    expect(read({'image': 'wrap.jpg'}).image, 'wrap.jpg');
+    expect(read({'photo_version': 2}).image, isNull);
   });
 
   test('an unknown difficulty, diet or category throws', () {

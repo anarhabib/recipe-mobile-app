@@ -9,6 +9,9 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      // Riverpod would try again by itself and show "loading" for many seconds.
+      // Screens say at once what is wrong, and offer to try again.
+      retry: (_, _) => null,
       overrides: [localStoreProvider.overrideWithValue(store)],
       child: const App(),
     ),

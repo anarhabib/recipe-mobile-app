@@ -178,6 +178,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoverLoadError => 'Couldn\'t load the recipes.';
 
   @override
+  String get openingOffline => 'No internet, or it is too slow.';
+
+  @override
+  String get discoverOffline => 'You need internet to load the recipes.';
+
+  @override
   String get retry => 'Try again';
 
   @override
@@ -331,6 +337,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recipeNotFound => 'This recipe wasn\'t found.';
+
+  @override
+  String get cookOffline =>
+      'You need internet to load the steps of this recipe.';
 
   @override
   String get cookClose => 'Close cooking';

@@ -25,7 +25,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Animation | `flutter_animate` | Only Recipe detail's photo and sheet. New entrances use our `RiseIn` |
 | Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
-| Images | `cached_network_image` | Recipe photos |
+| Images | `cached_network_image`, `flutter_cache_manager`, `http` | Recipe photos from our server, saved on the phone with a limit (`core/photos/`). `image` (dev only) makes the two sizes |
 | Web links | `url_launcher` | Opens photo originals and licenses in the browser |
 | Sharing | `share_plus` | Opens the phone's share sheet with the shopping list |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
@@ -52,8 +52,8 @@ recipe_app/
 ├── assets/
 │   ├── fonts/                    ← Onest.ttf, Inter.ttf
 │   ├── images/
-│   │   └── recipes/              ← real dish photos <recipe-id>.jpg + CREDITS.md
-│   └── seed/recipes.json         ← fake data for Phases 2–3
+│   │   └── recipes/              ← original dish photos <recipe-id>.jpg + CREDITS.md. Only CREDITS.md goes into the app
+│   └── seed/recipes.json         ← our recipes, the source of supabase/seed.sql. Not in the app
 ├── l10n/                         ← app_az.arb (main), app_ru.arb, app_en.arb
 ├── lib/
 │   ├── main.dart                 ← 10 lines: bootstrap() and runApp
@@ -96,9 +96,11 @@ recipe_app/
 │   │   │   ├── fly_to_target.dart  ← overlay fly animation (10)
 │   │   │   ├── app_toast.dart    (24)
 │   │   │   ├── recipe_photo.dart ← round real photo with ring, Hero and color fallback (DESIGN §1d)
-│   │   │   └── food_plate.dart   ← drawn plate, only the fallback when a recipe has no photo
+│   │   │   ├── catalog_photo.dart ← one server photo: stand-in, fade-in, new tries
+│   │   │   └── dish_stand_in.dart ← what is in a missing photo's place (DESIGN §1d)
 │   │   ├── l10n/                 ← LocalizedText, app language, Azerbaijani search and sort
 │   │   ├── errors/               ← Failure types, Result<T>
+│   │   ├── photos/               ← dish photos from the server, their sizes, the cache and the new tries
 │   │   ├── storage/              ← LocalStore: saves on the phone with Hive CE
 │   │   ├── utils/                ← formatters (kcal, grams, mm:ss)
 │   │   ├── flags/                ← Phase 4: Feature enum and FeatureFlags (§13)
@@ -113,8 +115,8 @@ recipe_app/
 │       │   │   └── services/serving_scaler.dart, nutrition_calculator.dart, category_filter.dart
 │       │   ├── data/
 │       │   │   ├── dtos/ (recipe_dto.dart …)            ← JSON shapes
-│       │   │   ├── sources/ (recipe_local_source.dart, recipe_remote_source.dart)
-│       │   │   └── repositories/ (fake_recipe_repository.dart, supabase_recipe_repository.dart)
+│       │   │   ├── sources/recipe_remote_source.dart
+│       │   │   └── repositories/supabase_recipe_repository.dart
 │       │   └── presentation/
 │       │       ├── providers/ (kitchens_provider.dart, recipe_detail_controller.dart …)
 │       │       ├── screens/ (discover_screen.dart, recipe_detail_screen.dart, search_screen.dart)
@@ -145,7 +147,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 
 ## 4. State management (Riverpod)
 
-- **Repositories** are exposed as providers: `@riverpod RecipeRepository recipeRepository(Ref ref) => FakeRecipeRepository();`. Swapping to Supabase changes this one line.
+- **Repositories** are exposed as providers: `@riverpod RecipeRepository recipeRepository(Ref ref) => SupabaseRecipeRepository(…);`. Swapping it changes this one line.
 - **Read-only async data** uses `@riverpod Future<List<Kitchen>> kitchens(Ref ref)`.
 - **Screen state with actions** uses `@riverpod class RecipeDetailController extends _$RecipeDetailController` and exposes methods such as `incrementServings()` and `toggleHave(id)`.
 - **UI** uses `ConsumerWidget`. It calls `ref.watch` in `build` and `ref.read(...notifier)` in callbacks. It renders `AsyncValue` with `.when(data:, loading:, error:)`, and every screen has a designed loading and error state.
@@ -182,7 +184,7 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 ## 8. Data and backend
 
 - The domain entities match the roadmap's data model (`docs/ROADMAP.md` §Data model).
-- Phases 2–3 use `assets/seed/recipes.json`, loaded by `FakeRecipeRepository`, with 50 recipes across 5 kitchens. Plov must have the 6 cooking steps from the design.
+- Recipes come from Supabase through `SupabaseRecipeRepository`. The last loaded ones are saved on the phone and shown first. At each start the app asks only for `catalog_version`, a number that database triggers raise with every change, and downloads the list for the next start when it has changed. The list has no steps (they are most of a recipe's size): `recipeSteps(id)` loads them when a recipe opens and keeps the last 100 recipes' steps for cooking without internet. Long tables are read in pages of 1 000, the most the server sends at once. What comes after about 2 000 recipes is in `docs/ROADMAP.md` (Phase 6). `assets/seed/recipes.json` is where recipes are written, and `tool/seed_to_sql.dart` turns it into `supabase/seed.sql`.
 - Phase 4 uses Supabase with Row Level Security on every user table. Keys come from `--dart-define-from-file=env/dev.json`, which is git-ignored and never committed.
 - Phase 7 market ordering calls go through a Supabase Edge Function, so market API keys never ship in the app.
 
@@ -252,7 +254,8 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 
 **Photos (Phase 8)**
 - Resized on the phone to 1080 px on the long side, JPEG, with EXIF (and GPS) removed, before upload. At about 200 KB a photo, Supabase's free 1 GB holds about 5 000 photos; when the bucket is 90% full, uploads say to try later and Anar decides what comes next.
-- Buckets: `recipe-photos`, `cooked-photos`, `avatars`. Deleting an account deletes its rows and photos.
+- Photos of our own recipes are in the public bucket `catalog-photos`, made by `tool/make_photos.dart`. The app keeps them without asking again; a photo uploaded under the same name raises `recipes.photo_version` (a trigger on `storage.objects`), which changes its address to `…jpg?v=2`.
+- Buckets for users: `recipe-photos`, `cooked-photos`, `avatars`. Deleting an account deletes its rows and photos.
 
 **Subscriptions (Phase 9)**
 - `subscription/data/`: RevenueCat through `purchases_flutter`; prices shown come from the store, never from code.

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PhotoCredit {
 
-/// The photo's path in the app, the same as its recipe's `image`.
+/// The photo's file name, the same as its recipe's `photoFile`.
  String get image;/// The photo's name on Wikimedia Commons.
  String get originalTitle;/// The photo's page on Wikimedia Commons.
  Uri get originalLink; String get author;/// The license's short name, such as `CC BY-SA 4.0`.
@@ -224,7 +224,7 @@ class _PhotoCredit implements PhotoCredit {
   const _PhotoCredit({required this.image, required this.originalTitle, required this.originalLink, required this.author, required this.license, required this.licenseLink});
   
 
-/// The photo's path in the app, the same as its recipe's `image`.
+/// The photo's file name, the same as its recipe's `photoFile`.
 @override final  String image;
 /// The photo's name on Wikimedia Commons.
 @override final  String originalTitle;
