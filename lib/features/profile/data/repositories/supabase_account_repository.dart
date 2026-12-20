@@ -191,6 +191,12 @@ class SupabaseAccountRepository implements AccountRepository {
   static SignedInUser? _userOf(User? user) {
     if (user == null) return null;
 
-    return SignedInUser(id: user.id, email: user.email ?? '');
+    final fullName = user.userMetadata?['full_name'];
+
+    return SignedInUser(
+      id: user.id,
+      email: user.email ?? '',
+      fullName: fullName is String ? fullName : null,
+    );
   }
 }

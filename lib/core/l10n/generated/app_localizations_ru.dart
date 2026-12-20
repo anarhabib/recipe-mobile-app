@@ -102,6 +102,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get discoverGreeting => 'Привет!';
 
   @override
+  String get discoverGreetingTo => 'Привет,';
+
+  @override
   String get discoverHeadlineLight => 'На любой вкус';
 
   @override

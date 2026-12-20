@@ -30,6 +30,14 @@ abstract class AccountState with _$AccountState {
 
   String? get handle => profile?.handle;
 
+  /// What the app calls the user: the first name from Google, or else the
+  /// picked `@name`. Null when there is neither.
+  String? get firstName {
+    final fullName = user?.fullName?.trim() ?? '';
+
+    return fullName.isEmpty ? handle : fullName.split(RegExp(r'\s+')).first;
+  }
+
   UserPlan get plan => profile?.plan ?? UserPlan.free;
 
   /// Signed in, and the server says there is no name yet.

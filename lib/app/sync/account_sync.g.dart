@@ -58,7 +58,7 @@ final class AccountSyncProvider extends $NotifierProvider<AccountSync, void> {
   }
 }
 
-String _$accountSyncHash() => r'325d23208df97e2c8c6fee4aa6220f17bea6076f';
+String _$accountSyncHash() => r'b4ed420481f4196c6a3d7c0c70a3147ad7cbe51a';
 
 /// Decides when the phone and the account talk to each other. Without an
 /// account it does nothing.

@@ -259,11 +259,17 @@ abstract class AppLocalizations {
   /// **'Səhifə {page} / {count}'**
   String welcomePage(int page, int count);
 
-  /// Greeting at the top of Discover. No name until there are accounts.
+  /// Greeting at the top of Discover. Shown when nobody is signed in.
   ///
   /// In az, this message translates to:
   /// **'Salam!'**
   String get discoverGreeting;
+
+  /// Greeting at the top of Discover for a signed-in user. The name follows it in bold, with an exclamation mark: Salam, Anar!
+  ///
+  /// In az, this message translates to:
+  /// **'Salam,'**
+  String get discoverGreetingTo;
 
   /// Discover headline, line 1 of 2, in a light weight. Keep it short.
   ///

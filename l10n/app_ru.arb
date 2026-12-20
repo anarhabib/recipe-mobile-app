@@ -28,6 +28,7 @@
   "welcomeStart": "Начать",
   "welcomePage": "Страница {page} из {count}",
   "discoverGreeting": "Привет!",
+  "discoverGreetingTo": "Привет,",
   "discoverHeadlineLight": "На любой вкус",
   "discoverHeadlineBold": "вкусные рецепты",
   "discoverCategories": "Что хочется?",

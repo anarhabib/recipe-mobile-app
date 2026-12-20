@@ -4,12 +4,13 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/nush_badge.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/recipes/presentation/widgets/discover_greeting.dart';
 
 /// The top of Discover: the greeting with the small logo, and the
 /// two-weight headline.
 ///
-/// The design greets the user by name, with an avatar and a bell. Those wait
-/// for accounts and notifications.
+/// The design also has an avatar and a bell. The bell waits for
+/// notifications.
 class DiscoverHeader extends StatelessWidget {
   const new({super.key});
 
@@ -22,16 +23,11 @@ class DiscoverHeader extends StatelessWidget {
       spacing: AppSpacing.gap16,
       children: [
         // The badge doesn't rise: the opening lands on it.
-        Row(
-          mainAxisAlignment: .spaceBetween,
+        const Row(
+          spacing: AppSpacing.gap12,
           children: [
-            RiseIn(
-              child: Text(
-                texts.discoverGreeting,
-                style: AppTypography.labelStrong,
-              ),
-            ),
-            const NushBadge(),
+            Expanded(child: RiseIn(child: DiscoverGreeting())),
+            NushBadge(),
           ],
         ),
         RiseIn(

@@ -102,6 +102,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get discoverGreeting => 'Salam!';
 
   @override
+  String get discoverGreetingTo => 'Salam,';
+
+  @override
   String get discoverHeadlineLight => 'Hər istəyə';
 
   @override

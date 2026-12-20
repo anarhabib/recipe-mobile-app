@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignedInUser {
 
- String get id; String get email;
+ String get id; String get email;/// The full name from Google. Null for an account made with an email.
+ String? get fullName;
 /// Create a copy of SignedInUser
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +28,20 @@ $SignedInUserCopyWith<SignedInUser> get copyWith => _$SignedInUserCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as SignedInUser;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignedInUser&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.email, _this.email) || other.email == _this.email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignedInUser&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SignedInUser;
-  return Object.hash(runtimeType,_this.id,_this.email);
+  return Object.hash(runtimeType,_this.id,_this.email,_this.fullName);
 }
 
 @override
 String toString() {
   final _this = this as SignedInUser;
-  return 'SignedInUser(id: ${_this.id}, email: ${_this.email})';
+  return 'SignedInUser(id: ${_this.id}, email: ${_this.email}, fullName: ${_this.fullName})';
 }
 
 
@@ -51,7 +52,7 @@ abstract mixin class $SignedInUserCopyWith<$Res>  {
   factory $SignedInUserCopyWith(SignedInUser value, $Res Function(SignedInUser) _then) = _$SignedInUserCopyWithImpl;
 @useResult
 $Res call({
- String id, String email
+ String id, String email, String? fullName
 });
 
 
@@ -68,11 +69,12 @@ class _$SignedInUserCopyWithImpl<$Res>
 
 /// Create a copy of SignedInUser
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = freezed,}) {
   return _then(SignedInUser(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,
+as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -157,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email,  String? fullName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignedInUser() when $default != null:
-return $default(_that.id,_that.email);case _:
+return $default(_that.id,_that.email,_that.fullName);case _:
   return orElse();
 
 }
@@ -178,10 +180,10 @@ return $default(_that.id,_that.email);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email,  String? fullName)  $default,) {final _that = this;
 switch (_that) {
 case _SignedInUser():
-return $default(_that.id,_that.email);case _:
+return $default(_that.id,_that.email,_that.fullName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +200,10 @@ return $default(_that.id,_that.email);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email,  String? fullName)?  $default,) {final _that = this;
 switch (_that) {
 case _SignedInUser() when $default != null:
-return $default(_that.id,_that.email);case _:
+return $default(_that.id,_that.email,_that.fullName);case _:
   return null;
 
 }
@@ -213,11 +215,13 @@ return $default(_that.id,_that.email);case _:
 
 
 class _SignedInUser implements SignedInUser {
-  const _SignedInUser({required this.id, required this.email});
+  const _SignedInUser({required this.id, required this.email, this.fullName});
   
 
 @override final  String id;
 @override final  String email;
+/// The full name from Google. Null for an account made with an email.
+@override final  String? fullName;
 
 /// Create a copy of SignedInUser
 /// with the given fields replaced by the non-null parameter values.
@@ -229,18 +233,18 @@ _$SignedInUserCopyWith<_SignedInUser> get copyWith => __$SignedInUserCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignedInUser&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignedInUser&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,email);
+    return Object.hash(runtimeType,id,email,fullName);
 }
 
 @override
 String toString() {
-    return 'SignedInUser(id: $id, email: $email)';
+    return 'SignedInUser(id: $id, email: $email, fullName: $fullName)';
 }
 
 
@@ -251,7 +255,7 @@ abstract mixin class _$SignedInUserCopyWith<$Res> implements $SignedInUserCopyWi
   factory _$SignedInUserCopyWith(_SignedInUser value, $Res Function(_SignedInUser) _then) = __$SignedInUserCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String email
+ String id, String email, String? fullName
 });
 
 
@@ -268,11 +272,12 @@ class __$SignedInUserCopyWithImpl<$Res>
 
 /// Create a copy of SignedInUser
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = freezed,}) {
   return _then(_SignedInUser(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,
+as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

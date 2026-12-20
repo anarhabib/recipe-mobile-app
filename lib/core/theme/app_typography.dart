@@ -60,6 +60,24 @@ abstract final class AppTypography {
     letterSpacing: -1,
   );
 
+  /// The greeting above Discover's headline, in the same two weights.
+  static const greetingLight = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 20,
+    height: 1.25,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.4,
+  );
+
+  /// The user's name in the greeting.
+  static const greetingBold = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 20,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.4,
+  );
+
   /// The white dish name on a photo card (v3).
   static const photoCardTitle = TextStyle(
     fontFamily: displayFont,

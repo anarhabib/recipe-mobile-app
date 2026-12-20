@@ -103,6 +103,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoverGreeting => 'Hello!';
 
   @override
+  String get discoverGreetingTo => 'Hello,';
+
+  @override
   String get discoverHeadlineLight => 'For every craving,';
 
   @override
