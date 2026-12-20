@@ -211,7 +211,7 @@ Rule: no domain logic is merged without a unit test.
 
 - `main` is always runnable. Use one branch per task (`feat/recipe-detail`, `fix/timer-reset`).
 - Use small commits with conventional messages (`feat: add servings stepper`).
-- GitHub Actions (`.github/workflows/ci.yml`) runs the format check, `flutter analyze` and `flutter test` on every push. Merge a pull request only when it is green.
+- GitHub Actions (`.github/workflows/ci.yml`) runs the format check, `flutter analyze` and `flutter test` on every push. When it is green, GitHub merges the branch's open pull request into `main` by itself. A draft is left alone, and one that changes a workflow file is merged by hand.
 
 ## 12. Languages
 
