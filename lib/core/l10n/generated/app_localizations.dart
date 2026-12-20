@@ -715,7 +715,7 @@ abstract class AppLocalizations {
   /// **'{kcal} kkal'**
   String diaryKcal(int kcal);
 
-  /// Name of the outer ring: calories as a share of a day's need.
+  /// Name of the outer ring: calories as a share of the day's goal.
   ///
   /// In az, this message translates to:
   /// **'Enerji'**
@@ -727,7 +727,7 @@ abstract class AppLocalizations {
   /// **'Lif'**
   String get diaryFiber;
 
-  /// Follows an amount, such as 55 q / 50. The goal is what an adult needs in a day.
+  /// Follows an amount, such as 55 q / 50. The goal is the user's own, or the standard one.
   ///
   /// In az, this message translates to:
   /// **'/ {goal}'**
@@ -736,7 +736,7 @@ abstract class AppLocalizations {
   /// Screen reader text for one ring. {amount} already has its unit.
   ///
   /// In az, this message translates to:
-  /// **'{name}: {amount}, gündəlik norma {goal}'**
+  /// **'{name}: {amount}, gündəlik hədəf {goal}'**
   String diaryGoalLabel(String name, String amount, int goal);
 
   /// Section title above the day's meals.
@@ -1602,6 +1602,360 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Nəsə alınmadı. Yenidən cəhd et.'**
   String get problemUnknown;
+
+  /// Row on Profile, and the title of the page with the user's goals for a day.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik hədəflər'**
+  String get goals;
+
+  /// Under the title of the daily goals page.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündə nə qədər yemək istədiyin. Boy və çəkinə görə hesabla, ya da özün dəyiş.'**
+  String get goalsIntro;
+
+  /// Button on the daily goals page. Opens the questions about the body.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənə uyğun hesabla'**
+  String get goalsCalculate;
+
+  /// Link under the goals, shown when they aren't standard.
+  ///
+  /// In az, this message translates to:
+  /// **'Standart hədəflərə qayıt'**
+  String get goalsReset;
+
+  /// Name of the calorie goal.
+  ///
+  /// In az, this message translates to:
+  /// **'Kalori'**
+  String get goalCalories;
+
+  /// Tiny text under a goal's number: grams. As short as a symbol.
+  ///
+  /// In az, this message translates to:
+  /// **'q'**
+  String get gramsUnit;
+
+  /// Screen reader text of the minus button of a goal.
+  ///
+  /// In az, this message translates to:
+  /// **'{name}: azalt'**
+  String goalLess(String name);
+
+  /// Screen reader text of the plus button of a goal.
+  ///
+  /// In az, this message translates to:
+  /// **'{name}: artır'**
+  String goalMore(String name);
+
+  /// Title of the page that asks about the user's body.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəsən, özünə uyğunlaşdır'**
+  String get bodyTitle;
+
+  /// Under the title of the body page.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu, məcburi deyil: Nush-da hər zövqə yemək var. İstəsən, gündə neçə kalori lazım olduğunu hesablayaq. Cavabların yalnız bu telefonda qalır.'**
+  String get bodyIntro;
+
+  /// Question on the body page.
+  ///
+  /// In az, this message translates to:
+  /// **'Cins'**
+  String get bodySex;
+
+  /// Answer to the question about sex.
+  ///
+  /// In az, this message translates to:
+  /// **'Qadın'**
+  String get bodyFemale;
+
+  /// Answer to the question about sex.
+  ///
+  /// In az, this message translates to:
+  /// **'Kişi'**
+  String get bodyMale;
+
+  /// Name of a number field.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaş'**
+  String get bodyAge;
+
+  /// Unit after the age. Keep it very short.
+  ///
+  /// In az, this message translates to:
+  /// **'yaş'**
+  String get bodyYears;
+
+  /// Name of a number field.
+  ///
+  /// In az, this message translates to:
+  /// **'Boy'**
+  String get bodyHeight;
+
+  /// Unit after the height: centimeters.
+  ///
+  /// In az, this message translates to:
+  /// **'sm'**
+  String get bodyCm;
+
+  /// Name of a number field.
+  ///
+  /// In az, this message translates to:
+  /// **'Çəki'**
+  String get bodyWeight;
+
+  /// Unit after the weight: kilograms.
+  ///
+  /// In az, this message translates to:
+  /// **'kq'**
+  String get bodyKg;
+
+  /// Question on the body page: how much the user moves.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə qədər idman edirsən?'**
+  String get bodyActivity;
+
+  /// Answer 1 of 5: how often the user does sport.
+  ///
+  /// In az, this message translates to:
+  /// **'İdman etmirəm'**
+  String get activityNone;
+
+  /// Explains answer 1.
+  ///
+  /// In az, this message translates to:
+  /// **'Günüm əsasən oturaq keçir'**
+  String get activityNoneMore;
+
+  /// Answer 2 of 5.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftədə 1–2 dəfə'**
+  String get activitySome;
+
+  /// Explains answer 2: what counts as once.
+  ///
+  /// In az, this message translates to:
+  /// **'Zal, qaçış, futbol: təxminən 1 saat'**
+  String get activitySomeMore;
+
+  /// Answer 3 of 5.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftədə 3–4 dəfə'**
+  String get activityRegular;
+
+  /// Answer 4 of 5.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftədə 5–7 dəfə'**
+  String get activityDaily;
+
+  /// Answer 5 of 5.
+  ///
+  /// In az, this message translates to:
+  /// **'Ağır fiziki iş'**
+  String get activityHard;
+
+  /// Explains answer 5.
+  ///
+  /// In az, this message translates to:
+  /// **'Və ya gündə 2 dəfə məşq'**
+  String get activityHardMore;
+
+  /// Switch on Profile and after Welcome. Healthy is not the same as low in calories.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız sağlam yeməklər'**
+  String get healthyOnly;
+
+  /// Under the switch: what counts as healthy.
+  ///
+  /// In az, this message translates to:
+  /// **'Tərəvəzi bol yeməklər. Duzu, şəkəri və ya yağı çoxdursa, reseptdə yazılır. Özün atdığın duz hesaba girmir'**
+  String get healthyOnlyMore;
+
+  /// Question on the body page: lose, keep or gain weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Məqsəd'**
+  String get bodyAim;
+
+  /// Answer to the question about the aim.
+  ///
+  /// In az, this message translates to:
+  /// **'Arıqlamaq'**
+  String get aimLose;
+
+  /// Explains losing weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Defisit: gündə {kcal} kkal-a qədər az'**
+  String aimLoseMore(int kcal);
+
+  /// Answer to the question about the aim.
+  ///
+  /// In az, this message translates to:
+  /// **'Çəkini saxlamaq'**
+  String get aimKeep;
+
+  /// Explains keeping the weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə qədər xərcləyirsənsə, o qədər'**
+  String get aimKeepMore;
+
+  /// Answer to the question about the aim.
+  ///
+  /// In az, this message translates to:
+  /// **'Çəki artırmaq'**
+  String get aimGain;
+
+  /// Explains gaining weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Profisit: gündə {kcal} kkal çox'**
+  String aimGainMore(int kcal);
+
+  /// The calorie goal worked out from the answers.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ {kcal} kkal gündə'**
+  String bodyResult(int kcal);
+
+  /// Under the calorie goal: what keeps the weight as it is.
+  ///
+  /// In az, this message translates to:
+  /// **'Çəkini saxlamaq üçün ≈ {kcal} kkal'**
+  String bodyMaintenance(int kcal);
+
+  /// Shown when someone underweight picks losing weight.
+  ///
+  /// In az, this message translates to:
+  /// **'Çəkin boyuna görə normadan azdır, ona görə defisit təklif etmirik.'**
+  String get bodyUnderweight;
+
+  /// Shown after the button was tapped with missing or impossible answers.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün sualları cavabla. Yaş 18–80, boy 120–230 sm, çəki 35–250 kq arasında olmalıdır.'**
+  String get bodyProblem;
+
+  /// Main button of the body page.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəflərimi qur'**
+  String get bodySave;
+
+  /// Link that skips the questions after Welcome. They stay in Profile.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi yox'**
+  String get bodySkip;
+
+  /// Small text at the bottom of the body page.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu, Mifflin–St Jeor düsturu ilə təxmini hesabdır, həkim məsləhəti deyil. Hamiləsənsə, əmizdirirsənsə və ya xəstəliyin varsa, əvvəlcə həkimlə danış.'**
+  String get bodyNote;
+
+  /// Switch on the daily goals page.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəf bildirişləri'**
+  String get goalNotices;
+
+  /// Explains the switch.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfi keçəndə və ya axşam ona çatmayanda'**
+  String get goalNoticesMore;
+
+  /// Notification after a meal.
+  ///
+  /// In az, this message translates to:
+  /// **'Günlük hədəfi keçdin'**
+  String get goalPassedTitle;
+
+  /// Notification after a meal. Kind, without blame.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün {eaten} kkal, hədəfin {goal} kkal. Bir gün heç nəyi pozmur.'**
+  String goalPassedBody(int eaten, int goal);
+
+  /// Notification in the evening.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfinə {left} kkal qalıb'**
+  String goalShortTitle(int left);
+
+  /// Notification in the evening.
+  ///
+  /// In az, this message translates to:
+  /// **'Yediyin bir şeyi yazmamısansa, gündəliyə əlavə et.'**
+  String get goalShortBody;
+
+  /// Notification in the evening when the diary is empty.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün nə yedin?'**
+  String get goalEmptyTitle;
+
+  /// Notification in the evening when the diary is empty.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.'**
+  String get goalEmptyBody;
+
+  /// Small badge: how many weeks the calorie goal was reached every day.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} həftə hədəfdə}}'**
+  String goalWeeks(int count);
+
+  /// Screen reader, after a date in the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfə çatılıb'**
+  String get dayReached;
+
+  /// Screen reader, after a date in the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfdən kənar'**
+  String get dayMissed;
+
+  /// Small note on Recipe detail.
+  ///
+  /// In az, this message translates to:
+  /// **'Duzu çoxdur: porsiyada {grams} q'**
+  String noteSalt(String grams);
+
+  /// Small note on Recipe detail.
+  ///
+  /// In az, this message translates to:
+  /// **'Doymuş yağı çoxdur: porsiyada {grams} q'**
+  String noteSaturates(String grams);
+
+  /// Last line of the note on a healthy dish. what is one or more ingredients, such as: Soy sauce, Feta.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha sağlam olması üçün azalda bilərsən: {what}'**
+  String noteLess(String what);
+
+  /// Small note on Recipe detail.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkəri çoxdur: porsiyada {grams} q'**
+  String noteSugar(String grams);
 }
 
 class _AppLocalizationsDelegate

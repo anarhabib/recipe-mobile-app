@@ -26,7 +26,7 @@ class SearchResults extends ConsumerWidget {
     final criteria = ref.watch(recipeSearchControllerProvider);
     final favoriteIds = ref.watch(favoriteRecipesProvider);
     final found = RecipeSearch.find(
-      state.recipes,
+      state.offered,
       criteria,
       kitchens: state.kitchens,
     );

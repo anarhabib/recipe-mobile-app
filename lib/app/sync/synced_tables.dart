@@ -1,6 +1,7 @@
 import 'package:mise/core/sync/synced_table.dart';
 import 'package:mise/features/basket/data/basket_table.dart';
 import 'package:mise/features/basket/data/own_items_table.dart';
+import 'package:mise/features/nutrition/data/daily_goals_table.dart';
 import 'package:mise/features/nutrition/data/meals_table.dart';
 import 'package:mise/features/pantry/data/pantry_table.dart';
 import 'package:mise/features/recipes/data/favorites_table.dart';
@@ -17,5 +18,6 @@ List<SyncedTable> syncedTables(Ref ref) {
     BasketTable(ref),
     OwnItemsTable(ref),
     MealsTable(ref),
+    DailyGoalsTable(ref),
   ];
 }

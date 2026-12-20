@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
+import 'package:mise/features/recipes/domain/entities/food_group.dart';
+import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
@@ -26,6 +28,28 @@ void main() {
         fiber: 2.2,
       ),
     );
+  });
+
+  test('health facts are read only when all of them are there', () {
+    final some = {
+      ...ingredientJson(),
+      'saturates': 1,
+      'sugars': 2.5,
+      'food_group': 'egg',
+    };
+
+    expect(IngredientDto.fromJson(some).toEntity().healthPer100g, isNull);
+    expect(
+      IngredientDto.fromJson({...some, 'salt': 0}).toEntity().healthPer100g,
+      const HealthFacts(
+        group: FoodGroup.egg,
+        saturates: 1,
+        sugars: 2.5,
+        salt: 0,
+      ),
+    );
+    final newer = {...some, 'salt': 0, 'food_group': 'algae'};
+    expect(IngredientDto.fromJson(newer).toEntity().healthPer100g, isNull);
   });
 
   test('an unknown unit throws a FormatException', () {

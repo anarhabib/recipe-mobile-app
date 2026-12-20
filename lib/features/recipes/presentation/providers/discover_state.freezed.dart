@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$DiscoverState {
 
  List<Kitchen> get kitchens; List<Recipe> get recipes; String get selectedKitchenId; MealCategory get category;/// The ids of the ingredients at home.
- Set<String> get pantryIds;
+ Set<String> get pantryIds;/// Whether only healthy dishes are offered.
+ bool get healthyOnly;
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +29,20 @@ $DiscoverStateCopyWith<DiscoverState> get copyWith => _$DiscoverStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as DiscoverState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _this.kitchens)&&const DeepCollectionEquality().equals(other.recipes, _this.recipes)&&(identical(other.selectedKitchenId, _this.selectedKitchenId) || other.selectedKitchenId == _this.selectedKitchenId)&&(identical(other.category, _this.category) || other.category == _this.category)&&const DeepCollectionEquality().equals(other.pantryIds, _this.pantryIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _this.kitchens)&&const DeepCollectionEquality().equals(other.recipes, _this.recipes)&&(identical(other.selectedKitchenId, _this.selectedKitchenId) || other.selectedKitchenId == _this.selectedKitchenId)&&(identical(other.category, _this.category) || other.category == _this.category)&&const DeepCollectionEquality().equals(other.pantryIds, _this.pantryIds)&&(identical(other.healthyOnly, _this.healthyOnly) || other.healthyOnly == _this.healthyOnly));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DiscoverState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.kitchens),const DeepCollectionEquality().hash(_this.recipes),_this.selectedKitchenId,_this.category,const DeepCollectionEquality().hash(_this.pantryIds));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.kitchens),const DeepCollectionEquality().hash(_this.recipes),_this.selectedKitchenId,_this.category,const DeepCollectionEquality().hash(_this.pantryIds),_this.healthyOnly);
 }
 
 @override
 String toString() {
   final _this = this as DiscoverState;
-  return 'DiscoverState(kitchens: ${_this.kitchens}, recipes: ${_this.recipes}, selectedKitchenId: ${_this.selectedKitchenId}, category: ${_this.category}, pantryIds: ${_this.pantryIds})';
+  return 'DiscoverState(kitchens: ${_this.kitchens}, recipes: ${_this.recipes}, selectedKitchenId: ${_this.selectedKitchenId}, category: ${_this.category}, pantryIds: ${_this.pantryIds}, healthyOnly: ${_this.healthyOnly})';
 }
 
 
@@ -52,7 +53,7 @@ abstract mixin class $DiscoverStateCopyWith<$Res>  {
   factory $DiscoverStateCopyWith(DiscoverState value, $Res Function(DiscoverState) _then) = _$DiscoverStateCopyWithImpl;
 @useResult
 $Res call({
- List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category, Set<String> pantryIds
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category, Set<String> pantryIds, bool healthyOnly
 });
 
 
@@ -69,14 +70,15 @@ class _$DiscoverStateCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,Object? pantryIds = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,Object? pantryIds = null,Object? healthyOnly = null,}) {
   return _then(DiscoverState(
 kitchens: null == kitchens ? _self.kitchens : kitchens // ignore: cast_nullable_to_non_nullable
 as List<Kitchen>,recipes: null == recipes ? _self.recipes : recipes // ignore: cast_nullable_to_non_nullable
 as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as MealCategory,pantryIds: null == pantryIds ? _self.pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,
+as Set<String>,healthyOnly: null == healthyOnly ? _self.healthyOnly : healthyOnly // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -161,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds,  bool healthyOnly)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiscoverState() when $default != null:
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds,_that.healthyOnly);case _:
   return orElse();
 
 }
@@ -182,10 +184,10 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds,  bool healthyOnly)  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverState():
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds,_that.healthyOnly);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +204,10 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Kitchen> kitchens,  List<Recipe> recipes,  String selectedKitchenId,  MealCategory category,  Set<String> pantryIds,  bool healthyOnly)?  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverState() when $default != null:
-return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds);case _:
+return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.category,_that.pantryIds,_that.healthyOnly);case _:
   return null;
 
 }
@@ -217,7 +219,7 @@ return $default(_that.kitchens,_that.recipes,_that.selectedKitchenId,_that.categ
 
 
 class _DiscoverState extends DiscoverState {
-  const _DiscoverState({required  List<Kitchen> kitchens, required  List<Recipe> recipes, required this.selectedKitchenId, this.category = MealCategory.bowl,  Set<String> pantryIds = const <String>{}}): _kitchens = kitchens,_recipes = recipes,_pantryIds = pantryIds,super._();
+  const _DiscoverState({required  List<Kitchen> kitchens, required  List<Recipe> recipes, required this.selectedKitchenId, this.category = MealCategory.bowl,  Set<String> pantryIds = const <String>{}, this.healthyOnly = false}): _kitchens = kitchens,_recipes = recipes,_pantryIds = pantryIds,super._();
   
 
  final  List<Kitchen> _kitchens;
@@ -245,6 +247,8 @@ class _DiscoverState extends DiscoverState {
   return EqualUnmodifiableSetView(_pantryIds);
 }
 
+/// Whether only healthy dishes are offered.
+@override@JsonKey() final  bool healthyOnly;
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
@@ -256,18 +260,18 @@ _$DiscoverStateCopyWith<_DiscoverState> get copyWith => __$DiscoverStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _kitchens)&&const DeepCollectionEquality().equals(other.recipes, _recipes)&&(identical(other.selectedKitchenId, selectedKitchenId) || other.selectedKitchenId == selectedKitchenId)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.pantryIds, _pantryIds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverState&&const DeepCollectionEquality().equals(other.kitchens, _kitchens)&&const DeepCollectionEquality().equals(other.recipes, _recipes)&&(identical(other.selectedKitchenId, selectedKitchenId) || other.selectedKitchenId == selectedKitchenId)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.pantryIds, _pantryIds)&&(identical(other.healthyOnly, healthyOnly) || other.healthyOnly == healthyOnly));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_kitchens),const DeepCollectionEquality().hash(_recipes),selectedKitchenId,category,const DeepCollectionEquality().hash(_pantryIds));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_kitchens),const DeepCollectionEquality().hash(_recipes),selectedKitchenId,category,const DeepCollectionEquality().hash(_pantryIds),healthyOnly);
 }
 
 @override
 String toString() {
-    return 'DiscoverState(kitchens: $kitchens, recipes: $recipes, selectedKitchenId: $selectedKitchenId, category: $category, pantryIds: $pantryIds)';
+    return 'DiscoverState(kitchens: $kitchens, recipes: $recipes, selectedKitchenId: $selectedKitchenId, category: $category, pantryIds: $pantryIds, healthyOnly: $healthyOnly)';
 }
 
 
@@ -278,7 +282,7 @@ abstract mixin class _$DiscoverStateCopyWith<$Res> implements $DiscoverStateCopy
   factory _$DiscoverStateCopyWith(_DiscoverState value, $Res Function(_DiscoverState) _then) = __$DiscoverStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category, Set<String> pantryIds
+ List<Kitchen> kitchens, List<Recipe> recipes, String selectedKitchenId, MealCategory category, Set<String> pantryIds, bool healthyOnly
 });
 
 
@@ -295,14 +299,15 @@ class __$DiscoverStateCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,Object? pantryIds = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? kitchens = null,Object? recipes = null,Object? selectedKitchenId = null,Object? category = null,Object? pantryIds = null,Object? healthyOnly = null,}) {
   return _then(_DiscoverState(
 kitchens: null == kitchens ? _self._kitchens : kitchens // ignore: cast_nullable_to_non_nullable
 as List<Kitchen>,recipes: null == recipes ? _self._recipes : recipes // ignore: cast_nullable_to_non_nullable
 as List<Recipe>,selectedKitchenId: null == selectedKitchenId ? _self.selectedKitchenId : selectedKitchenId // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as MealCategory,pantryIds: null == pantryIds ? _self._pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,
+as Set<String>,healthyOnly: null == healthyOnly ? _self.healthyOnly : healthyOnly // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

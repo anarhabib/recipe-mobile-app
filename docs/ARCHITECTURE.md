@@ -233,6 +233,7 @@ The app is in Azerbaijani (main), Russian and English.
 These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): free services only, a free limit stops a feature and never charges, food-only content, no ads.
 
 **Feature flags and plan (Phase 4)**
+- `core/notices/`: the phone's notifications. `PhoneNotices` is the one way to the plugin, and `NoticeId` keeps the ids of the cooking timer and the goal notifications apart.
 - `core/flags/`: a `Feature` enum and `FeatureFlags.isOn(feature)`, which combines the cached `feature_flags` row with the app's version and the user's plan. `accessTo(feature)` also tells *off* from *needs Plus*, for the paywall. Widgets ask `featureFlagsProvider` and never compare plans or versions themselves.
 - Defaults are in the code and off, so a first start without internet, or a missing row, is safe.
 - `profiles.plan` and `trust_level` are written only by Edge Functions with the service role. RLS refuses any update of them from the app. The app may read RevenueCat's customer info to unlock right after a purchase, but the server's plan is the truth.
@@ -246,6 +247,7 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - The phone's lists stay the ones the app reads and writes; without an account nothing changes. `AccountSync` copies them to the account in the background.
 - For each list the phone saves what the server last had (`SyncedCopy`). `RowMerge` compares the phone, that copy and the server, so it can tell a new row from one that was removed elsewhere. Changes are kept per row; when two phones change the same row, the later sync wins.
 - A new list needs: a table with RLS (`user_id` points to `auth.users`, never to `profiles`), a `SyncedTable` in the feature's `data/`, two `StoreKey`s (the new copy also in `SyncedCopy`), and a line in `syncedTables`.
+- The user's body (`BodyProfileStore`) is health data and stays on the phone on purpose: never synced, sent or logged. Only the goals made from it sync.
 - Logging out leaves the lists on the phone. Another account gets only rows that were never sent.
 
 **Who may see what (Phase 8)**

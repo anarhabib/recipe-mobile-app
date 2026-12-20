@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
@@ -89,7 +90,9 @@ void main() {
       expect(menemenName, findsNothing);
     });
 
-    testWidgets('the button on the last page opens Discover', (tester) async {
+    testWidgets('the button on the last page asks for the body', (
+      tester,
+    ) async {
       await openApp(tester);
 
       await tester.tap(find.text('Növbəti'));
@@ -100,7 +103,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.byType(DiscoverScreen), findsOneWidget);
+      expect(find.byType(BodyScreen), findsOneWidget);
     });
 
     testWidgets('swiping turns the page', (tester) async {
@@ -112,10 +115,18 @@ void main() {
       expect(find.bySemanticsLabel('Səhifə 2 / 3'), findsOneWidget);
     });
 
-    testWidgets('Skip opens Discover', (tester) async {
+    testWidgets('Skip asks for the body, and that can be skipped too', (
+      tester,
+    ) async {
       await openApp(tester);
 
       await tester.tap(find.text('Keç'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BodyScreen), findsOneWidget);
+
+      await tester.ensureVisible(find.text('İndi yox'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('İndi yox'));
       await tester.pumpAndSettle();
 
       expect(find.byType(DiscoverScreen), findsOneWidget);

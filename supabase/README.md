@@ -40,8 +40,8 @@ app may read its own row and write only `id` and `handle`; `plan` and
 account. The security advisor warns that signed-in users can call it: that is
 on purpose.
 
-`favorites`, `pantry_items`, `basket_recipes`, `basket_own_items` and
-`meal_logs` hold what a user keeps in the account. Everyone reads and writes
+`favorites`, `pantry_items`, `basket_recipes`, `basket_own_items`,
+`meal_logs` and `daily_goals` hold what a user keeps in the account. Everyone reads and writes
 only their own rows, and deleting the account deletes them.
 
 Set up by hand in the dashboard of `nush-dev`:

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
+import 'package:mise/features/recipes/domain/entities/food_group.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 import 'seed_json.dart';
@@ -187,6 +188,12 @@ void _expectBelievableNutrition(Json ingredient) {
 
   expect(protein + carbs + fat, lessThanOrEqualTo(100), reason: '$id');
   expect(fiber, lessThanOrEqualTo(carbs));
+  // USDA counts and our rounding differ a little.
+  expect(numberOf(ingredient, 'saturates'), lessThanOrEqualTo(fat + 0.5));
+  expect(numberOf(ingredient, 'sugars'), lessThanOrEqualTo(carbs + 0.5));
+  expect(numberOf(ingredient, 'salt'), inInclusiveRange(0, 100));
+  final group = ingredient['food_group'] as String?;
+  expect(FoodGroup.fromCode(group), isNotNull, reason: '$id');
   expect((calories - atwater).abs(), lessThanOrEqualTo(allowed), reason: '$id');
   expect(numberOf(ingredient, 'grams_per_unit'), greaterThan(0));
   if (ingredient['unit'] == 'g') {

@@ -15,6 +15,9 @@ typedef RecipeDetailFrame = ({
 /// They place this screen's pieces and are not part of the shared spacing
 /// scale in `AppSpacing`.
 abstract final class RecipeDetailLayout {
+  /// The icon of the note about salt, fat and sugar.
+  static const noteIcon = 18.0;
+
   // Top: the round buttons over the full-width photo.
   static const headerIcon = 22.0;
 
@@ -49,13 +52,7 @@ abstract final class RecipeDetailLayout {
   static const handleHeight = 5.0;
   static const handleTop = 10.0;
 
-  // Servings stepper (14).
-  static const stepCircle = 36.0;
-  static const stepIcon = 18.0;
-  static const stepCountWidth = 44.0;
-  static const stepPlusFill = 0.86;
-  static const stepDisabled = 0.4;
-  static const stepPressedScale = 0.97;
+  // Amounts that change with the servings (14).
   static const numberShift = 8.0;
 
   // Nutrition card (13).

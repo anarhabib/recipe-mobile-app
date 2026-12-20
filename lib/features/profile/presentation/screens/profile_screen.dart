@@ -9,18 +9,24 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/healthy_only_row.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/nutrition/data/daily_goals_store.dart';
+import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/presentation/widgets/account_row.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
 import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
+import 'package:mise/features/profile/presentation/widgets/profile_top.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
+import 'package:mise/features/recipes/data/healthy_only.dart';
 
-/// The Profile tab: the app's language, the account, the favorite recipes,
-/// the pantry, and a small link to the photo credits at the bottom. Goals
-/// join it in their own task.
+/// The Profile tab: who is signed in, the app's language, the favorite
+/// recipes, the pantry, the daily goals, the healthy dishes switch, and a
+/// small link to the photo credits at the bottom. Without an account, a row
+/// offers to log in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -66,19 +72,22 @@ class _Content extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
+    final account = ref.watch(accountStoreProvider);
 
     return Column(
       crossAxisAlignment: .start,
       children: [
-        const RiseIn(child: _Title()),
+        const RiseIn(child: ProfileTop()),
         const SizedBox(height: AppSpacing.gap14),
         RiseIn(
           order: 1,
           child: LanguageRow(selected: selected, onSelected: onSelected),
         ),
         const SizedBox(height: AppSpacing.gap14),
-        const RiseIn(order: 2, child: AccountRow()),
-        const SizedBox(height: AppSpacing.gap10),
+        if (!account.isSignedIn || account.needsSomething) ...const [
+          RiseIn(order: 2, child: AccountRow()),
+          SizedBox(height: AppSpacing.gap10),
+        ],
         RiseIn(
           order: 3,
           child: ProfileLinkRow(
@@ -102,26 +111,32 @@ class _Content extends ConsumerWidget {
             onTap: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
           ),
         ),
+        const SizedBox(height: AppSpacing.gap10),
+        RiseIn(
+          order: 5,
+          child: ProfileLinkRow(
+            icon: Icons.flag_outlined,
+            iconColor: Theme.of(context).colorScheme.primary,
+            title: texts.goals,
+            detail: texts.diaryKcal(
+              ref.watch(dailyGoalsStoreProvider).of(Nutrient.calories),
+            ),
+            onTap: () => unawaited(context.pushNamed(AppRoute.goals.name)),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.gap10),
+        RiseIn(
+          order: 6,
+          child: HealthyOnlyRow(
+            isOn: ref.watch(healthyOnlyProvider),
+            onTap: ref.read(healthyOnlyProvider.notifier).toggle,
+          ),
+        ),
         const Spacer(),
         PhotoCreditsLink(
           onTap: () => unawaited(context.pushNamed(AppRoute.photoCredits.name)),
         ),
       ],
-    );
-  }
-}
-
-class _Title extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      header: true,
-      child: Text(
-        AppLocalizations.of(context).navProfile,
-        style: AppTypography.h1,
-      ),
     );
   }
 }

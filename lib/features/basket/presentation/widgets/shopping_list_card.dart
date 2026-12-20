@@ -72,12 +72,13 @@ class ShoppingListCard extends StatelessWidget {
               // Near the top, where the keyboard never covers it. The key
               // keeps its text when the note above appears.
               OwnItemField(key: const ValueKey('field'), onAdd: onAddOwn),
-              for (final item in state.ownItems)
+              for (final (index, item) in state.ownItems.indexed)
                 OwnItemRow(
                   key: ValueKey(item.name),
                   item: item,
                   onTap: () => onOwnTap(item),
                   onRemove: () => onOwnRemove(item),
+                  showsHint: index == 0,
                 ),
               for (final item in state.items)
                 _Item(

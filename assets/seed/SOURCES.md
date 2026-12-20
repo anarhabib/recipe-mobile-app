@@ -103,3 +103,109 @@ raw unless the name says cooked. Open one at
 | Sugar (`sugar`) | 169655 |
 | Wine vinegar (`vinegar`) | 172240 |
 | Sunflower oil (`sunflower-oil`) | 171025 |
+
+## Saturates, sugars and salt
+
+For "Only healthy dishes" (`docs/HEALTHY_FOOD.md`), per 100 g. From USDA SR Legacy
+(April 2018), the food with this id. Salt is sodium × 2.5. Where USDA has no
+value, we count the worst case. `food_group` is our own sorting by the
+portions in that file.
+
+| Ingredient | USDA id | Note |
+|---|---|---|
+| Basmati rice (`basmati-rice`) | 168877 |  |
+| Lamb shoulder (`lamb-shoulder`) | 172553 |  |
+| Ghee (`ghee`) | 171314 |  |
+| Dried apricots (`dried-apricots`) | 173941 |  |
+| Roasted chestnuts (`chestnuts`) | 170190 |  |
+| Golden raisins (`golden-raisins`) | 168164 |  |
+| Saffron (`saffron`) | 170934 | no sugars in USDA: all carbs without fiber counted |
+| Thin lavash (`thin-lavash`) | 174915 |  |
+| Red lentils (`red-lentils`) | 174284 | sugars from 172420 |
+| Onion (`onion`) | 170000 |  |
+| Tomato paste (`tomato-paste`) | 170459 |  |
+| Carrot (`carrot`) | 170393 |  |
+| Butter (`butter`) | 173430 |  |
+| Potato gnocchi (`potato-gnocchi`) | label | [Lidl, 4056489041917](https://world.openfoodfacts.org/product/4056489041917) |
+| Basil (`basil`) | 172232 |  |
+| Pine nuts (`pine-nuts`) | 170591 |  |
+| Parmesan (`parmesan`) | 170848 |  |
+| Olive oil (`olive-oil`) | 171413 |  |
+| Garlic (`garlic`) | 169230 |  |
+| Cherry tomatoes (`cherry-tomatoes`) | 170457 |  |
+| Sushi rice (`sushi-rice`) | 168931 | sugars from 168877 |
+| Salmon (`salmon`) | 175167 |  |
+| Edamame (`edamame`) | 168411 |  |
+| Avocado (`avocado`) | 171705 |  |
+| Soy sauce (`soy-sauce`) | 174277 |  |
+| Sesame seeds (`sesame-seeds`) | 170150 |  |
+| Cooked black beans (`black-beans`) | 173735 |  |
+| Sweet corn (`sweet-corn`) | 169998 |  |
+| Tomato (`tomato`) | 170457 |  |
+| Lime (`lime`) | 168155 |  |
+| Coriander (`coriander`) | 169997 |  |
+| Flour (`flour`) | 168894 |  |
+| Spinach (`spinach`) | 168462 |  |
+| Spring onion (`spring-onion`) | 170005 |  |
+| Dill (`dill`) | 172233 | no sugars in USDA: all carbs without fiber counted |
+| Brined grape leaves (`grape-leaves`) | 169393 | no sugars in USDA: all carbs without fiber counted |
+| Minced lamb (`minced-lamb`) | 174370 |  |
+| Mint (`mint`) | 173474 | no sugars in USDA: all carbs without fiber counted |
+| Yogurt (`yogurt`) | 171284 |  |
+| Eggs (`eggs`) | 171287 |  |
+| Green pepper (`green-pepper`) | 170427 |  |
+| Salt (`salt`) | 173468 |  |
+| Water (`water`) | none | tap water |
+| Lamb tail fat (`lamb-tail-fat`) | 174309 |  |
+| Sumac (`sumac`) | label | [Sultan, 4260000931124](https://world.openfoodfacts.org/product/4260000931124); all its fat counted as saturated, the label gives none |
+| Pecorino Romano (`pecorino`) | 171249 |  |
+| Sesame oil (`sesame-oil`) | 171016 |  |
+| Ground cumin (`cumin`) | 170923 |  |
+| Long-grain rice (`long-grain-rice`) | 168877 |  |
+| Potato (`potato`) | 170026 |  |
+| Dried mint (`dried-mint`) | 172239 | no sugars in USDA: all carbs without fiber counted |
+| Pul biber (`pul-biber`) | 170932 |  |
+| Lemon (`lemon`) | 167746 |  |
+| Boneless chicken thigh (`chicken-thigh`) | 173627 |  |
+| Chicken breast (`chicken-breast`) | 171077 |  |
+| Chicken with skin (`chicken-with-skin`) | 171447 |  |
+| Minced chicken (`minced-chicken`) | 171116 |  |
+| Lean leg of lamb (`lean-lamb`) | 174313 |  |
+| Lean beef (`lean-beef`) | 174055 |  |
+| Lean minced beef (`minced-beef`) | 171790 |  |
+| Fresh tuna (`tuna`) | 175159 |  |
+| Canned tuna in water (`canned-tuna`) | 173709 |  |
+| Sea bass fillet (`sea-bass`) | 175142 |  |
+| Peeled shrimp (`shrimp`) | 175179 |  |
+| Cooked chickpeas (`chickpeas`) | 173801 |  |
+| Cooked white beans (`white-beans`) | 175204 |  |
+| Cooked kidney beans (`kidney-beans`) | 175243 | sugars from 173740 |
+| Bulgur (`bulgur`) | 170688 |  |
+| Firm tofu (`tofu`) | 172475 | no sugars in USDA: all carbs without fiber counted |
+| Corn tortilla (`corn-tortilla`) | 175036 |  |
+| Eggplant (`eggplant`) | 169228 |  |
+| Red bell pepper (`red-pepper`) | 170108 |  |
+| Cucumber (`cucumber`) | 168409 |  |
+| Cabbage (`cabbage`) | 169975 |  |
+| Red cabbage (`red-cabbage`) | 169977 |  |
+| Zucchini (`zucchini`) | 169291 |  |
+| Broccoli (`broccoli`) | 170379 |  |
+| Green beans (`green-beans`) | 169961 |  |
+| Radish (`radish`) | 169276 |  |
+| Celery (`celery`) | 169988 |  |
+| Mushrooms (`mushrooms`) | 169251 |  |
+| Arugula (`arugula`) | 169387 |  |
+| Romaine lettuce (`romaine`) | 169247 |  |
+| Parsley (`parsley`) | 170416 |  |
+| Jalapeño (`jalapeno`) | 168576 |  |
+| Ginger (`ginger`) | 169231 |  |
+| Walnuts (`walnuts`) | 170187 |  |
+| Prunes (`prunes`) | 168162 |  |
+| Pomegranate seeds (`pomegranate-seeds`) | 169134 |  |
+| Greek yogurt (`strained-yogurt`) | 171304 |  |
+| Sour cream (`sour-cream`) | 171257 |  |
+| Mozzarella (`mozzarella`) | 170847 |  |
+| Feta (`feta`) | 173420 |  |
+| Sugar (`sugar`) | 169655 |  |
+| Wine vinegar (`vinegar`) | 172240 |  |
+| Sunflower oil (`sunflower-oil`) | 171025 |  |

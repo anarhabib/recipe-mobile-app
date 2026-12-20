@@ -32,6 +32,13 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
           fiber: $checkedConvert('fiber', (v) => (v as num).toDouble()),
           color: $checkedConvert('color', (v) => v as String),
           icon: $checkedConvert('icon', (v) => v as String),
+          saturates: $checkedConvert(
+            'saturates',
+            (v) => (v as num?)?.toDouble(),
+          ),
+          sugars: $checkedConvert('sugars', (v) => (v as num?)?.toDouble()),
+          salt: $checkedConvert('salt', (v) => (v as num?)?.toDouble()),
+          foodGroup: $checkedConvert('food_group', (v) => v as String?),
           sold: $checkedConvert(
             'sold',
             (v) =>
@@ -43,6 +50,7 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
       fieldKeyMap: const {
         'gramsPerUnit': 'grams_per_unit',
         'caloriesPer100g': 'calories_per_100g',
+        'foodGroup': 'food_group',
       },
     );
 
@@ -59,5 +67,9 @@ Map<String, dynamic> _$IngredientDtoToJson(_IngredientDto instance) =>
       'fiber': instance.fiber,
       'color': instance.color,
       'icon': instance.icon,
+      'saturates': instance.saturates,
+      'sugars': instance.sugars,
+      'salt': instance.salt,
+      'food_group': instance.foodGroup,
       'sold': instance.sold,
     };

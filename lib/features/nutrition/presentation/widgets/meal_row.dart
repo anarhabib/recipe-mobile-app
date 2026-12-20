@@ -4,25 +4,25 @@ import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/remove_button.dart';
+import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
-/// its calories, with a cross to take it out.
+/// its calories. A tap opens the recipe.
 class MealRow extends StatelessWidget {
   const new({
     required this.meal,
     required this.languageCode,
-    required this.onRemove,
+    required this.onOpen,
     super.key,
   });
 
   final DiaryMeal meal;
   final String languageCode;
-  final VoidCallback onRemove;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -34,22 +34,18 @@ class MealRow extends StatelessWidget {
       fill: surface.withValues(alpha: AppGlass.meshCardFill),
       // See WeekStrip: no blur on the smooth gradient.
       blurred: false,
-      child: Row(
-        children: [
-          Expanded(
-            child: _Content(meal: meal, dish: dish),
-          ),
-          RemoveButton(
-            semanticLabel: AppLocalizations.of(context).diaryRemoveMeal(dish),
-            onTap: onRemove,
-          ),
-        ],
+      child: MergeSemantics(
+        child: Pressable(
+          onTap: onOpen,
+          pressedScale: DiaryLayout.mealPressedScale,
+          child: _Content(meal: meal, dish: dish),
+        ),
       ),
     );
   }
 }
 
-/// Everything before the cross. Screen readers hear it as one text.
+/// Everything in the row. Screen readers hear it as one text.
 class _Content extends StatelessWidget {
   const new({required this.meal, required this.dish});
 
@@ -60,28 +56,25 @@ class _Content extends StatelessWidget {
   Widget build(BuildContext context) {
     final calories = meal.nutrition.calories.round();
 
-    return MergeSemantics(
-      child: Padding(
-        // The cross has its own space at the end.
-        padding: const .fromLTRB(
-          DiaryLayout.mealInset,
-          DiaryLayout.mealInset,
-          0,
-          DiaryLayout.mealInset,
-        ),
-        child: Row(
-          spacing: AppSpacing.gap12,
-          children: [
-            MealPhoto(recipe: meal.recipe),
-            Expanded(
-              child: _Names(slot: meal.log.slot, dish: dish),
-            ),
-            Text(
-              AppLocalizations.of(context).diaryKcal(calories),
-              style: AppTypography.labelStrong,
-            ),
-          ],
-        ),
+    return Padding(
+      padding: const .fromLTRB(
+        DiaryLayout.mealInset,
+        DiaryLayout.mealInset,
+        DiaryLayout.mealEnd,
+        DiaryLayout.mealInset,
+      ),
+      child: Row(
+        spacing: AppSpacing.gap12,
+        children: [
+          MealPhoto(recipe: meal.recipe),
+          Expanded(
+            child: _Names(slot: meal.log.slot, dish: dish),
+          ),
+          Text(
+            AppLocalizations.of(context).diaryKcal(calories),
+            style: AppTypography.labelStrong,
+          ),
+        ],
       ),
     );
   }

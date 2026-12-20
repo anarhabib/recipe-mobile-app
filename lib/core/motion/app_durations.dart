@@ -46,6 +46,15 @@ abstract final class AppDurations {
   /// 17
   static const pillSlide = Duration(milliseconds: 400);
 
+  /// 50: a swiped row settles open or closed; a removed one leaves to the
+  /// left, and then its space closes.
+  static const removeSettle = Duration(milliseconds: 350);
+  static const removeSlide = Duration(milliseconds: 250);
+  static const removeCollapse = Duration(milliseconds: 250);
+
+  /// 51: waits for [swipeNudgeDelay] first.
+  static const removeHint = Duration(milliseconds: 1400);
+
   /// 14
   static const numberSwap = Duration(milliseconds: 350);
 

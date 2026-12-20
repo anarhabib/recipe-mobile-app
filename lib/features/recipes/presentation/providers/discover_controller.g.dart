@@ -40,7 +40,7 @@ final class DiscoverControllerProvider
 }
 
 String _$discoverControllerHash() =>
-    r'5634f4e7b543c552b9fed34471894e62138360ad';
+    r'68cbb00129f299a7b89331e434a73efb96b55124';
 
 /// Loads the kitchens and recipes for Discover and remembers the picked
 /// meal category and kitchen.

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/core/widgets/row_icon.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_card.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
 
@@ -38,7 +38,7 @@ class ProfileLinkRow extends StatelessWidget {
           child: Row(
             spacing: AppSpacing.gap12,
             children: [
-              _IconCircle(icon: icon, color: iconColor),
+              RowIcon(icon: icon, color: iconColor),
               // With large text, a long detail goes under the title.
               Expanded(
                 child: Wrap(
@@ -61,26 +61,6 @@ class ProfileLinkRow extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _IconCircle extends StatelessWidget {
-  const new({required this.icon, required this.color});
-
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: ProfileLayout.rowCircle,
-      height: ProfileLayout.rowCircle,
-      decoration: BoxDecoration(
-        color: AppPalette.of(context).oliveTint,
-        shape: .circle,
-      ),
-      child: Icon(icon, size: ProfileLayout.rowIcon, color: color),
     );
   }
 }

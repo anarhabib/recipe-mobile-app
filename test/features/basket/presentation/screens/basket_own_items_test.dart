@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
@@ -13,6 +14,7 @@ import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
 
 import '../../../../app/open_app.dart';
+import '../../../../app/swipe_away.dart';
 import '../../example_basket.dart';
 
 const _twoItems =
@@ -123,8 +125,7 @@ void main() {
     expect(counts(tester), [10]);
     expect(find.byType(KeepAtHomeButton), findsNothing);
 
-    await tester.tap(find.bySemanticsLabel('Çörək: siyahıdan sil'));
-    await tester.pumpAndSettle();
+    await swipeAway(tester, find.widgetWithText(OwnItemRow, 'Çörək'));
     expect(ownNames(tester), ['Salfet']);
   });
 
@@ -227,7 +228,7 @@ void main() {
     });
   }
 
-  testWidgets('screen readers find the tick, the cross and share', (
+  testWidgets('screen readers find the tick, removing and share', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -237,9 +238,15 @@ void main() {
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     expect(
       tester.getSemantics(find.text('Salfet').first),
-      isSemantics(label: 'Salfet', hasToggledState: true, isToggled: true),
+      isSemantics(
+        label: 'Salfet',
+        hasToggledState: true,
+        isToggled: true,
+        customActions: const [
+          CustomSemanticsAction(label: 'Salfet: siyahıdan sil'),
+        ],
+      ),
     );
-    expect(find.semantics.byLabel('Salfet: siyahıdan sil'), findsOne);
     expect(find.semantics.byLabel('Siyahını paylaş'), findsOne);
     semantics.dispose();
   });

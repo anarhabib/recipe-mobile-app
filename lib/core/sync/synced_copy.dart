@@ -45,6 +45,7 @@ class SyncedCopy {
     StoreKey.syncedBasket,
     StoreKey.syncedOwnItems,
     StoreKey.syncedMeals,
+    StoreKey.syncedGoals,
   ];
 
   final String? userId;

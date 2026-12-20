@@ -2,6 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/l10n/localized_text.dart';
 import 'package:mise/core/utils/hex_color.dart';
 import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
+import 'package:mise/features/recipes/domain/entities/food_group.dart';
+import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
@@ -26,12 +28,36 @@ abstract class IngredientDto with _$IngredientDto {
     required double fiber,
     required String color,
     required String icon,
+    double? saturates,
+    double? sugars,
+    double? salt,
+    String? foodGroup,
     SoldDto? sold,
   }) = _IngredientDto;
 
   const new _();
 
   factory fromJson(Map<String, Object?> json) => _$IngredientDtoFromJson(json);
+
+  // Only together: one missing fact could hide an unhealthy dish. A group
+  // that a newer server knows and this app doesn't counts as missing.
+  HealthFacts? get _healthFacts {
+    if ((FoodGroup.fromCode(foodGroup), saturates, sugars, salt) case (
+      final group?,
+      final saturates?,
+      final sugars?,
+      final salt?,
+    )) {
+      return HealthFacts(
+        group: group,
+        saturates: saturates,
+        sugars: sugars,
+        salt: salt,
+      );
+    }
+
+    return null;
+  }
 
   /// Throws a [FormatException] for an unknown unit, icon or way of
   /// selling, or a bad color.
@@ -58,6 +84,7 @@ abstract class IngredientDto with _$IngredientDto {
         fat: fat,
         fiber: fiber,
       ),
+      healthPer100g: _healthFacts,
       color: parseHexColor(color),
       icon: knownIcon,
       sold: sold?.toEntity(),

@@ -21,8 +21,11 @@ import 'package:mise/features/cooking/data/screen_awake.dart';
 import 'package:mise/features/cooking/data/timer_alarm.dart';
 import 'package:mise/features/cooking/data/timer_notices.dart';
 import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
+import 'package:mise/features/nutrition/domain/goal_notifier.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/profile/data/avatar_source.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
 import 'package:mise/features/profile/domain/repositories/account_repository.dart';
@@ -32,6 +35,7 @@ import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart
 
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
+import 'fake_goal_notifier.dart';
 import 'fake_photo.dart';
 import 'fake_sync_remote.dart';
 import 'fake_timer_notifier.dart';
@@ -66,7 +70,8 @@ void turnOffAnimations(WidgetTester tester) {
 ///
 /// [keepAwake] and [ring] replace the phone's screen lock and the cooking
 /// timer's alarm. Null does nothing. [notifier] replaces the notifications,
-/// which aren't allowed by default.
+/// which aren't allowed by default. [goalNotifier] replaces the ones about
+/// the calorie goal.
 ///
 /// [photos] replaces the photos, and then the opening waits for them as in
 /// the real app. Null doesn't wait, so screens can be tested while loading.
@@ -86,6 +91,7 @@ Widget testApp({
   ScreenAwake? keepAwake,
   TimerAlarm? ring,
   TimerNotifier? notifier,
+  GoalNotifier? goalNotifier,
   PhotoSource? photos,
   AccountRepository? accounts,
   Set<Feature> features = const {},
@@ -107,6 +113,7 @@ Widget testApp({
         recipes ?? seededRecipeRepository(),
       ),
       photoSourceProvider.overrideWithValue(photos ?? FakePhoto.new),
+      avatarSourceProvider.overrideWithValue((url) => FakePhoto(url, .card)),
       if (photos == null) openingPhotosProvider.overrideWith((ref) => const {}),
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
@@ -121,6 +128,9 @@ Widget testApp({
         keepAwake ?? ({required on}) async {},
       ),
       timerNoticesProvider.overrideWithValue(notifier ?? FakeTimerNotifier()),
+      phoneGoalNoticesProvider.overrideWithValue(
+        goalNotifier ?? FakeGoalNotifier(),
+      ),
       timerAlarmProvider.overrideWithValue(ring ?? () async {}),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
@@ -156,6 +166,7 @@ Future<void> openApp(
   ScreenAwake? keepAwake,
   TimerAlarm? ring,
   TimerNotifier? notifier,
+  GoalNotifier? goalNotifier,
   AccountRepository? accounts,
   Set<Feature> features = const {},
 }) async {
@@ -174,6 +185,7 @@ Future<void> openApp(
       keepAwake: keepAwake,
       ring: ring,
       notifier: notifier,
+      goalNotifier: goalNotifier,
       accounts: accounts,
       features: features,
     ),

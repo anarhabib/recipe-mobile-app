@@ -3,6 +3,7 @@ import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/category_filter.dart';
+import 'package:mise/features/recipes/domain/services/healthy_check.dart';
 import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 part 'discover_state.freezed.dart';
@@ -19,15 +20,46 @@ abstract class DiscoverState with _$DiscoverState {
 
     /// The ids of the ingredients at home.
     @Default(<String>{}) Set<String> pantryIds,
+
+    /// Whether only healthy dishes are offered.
+    @Default(false) bool healthyOnly,
   }) = _DiscoverState;
 
   const new _();
 
+  /// The recipes to choose from. [recipes] also has the ones the user doesn't
+  /// want to be offered, because a favorite stays a favorite.
+  List<Recipe> get offered {
+    return healthyOnly
+        ? recipes.where(HealthyCheck.isHealthy).toList()
+        : recipes;
+  }
+
+  /// The kitchens to choose from: with [healthyOnly], the ones that have a
+  /// healthy dish.
+  List<Kitchen> get offeredKitchens {
+    if (!healthyOnly) return kitchens;
+
+    final ids = {for (final recipe in offered) recipe.kitchenId};
+
+    return kitchens.where((kitchen) => ids.contains(kitchen.id)).toList();
+  }
+
+  /// The kitchen that is open: the picked one, or the first when the picked
+  /// one is no longer offered.
+  String get openKitchenId {
+    final ids = offeredKitchens.map((kitchen) => kitchen.id);
+
+    return ids.contains(selectedKitchenId)
+        ? selectedKitchenId
+        : ids.firstOrNull ?? selectedKitchenId;
+  }
+
   /// The recipe cards under the category row.
   List<Recipe> get shown => CategoryFilter.recipesFor(
-    recipes,
+    offered,
     category,
-    kitchenId: selectedKitchenId,
+    kitchenId: openKitchenId,
     pantryIds: pantryIds,
   );
 
@@ -50,7 +82,7 @@ abstract class DiscoverState with _$DiscoverState {
 
     final earlier = MealCategory.values.takeWhile((it) => it != choice);
     final taken = {for (final category in earlier) ?coverOf(category)?.id};
-    final matching = CategoryFilter.recipesFor(recipes, choice);
+    final matching = CategoryFilter.recipesFor(offered, choice);
 
     return matching.where((it) => !taken.contains(it.id)).firstOrNull ??
         matching.firstOrNull;
@@ -62,7 +94,7 @@ abstract class DiscoverState with _$DiscoverState {
     final firsts = [
       for (final kitchen in kitchens)
         ?CategoryFilter.recipesFor(
-          recipes,
+          offered,
           MealCategory.kitchens,
           kitchenId: kitchen.id,
         ).firstOrNull,
@@ -72,7 +104,7 @@ abstract class DiscoverState with _$DiscoverState {
   }
 
   /// The kitchen picked under Mətbəxlər.
-  Kitchen? get selectedKitchen => _kitchenById(selectedKitchenId);
+  Kitchen? get selectedKitchen => _kitchenById(openKitchenId);
 
   /// The kitchen [recipe] comes from, or null if the data doesn't have it.
   Kitchen? kitchenOf(Recipe recipe) => _kitchenById(recipe.kitchenId);

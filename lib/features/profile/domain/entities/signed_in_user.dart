@@ -11,5 +11,9 @@ abstract class SignedInUser with _$SignedInUser {
 
     /// The full name from Google. Null for an account made with an email.
     String? fullName,
+
+    /// The address of the photo from Google. Null for an account made with
+    /// an email.
+    String? photoUrl,
   }) = _SignedInUser;
 }

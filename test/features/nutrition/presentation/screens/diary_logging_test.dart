@@ -8,6 +8,7 @@ import 'package:mise/features/nutrition/presentation/widgets/meal_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_day.dart';
 
 import '../../../../app/open_app.dart';
+import '../../../../app/swipe_away.dart';
 import '../../../cooking/presentation/cook_test_helpers.dart';
 import '../../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 
@@ -94,10 +95,7 @@ void main() {
     await start();
     expect(find.byType(MealRow), findsOneWidget);
 
-    final row = tester.widget<MealRow>(find.byType(MealRow));
-    final dish = row.meal.recipe.title.az;
-    await tester.tap(buttonNamed('$dish: gündəlikdən sil'));
-    await tester.pumpAndSettle();
+    await swipeAway(tester, find.byType(MealRow));
     expect(find.byType(MealRow), findsNothing);
 
     await start();

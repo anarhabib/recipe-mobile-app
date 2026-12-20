@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/l10n/localized_text.dart';
+import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
@@ -25,6 +26,9 @@ abstract class Ingredient with _$Ingredient {
     /// The tint behind the ingredient's icon, as ARGB (`0xFFRRGGBB`).
     required int color,
     required IngredientIcon icon,
+
+    /// For `HealthyCheck`. Null when it isn't known.
+    HealthFacts? healthPer100g,
 
     /// How a market sells it. Null when no real pack size is known yet.
     SoldAs? sold,

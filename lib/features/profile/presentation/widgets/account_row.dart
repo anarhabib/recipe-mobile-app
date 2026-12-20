@@ -9,7 +9,8 @@ import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/domain/entities/account_state.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
 
-/// The row on Profile that says who is signed in, or offers to log in.
+/// The row on Profile that offers to log in, or asks for what the account
+/// still misses, such as the `@name`.
 class AccountRow extends ConsumerWidget {
   const new({super.key});
 
@@ -28,13 +29,10 @@ class AccountRow extends ConsumerWidget {
   }
 
   static String _detail(AccountState account, AppLocalizations texts) {
-    final handle = account.handle;
-
     if (!account.isSignedIn) return texts.accountLogIn;
     if (account.needsNewPassword) return texts.newPasswordTitle;
-    if (account.needsHandle) return texts.accountPickName;
 
-    return handle == null ? '' : '@$handle';
+    return texts.accountPickName;
   }
 
   static AppRoute _page(AccountState account) {
