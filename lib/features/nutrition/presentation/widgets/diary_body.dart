@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_rise.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
@@ -36,7 +36,7 @@ class DiaryBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          DiaryRise(
+          RiseIn(
             order: 1,
             child: WeekStrip(
               week: state.week,
@@ -46,7 +46,7 @@ class DiaryBody extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.gap14),
-          DiaryRise(
+          RiseIn(
             order: 2,
             child: RingCard(eaten: state.eaten, languageCode: languageCode),
           ),

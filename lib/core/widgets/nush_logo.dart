@@ -38,6 +38,8 @@ class NushLogo extends StatelessWidget {
           ],
         ),
         style: style.copyWith(color: color),
+        // A drawing: it keeps its size when the phone's text is bigger.
+        textScaler: .noScaling,
       ),
     );
   }

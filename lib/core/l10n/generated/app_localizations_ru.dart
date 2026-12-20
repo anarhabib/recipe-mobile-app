@@ -48,20 +48,55 @@ class AppLocalizationsRu extends AppLocalizations {
   String get welcomeSkip => 'Пропустить';
 
   @override
-  String get welcomeHeadlineLine1 => 'Каждая кухня —';
+  String get welcomeRecipesLight => 'Рецепт';
 
   @override
-  String get welcomeHeadlineLine2 => 'тарелка';
+  String get welcomeRecipesBold => 'на любой вкус.';
 
   @override
-  String get welcomeHeadlineLine3 => 'за тарелкой.';
+  String get welcomeRecipesFind => 'Листайте рецепты кухонь мира и выбирайте.';
 
   @override
-  String get welcomeBody =>
-      'Готовьте блюда кухонь мира и смотрите, что каждая тарелка даёт вашему телу.';
+  String get welcomeRecipesCook =>
+      'Готовьте шаг за шагом, время посчитает таймер.';
 
   @override
-  String get welcomeStartCooking => 'Начать готовить';
+  String get welcomeDiaryLight => 'Что вы едите —';
+
+  @override
+  String get welcomeDiaryBold => 'в цифрах.';
+
+  @override
+  String get welcomeDiaryNutrition =>
+      'Калории, белки, жиры и углеводы каждой порции.';
+
+  @override
+  String get welcomeDiaryLog => 'Записывайте еду в дневник одним касанием.';
+
+  @override
+  String get welcomeBasketLight => 'Всё нужное';
+
+  @override
+  String get welcomeBasketBold => 'уже в корзине.';
+
+  @override
+  String get welcomeBasketList =>
+      'Недостающие продукты собираются в один список.';
+
+  @override
+  String get welcomeBasketPantry =>
+      'Отметьте, что есть дома, и узнайте, что из этого приготовить.';
+
+  @override
+  String get welcomeNext => 'Далее';
+
+  @override
+  String get welcomeStart => 'Начать';
+
+  @override
+  String welcomePage(int page, int count) {
+    return 'Страница $page из $count';
+  }
 
   @override
   String get discoverGreeting => 'Привет!';

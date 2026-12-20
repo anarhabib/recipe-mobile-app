@@ -20,18 +20,18 @@ abstract final class AppTypography {
   /// The white Welcome headline. Its last line is [welcomeHeadlineBold].
   static const welcomeHeadline = TextStyle(
     fontFamily: displayFont,
-    fontSize: 46,
+    fontSize: 40,
     height: 1.08,
     fontWeight: FontWeight.w600,
-    letterSpacing: -1.6,
+    letterSpacing: -1.4,
   );
 
   static const welcomeHeadlineBold = TextStyle(
     fontFamily: displayFont,
-    fontSize: 46,
+    fontSize: 40,
     height: 1.08,
     fontWeight: FontWeight.w800,
-    letterSpacing: -1.6,
+    letterSpacing: -1.4,
   );
 
   static const h1 = TextStyle(
@@ -115,22 +115,23 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  /// The "nush." wordmark at the top of Welcome.
-  static const logo = TextStyle(
+  /// The "nush." wordmark on the small logo badge.
+  static const logoBadge = TextStyle(
     fontFamily: displayFont,
-    fontSize: 26,
+    fontSize: 15,
     height: 1.1,
     fontWeight: FontWeight.w800,
-    letterSpacing: -1,
+    letterSpacing: -0.5,
   );
 
-  /// The wordmark on the splash.
-  static const logoSplash = TextStyle(
+  /// The wordmark on the opening: [logoBadge] three times as big, so it
+  /// shrinks into the badge without a jump.
+  static const logoOpening = TextStyle(
     fontFamily: displayFont,
-    fontSize: 30,
+    fontSize: 45,
     height: 1.1,
     fontWeight: FontWeight.w800,
-    letterSpacing: -1,
+    letterSpacing: -1.5,
   );
 
   /// Small display titles, such as the dish name on a Welcome tag.

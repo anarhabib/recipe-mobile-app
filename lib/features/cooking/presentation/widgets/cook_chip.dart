@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/motion/app_curves.dart';
@@ -13,7 +11,7 @@ import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 /// An ingredient this step needs: its line icon and its name. Chips
-/// pop in one after another (animation 27).
+/// rise in one after another (animation 27).
 class CookChip extends StatelessWidget {
   const new({
     required this.name,
@@ -36,21 +34,19 @@ class CookChip extends StatelessWidget {
     // needed.
     final delayShare = delay.inMicroseconds / total.inMicroseconds;
     final fade = Interval(delayShare, 1, curve: AppCurves.smoothOut);
-    final pop = Interval(delayShare, 1, curve: AppCurves.spring);
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: ReducedMotion.duration(context, total),
       child: _Chip(name: name, icon: icon),
       builder: (context, time, chip) {
-        final popped = pop.transform(time);
-        final scale = lerpDouble(CookLayout.chipScale, 1, popped) ?? 1;
+        final progress = fade.transform(time);
 
         return Opacity(
-          opacity: fade.transform(time),
+          opacity: progress,
           child: Transform.translate(
-            offset: Offset(0, CookLayout.chipRise * (1 - popped)),
-            child: Transform.scale(scale: scale, child: chip),
+            offset: Offset(0, CookLayout.chipRise * (1 - progress)),
+            child: chip,
           ),
         );
       },

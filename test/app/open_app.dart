@@ -147,3 +147,10 @@ Future<void> openApp(
   if (route != AppRoute.welcome) goTo(tester, route);
   await tester.pumpAndSettle();
 }
+
+/// The opening waits for the first, slow frames of the app.
+Future<void> drawFirstFrames(WidgetTester tester) async {
+  for (var frame = 0; frame < 5; frame++) {
+    await tester.pump();
+  }
+}

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/bounce_switch.dart';
+import 'package:mise/core/widgets/glide_switch.dart';
 
 /// "Tell me when Wolt is connected" with its switch. The whole row can be
 /// tapped.
@@ -35,7 +35,7 @@ class NotifyRow extends StatelessWidget {
                     style: AppTypography.caption,
                   ),
                 ),
-                BounceSwitch(isOn: isOn),
+                GlideSwitch(isOn: isOn),
               ],
             ),
           ),

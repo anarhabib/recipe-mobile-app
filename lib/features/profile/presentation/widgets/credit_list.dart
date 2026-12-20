@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/profile/domain/entities/dish_credit.dart';
 import 'package:mise/features/profile/presentation/widgets/credit_card.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_rise.dart';
 
 /// Every photo's card, rising in one after another.
 class CreditList extends StatelessWidget {
@@ -24,7 +24,7 @@ class CreditList extends StatelessWidget {
       spacing: AppSpacing.gap10,
       children: [
         for (final (index, dish) in dishes.indexed)
-          ProfileRise(
+          RiseIn(
             order: index + 1,
             child: CreditCard(
               credit: dish.credit,

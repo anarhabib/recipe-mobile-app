@@ -8,11 +8,24 @@
 abstract final class AppDurations {
   // Shared by several screens.
 
+  /// How every block of content comes in, and how much later each next one
+  /// starts.
+  static const rise = Duration(milliseconds: 400);
+  static const riseStagger = Duration(milliseconds: 100);
+
+  /// 1: the olive screen with the logo holds still, then it shrinks,
+  /// rises and sits down on the logo badge. After the first start the hold is
+  /// shorter.
+  static const openingHold = Duration(milliseconds: 500);
+  static const openingHoldShort = Duration(milliseconds: 200);
+  static const openingLand = Duration(milliseconds: 950);
+
   /// 29
-  static const press = Duration(milliseconds: 200);
+  static const press = Duration(milliseconds: 150);
+  static const pressRelease = Duration(milliseconds: 300);
 
   /// 17
-  static const pillSlide = Duration(milliseconds: 500);
+  static const pillSlide = Duration(milliseconds: 400);
 
   /// 14
   static const numberSwap = Duration(milliseconds: 350);
@@ -21,29 +34,24 @@ abstract final class AppDurations {
   static const checkDraw = Duration(milliseconds: 350);
 
   /// 30
-  static const navSlide = Duration(milliseconds: 550);
-  static const navCircleIntro = Duration(milliseconds: 700);
-  static const navCircleIntroDelay = Duration(milliseconds: 150);
+  static const navSlide = Duration(milliseconds: 400);
 
   /// A tab circle's glass fades to clear, and its icon turns ink.
   static const navFill = Duration(milliseconds: 300);
 
-  /// 32
-  static const lensPress = Duration(milliseconds: 250);
-
   /// 33
-  static const searchMorph = Duration(milliseconds: 600);
-  static const searchFade = Duration(milliseconds: 350);
-  static const searchFadeDelay = Duration(milliseconds: 200);
+  static const searchMorph = Duration(milliseconds: 400);
+  static const searchFade = Duration(milliseconds: 250);
+  static const searchFadeDelay = Duration(milliseconds: 150);
 
   /// 10
-  static const flyToBasket = Duration(milliseconds: 800);
-  static const badgePop = Duration(milliseconds: 500);
+  static const flyToBasket = Duration(milliseconds: 600);
+  static const badgePop = Duration(milliseconds: 300);
   static const badgePopDelay = Duration(milliseconds: 600);
 
   /// 24
-  static const toastEnter = Duration(milliseconds: 700);
-  static const toastExit = Duration(milliseconds: 350);
+  static const toastEnter = Duration(milliseconds: 500);
+  static const toastExit = Duration(milliseconds: 250);
   static const toastVisible = Duration(milliseconds: 3200);
 
   /// A list page, such as Photo credits, fades in over the tabs, and out a
@@ -53,57 +61,27 @@ abstract final class AppDurations {
 
   // Welcome.
 
-  /// 1
-  static const splash = Duration(milliseconds: 1600);
+  /// 2: the next page slides in and its photo fades over the last one.
+  static const welcomePage = Duration(milliseconds: 450);
 
-  /// 2: the full-screen photo settles after the splash.
-  static const photoSettle = Duration(milliseconds: 1400);
-  static const photoSettleDelay = Duration(milliseconds: 1100);
-
-  /// 3
-  static const headlineReveal = Duration(milliseconds: 800);
-  static const headlineDelay = Duration(milliseconds: 1450);
-  static const headlineStagger = Duration(milliseconds: 150);
-
-  /// 31
-  static const knobSlide = Duration(milliseconds: 350);
-
-  /// 5
-  static const ctaPulseLoop = Duration(milliseconds: 1800);
-  static const chevronLoop = Duration(milliseconds: 1400);
-  static const chevronStagger = Duration(milliseconds: 200);
+  /// 4
+  static const pageDot = Duration(milliseconds: 300);
 
   // Discover.
-
-  /// Each block of Discover rises in, a little after the one above it.
-  /// From `Home.dc.html`, not in the catalog.
-  static const discoverRise = Duration(milliseconds: 600);
-  static const discoverHeadlineDelay = Duration(milliseconds: 60);
-  static const discoverCategoriesDelay = Duration(milliseconds: 120);
 
   /// 6
   static const chipSelect = Duration(milliseconds: 300);
 
-  /// 7
-  static const cardReveal = Duration(milliseconds: 600);
-  static const cardPhotoSettle = Duration(milliseconds: 1200);
-  static const cardPill = Duration(milliseconds: 600);
-  static const cardPillDelay = Duration(milliseconds: 250);
-  static const cardStagger = Duration(milliseconds: 80);
-
   /// 39: the card flies away, or springs back after a short swipe.
   static const swipeAway = Duration(milliseconds: 320);
-  static const swipeBack = Duration(milliseconds: 450);
+  static const swipeBack = Duration(milliseconds: 400);
 
   /// 40
   static const swipeNudge = Duration(milliseconds: 1500);
   static const swipeNudgeDelay = Duration(milliseconds: 1200);
 
   /// 9
-  static const likeBurst = Duration(milliseconds: 600);
-
-  /// 8
-  static const cardPress = Duration(milliseconds: 250);
+  static const likePulse = Duration(milliseconds: 450);
 
   /// 34
   static const kitchenRowReveal = Duration(milliseconds: 400);
@@ -115,82 +93,59 @@ abstract final class AppDurations {
 
   /// 11. The photo's flight is the route change, so [heroEnter] is also
   /// how long opening Recipe detail takes.
-  static const heroEnter = Duration(milliseconds: 1100);
-  static const sheetRise = Duration(milliseconds: 800);
-  static const sheetRiseDelay = Duration(milliseconds: 200);
+  static const heroEnter = Duration(milliseconds: 500);
+  static const sheetRise = Duration(milliseconds: 400);
+  static const sheetRiseDelay = Duration(milliseconds: 150);
 
   /// 38
   static const sheetSettle = Duration(milliseconds: 350);
 
   /// Going back from Recipe detail. Not in the catalog: leaving should feel
   /// quicker than arriving.
-  static const heroReturn = Duration(milliseconds: 450);
+  static const heroReturn = Duration(milliseconds: 350);
 
   /// The nutrition card and each ingredient row rise in after the sheet.
   /// From `Recipe.dc.html`, not in the catalog.
-  static const recipeRise = Duration(milliseconds: 500);
-  static const nutritionCardDelay = Duration(milliseconds: 600);
-  static const ingredientDelay = Duration(milliseconds: 700);
-  static const ingredientStagger = Duration(milliseconds: 60);
+  static const nutritionCardDelay = Duration(milliseconds: 300);
+  static const ingredientDelay = Duration(milliseconds: 450);
 
   /// An ingredient row's fill changes when it is ticked. From the HTML.
   static const rowFill = Duration(milliseconds: 250);
 
-  /// 12
-  static const steamLoop = Duration(seconds: 3);
-  static const steamStagger = Duration(seconds: 1);
-
   /// 13
-  static const calorieRing = Duration(milliseconds: 1400);
-  static const calorieRingDelay = Duration(milliseconds: 800);
-  static const macroBar = Duration(milliseconds: 1000);
-  static const macroBarDelay = Duration(milliseconds: 900);
+  static const calorieRing = Duration(milliseconds: 900);
+  static const calorieRingDelay = Duration(milliseconds: 400);
+  static const macroBar = Duration(milliseconds: 700);
+  static const macroBarDelay = Duration(milliseconds: 450);
   static const macroBarStagger = Duration(milliseconds: 100);
 
   /// 16
-  static const buttonMorph = Duration(milliseconds: 450);
+  static const buttonMorph = Duration(milliseconds: 300);
 
   // Diary.
 
-  /// The header, the week and the ring card rise in one after another.
-  /// From `Nutrition.dc.html`, not in the catalog.
-  static const diaryRise = Duration(milliseconds: 600);
-  static const diaryRiseStagger = Duration(milliseconds: 60);
-
   /// 18
-  static const digitRoll = Duration(milliseconds: 900);
-  static const digitStagger = Duration(milliseconds: 60);
+  static const digitRoll = Duration(milliseconds: 600);
+  static const digitStagger = Duration(milliseconds: 40);
 
   /// 19
-  static const diaryRing = Duration(milliseconds: 1100);
+  static const diaryRing = Duration(milliseconds: 800);
   static const diaryRingStagger = Duration(milliseconds: 100);
 
-  /// 20
-  static const mealSwap = Duration(milliseconds: 500);
-  static const mealStagger = Duration(milliseconds: 70);
-
   // Basket.
-
-  /// The header, the recipes and the order card rise in one after another.
-  /// From `Basket.dc.html`, not in the catalog.
-  static const basketRise = Duration(milliseconds: 600);
-  static const basketRiseStagger = Duration(milliseconds: 100);
 
   /// 21
   static const strikeDraw = Duration(milliseconds: 400);
 
-  /// 41
-  static const ownItemRise = Duration(milliseconds: 350);
-
   /// 22
-  static const switchBounce = Duration(milliseconds: 550);
+  static const switchGlide = Duration(milliseconds: 350);
 
   /// 23
   static const glint = Duration(milliseconds: 1400);
   static const glintDelay = Duration(milliseconds: 700);
 
   /// 36
-  static const orderMorph = Duration(milliseconds: 550);
+  static const orderMorph = Duration(milliseconds: 400);
   static const orderLabelFade = Duration(milliseconds: 300);
   static const orderSpinLoop = Duration(milliseconds: 800);
 
@@ -198,37 +153,30 @@ abstract final class AppDurations {
   static const orderSheetEnter = Duration(milliseconds: 400);
   static const orderSheetExit = Duration(milliseconds: 250);
 
-  // Profile.
-
-  /// The header and the cards rise in one after another, as on the Basket.
-  /// Not in the catalog.
-  static const profileRise = Duration(milliseconds: 600);
-  static const profileRiseStagger = Duration(milliseconds: 80);
-
   // How to make.
 
   /// The screen slides up over Recipe detail, and down again a little
   /// faster. Not in the catalog.
-  static const cookEnter = Duration(milliseconds: 500);
-  static const cookReturn = Duration(milliseconds: 350);
+  static const cookEnter = Duration(milliseconds: 400);
+  static const cookReturn = Duration(milliseconds: 300);
 
-  /// The timer ring turns and grows in, and the dot on it pulses while the
+  /// The timer ring grows in, and the dot next to it pulses while the
   /// timer runs. From `Cook.dc.html`, not in the catalog.
-  static const timerRingEnter = Duration(milliseconds: 900);
+  static const timerRingEnter = Duration(milliseconds: 400);
   static const timerPulseLoop = Duration(milliseconds: 1600);
 
   /// 25
-  static const storyProgress = Duration(milliseconds: 600);
+  static const storyProgress = Duration(milliseconds: 400);
 
   /// 26
   static const timerTick = Duration(seconds: 1);
 
   /// 27
-  static const stepSwap = Duration(milliseconds: 550);
+  static const stepSwap = Duration(milliseconds: 400);
   static const chipPopDelay = Duration(milliseconds: 150);
-  static const chipPop = Duration(milliseconds: 450);
-  static const chipStagger = Duration(milliseconds: 70);
+  static const chipPop = Duration(milliseconds: 300);
+  static const chipStagger = Duration(milliseconds: 60);
 
   /// 28
-  static const doneMorph = Duration(milliseconds: 500);
+  static const doneMorph = Duration(milliseconds: 300);
 }

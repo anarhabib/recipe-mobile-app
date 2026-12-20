@@ -7,13 +7,13 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/utils/link_opener.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/light_page.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/profile/presentation/providers/dish_credits.dart';
 import 'package:mise/features/profile/presentation/widgets/credit_list.dart';
 import 'package:mise/features/profile/presentation/widgets/credits_error.dart';
 import 'package:mise/features/profile/presentation/widgets/credits_header.dart';
 import 'package:mise/features/profile/presentation/widgets/credits_loading.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_rise.dart';
 
 /// Who took each dish photo, with links to the original and the license. The
 /// CC BY-SA licenses require it.
@@ -25,9 +25,10 @@ class PhotoCreditsScreen extends ConsumerWidget {
     final credits = ref.watch(dishCreditsProvider);
 
     return LightPage(
+      onBack: () => _goBack(context),
       side: ProfileLayout.cardSide,
       children: [
-        ProfileRise(child: CreditsHeader(onBack: () => _goBack(context))),
+        const RiseIn(child: CreditsHeader()),
         credits.when(
           data: (dishes) => CreditList(
             dishes: dishes,

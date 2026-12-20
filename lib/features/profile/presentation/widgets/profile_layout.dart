@@ -10,7 +10,6 @@ import 'package:mise/core/theme/app_spacing.dart';
 abstract final class ProfileLayout {
   /// Side padding of the cards. Texts outside them use the screen's 20 px.
   static const cardSide = 16.0;
-  static const riseDistance = 22.0;
 
   /// The space between a title and the small line under it.
   static const textGap = 4.0;

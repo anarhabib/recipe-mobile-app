@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Olive (AppColors.olive), behind the Nush launcher icon. -->
+    <!-- Olive (AppColors.olive), behind the launcher icon and on the start screen. -->
     <color name="ic_launcher_background">#4E6A0F</color>
 </resources>

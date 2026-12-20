@@ -5,10 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_back_button.dart';
 import 'package:mise/core/widgets/light_page.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/open_recipe.dart';
@@ -48,11 +47,14 @@ class RecipeListPage extends ConsumerWidget {
     final favoriteIds = ref.watch(favoriteRecipesProvider);
 
     return LightPage(
+      onBack: () =>
+          context.canPop() ? context.pop() : context.goNamed(backTo.name),
       children: [
-        _Header(
-          title: titleOf(discover.value),
-          onBack: () =>
-              context.canPop() ? context.pop() : context.goNamed(backTo.name),
+        RiseIn(
+          child: Semantics(
+            header: true,
+            child: Text(titleOf(discover.value), style: AppTypography.h1),
+          ),
         ),
         discover.when(
           data: (state) {
@@ -66,6 +68,8 @@ class RecipeListPage extends ConsumerWidget {
               kitchenOf: state.kitchenOf,
               missingOf: (recipe) => missingOf?.call(state, recipe),
               isFavorite: (recipe) => favoriteIds.contains(recipe.id),
+              onFavorite: (recipe) =>
+                  ref.read(favoriteRecipesProvider.notifier).toggle(recipe.id),
               languageCode: ref.watch(appLocaleProvider).languageCode,
               onOpen: (recipe) => unawaited(openRecipe(context, recipe)),
             );
@@ -75,25 +79,6 @@ class RecipeListPage extends ConsumerWidget {
             onRetry: () => ref.invalidate(discoverControllerProvider),
           ),
         ),
-      ],
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const new({required this.title, required this.onBack});
-
-  final String title;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .start,
-      spacing: AppSpacing.gap10,
-      children: [
-        GlassBackButton(onTap: onBack),
-        Semantics(header: true, child: Text(title, style: AppTypography.h1)),
       ],
     );
   }

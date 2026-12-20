@@ -15,30 +15,33 @@ double peakOf(Curve curve) {
 }
 
 void main() {
-  test('springy curves go past the end and come back', () {
-    expect(peakOf(AppCurves.spring), greaterThan(1.05));
-    expect(peakOf(AppCurves.softSpring), greaterThan(1.01));
-    expect(peakOf(AppCurves.plateDrop), greaterThan(1));
-    expect(AppCurves.spring.transform(1), 1);
-  });
-
-  test('spring bounces more than softSpring', () {
-    expect(peakOf(AppCurves.spring), greaterThan(peakOf(AppCurves.softSpring)));
-  });
-
-  test('the other curves never go past the end', () {
-    const calmCurves = [
+  test('only the springs go past the end', () {
+    const curves = [
       AppCurves.smoothOut,
+      AppCurves.morph,
       AppCurves.fly,
-      AppCurves.dramatic,
-      AppCurves.switchBounce,
+      AppCurves.glint,
       AppCurves.easeInOut,
       AppCurves.easeOut,
       AppCurves.linear,
     ];
 
-    for (final curve in calmCurves) {
+    for (final curve in curves) {
       expect(peakOf(curve), 1, reason: '$curve');
+    }
+  });
+
+  test('the springs go only a little too far, and end in place', () {
+    expect(peakOf(AppCurves.softSpring), closeTo(1.04, 0.01));
+    expect(peakOf(AppCurves.settle), closeTo(1.03, 0.01));
+    expect(peakOf(AppCurves.tapSpring), closeTo(1.25, 0.01));
+
+    for (final spring in [
+      AppCurves.softSpring,
+      AppCurves.settle,
+      AppCurves.tapSpring,
+    ]) {
+      expect(spring.transform(1), 1);
     }
   });
 }

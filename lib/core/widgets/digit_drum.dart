@@ -29,7 +29,7 @@ class DigitDrum extends StatelessWidget {
       curve: delayedCurve(
         delay: delay,
         duration: duration,
-        curve: AppCurves.softSpring,
+        curve: AppCurves.smoothOut,
       ),
       builder: (context, position, _) {
         final current = position.floor();
@@ -47,8 +47,7 @@ class DigitDrum extends StatelessWidget {
     );
   }
 
-  // The spring goes a little past the digit. Like on a real drum, 0 comes
-  // after 9 there, so there is never an empty gap.
+  // Like on a real drum, 0 comes after 9, so there is never an empty gap.
   Widget _face(int number, double offset) {
     return FractionalTranslation(
       translation: Offset(0, offset),

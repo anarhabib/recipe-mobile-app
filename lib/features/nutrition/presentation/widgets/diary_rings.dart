@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_palette.dart';
@@ -86,7 +85,6 @@ class _Ring extends StatelessWidget {
       trackColor: light.withValues(alpha: DiaryLayout.ringTrackAlpha),
       duration: AppDurations.diaryRing,
       delay: AppDurations.diaryRingStagger * order,
-      curve: AppCurves.softSpring,
     );
   }
 }

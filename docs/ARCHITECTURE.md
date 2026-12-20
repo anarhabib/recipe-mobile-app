@@ -22,7 +22,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Routing | `go_router` | `StatefulShellRoute` for the bottom nav |
 | Models | `freezed_annotation`, `json_annotation`, `freezed` (dev), `json_serializable` (dev), `build_runner` (dev) | Immutable models plus JSON |
 | Fonts | no package | Onest and Inter, bundled in `assets/fonts/`. Not `google_fonts`: its Onest files have no ə |
-| Animation | `flutter_animate` | Entrances, staggers, blur reveals |
+| Animation | `flutter_animate` | Only Recipe detail's photo and sheet. New entrances use our `RiseIn` |
 | Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image` | Recipe photos |
@@ -60,6 +60,7 @@ recipe_app/
 │   ├── bootstrap.dart            ← init Hive, Supabase, logging, error handlers
 │   ├── app/
 │   │   ├── app.dart              ← MaterialApp.router, theme, localization
+│   │   ├── opening/              ← the opening at every start (animation 1): `OpeningSplash`
 │   │   └── router/
 │   │       ├── app_router.dart   ← GoRouter provider, all routes
 │   │       ├── routes.dart       ← route names and paths as constants
@@ -76,13 +77,17 @@ recipe_app/
 │   │   │   ├── app_mesh.dart     ← the mesh gradient's base and glow colors
 │   │   │   └── app_theme.dart    ← ThemeData (Material 3) built from the above
 │   │   ├── motion/
-│   │   │   ├── app_curves.dart   ← smoothOut, spring, softSpring, fly, dramatic
+│   │   │   ├── app_curves.dart   ← smoothOut (default), softSpring, tapSpring, morph, settle, fly, glint
 │   │   │   ├── app_durations.dart
+│   │   │   ├── entrance_gate.dart ← holds every RiseIn while the opening covers the screen
 │   │   │   └── reduced_motion.dart ← helper that reads disableAnimations
 │   │   ├── widgets/              ← shared building blocks
 │   │   │   ├── glass_surface.dart ← frosted glass for every floating surface (DESIGN §1b)
 │   │   │   ├── mesh_background.dart ← shared mesh gradient behind light screens (DESIGN §0, colors in theme/app_mesh.dart)
-│   │   │   ├── pressable.dart    ← press-to-scale wrapper (animation 29)
+│   │   │   ├── rise_in.dart      ← the one entrance of every screen: fade and rise
+│   │   │   ├── pressable.dart    ← press-to-scale wrapper with a light spring back (29)
+│   │   │   ├── glide_switch.dart (22)
+│   │   │   ├── nush_badge.dart   ← the small logo the opening lands on (DESIGN §1f)
 │   │   │   ├── sliding_pill_selector.dart (animations 6, 17, 21)
 │   │   │   ├── progress_ring.dart  ← CustomPainter ring (13, 19, 26)
 │   │   │   ├── rolling_number.dart (18)
@@ -166,6 +171,10 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 ## 7. Motion rules
 
 - Every animation in `docs/DESIGN.md` §4 is built from the shared widgets in `core/widgets/`, and its duration and curve come from `AppDurations` and `AppCurves`.
+- A new page brings its content in with `RiseIn(order: …)`: header 0, the next block 1, and so on. When content must play again (another category or day), give it a new `key`. Don't use `flutter_animate` for new entrances: its timers stay pending in tests.
+- Springs (`softSpring`, `tapSpring`) go above 1: only for position and size, only after a touch. Opacity, blur and color use `smoothOut`.
+- The opening lives above the router and finds the screen's `NushBadge` by itself. A screen that can be the first one shows one `NushBadge`; without it the olive just fades away.
+- The phone's own start screen shows the same logo at the same size: `launch_logo.xml` on Android, `LaunchImage*.png` on iOS. If `AppTypography.logoOpening` changes, make them again.
 - Every animation checks `MediaQuery.disableAnimationsOf(context)` and jumps to the end state when it is true.
 - Dispose every `AnimationController`, and keep 60 fps. Profile with DevTools on a real Android phone before calling an animation done.
 - Use `RepaintBoundary` around animated rings and the glass tab bar. Photos don't spin (DESIGN §1d).

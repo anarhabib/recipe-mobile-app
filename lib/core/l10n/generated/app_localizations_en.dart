@@ -48,20 +48,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeSkip => 'Skip';
 
   @override
-  String get welcomeHeadlineLine1 => 'Every kitchen,';
+  String get welcomeRecipesLight => 'A recipe for';
 
   @override
-  String get welcomeHeadlineLine2 => 'one plate';
+  String get welcomeRecipesBold => 'every craving.';
 
   @override
-  String get welcomeHeadlineLine3 => 'at a time.';
+  String get welcomeRecipesFind =>
+      'Swipe through recipes from kitchens around the world.';
 
   @override
-  String get welcomeBody =>
-      'Cook recipes from kitchens around the world and see what each plate gives your body.';
+  String get welcomeRecipesCook =>
+      'Cook step by step while the timer counts for you.';
 
   @override
-  String get welcomeStartCooking => 'Start cooking';
+  String get welcomeDiaryLight => 'See what you eat';
+
+  @override
+  String get welcomeDiaryBold => 'in numbers.';
+
+  @override
+  String get welcomeDiaryNutrition =>
+      'Calories, protein, fat and carbs for every serving.';
+
+  @override
+  String get welcomeDiaryLog => 'Add a meal to your diary with one tap.';
+
+  @override
+  String get welcomeBasketLight => 'All you need';
+
+  @override
+  String get welcomeBasketBold => 'is in the basket.';
+
+  @override
+  String get welcomeBasketList =>
+      'Missing ingredients go into one shopping list.';
+
+  @override
+  String get welcomeBasketPantry =>
+      'Pick what you have at home and see what you can cook.';
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomePage(int page, int count) {
+    return 'Page $page of $count';
+  }
 
   @override
   String get discoverGreeting => 'Hello!';

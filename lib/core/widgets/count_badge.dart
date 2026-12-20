@@ -10,7 +10,7 @@ import 'package:mise/core/theme/app_typography.dart';
 /// the basket. Zero shows nothing.
 ///
 /// When [count] goes up, the old number stays until the dot that flies to
-/// the basket lands, and then the new one pops in (animation 10).
+/// the basket lands, and then the new one grows in (animation 10).
 ///
 /// It is a drawing: the button around it says the number to screen readers.
 class CountBadge extends StatefulWidget {
@@ -27,8 +27,8 @@ class _CountBadgeState extends State<CountBadge>
   static const _size = 20.0;
   static const _sidePadding = 5.0;
 
-  /// A number that was there already pops from this size, not from nothing.
-  static const _popFrom = 0.6;
+  /// A number that was there already grows from this size, not from nothing.
+  static const _popFrom = 0.8;
 
   static const Duration _wait = AppDurations.badgePopDelay;
   static final Duration _total = _wait + AppDurations.badgePop;
@@ -69,10 +69,10 @@ class _CountBadgeState extends State<CountBadge>
   ({int count, double scale}) _frameAt(double time) {
     if (time < _landed) return (count: _oldCount, scale: 1);
 
-    final progress = AppCurves.spring.transform(
-      (time - _landed) / (1 - _landed),
-    );
-    final from = _oldCount == 0 ? 0.0 : _popFrom;
+    final isNew = _oldCount == 0;
+    final curve = isNew ? AppCurves.softSpring : AppCurves.tapSpring;
+    final progress = curve.transform((time - _landed) / (1 - _landed));
+    final from = isNew ? 0.0 : _popFrom;
 
     return (count: widget.count, scale: from + (1 - from) * progress);
   }

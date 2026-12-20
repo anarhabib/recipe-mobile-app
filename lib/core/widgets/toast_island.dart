@@ -27,7 +27,7 @@ class ToastIsland extends StatelessWidget {
   // Parts of the 0.7 s: the capsule drops in, then stretches. The texts
   // start at 0.3 s.
   static const _drop = Interval(0, 0.35, curve: AppCurves.smoothOut);
-  static const _stretch = Interval(0.35, 1, curve: AppCurves.softSpring);
+  static const _stretch = Interval(0.35, 1, curve: AppCurves.smoothOut);
   static const _text = Interval(0.43, 1, curve: AppCurves.smoothOut);
 
   static const _dropDistance = 14.0;

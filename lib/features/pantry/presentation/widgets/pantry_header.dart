@@ -2,13 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_back_button.dart';
 
-/// The back button, the title and what the pantry is for.
+/// The title and what the pantry is for.
 class PantryHeader extends StatelessWidget {
-  const new({required this.onBack, super.key});
-
-  final VoidCallback onBack;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +15,6 @@ class PantryHeader extends StatelessWidget {
       crossAxisAlignment: .start,
       spacing: AppSpacing.gap10,
       children: [
-        GlassBackButton(onTap: onBack),
         Semantics(
           header: true,
           child: Text(texts.pantry, style: AppTypography.h1),

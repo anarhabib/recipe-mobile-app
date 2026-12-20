@@ -9,15 +9,15 @@ Phone frame: 390 × 844 logical px, which maps 1:1 to Flutter logical pixels. Th
 
 Anar's reference: real food photos carry the design, on a calm off-white page. This section wins over anything older below.
 
-- **Photos are the hero.** Welcome is one full-screen photo with the headline in white over it. Discover is a deck of large photo cards to swipe (§5; 330 px tall), and its *See all* page is a column of them (radius 30, about 250 px tall) with the title in white at the top left, a white 52 px circle with an ↗ arrow at the top right, and a small dark-glass pill at the bottom left (`746 kkal · 20 dəq · 40 q zülal`). The shade behind the title stays at 57% for the top 96 px (a two-line title and the kitchen line), so the small white text keeps 4.5:1 on bright photos. Recipe detail has a full-width photo header (§1d).
+- **Photos are the hero.** Welcome is three pages, each one full-screen photo with a white headline over it (§5). Discover is a deck of large photo cards to swipe (§5; 330 px tall), and its *See all* page is a column of them (radius 30, about 250 px tall) with the title in white at the top left, a white 52 px circle with an ↗ arrow at the top right, and a small dark-glass pill at the bottom left (`746 kkal · 20 dəq · 40 q zülal`). The shade behind the title stays at 57% for the top 96 px (a two-line title and the kitchen line), so the small white text keeps 4.5:1 on bright photos. Recipe detail has a full-width photo header (§1d).
 - **One design language on every screen** (Anar, 2026-12-18): every light screen (Discover, the Recipe sheet, Diary, Basket, later Profile) has the same soft mesh gradient background, three large radial glows on `#F4F5F1`: saffron `#F3BE5E` top right, sage `#BFD06A` middle left, peach `#F09A7C` bottom right, each fading to transparent at about 72%. No hard-edged color circles.
 - **Cards and chips are light glass** on that gradient (white 46–50%, blur 20–22, 1 px white line at 75%), so the glass is always visible. In Flutter: one shared `MeshBackground` widget (a `DecoratedBox` with three `RadialGradient`s) behind every light screen, and `GlassSurface` for cards. Selected chips and the main button are ink; secondary buttons are light glass with ink text; on dark photo screens (Welcome, How to make) the main button is white with ink text.
 - **Dark glass over photos and for strong cards:** buttons, pills and sheets that sit on a photo are dark glass (`rgba(30,32,26,.42–.58)`, blur 16–20, 1 px white line at 18–22%). The tab bar is dark glass (§1c). Light glass cards on light pages are replaced by white cards.
-- **Type:** headlines mix weights, a light line and a bold line (`Hər istəyə` 400 / `dadlı reseptlər` 800, Onest 32). White headline on Welcome is Onest 46, weights 600 and 800.
+- **Type:** headlines mix weights, a light line and a bold line (`Hər istəyə` 400 / `dadlı reseptlər` 800, Onest 32). White headline on Welcome is Onest 40, weights 600 and 800.
 - **Accents:** ink `#18200C` for selected chips and main buttons, white circles for icon buttons, olive and saffron only for small accents (the Diary ring card, the order button, the logo dot).
 - **Round photo chips** (34–50 px, white 2 px ring) sit inline in headlines and in the category chips.
 
-- **Motion (v3.1, 2026-12-18):** one motion language everywhere. Things enter by rising out of a blur; photos settle from a slight zoom; masks open with rounded corners; buttons respond with a spring press and a looping arrow; state changes swap numbers with a blur roll. Loops are rare (the Cook timer pulse, the Welcome CTA): no endless sheen on buttons. Main action buttons are **ink with a white arrow knob** on light screens and white on photo screens; never saffron or colored fills.
+- **Motion (v4, 2026-12-20, Anar's reference video):** calm, never toy-like. Things start quickly and stop softly; **a very light spring only where a finger touched** (Anar's choice, 2026-12-20): a released button, a sliding pill, the tab circle, the switch, the heart, the basket badge and a card let go. It goes past its place once, by 1–5 px. The opening's logo also rises a little above its place and sits down. Entrances, pages and sheets never spring; nothing wobbles or spins. Content enters by fading in while it rises 16 px, one block after another. Buttons shrink about 3% while pressed. State changes swap numbers with a short blur. Only the Cook timer's dot loops. Main action buttons are **ink with a white arrow knob** on light screens and white on photo screens; never saffron or colored fills.
 
 ## 1. Colors
 
@@ -112,14 +112,14 @@ Performance: `BackdropFilter` is expensive. Wrap each glass widget in a `Repaint
 
 ## 1c. Tab bar (glass, with Search as a separate button)
 
-**v3.1 update (Anar's reference, 2026-12-18): four tab circles on a light glass bar, and Search as a separate circle with no bar behind it.** The bar is 266 × 68 with radius 34: **concentric corners**, outer radius = circle radius 29 + padding 5, with the same 5 px gap on every side; light frosted glass (`rgba(255,255,255,.22)`, blur 24, saturate 180%, 1 px white line at 55%, soft shadow), 24 px above the bottom, Inside it sit the four tab circles, each **58 px**, 8 px apart. The Search circle (68 px, as tall as the bar, the same circle glass) stands alone at the right end of the 350 px row. Each inactive circle is its own frosted glass (`rgba(46,44,36,.34)`, blur 18, saturate 170%, 1 px white line at 38%, soft shadow) with a **thin white line icon** (1.7 px stroke). The active tab is a **solid white circle** with the icon in ink; that white circle slides from tab to tab with a spring (animation 30, no squash). The Basket count badge sits on its circle's top-right. **Search morph:** the other three tab circles shrink to 0 and fade, the bar shrinks to hold just the active circle (68 px), and the Search circle stretches into a 270 px white field. Flutter: a `GlassSurface` bar holding a `Row` of `GlassSurface` circles in a `Stack` with an `AnimatedPositioned` white circle behind the icons. Everything below that says "pill" or "capsule" is replaced by this.
+**v3.1 update (Anar's reference, 2026-12-18): four tab circles on a light glass bar, and Search as a separate circle with no bar behind it.** The bar is 266 × 68 with radius 34: **concentric corners**, outer radius = circle radius 29 + padding 5, with the same 5 px gap on every side; light frosted glass (`rgba(255,255,255,.22)`, blur 24, saturate 180%, 1 px white line at 55%, soft shadow), 24 px above the bottom, Inside it sit the four tab circles, each **58 px**, 8 px apart. The Search circle (68 px, as tall as the bar, the same circle glass) stands alone at the right end of the 350 px row. Each inactive circle is its own frosted glass (`rgba(46,44,36,.34)`, blur 18, saturate 170%, 1 px white line at 38%, soft shadow) with a **thin white line icon** (1.7 px stroke). The active tab is a **solid white circle** with the icon in ink; that white circle slides from tab to tab (animation 30, no squash, a very light spring). The Basket count badge sits on its circle's top-right. **Search morph:** the other three tab circles shrink to 0 and fade, the bar shrinks to hold just the active circle (68 px), and the Search circle stretches into a 270 px white field. Flutter: a `GlassSurface` bar holding a `Row` of `GlassSurface` circles in a `Stack` with an `AnimatedPositioned` white circle behind the icons. Everything below that says "pill" or "capsule" is replaced by this.
 
 Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Diary in the HTML; in the app it is part of `ShellScaffold`, so every tab has it.
 
 - **Glass pill** 274 × 64, radius 32, with 4 icon-only tabs and no text labels: Discover (compass, `Icons.explore_outlined`), Diary (journal, `Icons.article_outlined`), Basket (`Icons.shopping_basket_outlined`) and Profile (`Icons.person_outline`); Search is `Icons.search`. Icons are 27 px with a 2 px stroke. Each tab still has an accessibility label (`Semantics(label: ...)` / `tooltip`).
 - **Active tab:** a glass capsule tinted oliveLight at 62%. The icon turns olive with a light olive fill, grows to 1.06, and a 5 px olive dot appears under it. The capsule slides between tabs (animation 30). The Basket tab shows a tomato count badge.
 - **Search** is the most used action, so it gets its own **separate 64 px glass circle**, tinted olive at 88% with a white icon, 12 px to the right of the pill. Total width is 350, sitting 28 px above the bottom.
-- **Search morph:** tapping Search shrinks the pill to a 64 px circle that shows only the active tab's icon (tap it to go back). At the same time, the Search circle stretches to 274 px and becomes a search field with a close button. Width animates over 0.6 s with softSpring (animation 33).
+- **Search morph:** tapping Search shrinks the pill to a 64 px circle that shows only the active tab's icon (tap it to go back). At the same time, the Search circle stretches to 274 px and becomes a search field with a close button. Width animates over 0.4 s with smoothOut (animation 33).
 
 ## 1d. Real photos (no drawn or mock food pictures)
 
@@ -140,9 +140,10 @@ Every ingredient row starts with a line icon (22 px, ink) on a 36 px tile tinted
 
 ## 1f. Logo (Nush, 2026-12-19)
 
-The app is called **Nush**, from *nuş olsun*. The logo is the lowercase word `nush` in Onest 800 with a round **saffron** dot after it, like the end of a sentence. In the app it is `NushLogo` (`onboarding/presentation/widgets/nush_logo.dart`), drawn as text so the bundled font renders it; screen readers hear "Nush".
+The app is called **Nush**, from *nuş olsun*. The logo is the lowercase word `nush` in Onest 800 with a round **saffron** dot after it, like the end of a sentence. In the app it is `NushLogo` (`core/widgets/nush_logo.dart`), drawn as text so the bundled font renders it; screen readers hear "Nush".
 
 - Colors: ink or white word, saffron `#F0A830` dot. On olive `#4E6A0F` the word is paper `#FBFCF7`. In one-color print the dot takes the word's color.
+- **Logo badge** (`NushBadge`, 2026-12-20): the white wordmark at 15 px on a small olive pill, 28 px tall. It is the opening animation's landing place (1), so it stands quietly at one side: top left on Welcome, top right on Discover next to the greeting. Never bigger than this.
 - App icon: an olive square with a paper `n` and the saffron dot. Android uses an adaptive icon (olive background, the mark as foreground and monochrome); iOS uses the full square.
 - Files (the word outlined from Onest 800): `design/brand/` holds `nush-logo.svg`, `nush-logo-white.svg`, `nush-logo-on-olive.svg`, `nush-logo-mono.svg`, `nush-app-icon.svg` and a 1024 px PNG. Design canvas: https://claude.ai/artifact/553vBMPthYhV42XgJKbVNq
 
@@ -155,7 +156,7 @@ Both fonts are bundled in `assets/fonts/`. Don't load them with the `google_font
 
 | Style | Font | Size / line height | Weight | Letter spacing |
 |---|---|---|---|---|
-| hero (Welcome headline) | Onest | 44 / 1.02 | 800 | -1.8 |
+| hero (Welcome headline) | Onest | 40 / 1.08 | 600 and 800 | -1.4 |
 | h1 (screen title) | Onest | 28–32 / 1.05 | 800 | -1 |
 | cardTitle | Onest | 26 / 1.05 | 700 | -0.5 |
 | h2 (section) | Onest | 18 | 700 | 0 |
@@ -176,7 +177,7 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
   - Week strip (Diary): day pill r 18, gap 6, strip radius 24.
   - Diary meal row: photo r 14, gap 9, row radius 23. Recipe ingredient row: swatch r 12, gap 11, row radius 23.
   - Discover photo card r 30: arrow knob 44 (r 22) at inset 8; info pill 34 tall (r 17) at inset 13.
-  - Ink CTA 60 tall (r 30) with a 44 knob (r 22) at inset 8. Welcome CTA 68 (r 34) with a 56 knob at inset 6.
+  - Ink CTA 60 tall (r 30) with a 44 knob (r 22) at inset 8. Welcome CTA: plain white pill, 56 tall.
   - Category chip 44 (r 22): photo 34 (r 17), border 1 + padding 4.
   - Basket order card: CTA and icon circle are 60 (r 30), gap 9, card radius 39. Basket list: pill r 18, gap 18, radius 36. Island toast: icon r 18, gap 11, radius 29.
   In Flutter, compute it instead of typing it: `outerRadius = innerRadius + padding + borderWidth` (add a helper `AppRadii.concentric(inner, gap)` in `lib/core/`).
@@ -192,74 +193,72 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
 
 | Name | CSS | Flutter | Used for |
 |---|---|---|---|
-| `smoothOut` | `cubic-bezier(.2,.8,.2,1)` | `Cubic(0.2, 0.8, 0.2, 1.0)` | Entrances, sheets, fills |
-| `spring` | `cubic-bezier(.34,1.56,.64,1)` | `Cubic(0.34, 1.56, 0.64, 1.0)` | Sliding pills, badges, button morphs |
-| `softSpring` | `cubic-bezier(.34,1.3,.64,1)` | `Cubic(0.34, 1.3, 0.64, 1.0)` | Rings, rolling numbers, bars |
+| `smoothOut` | `cubic-bezier(.2,.8,.2,1)` | `Cubic(0.2, 0.8, 0.2, 1.0)` | The default: entrances, morphs, sheets, rings |
+| `softSpring` | `cubic-bezier(.3,1.35,.5,1)` | `Cubic(0.3, 1.35, 0.5, 1.0)` | Slides after a tap or swipe: pills, tab circle, switch, a card let go. Goes 4% too far, once |
+| `tapSpring` | `cubic-bezier(.3,2,.5,1)` | `Cubic(0.3, 2.0, 0.5, 1.0)` | Small size changes after a tap: released button, heart, badge. 25% too far, but of a 3% change |
+| `morph` | `cubic-bezier(.6,0,.3,1)` | `Cubic(0.6, 0.0, 0.3, 1.0)` | The opening's shrinking: slow start, fast middle, soft stop. Measured from Anar's video |
+| `settle` | `cubic-bezier(.5,0,.3,1.25)` | `Cubic(0.5, 0.0, 0.3, 1.25)` | Only the opening's logo: rises 3% too far and sits down |
 | `fly` | `cubic-bezier(.5,0,.4,1)` | `Cubic(0.5, 0.0, 0.4, 1.0)` | Fly-to-basket arc |
-| `dramatic` | `cubic-bezier(.7,0,.2,1)` | `Cubic(0.7, 0.0, 0.2, 1.0)` | Splash morph |
-| `plateDrop` | `cubic-bezier(.2,.9,.25,1.15)` | `Cubic(0.2, 0.9, 0.25, 1.15)` | Plate drop-in (2) |
-| `switchBounce` | `cubic-bezier(.3,.7,.4,1)` | `Cubic(0.3, 0.7, 0.4, 1.0)` | Switch double bounce (22) |
-| `easeInOut`, `easeOut`, `linear` | the same names | `Curves.easeInOut`, `Curves.easeOut`, `Curves.linear` | Loops, pulse rings, spins and the timer ring |
+| `glint` | `cubic-bezier(.4,0,.2,1)` | `Cubic(0.4, 0.0, 0.2, 1.0)` | Glass glint (23) |
+| `easeInOut`, `easeOut`, `linear` | the same names | `Curves.easeInOut`, `Curves.easeOut`, `Curves.linear` | Loops, spinners and the timer ring |
 
-Suggested packages are `flutter_animate` for entrances and staggers, plus built-in `Hero`, `AnimatedPositioned`, `TweenAnimationBuilder` and `ImageFiltered`.
+Only `softSpring`, `tapSpring` and `settle` go past 1. The strong springs of v3 were removed in v4; don't bring them back, and don't use a spring on anything the user didn't just touch, except the opening's logo.
 
-### Animation catalog
+Entrances use our `RiseIn` (the wait is part of the animation, so it starts when the opening uncovers the screen). Besides that: built-in `Hero`, `AnimatedPositioned`, `TweenAnimationBuilder` and `ImageFiltered`.
+
+### Animation catalog (v4)
 
 | # | Screen | Animation | Duration / delay | Curve | Flutter approach |
 |---|---|---|---|---|---|
-| 1 | Welcome | **Splash morph:** a full olive screen shrinks to a 92 px rounded logo tile, holds, then fades and scales to 0.4 | 1.6 s total (0–30% hold, 30–62% shrink, 80–100% fade) | dramatic | `ClipRRect` with an animated rect and radius in an `AnimationController` |
-| 2 | Welcome | **Photo settle:** the full-screen background photo scales from 1.12 to 1 and fades in after the splash (v3) | 1.4 s at 1.1 s delay | smoothOut | `ScaleTransition` and `FadeTransition` on the photo |
-| 3 | Welcome | **Blur text reveal:** each headline line rises 28 px out of an 8 px blur | 0.8 s, staggered 1.45 / 1.6 / 1.75 s | smoothOut | `flutter_animate`: `.fadeIn().moveY(begin: 28).blur(begin: Offset(8,8))` |
-| 4 | Welcome | **Photo chips in the headline:** two 50 px round dish photos sit inline with lines 1 and 2 and rise in with their line; no endless bobbing (v3) | with animation 3 | smoothOut | Part of each headline line's animation |
-| 5 | Welcome | **CTA pulse ring** on the arrow knob and **chevron shimmer** (››› fading in sequence) | 1.8 s / 1.4 s loops | ease-out | `AnimatedBuilder` drawing the ring with a fading `BoxShadow` |
-| 6 | Home | **Category chip select:** the tapped chip fills ink with white text, the old one turns white; a small press scale | 0.3 s | smoothOut (press: spring) | `AnimatedContainer` per chip |
-| 7 | Home | **Card mask reveal + photo settle (v3.1):** each photo card rises 36 px while a rounded clip opens from 22% inset at the top to full; inside, the photo settles from 1.2 to 1 scale; the dark info pill blurs in 0.25 s after its card. Cards stagger 80 ms and replay when the category changes | card 0.6 s; photo 1.2 s; pill 0.6 s | smoothOut | One `AnimationController` per card (`PhotoCardMotion`), and a new key per category so the cards are rebuilt. No `AnimatedSwitcher`: a dish in two categories would put the same Hero tag on screen twice |
-| 8 | Home | *(removed in v3: no 3D tilt on the photo cards; a press scale of 0.97 instead)* | 0.25 s | smoothOut | `Pressable` |
-| 9 | Discover | **Like burst:** when a recipe is saved, the heart button's heart scales to 1.4, and 6 dots shoot 44 px outward from behind the button and fade | 0.45 s / 0.6 s | spring / smoothOut | Scale tween plus 6 `Transform.translate` dots rotated 60° apart |
-| 10 | Recipe | **Fly to basket:** a saffron dot arcs from the + button to the basket icon, then the badge pops in | 0.8 s; badge 0.5 s at 0.6 s | fly; badge spring | `Overlay` entry plus a quadratic Bézier path; badge `ScaleTransition` |
-| 11 | Recipe | **Photo header entrance:** the full-width photo settles from 1.12 scale and fades in (no spin); the sheet slides up 120 px over it | 1.1 s; sheet 0.8 s at 0.2 s | smoothOut | `Hero(tag: 'photo-${recipe.id}')` from the Discover card's photo to the full-width header (the Hero animates the shape with `flightShuttleBuilder` / `ClipRRect` radius) |
-| 12 | Recipe | **Steam wisps:** three bars rise and fade in a loop | 3 s loop, staggered 1 s | ease-in-out | `flutter_animate` loop |
-| 13 | Recipe | **Calorie ring draw and macro bars fill** | ring 1.4 s at 0.8 s; bars 1 s at 0.9 / 1 / 1.1 s | smoothOut | `TweenAnimationBuilder<double>` and `CustomPainter` arc |
+| 1 | Every app start | **Opening:** the phone's own start screen is olive with the white logo in the middle, so the logo is there from the first moment. The app draws the same picture, holds it, then the olive and the logo shrink to the size of the small logo badge (the height ahead of the width and the corners round early, so it is a soft pill on the way, never a square), rise towards the side of the screen, go a little above the badge's place and sit down on it. The real badge is hidden until then. The page below starts its entrance when the olive has mostly left | hold 0.5 s (0.2 s after the first start), landing 0.95 s (size in the first 60%, rise from 25%) | size morph, rise settle | `OpeningSplash` above the router; size and centre move separately to the `NushBadge` it finds; `EntranceGate` holds the page's `RiseIn`s |
+| 2 | Welcome | **Photo cross-fade:** the pages' photos fade into each other as the pages are swiped | follows the finger, or 0.45 s | smoothOut | `Opacity` from `PageController.page` |
+| 3 | Welcome | **Entrance:** headline, feature lines and button rise one after another | 0.4 s, 0.1 s apart | smoothOut | `RiseIn` |
+| 4 | Welcome | **Page dots:** the open page's dot is a longer pill | 0.3 s | smoothOut | `AnimatedContainer` |
+| 5 | Welcome | **Button label:** "Növbəti" swaps to "Başla" on the last page | 0.35 s | smoothOut | `BlurSwap` |
+| 6 | Home | **Category chip select:** the tapped chip fills ink with white text, the old one turns white | 0.3 s | smoothOut | `AnimatedContainer` per chip |
+| 7 | Home | **Photo cards come in:** each card fades in, rises 16 px and grows from 96%, one after another. Plays again when the category changes | 0.4 s, 0.1 s apart | smoothOut | `RiseIn`, and a new key per category so the cards are rebuilt. No `AnimatedSwitcher`: a dish in two categories would put the same Hero tag on screen twice |
+| 9 | Discover | **Like:** when a recipe is saved, the heart grows to 1.15 and back | 0.45 s | smoothOut up, tapSpring back | `TweenSequence` |
+| 10 | Recipe | **Fly to basket:** a saffron dot arcs from the button to the basket icon and fades into it, then the badge grows in | 0.6 s; badge 0.3 s at 0.6 s | fly; badge softSpring, then tapSpring | `Overlay` entry plus a quadratic Bézier path |
+| 11 | Recipe | **Card opens into the recipe:** the card's photo grows into the full-width header while the page fades in; the sheet rises 40 px, then its blocks rise one after another | 0.5 s; sheet 0.4 s at 0.15 s; blocks 0.4 s from 0.3 s | smoothOut | `Hero(tag: 'photo-${recipe.id}')` with `flightShuttleBuilder` for the corners |
+| 13 | Recipe | **Calorie ring draw and macro bars fill** | ring 0.9 s at 0.4 s; bars 0.7 s from 0.45 s, 0.1 s apart | smoothOut | `TweenAnimationBuilder<double>` and `CustomPainter` arc |
 | 14 | Recipe | **Number swap:** servings and amounts blur-swap up or down when +/− is tapped | 0.35 s | smoothOut | `AnimatedSwitcher` with fade, slide and blur |
 | 15 | Recipe, Basket | **Check draw:** the circle fills and the check mark draws along its path | 0.35 s | smoothOut | `CustomPainter` using `PathMetric.extractPath` |
-| 16 | Recipe | **Button morph:** "Add 6 to basket" becomes an outlined "In your basket · View" | 0.45 s | spring | `AnimatedSwitcher` with scale 0.9 and blur |
-| 17 | Nutrition | **Sliding day pill** | 0.5 s | spring | `AnimatedPositioned` |
-| 18 | Nutrition | **Rolling kcal digits:** each digit rolls like a drum, staggered 60 ms per digit | 0.9 s | softSpring | Column of 0–9 per digit inside a `ClipRect` with `AnimatedSlide`, or the `animated_flip_counter` package |
-| 19 | Nutrition | **Concentric rings** animate to new values, staggered 0 / 0.1 / 0.2 s | 1.1 s | softSpring | `TweenAnimationBuilder` per ring |
-| 20 | Nutrition | **Meal list swap:** rows blur in with a 70 ms stagger when the day changes | 0.5 s | smoothOut | `flutter_animate` with `interval` |
+| 16 | Recipe | **Button morph:** "Add 6 to basket" becomes an outlined "In your basket · View", growing from 96% | 0.3 s | smoothOut | `BlurSwap` |
+| 17 | Nutrition, Profile | **Sliding pill** | 0.4 s | softSpring | `AnimatedPositioned` |
+| 18 | Nutrition | **Rolling kcal digits:** each digit rolls like a drum | 0.6 s, 40 ms apart | smoothOut | `DigitDrum` |
+| 19 | Nutrition | **Concentric rings** animate to new values | 0.8 s, 0.1 s apart | smoothOut | `TweenAnimationBuilder` per ring |
+| 20 | Nutrition | **Meal list swap:** rows rise in when the day changes | 0.4 s, 70 ms apart | smoothOut | `RiseIn` |
 | 21 | Basket | **Strike draw (v3.1):** checking an item draws a 1.5 px line across its name from left to right (and erases it right to left), while the row fades to 50% | 0.4 s | smoothOut | `CustomPainter` or `AnimatedContainer` width under the text in a `Stack` |
-| 22 | Basket | **Switch double bounce:** the thumb overshoots 6 px, comes back 3 px, then settles | 0.55 s | `Cubic(.3,.7,.4,1)` | `TweenSequence` |
+| 22 | Basket | **Switch:** the thumb glides to the other side | 0.35 s | softSpring | `AnimatedAlign` |
 | 23 | Basket | **Glass glint (v3.1):** once, when the order card appears, a soft white highlight sweeps across the light glass card like light on glass. Not a loop | 1.4 s at 0.7 s | `Cubic(.4,0,.2,1)` | `ShaderMask` with a moving `LinearGradient`, played once |
-| 24 | Basket | **Island toast (v3.1):** a dark glass pill drops 14 px from the top, starts as a small capsule (clip inset 38% each side) and stretches to full width with a spring; icon and text blur in after it. Hides after about 3 s | 0.7 s; contents 0.4 s at 0.3 s | spring | `OverlayEntry` with `AnimatedContainer` width plus `flutter_animate` on the contents |
+| 24 | Basket | **Island toast:** a dark glass pill drops 14 px from the top, starts as a small capsule and opens to full width; icon and text sharpen in after it. Hides after about 3 s | 0.5 s | smoothOut | `ToastIsland` |
 | 25 | Cook | **Story progress bar:** finished steps are full, and the current step fills with the timer | 0.6 s per change | smoothOut | `AnimatedFractionallySizedBox` |
 | 26 | Cook | **Timer ring:** fills linearly every second and turns saffron when the time is up | 1 s linear | linear | `CustomPainter` with `Timer.periodic` |
-| 27 | Cook | **Directional step swap:** text slides ±40 px from the side you navigate toward, out of a 10 px blur; ingredient chips pop in with a 70 ms stagger | 0.55 s; chips 0.45 s | smoothOut / spring | `AnimatedSwitcher` with a direction-aware `SlideTransition` |
-| 28 | Cook | **Done morph:** the last step's button bounces into "Done · log this meal" | 0.5 s | spring | Scale 0.6 → 1.15 → 1 |
-| 29 | All | **Press feedback:** buttons scale to 0.92–0.97 while pressed | 0.2 s | spring | A `GestureDetector` with an `AnimatedScale` wrapper widget |
-| 30 | All tabs | **Sliding glass capsule:** the tinted glass capsule slides from the open tab to the tapped one, squashing slightly as it moves (scaleX 1.15 / scaleY 0.9 mid-way) and settling with a spring. On first show it grows from scaleX 0.35 / scaleY 1.25. Icon-only since the glass redesign (was a label pill in task 2.9) | 0.5 s slide; 0.7 s first show at 0.15 s | spring | `AnimatedPositioned` plus a `TweenSequence` scale on the capsule |
-| 31 | Welcome | **Slide to start:** drag the knob to the right; past 70% it runs to the end and opens Discover, otherwise it slides back. The label and arrows fade as the knob moves. A tap does the same, for people who can't drag. Added in task 2.9 | 0.35 s | smoothOut | Horizontal-drag `GestureDetector` driving an `AnimationController` |
-| 32 | Tab bar | **Lens press:** a tab or the Search button grows to 1.12 while pressed, like a magnifying lens | 0.25 s | spring | `Pressable` with a larger scale |
-| 33 | Tab bar | **Search morph:** the tab pill shrinks to a 64 px circle showing the active icon while the Search circle stretches into a search field; contents cross-fade | 0.6 s width; 0.35 s fade at 0.2 s | softSpring (width), smoothOut (fade) | Two `AnimatedContainer` widths in a `Row`, plus `AnimatedSwitcher` for their contents |
+| 27 | Cook | **Directional step swap:** text slides ±24 px from the side you navigate toward, out of a light blur; ingredient chips rise in after it | 0.4 s; chips 0.3 s, 60 ms apart | smoothOut | `BlurSwap`, `CookChip` |
+| 28 | Cook | **Done:** the last step's button fades in, growing from 96% | 0.3 s | smoothOut | `DoneMorph` |
+| 29 | All | **Press feedback:** buttons, chips, cards and tabs shrink to 0.97 (rows and big cards 0.98) while pressed, and spring back softly when let go | 0.15 s in, 0.3 s back | smoothOut in, tapSpring back | `Pressable` |
+| 30 | All tabs | **Tab bar:** rises in from 16 px below the first time; the white circle slides from the open tab to the tapped one | 0.4 s; slide 0.4 s | smoothOut; slide softSpring | `RiseIn`; `TweenAnimationBuilder` |
+| 33 | Tab bar | **Search morph:** the tab bar shrinks to a circle with the active icon while the Search circle stretches into a search field; contents cross-fade | 0.4 s width; 0.25 s fade at 0.15 s | smoothOut | One value drives both widths |
 | 34 | Home | **Kitchen chips reveal:** picking Mətbəxlər slides in a row of world kitchen chips (rise 24 px and fade); the picked chip turns ink, like the category chips | 0.4 s | smoothOut | `AnimatedSize` plus `animateOnce` fade and slide; chip colors with `AnimatedContainer` |
 | 35 | All photo cards and CTAs | **Arrow loop (v3.1):** on hover, focus or press, the ↗ arrow in the white knob flies out to the top right and comes back in from the bottom left | 0.55 s | smoothOut | Two `SlideTransition`s inside a `ClipOval` |
-| 36 | Basket | **Morph order button (v3.1):** tapping "Wolt Market ilə sifariş et" stretches the white arrow knob across the whole ink button (the label blurs out) and the arrow turns into a spinner; when the request returns, the knob shrinks back and the island toast (24) appears | 0.55 s stretch; spinner 0.8 s loop | softSpring | `AnimatedContainer` width on the knob, `AnimatedOpacity` plus `ImageFiltered` blur on the label, `CircularProgressIndicator` |
+| 36 | Basket | **Morph order button (v3.1):** tapping "Wolt Market ilə sifariş et" stretches the white arrow knob across the whole ink button (the label blurs out) and the arrow turns into a spinner; when the request returns, the knob shrinks back and the island toast (24) appears | 0.4 s stretch; spinner 0.8 s loop | smoothOut | `AnimatedContainer` width on the knob, `AnimatedOpacity` plus `ImageFiltered` blur on the label, `CircularProgressIndicator` |
 | 37 | Basket | **Count roll (v3.1):** the "N məhsul" numbers in the title and in the order button blur-swap up or down when an item is checked | 0.35 s | smoothOut | Same widget as animation 14 |
 | 38 | Recipe | **Pull-up sheet:** swiping the sheet up grows it over the photo until it sits 8 px under the round buttons; swiping down brings it back. The list scrolls only once the sheet is full. It always settles on one of the two sizes | 0.35 s settle | smoothOut | `DraggableScrollableSheet` with `snap`, plus a `GestureDetector` for the parts that don't scroll |
-| 39 | Discover | **Swipe deck:** the top card follows the finger and tilts up to about 13°, while a white stamp grows in (♥ "Sevimli" to the right, ✕ "Keç" to the left) and the cards behind move up. Past 28% of the width, or with a flick of 700 px/s, it flies off; otherwise it springs back. The buttons below play the same flight | `swipeAway` / `swipeBack` | smoothOut / softSpring | Horizontal-drag `GestureDetector` driving an unbounded `AnimationController` |
-| 40 | Discover | **Swipe nudge:** the first card leans 46 px right, then left, then rests, to show that it moves. Plays each time Discover opens, until the first swipe ever. Off with reduced motion | `swipeNudge` after `swipeNudgeDelay` | easeInOut | `TweenSequence` |
-| 41 | Basket | **Own item:** something the user adds to the list rises 10 px out of a blur | 0.35 s (`ownItemRise`) | smoothOut | `BlurRise` |
+| 39 | Discover | **Swipe deck:** the top card follows the finger and tilts up to about 13°, while a white stamp grows in (♥ "Sevimli" to the right, ✕ "Keç" to the left) and the cards behind move up. Past 28% of the width, or with a flick of 700 px/s, it flies off; otherwise it springs back softly. The buttons below play the same flight | `swipeAway` / `swipeBack` | smoothOut; back softSpring | Horizontal-drag `GestureDetector` driving an unbounded `AnimationController` |
+| 40 | Discover | **Swipe nudge:** the first card leans 28 px right, then left, then rests, to show that it moves. Plays each time Discover opens, until the first swipe ever. Off with reduced motion | `swipeNudge` after `swipeNudgeDelay` | easeInOut | `TweenSequence` |
+| 41 | Basket | **Own item:** something the user adds to the list rises in | 0.4 s | smoothOut | `RiseIn` |
 | 42 | Basket | **Order sheet:** the order card slides up over the Basket and the tab bar | `orderSheetEnter` / `orderSheetExit` | smoothOut | `showModalBottomSheet` |
-| 43 | Profile (Phase 8) | **Follow morph:** the ink "İzlə" pill becomes the light glass "İzləyirsən ✓"; the follower count rolls | 0.45 s; count 0.35 s | spring; count smoothOut | `BlurSwap` (16) and `RollingNumber` (18) |
-| 44 | Recipe (Phase 8) | **Cooked strip:** the photo tiles rise out of a blur, 60 ms apart | 0.35 s each | smoothOut | `BlurRise` (41) with a stagger |
-| 45 | New recipe (Phase 8) | **Publish and check:** "Dərc et" morphs into a spinner while the food check runs, then the island toast says the result | as 36 and 24 | softSpring / spring | Reuse the order button morph (36) and `AppToast` (24) |
-| 46 | New recipe (Phase 8) | **Live nutrition:** the calorie ring and macro bars move to the new values each time an ingredient or amount changes | as 13 and 18 | softSpring | `ProgressRing` and `RollingNumber` |
+| 43 | Profile (Phase 8) | **Follow morph:** the ink "İzlə" pill becomes the light glass "İzləyirsən ✓"; the follower count rolls | 0.3 s; count 0.35 s | smoothOut | `BlurSwap` (16) and `RollingNumber` (18) |
+| 44 | Recipe (Phase 8) | **Cooked strip:** the photo tiles rise in, 0.1 s apart | 0.4 s each | smoothOut | `RiseIn` (41) with an `order` |
+| 45 | New recipe (Phase 8) | **Publish and check:** "Dərc et" morphs into a spinner while the food check runs, then the island toast says the result | as 36 and 24 | smoothOut | Reuse the order button morph (36) and `AppToast` (24) |
+| 46 | New recipe (Phase 8) | **Live nutrition:** the calorie ring and macro bars move to the new values each time an ingredient or amount changes | as 13 and 18 | smoothOut | `ProgressRing` and `RollingNumber` |
 
 ## 5. Screens and navigation
 
-1. **Welcome** (`Main.dc.html`) → Start cooking → Home. The app adds a small AZ / RU / EN switch, which is not in the HTML.
+1. **Welcome** (three pages, Anar, 2026-12-20; replaces `Main.dc.html`, which only had one slogan and a slider): the first start shows what Nush does. Each page is a full-screen dish photo with a two-line white headline at the top and two feature lines (a white icon in a 40 px dark glass circle and one sentence) at the bottom: **recipes and step-by-step cooking**, **calories and the diary**, **the shopping list and what is at home**. Below them the page dots and one full-width white button, 56 px tall: "Növbəti", and "Başla" on the last page. Swiping also turns the pages. The top has the logo badge, the AZ / RU / EN switch and "Keç"
 2. **Discover** (`Home.dc.html`, changed by Anar on 2026-12-18): the meal category selector (Evdəkilərdən, Kasalar, Fit, Səhər, Doyumlu, and Mətbəxlər, shown as a 2 × 2 collage of four dish photos, which reveals a row of world kitchen chips). Each category chip shows a photo of its first recipe. Fit is calculated from nutrition (at most 500 kcal and at least 15 g protein per serving). Then one line with the category's name and "Hamısına bax ›", and the recipes as a **swipe deck** (animations 39, 40): right saves to favorites, left skips, and after the last recipe the first comes again. It shows that it can be swiped in four ways: up to two more cards peek out below (each 20 px lower, 6% smaller and 35% lighter), the first card nudges, "← Sürüşdür →" is written under it, and the ✕ and ♥ buttons stand on the side the card flies to. The buttons also serve people who can't swipe. On a saved recipe the heart is full, and tapping it removes the recipe
    - **Evdəkilərdən** (3.5a), the first chip, shows what can be cooked with the pantry. Discover still opens on Kasalar. The chip has the fridge from Profile (18 px, olive) in a 34 px light olive circle instead of a photo. The deck holds the recipes that miss at most 3 ingredients, the closest first, and the small line under a card's title says "Hamısı evdədir" or "2 məhsul çatmır" in place of the kitchen, on See all too. With an empty pantry, or when nothing is close enough, a short note and an ink button, "Evdə olanları seç", replace the deck, and "Hamısına bax" is hidden
-   - **See all** and **Favorites** (`RecipeListPage`, above the tabs): back button, title, and the recipes as a column of photo cards. A favorite has a small full saffron heart in a 34 px dark glass circle at the bottom right, level with the numbers pill; other cards have none, because an empty heart would look like a button
+   - **See all** and **Favorites** (`RecipeListPage`, above the tabs): back button (on every page above the tabs it stays at the top left, as blurred glass, while the page scrolls below it; no tab bar there), title, and the recipes as a column of photo cards. Every card in a list, also in Search, has a heart button at the bottom right, level with the numbers pill: a 34 px dark glass circle in a 48 px tap area, full saffron for a favorite and a white outline for the rest. On Favorites a removed card stays with an empty heart until the page is closed, so a mistake can be taken back
 3. **Recipe detail** (`Recipe.dc.html`): servings stepper, macros, ingredients checklist, How to make, Add to basket
 4. **Nutrition diary** (`Nutrition.dc.html`): week strip, rings, meals
 5. **Basket** (`Basket.dc.html`): one shopping list and a light glass order card for **Wolt Market**, the one ordering partner (delivery, address, notify switch, ink order button with a white arrow knob). Ordering is "Tezliklə" until the Wolt partnership in Phase 7; the button saves the list and shows the island toast

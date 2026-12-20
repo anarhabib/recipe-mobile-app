@@ -54,7 +54,6 @@ class ChoicePill extends StatelessWidget {
       excludeSemantics: true,
       child: Pressable(
         onTap: onTap,
-        pressedScale: DiscoverLayout.chipPressScale,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppSpacing.tapTarget),
           child: Center(

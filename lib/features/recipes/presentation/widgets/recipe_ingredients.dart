@@ -3,10 +3,10 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/recipe_labels.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredients_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_rise.dart';
 
 /// The Ingredients title with its hint, and one row per ingredient with
 /// its amount for the chosen servings.
@@ -41,10 +41,9 @@ class RecipeIngredients extends StatelessWidget {
           spacing: AppSpacing.gap8,
           children: [
             for (final (index, line) in lines.indexed)
-              RecipeRise(
-                delay:
-                    AppDurations.ingredientDelay +
-                    AppDurations.ingredientStagger * index,
+              RiseIn(
+                delay: AppDurations.ingredientDelay,
+                order: index,
                 child: IngredientRow(
                   name: line.ingredient.name.resolve(languageCode),
                   amount: RecipeLabels.amount(

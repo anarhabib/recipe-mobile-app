@@ -10,7 +10,6 @@ import 'package:mise/core/widgets/keep_at_home_button.dart';
 abstract final class BasketLayout {
   static const listSide = 16.0;
   static const orderSide = 12.0;
-  static const riseDistance = 22.0;
 
   /// Height of the soft edge where the list goes under the order bar.
   static const listFade = 24.0;
@@ -38,8 +37,6 @@ abstract final class BasketLayout {
   /// As wide as `DrawCheck`, so the names stand in one column.
   static const tick = 24.0;
 
-  // The user's own things.
-  static const ownItemRise = 10.0;
   static const ownItemLength = 60;
 
   /// How far a number moves while it swaps (animation 37).

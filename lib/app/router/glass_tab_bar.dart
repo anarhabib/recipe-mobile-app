@@ -48,12 +48,11 @@ class GlassTabBar extends StatelessWidget {
       child: SizedBox(
         width: NavLayout.rowWidth,
         height: NavLayout.height,
-        // One value drives every width, so the parts stay in step even when
-        // the spring overshoots.
+        // One value drives every width, so the parts stay in step.
         child: TweenAnimationBuilder<double>(
           tween: Tween(end: isSearching ? 1 : 0),
           duration: ReducedMotion.duration(context, AppDurations.searchMorph),
-          curve: AppCurves.softSpring,
+          curve: AppCurves.smoothOut,
           builder: (context, progress, _) => Stack(
             children: [
               Positioned(

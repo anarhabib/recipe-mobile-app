@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_rise.dart';
 import 'package:mise/features/basket/presentation/widgets/count_text.dart';
 import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
 
@@ -21,7 +21,7 @@ class BasketHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = this.state;
 
-    return BasketRise(
+    return RiseIn(
       child: Padding(
         padding: const .fromLTRB(
           AppSpacing.screenSide,

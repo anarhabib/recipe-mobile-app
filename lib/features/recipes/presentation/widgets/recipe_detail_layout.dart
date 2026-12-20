@@ -29,7 +29,7 @@ abstract final class RecipeDetailLayout {
   static const photoOverlap = 36.0;
 
   /// The photo settles from this zoom when the screen opens from a link.
-  static const photoSettle = 1.12;
+  static const photoSettle = 1.04;
 
   /// The dark shade at the top of the photo, behind the round buttons.
   static const shadeHeight = 140.0;
@@ -40,7 +40,7 @@ abstract final class RecipeDetailLayout {
   /// A flick faster than this (pixels per second) moves the sheet its way,
   /// however short it was.
   static const sheetFlick = 300.0;
-  static const sheetRise = 120.0;
+  static const sheetRise = 40.0;
   static const sheetSide = 22.0;
   static const titleGap = 2.0;
 
@@ -50,16 +50,13 @@ abstract final class RecipeDetailLayout {
   static const handleHeight = 5.0;
   static const handleTop = 10.0;
 
-  /// Cards and rows rise this far as they fade in.
-  static const riseDistance = 16.0;
-
   // Servings stepper (14).
   static const stepCircle = 36.0;
   static const stepIcon = 18.0;
   static const stepCountWidth = 44.0;
   static const stepPlusFill = 0.86;
   static const stepDisabled = 0.4;
-  static const stepPressedScale = 0.92;
+  static const stepPressedScale = 0.97;
   static const numberShift = 8.0;
 
   // Nutrition card (13).
@@ -89,8 +86,7 @@ abstract final class RecipeDetailLayout {
   static const howToFill = 0.5;
   static const inBasketFill = 0.6;
   static const inBasketBorder = 2.0;
-  static const morphScale = 0.9;
-  static const morphBlur = 8.0;
+  static const morphScale = 0.96;
 
   /// The photo and sheet on a screen of [size]. The design is 390 × 844;
   /// shorter phones keep the same shares. Pulled up, the sheet stops under

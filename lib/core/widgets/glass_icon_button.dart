@@ -12,6 +12,7 @@ class GlassIconButton extends StatelessWidget {
     required this.semanticLabel,
     required this.onTap,
     this.iconSize,
+    this.blurred = false,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class GlassIconButton extends StatelessWidget {
 
   /// Null means the normal size of an icon, 24.
   final double? iconSize;
+
+  /// Whether what scrolls behind the button is blurred.
+  final bool blurred;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +41,7 @@ class GlassIconButton extends StatelessWidget {
           child: GlassSurface(
             borderRadius: AppRadii.pill,
             fill: surface.withValues(alpha: AppGlass.meshCardFill),
-            blurred: false,
+            blurred: blurred,
             child: SizedBox.square(
               dimension: AppSpacing.iconButton,
               child: Icon(icon, size: iconSize),

@@ -2,13 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_back_button.dart';
 
-/// The back button, the title and where the photos come from.
+/// The title and where the photos come from.
 class CreditsHeader extends StatelessWidget {
-  const new({required this.onBack, super.key});
-
-  final VoidCallback onBack;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +15,6 @@ class CreditsHeader extends StatelessWidget {
       crossAxisAlignment: .start,
       spacing: AppSpacing.gap10,
       children: [
-        GlassBackButton(onTap: onBack),
         Semantics(
           header: true,
           child: Text(texts.profileCredits, style: AppTypography.h1),

@@ -48,20 +48,55 @@ class AppLocalizationsAz extends AppLocalizations {
   String get welcomeSkip => 'Keç';
 
   @override
-  String get welcomeHeadlineLine1 => 'Hər mətbəx,';
+  String get welcomeRecipesLight => 'Hər istəyə';
 
   @override
-  String get welcomeHeadlineLine2 => 'bir boşqab,';
+  String get welcomeRecipesBold => 'bir resept.';
 
   @override
-  String get welcomeHeadlineLine3 => 'addım-addım.';
+  String get welcomeRecipesFind =>
+      'Dünya mətbəxlərindən reseptləri sürüşdürərək seç.';
 
   @override
-  String get welcomeBody =>
-      'Dünya mətbəxlərindən reseptlər bişir, hər boşqabın bədəninə nə verdiyini gör.';
+  String get welcomeRecipesCook =>
+      'Addım-addım bişir, taymer vaxtı özü saysın.';
 
   @override
-  String get welcomeStartCooking => 'Bişirməyə başla';
+  String get welcomeDiaryLight => 'Nə yediyini';
+
+  @override
+  String get welcomeDiaryBold => 'rəqəmlə gör.';
+
+  @override
+  String get welcomeDiaryNutrition =>
+      'Hər porsiyanın kalorisi, zülalı, yağı və karbohidratı.';
+
+  @override
+  String get welcomeDiaryLog => 'Yediyini bir toxunuşla gündəliyə yaz.';
+
+  @override
+  String get welcomeBasketLight => 'Nə lazımdırsa,';
+
+  @override
+  String get welcomeBasketBold => 'səbətdədir.';
+
+  @override
+  String get welcomeBasketList => 'Çatmayan məhsullar bir siyahıya yığılır.';
+
+  @override
+  String get welcomeBasketPantry =>
+      'Evdə olanları seç, onlarla nə bişəcəyini gör.';
+
+  @override
+  String get welcomeNext => 'Növbəti';
+
+  @override
+  String get welcomeStart => 'Başla';
+
+  @override
+  String welcomePage(int page, int count) {
+    return 'Səhifə $page / $count';
+  }
 
   @override
   String get discoverGreeting => 'Salam!';

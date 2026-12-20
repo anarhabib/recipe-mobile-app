@@ -10,11 +10,11 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
 import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_rise.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 
 /// The Profile tab: the app's language, the favorite recipes, the pantry,
@@ -69,14 +69,14 @@ class _Content extends ConsumerWidget {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        const ProfileRise(child: _Title()),
+        const RiseIn(child: _Title()),
         const SizedBox(height: AppSpacing.gap14),
-        ProfileRise(
+        RiseIn(
           order: 1,
           child: LanguageRow(selected: selected, onSelected: onSelected),
         ),
         const SizedBox(height: AppSpacing.gap14),
-        ProfileRise(
+        RiseIn(
           order: 2,
           child: ProfileLinkRow(
             icon: Icons.favorite_rounded,
@@ -89,7 +89,7 @@ class _Content extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.gap10),
-        ProfileRise(
+        RiseIn(
           order: 3,
           child: ProfileLinkRow(
             icon: Icons.kitchen_outlined,
