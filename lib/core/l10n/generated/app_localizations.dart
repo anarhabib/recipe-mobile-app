@@ -2400,6 +2400,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Qalan {kcal} kkal-a sığan yemək yoxdur.'**
   String goalsNoneFit(int kcal);
+
+  /// Title of the Basket card that adds what the meal plan needs.
+  ///
+  /// In az, this message translates to:
+  /// **'Planındakı yeməklər üçün'**
+  String get planToBasketTitle;
+
+  /// How many planned dishes and things to buy, not counting what is at home or already in the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'{dishes} yemək · {items} məhsul lazımdır'**
+  String planToBasketText(int dishes, int items);
+
+  /// Button on the plan card in the Basket.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətə at'**
+  String get planToBasketAdd;
 }
 
 class _AppLocalizationsDelegate

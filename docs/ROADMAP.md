@@ -238,7 +238,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 ### Phase 6: Polish and beta (weeks 16–19)
 - [ ] Empty states and dark mode.
 - [ ] Have native speakers check all Azerbaijani and Russian texts.
-- [ ] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b.
+- [x] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b. Done (2026-12-20, from the cloud): a card above the Basket's list, "Səbətə at" adds the plan's recipes.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
 - [ ] **App size** (Anar, 2026-12-20: measure here, not in every task): build with `flutter build apk --analyze-size --target-platform android-arm64`, then remove or shrink what is biggest.
 - [ ] **Thousands of recipes** (Anar, 2026-12-20), only when the catalog passes about 2 000: (1) download only the changed recipes instead of the whole list (`updated_at` per recipe and a table of deleted ids), (2) read the saved list off the main thread, (3) beyond about 10 000, search and browse on the server, page by page. Measured with 50 recipes, compressed: the list is 7.5 KB plus ingredients 7 KB, the steps 43 KB. So 1 000 recipes are about 150 KB, once per change, and 2 KB per opened recipe.

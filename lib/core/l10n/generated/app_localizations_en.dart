@@ -1710,4 +1710,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'No dish fits the $kcalString kcal left.';
   }
+
+  @override
+  String get planToBasketTitle => 'For the dishes in your plan';
+
+  @override
+  String planToBasketText(int dishes, int items) {
+    final intl.NumberFormat dishesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String dishesString = dishesNumberFormat.format(dishes);
+    final intl.NumberFormat itemsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String itemsString = itemsNumberFormat.format(items);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      dishes,
+      locale: localeName,
+      other: '$dishesString dishes',
+      one: '$dishesString dish',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$itemsString things',
+      one: '$itemsString thing',
+    );
+    return '$_temp0 · $_temp1 to buy';
+  }
+
+  @override
+  String get planToBasketAdd => 'Add';
 }

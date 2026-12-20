@@ -1736,4 +1736,36 @@ class AppLocalizationsRu extends AppLocalizations {
 
     return 'Нет блюда, которое уложится в оставшиеся $kcalString ккал.';
   }
+
+  @override
+  String get planToBasketTitle => 'Для блюд из плана';
+
+  @override
+  String planToBasketText(int dishes, int items) {
+    final intl.NumberFormat dishesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String dishesString = dishesNumberFormat.format(dishes);
+    final intl.NumberFormat itemsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String itemsString = itemsNumberFormat.format(items);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      dishes,
+      locale: localeName,
+      other: '$dishesString блюд',
+      few: '$dishesString блюда',
+      one: '$dishesString блюдо',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$itemsString продуктов',
+      few: '$itemsString продукта',
+      one: '$itemsString продукт',
+    );
+    return '$_temp0 · нужно $_temp1';
+  }
+
+  @override
+  String get planToBasketAdd => 'В корзину';
 }

@@ -1625,4 +1625,22 @@ class AppLocalizationsAz extends AppLocalizations {
 
     return 'Qalan $kcalString kkal-a sığan yemək yoxdur.';
   }
+
+  @override
+  String get planToBasketTitle => 'Planındakı yeməklər üçün';
+
+  @override
+  String planToBasketText(int dishes, int items) {
+    final intl.NumberFormat dishesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String dishesString = dishesNumberFormat.format(dishes);
+    final intl.NumberFormat itemsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String itemsString = itemsNumberFormat.format(items);
+
+    return '$dishesString yemək · $itemsString məhsul lazımdır';
+  }
+
+  @override
+  String get planToBasketAdd => 'Səbətə at';
 }

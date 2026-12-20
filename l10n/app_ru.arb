@@ -383,5 +383,8 @@
   "categoryGoals": "Под мою цель",
   "goalsLeft": "Осталось на сегодня: {kcal} ккал · {protein} г белка",
   "goalsDayDone": "Цель по калориям на сегодня достигнута. Завтра будут новые идеи.",
-  "goalsNoneFit": "Нет блюда, которое уложится в оставшиеся {kcal} ккал."
+  "goalsNoneFit": "Нет блюда, которое уложится в оставшиеся {kcal} ккал.",
+  "planToBasketTitle": "Для блюд из плана",
+  "planToBasketText": "{dishes, plural, one{{dishes} блюдо} few{{dishes} блюда} other{{dishes} блюд}} · нужно {items, plural, one{{items} продукт} few{{items} продукта} other{{items} продуктов}}",
+  "planToBasketAdd": "В корзину"
 }
