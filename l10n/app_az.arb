@@ -938,6 +938,28 @@
   "@pantryNoMatch": {
     "description": "On Discover, in place of the recipes, when every recipe misses too much."
   },
+  "pantryNoneReady": "Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.",
+  "@pantryNoneReady": {
+    "description": "On Discover, in place of the recipes, when none can be cooked now but some miss one or two ingredients. Name the See all button as it is written there."
+  },
+  "pantryNothingReady": "Evdəkilərlə tam bişən resept hələ yoxdur.",
+  "@pantryNothingReady": {
+    "description": "On See all of the pantry category, above the recipes that miss one or two ingredients."
+  },
+  "pantryAlmostReady": "1–2 məhsul çatmır",
+  "@pantryAlmostReady": {
+    "description": "Title above the recipes that miss one or two ingredients."
+  },
+  "pantryNoBasics": "{names} yoxdur",
+  "@pantryNoBasics": {
+    "description": "On a recipe card: basics such as salt or sugar that are not at home. The recipe is shown anyway.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Duz, Şəkər"
+      }
+    }
+  },
   "pantryChoose": "Evdə olanları seç",
   "@pantryChoose": {
     "description": "Button under both notes. Opens the pantry."
@@ -1556,6 +1578,56 @@
   "dayMissed": "hədəfdən kənar",
   "@dayMissed": {
     "description": "Screen reader, after a date in the Diary."
+  },
+  "dayNoteReached": "Hədəfə çatmısan: {eaten} / {goal} kkal",
+  "@dayNoteReached": {
+    "description": "Line under the week in the Diary: the picked day's calories were within a tenth of the goal.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayNoteOver": "Hədəfi keçmisən: {eaten} / {goal} kkal",
+  "@dayNoteOver": {
+    "description": "The same line when more than the goal was eaten.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayNoteUnder": "Hədəfə çatmamısan: {eaten} / {goal} kkal",
+  "@dayNoteUnder": {
+    "description": "The same line when less than the goal was eaten.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayLegendReached": "hədəfə çatılan gün",
+  "@dayLegendReached": {
+    "description": "Under the week, next to the green check: what the mark on a date means."
+  },
+  "dayLegendMissed": "hədəfdən kənar gün",
+  "@dayLegendMissed": {
+    "description": "Under the week, next to the red line: what the mark on a date means."
   },
   "noteSalt": "Duzu çoxdur: porsiyada {grams} q",
   "@noteSalt": {
@@ -2293,5 +2365,157 @@
   "storyProteinEaten": "zülal",
   "@storyProteinEaten": {
     "description": "After the large grams of protein on the \"today's result\" card, as in 70 q zülal."
+  },
+  "plusMark": "Plus",
+  "@plusMark": {
+    "description": "The small pill next to a feature of Nush Plus. Don't translate it."
+  },
+  "weekMenuTitle": "Həftəlik menyu",
+  "@weekMenuTitle": {
+    "description": "Title of the automatic week menu, on the Diary and on its sheet."
+  },
+  "weekMenuText": "Hədəfinə uyğun 7 günün yeməklərini seçək, alınacaqları səbətə yığaq.",
+  "@weekMenuText": {
+    "description": "What the automatic week menu does, on the Diary."
+  },
+  "weekMenuStart": "Menyu qur",
+  "@weekMenuStart": {
+    "description": "Button on the Diary that opens the week menu's choices."
+  },
+  "weekMenuFor": "{days} · gündə {kcal} kkal",
+  "@weekMenuFor": {
+    "description": "The menu's days and the calorie goal of one day.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "24 – 30 dek"
+      },
+      "kcal": {
+        "type": "String",
+        "example": "2 000"
+      }
+    }
+  },
+  "weekMenuAllDishes": "Hər şey",
+  "@weekMenuAllDishes": {
+    "description": "The choice of no diet, next to Vegetarian and Gluten-free."
+  },
+  "weekMenuCookAhead": "Bir dəfə bişir, iki gün ye",
+  "@weekMenuCookAhead": {
+    "description": "Switch: a dinner is also the next day's lunch."
+  },
+  "weekMenuCookAheadMore": "Şam yeməyi sabahın naharı olur",
+  "@weekMenuCookAheadMore": {
+    "description": "Explains the switch \"Cook once, eat twice\"."
+  },
+  "weekMenuKeeps": "Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.",
+  "@weekMenuKeeps": {
+    "description": "Under the choices of the week menu."
+  },
+  "weekMenuBuild": "Menyunu qur",
+  "@weekMenuBuild": {
+    "description": "The button that puts the week menu together."
+  },
+  "weekMenuHeadlineStart": "Həftəlik",
+  "@weekMenuHeadlineStart": {
+    "description": "The light first line of the week menu page. The bold second line follows it."
+  },
+  "weekMenuHeadlineEnd": "menyun",
+  "@weekMenuHeadlineEnd": {
+    "description": "The bold second line of the week menu page."
+  },
+  "weekMenuOther": "Başqa variant",
+  "@weekMenuOther": {
+    "description": "Button that makes another week menu."
+  },
+  "weekMenuKcal": "kkal gündə",
+  "@weekMenuKcal": {
+    "description": "Under the average calories of one day."
+  },
+  "weekMenuGrams": "{grams} q",
+  "@weekMenuGrams": {
+    "description": "The average protein of one day.",
+    "placeholders": {
+      "grams": {
+        "type": "int",
+        "example": "119"
+      }
+    }
+  },
+  "weekMenuProtein": "zülal gündə",
+  "@weekMenuProtein": {
+    "description": "Under the average protein of one day."
+  },
+  "weekMenuDishes": "fərqli yemək",
+  "@weekMenuDishes": {
+    "description": "Under the number of different dishes in the week menu."
+  },
+  "weekMenuReady": "{slot} · dünəndən hazır",
+  "@weekMenuReady": {
+    "description": "Above a lunch that was cooked for the dinner before.",
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Nahar"
+      }
+    }
+  },
+  "mealServings": "{count, plural, other{{servings} porsiya}}",
+  "@mealServings": {
+    "description": "How many servings of a planned dish are eaten. Count chooses the word, servings is the number as it is shown.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "1.5"
+      },
+      "servings": {
+        "type": "String",
+        "example": "1,5"
+      }
+    }
+  },
+  "weekMenuSwap": "{dish}: başqası ilə dəyiş",
+  "@weekMenuSwap": {
+    "description": "Screen reader label of the button that swaps one dish of the week menu.",
+    "placeholders": {
+      "dish": {
+        "type": "String",
+        "example": "Şah plov"
+      }
+    }
+  },
+  "weekMenuSave": "Plana və səbətə əlavə et",
+  "@weekMenuSave": {
+    "description": "Button that plans the week menu and puts what it needs into the basket."
+  },
+  "weekMenuSavePlan": "Yalnız plana əlavə et",
+  "@weekMenuSavePlan": {
+    "description": "Button that only plans the week menu."
+  },
+  "weekMenuSaved": "Menyu plandadır",
+  "@weekMenuSaved": {
+    "description": "Toast title after the week menu was planned."
+  },
+  "weekMenuSavedBasket": "{count, plural, =0{Yeni heç nə almaq lazım deyil} other{{count} məhsul səbətə əlavə olundu}}",
+  "@weekMenuSavedBasket": {
+    "description": "Toast text: how many things the week menu put into the basket.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "37"
+      }
+    }
+  },
+  "weekMenuSavedPlan": "Yeməklər Gündəlikdə, öz günlərindədir",
+  "@weekMenuSavedPlan": {
+    "description": "Toast text after the week menu was planned without the basket."
+  },
+  "weekMenuNothing": "Bu seçimlərə uyğun yemək tapılmadı. Geri qayıdıb seçimləri dəyiş.",
+  "@weekMenuNothing": {
+    "description": "On the week menu page when no dish fits the choices."
+  },
+  "weekMenuError": "Menyunu qurmaq alınmadı.",
+  "@weekMenuError": {
+    "description": "On the week menu page when the recipes could not be loaded."
   }
 }

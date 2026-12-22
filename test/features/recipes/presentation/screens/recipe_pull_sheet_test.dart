@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_top_bar.dart';
 
@@ -77,6 +78,43 @@ void main() {
       await tester.fling(title, const Offset(0, -80), 1000);
       await tester.pumpAndSettle();
       expect(_sheetTop(tester), lessThan(rest - 200));
+    });
+
+    testWidgets('a flick on the list moves it at once', (tester) async {
+      setScreen(tester, const Size(390, 844));
+      await openRecipe(tester);
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+      await tester.pumpAndSettle();
+      final rest = _sheetTop(tester);
+      final way = rest - (12 + 48 + 8);
+
+      await tester.fling(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, -80),
+        2000,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Most of the way after 0.1 s, and then it stops softly.
+      expect(rest - _sheetTop(tester), greaterThan(way * 0.75));
+      await tester.pumpAndSettle();
+      expect(rest - _sheetTop(tester), closeTo(way, 1));
+    });
+
+    testWidgets('leaves room under the last row on an iPhone', (tester) async {
+      setScreen(tester, const Size(390, 844));
+      tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+      await openRecipe(tester);
+      final list = find.byType(SingleChildScrollView).last;
+
+      for (var swipe = 0; swipe < 6; swipe++) {
+        await _swipe(tester, list, _up);
+      }
+
+      final row = tester.getRect(find.byType(IngredientRow).last);
+      final bar = tester.getRect(find.byType(RecipeActions));
+      expect(bar.top - row.bottom, greaterThanOrEqualTo(22));
     });
 
     testWidgets('pulling it while the recipe loads does nothing', (

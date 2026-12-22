@@ -87,6 +87,10 @@ abstract final class AppDurations {
   static const pageFadeIn = Duration(milliseconds: 400);
   static const pageFadeOut = Duration(milliseconds: 250);
 
+  /// 52: a page with a cross slides up, down again, or back after a short
+  /// pull. The spring's time: most of the way is done in half of it.
+  static const cover = Duration(milliseconds: 400);
+
   // Welcome.
 
   /// 2: the next page slides in and its photo fades over the last one.
@@ -122,11 +126,10 @@ abstract final class AppDurations {
   /// 11. The photo's flight is the route change, so [heroEnter] is also
   /// how long opening Recipe detail takes.
   static const heroEnter = Duration(milliseconds: 500);
-  static const sheetRise = Duration(milliseconds: 400);
   static const sheetRiseDelay = Duration(milliseconds: 150);
 
   /// 38
-  static const sheetSettle = Duration(milliseconds: 350);
+  static const sheetSettle = Duration(milliseconds: 400);
 
   /// Going back from Recipe detail. Not in the catalog: leaving should feel
   /// quicker than arriving.
@@ -173,11 +176,6 @@ abstract final class AppDurations {
   static const orderSheetExit = Duration(milliseconds: 250);
 
   // How to make.
-
-  /// The screen slides up over Recipe detail, and down again a little
-  /// faster. Not in the catalog.
-  static const cookEnter = Duration(milliseconds: 400);
-  static const cookReturn = Duration(milliseconds: 300);
 
   /// The timer ring grows in, and the dot next to it pulses while the
   /// timer runs. From `Cook.dc.html`, not in the catalog.

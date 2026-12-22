@@ -22,7 +22,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Routing | `go_router` | `StatefulShellRoute` for the bottom nav |
 | Models | `freezed_annotation`, `json_annotation`, `freezed` (dev), `json_serializable` (dev), `build_runner` (dev) | Immutable models plus JSON |
 | Fonts | no package | Onest and Inter, bundled in `assets/fonts/`. Not `google_fonts`: its Onest files have no ə |
-| Animation | `flutter_animate` | Only Recipe detail's photo and sheet. New entrances use our `RiseIn` |
+| iPhone page change | `cupertino_ui` | Only `stacked_page.dart`. `material_ui` brings it anyway, so it adds nothing |
 | Local storage | `hive_ce`, `hive_ce_flutter` | Favorites, pantry, basket, offline cache. Hive CE is the maintained community fork of Hive |
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image`, `flutter_cache_manager`, `http` | Recipe photos from our server, saved on the phone with a limit (`core/photos/`). `image` (dev only) makes the two sizes |
@@ -177,7 +177,8 @@ A feature may skip a layer it doesn't need. Onboarding has no data layer, for ex
 ## 7. Motion rules
 
 - Every animation in `docs/DESIGN.md` §4 is built from the shared widgets in `core/widgets/`, and its duration and curve come from `AppDurations` and `AppCurves`.
-- A new page brings its content in with `RiseIn(order: …)`: header 0, the next block 1, and so on. When content must play again (another category or day), give it a new `key`. Don't use `flutter_animate` for new entrances: its timers stay pending in tests.
+- A new page brings its content in with `RiseIn(order: …)`: header 0, the next block 1, and so on. When content must play again (another category or day), give it a new `key`.
+- A page above the tabs is built with `stackedPage` (slides on an iPhone, fades on Android). A page with a cross is a `CoverPage` with `PullDownToClose`. A `HeroMode` belongs inside the page: Flutter doesn't see one in the route's transition.
 - Springs (`softSpring`, `tapSpring`) go above 1: only for position and size, only after a touch. Opacity, blur and color use `smoothOut`.
 - The opening lives above the router and finds the screen's `NushBadge` by itself. A screen that can be the first one shows one `NushBadge`; without it the olive just fades away.
 - The phone's own start screen shows the same logo at the same size: `launch_logo.xml` on Android, `LaunchImage*.png` on iOS. If `AppTypography.logoOpening` changes, make them again.

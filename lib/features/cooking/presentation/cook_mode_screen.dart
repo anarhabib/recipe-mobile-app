@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/widgets/pull_down_to_close.dart';
 import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_error.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_frame.dart';
@@ -57,24 +58,27 @@ class CookModeScreen extends ConsumerWidget {
     final cooking = ref.watch(provider);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
 
-    return CookFrame(
-      session: cooking.value,
-      topBar: CookTopBar(
+    return PullDownToClose(
+      onClose: () => _close(context),
+      child: CookFrame(
         session: cooking.value,
-        languageCode: languageCode,
-        onClose: () => _close(context),
-      ),
-      body: cooking.when(
-        data: (session) => CookSteps(
-          session: session,
+        topBar: CookTopBar(
+          session: cooking.value,
           languageCode: languageCode,
-          controller: ref.read(provider.notifier),
-          onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
-          onDone: () => _finish(context, ref),
+          onClose: () => _close(context),
         ),
-        loading: CookLoading.new,
-        error: (error, _) =>
-            CookError(error: error, onRetry: () => ref.invalidate(provider)),
+        body: cooking.when(
+          data: (session) => CookSteps(
+            session: session,
+            languageCode: languageCode,
+            controller: ref.read(provider.notifier),
+            onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
+            onDone: () => _finish(context, ref),
+          ),
+          loading: CookLoading.new,
+          error: (error, _) =>
+              CookError(error: error, onRetry: () => ref.invalidate(provider)),
+        ),
       ),
     );
   }

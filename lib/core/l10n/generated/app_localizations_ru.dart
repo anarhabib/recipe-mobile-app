@@ -803,6 +803,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пока нет подходящих рецептов. Добавьте ещё продукты, которые есть дома.';
 
   @override
+  String get pantryNoneReady =>
+      'Пока нет рецепта, на который хватает всего. Те, где не хватает 1–2 продуктов, — в «Смотреть все».';
+
+  @override
+  String get pantryNothingReady =>
+      'Пока нет рецепта, на который хватает всего.';
+
+  @override
+  String get pantryAlmostReady => 'Не хватает 1–2 продуктов';
+
+  @override
+  String pantryNoBasics(String names) {
+    return 'Нет: $names';
+  }
+
+  @override
   String get pantryChoose => 'Выбрать продукты';
 
   @override
@@ -1315,6 +1331,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dayMissed => 'мимо цели';
+
+  @override
+  String dayNoteReached(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Цель выполнена: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String dayNoteOver(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Больше цели: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String dayNoteUnder(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Меньше цели: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String get dayLegendReached => 'цель выполнена';
+
+  @override
+  String get dayLegendMissed => 'мимо цели';
 
   @override
   String noteSalt(String grams) {
@@ -1866,4 +1927,108 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storyProteinEaten => 'белка';
+
+  @override
+  String get plusMark => 'Plus';
+
+  @override
+  String get weekMenuTitle => 'Меню на неделю';
+
+  @override
+  String get weekMenuText =>
+      'Подберём блюда на 7 дней под вашу цель и соберём покупки в корзину.';
+
+  @override
+  String get weekMenuStart => 'Составить';
+
+  @override
+  String weekMenuFor(String days, String kcal) {
+    return '$days · $kcal ккал в день';
+  }
+
+  @override
+  String get weekMenuAllDishes => 'Всё';
+
+  @override
+  String get weekMenuCookAhead => 'Готовьте один раз, ешьте два дня';
+
+  @override
+  String get weekMenuCookAheadMore => 'Ужин станет обедом на завтра';
+
+  @override
+  String get weekMenuKeeps =>
+      'То, что вы уже запланировали, останется: заполним только пустые места.';
+
+  @override
+  String get weekMenuBuild => 'Составить меню';
+
+  @override
+  String get weekMenuHeadlineStart => 'Ваше меню';
+
+  @override
+  String get weekMenuHeadlineEnd => 'на неделю';
+
+  @override
+  String get weekMenuOther => 'Другой вариант';
+
+  @override
+  String get weekMenuKcal => 'ккал в день';
+
+  @override
+  String weekMenuGrams(int grams) {
+    return '$grams г';
+  }
+
+  @override
+  String get weekMenuProtein => 'белка в день';
+
+  @override
+  String get weekMenuDishes => 'разных блюд';
+
+  @override
+  String weekMenuReady(String slot) {
+    return '$slot · готов со вчера';
+  }
+
+  @override
+  String mealServings(num count, String servings) {
+    return '$servings порц.';
+  }
+
+  @override
+  String weekMenuSwap(String dish) {
+    return '$dish: заменить';
+  }
+
+  @override
+  String get weekMenuSave => 'Добавить в план и корзину';
+
+  @override
+  String get weekMenuSavePlan => 'Добавить только в план';
+
+  @override
+  String get weekMenuSaved => 'Меню в плане';
+
+  @override
+  String weekMenuSavedBasket(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count продуктов добавлено в корзину',
+      few: '$count продукта добавлено в корзину',
+      one: '$count продукт добавлен в корзину',
+      zero: 'Покупать ничего нового не нужно',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuSavedPlan => 'Блюда в Дневнике, каждое на свой день';
+
+  @override
+  String get weekMenuNothing =>
+      'Под эти условия блюд не нашлось. Вернитесь и измените выбор.';
+
+  @override
+  String get weekMenuError => 'Не удалось составить меню.';
 }

@@ -11,9 +11,6 @@ abstract final class BasketLayout {
   static const listSide = 16.0;
   static const shareSide = 12.0;
 
-  /// Height of the soft edge where the list goes under the share bar.
-  static const listFade = 24.0;
-
   // The list's card: its corner runs parallel to the "now at home" pill.
   // The pill is drawn inside a taller tap area, so the top needs less.
   static const listInset = 18.0;

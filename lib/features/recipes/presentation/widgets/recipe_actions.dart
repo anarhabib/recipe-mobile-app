@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_durations.dart';
@@ -35,9 +33,8 @@ class RecipeActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = math.max(
-      AppSpacing.navBottom,
-      MediaQuery.paddingOf(context).bottom + AppSpacing.gap12,
+    final bottom = RecipeDetailLayout.footerBottom(
+      MediaQuery.paddingOf(context).bottom,
     );
 
     return GlassSurface(

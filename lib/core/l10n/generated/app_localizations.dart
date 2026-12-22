@@ -1087,6 +1087,30 @@ abstract class AppLocalizations {
   /// **'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.'**
   String get pantryNoMatch;
 
+  /// On Discover, in place of the recipes, when none can be cooked now but some miss one or two ingredients. Name the See all button as it is written there.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.'**
+  String get pantryNoneReady;
+
+  /// On See all of the pantry category, above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur.'**
+  String get pantryNothingReady;
+
+  /// Title above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'1–2 məhsul çatmır'**
+  String get pantryAlmostReady;
+
+  /// On a recipe card: basics such as salt or sugar that are not at home. The recipe is shown anyway.
+  ///
+  /// In az, this message translates to:
+  /// **'{names} yoxdur'**
+  String pantryNoBasics(String names);
+
   /// Button under both notes. Opens the pantry.
   ///
   /// In az, this message translates to:
@@ -1867,6 +1891,36 @@ abstract class AppLocalizations {
   /// **'hədəfdən kənar'**
   String get dayMissed;
 
+  /// Line under the week in the Diary: the picked day's calories were within a tenth of the goal.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmısan: {eaten} / {goal} kkal'**
+  String dayNoteReached(int eaten, int goal);
+
+  /// The same line when more than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfi keçmisən: {eaten} / {goal} kkal'**
+  String dayNoteOver(int eaten, int goal);
+
+  /// The same line when less than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmamısan: {eaten} / {goal} kkal'**
+  String dayNoteUnder(int eaten, int goal);
+
+  /// Under the week, next to the green check: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfə çatılan gün'**
+  String get dayLegendReached;
+
+  /// Under the week, next to the red line: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfdən kənar gün'**
+  String get dayLegendMissed;
+
   /// Small note on Recipe detail.
   ///
   /// In az, this message translates to:
@@ -2586,6 +2640,168 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'zülal'**
   String get storyProteinEaten;
+
+  /// The small pill next to a feature of Nush Plus. Don't translate it.
+  ///
+  /// In az, this message translates to:
+  /// **'Plus'**
+  String get plusMark;
+
+  /// Title of the automatic week menu, on the Diary and on its sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik menyu'**
+  String get weekMenuTitle;
+
+  /// What the automatic week menu does, on the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfinə uyğun 7 günün yeməklərini seçək, alınacaqları səbətə yığaq.'**
+  String get weekMenuText;
+
+  /// Button on the Diary that opens the week menu's choices.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu qur'**
+  String get weekMenuStart;
+
+  /// The menu's days and the calorie goal of one day.
+  ///
+  /// In az, this message translates to:
+  /// **'{days} · gündə {kcal} kkal'**
+  String weekMenuFor(String days, String kcal);
+
+  /// The choice of no diet, next to Vegetarian and Gluten-free.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər şey'**
+  String get weekMenuAllDishes;
+
+  /// Switch: a dinner is also the next day's lunch.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir dəfə bişir, iki gün ye'**
+  String get weekMenuCookAhead;
+
+  /// Explains the switch "Cook once, eat twice".
+  ///
+  /// In az, this message translates to:
+  /// **'Şam yeməyi sabahın naharı olur'**
+  String get weekMenuCookAheadMore;
+
+  /// Under the choices of the week menu.
+  ///
+  /// In az, this message translates to:
+  /// **'Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.'**
+  String get weekMenuKeeps;
+
+  /// The button that puts the week menu together.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyunu qur'**
+  String get weekMenuBuild;
+
+  /// The light first line of the week menu page. The bold second line follows it.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik'**
+  String get weekMenuHeadlineStart;
+
+  /// The bold second line of the week menu page.
+  ///
+  /// In az, this message translates to:
+  /// **'menyun'**
+  String get weekMenuHeadlineEnd;
+
+  /// Button that makes another week menu.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa variant'**
+  String get weekMenuOther;
+
+  /// Under the average calories of one day.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal gündə'**
+  String get weekMenuKcal;
+
+  /// The average protein of one day.
+  ///
+  /// In az, this message translates to:
+  /// **'{grams} q'**
+  String weekMenuGrams(int grams);
+
+  /// Under the average protein of one day.
+  ///
+  /// In az, this message translates to:
+  /// **'zülal gündə'**
+  String get weekMenuProtein;
+
+  /// Under the number of different dishes in the week menu.
+  ///
+  /// In az, this message translates to:
+  /// **'fərqli yemək'**
+  String get weekMenuDishes;
+
+  /// Above a lunch that was cooked for the dinner before.
+  ///
+  /// In az, this message translates to:
+  /// **'{slot} · dünəndən hazır'**
+  String weekMenuReady(String slot);
+
+  /// How many servings of a planned dish are eaten. Count chooses the word, servings is the number as it is shown.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{servings} porsiya}}'**
+  String mealServings(num count, String servings);
+
+  /// Screen reader label of the button that swaps one dish of the week menu.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish}: başqası ilə dəyiş'**
+  String weekMenuSwap(String dish);
+
+  /// Button that plans the week menu and puts what it needs into the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana və səbətə əlavə et'**
+  String get weekMenuSave;
+
+  /// Button that only plans the week menu.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız plana əlavə et'**
+  String get weekMenuSavePlan;
+
+  /// Toast title after the week menu was planned.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu plandadır'**
+  String get weekMenuSaved;
+
+  /// Toast text: how many things the week menu put into the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =0{Yeni heç nə almaq lazım deyil} other{{count} məhsul səbətə əlavə olundu}}'**
+  String weekMenuSavedBasket(int count);
+
+  /// Toast text after the week menu was planned without the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməklər Gündəlikdə, öz günlərindədir'**
+  String get weekMenuSavedPlan;
+
+  /// On the week menu page when no dish fits the choices.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu seçimlərə uyğun yemək tapılmadı. Geri qayıdıb seçimləri dəyiş.'**
+  String get weekMenuNothing;
+
+  /// On the week menu page when the recipes could not be loaded.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyunu qurmaq alınmadı.'**
+  String get weekMenuError;
 }
 
 class _AppLocalizationsDelegate

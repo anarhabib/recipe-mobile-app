@@ -5,13 +5,16 @@ import 'package:mise/app/router/fade_page.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
+import 'package:mise/app/router/stacked_page.dart';
 import 'package:mise/app/router/tab_stack.dart';
+import 'package:mise/core/widgets/cover_page.dart';
 import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/own_meal_screen.dart';
+import 'package:mise/features/nutrition/presentation/screens/week_menu_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
@@ -64,28 +67,25 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoute.cooked.path,
         name: AppRoute.cooked.name,
-        pageBuilder: (context, state) => fadePage(
-          context,
-          state,
-          CookedShareScreen(recipeId: state.pathParameters['id'] ?? ''),
+        pageBuilder: (context, state) => CoverPage<void>(
+          key: state.pageKey,
+          child: CookedShareScreen(recipeId: state.pathParameters['id'] ?? ''),
         ),
       ),
       GoRoute(
         path: AppRoute.shareRecipe.path,
         name: AppRoute.shareRecipe.name,
-        pageBuilder: (context, state) => fadePage(
-          context,
-          state,
-          RecipeShareScreen(recipeId: state.pathParameters['id'] ?? ''),
+        pageBuilder: (context, state) => CoverPage<void>(
+          key: state.pageKey,
+          child: RecipeShareScreen(recipeId: state.pathParameters['id'] ?? ''),
         ),
       ),
       GoRoute(
         path: AppRoute.shareDay.path,
         name: AppRoute.shareDay.name,
-        pageBuilder: (context, state) => fadePage(
-          context,
-          state,
-          DayShareScreen(
+        pageBuilder: (context, state) => CoverPage<void>(
+          key: state.pageKey,
+          child: DayShareScreen(
             day: DateTime.tryParse(state.pathParameters['day'] ?? ''),
           ),
         ),
@@ -97,7 +97,7 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoute.body.path,
         name: AppRoute.body.name,
-        pageBuilder: (context, state) => fadePage(
+        pageBuilder: (context, state) => stackedPage(
           context,
           state,
           BodyScreen(
@@ -110,7 +110,7 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoute.ownMeal.path,
         name: AppRoute.ownMeal.name,
-        pageBuilder: (context, state) => fadePage(
+        pageBuilder: (context, state) => stackedPage(
           context,
           state,
           OwnMealScreen(
@@ -121,6 +121,7 @@ GoRouter appRouter(Ref ref) {
           ),
         ),
       ),
+      _above(AppRoute.weekMenu, const WeekMenuScreen()),
       _above(AppRoute.signIn, const SignInScreen()),
       _above(AppRoute.pickHandle, const PickHandleScreen()),
       _above(AppRoute.newPassword, const NewPasswordScreen()),
@@ -128,7 +129,7 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoute.category.path,
         name: AppRoute.category.name,
-        pageBuilder: (context, state) => fadePage(
+        pageBuilder: (context, state) => stackedPage(
           context,
           state,
           CategoryScreen(
@@ -159,12 +160,12 @@ GoRouter appRouter(Ref ref) {
   return router;
 }
 
-/// A page above the tabs that fades in.
+/// A page above the tabs, as `stackedPage` brings it in.
 GoRoute _above(AppRoute route, Widget screen) {
   return GoRoute(
     path: route.path,
     name: route.name,
-    pageBuilder: (context, state) => fadePage(context, state, screen),
+    pageBuilder: (context, state) => stackedPage(context, state, screen),
   );
 }
 

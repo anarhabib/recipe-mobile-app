@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_theme.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/toast_island.dart';
 
@@ -38,6 +40,24 @@ void main() {
       expect(find.byType(ToastIsland), findsNothing);
     });
   }
+
+  testWidgets('the check is dark on its white circle in dark mode', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const ToastIsland(
+          animation: AlwaysStoppedAnimation(1),
+          title: 'Saved.',
+          message: 'For later.',
+        ),
+      ),
+    );
+
+    final check = tester.widget<Icon>(find.byIcon(Icons.check_rounded));
+    expect(check.color, AppColors.ink);
+  });
 
   testWidgets('stretches from a small capsule to the full width', (
     tester,

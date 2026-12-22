@@ -3,6 +3,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
@@ -36,9 +37,9 @@ class RecipePhotoCard extends StatefulWidget {
   final int index;
   final VoidCallback onTap;
 
-  /// How many ingredients are not at home. When it is set, the card says
+  /// What is not at home. When it is set, the card says
   /// this in place of the kitchen.
-  final int? missing;
+  final PantryGap? missing;
 
   final bool isFavorite;
 
@@ -105,12 +106,27 @@ class _RecipePhotoCardState extends State<RecipePhotoCard> {
   String? _subtitle(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final missing = widget.missing;
-    if (missing != null) return texts.pantryMissing(missing);
+    if (missing != null) return _missingLine(texts, missing);
 
     final name = widget.kitchen?.name.resolve(widget.languageCode);
     if (name == null) return null;
 
     return texts.discoverCardKitchen(name);
+  }
+
+  /// Such as "Hamısı evdədir", "Duz yoxdur" or "1 məhsul çatmır · Duz
+  /// yoxdur".
+  String _missingLine(AppLocalizations texts, PantryGap missing) {
+    final names = [
+      for (final basic in missing.basics)
+        basic.name.resolve(widget.languageCode),
+    ];
+
+    return [
+      if (missing.count > 0 || names.isEmpty)
+        texts.pantryMissing(missing.count),
+      if (names.isNotEmpty) texts.pantryNoBasics(names.join(', ')),
+    ].join(' · ');
   }
 
   String _metaLine(BuildContext context) {

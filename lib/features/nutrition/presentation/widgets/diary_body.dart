@@ -7,6 +7,7 @@ import 'package:mise/core/widgets/goal_weeks_badge.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
@@ -14,6 +15,7 @@ import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
+import 'package:mise/features/nutrition/presentation/widgets/week_menu_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_switch.dart';
 
@@ -50,6 +52,7 @@ class DiaryBody extends StatelessWidget {
             ),
           ),
           const _WeeksBadge(),
+          if (state.canPlan) const WeekMenuCard(),
           const SizedBox(height: AppSpacing.gap14),
           RiseIn(
             order: 2,
@@ -143,6 +146,7 @@ class _Week extends StatelessWidget {
           languageCode: languageCode,
           onSelected: actions.selectDay,
         ),
+        DayResultNote(state: state),
       ],
     );
   }

@@ -52,4 +52,4 @@ final class TodayLeftProvider
   }
 }
 
-String _$todayLeftHash() => r'01a69dce2c7d1904b937aef85e0ce56921fa148a';
+String _$todayLeftHash() => r'be589c36b3dd1da23337f85a685b1da854e8bf71';
