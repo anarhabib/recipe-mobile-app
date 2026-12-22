@@ -7,7 +7,6 @@ import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/two_pane.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/health_note.dart';
 import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
@@ -51,32 +50,19 @@ class RecipeSheetList extends StatelessWidget {
       onKeepAtHome: actions.keepAtHome,
     );
 
-    final feedback = RiseIn(
-      delay: AppDurations.ingredientDelay,
-      order: state.recipe.ingredients.length,
-      child: FeedbackButton(recipe: state.recipe, languageCode: languageCode),
-    );
-
     return SingleChildScrollView(
       // Scrolls together with the sheet: see RecipePullSheet.
       primary: true,
       padding: .fromLTRB(side, 0, side + safe.right, end),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        // The ingredients' title is as tall as a button, so it brings its own
-        // space.
-        spacing: AppSpacing.gap8,
-        children: [
-          if (isSideBySide)
-            TwoPane(side: side, start: facts, end: ingredients)
-          else ...[
-            facts,
-            ingredients,
-          ],
-          const SizedBox(height: AppSpacing.gap6),
-          feedback,
-        ],
-      ),
+      child: isSideBySide
+          ? TwoPane(side: side, start: facts, end: ingredients)
+          : Column(
+              crossAxisAlignment: .stretch,
+              // The title is as tall as a button, so it brings its own
+              // space.
+              spacing: AppSpacing.gap8,
+              children: [facts, ingredients],
+            ),
     );
   }
 }
@@ -107,6 +93,7 @@ class _Facts extends StatelessWidget {
           child: NutritionCard(
             nutrition: NutritionCalculator.perServing(state.recipe),
             languageCode: languageCode,
+            isApproximate: state.recipe.isApproximate,
           ),
         ),
         RiseIn(

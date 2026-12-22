@@ -1,9 +1,9 @@
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/search_facet.dart';
 
 /// Turns recipe codes into words in the app's language.
@@ -48,14 +48,15 @@ abstract final class RecipeLabels {
     };
   }
 
-  static String feedbackKind(AppLocalizations texts, FeedbackKind kind) {
+  /// A recipe's kind, in the same words as Discover's categories.
+  static String recipeCategory(AppLocalizations texts, RecipeCategory kind) {
     return switch (kind) {
-      FeedbackKind.liked => texts.feedbackLiked,
-      FeedbackKind.wrongAmount => texts.feedbackWrongAmount,
-      FeedbackKind.unclearStep => texts.feedbackUnclearStep,
-      FeedbackKind.textMistake => texts.feedbackTextMistake,
-      FeedbackKind.wrongPhoto => texts.feedbackWrongPhoto,
-      FeedbackKind.other => texts.feedbackOther,
+      RecipeCategory.bowl => texts.categoryBowl,
+      RecipeCategory.breakfast => texts.categoryBreakfast,
+      RecipeCategory.fastFood => texts.categoryFastFood,
+      RecipeCategory.hearty => texts.categoryHearty,
+      RecipeCategory.soup => texts.ownRecipeCategorySoup,
+      RecipeCategory.sweets => texts.categorySweets,
     };
   }
 

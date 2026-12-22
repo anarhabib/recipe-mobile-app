@@ -63,7 +63,7 @@ final class DayStoryProvider
   }
 }
 
-String _$dayStoryHash() => r'19c6d511d81cfa1d4cf09f0f9da3b67180ee538e';
+String _$dayStoryHash() => r'88de031b0e3198c3aad3065ab52367c867fd2017';
 
 /// The "Bugünkü nəticə" card of one day of the diary.
 

@@ -43,7 +43,7 @@ class CookStepList extends StatelessWidget {
             for (final (index, step) in session.recipe.steps.indexed)
               _StepRow(
                 step: step,
-                title: step.title.resolve(languageCode),
+                title: step.headline.resolve(languageCode),
                 isCurrent: index == session.stepIndex,
                 onTap: () => onPicked(index),
               ),

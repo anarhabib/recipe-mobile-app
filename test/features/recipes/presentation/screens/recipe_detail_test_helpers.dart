@@ -7,7 +7,6 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_feedback_repository.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../../app/open_app.dart';
@@ -20,7 +19,6 @@ Future<void> openRecipe(
   String language = 'az',
   RecipeRepository? recipes,
   Clock? clock,
-  RecipeFeedbackRepository? feedback,
 }) async {
   await openApp(
     tester,
@@ -28,7 +26,6 @@ Future<void> openRecipe(
     route: AppRoute.discover,
     recipes: recipes,
     clock: clock,
-    feedback: feedback,
   );
   await reopenRecipe(tester, id: id);
 }

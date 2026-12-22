@@ -220,8 +220,7 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
 - [ ] **4.8 More recipes** (Anar, 2026-12-22: as many as possible, fast food too, from reliable sources and measured with our healthy rule), in batches:
   - Fast food made at home: 31 recipes, the category **Fast food** and the American kitchen.
   - Azerbaijani national dishes from azerbaijan.az: 25 recipes, and the category **Sweets** (Şirniyyat; Anar: "sirniyatlar da ayri basliq olmalidir").
-  - Feedback button on every recipe, read only by Anar (2026-12-23).
-  - Left: both batches are loaded into `nush-dev` once the new app is on the phone.
+  - Left: Anar checks the Azerbaijani texts, then both batches are loaded into `nush-dev` once the new app is on the phone.
   - Next: national dishes that only wait for a good free photo (the vegetable and fruit dolmas, shashandaz, umaj, arishta, sulu khangal, Ordubad roll, Baku gurabiya and others). Anar's own photos would do.
 
 You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
@@ -293,7 +292,8 @@ You learn: calling third-party APIs through a server, deep links, and handling p
 
 ### Phase 8: Community: own recipes, friends and sharing (v1.3, after the beta)
 Design first: every screen here is in DESIGN.md §8 and gets its HTML reference before it is built. Code structure and moderation rules are in ARCHITECTURE.md §13.
-- [ ] **My recipes** (private first): the structured form. Photo, name, kitchen, category, time, servings, ingredients **picked from our ingredient list** with amounts, and steps with optional timers. Calories and macros update live from `NutritionCalculator` and can never be typed. An ingredient we don't have can't be typed in: "Siyahıda yoxdur?" sends us a request, so every number stays real. Needs the bigger ingredient list from Phase 5.
+- [x] **My recipes** (private first; design `design/screens/OwnRecipe.dc.html`, approved by Anar 2026-12-22; the request for a missing ingredient is its own task below): the structured form. Photo, name, kitchen, category, time, servings, ingredients **picked from our ingredient list** with amounts, and steps with optional timers. Calories and macros update live from `NutritionCalculator` and can never be typed. An ingredient we don't have can't be typed in: "Siyahıda yoxdur?" sends us a request, so every number stays real. Needs the bigger ingredient list from Phase 5.
+- [ ] **"Siyahıda yoxdur?"**: a link in the ingredient search that sends us the name of a missing ingredient. Needs a small table of its own on the server.
 - [ ] **Food-only check** (free, three layers, ARCHITECTURE.md §13):
   1. On the phone, Google ML Kit image labeling: a photo without a food label is refused before upload, at no cost.
   2. Edge Function: the OpenAI Moderation API checks the text and the photo for offensive, sexual or violent content.

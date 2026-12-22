@@ -18,6 +18,7 @@ class LightPage extends StatelessWidget {
   const new({
     required this.children,
     this.onBack,
+    this.trailing,
     this.footer,
     this.side = AppSpacing.screenSide,
     this.maxWidth = AppLayout.contentMax,
@@ -28,6 +29,9 @@ class LightPage extends StatelessWidget {
 
   /// Null for a page that has another way out, such as Search.
   final VoidCallback? onBack;
+
+  /// A round button that stays at the top right, across from Back.
+  final Widget? trailing;
 
   /// Buttons that stay at the bottom while the page scrolls above them.
   final Widget? footer;
@@ -42,6 +46,7 @@ class LightPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onBack = this.onBack;
+    final trailing = this.trailing;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: statusBarFor(context),
@@ -61,6 +66,12 @@ class LightPage extends StatelessWidget {
                         left: side,
                         top: AppSpacing.screenTop,
                         child: RiseIn(child: GlassBackButton(onTap: onBack)),
+                      ),
+                    if (trailing != null)
+                      Positioned(
+                        right: side,
+                        top: AppSpacing.screenTop,
+                        child: RiseIn(child: trailing),
                       ),
                   ],
                 ),

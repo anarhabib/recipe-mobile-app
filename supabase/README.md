@@ -33,14 +33,6 @@ where key = 'ordering';
 it off. A new feature needs a value in `Feature` (`lib/core/flags/`) and a row
 here, added with a migration.
 
-`recipe_feedback` holds what users send with "Rəy bildir". The app can only add
-rows; read them in the dashboard, for example:
-
-```sql
-select created_at, recipe_id, kind, note from public.recipe_feedback
-order by created_at desc;
-```
-
 ## AI (`functions/food-ai`)
 
 The app's one door to Gemini (Phase 10). It needs a signed-in user, the switch

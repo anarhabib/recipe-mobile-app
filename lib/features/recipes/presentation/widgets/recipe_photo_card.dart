@@ -3,6 +3,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
@@ -109,7 +110,7 @@ class _RecipePhotoCardState extends State<RecipePhotoCard> {
     if (missing != null) return _missingLine(texts, missing);
 
     final name = widget.kitchen?.name.resolve(widget.languageCode);
-    if (name == null) return null;
+    if (name == null || widget.kitchen == OtherKitchen.kitchen) return null;
 
     return texts.discoverCardKitchen(name);
   }
@@ -132,10 +133,13 @@ class _RecipePhotoCardState extends State<RecipePhotoCard> {
   String _metaLine(BuildContext context) {
     final serving = NutritionCalculator.perServing(widget.recipe);
 
-    return AppLocalizations.of(context).discoverCardMeta(
+    final texts = AppLocalizations.of(context);
+    final meta = texts.discoverCardMeta(
       serving.calories.round(),
       widget.recipe.timeMinutes,
       serving.protein.round(),
     );
+
+    return widget.recipe.isApproximate ? texts.approxBefore(meta) : meta;
   }
 }

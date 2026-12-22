@@ -45,6 +45,13 @@ enum AppRoute {
   /// of logging it, give the day as [ownMealPlanDay].
   ownMeal('/own-meal'),
 
+  /// The recipes the user wrote. Open it with `pushNamed` from Profile.
+  ownRecipes('/profile/recipes'),
+
+  /// Writing a recipe. To change a saved one, give its id as the query
+  /// parameter [ownRecipeId]. Gives true when the recipe was deleted.
+  ownRecipe('/own-recipe'),
+
   /// Calories from a photo of the plate. Open it with `pushNamed` from the
   /// Diary.
   platePhoto('/plate-photo'),
@@ -87,6 +94,9 @@ enum AppRoute {
 
   /// The query parameter of [ownMeal] with the meal's id.
   static const ownMealId = 'id';
+
+  /// The query parameter of [ownRecipe] with the recipe's id.
+  static const ownRecipeId = 'id';
 
   /// The query parameter of [ownMeal] with the day to plan it on, as
   /// `yyyy-mm-dd`.

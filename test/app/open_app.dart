@@ -28,14 +28,13 @@ import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
 import 'package:mise/features/profile/data/avatar_source.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
 import 'package:mise/features/profile/domain/repositories/account_repository.dart';
 import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_feedback_repository_provider.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_feedback_repository.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/stories/data/own_photo.dart';
 import 'package:mise/features/stories/data/story_sharer_provider.dart';
@@ -95,7 +94,7 @@ void usePhone(WidgetTester tester) {
 ///
 /// [stories] replaces how a story card leaves the app, and [takePhoto] the
 /// camera. [foodAi] replaces the AI, and [takeFoodPhoto] its camera.
-/// [feedback] replaces where feedback about recipes goes.
+/// [pickOwnPhoto] replaces the camera and the gallery for own recipes.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -119,7 +118,7 @@ Widget testApp({
   OwnPhotoTaker? takePhoto,
   FoodAiRepository? foodAi,
   FoodPhotoTaker? takeFoodPhoto,
-  RecipeFeedbackRepository? feedback,
+  OwnPhotoPicker? pickOwnPhoto,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -162,8 +161,8 @@ Widget testApp({
       if (foodAi != null) foodAiRepositoryProvider.overrideWithValue(foodAi),
       if (takeFoodPhoto != null)
         foodPhotoTakerProvider.overrideWithValue(takeFoodPhoto),
-      if (feedback != null)
-        recipeFeedbackRepositoryProvider.overrideWithValue(feedback),
+      if (pickOwnPhoto != null)
+        ownPhotoPickerProvider.overrideWithValue(pickOwnPhoto),
       if (stories != null) storySharerProvider.overrideWithValue(stories),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
@@ -205,7 +204,7 @@ Future<void> openApp(
   OwnPhotoTaker? takePhoto,
   FoodAiRepository? foodAi,
   FoodPhotoTaker? takeFoodPhoto,
-  RecipeFeedbackRepository? feedback,
+  OwnPhotoPicker? pickOwnPhoto,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -229,7 +228,7 @@ Future<void> openApp(
       takePhoto: takePhoto,
       foodAi: foodAi,
       takeFoodPhoto: takeFoodPhoto,
-      feedback: feedback,
+      pickOwnPhoto: pickOwnPhoto,
       features: features,
     ),
   );

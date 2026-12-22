@@ -14,6 +14,9 @@ import 'package:mise/core/widgets/ask_plan.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:mise/features/own_recipes/presentation/open_own_recipe.dart';
 import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/data/plan_day.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
@@ -68,6 +71,11 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         pathParameters: {'id': widget.recipeId},
       ),
     );
+  }
+
+  /// When an own recipe is deleted in its form, nothing is left here.
+  Future<void> _edit(OwnRecipe own) async {
+    if (await openOwnRecipe(context, own.id) && mounted) _back();
   }
 
   void _howToMake() {
@@ -146,6 +154,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final detail = ref.watch(_provider);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
     final recipe = detail.value?.recipe ?? widget.initialRecipe;
+    final own = ref.watch(shownOwnRecipeProvider(widget.recipeId));
+    // Nobody else can open an own recipe, so there is nothing to share.
+    final canShare = recipe != null && OwnRecipe.idIn(recipe.id) == null;
 
     return RecipeDetailScaffold(
       recipe: recipe,
@@ -160,7 +171,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         onFavorite: () =>
             ref.read(favoriteRecipesProvider.notifier).toggle(widget.recipeId),
         onBasket: _openBasket,
-        onShare: recipe == null ? null : _share,
+        onShare: canShare ? _share : null,
+        onEdit: own == null ? null : () => unawaited(_edit(own)),
       ),
       content: detail.when(
         data: (state) => RecipeSheetContent(

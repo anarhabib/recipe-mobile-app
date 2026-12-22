@@ -21,11 +21,19 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.
 /// The ring and bars fill to the serving's share of the user's
 /// goals for a day ([DailyGoals]).
 class NutritionCard extends ConsumerWidget {
-  const new({required this.nutrition, required this.languageCode, super.key});
+  const new({
+    required this.nutrition,
+    required this.languageCode,
+    this.isApproximate = false,
+    super.key,
+  });
 
   /// For one serving, worked out from the seed's ingredients.
   final Nutrition nutrition;
   final String languageCode;
+
+  /// Puts ≈ before the calories.
+  final bool isApproximate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,6 +58,9 @@ class NutritionCard extends ConsumerWidget {
               calories: nutrition.calories.round(),
               goals: goals,
               languageCode: languageCode,
+              approx: isApproximate
+                  ? AppLocalizations.of(context).approxSign
+                  : '',
             ),
             Expanded(
               child: _MacroBars(nutrition: nutrition, goals: goals),
@@ -110,11 +121,15 @@ class _CalorieRing extends StatelessWidget {
     required this.calories,
     required this.goals,
     required this.languageCode,
+    required this.approx,
   });
 
   final int calories;
   final DailyGoals goals;
   final String languageCode;
+
+  /// The sign ≈, or empty.
+  final String approx;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +154,9 @@ class _CalorieRing extends StatelessWidget {
               mainAxisSize: .min,
               children: [
                 Text(
-                  NumberFormat.decimalPattern(languageCode).format(calories),
+                  approx +
+                      NumberFormat.decimalPattern(languageCode)
+                          .format(calories),
                   style: AppTypography.titleSmall,
                 ),
                 Text(

@@ -346,51 +346,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recipeLoadError => 'Не удалось загрузить рецепт.';
 
   @override
-  String get feedbackButton => 'Оставить отзыв';
-
-  @override
-  String get feedbackTitle => 'Ваш отзыв о рецепте';
-
-  @override
-  String get feedbackLiked => 'Понравилось';
-
-  @override
-  String get feedbackWrongAmount => 'Неверное количество';
-
-  @override
-  String get feedbackUnclearStep => 'Непонятный шаг';
-
-  @override
-  String get feedbackTextMistake => 'Ошибка в тексте';
-
-  @override
-  String get feedbackWrongPhoto => 'Фото не подходит';
-
-  @override
-  String get feedbackOther => 'Другое';
-
-  @override
-  String get feedbackNote => 'Комментарий (по желанию)';
-
-  @override
-  String get feedbackNoteHint => 'Например: в шаге 2 не указана соль';
-
-  @override
-  String get feedbackSend => 'Отправить';
-
-  @override
-  String get feedbackThanks => 'Спасибо!';
-
-  @override
-  String get feedbackThanksMore => 'Мы получили ваш отзыв.';
-
-  @override
-  String get feedbackFailed => 'Отзыв не отправлен';
-
-  @override
-  String get feedbackFailedMore => 'Проверьте интернет и попробуйте ещё раз.';
-
-  @override
   String get recipeNotFound => 'Такой рецепт не найден.';
 
   @override
@@ -2376,4 +2331,183 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get weekMenuError => 'Не удалось составить меню.';
+
+  @override
+  String get ownRecipes => 'Мои рецепты';
+
+  @override
+  String get ownRecipesLight => 'Мои';
+
+  @override
+  String get ownRecipesBold => 'рецепты';
+
+  @override
+  String get ownRecipesPrivate => 'Их видите только вы';
+
+  @override
+  String get ownRecipesEmpty =>
+      'У вас пока нет своих рецептов. Начните с блюда, которое готовите дома.';
+
+  @override
+  String get ownRecipeNew => 'Новый рецепт';
+
+  @override
+  String get ownRecipeDraft => 'Черновик';
+
+  @override
+  String get ownRecipeNoName => 'Рецепт без названия';
+
+  @override
+  String get ownRecipeNewLight => 'Новый';
+
+  @override
+  String get ownRecipeNewBold => 'рецепт';
+
+  @override
+  String get ownRecipeEditLight => 'Изменить';
+
+  @override
+  String get ownRecipeEditBold => 'рецепт';
+
+  @override
+  String get ownRecipeEdit => 'Изменить рецепт';
+
+  @override
+  String get ownRecipePhotoAdd => 'Добавить фото';
+
+  @override
+  String get ownRecipePhotoChange => 'Изменить';
+
+  @override
+  String get ownRecipePhotoChangeLabel => 'Изменить фото';
+
+  @override
+  String get ownRecipePhotoTitle => 'Фото блюда';
+
+  @override
+  String get ownRecipePhotoCamera => 'Сделать фото';
+
+  @override
+  String get ownRecipePhotoCameraMore => 'Камерой, сейчас';
+
+  @override
+  String get ownRecipePhotoGallery => 'Выбрать из галереи';
+
+  @override
+  String get ownRecipePhotoGalleryMore => 'Из готовых снимков';
+
+  @override
+  String get ownRecipePhotoFailed => 'Фото не открылось';
+
+  @override
+  String get ownRecipePhotoFailedMore =>
+      'Проверьте разрешение для Nush в настройках телефона или выберите другое фото.';
+
+  @override
+  String get ownRecipeName => 'Название рецепта';
+
+  @override
+  String get ownRecipeNameHint => 'Например, бабушкины кутабы';
+
+  @override
+  String get ownRecipeKitchen => 'Кухня';
+
+  @override
+  String get ownRecipeKitchenOther => 'Другая';
+
+  @override
+  String get ownRecipeCategory => 'Тип';
+
+  @override
+  String get ownRecipeOptional => 'по желанию';
+
+  @override
+  String get ownRecipeCategorySoup => 'Суп';
+
+  @override
+  String get ownRecipeDifficulty => 'Сложность';
+
+  @override
+  String get ownRecipeTime => 'Время приготовления';
+
+  @override
+  String get ownRecipeMinutes => 'мин';
+
+  @override
+  String get ownRecipeTimeLess => 'Меньше времени';
+
+  @override
+  String get ownRecipeTimeMore => 'Больше времени';
+
+  @override
+  String get ownRecipeSteps => 'Приготовление';
+
+  @override
+  String get ownRecipeAddStep => 'Добавить шаг';
+
+  @override
+  String get ownRecipeMoveStep => 'Переместить шаг';
+
+  @override
+  String get ownRecipeStepText => 'Что нужно сделать?';
+
+  @override
+  String get ownRecipeTimer => 'Таймер';
+
+  @override
+  String get ownRecipeTimerMore => 'Сам отсчитает время, когда будете готовить';
+
+  @override
+  String get ownRecipeTimerNone => 'нет';
+
+  @override
+  String get ownRecipeProblem =>
+      'Назовите рецепт и добавьте хотя бы один ингредиент и один шаг.';
+
+  @override
+  String get ownRecipeDraftSaved => 'Черновик сохранён';
+
+  @override
+  String get ownRecipeDraftSavedMore =>
+      'Продолжить можно в разделе «Мои рецепты».';
+
+  @override
+  String get ownRecipeSaveFailed => 'Рецепт не сохранился';
+
+  @override
+  String get ownRecipeLeaveTitle => 'Изменения не сохранены';
+
+  @override
+  String get ownRecipeLeaveText => 'Если выйти, рецепт останется прежним.';
+
+  @override
+  String get ownRecipeStay => 'Продолжить';
+
+  @override
+  String get ownRecipeLeave => 'Выйти без сохранения';
+
+  @override
+  String get ownRecipeDelete => 'Удалить рецепт';
+
+  @override
+  String get ownRecipeDeleteTitle => 'Удалить рецепт?';
+
+  @override
+  String get ownRecipeDeleteText =>
+      'Рецепт и фото будут удалены. Прошлые записи в дневнике останутся.';
+
+  @override
+  String ownRecipeStepNumber(int step) {
+    return 'Шаг $step';
+  }
+
+  @override
+  String ownRecipeStepTimer(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String ownRecipeRemoveStep(int step) {
+    return 'Удалить шаг $step';
+  }
 }

@@ -47,6 +47,9 @@ class SyncedCopy {
     StoreKey.syncedMeals,
     StoreKey.syncedGoals,
     StoreKey.syncedOwnMeals,
+    StoreKey.syncedOwnRecipes,
+    // A next account has none of them.
+    StoreKey.sentOwnPhotos,
   ];
 
   final String? userId;

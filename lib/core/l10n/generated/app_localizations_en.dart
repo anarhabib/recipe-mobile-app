@@ -345,51 +345,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeLoadError => 'Couldn\'t load the recipe.';
 
   @override
-  String get feedbackButton => 'Give feedback';
-
-  @override
-  String get feedbackTitle => 'Your thoughts on this recipe';
-
-  @override
-  String get feedbackLiked => 'I liked it';
-
-  @override
-  String get feedbackWrongAmount => 'Wrong amount';
-
-  @override
-  String get feedbackUnclearStep => 'Unclear step';
-
-  @override
-  String get feedbackTextMistake => 'Mistake in the text';
-
-  @override
-  String get feedbackWrongPhoto => 'Photo doesn\'t match';
-
-  @override
-  String get feedbackOther => 'Something else';
-
-  @override
-  String get feedbackNote => 'Note (optional)';
-
-  @override
-  String get feedbackNoteHint => 'For example: step 2 leaves out the salt';
-
-  @override
-  String get feedbackSend => 'Send';
-
-  @override
-  String get feedbackThanks => 'Thank you!';
-
-  @override
-  String get feedbackThanksMore => 'We got your feedback.';
-
-  @override
-  String get feedbackFailed => 'Feedback wasn\'t sent';
-
-  @override
-  String get feedbackFailedMore => 'Check the internet and try again.';
-
-  @override
   String get recipeNotFound => 'This recipe wasn\'t found.';
 
   @override
@@ -2351,4 +2306,182 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekMenuError => 'The menu couldn\'t be made.';
+
+  @override
+  String get ownRecipes => 'My recipes';
+
+  @override
+  String get ownRecipesLight => 'My';
+
+  @override
+  String get ownRecipesBold => 'recipes';
+
+  @override
+  String get ownRecipesPrivate => 'Only you can see them';
+
+  @override
+  String get ownRecipesEmpty =>
+      'You have no recipes of your own yet. Start with a dish you cook at home.';
+
+  @override
+  String get ownRecipeNew => 'New recipe';
+
+  @override
+  String get ownRecipeDraft => 'Draft';
+
+  @override
+  String get ownRecipeNoName => 'Untitled recipe';
+
+  @override
+  String get ownRecipeNewLight => 'New';
+
+  @override
+  String get ownRecipeNewBold => 'recipe';
+
+  @override
+  String get ownRecipeEditLight => 'Change';
+
+  @override
+  String get ownRecipeEditBold => 'the recipe';
+
+  @override
+  String get ownRecipeEdit => 'Change the recipe';
+
+  @override
+  String get ownRecipePhotoAdd => 'Add a photo';
+
+  @override
+  String get ownRecipePhotoChange => 'Change';
+
+  @override
+  String get ownRecipePhotoChangeLabel => 'Change the photo';
+
+  @override
+  String get ownRecipePhotoTitle => 'Photo of the dish';
+
+  @override
+  String get ownRecipePhotoCamera => 'Take a photo';
+
+  @override
+  String get ownRecipePhotoCameraMore => 'With the camera, now';
+
+  @override
+  String get ownRecipePhotoGallery => 'Choose from the gallery';
+
+  @override
+  String get ownRecipePhotoGalleryMore => 'From the photos you have';
+
+  @override
+  String get ownRecipePhotoFailed => 'The photo didn\'t open';
+
+  @override
+  String get ownRecipePhotoFailedMore =>
+      'Check Nush\'s permission in the phone\'s settings, or choose another photo.';
+
+  @override
+  String get ownRecipeName => 'Name of the recipe';
+
+  @override
+  String get ownRecipeNameHint => 'Such as grandma\'s qutab';
+
+  @override
+  String get ownRecipeKitchen => 'Kitchen';
+
+  @override
+  String get ownRecipeKitchenOther => 'Other';
+
+  @override
+  String get ownRecipeCategory => 'Kind';
+
+  @override
+  String get ownRecipeOptional => 'optional';
+
+  @override
+  String get ownRecipeCategorySoup => 'Soup';
+
+  @override
+  String get ownRecipeDifficulty => 'Difficulty';
+
+  @override
+  String get ownRecipeTime => 'Cooking time';
+
+  @override
+  String get ownRecipeMinutes => 'min';
+
+  @override
+  String get ownRecipeTimeLess => 'Less time';
+
+  @override
+  String get ownRecipeTimeMore => 'More time';
+
+  @override
+  String get ownRecipeSteps => 'Steps';
+
+  @override
+  String get ownRecipeAddStep => 'Add a step';
+
+  @override
+  String get ownRecipeMoveStep => 'Move the step';
+
+  @override
+  String get ownRecipeStepText => 'What is there to do?';
+
+  @override
+  String get ownRecipeTimer => 'Timer';
+
+  @override
+  String get ownRecipeTimerMore => 'It counts the time while you cook';
+
+  @override
+  String get ownRecipeTimerNone => 'none';
+
+  @override
+  String get ownRecipeProblem =>
+      'Name the recipe, and add at least one ingredient and one step.';
+
+  @override
+  String get ownRecipeDraftSaved => 'Draft saved';
+
+  @override
+  String get ownRecipeDraftSavedMore => 'You can go on from My recipes.';
+
+  @override
+  String get ownRecipeSaveFailed => 'The recipe wasn\'t saved';
+
+  @override
+  String get ownRecipeLeaveTitle => 'Changes aren\'t saved';
+
+  @override
+  String get ownRecipeLeaveText => 'If you leave, the recipe stays as it was.';
+
+  @override
+  String get ownRecipeStay => 'Keep editing';
+
+  @override
+  String get ownRecipeLeave => 'Leave without saving';
+
+  @override
+  String get ownRecipeDelete => 'Delete the recipe';
+
+  @override
+  String get ownRecipeDeleteTitle => 'Delete the recipe?';
+
+  @override
+  String get ownRecipeDeleteText =>
+      'The recipe and its photo will be deleted. Past meals in your diary stay.';
+
+  @override
+  String ownRecipeStepNumber(int step) {
+    return 'Step $step';
+  }
+
+  @override
+  String ownRecipeStepTimer(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String ownRecipeRemoveStep(int step) {
+    return 'Remove step $step';
+  }
 }
