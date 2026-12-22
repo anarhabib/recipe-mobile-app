@@ -1087,6 +1087,30 @@ abstract class AppLocalizations {
   /// **'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.'**
   String get pantryNoMatch;
 
+  /// On Discover, in place of the recipes, when none can be cooked now but some miss one or two ingredients. Name the See all button as it is written there.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.'**
+  String get pantryNoneReady;
+
+  /// On See all of the pantry category, above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur.'**
+  String get pantryNothingReady;
+
+  /// Title above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'1–2 məhsul çatmır'**
+  String get pantryAlmostReady;
+
+  /// On a recipe card: basics such as salt or sugar that are not at home. The recipe is shown anyway.
+  ///
+  /// In az, this message translates to:
+  /// **'{names} yoxdur'**
+  String pantryNoBasics(String names);
+
   /// Button under both notes. Opens the pantry.
   ///
   /// In az, this message translates to:

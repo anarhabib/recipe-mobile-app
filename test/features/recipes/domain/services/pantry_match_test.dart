@@ -19,10 +19,15 @@ Recipe _recipeOf(String id, List<String> ingredientIds) {
   );
 }
 
-List<String> _closest(List<Recipe> recipes, Set<String> pantryIds) {
+List<String> _ready(List<Recipe> recipes, Set<String> pantryIds) {
   return [
-    for (final recipe in PantryMatch.closestFirst(recipes, pantryIds))
-      recipe.id,
+    for (final recipe in PantryMatch.ready(recipes, pantryIds)) recipe.id,
+  ];
+}
+
+List<String> _almost(List<Recipe> recipes, Set<String> pantryIds) {
+  return [
+    for (final recipe in PantryMatch.almostReady(recipes, pantryIds)) recipe.id,
   ];
 }
 
@@ -55,8 +60,19 @@ void main() {
     });
   });
 
-  group('PantryMatch.closestFirst', () {
-    test('puts the fewest missing first, and equals keep their order', () {
+  test('a missing basic is named but hides no recipe', () {
+    final recipe = _recipeOf('soup', ['lentils', 'salt', 'sugar']);
+    final gap = PantryMatch.gapOf(recipe, {'lentils', 'sugar'});
+
+    expect(gap.count, 0);
+    expect([for (final basic in gap.basics) basic.id], ['salt']);
+    expect(_ready([recipe], {'lentils'}), ['soup']);
+    // Salt alone suggests nothing.
+    expect(_almost([recipe], {'salt'}), isEmpty);
+  });
+
+  group('PantryMatch lists', () {
+    test('keep what is ready apart from what misses something', () {
       final recipes = [
         _recipeOf('two', ['rice', 'a', 'b']),
         _recipeOf('one', ['rice', 'a']),
@@ -64,16 +80,17 @@ void main() {
         _recipeOf('one-more', ['rice', 'c']),
       ];
 
-      expect(_closest(recipes, {'rice'}), ['none', 'one', 'one-more', 'two']);
+      expect(_ready(recipes, {'rice'}), ['none']);
+      expect(_almost(recipes, {'rice'}), ['one', 'one-more', 'two']);
     });
 
-    test('leaves out a recipe that misses more than three', () {
+    test('leaves out a recipe that misses more than two', () {
       final recipes = [
-        _recipeOf('four', ['rice', 'a', 'b', 'c', 'd']),
         _recipeOf('three', ['rice', 'a', 'b', 'c']),
+        _recipeOf('two', ['rice', 'a', 'b']),
       ];
 
-      expect(_closest(recipes, {'rice'}), ['three']);
+      expect(_almost(recipes, {'rice'}), ['two']);
     });
 
     test('leaves out a short recipe with nothing at home', () {
@@ -81,8 +98,9 @@ void main() {
         _recipeOf('toast', ['bread', 'butter']),
       ];
 
-      expect(_closest(recipes, {'rice'}), isEmpty);
-      expect(_closest(recipes, {}), isEmpty);
+      expect(_almost(recipes, {'rice'}), isEmpty);
+      expect(_almost(recipes, {}), isEmpty);
+      expect(_ready(recipes, {}), isEmpty);
     });
   });
 }

@@ -783,6 +783,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'No recipe is close enough yet. Add more of what you have at home.';
 
   @override
+  String get pantryNoneReady =>
+      'Nothing you can cook with just what you have yet. Recipes missing 1–2 items are under “See all”.';
+
+  @override
+  String get pantryNothingReady =>
+      'Nothing you can cook with just what you have yet.';
+
+  @override
+  String get pantryAlmostReady => 'Missing 1–2 items';
+
+  @override
+  String pantryNoBasics(String names) {
+    return 'Missing: $names';
+  }
+
+  @override
   String get pantryChoose => 'Choose ingredients';
 
   @override

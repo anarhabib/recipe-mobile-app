@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/category_filter.dart';
 import 'package:mise/features/recipes/domain/services/healthy_check.dart';
@@ -68,12 +69,21 @@ abstract class DiscoverState with _$DiscoverState {
     left: left,
   );
 
-  /// How many of [recipe]'s ingredients are not at home. Null outside
+  /// The recipes that miss one or two ingredients. They never mix with
+  /// [shown]: See all lists them under their own title. Empty outside
+  /// [MealCategory.pantry].
+  List<Recipe> get almostReady {
+    if (category != MealCategory.pantry) return const [];
+
+    return PantryMatch.almostReady(offered, pantryIds);
+  }
+
+  /// What [recipe] needs and is not at home. Null outside
   /// [MealCategory.pantry], where the cards don't say it.
-  int? missingOf(Recipe recipe) {
+  PantryGap? missingOf(Recipe recipe) {
     if (category != MealCategory.pantry) return null;
 
-    return PantryMatch.missingCount(recipe, pantryIds);
+    return PantryMatch.gapOf(recipe, pantryIds);
   }
 
   /// The recipe whose photo stands for [choice] in the category row, or

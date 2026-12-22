@@ -37,6 +37,7 @@ class DiscoverDeck extends ConsumerWidget {
     if (recipes.isEmpty && state.category == .pantry) {
       return PantryDeckEmpty(
         hasPantry: state.pantryIds.isNotEmpty,
+        hasAlmostReady: state.almostReady.isNotEmpty,
         onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
       );
     }

@@ -727,6 +727,21 @@ class AppLocalizationsAz extends AppLocalizations {
       'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.';
 
   @override
+  String get pantryNoneReady =>
+      'Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.';
+
+  @override
+  String get pantryNothingReady => 'Evdəkilərlə tam bişən resept hələ yoxdur.';
+
+  @override
+  String get pantryAlmostReady => '1–2 məhsul çatmır';
+
+  @override
+  String pantryNoBasics(String names) {
+    return '$names yoxdur';
+  }
+
+  @override
   String get pantryChoose => 'Evdə olanları seç';
 
   @override

@@ -803,6 +803,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пока нет подходящих рецептов. Добавьте ещё продукты, которые есть дома.';
 
   @override
+  String get pantryNoneReady =>
+      'Пока нет рецепта, на который хватает всего. Те, где не хватает 1–2 продуктов, — в «Смотреть все».';
+
+  @override
+  String get pantryNothingReady =>
+      'Пока нет рецепта, на который хватает всего.';
+
+  @override
+  String get pantryAlmostReady => 'Не хватает 1–2 продуктов';
+
+  @override
+  String pantryNoBasics(String names) {
+    return 'Нет: $names';
+  }
+
+  @override
   String get pantryChoose => 'Выбрать продукты';
 
   @override
