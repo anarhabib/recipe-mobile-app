@@ -1724,4 +1724,84 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get planToBasketAdd => 'В корзину';
+
+  @override
+  String get storyCooked => 'Приготовлено';
+
+  @override
+  String storyCookedDate(String date) {
+    return 'Приготовлено дома · $date';
+  }
+
+  @override
+  String get storyMinutes => 'мин';
+
+  @override
+  String get storyKcalPerServing => 'ккал / порция';
+
+  @override
+  String get storyProtein => 'белок';
+
+  @override
+  String get shareDoneTitle => 'Приятного аппетита!';
+
+  @override
+  String shareDoneSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Готово · $count шагов',
+      few: 'Готово · $count шага',
+      one: 'Готово · $count шаг',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareTitleStart => 'Поделиться ';
+
+  @override
+  String get shareTitleEnd => 'в Stories';
+
+  @override
+  String get shareInstagram => 'Instagram Story';
+
+  @override
+  String get shareOtherApp => 'Другое приложение';
+
+  @override
+  String get shareSave => 'Сохранить фото';
+
+  @override
+  String get shareSavedTitle => 'Фото сохранено';
+
+  @override
+  String get shareSavedText => 'Оно в галерее.';
+
+  @override
+  String get shareFailedTitle => 'Не получилось';
+
+  @override
+  String get shareFailedText => 'Попробуй ещё раз чуть позже.';
+
+  @override
+  String get shareClose => 'Закрыть';
+
+  @override
+  String sharePreview(String dish) {
+    return 'Карточка для Stories: $dish';
+  }
+
+  @override
+  String get shareOwnPhoto => 'Снять своё фото';
+
+  @override
+  String get shareRecipePhoto => 'Вернуть фото рецепта';
+
+  @override
+  String get shareCameraTitle => 'Камера не открылась';
+
+  @override
+  String get shareCameraText =>
+      'Разреши Nush доступ к камере в настройках телефона.';
 }

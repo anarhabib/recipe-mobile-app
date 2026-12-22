@@ -54,7 +54,10 @@ enum AppRoute {
   recipe('/recipe/:id'),
 
   /// How to make for one recipe, step by step.
-  cook('/recipe/:id/cook');
+  cook('/recipe/:id/cook'),
+
+  /// After the last step: "Enjoy your meal!" and sharing the story card.
+  cooked('/recipe/:id/cooked');
 
   new(this.path);
 

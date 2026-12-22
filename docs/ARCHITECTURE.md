@@ -27,6 +27,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Backend (Phase 4) | `supabase_flutter` | Database, auth, storage |
 | Images | `cached_network_image`, `flutter_cache_manager`, `http` | Recipe photos from our server, saved on the phone with a limit (`core/photos/`). `image` (dev only) makes the two sizes |
 | Web links | `url_launcher` | Opens photo originals and licenses in the browser |
+| Camera | `image_picker` | The user's own photo on a story card (3.9) |
 | Sharing | `share_plus` | Opens the phone's share sheet with the shopping list |
 | Cooking mode | `wakelock_plus` | Keeps the screen on while cooking |
 | Timer alarm | `flutter_local_notifications`, `timezone` | The cooking timer on the lock screen and its alarm. Plain local notifications, no server and no cost |
@@ -133,6 +134,7 @@ recipe_app/
 │       │   ├── domain/ (shopping_item.dart, purchase_planner.dart, shopping_list_builder.dart, market.dart)
 │       │   ├── data/
 │       │   └── presentation/
+│       ├── stories/              ← Instagram story cards and the share page (DESIGN §7)
 │       ├── ordering/             ← v2.0 only, behind a feature flag
 │       ├── profile/              ← account, settings, language
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges

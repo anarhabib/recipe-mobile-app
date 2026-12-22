@@ -2084,5 +2084,108 @@
   "planToBasketAdd": "Səbətə at",
   "@planToBasketAdd": {
     "description": "Button on the plan card in the Basket."
+  },
+  "storyCooked": "Bişirdim",
+  "@storyCooked": {
+    "description": "The label next to the Nush logo on the \"I cooked it\" Instagram story card."
+  },
+  "storyCookedDate": "Bu gün evdə bişirdim · {date}",
+  "@storyCookedDate": {
+    "description": "The line above the dish on the story card. {date} is the day and month, such as 18 dekabr.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "storyMinutes": "dəqiqə",
+  "@storyMinutes": {
+    "description": "Under the cooking time on the story card, such as 120."
+  },
+  "storyKcalPerServing": "kkal / porsiya",
+  "@storyKcalPerServing": {
+    "description": "Under the calories of one serving on the story card."
+  },
+  "storyProtein": "zülal",
+  "@storyProtein": {
+    "description": "Under the grams of protein on the story card."
+  },
+  "shareDoneTitle": "Nuş olsun!",
+  "@shareDoneTitle": {
+    "description": "The big title after the last step of How to make, above the share sheet."
+  },
+  "shareDoneSteps": "Bitdi · {count} addım",
+  "@shareDoneSteps": {
+    "description": "The small line above \"Enjoy your meal!\": how many steps the recipe had.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareTitleStart": "Story-də ",
+  "@shareTitleStart": {
+    "description": "The light first part of the share sheet's title. The bold part follows it."
+  },
+  "shareTitleEnd": "paylaş",
+  "@shareTitleEnd": {
+    "description": "The bold second part of the share sheet's title."
+  },
+  "shareInstagram": "Instagram Story",
+  "@shareInstagram": {
+    "description": "The main button: opens Instagram's story editor with the card."
+  },
+  "shareOtherApp": "Başqa tətbiq",
+  "@shareOtherApp": {
+    "description": "Opens the phone's share sheet with the card picture."
+  },
+  "shareSave": "Şəkli saxla",
+  "@shareSave": {
+    "description": "Saves the card picture in the phone's photos."
+  },
+  "shareSavedTitle": "Şəkil saxlandı",
+  "@shareSavedTitle": {
+    "description": "Toast title after the card was saved."
+  },
+  "shareSavedText": "Qalereyada tapa bilərsən.",
+  "@shareSavedText": {
+    "description": "Toast text after the card was saved."
+  },
+  "shareFailedTitle": "Alınmadı",
+  "@shareFailedTitle": {
+    "description": "Toast title when sharing or saving the card failed."
+  },
+  "shareFailedText": "Bir az sonra yenidən cəhd et.",
+  "@shareFailedText": {
+    "description": "Toast text when sharing or saving the card failed."
+  },
+  "shareClose": "Bağla",
+  "@shareClose": {
+    "description": "What a screen reader says for the share page's close button, which goes to the Diary."
+  },
+  "sharePreview": "Story kartı: {dish}",
+  "@sharePreview": {
+    "description": "What a screen reader says for the card preview.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "shareOwnPhoto": "Öz şəklimi çək",
+  "@shareOwnPhoto": {
+    "description": "Opens the camera, to put the user's own photo on the story card."
+  },
+  "shareRecipePhoto": "Reseptin şəklini qaytar",
+  "@shareRecipePhoto": {
+    "description": "Drops the user's own photo from the story card."
+  },
+  "shareCameraTitle": "Kamera açılmadı",
+  "@shareCameraTitle": {
+    "description": "Toast title when the camera can't be used."
+  },
+  "shareCameraText": "Telefonun ayarlarında Nush üçün kameraya icazə ver.",
+  "@shareCameraText": {
+    "description": "Toast text when the camera can't be used."
   }
 }
