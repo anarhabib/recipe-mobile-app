@@ -22,6 +22,8 @@ One serving (without tap water) must have all of this:
 
 **The note** (`HealthNote`) stands under the nutrition card on Recipe detail while "Only healthy dishes" is on: "Duzu çoxdur: porsiyada 2,5 q". It comes for every dish above the first column. A healthy dish also gets advice: "Daha sağlam olması üçün azalda bilərsən: Soya sousu". It names only what a cook can use less of (oil, butter, sauce, cheese, sugar) and only when that brings at least a quarter of the total; never the eggs, the lean meat or the main part of the dish.
 
+**The joke** (`HealthyCheck.problemOf`, `docs/NUTRITION_GOALS.md`) names the main reason why a dish isn't healthy: processed meat, then salt, saturated fat, added sugar, and last too few vegetables.
+
 The portions are in `FoodGroup`. An ingredient without the facts makes the dish not healthy.
 
 ## Adding a recipe

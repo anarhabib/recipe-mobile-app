@@ -28,6 +28,11 @@ Goals are rounded to 50 kcal, 5 g, and 1 g for fiber, because the formula isn't 
 
 - **Reached:** from 90% to 110% of the goal. **Missed:** more than that at any time, or less once the day is over. An empty day isn't judged, and nobody is without own goals.
 - **Notifications** (`GoalNotices`, a switch on the goals page): at once when a meal goes over the goal, and at 20:30 when less than 90% was eaten.
+- **Playful notes** (`FoodJokeNotices`, `FoodJokeCard`, Anar's idea, 2026-12-22): with own goals, the day's first meal that isn't healthy (`HealthyCheck.problemOf`) gets a joke on the phone and, for the rest of today, on the Diary. At most one a day.
+  - The joke is about the dish, never about the person, their body or their willpower, and ends with a light next step.
+  - An own meal counts only when it has processed meat or far too much salt, fat or sugar (`excessOf`): a boiled egg needs no vegetables. An unknown ingredient gives no joke.
+  - Over the calorie goal the phone sends only the goal's notification. The Diary still has the joke.
+  - The switch "Məzəli qeydlər" on the goals page turns both off. The phone also needs the goal notifications to be on.
 - **Weeks** (`GoalWeeks`): seven reached days in a row are one badge. A day counts when it is over.
 - Old days are compared with today's goal, because old goals aren't saved. A badge stays anyway (`StoreKey.goalWeeks`, only on the phone).
 

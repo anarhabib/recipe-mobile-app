@@ -44,6 +44,7 @@ abstract final class PhoneNotices {
 abstract final class NoticeId {
   static const timer = 1;
   static const goalPassed = 2;
+  static const foodJoke = 3;
 
   /// The first evening. The next ones count on from here.
   static const goalEvening = 10;

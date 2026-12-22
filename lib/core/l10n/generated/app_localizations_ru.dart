@@ -1315,6 +1315,92 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запишите в дневник и узнайте, сколько осталось до цели.';
 
   @override
+  String get foodJokes => 'Шутки о еде';
+
+  @override
+  String get foodJokesMore => 'Когда блюдо не самое полезное';
+
+  @override
+  String get jokeMeatTitle1 => 'Семейство колбас передаёт привет';
+
+  @override
+  String jokeMeatBody1(String dish) {
+    return '$dish: вкусно, верим. В следующий раз слово курице, рыбе или фасоли.';
+  }
+
+  @override
+  String get jokeMeatTitle2 => 'Колбаса сегодня в главной роли';
+
+  @override
+  String jokeMeatBody2(String dish) {
+    return '$dish: занавес, аплодисменты. Следующий выход за овощами.';
+  }
+
+  @override
+  String get jokeSaltTitle1 => 'Каспий завидует';
+
+  @override
+  String jokeSaltBody1(String dish) {
+    return '$dish: по соли почти море. Выпейте стакан воды, а следующее блюдо выберите менее солёное.';
+  }
+
+  @override
+  String get jokeSaltTitle2 => 'Солонка просится в отпуск';
+
+  @override
+  String jokeSaltBody2(String dish) {
+    return '$dish: солонка потрудилась на славу. Пусть в следующий раз отдохнёт.';
+  }
+
+  @override
+  String get jokeFatTitle1 => 'Жир сегодня VIP-гость';
+
+  @override
+  String jokeFatBody1(String dish) {
+    return '$dish: ему досталось место во главе стола. К следующему столу позовите и зелень.';
+  }
+
+  @override
+  String get jokeFatTitle2 => 'Вилка чуть не ускользнула';
+
+  @override
+  String jokeFatBody2(String dish) {
+    return '$dish: жирновато. В следующий раз лёгкий салат будет кстати.';
+  }
+
+  @override
+  String get jokeSugarTitle1 => 'Пчёлы спрашивают ваш адрес';
+
+  @override
+  String jokeSugarBody1(String dish) {
+    return '$dish: очень сладко. Пусть следующим десертом будут фрукты, и пчёлы успокоятся.';
+  }
+
+  @override
+  String get jokeSugarTitle2 => 'Сегодня чай обойдётся без сахара';
+
+  @override
+  String jokeSugarBody2(String dish) {
+    return '$dish: тут сахара хватит и на чай. В следующий раз хватит и фруктов.';
+  }
+
+  @override
+  String get jokeGreensTitle1 => 'Огурец обиделся, помидор тоже';
+
+  @override
+  String jokeGreensBody1(String dish) {
+    return '$dish: овощам досталось мало места. Помиритесь за салатом в следующий раз.';
+  }
+
+  @override
+  String get jokeGreensTitle2 => 'Вас ищет брокколи';
+
+  @override
+  String jokeGreensBody2(String dish) {
+    return '$dish: вкусно, но овощей маловато. Встретьтесь в следующий раз.';
+  }
+
+  @override
   String goalWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

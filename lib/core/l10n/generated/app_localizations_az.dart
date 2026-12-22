@@ -1217,6 +1217,92 @@ class AppLocalizationsAz extends AppLocalizations {
       'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.';
 
   @override
+  String get foodJokes => 'Məzəli qeydlər';
+
+  @override
+  String get foodJokesMore => 'Yemək o qədər də sağlam olmayanda';
+
+  @override
+  String get jokeMeatTitle1 => 'Kolbasa ailəsi salam göndərdi';
+
+  @override
+  String jokeMeatBody1(String dish) {
+    return '$dish dadlı idi, inanırıq. Növbəti yeməkdə söz toyuğun, balığın və ya paxlanındır.';
+  }
+
+  @override
+  String get jokeMeatTitle2 => 'Kolbasa bu gün baş roldadır';
+
+  @override
+  String jokeMeatBody2(String dish) {
+    return '$dish səhnədən alqışla endi. Növbəti səhnə tərəvəzindir.';
+  }
+
+  @override
+  String get jokeSaltTitle1 => 'Xəzər dənizi qısqandı';
+
+  @override
+  String jokeSaltBody1(String dish) {
+    return '$dish duzda onunla yarışır. Bir stəkan su iç, növbəti yeməyi az duzlu seç.';
+  }
+
+  @override
+  String get jokeSaltTitle2 => 'Duzqabı məzuniyyət istəyir';
+
+  @override
+  String jokeSaltBody2(String dish) {
+    return '$dish onu yaman işlədib. Növbəti yeməkdə qoy bir az dincəlsin.';
+  }
+
+  @override
+  String get jokeFatTitle1 => 'Yağ bu gün VIP qonaqdır';
+
+  @override
+  String jokeFatBody1(String dish) {
+    return '$dish onu süfrənin başında oturtdu. Növbəti süfrəyə göyərtini də çağır.';
+  }
+
+  @override
+  String get jokeFatTitle2 => 'Çəngəl az qala sürüşüb qaçırdı';
+
+  @override
+  String jokeFatBody2(String dish) {
+    return '$dish bir az yağlıdır. Növbəti yeməkdə yüngül bir salat yerinə düşər.';
+  }
+
+  @override
+  String get jokeSugarTitle1 => 'Arılar ünvanını soruşur';
+
+  @override
+  String jokeSugarBody1(String dish) {
+    return '$dish çox şirindir. Növbəti şirniyyat meyvə olsun, arılar da sakitləşsin.';
+  }
+
+  @override
+  String get jokeSugarTitle2 => 'Bu gün çay qəndsiz də keçinər';
+
+  @override
+  String jokeSugarBody2(String dish) {
+    return '$dish onun da payını gətirib. Növbəti dəfə meyvə də bəs edər.';
+  }
+
+  @override
+  String get jokeGreensTitle1 => 'Xiyar küsüb, pomidor da ona qoşulub';
+
+  @override
+  String jokeGreensBody1(String dish) {
+    return '$dish tərəvəzə az yer verib. Növbəti yeməkdə bir salatla barışın.';
+  }
+
+  @override
+  String get jokeGreensTitle2 => 'Brokoli səni axtarır';
+
+  @override
+  String jokeGreensBody2(String dish) {
+    return '$dish dadlıdır, amma tərəvəzi azdır. Növbəti yeməkdə görüşün.';
+  }
+
+  @override
   String goalWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -233,6 +233,7 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
   - Done (2026-12-20, from the cloud): design `design/screens/OwnMeal.dc.html`, the Add sheet, the own meal page, ingredient search over all 418, the amount sheet, ≈ everywhere, own meals in the Diary, goals and sync. The migration `own_meals` must be in `nush-dev` before this build runs with an account.
 - [x] **5.5 Weekly planner** inside Diary.
 - [x] **5.6 Recipes for my goals** (from Anar's wish, 2026-12-20): Discover suggests recipes that fit what is left of the day's goals.
+- [x] **5.7 Playful notes** (Anar's idea, 2026-12-22): a user with own goals who eats something that isn't healthy gets a small joke as a notification and on the Diary. Rules in `docs/NUTRITION_GOALS.md`.
 
 You learn: calculations in Dart, dates, forms and validation, and charts.
 

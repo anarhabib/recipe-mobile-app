@@ -1294,6 +1294,92 @@ class AppLocalizationsEn extends AppLocalizations {
       'Write it in the diary and see how far your goal is.';
 
   @override
+  String get foodJokes => 'Playful notes';
+
+  @override
+  String get foodJokesMore => 'When a dish isn\'t the healthiest';
+
+  @override
+  String get jokeMeatTitle1 => 'The sausage family says hi';
+
+  @override
+  String jokeMeatBody1(String dish) {
+    return '$dish: tasty, we believe you. Next time, let chicken, fish or beans have a word.';
+  }
+
+  @override
+  String get jokeMeatTitle2 => 'Sausage has the lead role today';
+
+  @override
+  String jokeMeatBody2(String dish) {
+    return '$dish left the stage to applause. Vegetables are up next.';
+  }
+
+  @override
+  String get jokeSaltTitle1 => 'The Caspian Sea is jealous';
+
+  @override
+  String jokeSaltBody1(String dish) {
+    return '$dish is competing with it on salt. Have a glass of water and pick something less salty next.';
+  }
+
+  @override
+  String get jokeSaltTitle2 => 'The salt shaker wants a holiday';
+
+  @override
+  String jokeSaltBody2(String dish) {
+    return '$dish kept it busy. Let it rest at the next meal.';
+  }
+
+  @override
+  String get jokeFatTitle1 => 'Fat is today\'s VIP guest';
+
+  @override
+  String jokeFatBody1(String dish) {
+    return '$dish gave it the best seat. Invite some greens to the next table.';
+  }
+
+  @override
+  String get jokeFatTitle2 => 'The fork nearly slipped away';
+
+  @override
+  String jokeFatBody2(String dish) {
+    return '$dish is on the rich side. A light salad would fit in nicely next.';
+  }
+
+  @override
+  String get jokeSugarTitle1 => 'The bees are asking for your address';
+
+  @override
+  String jokeSugarBody1(String dish) {
+    return '$dish is very sweet. Make the next treat a fruit and the bees will calm down.';
+  }
+
+  @override
+  String get jokeSugarTitle2 => 'Tea can skip the sugar today';
+
+  @override
+  String jokeSugarBody2(String dish) {
+    return '$dish brought enough for both. Next time, fruit will do.';
+  }
+
+  @override
+  String get jokeGreensTitle1 => 'Cucumber is sulking, and so is tomato';
+
+  @override
+  String jokeGreensBody1(String dish) {
+    return '$dish left little room for vegetables. Make up over a salad next time.';
+  }
+
+  @override
+  String get jokeGreensTitle2 => 'Broccoli is looking for you';
+
+  @override
+  String jokeGreensBody2(String dish) {
+    return '$dish is tasty but short on vegetables. Meet up at the next meal.';
+  }
+
+  @override
   String goalWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

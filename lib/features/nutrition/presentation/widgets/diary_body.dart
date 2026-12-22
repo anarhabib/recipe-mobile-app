@@ -11,6 +11,7 @@ import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dar
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
+import 'package:mise/features/nutrition/presentation/widgets/food_joke_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
@@ -60,6 +61,8 @@ class DiaryBody extends StatelessWidget {
               onShare: actions.shareDay,
             ),
           ),
+          if (state.selectedDay == state.today)
+            FoodJokeCard(languageCode: languageCode),
           if (!state.isAhead)
             _Meals(state: state, languageCode: languageCode, actions: actions),
           if (showsPlans)

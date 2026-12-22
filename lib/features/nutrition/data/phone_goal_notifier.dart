@@ -37,9 +37,16 @@ class PhoneGoalNotifier implements GoalNotifier {
 
   @override
   Future<void> show(GoalNotice notice) {
+    return _show(NoticeId.goalPassed, notice);
+  }
+
+  @override
+  Future<void> joke(GoalNotice joke) => _show(NoticeId.foodJoke, joke);
+
+  Future<void> _show(int id, GoalNotice notice) {
     return _next(
       () => PhoneNotices.plugin.show(
-        id: NoticeId.goalPassed,
+        id: id,
         title: notice.title,
         body: notice.body,
         notificationDetails: _details,
