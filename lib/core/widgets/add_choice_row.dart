@@ -1,17 +1,19 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/plus_mark.dart';
 import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
 
-/// One way to add a meal on the Add sheet: an icon on a tint, a title, a
-/// line under it and an arrow.
+/// One way to add something, such as a meal on the Diary's Add sheet: an
+/// icon on a tint, a title, a line under it and an arrow.
 class AddChoiceRow extends StatelessWidget {
   const new({
     required this.icon,
     required this.title,
     required this.text,
     required this.onTap,
+    this.isPlus = false,
     super.key,
   });
 
@@ -20,6 +22,19 @@ class AddChoiceRow extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
 
+  /// Whether the Plus mark stands next to the title.
+  final bool isPlus;
+
+  // The tile sits the same distance from three edges.
+  static const _inset = 8.0;
+  static const _end = 14.0;
+  static const _tile = 44.0;
+  static const _chevron = 20.0;
+  static final BorderRadius _radius = AppRadii.concentric(
+    AppRadii.tile,
+    _inset,
+  );
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -27,25 +42,17 @@ class AddChoiceRow extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       child: Container(
-        padding: const .fromLTRB(
-          OwnMealLayout.rowInset,
-          OwnMealLayout.rowInset,
-          OwnMealLayout.rowEnd,
-          OwnMealLayout.rowInset,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: OwnMealLayout.rowRadius,
-        ),
+        padding: const .fromLTRB(_inset, _inset, _end, _inset),
+        decoration: BoxDecoration(color: colors.surface, borderRadius: _radius),
         child: Row(
           spacing: AppSpacing.gap12,
           children: [
             Container(
-              width: OwnMealLayout.tile,
-              height: OwnMealLayout.tile,
+              width: _tile,
+              height: _tile,
               decoration: BoxDecoration(
                 color: colors.primaryContainer,
-                borderRadius: OwnMealLayout.tileRadius,
+                borderRadius: AppRadii.tile,
               ),
               child: Icon(icon, color: colors.primary),
             ),
@@ -53,7 +60,14 @@ class AddChoiceRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
-                  Text(title, style: AppTypography.labelStrong),
+                  Wrap(
+                    spacing: AppSpacing.gap8,
+                    crossAxisAlignment: .center,
+                    children: [
+                      Text(title, style: AppTypography.labelStrong),
+                      if (isPlus) const PlusMark(),
+                    ],
+                  ),
                   Text(
                     text,
                     style: AppTypography.caption.copyWith(
@@ -65,7 +79,7 @@ class AddChoiceRow extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right_rounded,
-              size: OwnMealLayout.chevron,
+              size: _chevron,
               color: colors.onSurfaceVariant,
             ),
           ],

@@ -2370,6 +2370,278 @@
   "@plusMark": {
     "description": "The small pill next to a feature of Nush Plus. Don't translate it."
   },
+  "diaryAddPhoto": "Şəkil çək",
+  "@diaryAddPhoto": {
+    "description": "Third way on the Add sheet: a photo of the plate."
+  },
+  "diaryAddPhotoText": "Boşqabı AI tanıyır, kalorini Nush hesablayır",
+  "@diaryAddPhotoText": {
+    "description": "Under Take a photo on the Add sheet."
+  },
+  "aiPhotoTake": "Şəkil çək",
+  "@aiPhotoTake": {
+    "description": "Button that opens the camera."
+  },
+  "aiPhotoPrivacy": "Şəkil tanınmaq üçün Google-un AI xidmətinə göndərilir, Google ondan öz məhsullarını yaxşılaşdırmaq üçün istifadə edə bilər. Nush şəkli saxlamır. Şəkildə insan və sənəd olmasın.",
+  "@aiPhotoPrivacy": {
+    "description": "Under the hints, before the camera opens."
+  },
+  "platePhotoLight": "Boşqabın",
+  "@platePhotoLight": {
+    "description": "First, light line of the plate photo page: Photo of / your plate."
+  },
+  "platePhotoBold": "şəkli",
+  "@platePhotoBold": {
+    "description": "Second, bold line of the plate photo page."
+  },
+  "platePhotoHintWhole": "Boşqabı bir az yuxarıdan, bütöv çək.",
+  "@platePhotoHintWhole": {
+    "description": "First hint before the photo."
+  },
+  "platePhotoHintGuess": "AI yeməyi və qramları təxmin edir. Sən düzəldib təsdiqləyirsən.",
+  "@platePhotoHintGuess": {
+    "description": "Second hint before the photo."
+  },
+  "platePhotoHintKcal": "Kalori həmişə Nush-un öz cədvəlindən hesablanır.",
+  "@platePhotoHintKcal": {
+    "description": "Third hint before the photo."
+  },
+  "platePhotoLooking": "Boşqaba baxıram",
+  "@platePhotoLooking": {
+    "description": "While the AI looks at the photo of the plate."
+  },
+  "platePhotoManual": "Əl ilə əlavə et",
+  "@platePhotoManual": {
+    "description": "Button when the AI gave no answer. Opens the own meal page."
+  },
+  "platePhotoFoundLight": "Şəkildən",
+  "@platePhotoFoundLight": {
+    "description": "First, light line of the own meal page for a meal from a photo: Found in / the photo."
+  },
+  "platePhotoFoundBold": "tapdıqlarım",
+  "@platePhotoFoundBold": {
+    "description": "Second, bold line of the own meal page for a meal from a photo."
+  },
+  "platePhotoNote": "Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.",
+  "@platePhotoNote": {
+    "description": "Under the numbers of a meal from a photo."
+  },
+  "plateDishLight": "Bu yemək",
+  "@plateDishLight": {
+    "description": "First, light line when the photo looks like one of our dishes: Is this / Shah plov?"
+  },
+  "plateDishBold": "{dish}?",
+  "@plateDishBold": {
+    "description": "Second, bold line with the dish.",
+    "placeholders": {
+      "dish": {
+        "type": "String",
+        "example": "Şah plov"
+      }
+    }
+  },
+  "plateDishKcal": "kkal · {servings} porsiya",
+  "@plateDishKcal": {
+    "description": "Under the calories. servings is already written in the language, such as 1,5.",
+    "placeholders": {
+      "servings": {
+        "type": "String",
+        "example": "1,5"
+      }
+    }
+  },
+  "platePortion": "Nə qədər yedin",
+  "@platePortion": {
+    "description": "Next to the portion stepper."
+  },
+  "platePortionNote": "Porsiya şəkildən təxmin edilib",
+  "@platePortionNote": {
+    "description": "Under How much you ate."
+  },
+  "platePortionLess": "Yarım porsiya az",
+  "@platePortionLess": {
+    "description": "Screen reader text of the minus button."
+  },
+  "platePortionMore": "Yarım porsiya çox",
+  "@platePortionMore": {
+    "description": "Screen reader text of the plus button."
+  },
+  "plateDishOther": "Başqa yeməkdir",
+  "@plateDishOther": {
+    "description": "Under the main button. Opens the ingredients the AI saw."
+  },
+  "fridgePhoto": "Soyuducunun şəkli",
+  "@fridgePhoto": {
+    "description": "Row on My pantry."
+  },
+  "fridgePhotoText": "AI məhsulları tanıyır, sən təsdiqləyirsən",
+  "@fridgePhotoText": {
+    "description": "Under Photo of the fridge."
+  },
+  "fridgePhotoLight": "Soyuducunun",
+  "@fridgePhotoLight": {
+    "description": "First, light line of the fridge photo page."
+  },
+  "fridgePhotoBold": "şəkli",
+  "@fridgePhotoBold": {
+    "description": "Second, bold line of the fridge photo page."
+  },
+  "fridgePhotoHintNear": "Rəfləri yaxından və işıqlı çək.",
+  "@fridgePhotoHintNear": {
+    "description": "First hint before the photo."
+  },
+  "fridgePhotoHintGuess": "AI gördüyü məhsulları yazır. Sən səhv olanı çıxarırsan.",
+  "@fridgePhotoHintGuess": {
+    "description": "Second hint before the photo."
+  },
+  "fridgePhotoLooking": "Rəflərə baxıram",
+  "@fridgePhotoLooking": {
+    "description": "While the AI looks at the photo of the fridge."
+  },
+  "fridgeFoundLight": "Soyuducuda",
+  "@fridgeFoundLight": {
+    "description": "First, light line over the foods found."
+  },
+  "fridgeFoundBold": "bunlar var",
+  "@fridgeFoundBold": {
+    "description": "Second, bold line over the foods found."
+  },
+  "fridgeFoundNote": "Səhv olana toxun, siyahıdan çıxsın.",
+  "@fridgeFoundNote": {
+    "description": "Over the foods found."
+  },
+  "fridgeAdd": "{count, plural, other{{count} məhsulu əlavə et}}",
+  "@fridgeAdd": {
+    "description": "Button that puts the foods into My pantry.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "fridgeAddedTitle": "Əlavə olundu",
+  "@fridgeAddedTitle": {
+    "description": "Toast title after the foods went into My pantry."
+  },
+  "fridgeAddedText": "{count, plural, other{{count} məhsul evdəkilərə yazıldı.}}",
+  "@fridgeAddedText": {
+    "description": "Toast text after the foods went into My pantry.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "ideaRow": "AI ideyası",
+  "@ideaRow": {
+    "description": "Row on Discover under the recipes from the pantry."
+  },
+  "ideaRowText": "Evdəkilərdən yeni bir yemək",
+  "@ideaRowText": {
+    "description": "Under AI idea."
+  },
+  "ideaLight": "Evdəkilərdən",
+  "@ideaLight": {
+    "description": "First, light line of the idea page."
+  },
+  "ideaBold": "bir ideya",
+  "@ideaBold": {
+    "description": "Second, bold line of the idea page."
+  },
+  "ideaLooking": "Evdəkilərdən yemək fikirləşirəm",
+  "@ideaLooking": {
+    "description": "While the AI thinks."
+  },
+  "ideaIngredients": "{count, plural, other{{count} porsiya üçün}}",
+  "@ideaIngredients": {
+    "description": "Over the ingredients of the idea.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "ideaToBuy": "Evdə yoxdur",
+  "@ideaToBuy": {
+    "description": "Under an ingredient that has to be bought."
+  },
+  "ideaSteps": "Necə bişirilir",
+  "@ideaSteps": {
+    "description": "Over the steps of the idea."
+  },
+  "ideaNote": "Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.",
+  "@ideaNote": {
+    "description": "Under the steps of the idea."
+  },
+  "ideaSave": "Yeməklərimə yaz",
+  "@ideaSave": {
+    "description": "Button that saves the idea as an own meal."
+  },
+  "ideaAnother": "Başqa ideya",
+  "@ideaAnother": {
+    "description": "Asks the AI again."
+  },
+  "ideaSavedTitle": "Yadda saxlandı",
+  "@ideaSavedTitle": {
+    "description": "Toast title after saving the idea."
+  },
+  "ideaSavedText": "“{meal}” öz yeməklərindədir.",
+  "@ideaSavedText": {
+    "description": "Toast text after saving the idea.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Tavada toyuq"
+      }
+    }
+  },
+  "aiLimitTitle": "Bugünkü limit bitdi",
+  "@aiLimitTitle": {
+    "description": "Title when the daily AI limit is reached."
+  },
+  "aiLimitText": "AI sabah yenidən cavab verəcək. Qalan hər şey işləyir.",
+  "@aiLimitText": {
+    "description": "Text when the daily AI limit is reached."
+  },
+  "aiNotFoundTitle": "Yemək görmədim",
+  "@aiNotFoundTitle": {
+    "description": "Title when the photo shows no food."
+  },
+  "aiNotFoundText": "Daha işıqlı yerdə, bir az yaxından çək.",
+  "@aiNotFoundText": {
+    "description": "Text when the photo shows no food."
+  },
+  "aiBusyTitle": "AI indi cavab vermir",
+  "@aiBusyTitle": {
+    "description": "Title when the AI is overloaded."
+  },
+  "aiBusyText": "Bir azdan yenidən cəhd et.",
+  "@aiBusyText": {
+    "description": "Text when the AI is overloaded."
+  },
+  "aiNotAllowedTitle": "Bu hələ açıq deyil",
+  "@aiNotAllowedTitle": {
+    "description": "Title when the feature was just switched off."
+  },
+  "aiNotAllowedText": "Bu funksiya hesabında hələ açılmayıb.",
+  "@aiNotAllowedText": {
+    "description": "Text when the feature was just switched off."
+  },
+  "aiOfflineTitle": "İnternet yoxdur",
+  "@aiOfflineTitle": {
+    "description": "Title when the AI needs internet."
+  },
+  "aiOfflineText": "İnternetə qoşul və yenidən cəhd et.",
+  "@aiOfflineText": {
+    "description": "Text when the AI needs internet."
+  },
+  "macroCarbsShort": "Karb.",
+  "@macroCarbsShort": {
+    "description": "Carbs where there is little room, on the dark card with a meal's numbers."
+  },
   "weekMenuTitle": "Həftəlik menyu",
   "@weekMenuTitle": {
     "description": "Title of the automatic week menu, on the Diary and on its sheet."

@@ -30,6 +30,7 @@ const Map<String, SyncRow> _rows = {
       {'ingredient_id': 'oats', 'amount': 60},
     ],
     'is_hidden': false,
+    'is_estimate': false,
   },
   'meal_logs': {
     'id': '2026-12-18/lunch/menemen/1.0/1',

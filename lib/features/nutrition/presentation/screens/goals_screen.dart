@@ -9,11 +9,11 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goal_notices_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goal_row.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_header.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_link.dart';
 
@@ -43,7 +43,7 @@ class GoalsScreen extends ConsumerWidget {
         ),
         RiseIn(
           order: 1,
-          child: GoalsButton(
+          child: WideButton(
             label: texts.goalsCalculate,
             onTap: () => unawaited(context.pushNamed(AppRoute.body.name)),
           ),

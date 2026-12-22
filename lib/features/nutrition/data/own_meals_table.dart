@@ -63,6 +63,7 @@ class OwnMealsTable implements SyncedTable {
       'servings': dto.servings,
       'lines': [for (final line in dto.lines) line.toJson()],
       'is_hidden': dto.isHidden,
+      'is_estimate': dto.isEstimate,
     };
   }
 
@@ -83,6 +84,8 @@ class OwnMealsTable implements SyncedTable {
         servings: servings,
         lines: lineDtos,
         isHidden: isHidden,
+        // Not there in what older versions of the app saved.
+        isEstimate: row['is_estimate'] == true,
       ).toEntity();
     }
 

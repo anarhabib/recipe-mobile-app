@@ -11,6 +11,7 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/healthy_only_row.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/nutrition/data/body_profile_store.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/goal_notices_on.dart';
@@ -19,7 +20,6 @@ import 'package:mise/features/nutrition/domain/services/goal_calculator.dart';
 import 'package:mise/features/nutrition/presentation/body_answers.dart';
 import 'package:mise/features/nutrition/presentation/widgets/body_questions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/body_result.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_header.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_link.dart';
@@ -101,7 +101,7 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
         ),
         RiseIn(
           order: 5,
-          child: GoalsButton(label: texts.bodySave, onTap: _save),
+          child: WideButton(label: texts.bodySave, onTap: _save),
         ),
         if (widget.isFirstStart)
           RiseIn(

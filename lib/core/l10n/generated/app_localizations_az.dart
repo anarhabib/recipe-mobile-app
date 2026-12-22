@@ -1801,6 +1801,218 @@ class AppLocalizationsAz extends AppLocalizations {
   String get plusMark => 'Plus';
 
   @override
+  String get diaryAddPhoto => 'Şəkil çək';
+
+  @override
+  String get diaryAddPhotoText =>
+      'Boşqabı AI tanıyır, kalorini Nush hesablayır';
+
+  @override
+  String get aiPhotoTake => 'Şəkil çək';
+
+  @override
+  String get aiPhotoPrivacy =>
+      'Şəkil tanınmaq üçün Google-un AI xidmətinə göndərilir, Google ondan öz məhsullarını yaxşılaşdırmaq üçün istifadə edə bilər. Nush şəkli saxlamır. Şəkildə insan və sənəd olmasın.';
+
+  @override
+  String get platePhotoLight => 'Boşqabın';
+
+  @override
+  String get platePhotoBold => 'şəkli';
+
+  @override
+  String get platePhotoHintWhole => 'Boşqabı bir az yuxarıdan, bütöv çək.';
+
+  @override
+  String get platePhotoHintGuess =>
+      'AI yeməyi və qramları təxmin edir. Sən düzəldib təsdiqləyirsən.';
+
+  @override
+  String get platePhotoHintKcal =>
+      'Kalori həmişə Nush-un öz cədvəlindən hesablanır.';
+
+  @override
+  String get platePhotoLooking => 'Boşqaba baxıram';
+
+  @override
+  String get platePhotoManual => 'Əl ilə əlavə et';
+
+  @override
+  String get platePhotoFoundLight => 'Şəkildən';
+
+  @override
+  String get platePhotoFoundBold => 'tapdıqlarım';
+
+  @override
+  String get platePhotoNote =>
+      'Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.';
+
+  @override
+  String get plateDishLight => 'Bu yemək';
+
+  @override
+  String plateDishBold(String dish) {
+    return '$dish?';
+  }
+
+  @override
+  String plateDishKcal(String servings) {
+    return 'kkal · $servings porsiya';
+  }
+
+  @override
+  String get platePortion => 'Nə qədər yedin';
+
+  @override
+  String get platePortionNote => 'Porsiya şəkildən təxmin edilib';
+
+  @override
+  String get platePortionLess => 'Yarım porsiya az';
+
+  @override
+  String get platePortionMore => 'Yarım porsiya çox';
+
+  @override
+  String get plateDishOther => 'Başqa yeməkdir';
+
+  @override
+  String get fridgePhoto => 'Soyuducunun şəkli';
+
+  @override
+  String get fridgePhotoText => 'AI məhsulları tanıyır, sən təsdiqləyirsən';
+
+  @override
+  String get fridgePhotoLight => 'Soyuducunun';
+
+  @override
+  String get fridgePhotoBold => 'şəkli';
+
+  @override
+  String get fridgePhotoHintNear => 'Rəfləri yaxından və işıqlı çək.';
+
+  @override
+  String get fridgePhotoHintGuess =>
+      'AI gördüyü məhsulları yazır. Sən səhv olanı çıxarırsan.';
+
+  @override
+  String get fridgePhotoLooking => 'Rəflərə baxıram';
+
+  @override
+  String get fridgeFoundLight => 'Soyuducuda';
+
+  @override
+  String get fridgeFoundBold => 'bunlar var';
+
+  @override
+  String get fridgeFoundNote => 'Səhv olana toxun, siyahıdan çıxsın.';
+
+  @override
+  String fridgeAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsulu əlavə et',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fridgeAddedTitle => 'Əlavə olundu';
+
+  @override
+  String fridgeAddedText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsul evdəkilərə yazıldı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaRow => 'AI ideyası';
+
+  @override
+  String get ideaRowText => 'Evdəkilərdən yeni bir yemək';
+
+  @override
+  String get ideaLight => 'Evdəkilərdən';
+
+  @override
+  String get ideaBold => 'bir ideya';
+
+  @override
+  String get ideaLooking => 'Evdəkilərdən yemək fikirləşirəm';
+
+  @override
+  String ideaIngredients(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count porsiya üçün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaToBuy => 'Evdə yoxdur';
+
+  @override
+  String get ideaSteps => 'Necə bişirilir';
+
+  @override
+  String get ideaNote =>
+      'Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.';
+
+  @override
+  String get ideaSave => 'Yeməklərimə yaz';
+
+  @override
+  String get ideaAnother => 'Başqa ideya';
+
+  @override
+  String get ideaSavedTitle => 'Yadda saxlandı';
+
+  @override
+  String ideaSavedText(String meal) {
+    return '“$meal” öz yeməklərindədir.';
+  }
+
+  @override
+  String get aiLimitTitle => 'Bugünkü limit bitdi';
+
+  @override
+  String get aiLimitText =>
+      'AI sabah yenidən cavab verəcək. Qalan hər şey işləyir.';
+
+  @override
+  String get aiNotFoundTitle => 'Yemək görmədim';
+
+  @override
+  String get aiNotFoundText => 'Daha işıqlı yerdə, bir az yaxından çək.';
+
+  @override
+  String get aiBusyTitle => 'AI indi cavab vermir';
+
+  @override
+  String get aiBusyText => 'Bir azdan yenidən cəhd et.';
+
+  @override
+  String get aiNotAllowedTitle => 'Bu hələ açıq deyil';
+
+  @override
+  String get aiNotAllowedText => 'Bu funksiya hesabında hələ açılmayıb.';
+
+  @override
+  String get aiOfflineTitle => 'İnternet yoxdur';
+
+  @override
+  String get aiOfflineText => 'İnternetə qoşul və yenidən cəhd et.';
+
+  @override
+  String get macroCarbsShort => 'Karb.';
+
+  @override
   String get weekMenuTitle => 'Həftəlik menyu';
 
   @override

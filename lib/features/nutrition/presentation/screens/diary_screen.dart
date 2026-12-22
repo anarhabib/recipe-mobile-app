@@ -90,6 +90,8 @@ class DiaryScreen extends ConsumerWidget {
         context.goNamed(AppRoute.discover.name);
       case AddNewOwnMeal():
         unawaited(_openOwn(context, planDay: planDay));
+      case AddFromPhoto():
+        unawaited(context.pushNamed(AppRoute.platePhoto.name));
       case OpenOwnMeal(:final id):
         unawaited(_openOwn(context, id: id));
       case PlanOwnMeal(:final id):

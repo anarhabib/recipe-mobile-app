@@ -1,8 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/flags/feature.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/widgets/add_choice_row.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
@@ -44,10 +50,27 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
     final atHomeIds = ref.watch(pantryStoreProvider);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
 
+    final texts = AppLocalizations.of(context);
+    final canPhoto = ref.watch(
+      featureFlagsProvider.select((flags) => flags.isOn(Feature.fridgePhoto)),
+    );
+
     return LightPage(
       onBack: _goBack,
       children: [
         const RiseIn(child: PantryHeader()),
+        if (canPhoto)
+          RiseIn(
+            order: 1,
+            child: AddChoiceRow(
+              icon: Icons.photo_camera_outlined,
+              title: texts.fridgePhoto,
+              text: texts.fridgePhotoText,
+              isPlus: true,
+              onTap: () =>
+                  unawaited(context.pushNamed(AppRoute.fridgePhoto.name)),
+            ),
+          ),
         RiseIn(order: 1, child: PantrySearchField(controller: _search)),
         RiseIn(
           order: 2,

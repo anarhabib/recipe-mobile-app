@@ -1,16 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/flags/feature.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/capitalize_first.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/add_choice_row.dart';
 import 'package:mise/core/widgets/light_sheet.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/sheet_grab.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
-import 'package:mise/features/nutrition/presentation/widgets/add_choice_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meals_on_sheet.dart';
@@ -56,6 +58,9 @@ class DiaryAddSheet extends ConsumerWidget {
       for (final summary in ownMeals)
         if (!summary.meal.isHidden) summary,
     ];
+    final canPhoto = ref.watch(
+      featureFlagsProvider.select((flags) => flags.isOn(Feature.platePhoto)),
+    );
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return ConstrainedBox(
@@ -81,7 +86,7 @@ class DiaryAddSheet extends ConsumerWidget {
               child: Text(_title(texts, languageCode), style: AppTypography.h2),
             ),
             const SizedBox(height: AppSpacing.gap6),
-            const _Choices(),
+            _Choices(canPhoto: planDay == null && canPhoto),
             if (visible.isNotEmpty)
               OwnMealsOnSheet(
                 meals: visible,
@@ -95,9 +100,12 @@ class DiaryAddSheet extends ConsumerWidget {
   }
 }
 
-/// The two ways to add: from recipes, or a new own meal.
+/// The ways to add: from recipes, a new own meal, or a photo.
 class _Choices extends StatelessWidget {
-  const new();
+  const new({required this.canPhoto});
+
+  /// Nobody eats a coming day's plate yet, so planning has no photo.
+  final bool canPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -125,6 +133,17 @@ class _Choices extends StatelessWidget {
             onTap: () => navigator.pop(const AddNewOwnMeal()),
           ),
         ),
+        if (canPhoto)
+          RiseIn(
+            order: 2,
+            child: AddChoiceRow(
+              icon: Icons.photo_camera_outlined,
+              title: texts.diaryAddPhoto,
+              text: texts.diaryAddPhotoText,
+              isPlus: true,
+              onTap: () => navigator.pop(const AddFromPhoto()),
+            ),
+          ),
       ],
     );
   }
