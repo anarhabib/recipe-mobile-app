@@ -72,7 +72,9 @@ class DiscoverBody extends StatelessWidget {
                     state,
                     languageCode,
                   ),
-                  onSeeAll: state.shown.isEmpty ? null : onSeeAll,
+                  onSeeAll: state.shown.isEmpty && state.almostReady.isEmpty
+                      ? null
+                      : onSeeAll,
                 ),
               ),
               if (state.category == .goals) GoalsLeftNote(left: state.left),

@@ -938,6 +938,28 @@
   "@pantryNoMatch": {
     "description": "On Discover, in place of the recipes, when every recipe misses too much."
   },
+  "pantryNoneReady": "Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.",
+  "@pantryNoneReady": {
+    "description": "On Discover, in place of the recipes, when none can be cooked now but some miss one or two ingredients. Name the See all button as it is written there."
+  },
+  "pantryNothingReady": "Evdəkilərlə tam bişən resept hələ yoxdur.",
+  "@pantryNothingReady": {
+    "description": "On See all of the pantry category, above the recipes that miss one or two ingredients."
+  },
+  "pantryAlmostReady": "1–2 məhsul çatmır",
+  "@pantryAlmostReady": {
+    "description": "Title above the recipes that miss one or two ingredients."
+  },
+  "pantryNoBasics": "{names} yoxdur",
+  "@pantryNoBasics": {
+    "description": "On a recipe card: basics such as salt or sugar that are not at home. The recipe is shown anyway.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Duz, Şəkər"
+      }
+    }
+  },
   "pantryChoose": "Evdə olanları seç",
   "@pantryChoose": {
     "description": "Button under both notes. Opens the pantry."
@@ -1556,6 +1578,56 @@
   "dayMissed": "hədəfdən kənar",
   "@dayMissed": {
     "description": "Screen reader, after a date in the Diary."
+  },
+  "dayNoteReached": "Hədəfə çatmısan: {eaten} / {goal} kkal",
+  "@dayNoteReached": {
+    "description": "Line under the week in the Diary: the picked day's calories were within a tenth of the goal.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayNoteOver": "Hədəfi keçmisən: {eaten} / {goal} kkal",
+  "@dayNoteOver": {
+    "description": "The same line when more than the goal was eaten.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayNoteUnder": "Hədəfə çatmamısan: {eaten} / {goal} kkal",
+  "@dayNoteUnder": {
+    "description": "The same line when less than the goal was eaten.",
+    "placeholders": {
+      "eaten": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dayLegendReached": "hədəfə çatılan gün",
+  "@dayLegendReached": {
+    "description": "Under the week, next to the green check: what the mark on a date means."
+  },
+  "dayLegendMissed": "hədəfdən kənar gün",
+  "@dayLegendMissed": {
+    "description": "Under the week, next to the red line: what the mark on a date means."
   },
   "noteSalt": "Duzu çoxdur: porsiyada {grams} q",
   "@noteSalt": {

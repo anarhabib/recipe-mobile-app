@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
@@ -21,8 +22,8 @@ class RecipeCardColumn extends StatelessWidget {
   final List<Recipe> recipes;
   final Kitchen? Function(Recipe recipe) kitchenOf;
 
-  /// How many ingredients are not at home, or null to not say it.
-  final int? Function(Recipe recipe) missingOf;
+  /// What is not at home, or null to not say it.
+  final PantryGap? Function(Recipe recipe) missingOf;
   final bool Function(Recipe recipe) isFavorite;
 
   /// Adds a recipe to the favorites, or removes it.

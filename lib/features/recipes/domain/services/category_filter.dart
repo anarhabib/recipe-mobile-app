@@ -16,8 +16,8 @@ abstract final class CategoryFilter {
 
   /// The recipes of [category], in the order of [recipes].
   ///
-  /// For [MealCategory.pantry] they are the ones that fit [pantryIds], the
-  /// closest first. For [MealCategory.goals] they fit [left], what is left
+  /// For [MealCategory.pantry] they are the ones that need nothing but
+  /// [pantryIds]. For [MealCategory.goals] they fit [left], what is left
   /// of today's goals, the best first. For [MealCategory.kitchens] they are
   /// the recipes of the kitchen with [kitchenId], or none when no kitchen is
   /// picked.
@@ -35,7 +35,7 @@ abstract final class CategoryFilter {
     }
 
     return switch (category) {
-      .pantry => PantryMatch.closestFirst(recipes, pantryIds),
+      .pantry => PantryMatch.ready(recipes, pantryIds),
       .goals => GoalFit.suggest(recipes, left),
       .bowl => tagged(.bowl),
       .fit => recipes.where(isFit).toList(),

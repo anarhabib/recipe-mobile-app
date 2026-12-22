@@ -1,12 +1,15 @@
+import 'dart:async';
+
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/motion/release_curve.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// Makes the Recipe detail sheet grow over the photo when it is swiped up,
 /// and shrink back when it is swiped down (animation 38). It always settles
-/// on one of those two sizes.
+/// on one of those two sizes, and goes on at the speed of the finger.
 ///
 /// Swiping the list resizes the sheet first and then scrolls the list. The
 /// list must be `primary: true` to take part. The handle, the title row and
@@ -23,6 +26,9 @@ class RecipePullSheet extends StatefulWidget {
 
 class _RecipePullSheetState extends State<RecipePullSheet> {
   final _sheet = DraggableScrollableController();
+
+  /// Measures the finger, wherever on the sheet it is.
+  var _finger = VelocityTracker.withKind(PointerDeviceKind.touch);
 
   @override
   void dispose() {
@@ -41,25 +47,37 @@ class _RecipePullSheetState extends State<RecipePullSheet> {
     );
   }
 
-  void _settle(DragEndDetails details) {
+  void _letGo() {
+    final speed = _finger.getVelocity().pixelsPerSecond.dy;
+
+    // Flutter's own snap starts right after this event, always at one
+    // constant speed. Ours takes its place.
+    scheduleMicrotask(() {
+      if (mounted) _settle(speed);
+    });
+  }
+
+  void _settle(double speed) {
+    if (!_sheet.isAttached) return;
+
     final (photoHeight: _, :sheetRest, :sheetFull) = widget.frame;
-    final speed = details.velocity.pixelsPerSecond.dy;
+    final size = _sheet.size;
+    if (size <= sheetRest || size >= sheetFull) return;
+
     final isFlick = speed.abs() > RecipeDetailLayout.sheetFlick;
-    final goesUp = isFlick
-        ? speed < 0
-        : _sheet.size > (sheetRest + sheetFull) / 2;
+    final goesUp = isFlick ? speed < 0 : size > (sheetRest + sheetFull) / 2;
     final target = goesUp ? sheetFull : sheetRest;
+    if (ReducedMotion.isOn(context)) return _sheet.jumpTo(target);
 
-    if (ReducedMotion.isOn(context)) {
-      _sheet.jumpTo(target);
-
-      return;
-    }
+    const duration = AppDurations.sheetSettle;
+    final perAnimation =
+        _sheet.pixelsToSize(-speed) *
+        (duration.inMicroseconds / Duration.microsecondsPerSecond);
 
     _sheet.animateTo(
       target,
-      duration: AppDurations.sheetSettle,
-      curve: AppCurves.smoothOut,
+      duration: duration,
+      curve: ReleaseCurve(speed: perAnimation / (target - size)),
     );
   }
 
@@ -71,19 +89,25 @@ class _RecipePullSheetState extends State<RecipePullSheet> {
       minChildSize: widget.frame.sheetRest,
       maxChildSize: widget.frame.sheetFull,
       snap: true,
-      snapAnimationDuration: AppDurations.sheetSettle,
       builder: (context, scroll) => PrimaryScrollController(
         controller: scroll,
-        child: GestureDetector(
-          // While the recipe loads there is no list yet, and the sheet
-          // can't be moved without one.
-          onVerticalDragUpdate: (details) {
-            if (scroll.hasClients) _drag(details);
+        child: Listener(
+          onPointerDown: (event) {
+            _finger = VelocityTracker.withKind(event.kind)
+              ..addPosition(event.timeStamp, event.position);
           },
-          onVerticalDragEnd: (details) {
-            if (scroll.hasClients) _settle(details);
-          },
-          child: widget.child,
+          onPointerMove: (event) =>
+              _finger.addPosition(event.timeStamp, event.position),
+          onPointerUp: (_) => _letGo(),
+          onPointerCancel: (_) => _letGo(),
+          child: GestureDetector(
+            // While the recipe loads there is no list yet, and the sheet
+            // can't be moved without one.
+            onVerticalDragUpdate: (details) {
+              if (scroll.hasClients) _drag(details);
+            },
+            child: widget.child,
+          ),
         ),
       ),
     );

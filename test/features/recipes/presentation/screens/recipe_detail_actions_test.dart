@@ -240,15 +240,16 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Mid-flight both Heroes hold empty placeholders, and the photo is
-      // drawn on its own above the two screens, with the card's corners.
+      // Mid-flight Recipe detail holds an empty placeholder and the card
+      // keeps its photo. The flying one is drawn on its own above the two
+      // screens, with the card's corners.
       final heroes = find.byWidgetPredicate(
         (widget) => widget is Hero && widget.tag == 'photo-salmon-poke-bowl',
       );
       expect(heroes, findsNWidgets(2));
       expect(
         find.descendant(of: heroes, matching: find.byType(Image)),
-        findsNothing,
+        findsOneWidget,
       );
       // The photo in flight is drawn last. It starts with the card's
       // corners, which open into square ones.
@@ -259,7 +260,7 @@ void main() {
             (widget.image as FakePhoto).file == 'salmon-poke-bowl.jpg',
       );
       final clip = tester.widget<ClipRRect>(
-        find.ancestor(of: flying, matching: find.byType(ClipRRect)).first,
+        find.ancestor(of: flying.last, matching: find.byType(ClipRRect)).first,
       );
       final radius = (clip.borderRadius as BorderRadius).topLeft.x;
       expect(radius, greaterThan(0));

@@ -12,20 +12,34 @@ import 'discover_test_helpers.dart';
 void main() {
   const pantryChip = 'Evdəkilərdən';
 
-  testWidgets('shows the closest recipes first and what is missing', (
-    tester,
-  ) async {
+  testWidgets('shows only what can be cooked now', (tester) async {
     await openDiscover(tester, pantry: menemenPantry);
     await pickChip(tester, pantryChip);
 
     // Menemen needs nothing more, the kuku needs dill and spring onion.
-    expect(deckDishes(tester), ['menemen', 'kuku-herbs']);
+    expect(deckDishes(tester), ['menemen']);
     expect(find.text('Hamısı evdədir'), findsOneWidget);
-    expect(find.text('2 məhsul çatmır'), findsOneWidget);
+    expect(find.textContaining('çatmır'), findsNothing);
     expect(
       find.bySemanticsLabel(RegExp('Menemen, Hamısı evdədir')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('a recipe without its salt is shown, and says so', (
+    tester,
+  ) async {
+    await openDiscover(
+      tester,
+      pantry: [
+        for (final id in menemenPantry)
+          if (id != 'salt') id,
+      ],
+    );
+    await pickChip(tester, pantryChip);
+
+    expect(deckDishes(tester), ['menemen']);
+    expect(find.text('Duz yoxdur'), findsOneWidget);
   });
 
   testWidgets('other categories still show the kitchen', (tester) async {
@@ -36,7 +50,9 @@ void main() {
     expect(find.textContaining('çatmır'), findsNothing);
   });
 
-  testWidgets('See all lists the same recipes', (tester) async {
+  testWidgets('See all has the almost ready ones under their own title', (
+    tester,
+  ) async {
     await openDiscover(tester, pantry: menemenPantry);
     await pickChip(tester, pantryChip);
     await tester.tap(find.text('Hamısına bax'));
@@ -44,6 +60,10 @@ void main() {
 
     expect(listedDishes(tester), ['menemen', 'kuku-herbs']);
     expect(find.text('2 məhsul çatmır'), findsOneWidget);
+    final title = tester.getRect(find.text('1–2 məhsul çatmır'));
+    final cards = find.byType(RecipePhotoCard);
+    expect(tester.getRect(cards.first).bottom, lessThan(title.top));
+    expect(tester.getRect(cards.last).top, greaterThan(title.bottom));
   });
 
   testWidgets('a pantry change shows at once and keeps the category', (
@@ -57,9 +77,14 @@ void main() {
         .toggle('eggs');
     await tester.pumpAndSettle();
 
-    expect(deckDishes(tester), ['menemen', 'kuku-herbs']);
+    // Without eggs nothing is ready. Menemen misses one, the kuku three.
+    expect(find.byType(RecipePhotoCard), findsNothing);
+    expect(find.textContaining('hələ yoxdur'), findsOneWidget);
+
+    await tester.tap(find.text('Hamısına bax'));
+    await tester.pumpAndSettle();
+    expect(listedDishes(tester), ['menemen']);
     expect(find.text('1 məhsul çatmır'), findsOneWidget);
-    expect(find.text('3 məhsul çatmır'), findsOneWidget);
   });
 
   testWidgets('an empty pantry leads to choosing ingredients', (tester) async {

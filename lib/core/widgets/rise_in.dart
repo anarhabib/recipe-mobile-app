@@ -5,6 +5,7 @@ import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/delayed_curve.dart';
 import 'package:mise/core/motion/entrance_gate.dart';
+import 'package:mise/core/motion/page_arrival.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 
 /// Brings [child] in once: it fades in while it rises a little. Every
@@ -12,13 +13,16 @@ import 'package:mise/core/motion/reduced_motion.dart';
 /// (`docs/DESIGN.md` §0, Motion). A new `key` plays it again.
 ///
 /// It waits while an [EntranceGate] above it is closed, as during the
-/// opening. The delay is part of the animation, so tests need no timers.
+/// opening, and is there at once on a page that slides in as a whole
+/// ([PageArrival]). The delay is part of the animation, so tests need no
+/// timers.
 class RiseIn extends StatelessWidget {
   const new({
     required this.child,
     this.order = 0,
     this.delay = Duration.zero,
     this.scaleFrom = 1,
+    this.distance = 16,
     super.key,
   });
 
@@ -33,7 +37,8 @@ class RiseIn extends StatelessWidget {
   /// [child] grows to its size from this one. 1 only rises.
   final double scaleFrom;
 
-  static const double _distance = 16;
+  /// How far [child] rises. 0 only fades in.
+  final double distance;
 
   /// Blocks far down a list don't wait any longer than this one.
   static const _lastOrder = 6;
@@ -44,7 +49,11 @@ class RiseIn extends StatelessWidget {
     final wait = delay + AppDurations.riseStagger * math.min(order, _lastOrder);
 
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: EntranceGate.isOpenOf(context) ? 1 : 0),
+      tween: Tween(
+        // Only the first build uses it.
+        begin: PageArrival.isArriving(context) ? 1 : 0,
+        end: EntranceGate.isOpenOf(context) ? 1 : 0,
+      ),
       duration: ReducedMotion.duration(context, wait + duration),
       curve: delayedCurve(
         delay: wait,
@@ -57,7 +66,7 @@ class RiseIn extends StatelessWidget {
       builder: (context, progress, child) => Opacity(
         opacity: progress,
         child: Transform.translate(
-          offset: Offset(0, _distance * (1 - progress)),
+          offset: Offset(0, distance * (1 - progress)),
           child: Transform.scale(
             scale: scaleFrom + (1 - scaleFrom) * progress,
             child: child,

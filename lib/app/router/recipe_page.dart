@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mise/app/router/stacked_page.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
@@ -9,11 +10,19 @@ import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.
 /// The page for `/recipe/:id`. Recipe detail fades in while the dish photo
 /// flies over from the card (animation 11). The flight lasts as long as the
 /// page change, so opening takes [AppDurations.heroEnter].
+///
+/// On an iPhone the page slides in like every other one ([slidePage]).
 Page<void> recipePage(BuildContext context, GoRouterState state) {
   // Discover passes the recipe it already has, so the photo is there on the
   // first frame. A link without it loads the recipe by id.
   final extra = state.extra;
   final recipe = extra is Recipe ? extra : null;
+
+  final screen = RecipeDetailScreen(
+    recipeId: state.pathParameters['id'] ?? '',
+    initialRecipe: recipe,
+  );
+  if (isIPhone) return slidePage(state, screen);
 
   return CustomTransitionPage<void>(
     key: state.pageKey,
@@ -30,9 +39,6 @@ Page<void> recipePage(BuildContext context, GoRouterState state) {
           ),
           child: child,
         ),
-    child: RecipeDetailScreen(
-      recipeId: state.pathParameters['id'] ?? '',
-      initialRecipe: recipe,
-    ),
+    child: screen,
   );
 }
