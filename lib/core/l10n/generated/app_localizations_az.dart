@@ -1235,6 +1235,68 @@ class AppLocalizationsAz extends AppLocalizations {
       'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.';
 
   @override
+  String get jokeMeatTitle1 => 'Kolbasa, hə? 👀';
+
+  @override
+  String get jokeMeatBody1 => 'Yaxşı, görmədim say.';
+
+  @override
+  String get jokeMeatTitle2 => 'Kolbasanı tutduq 😄';
+
+  @override
+  String get jokeMeatBody2 => 'Növbəti dəfə toyuq, danışdıq?';
+
+  @override
+  String get jokeSaltTitle1 => 'Nə duzludur!';
+
+  @override
+  String get jokeSaltBody1 => 'Su içməyi unutma 💧';
+
+  @override
+  String get jokeSaltTitle2 => 'Duzu kim tökdü bura? 😅';
+
+  @override
+  String get jokeSaltBody2 => 'Bir stəkan su iç.';
+
+  @override
+  String get jokeSaltTitle3 => 'Duz bir az çox oldu.';
+
+  @override
+  String get jokeSaltBody3 => 'Suyu yaxına qoy 💧';
+
+  @override
+  String get jokeFatTitle1 => 'Dadlı idi, hə? 😋';
+
+  @override
+  String get jokeFatBody1 => 'İndi bir az yüngül gedək.';
+
+  @override
+  String jokeFatTitle2(String dish) {
+    return '$dish 1 : 0 Salat ⚽';
+  }
+
+  @override
+  String get jokeFatBody2 => 'Növbəti yeməkdə hesabı bərabərləşdir.';
+
+  @override
+  String get jokeSugarTitle1 => 'Şirin şirin yedin 🍰';
+
+  @override
+  String get jokeSugarBody1 => 'Sonrakı meyvə olsun, danışdıq?';
+
+  @override
+  String get jokeSugarTitle2 => 'Bu qədər şəkərlə çaya qənd lazım deyil 😄';
+
+  @override
+  String get jokeGreensTitle1 => 'Bəs salat hanı? 🥗';
+
+  @override
+  String get jokeGreensTitle2 => 'Dadlıdır, sözüm yox.';
+
+  @override
+  String get jokeGreensBody2 => 'Amma bir xiyar da doğra 🥒';
+
+  @override
   String goalWeeks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
