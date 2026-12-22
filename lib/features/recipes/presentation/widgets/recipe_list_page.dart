@@ -56,6 +56,7 @@ class RecipeListPage extends ConsumerWidget {
     final discover = ref.watch(discoverControllerProvider);
 
     return LightPage(
+      maxWidth: double.infinity,
       onBack: () =>
           context.canPop() ? context.pop() : context.goNamed(backTo.name),
       children: [

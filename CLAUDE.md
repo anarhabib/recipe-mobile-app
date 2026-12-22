@@ -57,6 +57,7 @@ Anar starts a new session for every roadmap task, so anything not written down i
 - **Real numbers only.** Calories and macros come from the seed's ingredients (USDA values per 100 g), calculated per serving. Never type a nutrition number into a widget or a test fixture that the seed can't produce. Recipe and nutrition fixes waiting to be made are in `docs/SEED_FIXES.md`.
 - **Healthy is calculated, with a note (Anar, 2026-12-20).** Every new recipe goes through the checklist "Adding a recipe" in `docs/HEALTHY_FOOD.md`. A dish with enough vegetables and protein isn't left out only because it has a lot of salt, fat or sugar, as long as it stays under the limits; the app says how much there is and what to use less of. Never change a recipe, a nutrition value or a limit to make a dish pass.
 - **Look (v3).** One design language on every screen: follow DESIGN.md §0 first. Real photos lead; every light screen sits on the shared mesh gradient (`MeshBackground`) with light glass cards (`GlassSurface`, §1b); dark glass over photos and for the icon-only tab bar (§1c). No hard-edged color circles.
+- **Every size of screen.** A new page works on a phone, an open foldable and a tablet: DESIGN.md §3b, with `WindowSize`, `TwoPane` and `ContentWidth`.
 - **Concentric radius.** A rounded element inside a rounded container: outer radius = inner radius + padding + border, with the same gap on every side (DESIGN.md §3). Use `AppRadii.concentric`, never guess a radius.
 
 ## Code style (readable Dart)

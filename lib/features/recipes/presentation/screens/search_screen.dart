@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/layout/app_layout.dart';
+import 'package:mise/core/layout/window_size.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
@@ -10,7 +12,8 @@ import 'package:mise/features/recipes/presentation/widgets/search_filters.dart';
 import 'package:mise/features/recipes/presentation/widgets/search_results.dart';
 
 /// Search over the open tab: the filters and the recipes they leave. The
-/// text field is in the tab bar, which stays on screen.
+/// text field is in the tab bar, which stays on screen. With the bar at the
+/// left, the field is at the top of this page.
 class SearchScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -21,27 +24,30 @@ class SearchScreen extends ConsumerWidget {
 
     return NotificationListener<ScrollUpdateNotification>(
       onNotification: _hideKeyboard,
-      child: LightPage(
-        // The filters scroll to the screen's edge.
-        side: 0,
-        children: discover.when(
-          data: (state) => [
-            SearchFilters(
-              kitchens: state.offeredKitchens,
-              languageCode: languageCode,
-            ),
-            Padding(
-              padding: const .symmetric(horizontal: AppSpacing.screenSide),
-              child: SearchResults(state: state, languageCode: languageCode),
-            ),
-          ],
-          loading: () => const [DiscoverLoading()],
-          error: (error, _) => [
-            DiscoverError(
-              error: error,
-              onRetry: () => ref.invalidate(discoverControllerProvider),
-            ),
-          ],
+      child: _BelowField(
+        child: LightPage(
+          maxWidth: double.infinity,
+          // The filters scroll to the screen's edge.
+          side: 0,
+          children: discover.when(
+            data: (state) => [
+              SearchFilters(
+                kitchens: state.offeredKitchens,
+                languageCode: languageCode,
+              ),
+              Padding(
+                padding: const .symmetric(horizontal: AppSpacing.screenSide),
+                child: SearchResults(state: state, languageCode: languageCode),
+              ),
+            ],
+            loading: () => const [DiscoverLoading()],
+            error: (error, _) => [
+              DiscoverError(
+                error: error,
+                onRetry: () => ref.invalidate(discoverControllerProvider),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -55,5 +61,27 @@ class SearchScreen extends ConsumerWidget {
     }
 
     return false;
+  }
+}
+
+/// Leaves room at the top for the field when it is there.
+class _BelowField extends StatelessWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final field = WindowSize.of(context).isExpanded
+        ? AppLayout.searchSpace
+        : 0.0;
+
+    return MediaQuery(
+      data: media.copyWith(
+        padding: media.padding.copyWith(top: media.padding.top + field),
+      ),
+      child: child,
+    );
   }
 }

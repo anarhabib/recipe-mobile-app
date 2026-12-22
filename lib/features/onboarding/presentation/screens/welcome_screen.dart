@@ -8,6 +8,7 @@ import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
@@ -78,10 +79,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   Expanded(child: RiseIn(child: _pageView(pages))),
                   RiseIn(
                     order: 1,
-                    child: WelcomeFooter(
-                      count: pages.length,
-                      openPage: _openPage,
-                      onTap: isLast ? _finish : _next,
+                    child: ContentWidth(
+                      child: WelcomeFooter(
+                        count: pages.length,
+                        openPage: _openPage,
+                        onTap: isLast ? _finish : _next,
+                      ),
                     ),
                   ),
                 ],
@@ -97,7 +100,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     return PageView(
       controller: _pages,
       onPageChanged: (page) => setState(() => _openPage = page),
-      children: [for (final page in pages) WelcomePage(texts: page)],
+      children: [
+        for (final page in pages) ContentWidth(child: WelcomePage(texts: page)),
+      ],
     );
   }
 }

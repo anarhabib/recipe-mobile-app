@@ -30,6 +30,21 @@ abstract final class DiscoverLayout {
 
   // Photo cards.
   static const cardHeight = 250.0;
+
+  /// From these widths a list of cards has two and three columns.
+  static const twoColumnsFrom = 560.0;
+  static const threeColumnsFrom = 900.0;
+
+  static int columnsFor(double width) {
+    if (width < twoColumnsFrom) return 1;
+
+    return width < threeColumnsFrom ? 2 : 3;
+  }
+
+  /// Next to the deck: up to two rows of cards, in two columns if the pane
+  /// is wide enough.
+  static const moreRows = 2;
+  static const moreTwoColumnsFrom = 440.0;
   static const cardPressScale = 0.98;
 
   /// The white arrow circle in the card's top right corner.

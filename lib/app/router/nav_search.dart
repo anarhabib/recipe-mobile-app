@@ -16,7 +16,7 @@ import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
-/// The dark glass Search circle at the right of the tab bar. Tapped, it
+/// The dark glass Search circle next to the tab bar. Tapped, it
 /// stretches into a white search field (animation 33).
 class NavSearch extends StatelessWidget {
   const new({
@@ -25,6 +25,7 @@ class NavSearch extends StatelessWidget {
     required this.onClose,
     required this.onChanged,
     required this.progress,
+    this.openWidth = NavLayout.searchOpen,
     super.key,
   });
 
@@ -38,11 +39,14 @@ class NavSearch extends StatelessWidget {
   /// How far search has opened, from 0 to 1.
   final double progress;
 
+  /// The width of the open field.
+  final double openWidth;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final width =
-        lerpDouble(NavLayout.searchClosed, NavLayout.searchOpen, progress) ??
+        lerpDouble(NavLayout.searchClosed, openWidth, progress) ??
         NavLayout.searchClosed;
     final fill = isSearching
         ? colors.surface.withValues(alpha: AppGlass.fieldFill)
@@ -72,8 +76,8 @@ class NavSearch extends StatelessWidget {
               visible: isSearching,
               child: OverflowBox(
                 alignment: .centerRight,
-                minWidth: NavLayout.searchOpen,
-                maxWidth: NavLayout.searchOpen,
+                minWidth: openWidth,
+                maxWidth: openWidth,
                 child: NavSearchField(
                   isOpen: isSearching,
                   onClose: onClose,

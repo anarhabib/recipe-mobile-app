@@ -1,12 +1,13 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/even_grid.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
-/// Photo cards one under the other, such as every recipe of a category.
+/// Every recipe of a list, such as a category, as photo cards: one under
+/// the other on a phone, and two or three side by side on a wide screen.
 class RecipeCardColumn extends StatelessWidget {
   const new({
     required this.recipes,
@@ -33,24 +34,25 @@ class RecipeCardColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .stretch,
-      spacing: AppSpacing.gap14,
-      children: [
-        for (final (index, recipe) in recipes.indexed)
-          RecipePhotoCard(
-            key: ValueKey(recipe.id),
-            recipe: recipe,
-            kitchen: kitchenOf(recipe),
-            missing: missingOf(recipe),
-            languageCode: languageCode,
-            height: DiscoverLayout.cardHeight,
-            index: index,
-            isFavorite: isFavorite(recipe),
-            onFavorite: () => onFavorite(recipe),
-            onTap: () => onOpen(recipe),
-          ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) => EvenGrid(
+        columns: DiscoverLayout.columnsFor(constraints.maxWidth),
+        children: [
+          for (final (index, recipe) in recipes.indexed)
+            RecipePhotoCard(
+              key: ValueKey(recipe.id),
+              recipe: recipe,
+              kitchen: kitchenOf(recipe),
+              missing: missingOf(recipe),
+              languageCode: languageCode,
+              height: DiscoverLayout.cardHeight,
+              index: index,
+              isFavorite: isFavorite(recipe),
+              onFavorite: () => onFavorite(recipe),
+              onTap: () => onOpen(recipe),
+            ),
+        ],
+      ),
     );
   }
 }

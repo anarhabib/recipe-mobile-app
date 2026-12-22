@@ -5,11 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/layout/screen_fold.dart';
+import 'package:mise/core/layout/window_size.dart';
 import 'package:mise/core/widgets/pull_down_to_close.dart';
+import 'package:mise/features/cooking/domain/cooking_session.dart';
 import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_error.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_frame.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_loading.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_panes.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_scaffold.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_steps.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_top_bar.dart';
 import 'package:mise/features/cooking/presentation/widgets/exact_alarm_sheet.dart';
@@ -58,27 +63,50 @@ class CookModeScreen extends ConsumerWidget {
     final cooking = ref.watch(provider);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
 
+    final session = cooking.value;
+    final topBar = CookTopBar(
+      session: session,
+      languageCode: languageCode,
+      onClose: () => _close(context),
+    );
+    // Two parts also on a phone that stands half folded, like a laptop.
+    final hasPanes =
+        WindowSize.of(context).isExpanded ||
+        ScreenFold.tabletop(context) != null;
+
+    Widget stepsOf(CookingSession session) => CookSteps(
+      session: session,
+      languageCode: languageCode,
+      controller: ref.read(provider.notifier),
+      onToggleTimer: hasPanes
+          ? null
+          : () => unawaited(_toggleTimer(context, ref)),
+      onDone: () => _finish(context, ref),
+      showsList: WindowSize.of(context).isExpanded,
+    );
+
     return PullDownToClose(
       onClose: () => _close(context),
-      child: CookFrame(
-        session: cooking.value,
-        topBar: CookTopBar(
-          session: cooking.value,
-          languageCode: languageCode,
-          onClose: () => _close(context),
-        ),
-        body: cooking.when(
-          data: (session) => CookSteps(
-            session: session,
-            languageCode: languageCode,
-            controller: ref.read(provider.notifier),
-            onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
-            onDone: () => _finish(context, ref),
-          ),
-          loading: CookLoading.new,
-          error: (error, _) =>
-              CookError(error: error, onRetry: () => ref.invalidate(provider)),
-        ),
+      child: CookScaffold(
+        child: hasPanes && session != null
+            ? CookPanes(
+                session: session,
+                topBar: topBar,
+                steps: stepsOf(session),
+                onToggleTimer: () => unawaited(_toggleTimer(context, ref)),
+              )
+            : CookFrame(
+                session: session,
+                topBar: topBar,
+                body: cooking.when(
+                  data: stepsOf,
+                  loading: CookLoading.new,
+                  error: (error, _) => CookError(
+                    error: error,
+                    onRetry: () => ref.invalidate(provider),
+                  ),
+                ),
+              ),
       ),
     );
   }
