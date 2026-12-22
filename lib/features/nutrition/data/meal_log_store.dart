@@ -28,16 +28,18 @@ class MealLogStore extends _$MealLogStore {
     };
   }
 
-  /// Writes down one serving of a recipe as eaten now. The hour decides
+  /// Writes down [servings] of a recipe as eaten now. The hour decides
   /// whether it is breakfast, lunch, dinner or a snack.
-  Future<void> logNow(String recipeId) => _logNow(MealDish.recipe(recipeId));
+  Future<void> logNow(String recipeId, {double servings = 1}) {
+    return _logNow(MealDish.recipe(recipeId), servings: servings);
+  }
 
   /// The same for one serving of the user's own meal with [ownMealId].
   Future<void> logOwnNow(String ownMealId) {
     return _logNow(MealDish.own(ownMealId));
   }
 
-  Future<void> _logNow(MealDish dish) async {
+  Future<void> _logNow(MealDish dish, {double servings = 1}) async {
     final now = ref.read(clockProvider)();
     // The app may have been open since yesterday.
     ref.invalidate(todayProvider);
@@ -46,6 +48,7 @@ class MealLogStore extends _$MealLogStore {
       date: DateTime(now.year, now.month, now.day),
       slot: MealSlotPicker.at(now),
       dish: dish,
+      servings: servings,
     );
     _update([...await future, log]);
   }

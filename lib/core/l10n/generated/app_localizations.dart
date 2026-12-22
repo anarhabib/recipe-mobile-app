@@ -2586,6 +2586,366 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'zülal'**
   String get storyProteinEaten;
+
+  /// The small mark next to a Nush Plus feature. The same in every language.
+  ///
+  /// In az, this message translates to:
+  /// **'Plus'**
+  String get plusMark;
+
+  /// Third way on the Add sheet: a photo of the plate.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çək'**
+  String get diaryAddPhoto;
+
+  /// Under Take a photo on the Add sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabı AI tanıyır, kalorini Nush hesablayır'**
+  String get diaryAddPhotoText;
+
+  /// Button that opens the camera.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çək'**
+  String get aiPhotoTake;
+
+  /// Under the hints, before the camera opens.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil tanınmaq üçün Google-un AI xidmətinə göndərilir, Google ondan öz məhsullarını yaxşılaşdırmaq üçün istifadə edə bilər. Nush şəkli saxlamır. Şəkildə insan və sənəd olmasın.'**
+  String get aiPhotoPrivacy;
+
+  /// First, light line of the plate photo page: Photo of / your plate.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabın'**
+  String get platePhotoLight;
+
+  /// Second, bold line of the plate photo page.
+  ///
+  /// In az, this message translates to:
+  /// **'şəkli'**
+  String get platePhotoBold;
+
+  /// First hint before the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabı bir az yuxarıdan, bütöv çək.'**
+  String get platePhotoHintWhole;
+
+  /// Second hint before the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'AI yeməyi və qramları təxmin edir. Sən düzəldib təsdiqləyirsən.'**
+  String get platePhotoHintGuess;
+
+  /// Third hint before the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Kalori həmişə Nush-un öz cədvəlindən hesablanır.'**
+  String get platePhotoHintKcal;
+
+  /// While the AI looks at the photo of the plate.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqaba baxıram'**
+  String get platePhotoLooking;
+
+  /// Button when the AI gave no answer. Opens the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'Əl ilə əlavə et'**
+  String get platePhotoManual;
+
+  /// First, light line of the own meal page for a meal from a photo: Found in / the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkildən'**
+  String get platePhotoFoundLight;
+
+  /// Second, bold line of the own meal page for a meal from a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'tapdıqlarım'**
+  String get platePhotoFoundBold;
+
+  /// Under the numbers of a meal from a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.'**
+  String get platePhotoNote;
+
+  /// First, light line when the photo looks like one of our dishes: Is this / Shah plov?
+  ///
+  /// In az, this message translates to:
+  /// **'Bu yemək'**
+  String get plateDishLight;
+
+  /// Second, bold line with the dish.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish}?'**
+  String plateDishBold(String dish);
+
+  /// Under the calories. servings is already written in the language, such as 1,5.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal · {servings} porsiya'**
+  String plateDishKcal(String servings);
+
+  /// Next to the portion stepper.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə qədər yedin'**
+  String get platePortion;
+
+  /// Under How much you ate.
+  ///
+  /// In az, this message translates to:
+  /// **'Porsiya şəkildən təxmin edilib'**
+  String get platePortionNote;
+
+  /// Screen reader text of the minus button.
+  ///
+  /// In az, this message translates to:
+  /// **'Yarım porsiya az'**
+  String get platePortionLess;
+
+  /// Screen reader text of the plus button.
+  ///
+  /// In az, this message translates to:
+  /// **'Yarım porsiya çox'**
+  String get platePortionMore;
+
+  /// Under the main button. Opens the ingredients the AI saw.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa yeməkdir'**
+  String get plateDishOther;
+
+  /// Row on My pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducunun şəkli'**
+  String get fridgePhoto;
+
+  /// Under Photo of the fridge.
+  ///
+  /// In az, this message translates to:
+  /// **'AI məhsulları tanıyır, sən təsdiqləyirsən'**
+  String get fridgePhotoText;
+
+  /// First, light line of the fridge photo page.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducunun'**
+  String get fridgePhotoLight;
+
+  /// Second, bold line of the fridge photo page.
+  ///
+  /// In az, this message translates to:
+  /// **'şəkli'**
+  String get fridgePhotoBold;
+
+  /// First hint before the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəfləri yaxından və işıqlı çək.'**
+  String get fridgePhotoHintNear;
+
+  /// Second hint before the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'AI gördüyü məhsulları yazır. Sən səhv olanı çıxarırsan.'**
+  String get fridgePhotoHintGuess;
+
+  /// While the AI looks at the photo of the fridge.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəflərə baxıram'**
+  String get fridgePhotoLooking;
+
+  /// First, light line over the foods found.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducuda'**
+  String get fridgeFoundLight;
+
+  /// Second, bold line over the foods found.
+  ///
+  /// In az, this message translates to:
+  /// **'bunlar var'**
+  String get fridgeFoundBold;
+
+  /// Over the foods found.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhv olana toxun, siyahıdan çıxsın.'**
+  String get fridgeFoundNote;
+
+  /// Button that puts the foods into My pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} məhsulu əlavə et}}'**
+  String fridgeAdd(int count);
+
+  /// Toast title after the foods went into My pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə olundu'**
+  String get fridgeAddedTitle;
+
+  /// Toast text after the foods went into My pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} məhsul evdəkilərə yazıldı.}}'**
+  String fridgeAddedText(int count);
+
+  /// Row on Discover under the recipes from the pantry.
+  ///
+  /// In az, this message translates to:
+  /// **'AI ideyası'**
+  String get ideaRow;
+
+  /// Under AI idea.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərdən yeni bir yemək'**
+  String get ideaRowText;
+
+  /// First, light line of the idea page.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərdən'**
+  String get ideaLight;
+
+  /// Second, bold line of the idea page.
+  ///
+  /// In az, this message translates to:
+  /// **'bir ideya'**
+  String get ideaBold;
+
+  /// While the AI thinks.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərdən yemək fikirləşirəm'**
+  String get ideaLooking;
+
+  /// Over the ingredients of the idea.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} porsiya üçün}}'**
+  String ideaIngredients(int count);
+
+  /// Under an ingredient that has to be bought.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə yoxdur'**
+  String get ideaToBuy;
+
+  /// Over the steps of the idea.
+  ///
+  /// In az, this message translates to:
+  /// **'Necə bişirilir'**
+  String get ideaSteps;
+
+  /// Under the steps of the idea.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.'**
+  String get ideaNote;
+
+  /// Button that saves the idea as an own meal.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməklərimə yaz'**
+  String get ideaSave;
+
+  /// Asks the AI again.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa ideya'**
+  String get ideaAnother;
+
+  /// Toast title after saving the idea.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxlandı'**
+  String get ideaSavedTitle;
+
+  /// Toast text after saving the idea.
+  ///
+  /// In az, this message translates to:
+  /// **'“{meal}” öz yeməklərindədir.'**
+  String ideaSavedText(String meal);
+
+  /// Title when the daily AI limit is reached.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugünkü limit bitdi'**
+  String get aiLimitTitle;
+
+  /// Text when the daily AI limit is reached.
+  ///
+  /// In az, this message translates to:
+  /// **'AI sabah yenidən cavab verəcək. Qalan hər şey işləyir.'**
+  String get aiLimitText;
+
+  /// Title when the photo shows no food.
+  ///
+  /// In az, this message translates to:
+  /// **'Yemək görmədim'**
+  String get aiNotFoundTitle;
+
+  /// Text when the photo shows no food.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha işıqlı yerdə, bir az yaxından çək.'**
+  String get aiNotFoundText;
+
+  /// Title when the AI is overloaded.
+  ///
+  /// In az, this message translates to:
+  /// **'AI indi cavab vermir'**
+  String get aiBusyTitle;
+
+  /// Text when the AI is overloaded.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir azdan yenidən cəhd et.'**
+  String get aiBusyText;
+
+  /// Title when the feature was just switched off.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu hələ açıq deyil'**
+  String get aiNotAllowedTitle;
+
+  /// Text when the feature was just switched off.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu funksiya hesabında hələ açılmayıb.'**
+  String get aiNotAllowedText;
+
+  /// Title when the AI needs internet.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet yoxdur'**
+  String get aiOfflineTitle;
+
+  /// Text when the AI needs internet.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternetə qoşul və yenidən cəhd et.'**
+  String get aiOfflineText;
+
+  /// Carbs where there is little room, on the dark card with a meal's numbers.
+  ///
+  /// In az, this message translates to:
+  /// **'Karb.'**
+  String get macroCarbsShort;
 }
 
 class _AppLocalizationsDelegate

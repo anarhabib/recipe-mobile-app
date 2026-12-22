@@ -50,6 +50,15 @@ class OwnMeals extends _$OwnMeals {
     return '${now.toRadixString(_idRadix)}${noise.toRadixString(_idRadix)}';
   }
 
+  /// The meal with [id], or a new, empty one.
+  OwnMeal byIdOrNew(String? id) {
+    for (final meal in state) {
+      if (meal.id == id) return meal;
+    }
+
+    return OwnMeal(id: newId(), name: '');
+  }
+
   /// Saves [meal]: a new one goes first, a changed one stays in its place.
   void save(OwnMeal meal) {
     final isNew = state.every((old) => old.id != meal.id);

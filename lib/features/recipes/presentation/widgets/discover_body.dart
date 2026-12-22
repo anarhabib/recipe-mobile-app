@@ -11,6 +11,7 @@ import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart'
 import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
 import 'package:mise/features/recipes/presentation/widgets/goals_left_note.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:mise/features/recipes/presentation/widgets/pantry_idea_row.dart';
 
 /// Discover below the headline: the meal categories, the world kitchens
 /// when they are picked, and the deck of recipe cards.
@@ -80,6 +81,8 @@ class DiscoverBody extends StatelessWidget {
                 languageCode: languageCode,
                 onOpen: onOpen,
               ),
+              if (state.category == .pantry && state.pantryIds.isNotEmpty)
+                const PantryIdeaRow(),
             ],
           ),
         ),

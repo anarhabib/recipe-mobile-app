@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/numbers_card.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_lines.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_numbers.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_servings.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 
@@ -43,6 +44,7 @@ class OwnMealBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final problem = this.problem;
+    final texts = AppLocalizations.of(context);
 
     return Column(
       crossAxisAlignment: .stretch,
@@ -50,8 +52,23 @@ class OwnMealBody extends StatelessWidget {
       children: [
         RiseIn(
           order: 2,
-          child: OwnMealNumbers(summary: summary, languageCode: languageCode),
+          child: NumbersCard(
+            nutrition: summary.perServing,
+            isApproximate: summary.isApproximate,
+            caption: texts.ownMealKcalServing,
+            languageCode: languageCode,
+          ),
         ),
+        if (summary.meal.isEstimate)
+          RiseIn(
+            order: 2,
+            child: Text(
+              texts.platePhotoNote,
+              style: AppTypography.caption.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
         RiseIn(
           order: 3,
           child: OwnMealServings(
@@ -80,7 +97,7 @@ class OwnMealBody extends StatelessWidget {
           ),
         RiseIn(
           order: 5,
-          child: GoalsButton(label: saveLabel, onTap: onSave),
+          child: WideButton(label: saveLabel, onTap: onSave),
         ),
       ],
     );

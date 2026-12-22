@@ -313,7 +313,7 @@ Screens in DESIGN.md §9. Nothing free becomes paid.
 You learn: in-app purchases, webhooks, entitlement checks on the server.
 
 ### Phase 10: AI in Plus (v1.5)
-Screens in DESIGN.md §10. Every AI call goes through an Edge Function with a daily cap per user and a global cap under Gemini's free quota.
+Screens in DESIGN.md §10. **Built 2026-12-22, to be tried with the real AI on a phone before ticking.** Every AI call goes through an Edge Function with a daily cap per user and a global cap under Gemini's free quota.
 - [ ] **Calories from a plate photo.** If the dish is one of ours (or was just cooked), the user confirms it and the photo only estimates the portion, so the numbers are the recipe's own per serving × the portion. Otherwise Gemini suggests the dishes or ingredients with grams, the user corrects them ("plov, 1 boşqab, yağlı") and confirms. The AI only gives names and grams; calories always come from our ingredient table (USDA per 100 g), so the "real numbers" rule holds. Photo meals are marked ≈ in the Diary, because portions from a photo are often 20–40% off.
 - [ ] **What can I cook, with AI:** suggestions from the pantry and what's missing, our recipes first.
 - [ ] **Ingredients from a fridge photo** fill the pantry after the user confirms them.

@@ -20,7 +20,9 @@ mixin _$OwnMeal {
  String get name;/// How many servings [lines] make.
  int get servings; List<OwnMealLine> get lines;/// Taken off the user's list of meals. It stays, so the days it was
 /// eaten keep their numbers.
- bool get isHidden;
+ bool get isHidden;/// The amounts were judged from a photo, so its numbers are shown with
+/// ≈.
+ bool get isEstimate;
 /// Create a copy of OwnMeal
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +34,20 @@ $OwnMealCopyWith<OwnMeal> get copyWith => _$OwnMealCopyWithImpl<OwnMeal>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as OwnMeal;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnMeal&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.isHidden, _this.isHidden) || other.isHidden == _this.isHidden));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnMeal&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.isHidden, _this.isHidden) || other.isHidden == _this.isHidden)&&(identical(other.isEstimate, _this.isEstimate) || other.isEstimate == _this.isEstimate));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OwnMeal;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.servings,const DeepCollectionEquality().hash(_this.lines),_this.isHidden);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.servings,const DeepCollectionEquality().hash(_this.lines),_this.isHidden,_this.isEstimate);
 }
 
 @override
 String toString() {
   final _this = this as OwnMeal;
-  return 'OwnMeal(id: ${_this.id}, name: ${_this.name}, servings: ${_this.servings}, lines: ${_this.lines}, isHidden: ${_this.isHidden})';
+  return 'OwnMeal(id: ${_this.id}, name: ${_this.name}, servings: ${_this.servings}, lines: ${_this.lines}, isHidden: ${_this.isHidden}, isEstimate: ${_this.isEstimate})';
 }
 
 
@@ -56,7 +58,7 @@ abstract mixin class $OwnMealCopyWith<$Res>  {
   factory $OwnMealCopyWith(OwnMeal value, $Res Function(OwnMeal) _then) = _$OwnMealCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, int servings, List<OwnMealLine> lines, bool isHidden
+ String id, String name, int servings, List<OwnMealLine> lines, bool isHidden, bool isEstimate
 });
 
 
@@ -73,13 +75,14 @@ class _$OwnMealCopyWithImpl<$Res>
 
 /// Create a copy of OwnMeal
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? servings = null,Object? lines = null,Object? isHidden = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? servings = null,Object? lines = null,Object? isHidden = null,Object? isEstimate = null,}) {
   return _then(OwnMeal(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OwnMealLine>,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
+as bool,isEstimate: null == isEstimate ? _self.isEstimate : isEstimate // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -165,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden,  bool isEstimate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OwnMeal() when $default != null:
-return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden,_that.isEstimate);case _:
   return orElse();
 
 }
@@ -186,10 +189,10 @@ return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden,  bool isEstimate)  $default,) {final _that = this;
 switch (_that) {
 case _OwnMeal():
-return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden,_that.isEstimate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +209,10 @@ return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int servings,  List<OwnMealLine> lines,  bool isHidden,  bool isEstimate)?  $default,) {final _that = this;
 switch (_that) {
 case _OwnMeal() when $default != null:
-return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden,_that.isEstimate);case _:
   return null;
 
 }
@@ -221,7 +224,7 @@ return $default(_that.id,_that.name,_that.servings,_that.lines,_that.isHidden);c
 
 
 class _OwnMeal implements OwnMeal {
-  const _OwnMeal({required this.id, required this.name, this.servings = 1,  List<OwnMealLine> lines = const <OwnMealLine>[], this.isHidden = false}): _lines = lines;
+  const _OwnMeal({required this.id, required this.name, this.servings = 1,  List<OwnMealLine> lines = const <OwnMealLine>[], this.isHidden = false, this.isEstimate = false}): _lines = lines;
   
 
 /// Made on the phone when the meal is first saved.
@@ -240,6 +243,9 @@ class _OwnMeal implements OwnMeal {
 /// Taken off the user's list of meals. It stays, so the days it was
 /// eaten keep their numbers.
 @override@JsonKey() final  bool isHidden;
+/// The amounts were judged from a photo, so its numbers are shown with
+/// ≈.
+@override@JsonKey() final  bool isEstimate;
 
 /// Create a copy of OwnMeal
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +257,18 @@ _$OwnMealCopyWith<_OwnMeal> get copyWith => __$OwnMealCopyWithImpl<_OwnMeal>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnMeal&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnMeal&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden)&&(identical(other.isEstimate, isEstimate) || other.isEstimate == isEstimate));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,servings,const DeepCollectionEquality().hash(_lines),isHidden);
+    return Object.hash(runtimeType,id,name,servings,const DeepCollectionEquality().hash(_lines),isHidden,isEstimate);
 }
 
 @override
 String toString() {
-    return 'OwnMeal(id: $id, name: $name, servings: $servings, lines: $lines, isHidden: $isHidden)';
+    return 'OwnMeal(id: $id, name: $name, servings: $servings, lines: $lines, isHidden: $isHidden, isEstimate: $isEstimate)';
 }
 
 
@@ -273,7 +279,7 @@ abstract mixin class _$OwnMealCopyWith<$Res> implements $OwnMealCopyWith<$Res> {
   factory _$OwnMealCopyWith(_OwnMeal value, $Res Function(_OwnMeal) _then) = __$OwnMealCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, int servings, List<OwnMealLine> lines, bool isHidden
+ String id, String name, int servings, List<OwnMealLine> lines, bool isHidden, bool isEstimate
 });
 
 
@@ -290,13 +296,14 @@ class __$OwnMealCopyWithImpl<$Res>
 
 /// Create a copy of OwnMeal
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? servings = null,Object? lines = null,Object? isHidden = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? servings = null,Object? lines = null,Object? isHidden = null,Object? isEstimate = null,}) {
   return _then(_OwnMeal(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OwnMealLine>,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
+as bool,isEstimate: null == isEstimate ? _self.isEstimate : isEstimate // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

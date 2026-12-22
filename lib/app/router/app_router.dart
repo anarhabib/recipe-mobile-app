@@ -8,6 +8,10 @@ import 'package:mise/app/router/shell_scaffold.dart';
 import 'package:mise/app/router/tab_stack.dart';
 import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/fridge_photo_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/pantry_idea_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/plate_photo_screen.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
@@ -115,12 +119,19 @@ GoRouter appRouter(Ref ref) {
           state,
           OwnMealScreen(
             mealId: state.uri.queryParameters[AppRoute.ownMealId],
+            draft: switch (state.extra) {
+              final OwnMeal draft => draft,
+              _ => null,
+            },
             planDay: DateTime.tryParse(
               state.uri.queryParameters[AppRoute.ownMealPlanDay] ?? '',
             ),
           ),
         ),
       ),
+      _above(AppRoute.platePhoto, const PlatePhotoScreen()),
+      _above(AppRoute.fridgePhoto, const FridgePhotoScreen()),
+      _above(AppRoute.pantryIdea, const PantryIdeaScreen()),
       _above(AppRoute.signIn, const SignInScreen()),
       _above(AppRoute.pickHandle, const PickHandleScreen()),
       _above(AppRoute.newPassword, const NewPasswordScreen()),

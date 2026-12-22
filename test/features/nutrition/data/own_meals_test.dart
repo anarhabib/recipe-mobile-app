@@ -110,4 +110,22 @@ void main() {
       );
     });
   });
+
+  test('a meal from a photo stays an estimate, also in the account', () {
+    final app = startApp();
+    final guess = oats.copyWith(isEstimate: true);
+    app.read(ownMealsProvider.notifier).save(guess);
+    final table = tableOf(app);
+    final row = table.rows.single;
+    expect(row['is_estimate'], isTrue);
+
+    // Rows that an older version of the app saved don't have the column.
+    expect(
+      table.clean({...row}..remove('is_estimate'))?['is_estimate'],
+      isFalse,
+    );
+    app.read(ownMealsProvider.notifier).replaceAll(const []);
+    table.replace([row]);
+    expect(app.read(ownMealsProvider), [guess]);
+  });
 }

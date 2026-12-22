@@ -18,8 +18,8 @@ mixin _$OwnMealSummary {
  OwnMeal get meal;/// The lines whose ingredient is known, in the meal's order.
  List<RecipeIngredient> get lines;/// For one serving.
  Nutrition get perServing;/// For all the servings together.
- Nutrition get total;/// True when one of [lines] has a similar food's numbers, so the
-/// numbers are shown with ≈.
+ Nutrition get total;/// True when one of [lines] has a similar food's numbers, or a photo
+/// gave the amounts, so the numbers are shown with ≈.
  bool get isApproximate;/// The tints of the heaviest ingredients first, for the place of the
 /// photo, as ARGB.
  List<int> get colors;/// The heaviest ingredient's icon, or null for an empty meal.
@@ -270,8 +270,8 @@ class _OwnMealSummary implements OwnMealSummary {
 @override final  Nutrition perServing;
 /// For all the servings together.
 @override final  Nutrition total;
-/// True when one of [lines] has a similar food's numbers, so the
-/// numbers are shown with ≈.
+/// True when one of [lines] has a similar food's numbers, or a photo
+/// gave the amounts, so the numbers are shown with ≈.
 @override final  bool isApproximate;
 /// The tints of the heaviest ingredients first, for the place of the
 /// photo, as ARGB.

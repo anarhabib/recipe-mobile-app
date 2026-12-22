@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/core/widgets/at_home_chip.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_chip.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
@@ -20,7 +20,7 @@ void main() {
     matching: find.byType(TextField),
   );
 
-  Finder chip(String name) => find.widgetWithText(PantryChip, name);
+  Finder chip(String name) => find.widgetWithText(AtHomeChip, name);
 
   for (final language in ['az', 'ru', 'en']) {
     for (final size in phoneSizes) {
@@ -28,7 +28,7 @@ void main() {
           'phone in $language, also with large text', (tester) async {
         setScreen(tester, size);
         await openApp(tester, language: language, route: AppRoute.pantry);
-        expect(find.byType(PantryChip), findsNWidgets(53));
+        expect(find.byType(AtHomeChip), findsNWidgets(53));
         expect(tester.takeException(), isNull);
 
         tester.platformDispatcher.textScaleFactorTestValue = 1.6;
@@ -74,7 +74,7 @@ void main() {
 
     await tester.enterText(searchField, 'sogan');
     await tester.pumpAndSettle();
-    expect(find.byType(PantryChip), findsNWidgets(2));
+    expect(find.byType(AtHomeChip), findsNWidgets(2));
     expect(chip('Soğan'), findsOneWidget);
     expect(chip('Yaşıl soğan'), findsOneWidget);
 
@@ -84,7 +84,7 @@ void main() {
 
     await tester.tap(control('Axtarışı təmizlə'));
     await tester.pumpAndSettle();
-    expect(find.byType(PantryChip), findsNWidgets(53));
+    expect(find.byType(AtHomeChip), findsNWidgets(53));
   });
 
   testWidgets('every button is big enough and labeled', (tester) async {
@@ -102,7 +102,7 @@ void main() {
     recipes.failing = false;
     await tester.tap(find.text('Yenidən cəhd et'));
     await tester.pumpAndSettle();
-    expect(find.byType(PantryChip), findsNWidgets(53));
+    expect(find.byType(AtHomeChip), findsNWidgets(53));
   });
 
   testWidgets('shows a quiet shape while loading', (tester) async {

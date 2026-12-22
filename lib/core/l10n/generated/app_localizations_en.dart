@@ -1838,4 +1838,224 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyProteinEaten => 'protein';
+
+  @override
+  String get plusMark => 'Plus';
+
+  @override
+  String get diaryAddPhoto => 'Take a photo';
+
+  @override
+  String get diaryAddPhotoText =>
+      'AI reads the plate, Nush counts the calories';
+
+  @override
+  String get aiPhotoTake => 'Take a photo';
+
+  @override
+  String get aiPhotoPrivacy =>
+      'The photo is sent to Google\'s AI service, and Google may use it to improve its products. Nush doesn\'t keep it. Leave people and documents out of the photo.';
+
+  @override
+  String get platePhotoLight => 'Photo of';
+
+  @override
+  String get platePhotoBold => 'your plate';
+
+  @override
+  String get platePhotoHintWhole =>
+      'Take the whole plate, a little from above.';
+
+  @override
+  String get platePhotoHintGuess =>
+      'AI guesses the food and the grams. You correct and confirm them.';
+
+  @override
+  String get platePhotoHintKcal =>
+      'The calories always come from Nush\'s own table.';
+
+  @override
+  String get platePhotoLooking => 'Looking at the plate';
+
+  @override
+  String get platePhotoManual => 'Add it by hand';
+
+  @override
+  String get platePhotoFoundLight => 'Found in';
+
+  @override
+  String get platePhotoFoundBold => 'the photo';
+
+  @override
+  String get platePhotoNote =>
+      'The grams are guessed from the photo and can be 20–40% off. Check and correct them.';
+
+  @override
+  String get plateDishLight => 'Is this';
+
+  @override
+  String plateDishBold(String dish) {
+    return '$dish?';
+  }
+
+  @override
+  String plateDishKcal(String servings) {
+    return 'kcal · servings: $servings';
+  }
+
+  @override
+  String get platePortion => 'How much you ate';
+
+  @override
+  String get platePortionNote => 'The portion is guessed from the photo';
+
+  @override
+  String get platePortionLess => 'Half a serving less';
+
+  @override
+  String get platePortionMore => 'Half a serving more';
+
+  @override
+  String get plateDishOther => 'It\'s another dish';
+
+  @override
+  String get fridgePhoto => 'Photo of the fridge';
+
+  @override
+  String get fridgePhotoText => 'AI names the foods, you confirm them';
+
+  @override
+  String get fridgePhotoLight => 'Photo of';
+
+  @override
+  String get fridgePhotoBold => 'your fridge';
+
+  @override
+  String get fridgePhotoHintNear => 'Take the shelves up close, in good light.';
+
+  @override
+  String get fridgePhotoHintGuess =>
+      'AI lists the foods it sees. You take out what is wrong.';
+
+  @override
+  String get fridgePhotoLooking => 'Looking at the shelves';
+
+  @override
+  String get fridgeFoundLight => 'In the fridge';
+
+  @override
+  String get fridgeFoundBold => 'there is this';
+
+  @override
+  String get fridgeFoundNote => 'Tap what is wrong to take it out.';
+
+  @override
+  String fridgeAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count foods',
+      one: 'Add $count food',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fridgeAddedTitle => 'Added';
+
+  @override
+  String fridgeAddedText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods are now in your pantry.',
+      one: '$count food is now in your pantry.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaRow => 'AI idea';
+
+  @override
+  String get ideaRowText => 'A new meal from what is at home';
+
+  @override
+  String get ideaLight => 'From your pantry,';
+
+  @override
+  String get ideaBold => 'an idea';
+
+  @override
+  String get ideaLooking => 'Thinking of a meal from what you have';
+
+  @override
+  String ideaIngredients(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'For $count servings',
+      one: 'For $count serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaToBuy => 'Not at home';
+
+  @override
+  String get ideaSteps => 'How to cook it';
+
+  @override
+  String get ideaNote =>
+      'AI thought up this meal, and we haven\'t cooked it. Cook meat, poultry, fish and eggs all the way through. The steps are shown only here.';
+
+  @override
+  String get ideaSave => 'Save to my meals';
+
+  @override
+  String get ideaAnother => 'Another idea';
+
+  @override
+  String get ideaSavedTitle => 'Saved';
+
+  @override
+  String ideaSavedText(String meal) {
+    return '“$meal” is in your own meals.';
+  }
+
+  @override
+  String get aiLimitTitle => 'Today\'s limit is used up';
+
+  @override
+  String get aiLimitText =>
+      'AI will answer again tomorrow. Everything else works.';
+
+  @override
+  String get aiNotFoundTitle => 'I see no food';
+
+  @override
+  String get aiNotFoundText => 'Try again up close, in better light.';
+
+  @override
+  String get aiBusyTitle => 'AI isn\'t answering now';
+
+  @override
+  String get aiBusyText => 'Try again in a little while.';
+
+  @override
+  String get aiNotAllowedTitle => 'This isn\'t open yet';
+
+  @override
+  String get aiNotAllowedText =>
+      'This feature isn\'t switched on for your account yet.';
+
+  @override
+  String get aiOfflineTitle => 'No internet';
+
+  @override
+  String get aiOfflineText => 'Connect to the internet and try again.';
+
+  @override
+  String get macroCarbsShort => 'Carbs';
 }
