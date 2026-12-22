@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
@@ -13,7 +14,7 @@ class PhotoCardTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.surface;
+    const color = AppColors.onDark;
     final subtitle = this.subtitle;
 
     return Column(

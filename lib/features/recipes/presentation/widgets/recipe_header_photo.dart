@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/motion/animate_once.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
@@ -86,7 +87,8 @@ class _TopShade extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = Theme.of(context).colorScheme.inverseSurface;
+    // The shade is dark in both modes, under light buttons.
+    const ink = AppColors.ink;
 
     return Align(
       alignment: .topCenter,

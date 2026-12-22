@@ -6,6 +6,7 @@ import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
 import 'package:mise/app/router/tab_stack.dart';
+import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
@@ -42,7 +43,9 @@ GoRouter appRouter(Ref ref) {
         // Only the first start shows Welcome.
         redirect: (context, state) =>
             ref.read(welcomeSeenProvider) ? AppRoute.discover.path : null,
-        builder: (context, state) => const WelcomeScreen(),
+        // Welcome stays on its dark photos in both modes.
+        builder: (context, state) =>
+            const LightThemeScope(child: WelcomeScreen()),
       ),
       // Above the shell, so it covers the tab bar.
       GoRoute(

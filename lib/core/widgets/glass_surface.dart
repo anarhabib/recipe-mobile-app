@@ -51,6 +51,7 @@ class GlassSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final highContrast = MediaQuery.highContrastOf(context);
+    final palette = AppPalette.of(context);
     final color =
         fill ??
         Theme.of(context).colorScheme.surface
@@ -58,7 +59,7 @@ class GlassSurface extends StatelessWidget {
     // Clear glass, such as the open tab's circle, stays clear: it shows
     // what lies behind it on purpose.
     final shownColor = highContrast && color.a > 0
-        ? (dark ? AppPalette.of(context).darkSurface : color).withValues(
+        ? (dark ? palette.darkSurface : color).withValues(
             alpha: AppGlass.solidFill,
           )
         : color;
@@ -69,6 +70,8 @@ class GlassSurface extends StatelessWidget {
         borderRadius: borderRadius,
         tinted: tinted,
         dark: dark,
+        plainBorder: palette.glassBorder,
+        plainHighlight: palette.glassHighlight,
       ),
       child: ColoredBox(color: shownColor, child: child),
     );
@@ -78,7 +81,9 @@ class GlassSurface extends StatelessWidget {
       child: CustomPaint(
         painter: OuterShadowPainter(
           borderRadius: borderRadius,
-          shadows: shadows ?? (dark ? const [] : AppShadows.glass),
+          shadows:
+              shadows ??
+              (dark || !palette.glassShadows ? const [] : AppShadows.glass),
         ),
         child: ClipRRect(
           borderRadius: borderRadius,

@@ -35,7 +35,9 @@ concurrency:
 jobs:
   build:
     name: Build the .ipa file
-    runs-on: macos-26
+    # The Intel Mac: the newer ones (macos-26) are often all taken, and a job
+    # that gets no Mac in 15 minutes is cancelled. If so, run it again.
+    runs-on: macos-26-intel
     timeout-minutes: 45
     # Both are public: every copy of the app carries them, and the database's own
     # rules decide what they may read. Never put a secret key here.

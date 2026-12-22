@@ -37,4 +37,7 @@ abstract final class AppColors {
 
   /// The small grab handle at the top of a sheet. Decoration only.
   static const sheetHandle = Color(0xFFC5CCB4);
+
+  /// Text and icons on photos and on always-dark glass, in both modes.
+  static const onDark = Color(0xFFFFFFFF);
 }
