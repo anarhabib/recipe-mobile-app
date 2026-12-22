@@ -9,9 +9,9 @@ import 'package:mise/core/widgets/keep_at_home_button.dart';
 /// scale in `AppSpacing`.
 abstract final class BasketLayout {
   static const listSide = 16.0;
-  static const orderSide = 12.0;
+  static const shareSide = 12.0;
 
-  /// Height of the soft edge where the list goes under the order bar.
+  /// Height of the soft edge where the list goes under the share bar.
   static const listFade = 24.0;
 
   // The list's card: its corner runs parallel to the "now at home" pill.
@@ -42,36 +42,9 @@ abstract final class BasketLayout {
   /// How far a number moves while it swaps (animation 37).
   static const numberShift = 8.0;
 
-  // Order card: its corners run parallel to the 60 px circle and button.
-  static const orderCircle = 60.0;
-  static const orderIcon = 24.0;
-  static const orderInset = 9.0;
-  static final BorderRadius orderRadius = AppRadii.concentric(
-    const BorderRadius.all(Radius.circular(orderCircle / 2)),
-    orderInset,
-  );
-
-  // The slim order bar: its ends run parallel to its circle.
-  static const orderBarCircle = 44.0;
-  static const orderBarIcon = 20.0;
-  static final BorderRadius orderBarRadius = AppRadii.concentric(
-    const BorderRadius.all(Radius.circular(orderBarCircle / 2)),
-    orderInset,
-  );
-
-  /// The order sheet touches the screen's bottom edge, so only the top is
-  /// round, parallel to the order card in it.
-  static final BorderRadius orderSheetRadius = BorderRadius.vertical(
-    top: AppRadii.concentric(orderRadius, orderSide).topLeft,
-  );
-
-  // Order button.
-  static const knob = 44.0;
-  static const knobInset = 8.0;
-  static const knobArrow = 20.0;
-  static const spinner = 20.0;
-  static const spinnerStroke = 2.4;
-  static const labelBlur = 6.0;
+  // The WhatsApp button's logo and the share button's icon.
+  static const shareLogo = 22.0;
+  static const shareIcon = 22.0;
 
   // Loading, error and empty.
   static const loadingListHeight = 260.0;

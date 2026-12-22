@@ -7,7 +7,6 @@ import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/data/notify_me.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
@@ -38,14 +37,6 @@ void main() {
     await phone.write(StoreKey.language, 'xx');
 
     expect(startApp().read(appLocaleProvider).languageCode, 'az');
-  });
-
-  test('the Wolt switch is remembered, on and off', () {
-    startApp().read(notifyMeProvider.notifier).toggle();
-    expect(startApp().read(notifyMeProvider), isTrue);
-
-    startApp().read(notifyMeProvider.notifier).toggle();
-    expect(startApp().read(notifyMeProvider), isFalse);
   });
 
   test('the basket and its ticks are remembered', () async {

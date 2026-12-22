@@ -5,22 +5,16 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
 import 'package:mise/features/basket/presentation/widgets/count_text.dart';
-import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
 
-/// The screen's title, how much is still to buy, and the share button.
+/// The screen's title, and how much is still to buy.
 class BasketHeader extends StatelessWidget {
-  const new({required this.state, required this.onShare, super.key});
+  const new({required this.state, super.key});
 
   /// Null while the basket loads.
   final BasketState? state;
 
-  /// Gets the share button's place on the screen.
-  final ValueChanged<Rect?> onShare;
-
   @override
   Widget build(BuildContext context) {
-    final state = this.state;
-
     return RiseIn(
       child: Padding(
         padding: const .fromLTRB(
@@ -29,15 +23,7 @@ class BasketHeader extends StatelessWidget {
           AppSpacing.screenSide,
           AppSpacing.gap14,
         ),
-        child: Row(
-          spacing: AppSpacing.gap12,
-          children: [
-            Expanded(child: _Title(state: state)),
-            // With nothing left to buy there is nothing to send.
-            if (state != null && state.leftCount > 0)
-              ShareListButton(onShare: onShare),
-          ],
-        ),
+        child: _Title(state: state),
       ),
     );
   }

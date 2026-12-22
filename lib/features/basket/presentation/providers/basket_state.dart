@@ -4,8 +4,8 @@ import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 
 part 'basket_state.freezed.dart';
 
-/// What the Basket shows: the shopping list with its ticks, and the Wolt
-/// switch. `BasketStore` and `NotifyMe` save them.
+/// What the Basket shows: the shopping list with its ticks. `BasketStore` and
+/// `OwnItems` save it.
 @freezed
 abstract class BasketState with _$BasketState {
   const factory({
@@ -19,9 +19,6 @@ abstract class BasketState with _$BasketState {
 
     /// Whether the count last went up, so its number swaps upward.
     @Default(false) bool leftRose,
-
-    /// Tell the user when Wolt Market can be used.
-    @Default(false) bool notifyMe,
   }) = _BasketState;
 
   const new _();

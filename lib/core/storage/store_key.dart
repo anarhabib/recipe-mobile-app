@@ -12,9 +12,6 @@ enum StoreKey {
   /// The shopping basket, as JSON.
   basket,
 
-  /// Whether to tell the user when Wolt Market can be used.
-  notifyMe,
-
   /// The ids of the favorite recipes, newest first, as a JSON list.
   favorites,
 

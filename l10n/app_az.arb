@@ -753,59 +753,6 @@
       }
     }
   },
-  "basketPartner": "Sifariş tərəfdaşı",
-  "@basketPartner": {
-    "description": "Small label above the market's name."
-  },
-  "basketMarket": "Wolt Market",
-  "@basketMarket": {
-    "description": "The market's name. A brand, not translated."
-  },
-  "basketSoon": "Tezliklə",
-  "@basketSoon": {
-    "description": "Tag on the order card: ordering is not possible yet."
-  },
-  "basketDelivery": "Çatdırılma",
-  "@basketDelivery": {
-    "description": "Small label above how the order arrives."
-  },
-  "basketCourier": "Kuryerlə, qapına",
-  "@basketCourier": {
-    "description": "How the order arrives."
-  },
-  "basketAddress": "Ünvan",
-  "@basketAddress": {
-    "description": "Small label above the delivery address."
-  },
-  "basketNoAddress": "Əlavə edilməyib",
-  "@basketNoAddress": {
-    "description": "Shown instead of an address when there is none."
-  },
-  "basketNotify": "Wolt qoşulanda xəbər ver",
-  "@basketNotify": {
-    "description": "Switch on the order card."
-  },
-  "basketOrder": "Wolt Market ilə sifariş et",
-  "@basketOrder": {
-    "description": "Main button of the Basket. For now it only keeps the list."
-  },
-  "basketOrderCount": "{count, plural, other{məhsul}} · kuryerlə",
-  "@basketOrderCount": {
-    "description": "Second line of the order button. Follows the number of items, which is drawn separately in front.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "basketSaved": "Siyahın saxlanıldı.",
-  "@basketSaved": {
-    "description": "Bold first sentence of the message after tapping the order button."
-  },
-  "basketSavedMore": "Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.",
-  "@basketSavedMore": {
-    "description": "Second sentence of the message after tapping the order button."
-  },
   "basketEmpty": "Səbətin hələ boşdur.",
   "@basketEmpty": {
     "description": "Shown when the basket has no recipes."
@@ -1025,7 +972,11 @@
   },
   "shareList": "Siyahını paylaş",
   "@shareList": {
-    "description": "Screen reader name of the share button on the Basket. It opens the phone's share sheet."
+    "description": "Screen reader name of the round button next to it. It opens the phone's share sheet, for every other app."
+  },
+  "shareListWhatsApp": "WhatsApp-da paylaş",
+  "@shareListWhatsApp": {
+    "description": "Main button at the bottom of the Basket. It opens WhatsApp with the shopping list written out. WhatsApp is a brand, not translated."
   },
   "shareListEstimates": "≈ təxmini miqdar",
   "@shareListEstimates": {
