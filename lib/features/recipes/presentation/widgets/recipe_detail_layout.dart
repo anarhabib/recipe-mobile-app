@@ -32,6 +32,13 @@ abstract final class RecipeDetailLayout {
   /// The photo runs this far under the sheet's round top corners.
   static const photoOverlap = 36.0;
 
+  /// The last part of a photo's way to its card, in which it fades into the
+  /// card's own photo.
+  static const photoLanding = 0.12;
+
+  /// The first part of that way, in which its corners become the card's.
+  static const photoRounding = 0.35;
+
   /// The dark shade at the top of the photo, behind the round buttons.
   static const shadeHeight = 140.0;
   static const shadeAlpha = 0.45;

@@ -2,28 +2,32 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/core/widgets/mesh_background.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The dish's photo across the whole top of Recipe detail
 /// (`docs/DESIGN.md` §1d), with a soft dark shade at the top so the round
 /// buttons stay readable.
 ///
-/// Coming from Discover, the card's photo flies here and its round corners
-/// open into this rectangle (animation 11). Opened from a link, the photo
-/// fades in instead.
+/// Coming from a card, the card's photo flies here, and back again when the
+/// page closes ([FlyingPhoto]). Opened from a link, the photo fades in.
 class RecipeHeaderPhoto extends StatelessWidget {
   const new({
     required this.recipe,
     required this.languageCode,
+    required this.covered,
     this.isBesidePage = false,
     super.key,
   });
 
   final Recipe recipe;
   final String languageCode;
+
+  /// The height the sheet covers at the photo's bottom right now.
+  final ValueGetter<double> covered;
 
   /// On a wide screen the photo is at the left of the page. The status bar
   /// then lies over both, with the page's icon color.
@@ -32,6 +36,7 @@ class RecipeHeaderPhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final photo = DishPhoto(recipe: recipe, size: .full);
+    final shade = _TopShade(isLight: isBesidePage);
 
     return Semantics(
       image: true,
@@ -42,37 +47,19 @@ class RecipeHeaderPhoto extends StatelessWidget {
         distance: 0,
         child: Hero(
           tag: 'photo-${recipe.id}',
+          // An iPhone's swipe back takes the photo along.
+          transitionOnUserGestures: true,
           flightShuttleBuilder: (context, animation, direction, from, to) =>
-              _RoundingPhoto(animation: animation, child: photo),
-          child: Stack(
-            fit: .expand,
-            children: [
-              photo,
-              _TopShade(isLight: isBesidePage),
-            ],
-          ),
+              FlyingPhoto(
+                animation: animation,
+                covered: covered(),
+                photo: photo,
+                shade: shade,
+              ),
+          // The page goes on with the sheet's background while it is away.
+          placeholderBuilder: (context, size, photo) => const MeshBackground(),
+          child: Stack(fit: .expand, children: [photo, shade]),
         ),
-      ),
-    );
-  }
-}
-
-/// The flying photo: the Discover card's round corners at the start of the
-/// flight, square corners at the end (this header).
-class _RoundingPhoto extends StatelessWidget {
-  const new({required this.animation, required this.child});
-
-  final Animation<double> animation;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: animation,
-      child: child,
-      builder: (context, photo) => ClipRRect(
-        borderRadius: DiscoverLayout.cardRadius * (1 - animation.value),
-        child: photo,
       ),
     );
   }

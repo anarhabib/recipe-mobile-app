@@ -11,7 +11,8 @@ import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.
 /// flies over from the card (animation 11). The flight lasts as long as the
 /// page change, so opening takes [AppDurations.heroEnter].
 ///
-/// On an iPhone the page slides in like every other one ([slidePage]).
+/// On an iPhone the page slides in like every other one ([slidePage]), and the
+/// photo flies too. On a swipe back it follows the finger.
 Page<void> recipePage(BuildContext context, GoRouterState state) {
   // Discover passes the recipe it already has, so the photo is there on the
   // first frame. A link without it loads the recipe by id.
@@ -22,7 +23,7 @@ Page<void> recipePage(BuildContext context, GoRouterState state) {
     recipeId: state.pathParameters['id'] ?? '',
     initialRecipe: recipe,
   );
-  if (isIPhone) return slidePage(state, screen);
+  if (isIPhone) return slidePage(state, screen, photosFly: true);
 
   return CustomTransitionPage<void>(
     key: state.pageKey,

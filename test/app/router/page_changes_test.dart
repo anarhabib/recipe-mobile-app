@@ -6,6 +6,8 @@ import 'package:mise/features/cooking/presentation/cook_mode_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 import 'package:mise/features/stories/presentation/screens/recipe_share_screen.dart';
 
@@ -46,7 +48,8 @@ Finder _squarePhotos() {
     final widget = element.widget;
     if (widget is! Image || widget.image is! FakePhoto) return false;
 
-    return element.findAncestorWidgetOfExactType<ClipRRect>() == null &&
+    return element.findAncestorWidgetOfExactType<FlyingPhoto>() == null &&
+        element.findAncestorWidgetOfExactType<ClipRRect>() == null &&
         element.findAncestorWidgetOfExactType<ClipOval>() == null;
   });
 }
@@ -161,6 +164,99 @@ void main() {
     _expectTopPhoto(tester);
     await _close(tester);
   }, variant: _iPhone);
+
+  group('The photo on an iPhone', () {
+    Future<TestGesture> swipe(WidgetTester tester, double distance) async {
+      final finger = await tester.startGesture(const Offset(5, 500));
+      await finger.moveBy(const Offset(40, 0));
+      await finger.moveBy(Offset(distance, 0));
+      await tester.pump();
+
+      return finger;
+    }
+
+    double width(WidgetTester tester) {
+      return tester.getSize(find.byType(FlyingPhoto)).width;
+    }
+
+    testWidgets('shrinks back to its card with the finger', (tester) async {
+      await _openDiscover(tester);
+      final card = tester.getRect(find.byType(RecipePhotoCard).last);
+      await _tapTopCard(tester);
+      await _wait(tester);
+      expect(find.byType(FlyingPhoto), findsNothing);
+
+      final finger = await swipe(tester, 100);
+      final early = width(tester);
+      await finger.moveBy(const Offset(120, 0));
+      await tester.pump();
+      expect(width(tester), lessThan(early));
+      expect(width(tester), greaterThan(card.width));
+
+      await finger.up();
+      await _wait(tester);
+      expect(find.byType(FlyingPhoto), findsNothing);
+      expect(find.byType(RecipeDetailScreen), findsNothing);
+      _expectTopPhoto(tester);
+      await _close(tester);
+    }, variant: _iPhone);
+
+    testWidgets('returns to the recipe when the swipe is given up', (
+      tester,
+    ) async {
+      await _openDiscover(tester);
+      await _tapTopCard(tester);
+      await _wait(tester);
+
+      final finger = await swipe(tester, 100);
+      expect(find.byType(FlyingPhoto), findsOneWidget);
+      await finger.moveBy(const Offset(-90, 0));
+      await tester.pump(const Duration(milliseconds: 300));
+      await finger.up();
+      await _wait(tester);
+
+      expect(find.byType(FlyingPhoto), findsNothing);
+      final header = find.descendant(
+        of: find.byType(RecipeHeaderPhoto),
+        matching: find.byType(Image),
+      );
+      expect(header, findsOneWidget);
+      await _close(tester);
+    }, variant: _iPhone);
+
+    testWidgets('flies to and from See all, which moves without photos', (
+      tester,
+    ) async {
+      await _openDiscover(tester);
+      await tester.tap(find.text('Hamısına bax'));
+      await _wait(tester);
+      await tester.tap(find.byType(RecipePhotoCard).at(1));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(FlyingPhoto), findsOneWidget);
+      await _wait(tester);
+
+      await tester.tap(buttonNamed('Geri'));
+      await tester.pump();
+      await tester.pump(_frame);
+      expect(find.byType(FlyingPhoto), findsOneWidget);
+      await _wait(tester);
+      expect(find.byType(CategoryScreen), findsOneWidget);
+
+      final finger = await swipe(tester, 100);
+      await _expectRoundPhotos(tester);
+      expect(_left(tester, CategoryScreen), greaterThan(0));
+      await finger.moveBy(const Offset(150, 0));
+      await finger.up();
+      await _wait(tester);
+      expect(find.byType(CategoryScreen), findsNothing);
+      _expectTopPhoto(tester);
+      await _close(tester);
+    }, variant: _iPhone);
+  });
 
   group('A page with a cross', () {
     Future<void> openShare(WidgetTester tester) async {
