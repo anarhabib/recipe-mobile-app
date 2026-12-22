@@ -56,6 +56,9 @@ enum AppRoute {
   /// Discover.
   pantryIdea('/pantry-idea'),
 
+  /// The automatic week menu, made for the saved choices.
+  weekMenu('/week-menu'),
+
   /// Every recipe of one `MealCategory`, by its name. For world kitchens,
   /// give the kitchen's id as the query parameter `kitchen`.
   category('/category/:category'),

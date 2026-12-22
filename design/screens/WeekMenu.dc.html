@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nush · Avtomatik həftəlik menyu</title>
+<meta name="claude:search" content="A screen design board for a recipe app: four phone screens where a week of breakfasts, lunches and dinners is put together for a daily calorie goal, changed dish by dish, and added to the meal plan and shopping basket. Light mesh-gradient phone mockups with glass cards and food photos, in Azerbaijani.">
+<meta name="color-scheme" content="light">
+<!--
+  Phase 9 "Plus extras without AI": the automatic week menu. A reference like
+  the other screens: read sizes, copy and layout from it, never embed it.
+  Every number is worked out from assets/seed/recipes.json (USDA per 100 g)
+  for the standard goal of 2 000 kcal, an empty pantry and an empty plan.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#DADDD3;font-family:Inter,sans-serif;color:#18200C}
+  .board{display:flex;gap:28px;padding:28px 16px;overflow-x:auto;align-items:flex-end;scroll-snap-type:x mandatory;scroll-padding:16px}
+  .board>div{scroll-snap-align:start;flex:none;width:390px;max-width:calc(100vw - 32px)}
+  .label{font:500 14px/1.45 Inter;color:#454E39;margin:0 4px 12px}.label b{color:#18200C}
+  .phone{width:100%;height:844px;position:relative;overflow:hidden;border-radius:36px;background:radial-gradient(120% 60% at 100% 0%,#F3BE5E 0%,rgba(243,190,94,0) 72%),radial-gradient(90% 50% at 0% 45%,#BFD06A 0%,rgba(191,208,106,0) 74%),radial-gradient(110% 55% at 100% 100%,#F09A7C 0%,rgba(240,154,124,0) 72%),#F4F5F1}
+  .card{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);border-radius:23px}
+  h1{margin:0;font:800 32px/1.05 Onest;letter-spacing:-1px}h1 span{font-weight:400;display:block}
+  h2{margin:0;font:700 18px Onest}
+  .muted{color:#4F5943}.s{font-size:13px}
+  .plus{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;background:#18200C;color:#fff;font:700 12px Onest}
+  .plus::after{content:"";width:4px;height:4px;border-radius:50%;background:#F0A830}
+  .ink{background:#18200C;color:#FBFCF7}
+  .main{height:60px;border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 24px;font:600 16px Inter}
+  .knob{width:48px;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center}
+  .row{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 8px;min-height:60px}
+  .row>div{flex:1;min-width:0}.row strong{display:block;font:600 14px/1.25 Inter}
+  .ph{width:44px;height:44px;border-radius:14px;flex:none;object-fit:cover;background:#4E6A0F}
+  .round{width:44px;height:44px;border-radius:50%;flex:none;border:0;background:#fff;color:#18200C;display:flex;align-items:center;justify-content:center}
+  .quiet{background:none}
+  .pill{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font:500 14px Inter;background:rgba(255,255,255,.7);border:1px solid #DDE0D5}
+  .pill.ink{background:#18200C;border-color:#18200C}
+  .days{display:flex;padding:5px;border-radius:24px;margin:10px 0 0}.days div{flex:1;text-align:center;padding:8px 0 6px;border-radius:18px;font:700 16px Inter}
+  .days small{display:block;font:400 11px Inter;opacity:.8}.days i{display:block;width:5px;height:5px;border-radius:50%;margin:3px auto 0}
+  .scrim{position:absolute;inset:0;background:rgba(24,32,12,.32)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:rgba(251,252,247,.96);border-radius:32px 32px 0 0;padding:10px 16px 28px}
+  .grab{width:40px;height:5px;border-radius:3px;background:#C8CCBE;margin:0 auto 18px}
+  .opt{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #E4E7DC}.opt>div:first-child{flex:1}
+  .sw{width:52px;height:32px;border-radius:16px;background:#C8CCBE;padding:3px;flex:none}.sw::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff}.sw.on{background:#4E6A0F}.sw.on::after{margin-left:20px}
+  .scroll{position:absolute;inset:0;overflow-y:auto;padding:116px 16px 190px;scrollbar-width:none}
+  .day{padding:4px;margin-top:12px}.day header{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 4px}
+  .foot{position:absolute;left:0;right:0;bottom:0;padding:52px 16px 22px;background:linear-gradient(rgba(244,226,212,0),rgba(244,226,212,.92) 18%,#F4E2D4 26%)}
+  .stats{display:flex;gap:8px;margin-top:16px}.stats div{flex:1;padding:12px 12px;font-size:12px}.stats b{display:block;font:800 22px Onest}
+  .toast{position:absolute;top:14px;left:16px;right:16px;border-radius:28px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:3;font:600 14px/1.35 Inter}
+  button{font-family:inherit;cursor:pointer}button:focus-visible{outline:3px solid #4E6A0F;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="board" tabindex="0" aria-label="Ekranlar">
+
+<div>
+  <p class="label"><b>1 · Gündəlik.</b> Həftə zolağının altında bir kart. Qarşıdakı 7 günün planında boş yer olanda görünür, plan dolanda itir. Sadə planlayıcı olduğu kimi pulsuz qalır.</p>
+  <div class="phone"><div style="padding:58px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px"><div><div class="muted s">Cümə axşamı, 24 dekabr</div><h1>Boşqabın</h1></div><div class="pill ink">+ Plana</div></div>
+    <div class="card days" id="d1"></div>
+    <div class="card" style="margin-top:14px;padding:16px;border-radius:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Həftəlik menyu</h2><span class="plus">Plus</span></div>
+      <p class="s muted" style="margin:6px 0 14px;line-height:1.45">Hədəfinə uyğun 7 günün yeməklərini seçək, alınacaqları səbətə yığaq.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between"><div id="stack" style="display:flex;padding-left:10px"></div><div class="pill ink" style="font-weight:600">Menyu qur</div></div>
+    </div>
+    <div style="margin-top:14px;padding:18px 20px;border-radius:28px;background:rgba(30,32,26,.78);color:#FBFCF7"><div style="font-size:12px;opacity:.85">Bu günün planı</div><b style="font:800 30px Onest">0</b> <span class="s">/ 2 000 kkal</span><div style="height:8px;border-radius:4px;background:rgba(251,252,247,.16);margin-top:10px"></div></div>
+  </div></div>
+</div>
+
+<div>
+  <p class="label"><b>2 · Seçimlər.</b> Kalori hədəfi Profildən gəlir. Seçimlər yadda qalır, ona görə növbəti dəfə bir toxunuş bəs edir.</p>
+  <div class="phone"><div class="scrim"></div><div class="sheet"><div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="font-size:22px">Həftəlik menyu</h2><span class="plus">Plus</span></div>
+    <p class="s muted" style="margin:0 0 18px">24–30 dekabr · gündə 2 000 kkal</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"><span class="pill ink">Hər şey</span><span class="pill">Vegetarian</span><span class="pill">Qlütensiz</span></div>
+    <div class="opt"><div><strong style="font:600 15px Inter">Bir dəfə bişir, iki gün ye</strong><div class="s muted" style="margin-top:3px;line-height:1.4">Şam yeməyi sabahın naharı olur</div></div><div class="sw on"></div></div>
+    <div class="opt"><div><strong style="font:600 15px Inter">Yalnız sağlam yeməklər</strong><div class="s muted" style="margin-top:3px;line-height:1.4">Profildəki seçiminlə eynidir</div></div><div class="sw"></div></div>
+    <div class="opt" style="margin-bottom:10px"><div class="s muted" style="line-height:1.45">Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.</div></div>
+    <div class="main ink">Menyunu qur<div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+  </div></div>
+</div>
+
+<div>
+  <p class="label"><b>3 · Menyu.</b> Siyahını sürüşdür, “Başqa variant”ı sına. Yeməyin yanındakı ⟳ yalnız onu dəyişir, yeməyə toxunmaq resepti açır. Porsiya hədəfə görə 1, 1,5 və ya 2 olur.</p>
+  <div class="phone">
+    <button class="round" aria-label="Geri" style="position:absolute;top:58px;left:16px;z-index:2;box-shadow:0 6px 18px rgba(24,32,12,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="scroll" id="menu" tabindex="0" aria-label="Həftənin menyusu"></div>
+    <div class="foot"><div class="main ink">Plana və səbətə əlavə et<div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18200C" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div><div style="text-align:center;font:600 14px Inter;padding:13px 0 0">Yalnız plana əlavə et</div></div>
+  </div>
+</div>
+
+<div>
+  <p class="label"><b>4 · Bir toxunuşdan sonra.</b> Menyu Gündəlikdəki planda, alınacaqlar Səbətdədir (evdə olanlar çıxılır). Buradan sonrası indiki planlayıcı kimidir: sil, dəyiş, “Yedim” de.</p>
+  <div class="phone"><div class="toast ink"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9D77A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="toast"></span></div>
+    <div style="padding:92px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px"><div><div class="muted s">Cümə axşamı, 24 dekabr</div><h1>Boşqabın</h1></div><div class="pill ink">+ Plana</div></div>
+    <div class="card days" id="d4"></div><div id="after"></div></div></div>
+</div>
+
+</div>
+<script>
+{
+const V=[{"days":[{"k":2025,"p":160,"m":[["cilbir","Çılbır: qatıqlı yumurta",1.5,554,0],["tuna-white-bean-salad","Tunesli ağ lobya salatı",2,726,0],["chicken-burrito-bowl","Toyuqlu burrito kasası",1.5,745,0]]},{"k":1976,"p":133,"m":[["caprese-salad","Kapreze salatı",1.5,487,0],["chicken-burrito-bowl","Toyuqlu burrito kasası",1.5,745,1],["tofu-rice-bowl","Tofulu tərəvəz kasası",1.5,744,0]]},{"k":2072,"p":144,"m":[["spinach-chighirtma","İspanaq çığırtması",1,419,0],["tofu-rice-bowl","Tofulu tərəvəz kasası",1.5,744,1],["kofte","Türk köftəsi",2,909,0]]},{"k":1983,"p":108,"m":[["qutab-greens","Göy qutabı",1,392,0],["kofte","Türk köftəsi",2,909,1],["kisir","Kısır: bulqur salatı",1.5,682,0]]},{"k":2010,"p":90,"m":[["huevos-rancheros","Ranço sayağı yumurta",1.5,546,0],["kisir","Kısır: bulqur salatı",1.5,682,1],["salmon-poke-bowl","Havay pokesi",1,782,0]]},{"k":1925,"p":91,"m":[["menemen","Menemen",1.5,434,0],["salmon-poke-bowl","Havay pokesi",1,782,1],["black-bean-bowl","Tex-Mex lobya kasası",1,708,0]]},{"k":1904,"p":108,"m":[["kuku-herbs","Göy kükü",2,460,0],["black-bean-bowl","Tex-Mex lobya kasası",1,708,1],["shrimp-edamame-bowl","Krevetli tərəvəz kasası",1.5,736,0]]}],"k":1985,"p":119,"n":37,"d":15},{"days":[{"k":2006,"p":109,"m":[["cilbir","Çılbır: qatıqlı yumurta",1.5,554,0],["tofu-rice-bowl","Tofulu tərəvəz kasası",1.5,744,0],["black-bean-bowl","Tex-Mex lobya kasası",1,708,0]]},{"k":1950,"p":119,"m":[["kuku-herbs","Göy kükü",1.5,345,0],["black-bean-bowl","Tex-Mex lobya kasası",1,708,1],["tekkadon","Tekkadon: tunesli düyü",2,896,0]]},{"k":1998,"p":131,"m":[["spinach-chighirtma","İspanaq çığırtması",1,419,0],["tekkadon","Tekkadon: tunesli düyü",2,896,1],["chickpea-bowl","Noxudlu tərəvəz kasası",1.5,683,0]]},{"k":2018,"p":103,"m":[["qutab-greens","Göy qutabı",1.5,589,0],["chickpea-bowl","Noxudlu tərəvəz kasası",1.5,683,1],["cabbage-dolma","Kələm dolması",1.5,747,0]]},{"k":1963,"p":122,"m":[["menemen","Menemen",1.5,434,0],["cabbage-dolma","Kələm dolması",1.5,747,1],["salmon-poke-bowl","Havay pokesi",1,782,0]]},{"k":1944,"p":122,"m":[["huevos-rancheros","Ranço sayağı yumurta",1,364,0],["salmon-poke-bowl","Havay pokesi",1,782,1],["karniyarik","Qarnıyarıq",2,798,0]]},{"k":2013,"p":162,"m":[["caprese-salad","Kapreze salatı",1.5,487,0],["karniyarik","Qarnıyarıq",2,798,1],["tuna-edamame-bowl","Tunesli edamame kasası",1.5,728,0]]}],"k":1985,"p":124,"n":39,"d":15},{"days":[{"k":1967,"p":149,"m":[["caprese-salad","Kapreze salatı",1.5,487,0],["chicken-burrito-bowl","Toyuqlu burrito kasası",1.5,745,0],["shrimp-edamame-bowl","Krevetli tərəvəz kasası",1.5,736,0]]},{"k":2064,"p":125,"m":[["huevos-rancheros","Ranço sayağı yumurta",1.5,546,0],["shrimp-edamame-bowl","Krevetli tərəvəz kasası",1.5,736,1],["salmon-poke-bowl","Havay pokesi",1,782,0]]},{"k":1911,"p":105,"m":[["spinach-chighirtma","İspanaq çığırtması",1,419,0],["salmon-poke-bowl","Havay pokesi",1,782,1],["three-bean-chili","Üç lobyalı çili",2,710,0]]},{"k":2041,"p":102,"m":[["qutab-greens","Göy qutabı",1.5,589,0],["three-bean-chili","Üç lobyalı çili",2,710,1],["soboro-don","Soboro: üç rəngli düyü kasası",1.5,743,0]]},{"k":1903,"p":136,"m":[["menemen","Menemen",1.5,434,0],["soboro-don","Soboro: üç rəngli düyü kasası",1.5,743,1],["tuna-white-bean-salad","Tunesli ağ lobya salatı",2,726,0]]},{"k":1989,"p":132,"m":[["cilbir","Çılbır: qatıqlı yumurta",1.5,554,0],["tuna-white-bean-salad","Tunesli ağ lobya salatı",2,726,1],["black-bean-bowl","Tex-Mex lobya kasası",1,708,0]]},{"k":1904,"p":107,"m":[["kuku-herbs","Göy kükü",2,460,0],["black-bean-bowl","Tex-Mex lobya kasası",1,708,1],["gyudon","Gyudon: mal əti ilə düyü",1.5,736,0]]}],"k":1968,"p":122,"n":37,"d":15}],IMG={};
+const D=['Cümə axşamı','Cümə','Şənbə','Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə'],S=['Səhər yeməyi','Nahar','Şam yeməyi'];
+const n=x=>String(x).replace(/\B(?=(\d{3})+$)/g,' '),src=i=>IMG[i]||`../../assets/images/recipes/${i}.jpg`,$=i=>document.getElementById(i);
+const swap='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5"/></svg>';
+const row=(m,s,end)=>`<div class="row"><img class="ph" src="${src(m[0])}" alt=""><div><span class="muted" style="font-size:12px">${S[s]}${m[4]?' · dünəndən hazır':''}</span><strong>${m[1]}</strong><span class="muted" style="font-size:12px">${String(m[2]).replace('.',',')} porsiya · ${n(m[3])} kkal</span></div>${end}</div>`;
+let v=0;
+const draw=()=>{const w=V[v];
+ $('menu').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px"><h1><span>Həftəlik</span>menyun</h1><button class="pill" id="other" style="font-weight:600">Başqa variant</button></div>
+ <div class="stats"><div class="card"><b>${n(w.k)}</b>kkal gündə</div><div class="card"><b>${w.p} q</b>protein gündə</div><div class="card"><b>${w.d}</b>fərqli yemək</div></div>`+
+ w.days.map((d,i)=>`<section class="card day"><header><h2 style="font-size:16px">${D[i]}, ${24+i}</h2><b class="s">${n(d.k)} kkal</b></header>${d.m.map((m,s)=>row(m,s,`<button class="round quiet" aria-label="${m[1]}: dəyiş">${swap}</button>`)).join('')}</section>`).join('');
+ $('other').onclick=()=>{v=(v+1)%V.length;draw();$('other').focus()};
+ $('toast').textContent=`7 günlük menyu plandadır, ${w.n} məhsul səbətdə`;
+ const d=w.days[0];
+ $('after').innerHTML=`<div style="margin-top:14px;padding:18px 20px;border-radius:28px;background:rgba(30,32,26,.78);color:#FBFCF7"><div style="font-size:12px;opacity:.85">Bu günün planı</div><b style="font:800 30px Onest">${n(d.k)}</b> <span class="s">/ 2 000 kkal</span><div style="height:8px;border-radius:4px;background:rgba(251,252,247,.16);margin-top:10px"><div style="width:${Math.min(100,d.k/20)}%;height:8px;border-radius:4px;background:#C9D77A"></div></div></div><div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 4px 10px"><h2>Plan</h2><span class="muted s">3 yemək</span></div>`+d.m.map((m,s)=>`<div class="card" style="margin-bottom:8px">${row(m,s,'')}</div>`).join('');
+ $('stack').innerHTML=w.days.slice(0,4).map(d=>`<img class="ph" style="border-radius:50%;margin-left:-10px;border:2px solid #fff" src="${src(d.m[2][0])}" alt="">`).join('');
+};
+const week=f=>['B.e.','Ç.a.','Ç.','C.a.','C.','Ş.','B.'].map((x,i)=>`<div class="${i==3?'ink':''}"><small>${x}</small>${21+i}<i style="background:${f&&i>2?(i==3?'#FBFCF7':'#4E6A0F'):'transparent'}"></i></div>`).join('');
+$('d1').innerHTML=week(0);$('d4').innerHTML=week(1);draw();
+}
+</script>
+</body>
+</html>

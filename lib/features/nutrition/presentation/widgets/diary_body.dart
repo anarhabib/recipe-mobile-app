@@ -15,6 +15,7 @@ import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
+import 'package:mise/features/nutrition/presentation/widgets/week_menu_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_switch.dart';
 
@@ -51,6 +52,7 @@ class DiaryBody extends StatelessWidget {
             ),
           ),
           const _WeeksBadge(),
+          if (state.canPlan) const WeekMenuCard(),
           const SizedBox(height: AppSpacing.gap14),
           RiseIn(
             order: 2,

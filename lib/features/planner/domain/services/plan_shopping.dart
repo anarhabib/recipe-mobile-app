@@ -7,8 +7,9 @@ import 'package:mise/features/recipes/domain/entities/recipe.dart';
 /// minus what is at home.
 abstract final class PlanShopping {
   /// What the plan from [today] on adds to [basket]: one entry per planned
-  /// recipe, for as many servings as it is planned, with its ingredients
-  /// that can be bought and are not in [pantryIds].
+  /// recipe, for as many servings as are planned (one and a half buys for
+  /// two), with its ingredients that can be bought and are not in
+  /// [pantryIds].
   ///
   /// Own meals are left out: the basket holds recipes. A recipe already in
   /// the basket for as many servings or more, with all of those
@@ -21,17 +22,17 @@ abstract final class PlanShopping {
     required DateTime today,
   }) {
     final byId = {for (final recipe in recipes) recipe.id: recipe};
-    final servings = <String, int>{};
+    final servings = <String, double>{};
     for (final plan in plans) {
       if (plan.date.isBefore(today)) continue;
       if (plan.dish case RecipeDish(:final id) when byId.containsKey(id)) {
-        servings[id] = (servings[id] ?? 0) + 1;
+        servings[id] = (servings[id] ?? 0) + plan.servings;
       }
     }
 
     return [
       for (final MapEntry(key: id, value: count) in servings.entries)
-        ?_entryOf(byId[id], count, pantryIds, basket),
+        ?_entryOf(byId[id], count.ceil(), pantryIds, basket),
     ];
   }
 
