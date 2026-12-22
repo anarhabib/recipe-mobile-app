@@ -37,7 +37,10 @@ class MealPlanStore extends _$MealPlanStore {
     return const [];
   }
 
-  void add(MealLog meal) => _save([...state, meal]);
+  void add(MealLog meal) => addAll([meal]);
+
+  /// Adds a whole week menu at once.
+  void addAll(List<MealLog> meals) => _save([...state, ...meals]);
 
   /// Takes [meal] out. Of two equal ones, only one goes.
   void remove(MealLog meal) => _save([...state]..remove(meal));
