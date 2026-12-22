@@ -16,12 +16,18 @@ class CookBody extends StatefulWidget {
     required this.session,
     required this.languageCode,
     required this.onToggleTimer,
+    this.end,
     super.key,
   });
 
   final CookingSession session;
   final String languageCode;
-  final VoidCallback onToggleTimer;
+
+  /// Null leaves the timer out: a wide screen has it next to the text.
+  final VoidCallback? onToggleTimer;
+
+  /// Under the step's text, such as the list of all steps.
+  final Widget? end;
 
   @override
   State<CookBody> createState() => _CookBodyState();
@@ -49,6 +55,7 @@ class _CookBodyState extends State<CookBody> {
   @override
   Widget build(BuildContext context) {
     final session = widget.session;
+    final onToggleTimer = widget.onToggleTimer;
     final timer = session.timer;
 
     return LayoutBuilder(
@@ -63,15 +70,17 @@ class _CookBodyState extends State<CookBody> {
         child: Column(
           spacing: AppSpacing.gap22,
           children: [
-            if (timer == null)
-              SizedBox(height: _photoGap(constraints.maxHeight))
-            else
-              CookTimer(
-                timer: timer,
-                stepIndex: session.stepIndex,
-                onToggle: widget.onToggleTimer,
-              ),
+            if (onToggleTimer != null)
+              if (timer == null)
+                SizedBox(height: _photoGap(constraints.maxHeight))
+              else
+                CookTimer(
+                  timer: timer,
+                  stepIndex: session.stepIndex,
+                  onToggle: onToggleTimer,
+                ),
             _StepSwap(session: session, languageCode: widget.languageCode),
+            ?widget.end,
           ],
         ),
       ),

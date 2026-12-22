@@ -589,6 +589,12 @@ abstract class AppLocalizations {
   /// **'{step} / {total}'**
   String cookStepCount(int step, int total);
 
+  /// How long a step takes, in the list of all steps on a tablet. Keep it short.
+  ///
+  /// In az, this message translates to:
+  /// **'{minutes} dəq'**
+  String cookMinutes(int minutes);
+
   /// Label above the step title: the step number and a one-word name of the step.
   ///
   /// In az, this message translates to:
@@ -984,6 +990,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hamısına bax'**
   String get seeAll;
+
+  /// Title over more recipes of the picked category, next to the deck on a tablet or an open foldable.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu bölmədən'**
+  String get discoverMore;
 
   /// Hint between the skip and favorite buttons under the recipe card. An arrow is on each side.
   ///

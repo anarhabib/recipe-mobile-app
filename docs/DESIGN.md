@@ -191,6 +191,26 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
 - Touch targets are at least 44 px. Round icon buttons are 46 px, the main CTA is 56 px tall, and nav items are 48 px.
 - Shadows are soft and tinted olive, for example `BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10))`.
 
+## 3b. Tablets and foldables (approved by Anar 2026-12-22)
+
+The app asks for the room it has, never for the device's name: `WindowSize.of(context)`. Folding, turning and split screen change it while the app runs, and the open page, the search words and a running timer stay.
+
+| Size | When | Examples | Layout |
+|---|---|---|---|
+| `compact` | shorter side under 600 | phones, a foldable's outer screen | The phone design, unchanged |
+| `medium` | usable width under 860 | Galaxy Z Fold and Pixel Fold open, upright iPad | Two even columns, tab bar at the bottom |
+| `expanded` | usable width from 860 | iPad on its side, iPhone Duo open | Two panes, tab bar at the left |
+
+- **Tab bar at the left:** the same glass circles, 16 px from the edge, in the middle of the height, Search 16 px below. Tapped, Search stretches into a 360 px field at the top of the page (33).
+- **Crease:** the gap between two panes lies on it (`TwoPane`). Nothing to read or tap may cross it.
+- **Discover:** the deck, and next to it "Bu bölmədən" with up to four more cards, together as tall as the deck. **Lists of recipes:** two columns from 560 px, three from 900 px.
+- **Recipe:** `medium` keeps the sheet, with nutrition and buttons next to the ingredients. `expanded` has the photo at the left over the whole height, and the ingredients in two columns from 520 px.
+- **How to make:** `expanded` has the photo with the timer at the left, and the step with a list of all steps at the right; a tap on a step goes to it. On a half-folded phone (Android) the timer is on the upright half and the step on the flat one.
+- **Diary:** the week and the rings next to the meals and the plan.
+- **Everything else:** one column in the middle, at most 640 px wide (`LightPage` does it, else `ContentWidth`). Sheets 560 px, the toast 420 px.
+- **Phones stay upright** (`UprightPhone` on Android, `Info.plist` on iPhone). Tablets and open foldables turn.
+- **A new page** is checked at 390 × 844, 673 × 841, 951 × 669 (with 84 px taken at the right) and 1180 × 820.
+
 ## 4. Motion system
 
 **Rule:** every motion has a purpose. It shows where something went, what changed, or that the app is alive. Respect reduced motion: when `ReducedMotion.isOn(context)` is true, skip straight to the end state.

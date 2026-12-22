@@ -237,6 +237,7 @@ The app is in Azerbaijani (main), Russian and English.
 These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): free services only, a free limit stops a feature and never charges, food-only content, no ads.
 
 **Feature flags and plan (Phase 4)**
+- `core/layout/`: `WindowSize`, `ScreenFold` and `AppLayout`, the only places that decide between the phone, foldable and tablet layouts (DESIGN.md §3b). Never compare a screen width in a widget. `TwoPane`, `EvenGrid` and `ContentWidth` in `core/widgets/` place the content.
 - `core/notices/`: the phone's notifications. `PhoneNotices` is the one way to the plugin, and `NoticeId` keeps the ids of the cooking timer and the goal notifications apart.
 - `core/flags/`: a `Feature` enum and `FeatureFlags.isOn(feature)`, which combines the cached `feature_flags` row with the app's version and the user's plan. `accessTo(feature)` also tells *off* from *needs Plus*, for the paywall. Widgets ask `featureFlagsProvider` and never compare plans or versions themselves.
 - Defaults are in the code and off, so a first start without internet, or a missing row, is safe.

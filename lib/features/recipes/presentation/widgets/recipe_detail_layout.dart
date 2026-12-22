@@ -35,6 +35,12 @@ abstract final class RecipeDetailLayout {
   /// The dark shade at the top of the photo, behind the round buttons.
   static const shadeHeight = 140.0;
   static const shadeAlpha = 0.45;
+  static const lightShadeAlpha = 0.85;
+
+  // Wide screens: the photo at the left takes 5 of 12 parts, and the page
+  // next to it the rest.
+  static const int photoFlex = 5;
+  static const int pageFlex = 7;
 
   // Sheet.
 
@@ -69,6 +75,9 @@ abstract final class RecipeDetailLayout {
 
   /// The amount and tick sit a little further from the end.
   static const double rowEndInset = AppSpacing.gap12 + AppGlass.lineWidth;
+
+  /// From this width the ingredients are in two columns.
+  static const twoColumnsFrom = 520.0;
   static const rowHaveFill = 0.35;
   static const rowPressedScale = 0.98;
 

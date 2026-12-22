@@ -355,6 +355,15 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String cookMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$minutesString dəq';
+  }
+
+  @override
   String cookStepTag(int step, String tag) {
     final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
       localeName,
@@ -646,6 +655,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get seeAll => 'Hamısına bax';
+
+  @override
+  String get discoverMore => 'Bu bölmədən';
 
   @override
   String get swipeHint => 'Sürüşdür';

@@ -59,6 +59,17 @@ void main() {
       expect(last.previous().movedForward, isFalse);
     });
 
+    test('goes to any step, and stays when there is no such step', () {
+      final first = CookingSession.start(recipe);
+      final last = first.goTo(2);
+
+      expect(last.stepIndex, 2);
+      expect(last.movedForward, isTrue);
+      expect(last.goTo(0).movedForward, isFalse);
+      expect(last.goTo(3), last);
+      expect(last.goTo(-1), last);
+    });
+
     test('a step opens with a full timer, also when the cook comes back', () {
       final first = CookingSession.start(recipe);
       final half = first.copyWith(

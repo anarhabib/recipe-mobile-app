@@ -9,8 +9,8 @@ import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
 import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_place.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
@@ -38,41 +38,38 @@ class DiaryBody extends StatelessWidget {
     final showsPlans =
         state.isAhead || (state.canPlan && state.plans.isNotEmpty);
 
-    return Padding(
-      padding: const .symmetric(horizontal: DiaryLayout.cardSide),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          RiseIn(
-            order: 1,
-            child: _Week(
-              state: state,
-              languageCode: languageCode,
-              actions: actions,
-            ),
+    final day = Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        RiseIn(
+          order: 1,
+          child: _Week(
+            state: state,
+            languageCode: languageCode,
+            actions: actions,
           ),
-          const _WeeksBadge(),
-          if (state.canPlan) const WeekMenuCard(),
-          const SizedBox(height: AppSpacing.gap14),
-          RiseIn(
-            order: 2,
-            child: _DayCard(
-              state: state,
-              lang: languageCode,
-              onShare: actions.shareDay,
-            ),
+        ),
+        const _WeeksBadge(),
+        if (state.canPlan) const WeekMenuCard(),
+        const SizedBox(height: AppSpacing.gap14),
+        RiseIn(
+          order: 2,
+          child: _DayCard(
+            state: state,
+            lang: languageCode,
+            onShare: actions.shareDay,
           ),
-          if (!state.isAhead)
-            _Meals(state: state, languageCode: languageCode, actions: actions),
-          if (showsPlans)
-            PlanSection(
-              state: state,
-              languageCode: languageCode,
-              actions: actions,
-            ),
-        ],
-      ),
+        ),
+      ],
     );
+    final lists = [
+      if (!state.isAhead)
+        _Meals(state: state, languageCode: languageCode, actions: actions),
+      if (showsPlans)
+        PlanSection(state: state, languageCode: languageCode, actions: actions),
+    ];
+
+    return DiaryPlace(day: day, lists: lists);
   }
 }
 

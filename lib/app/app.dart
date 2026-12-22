@@ -7,6 +7,7 @@ import 'package:mise/app/router/account_steps.dart';
 import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/sync/account_sync.dart';
+import 'package:mise/app/upright_phone.dart';
 import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -83,8 +84,9 @@ class _AppState extends ConsumerState<App> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       // Above every screen, so it plays at each start.
-      builder: (context, screens) =>
-          OpeningSplash(child: screens ?? const SizedBox.shrink()),
+      builder: (context, screens) => UprightPhone(
+        child: OpeningSplash(child: screens ?? const SizedBox.shrink()),
+      ),
       routerConfig: ref.watch(appRouterProvider),
     );
   }

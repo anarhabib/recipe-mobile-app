@@ -1,0 +1,69 @@
+import 'package:flutter/widgets.dart';
+import 'package:mise/core/layout/app_layout.dart';
+import 'package:mise/core/layout/screen_fold.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+
+/// Two columns side by side. On a foldable the gap between them lies on
+/// the crease; elsewhere the two flexes share the width.
+///
+/// It must end [side] px before the screen's right edge or the system's
+/// column there, which is how it knows where on the screen it is.
+class TwoPane extends StatelessWidget {
+  const new({
+    required this.start,
+    required this.end,
+    this.startFlex = 1,
+    this.endFlex = 1,
+    this.side = AppSpacing.screenSide,
+    super.key,
+  });
+
+  final Widget start;
+  final Widget end;
+  final int startFlex;
+  final int endFlex;
+  final double side;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final (startWidth, gap) =
+            _onCrease(context, width) ?? (_shared(width), AppLayout.paneGap);
+
+        return Row(
+          crossAxisAlignment: .start,
+          children: [
+            SizedBox(width: startWidth, child: start),
+            SizedBox(width: gap),
+            Expanded(child: end),
+          ],
+        );
+      },
+    );
+  }
+
+  double _shared(double width) {
+    return (width - AppLayout.paneGap) * startFlex / (startFlex + endFlex);
+  }
+
+  /// The first pane's width and the gap, or null without a crease between
+  /// the panes.
+  (double, double)? _onCrease(BuildContext context, double width) {
+    final crease = ScreenFold.vertical(context);
+    if (crease == null) return null;
+
+    final view = View.of(context);
+    final right = view.padding.right / view.devicePixelRatio;
+    final left = MediaQuery.sizeOf(context).width - right - side - width;
+    // A thin crease still gets a normal gap around it.
+    final gap = crease.width > AppLayout.paneGap
+        ? crease.width
+        : AppLayout.paneGap;
+    final startWidth = crease.center.dx - gap / 2 - left;
+    if (startWidth <= 0 || startWidth + gap >= width) return null;
+
+    return (startWidth, gap);
+  }
+}
