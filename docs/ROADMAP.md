@@ -309,7 +309,8 @@ Screens in DESIGN.md §9. Nothing free becomes paid.
 - [ ] **RevenueCat and App Store Connect:** a monthly and a yearly subscription (with a discount), both with a **7-day free trial**, and a one-time lifetime **"Founder"** purchase for the first users. About 3–5 $ a month, set with Apple's price tiers for Azerbaijan. Package `purchases_flutter`.
 - [ ] **The plan comes from the server:** a RevenueCat webhook calls an Edge Function that writes `profiles.plan`. The app uses RevenueCat's customer info only to unlock at once after a purchase. Plus features ask `FeatureFlags` together with the plan.
 - [ ] **Paywall sheet and the Plus row in Profile**, with Restore purchases, the price after the trial and the terms and privacy links (Apple requires all three). The paywall opens only when someone taps a Plus thing, never by itself.
-- [ ] **Plus extras without AI first:** an automatic week menu for the user's goal, turned into the basket in one tap (the simple weekly planner from Phase 5 stays free); detailed nutrition reports; unlimited collections.
+- [x] **Automatic week menu** for the user's goal, turned into the basket in one tap (Anar, 2026-12-22): `design/screens/WeekMenu.dc.html`. Only for Plus; hidden from others until the paywall exists.
+- [ ] **Plus extras without AI first:** the automatic week menu is done (the simple weekly planner from Phase 5 stays free); detailed nutrition reports; unlimited collections.
 - [ ] **Creator codes:** bloggers and cooks get their own App Store offer code; the subscriptions each code brings are counted, and their share is paid by hand at first.
 
 You learn: in-app purchases, webhooks, entitlement checks on the server.

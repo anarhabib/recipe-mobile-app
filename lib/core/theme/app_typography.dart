@@ -161,6 +161,15 @@ abstract final class AppTypography {
     letterSpacing: 0,
   );
 
+  /// "Plus" on the mark of Nush Plus.
+  static const plusMark = TextStyle(
+    fontFamily: displayFont,
+    fontSize: 12,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+
   static const body = TextStyle(
     fontFamily: bodyFont,
     fontSize: 15,

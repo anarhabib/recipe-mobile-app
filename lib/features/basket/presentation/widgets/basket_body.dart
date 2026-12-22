@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/bottom_fade.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
 /// Places the shopping list, and under it the share bar, which stays
@@ -44,35 +44,10 @@ class BasketBody extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: _BottomFade(child: SingleChildScrollView(child: lastList)),
+          child: BottomFade(child: SingleChildScrollView(child: lastList)),
         ),
         if (hasBar) bar,
       ],
-    );
-  }
-}
-
-/// Fades the list out just above the share bar, instead of cutting it.
-class _BottomFade extends StatelessWidget {
-  const new({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    const visible = AppColors.ink;
-
-    return ShaderMask(
-      // Keeps the list only where the gradient is solid; its color doesn't
-      // matter.
-      blendMode: .dstIn,
-      shaderCallback: (bounds) => LinearGradient(
-        begin: .bottomCenter,
-        end: .topCenter,
-        colors: [visible.withValues(alpha: 0), visible],
-        stops: [0, BasketLayout.listFade / bounds.height],
-      ).createShader(bounds),
-      child: child,
     );
   }
 }

@@ -10,6 +10,9 @@ enum Feature {
   /// "Continue with Google" on the sign-in page.
   googleSignIn('google_sign_in'),
 
+  /// The automatic week menu, a part of Nush Plus (Phase 9).
+  weekMenu('week_menu'),
+
   /// "Continue with Apple". Needs the paid Apple account (Phase 6).
   appleSignIn('apple_sign_in');
 

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 
 part 'daily_goals.freezed.dart';
 
@@ -16,6 +17,15 @@ abstract class DailyGoals with _$DailyGoals {
   const new _();
 
   bool get isStandard => picked.isEmpty;
+
+  /// All the goals together, to compare with what was eaten.
+  Nutrition get asNutrition => Nutrition(
+    calories: of(Nutrient.calories).toDouble(),
+    protein: of(Nutrient.protein).toDouble(),
+    carbs: of(Nutrient.carbs).toDouble(),
+    fat: of(Nutrient.fat).toDouble(),
+    fiber: of(Nutrient.fiber).toDouble(),
+  );
 
   int of(Nutrient nutrient) => picked[nutrient] ?? _standardOf(nutrient);
 

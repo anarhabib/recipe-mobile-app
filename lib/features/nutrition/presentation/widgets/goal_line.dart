@@ -45,7 +45,15 @@ class GoalLine extends StatelessWidget {
                 height: DiaryLayout.goalDot,
                 decoration: BoxDecoration(color: color, shape: .circle),
               ),
-              Expanded(child: Text(name, style: quiet)),
+              // On an open foldable the column is narrow, and a long name
+              // shrinks a little instead of breaking inside the word.
+              Expanded(
+                child: FittedBox(
+                  fit: .scaleDown,
+                  alignment: .centerLeft,
+                  child: Text(name, style: quiet),
+                ),
+              ),
             ],
           ),
           Text.rich(

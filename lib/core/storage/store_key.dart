@@ -34,6 +34,9 @@ enum StoreKey {
   /// now: the account has no table for them yet.
   mealPlan,
 
+  /// What the user last chose for the week menu, as JSON.
+  menuChoices,
+
   /// The ids of the ingredients at home, as a JSON list.
   pantry,
 
