@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/cook_page.dart';
 import 'package:mise/app/router/fade_page.dart';
+import 'package:mise/app/router/page_above.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/shell_scaffold.dart';
@@ -10,6 +11,10 @@ import 'package:mise/app/router/tab_stack.dart';
 import 'package:mise/core/widgets/cover_page.dart';
 import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/fridge_photo_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/pantry_idea_screen.dart';
+import 'package:mise/features/food_ai/presentation/screens/plate_photo_screen.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
 import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
@@ -90,10 +95,10 @@ GoRouter appRouter(Ref ref) {
           ),
         ),
       ),
-      _above(AppRoute.photoCredits, const PhotoCreditsScreen()),
-      _above(AppRoute.favorites, const FavoritesScreen()),
-      _above(AppRoute.pantry, const PantryScreen()),
-      _above(AppRoute.goals, const GoalsScreen()),
+      pageAbove(AppRoute.photoCredits, const PhotoCreditsScreen()),
+      pageAbove(AppRoute.favorites, const FavoritesScreen()),
+      pageAbove(AppRoute.pantry, const PantryScreen()),
+      pageAbove(AppRoute.goals, const GoalsScreen()),
       GoRoute(
         path: AppRoute.body.path,
         name: AppRoute.body.name,
@@ -115,17 +120,24 @@ GoRouter appRouter(Ref ref) {
           state,
           OwnMealScreen(
             mealId: state.uri.queryParameters[AppRoute.ownMealId],
+            draft: switch (state.extra) {
+              final OwnMeal draft => draft,
+              _ => null,
+            },
             planDay: DateTime.tryParse(
               state.uri.queryParameters[AppRoute.ownMealPlanDay] ?? '',
             ),
           ),
         ),
       ),
-      _above(AppRoute.weekMenu, const WeekMenuScreen()),
-      _above(AppRoute.signIn, const SignInScreen()),
-      _above(AppRoute.pickHandle, const PickHandleScreen()),
-      _above(AppRoute.newPassword, const NewPasswordScreen()),
-      _above(AppRoute.account, const AccountScreen()),
+      pageAbove(AppRoute.platePhoto, const PlatePhotoScreen()),
+      pageAbove(AppRoute.fridgePhoto, const FridgePhotoScreen()),
+      pageAbove(AppRoute.pantryIdea, const PantryIdeaScreen()),
+      pageAbove(AppRoute.weekMenu, const WeekMenuScreen()),
+      pageAbove(AppRoute.signIn, const SignInScreen()),
+      pageAbove(AppRoute.pickHandle, const PickHandleScreen()),
+      pageAbove(AppRoute.newPassword, const NewPasswordScreen()),
+      pageAbove(AppRoute.account, const AccountScreen()),
       GoRoute(
         path: AppRoute.category.path,
         name: AppRoute.category.name,
@@ -158,15 +170,6 @@ GoRouter appRouter(Ref ref) {
   ref.onDispose(router.dispose);
 
   return router;
-}
-
-/// A page above the tabs, as `stackedPage` brings it in.
-GoRoute _above(AppRoute route, Widget screen) {
-  return GoRoute(
-    path: route.path,
-    name: route.name,
-    pageBuilder: (context, state) => stackedPage(context, state, screen),
-  );
 }
 
 StatefulShellBranch _tab(AppRoute route, Widget screen) {

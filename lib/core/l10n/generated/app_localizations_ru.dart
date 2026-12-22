@@ -1994,6 +1994,226 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plusMark => 'Plus';
 
   @override
+  String get diaryAddPhoto => 'Сфотографировать';
+
+  @override
+  String get diaryAddPhotoText => 'ИИ узнаёт блюдо, калории считает Nush';
+
+  @override
+  String get aiPhotoTake => 'Сфотографировать';
+
+  @override
+  String get aiPhotoPrivacy =>
+      'Фото отправляется в ИИ-сервис Google, и Google может использовать его для улучшения своих продуктов. Nush фото не хранит. Не снимайте людей и документы.';
+
+  @override
+  String get platePhotoLight => 'Фото';
+
+  @override
+  String get platePhotoBold => 'тарелки';
+
+  @override
+  String get platePhotoHintWhole => 'Снимайте тарелку целиком, немного сверху.';
+
+  @override
+  String get platePhotoHintGuess =>
+      'ИИ прикидывает блюдо и граммы. Вы исправляете и подтверждаете.';
+
+  @override
+  String get platePhotoHintKcal => 'Калории всегда считаются по таблице Nush.';
+
+  @override
+  String get platePhotoLooking => 'Смотрю на тарелку';
+
+  @override
+  String get platePhotoManual => 'Добавить вручную';
+
+  @override
+  String get platePhotoFoundLight => 'Нашлось';
+
+  @override
+  String get platePhotoFoundBold => 'на фото';
+
+  @override
+  String get platePhotoNote =>
+      'Граммы оценены по фото и могут отличаться на 20–40%. Проверьте и исправьте.';
+
+  @override
+  String get plateDishLight => 'Это';
+
+  @override
+  String plateDishBold(String dish) {
+    return '$dish?';
+  }
+
+  @override
+  String plateDishKcal(String servings) {
+    return 'ккал · порций: $servings';
+  }
+
+  @override
+  String get platePortion => 'Сколько вы съели';
+
+  @override
+  String get platePortionNote => 'Порция оценена по фото';
+
+  @override
+  String get platePortionLess => 'На полпорции меньше';
+
+  @override
+  String get platePortionMore => 'На полпорции больше';
+
+  @override
+  String get plateDishOther => 'Это другое блюдо';
+
+  @override
+  String get fridgePhoto => 'Фото холодильника';
+
+  @override
+  String get fridgePhotoText => 'ИИ узнаёт продукты, вы подтверждаете';
+
+  @override
+  String get fridgePhotoLight => 'Фото';
+
+  @override
+  String get fridgePhotoBold => 'холодильника';
+
+  @override
+  String get fridgePhotoHintNear =>
+      'Снимайте полки вблизи и при хорошем свете.';
+
+  @override
+  String get fridgePhotoHintGuess =>
+      'ИИ записывает продукты, которые видит. Вы убираете лишнее.';
+
+  @override
+  String get fridgePhotoLooking => 'Смотрю на полки';
+
+  @override
+  String get fridgeFoundLight => 'В холодильнике';
+
+  @override
+  String get fridgeFoundBold => 'есть это';
+
+  @override
+  String get fridgeFoundNote => 'Нажмите на лишнее, чтобы убрать его.';
+
+  @override
+  String fridgeAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Добавить $count продукта',
+      many: 'Добавить $count продуктов',
+      few: 'Добавить $count продукта',
+      one: 'Добавить $count продукт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fridgeAddedTitle => 'Добавлено';
+
+  @override
+  String fridgeAddedText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count продукта теперь в списке «Есть дома».',
+      many: '$count продуктов теперь в списке «Есть дома».',
+      few: '$count продукта теперь в списке «Есть дома».',
+      one: '$count продукт теперь в списке «Есть дома».',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaRow => 'Идея от ИИ';
+
+  @override
+  String get ideaRowText => 'Новое блюдо из того, что есть дома';
+
+  @override
+  String get ideaLight => 'Из того, что есть,';
+
+  @override
+  String get ideaBold => 'идея';
+
+  @override
+  String get ideaLooking => 'Придумываю блюдо из того, что есть';
+
+  @override
+  String ideaIngredients(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'На $count порции',
+      many: 'На $count порций',
+      few: 'На $count порции',
+      one: 'На $count порцию',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaToBuy => 'Нет дома';
+
+  @override
+  String get ideaSteps => 'Как готовить';
+
+  @override
+  String get ideaNote =>
+      'Это блюдо придумал ИИ, мы его не готовили. Мясо, птицу, рыбу и яйца доводите до полной готовности. Шаги видны только здесь.';
+
+  @override
+  String get ideaSave => 'Сохранить в мои блюда';
+
+  @override
+  String get ideaAnother => 'Другая идея';
+
+  @override
+  String get ideaSavedTitle => 'Сохранено';
+
+  @override
+  String ideaSavedText(String meal) {
+    return '«$meal» теперь в ваших блюдах.';
+  }
+
+  @override
+  String get aiLimitTitle => 'Лимит на сегодня исчерпан';
+
+  @override
+  String get aiLimitText => 'ИИ снова ответит завтра. Всё остальное работает.';
+
+  @override
+  String get aiNotFoundTitle => 'Еды не видно';
+
+  @override
+  String get aiNotFoundText => 'Снимите ближе и при хорошем свете.';
+
+  @override
+  String get aiBusyTitle => 'ИИ сейчас не отвечает';
+
+  @override
+  String get aiBusyText => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get aiNotAllowedTitle => 'Это пока недоступно';
+
+  @override
+  String get aiNotAllowedText =>
+      'Эта функция в вашем аккаунте ещё не включена.';
+
+  @override
+  String get aiOfflineTitle => 'Нет интернета';
+
+  @override
+  String get aiOfflineText => 'Подключитесь к интернету и попробуйте снова.';
+
+  @override
+  String get macroCarbsShort => 'Углев.';
+
+  @override
   String get weekMenuTitle => 'Меню на неделю';
 
   @override

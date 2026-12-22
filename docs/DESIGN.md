@@ -384,12 +384,15 @@ Plus never makes the free app feel smaller: no locks on free things and no popup
   - **Prices are never typed:** they come from the App Store through RevenueCat, in the user's currency, like the real-numbers rule for nutrition.
   - "Kodun var?" opens Apple's offer code sheet (creator codes).
 
-## 10. Calories from a plate photo (Phase 10, Plus)
+## 10. AI (Phase 10, Plus)
 
-- **Start:** the Diary's Add button gets a third choice, "Şəkil çək" with the Plus mark.
-- **Camera:** full screen and dark like How to make, a thin white circle as a guide and "Boşqabı çərçivəyə sal". A white 72 px shutter button.
-- **Our dish found:** the photo stays at the top, and a light mesh sheet asks "Şah plov?" with the round dish photo, "Bəli" (ink) and "Başqa yemək". Then a portion stepper in half steps ("1 porsiya") and the recipe's real numbers × the portion.
-- **Other food:** the sheet lists what was found as editable rows: the name (picked from our dishes and ingredients), grams with a stepper, and for oily dishes a three-pill "Yağ: az · orta · çox". The user can add or remove rows.
-- **Honest numbers:** every number here starts with ≈, a 12 px line says "Porsiya şəkildən təxmin edilir", and a photo meal keeps a small ≈ in the Diary.
-- **Limit reached:** the sheet says "Bugünkü limit bitdi, sabah yenidən cəhd et" and offers adding the meal by hand. Nothing else stops working.
-- The ink "Gündəliyə yaz" button logs it.
+Design: `design/screens/AiPhoto.dc.html` (2026-12-22). Every way in shows the Plus mark (`PlusMark`, §9) and is there only while its switch is on.
+
+- **Plate photo, start:** the Diary's Add sheet gets a third choice, "Şəkil çək", not while planning a coming day. A short `LightPage` says how to take the photo and where it goes, then the button opens the phone's own camera (no camera package: it would add size, and the page explains the frame).
+- **While it looks:** the photo stays at the top, with the logo's dots (`NushLoader`) and one line under it.
+- **Our dish found:** "Bu yemək / Şah plov?", the recipe's real numbers × the portion with ≈, a stepper in half servings, "Gündəliyə əlavə et", and the quiet "Başqa yeməkdir".
+- **Other food:** the own meal page opens filled in, with the title "Şəkildən / tapdıqlarım". Names, grams and rows are changed as in any own meal. Hidden cooking oil is a row of its own, so there is no separate "Yağ" choice.
+- **Honest numbers:** a meal from a photo keeps ≈ on its page and in the Diary (`OwnMeal.isEstimate`), and a line says that the grams can be 20–40% off. Our own dish is logged without ≈, because the user set the portion.
+- **Fridge photo:** a row on My pantry. What was found comes as ticked chips (`AtHomeChip`); a tap takes one out, and the button adds the rest.
+- **AI idea:** a row under the "Evdəkilərdən" deck, so our own recipes come first. The page shows the name, our numbers, the ingredients ("Evdə yoxdur" where one must be bought) and the steps, and says that we haven't cooked it.
+- **No answer:** the page says why (limit, busy, no food, no internet) and offers trying again where that helps, or adding the meal by hand. Nothing else stops working.

@@ -8,7 +8,7 @@ import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 /// The ingredient's icon in a circle, with the check circle over it when
 /// [checked].
-class PantryChipIcon extends StatelessWidget {
+class AtHomeChipIcon extends StatelessWidget {
   const new({
     required this.icon,
     required this.color,

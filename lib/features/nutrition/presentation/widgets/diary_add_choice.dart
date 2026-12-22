@@ -15,6 +15,11 @@ class AddNewOwnMeal extends DiaryAddChoice {
   const new();
 }
 
+/// Take a photo of the plate.
+class AddFromPhoto extends DiaryAddChoice {
+  const new();
+}
+
 /// Open a saved own meal, to change it.
 class OpenOwnMeal extends DiaryAddChoice {
   const new(this.id);

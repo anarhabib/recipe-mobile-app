@@ -10,6 +10,7 @@ String describe(Result<int> result) {
     Err(failure: DataFailure()) => 'broken data',
     Err(failure: NetworkFailure()) => 'no internet',
     Err(failure: AccountFailure(:final problem)) => problem.name,
+    Err(failure: FoodAiFailure(:final problem)) => problem.name,
   };
 }
 

@@ -1,4 +1,5 @@
 import 'package:mise/core/errors/account_problem.dart';
+import 'package:mise/core/errors/food_ai_problem.dart';
 
 /// Why something the app asked for didn't work.
 ///
@@ -54,4 +55,14 @@ final class AccountFailure extends Failure {
 
   @override
   String toString() => 'AccountFailure(${problem.name}, $cause)';
+}
+
+/// The AI couldn't answer, such as after the last turn of a day.
+final class FoodAiFailure extends Failure {
+  const new(this.problem, [super.cause]);
+
+  final FoodAiProblem problem;
+
+  @override
+  String toString() => 'FoodAiFailure(${problem.name}, $cause)';
 }
