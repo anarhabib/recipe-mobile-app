@@ -92,6 +92,9 @@ abstract final class RecipeDetailLayout {
   static const inBasketBorder = 2.0;
   static const morphScale = 0.96;
 
+  /// The feedback sheet's Send button while it does nothing.
+  static const disabledOpacity = 0.4;
+
   /// The space under the bottom buttons. [safeBottom] is what the phone
   /// keeps free, such as for an iPhone's home bar.
   static double footerBottom(double safeBottom) {
