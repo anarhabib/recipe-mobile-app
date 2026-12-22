@@ -404,5 +404,9 @@
   "shareFailedTitle": "Не получилось",
   "shareFailedText": "Попробуй ещё раз чуть позже.",
   "shareClose": "Закрыть",
-  "sharePreview": "Карточка для Stories: {dish}"
+  "sharePreview": "Карточка для Stories: {dish}",
+  "shareOwnPhoto": "Снять своё фото",
+  "shareRecipePhoto": "Вернуть фото рецепта",
+  "shareCameraTitle": "Камера не открылась",
+  "shareCameraText": "Разреши Nush доступ к камере в настройках телефона."
 }

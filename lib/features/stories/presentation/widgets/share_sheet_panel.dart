@@ -15,6 +15,7 @@ import 'package:mise/features/stories/presentation/widgets/share_main_button.dar
 class ShareSheetPanel extends StatelessWidget {
   const new({
     required this.preview,
+    required this.photoRow,
     required this.onInstagram,
     required this.onOtherApp,
     required this.onSave,
@@ -22,6 +23,9 @@ class ShareSheetPanel extends StatelessWidget {
   });
 
   final Widget preview;
+
+  /// Switches between the recipe's photo and the user's own.
+  final Widget photoRow;
   final VoidCallback onInstagram;
   final VoidCallback onOtherApp;
   final VoidCallback onSave;
@@ -49,15 +53,16 @@ class ShareSheetPanel extends StatelessWidget {
               const SheetGrab(),
               RiseIn(child: _Title(texts: texts)),
               RiseIn(order: 1, child: preview),
+              RiseIn(order: 2, child: photoRow),
               RiseIn(
-                order: 2,
+                order: 3,
                 child: ShareMainButton(
                   label: texts.shareInstagram,
                   onTap: onInstagram,
                 ),
               ),
               RiseIn(
-                order: 3,
+                order: 4,
                 child: Row(
                   spacing: AppSpacing.gap10,
                   children: [

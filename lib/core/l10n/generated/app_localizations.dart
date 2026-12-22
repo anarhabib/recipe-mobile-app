@@ -2526,6 +2526,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Story kartı: {dish}'**
   String sharePreview(String dish);
+
+  /// Opens the camera, to put the user's own photo on the story card.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz şəklimi çək'**
+  String get shareOwnPhoto;
+
+  /// Drops the user's own photo from the story card.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptin şəklini qaytar'**
+  String get shareRecipePhoto;
+
+  /// Toast title when the camera can't be used.
+  ///
+  /// In az, this message translates to:
+  /// **'Kamera açılmadı'**
+  String get shareCameraTitle;
+
+  /// Toast text when the camera can't be used.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefonun ayarlarında Nush üçün kameraya icazə ver.'**
+  String get shareCameraText;
 }
 
 class _AppLocalizationsDelegate

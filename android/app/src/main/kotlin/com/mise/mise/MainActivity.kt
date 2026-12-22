@@ -40,7 +40,11 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "instagram" ->
                         result.success(
-                            stories.toInstagram(picture, call.argument<String>("appId").orEmpty())
+                            stories.toInstagram(
+                                picture,
+                                call.argument<ByteArray>("sticker"),
+                                call.argument<String>("appId").orEmpty(),
+                            )
                         )
                     "save" -> result.success(stories.save(picture))
                     else -> result.notImplemented()

@@ -404,5 +404,9 @@
   "shareFailedTitle": "That didn't work",
   "shareFailedText": "Try again in a moment.",
   "shareClose": "Close",
-  "sharePreview": "Story card: {dish}"
+  "sharePreview": "Story card: {dish}",
+  "shareOwnPhoto": "Take my own photo",
+  "shareRecipePhoto": "Back to the recipe's photo",
+  "shareCameraTitle": "The camera didn't open",
+  "shareCameraText": "Allow the camera for Nush in your phone's settings."
 }

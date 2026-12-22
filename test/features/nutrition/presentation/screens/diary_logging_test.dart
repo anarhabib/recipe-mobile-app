@@ -29,6 +29,9 @@ void main() {
       await tapText(tester, 'Növbəti addım');
     }
     await tapText(tester, 'Hazırdır · gündəliyə yaz');
+    // The share page comes first, and closing it opens the diary.
+    await tester.tap(buttonNamed('Bağla'));
+    await tester.pumpAndSettle();
   }
 
   void leaveAndReturn(WidgetTester tester) {

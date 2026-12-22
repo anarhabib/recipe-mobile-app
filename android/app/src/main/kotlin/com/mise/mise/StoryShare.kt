@@ -14,13 +14,24 @@ import java.io.IOException
 
 /** Sends a story card (a PNG) to Instagram, or saves it in the phone's photos. */
 class StoryShare(private val activity: Activity) {
-    /** Opens Instagram's story editor. Gives false when Instagram isn't installed. */
-    fun toInstagram(picture: ByteArray, appId: String): Boolean {
+    /**
+     * Opens Instagram's story editor, with [sticker] on the picture if there is
+     * one. Gives false when Instagram isn't installed.
+     */
+    fun toInstagram(picture: ByteArray, sticker: ByteArray?, appId: String): Boolean {
         val intent = Intent("com.instagram.share.ADD_TO_STORY").apply {
             setPackage(INSTAGRAM)
-            setDataAndType(keepForSharing(picture), PNG)
+            setDataAndType(keepForSharing(picture, "story.png"), PNG)
             putExtra("source_application", appId)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        if (sticker != null) {
+            val place = keepForSharing(sticker, "sticker.png")
+            intent.putExtra("interactive_asset_uri", place)
+            // The intent's own flag covers only the background.
+            activity.grantUriPermission(
+                INSTAGRAM, place, Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
         }
 
         return try {
@@ -58,11 +69,11 @@ class StoryShare(private val activity: Activity) {
         }
     }
 
-    /** One file, written over each time, so shared cards don't pile up. */
-    private fun keepForSharing(picture: ByteArray): Uri {
+    /** The same files are written over each time, so shared cards don't pile up. */
+    private fun keepForSharing(picture: ByteArray, name: String): Uri {
         // The same folder as in res/xml/story_paths.xml.
         val folder = File(activity.cacheDir, "stories").apply { mkdirs() }
-        val file = File(folder, "story.png").apply { writeBytes(picture) }
+        val file = File(folder, name).apply { writeBytes(picture) }
 
         return FileProvider.getUriForFile(activity, "${activity.packageName}.stories", file)
     }

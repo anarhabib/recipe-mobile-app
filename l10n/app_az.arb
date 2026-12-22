@@ -2220,5 +2220,21 @@
         "type": "String"
       }
     }
+  },
+  "shareOwnPhoto": "Öz şəklimi çək",
+  "@shareOwnPhoto": {
+    "description": "Opens the camera, to put the user's own photo on the story card."
+  },
+  "shareRecipePhoto": "Reseptin şəklini qaytar",
+  "@shareRecipePhoto": {
+    "description": "Drops the user's own photo from the story card."
+  },
+  "shareCameraTitle": "Kamera açılmadı",
+  "@shareCameraTitle": {
+    "description": "Toast title when the camera can't be used."
+  },
+  "shareCameraText": "Telefonun ayarlarında Nush üçün kameraya icazə ver.",
+  "@shareCameraText": {
+    "description": "Toast text when the camera can't be used."
   }
 }

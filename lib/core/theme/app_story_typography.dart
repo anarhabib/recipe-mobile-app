@@ -44,6 +44,37 @@ abstract final class AppStoryTypography {
     fontWeight: FontWeight.w700,
   );
 
+  /// The small card on the user's own photo.
+  static const stickerLabel = TextStyle(
+    fontFamily: AppTypography.bodyFont,
+    fontSize: 11,
+    height: 1.3,
+    fontWeight: FontWeight.w500,
+  );
+
+  static const stickerDish = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 22,
+    height: 1.05,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.6,
+  );
+
+  static const stickerNumbers = TextStyle(
+    fontFamily: AppTypography.bodyFont,
+    fontSize: 12,
+    height: 1.3,
+    fontWeight: FontWeight.w500,
+  );
+
+  static const stickerLogo = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 14,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.4,
+  );
+
   static const statUnit = TextStyle(
     fontFamily: AppTypography.bodyFont,
     fontSize: 10,

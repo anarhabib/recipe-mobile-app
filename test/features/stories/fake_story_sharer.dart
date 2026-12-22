@@ -12,9 +12,12 @@ class FakeStorySharer implements StorySharer {
   /// `instagram`, `other` and `save`, in the order they were asked for.
   final List<String> calls = [];
   Uint8List? picture;
+  Uint8List? sticker;
 
   @override
-  Future<bool> toInstagram(Uint8List picture) {
+  Future<bool> toInstagram(Uint8List picture, {Uint8List? sticker}) {
+    this.sticker = sticker;
+
     return _remember('instagram', picture, works: hasInstagram);
   }
 

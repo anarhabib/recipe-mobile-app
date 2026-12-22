@@ -1835,4 +1835,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String sharePreview(String dish) {
     return 'Карточка для Stories: $dish';
   }
+
+  @override
+  String get shareOwnPhoto => 'Снять своё фото';
+
+  @override
+  String get shareRecipePhoto => 'Вернуть фото рецепта';
+
+  @override
+  String get shareCameraTitle => 'Камера не открылась';
+
+  @override
+  String get shareCameraText =>
+      'Разреши Nush доступ к камере в настройках телефона.';
 }

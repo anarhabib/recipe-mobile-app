@@ -40,6 +40,17 @@ abstract final class StoryLayout {
   static const double dividerAlpha = 0.3;
   static const double statDividerAlpha = 0.22;
 
+  /// The small card on the user's own photo. It is darker than the pills:
+  /// nothing shades that photo, and it can be a white plate.
+  static const double stickerWidth = 268;
+  static const double stickerAlpha = 0.74;
+  static const double stickerPhoto = 64;
+  static const double stickerTop = 288;
+  static const double stickerRoom = 12;
+
+  /// In degrees.
+  static const double stickerTilt = -3;
+
   /// The share page.
   /// The preview takes what the page has left, between these heights.
   static const double previewHeight = 300;
@@ -47,7 +58,7 @@ abstract final class StoryLayout {
 
   /// Everything on the page but the preview: header, sheet title and
   /// buttons.
-  static const double pageWithoutPreview = 560;
+  static const double pageWithoutPreview = 580;
   static const double backdropBlur = 6;
   static const double backdropDim = 0.45;
   static const double mainButton = 58;

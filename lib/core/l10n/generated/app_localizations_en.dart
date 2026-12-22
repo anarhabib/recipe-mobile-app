@@ -1806,4 +1806,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String sharePreview(String dish) {
     return 'Story card: $dish';
   }
+
+  @override
+  String get shareOwnPhoto => 'Take my own photo';
+
+  @override
+  String get shareRecipePhoto => 'Back to the recipe\'s photo';
+
+  @override
+  String get shareCameraTitle => 'The camera didn\'t open';
+
+  @override
+  String get shareCameraText =>
+      'Allow the camera for Nush in your phone\'s settings.';
 }

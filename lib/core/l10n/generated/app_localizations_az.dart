@@ -1703,4 +1703,17 @@ class AppLocalizationsAz extends AppLocalizations {
   String sharePreview(String dish) {
     return 'Story kartı: $dish';
   }
+
+  @override
+  String get shareOwnPhoto => 'Öz şəklimi çək';
+
+  @override
+  String get shareRecipePhoto => 'Reseptin şəklini qaytar';
+
+  @override
+  String get shareCameraTitle => 'Kamera açılmadı';
+
+  @override
+  String get shareCameraText =>
+      'Telefonun ayarlarında Nush üçün kameraya icazə ver.';
 }
