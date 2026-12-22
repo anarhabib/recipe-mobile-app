@@ -23,10 +23,11 @@ jobs:
     name: Build the .ipa file
     runs-on: macos-26
     timeout-minutes: 45
-    # Settings > Secrets and variables > Actions > Variables.
+    # Both are public: every copy of the app carries them, and the database's own
+    # rules decide what they may read. Never put a secret key here.
     env:
-      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_URL: https://fppumxfikohudnzwkgge.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_0q4mOQ7foAgVbc1tqGGI7g_HIzZQGHB
 
     steps:
       - name: Get the code
@@ -48,15 +49,6 @@ jobs:
           flutter build ios --release --no-codesign
           --dart-define=SUPABASE_URL="$SUPABASE_URL"
           --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
-
-      # The app stops at its first screen without them, so the build above only
-      # shows that the code compiles, and no file is made.
-      - name: Check the Supabase settings
-        run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "::error::Add the variables SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY."
-            exit 1
-          fi
 
       # An .ipa is a zip with the app inside a folder named Payload.
       - name: Pack the .ipa file
