@@ -39,7 +39,7 @@ final class DiaryControllerProvider
   DiaryController create() => DiaryController();
 }
 
-String _$diaryControllerHash() => r'592eae9c7cdb68bf45eede8d4b41c07479ad0b91';
+String _$diaryControllerHash() => r'94d0ff1207ef192676d722c1d2d6bd5436b91810';
 
 /// Joins one week's meals and planned meals with their recipes and own
 /// meals, and remembers the picked week and day. It starts on today.

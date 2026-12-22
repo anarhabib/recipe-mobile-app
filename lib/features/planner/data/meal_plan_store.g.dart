@@ -59,7 +59,7 @@ final class MealPlanStoreProvider
   }
 }
 
-String _$mealPlanStoreHash() => r'0f101f093165d1989d950489d236c0d4745ea3c5';
+String _$mealPlanStoreHash() => r'08845772c2d722d584695cdc1ad6592acfdf44d4';
 
 /// The meals planned for coming days, in the order they were planned. A
 /// planned meal has the same shape as a diary line: a day, a meal of the

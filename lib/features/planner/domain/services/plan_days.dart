@@ -21,6 +21,15 @@ abstract final class PlanDays {
     ];
   }
 
+  /// The days the week menu fills: a week from tomorrow, because today is
+  /// partly eaten already.
+  static List<DateTime> menuDays(DateTime today) {
+    return [
+      for (var index = 1; index <= DateTime.daysPerWeek; index++)
+        DateTime(today.year, today.month, today.day + index),
+    ];
+  }
+
   /// The day the plan sheet starts on: [preferred] when it can be planned
   /// and is offered, or else today.
   static DateTime firstChoice(DateTime today, DateTime? preferred) {

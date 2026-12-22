@@ -7,9 +7,9 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
+import 'package:mise/features/nutrition/presentation/widgets/meal_servings_text.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
 /// its calories. A tap opens the recipe or the own meal.
@@ -36,7 +36,6 @@ class MealRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = Theme.of(context).colorScheme.surface;
-    final dish = meal.nameIn(languageCode);
 
     return GlassSurface(
       borderRadius: DiaryLayout.mealRadius,
@@ -50,7 +49,11 @@ class MealRow extends StatelessWidget {
               child: Pressable(
                 onTap: onOpen,
                 pressedScale: DiaryLayout.mealPressedScale,
-                child: _Content(meal: meal, dish: dish, isPlanned: isPlanned),
+                child: _Content(
+                  meal: meal,
+                  languageCode: languageCode,
+                  isPlanned: isPlanned,
+                ),
               ),
             ),
           ),
@@ -63,10 +66,14 @@ class MealRow extends StatelessWidget {
 
 /// Everything in the row. Screen readers hear it as one text.
 class _Content extends StatelessWidget {
-  const new({required this.meal, required this.dish, required this.isPlanned});
+  const new({
+    required this.meal,
+    required this.languageCode,
+    required this.isPlanned,
+  });
 
   final DiaryMeal meal;
-  final String dish;
+  final String languageCode;
   final bool isPlanned;
 
   @override
@@ -87,9 +94,8 @@ class _Content extends StatelessWidget {
           MealPhoto(dish: meal.dish),
           Expanded(
             child: _Names(
-              slot: meal.log.slot,
-              dish: dish,
-              isOwn: meal.recipe == null,
+              meal: meal,
+              languageCode: languageCode,
               isPlanned: isPlanned,
             ),
           ),
@@ -109,36 +115,39 @@ class _Content extends StatelessWidget {
 /// so.
 class _Names extends StatelessWidget {
   const new({
-    required this.slot,
-    required this.dish,
-    required this.isOwn,
+    required this.meal,
+    required this.languageCode,
     required this.isPlanned,
   });
 
-  final MealSlot slot;
-  final String dish;
-  final bool isOwn;
+  final DiaryMeal meal;
+  final String languageCode;
   final bool isPlanned;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final slotName = mealSlotName(texts, slot);
+    final slotName = mealSlotName(texts, meal.log.slot);
+    final servings = meal.log.servings;
+    final when = switch ((isPlanned, meal.recipe == null)) {
+      (true, _) => texts.diaryPlanSlot(slotName),
+      (false, true) => texts.diaryOwnSlot(slotName),
+      (false, false) => slotName,
+    };
 
     return Column(
       crossAxisAlignment: .start,
       children: [
         Text(
-          switch ((isPlanned, isOwn)) {
-            (true, _) => texts.diaryPlanSlot(slotName),
-            (false, true) => texts.diaryOwnSlot(slotName),
-            (false, false) => slotName,
-          },
+          // One serving is the usual, so only another amount is named.
+          servings == 1
+              ? when
+              : '$when · ${mealServingsText(texts, servings, languageCode)}',
           style: AppTypography.micro.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
-        Text(dish, style: AppTypography.labelStrong),
+        Text(meal.nameIn(languageCode), style: AppTypography.labelStrong),
       ],
     );
   }

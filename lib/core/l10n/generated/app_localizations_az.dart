@@ -1882,4 +1882,111 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get storyProteinEaten => 'zülal';
+
+  @override
+  String get plusMark => 'Plus';
+
+  @override
+  String get weekMenuTitle => 'Həftəlik menyu';
+
+  @override
+  String get weekMenuText =>
+      'Hədəfinə uyğun 7 günün yeməklərini seçək, alınacaqları səbətə yığaq.';
+
+  @override
+  String get weekMenuStart => 'Menyu qur';
+
+  @override
+  String weekMenuFor(String days, String kcal) {
+    return '$days · gündə $kcal kkal';
+  }
+
+  @override
+  String get weekMenuAllDishes => 'Hər şey';
+
+  @override
+  String get weekMenuCookAhead => 'Bir dəfə bişir, iki gün ye';
+
+  @override
+  String get weekMenuCookAheadMore => 'Şam yeməyi sabahın naharı olur';
+
+  @override
+  String get weekMenuKeeps =>
+      'Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.';
+
+  @override
+  String get weekMenuBuild => 'Menyunu qur';
+
+  @override
+  String get weekMenuHeadlineStart => 'Həftəlik';
+
+  @override
+  String get weekMenuHeadlineEnd => 'menyun';
+
+  @override
+  String get weekMenuOther => 'Başqa variant';
+
+  @override
+  String get weekMenuKcal => 'kkal gündə';
+
+  @override
+  String weekMenuGrams(int grams) {
+    return '$grams q';
+  }
+
+  @override
+  String get weekMenuProtein => 'zülal gündə';
+
+  @override
+  String get weekMenuDishes => 'fərqli yemək';
+
+  @override
+  String weekMenuReady(String slot) {
+    return '$slot · dünəndən hazır';
+  }
+
+  @override
+  String mealServings(num count, String servings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$servings porsiya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekMenuSwap(String dish) {
+    return '$dish: başqası ilə dəyiş';
+  }
+
+  @override
+  String get weekMenuSave => 'Plana və səbətə əlavə et';
+
+  @override
+  String get weekMenuSavePlan => 'Yalnız plana əlavə et';
+
+  @override
+  String get weekMenuSaved => 'Menyu plandadır';
+
+  @override
+  String weekMenuSavedBasket(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count məhsul səbətə əlavə olundu',
+      zero: 'Yeni heç nə almaq lazım deyil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuSavedPlan => 'Yeməklər Gündəlikdə, öz günlərindədir';
+
+  @override
+  String get weekMenuNothing =>
+      'Bu seçimlərə uyğun yemək tapılmadı. Geri qayıdıb seçimləri dəyiş.';
+
+  @override
+  String get weekMenuError => 'Menyunu qurmaq alınmadı.';
 }

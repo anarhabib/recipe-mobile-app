@@ -3,8 +3,6 @@ import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
@@ -35,15 +33,5 @@ Future<Nutrition> todayLeft(Ref ref) async {
     ),
   );
 
-  return GoalFit.leftOf(_asNutrition(goals), eaten);
-}
-
-Nutrition _asNutrition(DailyGoals goals) {
-  return Nutrition(
-    calories: goals.of(Nutrient.calories).toDouble(),
-    protein: goals.of(Nutrient.protein).toDouble(),
-    carbs: goals.of(Nutrient.carbs).toDouble(),
-    fat: goals.of(Nutrient.fat).toDouble(),
-    fiber: goals.of(Nutrient.fiber).toDouble(),
-  );
+  return GoalFit.leftOf(goals.asNutrition, eaten);
 }

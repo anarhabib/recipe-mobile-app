@@ -19,11 +19,12 @@ final Recipe _plov = testRecipe(
   ],
 );
 
-MealLog _plan(String id, {int inDays = 1}) {
+MealLog _plan(String id, {int inDays = 1, double servings = 1}) {
   return MealLog(
     date: DateTime(_today.year, _today.month, _today.day + inDays),
     slot: MealSlot.dinner,
     dish: MealDish.recipe(id),
+    servings: servings,
   );
 }
 
@@ -53,6 +54,17 @@ void main() {
         ingredientIds: ['rice', 'lamb'],
       ),
     ]);
+  });
+
+  test('one and a half servings are bought for two people', () {
+    expect(_entries([_plan('plov', servings: 1.5)]).single.servings, 2);
+    expect(
+      _entries([
+        _plan('plov', servings: 1.5),
+        _plan('plov', inDays: 2, servings: 1.5),
+      ]).single.servings,
+      3,
+    );
   });
 
   test('leaves out what is at home, past plans and own meals', () {
