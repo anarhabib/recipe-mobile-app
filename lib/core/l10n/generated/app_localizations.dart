@@ -1873,18 +1873,6 @@ abstract class AppLocalizations {
   /// **'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.'**
   String get goalEmptyBody;
 
-  /// Switch on the daily goals page, under goalNotices.
-  ///
-  /// In az, this message translates to:
-  /// **'Məzəli qeydlər'**
-  String get foodJokes;
-
-  /// Explains the switch.
-  ///
-  /// In az, this message translates to:
-  /// **'Yemək o qədər də sağlam olmayanda'**
-  String get foodJokesMore;
-
   /// First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body.
   ///
   /// In az, this message translates to:

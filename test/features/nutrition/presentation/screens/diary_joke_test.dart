@@ -15,11 +15,7 @@ import '../../example_week.dart';
 final Finder _joke = find.byIcon(Icons.sentiment_satisfied_alt_rounded);
 
 /// A Thursday that starts with kuku, which has few vegetables.
-Future<void> _open(
-  WidgetTester tester, {
-  String language = 'az',
-  bool isOn = true,
-}) async {
+Future<void> _open(WidgetTester tester, {String language = 'az'}) async {
   tester.view
     ..physicalSize = const Size(360, 780)
     ..devicePixelRatio = 1;
@@ -28,7 +24,6 @@ Future<void> _open(
   final phone = MemoryLocalStore();
   const goals = DailyGoals(picked: {.calories: 1550});
   await phone.write(StoreKey.dailyGoals, jsonEncode(GoalRows.of(goals)));
-  await phone.write(StoreKey.foodJokes, '$isOn');
   final today = DateTime(2026, 12, 17);
 
   await openApp(
@@ -48,24 +43,6 @@ void main() {
 
     await tester.tap(find.byType(WeekDay).first);
     await tester.pumpAndSettle();
-    expect(_joke, findsNothing);
-  });
-
-  testWidgets('the switch on the goals page takes it away', (tester) async {
-    await _open(tester);
-    goTo(tester, AppRoute.goals);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Məzəli qeydlər'));
-    await tester.tap(find.text('Məzəli qeydlər'));
-    goTo(tester, AppRoute.diary);
-    await tester.pumpAndSettle();
-
-    expect(_joke, findsNothing);
-  });
-
-  testWidgets('switched off before, there is none', (tester) async {
-    await _open(tester, isOn: false);
-
     expect(_joke, findsNothing);
   });
 

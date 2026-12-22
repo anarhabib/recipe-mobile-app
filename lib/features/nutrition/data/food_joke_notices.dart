@@ -4,7 +4,6 @@ import 'package:mise/core/l10n/food_joke_text.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/food_joke_today.dart';
-import 'package:mise/features/nutrition/data/food_jokes_on.dart';
 import 'package:mise/features/nutrition/data/goal_notices_on.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/today_left.dart';
@@ -25,9 +24,7 @@ class FoodJokeNotices extends _$FoodJokeNotices {
 
   @override
   Future<void> build() async {
-    final isOn =
-        ref.watch(foodJokesOnProvider) && ref.watch(goalNoticesOnProvider);
-    if (!isOn) {
+    if (!ref.watch(goalNoticesOnProvider)) {
       _last = null;
 
       return;

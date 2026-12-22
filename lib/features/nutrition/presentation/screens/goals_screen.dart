@@ -11,7 +11,6 @@ import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/presentation/widgets/food_jokes_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goal_notices_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goal_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
@@ -51,7 +50,6 @@ class GoalsScreen extends ConsumerWidget {
         ),
         const _GoalRows(),
         if (!isStandard) const RiseIn(child: GoalNoticesRow()),
-        if (!isStandard) const RiseIn(child: FoodJokesRow()),
         if (!isStandard)
           RiseIn(
             child: GoalsLink(

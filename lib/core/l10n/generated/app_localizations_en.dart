@@ -1294,12 +1294,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Write it in the diary and see how far your goal is.';
 
   @override
-  String get foodJokes => 'Playful notes';
-
-  @override
-  String get foodJokesMore => 'When a dish isn\'t the healthiest';
-
-  @override
   String get jokeMeatTitle1 => 'Sausage, huh? 👀';
 
   @override

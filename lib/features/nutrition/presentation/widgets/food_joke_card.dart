@@ -10,7 +10,6 @@ import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/row_icon.dart';
 import 'package:mise/features/nutrition/data/food_joke_today.dart';
-import 'package:mise/features/nutrition/data/food_jokes_on.dart';
 
 /// Today's joke about a meal that isn't healthy, the same as in the
 /// notification. Takes no place when there is none.
@@ -28,9 +27,7 @@ class FoodJokeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final joke = ref.watch(foodJokeTodayProvider).value;
-    if (joke == null || !ref.watch(foodJokesOnProvider)) {
-      return const SizedBox.shrink();
-    }
+    if (joke == null) return const SizedBox.shrink();
 
     final colors = Theme.of(context).colorScheme;
     final text = foodJokeText(

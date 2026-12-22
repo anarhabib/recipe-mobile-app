@@ -1217,12 +1217,6 @@ class AppLocalizationsAz extends AppLocalizations {
       'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.';
 
   @override
-  String get foodJokes => 'Məzəli qeydlər';
-
-  @override
-  String get foodJokesMore => 'Yemək o qədər də sağlam olmayanda';
-
-  @override
   String get jokeMeatTitle1 => 'Kolbasa, hə? 👀';
 
   @override

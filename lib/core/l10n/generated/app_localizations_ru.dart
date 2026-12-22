@@ -1315,12 +1315,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запишите в дневник и узнайте, сколько осталось до цели.';
 
   @override
-  String get foodJokes => 'Шутки о еде';
-
-  @override
-  String get foodJokesMore => 'Когда блюдо не самое полезное';
-
-  @override
   String get jokeMeatTitle1 => 'Колбаса, да? 👀';
 
   @override

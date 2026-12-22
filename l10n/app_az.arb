@@ -1562,14 +1562,6 @@
   "@goalEmptyBody": {
     "description": "Notification in the evening when the diary is empty."
   },
-  "foodJokes": "Məzəli qeydlər",
-  "@foodJokes": {
-    "description": "Switch on the daily goals page, under goalNotices."
-  },
-  "foodJokesMore": "Yemək o qədər də sağlam olmayanda",
-  "@foodJokesMore": {
-    "description": "Explains the switch."
-  },
   "jokeMeatTitle1": "Kolbasa, hə? 👀",
   "@jokeMeatTitle1": {
     "description": "First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body."

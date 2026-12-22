@@ -7,7 +7,6 @@ import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/food_joke_notices.dart';
 import 'package:mise/features/nutrition/data/food_joke_today.dart';
-import 'package:mise/features/nutrition/data/food_jokes_on.dart';
 import 'package:mise/features/nutrition/data/goal_notices_on.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
@@ -120,10 +119,10 @@ void main() {
 
   test('switched off it stays quiet, also when switched on later', () async {
     final app = await start();
-    app.read(foodJokesOnProvider.notifier).toggle();
+    await app.read(goalNoticesOnProvider.notifier).toggle();
     await pumpEventQueue();
     await eat(app, _plov);
-    app.read(foodJokesOnProvider.notifier).toggle();
+    await app.read(goalNoticesOnProvider.notifier).toggle();
     await pumpEventQueue();
 
     expect(phone.jokes, isEmpty);

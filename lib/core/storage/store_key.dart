@@ -49,9 +49,6 @@ enum StoreKey {
   /// Whether the phone tells about the calorie goal.
   goalNotices,
 
-  /// Whether the app jokes about a meal that isn't healthy.
-  foodJokes,
-
   /// The last days of the weeks in which the goal was always reached, as a
   /// JSON list.
   goalWeeks,

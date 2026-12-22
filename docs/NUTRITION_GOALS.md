@@ -32,7 +32,7 @@ Goals are rounded to 50 kcal, 5 g, and 1 g for fiber, because the formula isn't 
   - The texts are Anar's choice: one or two short sentences, as a friend would write, with one emoji. Not too jokey, never artificial, and never about the person's body or willpower.
   - An own meal counts only when it has processed meat or far too much salt, fat or sugar (`excessOf`): a boiled egg needs no vegetables. An unknown ingredient gives no joke.
   - Over the calorie goal the phone sends only the goal's notification. The Diary still has the joke.
-  - The switch "Məzəli qeydlər" on the goals page turns both off. The phone also needs the goal notifications to be on.
+  - There is no switch of its own (Anar, 2026-12-23). The phone sends it only while "Hədəf bildirişləri" is on; the Diary always shows it.
 - **Weeks** (`GoalWeeks`): seven reached days in a row are one badge. A day counts when it is over.
 - Old days are compared with today's goal, because old goals aren't saved. A badge stays anyway (`StoreKey.goalWeeks`, only on the phone).
 

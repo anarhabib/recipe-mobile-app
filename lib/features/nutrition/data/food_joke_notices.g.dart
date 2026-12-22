@@ -48,7 +48,7 @@ final class FoodJokeNoticesProvider
   FoodJokeNotices create() => FoodJokeNotices();
 }
 
-String _$foodJokeNoticesHash() => r'3c45df5fc0570e429044cbb47a00b04813823c84';
+String _$foodJokeNoticesHash() => r'5edb6e0580310453d8bcd8d3fc12f53b7761540c';
 
 /// Sends the day's joke to the phone as soon as the meal is written down,
 /// at most once a day. `App` holds it.
