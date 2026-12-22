@@ -32,6 +32,9 @@ import 'package:mise/features/profile/domain/repositories/account_repository.dar
 import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:mise/features/stories/data/own_photo.dart';
+import 'package:mise/features/stories/data/story_sharer_provider.dart';
+import 'package:mise/features/stories/domain/story_sharer.dart';
 
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
@@ -76,6 +79,9 @@ void turnOffAnimations(WidgetTester tester) {
 /// [photos] replaces the photos, and then the opening waits for them as in
 /// the real app. Null doesn't wait, so screens can be tested while loading.
 ///
+/// [stories] replaces how a story card leaves the app, and [takePhoto] the
+/// camera.
+///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
 Widget testApp({
@@ -94,6 +100,8 @@ Widget testApp({
   GoalNotifier? goalNotifier,
   PhotoSource? photos,
   AccountRepository? accounts,
+  StorySharer? stories,
+  OwnPhotoTaker? takePhoto,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -132,6 +140,8 @@ Widget testApp({
         goalNotifier ?? FakeGoalNotifier(),
       ),
       timerAlarmProvider.overrideWithValue(ring ?? () async {}),
+      if (takePhoto != null) ownPhotoTakerProvider.overrideWithValue(takePhoto),
+      if (stories != null) storySharerProvider.overrideWithValue(stories),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
         mealLogRepositoryProvider.overrideWithValue(mealLogs),
@@ -168,6 +178,8 @@ Future<void> openApp(
   TimerNotifier? notifier,
   GoalNotifier? goalNotifier,
   AccountRepository? accounts,
+  StorySharer? stories,
+  OwnPhotoTaker? takePhoto,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -187,6 +199,8 @@ Future<void> openApp(
       notifier: notifier,
       goalNotifier: goalNotifier,
       accounts: accounts,
+      stories: stories,
+      takePhoto: takePhoto,
       features: features,
     ),
   );

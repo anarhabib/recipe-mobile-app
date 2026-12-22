@@ -30,11 +30,15 @@ class CookModeScreen extends ConsumerWidget {
     }
   }
 
-  /// Logs the meal and shows it in the Diary.
+  /// Logs the meal, then offers to share it as a story. Closing that page
+  /// goes to the Diary.
   void _finish(BuildContext context, WidgetRef ref) {
     final controller = ref.read(cookModeControllerProvider(recipeId).notifier);
     unawaited(controller.logMeal());
-    context.goNamed(AppRoute.diary.name);
+    context.pushReplacementNamed(
+      AppRoute.cooked.name,
+      pathParameters: {'id': recipeId},
+    );
   }
 
   /// The first timer may also ask to let the phone ring on time.
