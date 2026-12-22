@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/dish_mesh.dart';
 import 'package:mise/core/widgets/rise_in.dart';
@@ -53,8 +54,6 @@ class _Icons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
     return Row(
       mainAxisSize: .min,
       spacing: AppSpacing.gap10,
@@ -68,14 +67,14 @@ class _Icons extends StatelessWidget {
               alignment: .center,
               decoration: BoxDecoration(
                 shape: .circle,
-                color: colors.onPrimary.withValues(alpha: _glass),
+                color: AppColors.onDark.withValues(alpha: _glass),
               ),
               child: SvgPicture.asset(
                 icon.asset,
                 width: size * _iconShare,
                 height: size * _iconShare,
                 excludeFromSemantics: true,
-                colorFilter: .mode(colors.onPrimary, .srcIn),
+                colorFilter: const .mode(AppColors.onDark, .srcIn),
               ),
             ),
           ),

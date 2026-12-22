@@ -53,7 +53,11 @@ class DiaryBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.gap14),
           RiseIn(
             order: 2,
-            child: _DayCard(state: state, lang: languageCode),
+            child: _DayCard(
+              state: state,
+              lang: languageCode,
+              onShare: actions.shareDay,
+            ),
           ),
           if (!state.isAhead)
             _Meals(state: state, languageCode: languageCode, actions: actions),
@@ -146,10 +150,11 @@ class _Week extends StatelessWidget {
 
 /// The rings for today and past days; the planned total for coming ones.
 class _DayCard extends StatelessWidget {
-  const new({required this.state, required this.lang});
+  const new({required this.state, required this.lang, required this.onShare});
 
   final DiaryState state;
   final String lang;
+  final VoidCallback onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -165,6 +170,8 @@ class _DayCard extends StatelessWidget {
               key: const ValueKey('rings'),
               eaten: state.eaten,
               languageCode: lang,
+              // A day without meals has nothing to share.
+              onShare: state.meals.isEmpty ? null : onShare,
             ),
     );
   }

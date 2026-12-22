@@ -48,6 +48,36 @@ abstract final class StoryLayout {
   static const double stickerTop = 288;
   static const double stickerRoom = 12;
 
+  /// The "Bugünkü nəticə" card (`StoryFitDay.dc.html`).
+  static const double topLine = 84;
+  static const double wideSide = 24;
+  static const double dayHeadline = 116;
+  static const double dayNumbersTop = 262;
+  static const double dayMealsTop = 418;
+  static const double oliveGlow = 0.28;
+  static const double saffronGlow = 0.22;
+  static const double glowFade = 0.7;
+  static const double softAlpha = 0.78;
+  static const double dayGlass = 0.07;
+  static const double dayRing = 106;
+  static const double dayInnerRing = 76;
+  static const double dayRingStroke = 10;
+  static const double dot = 8;
+  static const double mealPhoto = 62;
+  static const double mealRing = 2;
+  static const double mealGap = 4;
+  static const int mealLines = 2;
+
+  /// The "Bunu sınamalısan" card (`StoryRecipeLink.dc.html`). Its white
+  /// card always ends above "Open the recipe": the photo takes what a long
+  /// name and the chips leave.
+  static const double tryCardTop = 160;
+  static const double tryCardHeight = 278;
+  static const double tryCardInset = 8;
+  static const double openRecipeTop = 452;
+  static const double chip = 28;
+  static const double numbersInset = 10;
+
   /// In degrees.
   static const double stickerTilt = -3;
 
@@ -56,9 +86,11 @@ abstract final class StoryLayout {
   static const double previewHeight = 300;
   static const double previewMinHeight = 160;
 
-  /// Everything on the page but the preview: header, sheet title and
-  /// buttons.
-  static const double pageWithoutPreview = 580;
+  /// Everything on the page but the preview: the close button, the sheet's
+  /// title and its buttons. A header and an option come on top of it.
+  static const double pageWithoutPreview = 360;
+  static const double headerRoom = 78;
+  static const double optionRoom = 82;
   static const double backdropBlur = 6;
   static const double backdropDim = 0.45;
   static const double mainButton = 58;

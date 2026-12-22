@@ -1,11 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as images;
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/app_router.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
@@ -18,6 +15,7 @@ import 'package:mise/features/stories/presentation/widgets/own_photo_story_card.
 import '../../../app/open_app.dart';
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import '../fake_story_sharer.dart';
+import 'share_test_helpers.dart';
 
 Future<void> _openShare(
   WidgetTester tester, {
@@ -35,19 +33,7 @@ Future<void> _openShare(
     stories: sharer ?? FakeStorySharer(),
     takePhoto: () async => photo,
   );
-  ProviderScope.containerOf(tester.element(find.byType(App)))
-      .read(appRouterProvider)
-      .go('/recipe/shah-plov/cooked');
-  await tester.pumpAndSettle();
-}
-
-/// Making a picture takes real time, which a test's clock doesn't give.
-Future<void> _share(WidgetTester tester, String label) async {
-  await tester.runAsync(() async {
-    await tester.tap(find.text(label));
-    await Future<void>.delayed(const Duration(seconds: 1));
-  });
-  await tester.pump(const Duration(milliseconds: 500));
+  await goToPath(tester, '/recipe/shah-plov/cooked');
 }
 
 /// What the camera gives: a small green picture.
@@ -77,7 +63,7 @@ void main() {
   testWidgets('Instagram gets a 1080 × 1920 picture', (tester) async {
     final sharer = FakeStorySharer();
     await _openShare(tester, sharer: sharer);
-    await _share(tester, 'Instagram Story');
+    await tapAndShare(tester, 'Instagram Story');
 
     expect(sharer.calls, ['instagram']);
     final picture = images.decodePng(sharer.picture!);
@@ -87,7 +73,7 @@ void main() {
   testWidgets('without Instagram the share sheet opens', (tester) async {
     final sharer = FakeStorySharer(hasInstagram: false);
     await _openShare(tester, sharer: sharer);
-    await _share(tester, 'Instagram Story');
+    await tapAndShare(tester, 'Instagram Story');
 
     expect(sharer.calls, ['instagram', 'other']);
   });
@@ -98,7 +84,7 @@ void main() {
       (false, 'Alınmadı'),
     ]) {
       await _openShare(tester, sharer: FakeStorySharer(canSave: canSave));
-      await _share(tester, 'Şəkli saxla');
+      await tapAndShare(tester, 'Şəkli saxla');
 
       expect(tester.widget<AppToast>(find.byType(AppToast)).title, title);
       await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -111,10 +97,10 @@ void main() {
   ) async {
     final sharer = FakeStorySharer();
     await _openShare(tester, sharer: sharer, photo: Ok(_ownPhoto()));
-    await _share(tester, 'Öz şəklimi çək');
+    await tapAndShare(tester, 'Öz şəklimi çək');
 
     expect(find.byType(OwnPhotoStoryCard), findsOneWidget);
-    await _share(tester, 'Instagram Story');
+    await tapAndShare(tester, 'Instagram Story');
 
     final photo = images.decodePng(sharer.picture!);
     final sticker = images.decodePng(sharer.sticker!);
@@ -122,7 +108,7 @@ void main() {
     // Outside the tilted card the sticker is see-through.
     expect(sticker?.getPixel(0, 0).a, 0);
 
-    await _share(tester, 'Reseptin şəklini qaytar');
+    await tapAndShare(tester, 'Reseptin şəklini qaytar');
     expect(find.byType(CookedStoryCard), findsOneWidget);
   });
 
@@ -134,7 +120,7 @@ void main() {
       (const Err<Uint8List?>(DataFailure()), findsOneWidget),
     ]) {
       await _openShare(tester, photo: photo);
-      await _share(tester, 'Öz şəklimi çək');
+      await tapAndShare(tester, 'Öz şəklimi çək');
 
       expect(find.byType(CookedStoryCard), findsOneWidget);
       expect(find.byType(AppToast), toasts);

@@ -2161,7 +2161,7 @@
   },
   "shareClose": "Bağla",
   "@shareClose": {
-    "description": "What a screen reader says for the share page's close button, which goes to the Diary."
+    "description": "What a screen reader says for the share page's close button."
   },
   "sharePreview": "Story kartı: {dish}",
   "@sharePreview": {
@@ -2187,5 +2187,111 @@
   "shareCameraText": "Telefonun ayarlarında Nush üçün kameraya icazə ver.",
   "@shareCameraText": {
     "description": "Toast text when the camera can't be used."
+  },
+  "shareDay": "Nəticəni paylaş",
+  "@shareDay": {
+    "description": "The button on the Diary's ring card. It opens the page with the \"today's result\" story card."
+  },
+  "shareRecipe": "Resepti paylaş",
+  "@shareRecipe": {
+    "description": "Screen reader name of the share button over a recipe's photo."
+  },
+  "shareShowCalories": "Kalorini göstər",
+  "@shareShowCalories": {
+    "description": "A switch under the \"today's result\" story card."
+  },
+  "shareShowCaloriesMore": "Söndürsən, kartda yalnız zülal qalır.",
+  "@shareShowCaloriesMore": {
+    "description": "The small line under \"Show calories\"."
+  },
+  "storyToday": "Bu gün",
+  "@storyToday": {
+    "description": "The light first line of the \"today's result\" card, above the grams of protein."
+  },
+  "storyDayResult": "Günün nəticəsi",
+  "@storyDayResult": {
+    "description": "The same line when the card is about a past day, and what a screen reader calls the card."
+  },
+  "storyCalories": "Kalori",
+  "@storyCalories": {
+    "description": "Name of the calorie ring on the \"today's result\" card."
+  },
+  "storyProteinName": "Zülal",
+  "@storyProteinName": {
+    "description": "Name of the protein ring on the \"today's result\" card."
+  },
+  "storyCaloriesGoal": " / {goal} kkal",
+  "@storyCaloriesGoal": {
+    "description": "After the bold calories eaten, such as 1 435 / 2 000 kkal. Keep the space at the start.",
+    "placeholders": {
+      "goal": {
+        "type": "String",
+        "example": "2 000"
+      }
+    }
+  },
+  "storyProteinGoal": " / {goal} q",
+  "@storyProteinGoal": {
+    "description": "After the bold grams of protein eaten, such as 40 q / 50 q. Keep the space at the start.",
+    "placeholders": {
+      "goal": {
+        "type": "int",
+        "example": "50"
+      }
+    }
+  },
+  "storyProteinReached": " / {goal} q, hədəf keçildi",
+  "@storyProteinReached": {
+    "description": "The same when the day's protein goal is reached. Keep the space at the start.",
+    "placeholders": {
+      "goal": {
+        "type": "int",
+        "example": "50"
+      }
+    }
+  },
+  "storyMeal": "{slot} · {grams} q",
+  "@storyMeal": {
+    "description": "Under a meal on the \"today's result\" card: the meal of the day and its protein, such as Nahar · 40 q.",
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Nahar"
+      },
+      "grams": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "storyTryStart": "Bunu",
+  "@storyTryStart": {
+    "description": "The light first line of the recipe story card. The bold second line follows it."
+  },
+  "storyTryEnd": "sınamalısan",
+  "@storyTryEnd": {
+    "description": "The bold second line of the recipe story card."
+  },
+  "storyRecipeNumbers": "{kcal} kkal · {protein} q zülal",
+  "@storyRecipeNumbers": {
+    "description": "On the photo of the recipe story card, for one serving.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "example": "953"
+      },
+      "protein": {
+        "type": "int",
+        "example": "26"
+      }
+    }
+  },
+  "storyOpenRecipe": "Resepti Nush-da aç",
+  "@storyOpenRecipe": {
+    "description": "Under the recipe story card, above the empty place for Instagram's link sticker."
+  },
+  "storyProteinEaten": "zülal",
+  "@storyProteinEaten": {
+    "description": "After the large grams of protein on the \"today's result\" card, as in 70 q zülal."
   }
 }

@@ -65,6 +65,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
   void _openDiary() => context.goNamed(AppRoute.diary.name);
 
+  void _share() {
+    unawaited(
+      context.pushNamed(
+        AppRoute.shareRecipe.name,
+        pathParameters: {'id': widget.recipeId},
+      ),
+    );
+  }
+
   void _howToMake() {
     unawaited(
       context.pushNamed(
@@ -181,6 +190,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   .read(favoriteRecipesProvider.notifier)
                   .toggle(widget.recipeId),
               onBasket: _openBasket,
+              onShare: recipe == null ? null : _share,
             ),
           ),
         ),

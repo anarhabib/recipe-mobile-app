@@ -1804,4 +1804,66 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get shareCameraText =>
       'Разреши Nush доступ к камере в настройках телефона.';
+
+  @override
+  String get shareDay => 'Поделиться итогом';
+
+  @override
+  String get shareRecipe => 'Поделиться рецептом';
+
+  @override
+  String get shareShowCalories => 'Показать калории';
+
+  @override
+  String get shareShowCaloriesMore =>
+      'Без них на карточке останется только белок.';
+
+  @override
+  String get storyToday => 'Сегодня';
+
+  @override
+  String get storyDayResult => 'Итог дня';
+
+  @override
+  String get storyCalories => 'Калории';
+
+  @override
+  String get storyProteinName => 'Белок';
+
+  @override
+  String storyCaloriesGoal(String goal) {
+    return ' / $goal ккал';
+  }
+
+  @override
+  String storyProteinGoal(int goal) {
+    return ' / $goal г';
+  }
+
+  @override
+  String storyProteinReached(int goal) {
+    return ' / $goal г, цель достигнута';
+  }
+
+  @override
+  String storyMeal(String slot, int grams) {
+    return '$slot · $grams г';
+  }
+
+  @override
+  String get storyTryStart => 'Это стоит';
+
+  @override
+  String get storyTryEnd => 'попробовать';
+
+  @override
+  String storyRecipeNumbers(int kcal, int protein) {
+    return '$kcal ккал · $protein г белка';
+  }
+
+  @override
+  String get storyOpenRecipe => 'Открой рецепт в Nush';
+
+  @override
+  String get storyProteinEaten => 'белка';
 }

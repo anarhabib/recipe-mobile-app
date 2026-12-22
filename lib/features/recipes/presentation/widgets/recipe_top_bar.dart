@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
@@ -8,8 +9,8 @@ import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
-/// The round buttons over the photo: Back on the left, and on the
-/// right the favorite heart and the basket, which the added dot flies to.
+/// The round buttons over the photo: Back on the left, and on the right
+/// sharing, the favorite heart and the basket, which the added dot flies to.
 class RecipeTopBar extends StatelessWidget {
   const new({
     required this.basketKey,
@@ -18,6 +19,7 @@ class RecipeTopBar extends StatelessWidget {
     required this.onBack,
     required this.onFavorite,
     required this.onBasket,
+    required this.onShare,
     super.key,
   });
 
@@ -31,9 +33,13 @@ class RecipeTopBar extends StatelessWidget {
   final VoidCallback onFavorite;
   final VoidCallback onBasket;
 
+  /// Null while the recipe loads: there is nothing to share yet.
+  final VoidCallback? onShare;
+
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final onShare = this.onShare;
 
     return Row(
       children: [
@@ -43,6 +49,14 @@ class RecipeTopBar extends StatelessWidget {
           onTap: onBack,
         ),
         const Spacer(),
+        if (onShare != null) ...[
+          _RoundButton(
+            icon: Icons.share_outlined,
+            label: texts.shareRecipe,
+            onTap: onShare,
+          ),
+          const SizedBox(width: AppSpacing.gap8),
+        ],
         _RoundButton(
           icon: isFavorite
               ? Icons.favorite_rounded
@@ -95,8 +109,6 @@ class _RoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onPrimary = Theme.of(context).colorScheme.onPrimary;
-
     return Pressable(
       onTap: onTap,
       semanticLabel: label,
@@ -114,7 +126,7 @@ class _RoundButton extends StatelessWidget {
               child: Icon(
                 icon,
                 size: RecipeDetailLayout.headerIcon,
-                color: onPrimary,
+                color: AppColors.onDark,
               ),
             ),
           ),

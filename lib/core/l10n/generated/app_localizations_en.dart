@@ -1777,4 +1777,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareCameraText =>
       'Allow the camera for Nush in your phone\'s settings.';
+
+  @override
+  String get shareDay => 'Share the result';
+
+  @override
+  String get shareRecipe => 'Share the recipe';
+
+  @override
+  String get shareShowCalories => 'Show calories';
+
+  @override
+  String get shareShowCaloriesMore => 'Off, the card shows only your protein.';
+
+  @override
+  String get storyToday => 'Today';
+
+  @override
+  String get storyDayResult => 'The day\'s result';
+
+  @override
+  String get storyCalories => 'Calories';
+
+  @override
+  String get storyProteinName => 'Protein';
+
+  @override
+  String storyCaloriesGoal(String goal) {
+    return ' / $goal kcal';
+  }
+
+  @override
+  String storyProteinGoal(int goal) {
+    return ' / $goal g';
+  }
+
+  @override
+  String storyProteinReached(int goal) {
+    return ' / $goal g, goal reached';
+  }
+
+  @override
+  String storyMeal(String slot, int grams) {
+    return '$slot · $grams g';
+  }
+
+  @override
+  String get storyTryStart => 'You have to';
+
+  @override
+  String get storyTryEnd => 'try this';
+
+  @override
+  String storyRecipeNumbers(int kcal, int protein) {
+    return '$kcal kcal · $protein g protein';
+  }
+
+  @override
+  String get storyOpenRecipe => 'Open the recipe in Nush';
+
+  @override
+  String get storyProteinEaten => 'protein';
 }

@@ -2449,7 +2449,7 @@ abstract class AppLocalizations {
   /// **'Bir az sonra yenidən cəhd et.'**
   String get shareFailedText;
 
-  /// What a screen reader says for the share page's close button, which goes to the Diary.
+  /// What a screen reader says for the share page's close button.
   ///
   /// In az, this message translates to:
   /// **'Bağla'**
@@ -2484,6 +2484,108 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Telefonun ayarlarında Nush üçün kameraya icazə ver.'**
   String get shareCameraText;
+
+  /// The button on the Diary's ring card. It opens the page with the "today's result" story card.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticəni paylaş'**
+  String get shareDay;
+
+  /// Screen reader name of the share button over a recipe's photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti paylaş'**
+  String get shareRecipe;
+
+  /// A switch under the "today's result" story card.
+  ///
+  /// In az, this message translates to:
+  /// **'Kalorini göstər'**
+  String get shareShowCalories;
+
+  /// The small line under "Show calories".
+  ///
+  /// In az, this message translates to:
+  /// **'Söndürsən, kartda yalnız zülal qalır.'**
+  String get shareShowCaloriesMore;
+
+  /// The light first line of the "today's result" card, above the grams of protein.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün'**
+  String get storyToday;
+
+  /// The same line when the card is about a past day, and what a screen reader calls the card.
+  ///
+  /// In az, this message translates to:
+  /// **'Günün nəticəsi'**
+  String get storyDayResult;
+
+  /// Name of the calorie ring on the "today's result" card.
+  ///
+  /// In az, this message translates to:
+  /// **'Kalori'**
+  String get storyCalories;
+
+  /// Name of the protein ring on the "today's result" card.
+  ///
+  /// In az, this message translates to:
+  /// **'Zülal'**
+  String get storyProteinName;
+
+  /// After the bold calories eaten, such as 1 435 / 2 000 kkal. Keep the space at the start.
+  ///
+  /// In az, this message translates to:
+  /// **' / {goal} kkal'**
+  String storyCaloriesGoal(String goal);
+
+  /// After the bold grams of protein eaten, such as 40 q / 50 q. Keep the space at the start.
+  ///
+  /// In az, this message translates to:
+  /// **' / {goal} q'**
+  String storyProteinGoal(int goal);
+
+  /// The same when the day's protein goal is reached. Keep the space at the start.
+  ///
+  /// In az, this message translates to:
+  /// **' / {goal} q, hədəf keçildi'**
+  String storyProteinReached(int goal);
+
+  /// Under a meal on the "today's result" card: the meal of the day and its protein, such as Nahar · 40 q.
+  ///
+  /// In az, this message translates to:
+  /// **'{slot} · {grams} q'**
+  String storyMeal(String slot, int grams);
+
+  /// The light first line of the recipe story card. The bold second line follows it.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunu'**
+  String get storyTryStart;
+
+  /// The bold second line of the recipe story card.
+  ///
+  /// In az, this message translates to:
+  /// **'sınamalısan'**
+  String get storyTryEnd;
+
+  /// On the photo of the recipe story card, for one serving.
+  ///
+  /// In az, this message translates to:
+  /// **'{kcal} kkal · {protein} q zülal'**
+  String storyRecipeNumbers(int kcal, int protein);
+
+  /// Under the recipe story card, above the empty place for Instagram's link sticker.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti Nush-da aç'**
+  String get storyOpenRecipe;
+
+  /// After the large grams of protein on the "today's result" card, as in 70 q zülal.
+  ///
+  /// In az, this message translates to:
+  /// **'zülal'**
+  String get storyProteinEaten;
 }
 
 class _AppLocalizationsDelegate

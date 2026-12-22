@@ -44,12 +44,26 @@ class DiaryScreen extends ConsumerWidget {
     unawaited(opening);
   }
 
+  static void _shareDay(BuildContext context, DateTime day) {
+    unawaited(
+      context.pushNamed(
+        AppRoute.shareDay.name,
+        pathParameters: {'day': _dateText(day)},
+      ),
+    );
+  }
+
+  /// [day] as `yyyy-mm-dd`.
+  static String _dateText(DateTime day) {
+    return day.toIso8601String().substring(0, _dateLength);
+  }
+
   static Future<Object?> _openOwn(
     BuildContext context, {
     String? id,
     DateTime? planDay,
   }) {
-    final day = planDay?.toIso8601String().substring(0, _dateLength);
+    final day = planDay == null ? null : _dateText(planDay);
 
     return context.pushNamed(
       AppRoute.ownMeal.name,
@@ -148,6 +162,7 @@ class DiaryScreen extends ConsumerWidget {
                   removeMeal: controller.removeMeal,
                   removePlan: controller.removePlan,
                   eatPlanned: (plan) => unawaited(controller.eatPlanned(plan)),
+                  shareDay: () => _shareDay(context, state.selectedDay),
                 ),
               ),
               loading: () => const DiaryLoading(),

@@ -397,5 +397,22 @@
   "shareOwnPhoto": "Take my own photo",
   "shareRecipePhoto": "Back to the recipe's photo",
   "shareCameraTitle": "The camera didn't open",
-  "shareCameraText": "Allow the camera for Nush in your phone's settings."
+  "shareCameraText": "Allow the camera for Nush in your phone's settings.",
+  "shareDay": "Share the result",
+  "shareRecipe": "Share the recipe",
+  "shareShowCalories": "Show calories",
+  "shareShowCaloriesMore": "Off, the card shows only your protein.",
+  "storyToday": "Today",
+  "storyDayResult": "The day's result",
+  "storyCalories": "Calories",
+  "storyProteinName": "Protein",
+  "storyCaloriesGoal": " / {goal} kcal",
+  "storyProteinGoal": " / {goal} g",
+  "storyProteinReached": " / {goal} g, goal reached",
+  "storyMeal": "{slot} · {grams} g",
+  "storyTryStart": "You have to",
+  "storyTryEnd": "try this",
+  "storyRecipeNumbers": "{kcal} kcal · {protein} g protein",
+  "storyOpenRecipe": "Open the recipe in Nush",
+  "storyProteinEaten": "protein"
 }
