@@ -18,7 +18,9 @@ Future<bool> _openInBrowser(Uri link) async {
   try {
     return await launchUrl(link, mode: LaunchMode.externalApplication);
   } on PlatformException catch (error) {
-    Logger('linkOpener').warning('Could not open $link', error);
+    // Without the rest: a link can hold the user's shopping list.
+    Logger('linkOpener')
+        .warning('Could not open ${link.scheme}://${link.host}', error);
 
     return false;
   }

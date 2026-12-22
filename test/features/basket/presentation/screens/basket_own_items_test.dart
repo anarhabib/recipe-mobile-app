@@ -8,10 +8,11 @@ import 'package:mise/core/widgets/keep_at_home_button.dart';
 import 'package:mise/core/widgets/toast_island.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/basket/presentation/widgets/count_text.dart';
-import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
+import 'package:mise/features/basket/presentation/widgets/share_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
+import 'package:mise/features/basket/presentation/widgets/whatsapp_button.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../../app/swipe_away.dart';
@@ -23,10 +24,14 @@ const _twoItems =
 void main() {
   late List<String> shared;
   late bool canShare;
+  late List<Uri> opened;
+  late bool hasWhatsApp;
 
   setUp(() {
     shared = [];
     canShare = true;
+    opened = [];
+    hasWhatsApp = true;
   });
 
   Future<void> openBasket(
@@ -52,6 +57,11 @@ void main() {
         shared.add(text);
 
         return canShare;
+      },
+      openLink: (link) async {
+        opened.add(link);
+
+        return hasWhatsApp;
       },
     );
   }
@@ -86,13 +96,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> sendToWhatsApp(WidgetTester tester) async {
+    await tester.tap(find.byType(WhatsAppButton));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('an empty basket takes several items in a row', (tester) async {
     await openBasket(tester);
     expect(find.byType(ShareListButton), findsNothing);
 
     await tester.tap(input);
     await addItem(tester, 'Çörək');
-    expect(find.byType(OrderBar), findsOneWidget);
+    expect(find.byType(ShareBar), findsOneWidget);
     expect(find.text('Səbətin hələ boşdur.'), findsNothing);
     expect(find.text('məhsul alınacaq'), findsOneWidget);
     expect(tester.testTextInput.isVisible, isTrue);
@@ -178,6 +193,28 @@ void main() {
     expect(find.byType(ToastIsland), findsNothing);
   });
 
+  testWidgets('WhatsApp gets the same list, without the share sheet', (
+    tester,
+  ) async {
+    await openBasket(tester, language: 'en', ownItems: _twoItems);
+    await sendToWhatsApp(tester);
+
+    expect(opened.single.scheme, 'whatsapp');
+    expect(opened.single.queryParameters, {
+      'text': '🛒 To buy\n\n▫️ Çörək\n\nnush.',
+    });
+    expect(shared, isEmpty);
+  });
+
+  testWidgets('without WhatsApp the share sheet opens', (tester) async {
+    hasWhatsApp = false;
+    await openBasket(tester, language: 'en', ownItems: _twoItems);
+    await sendToWhatsApp(tester);
+
+    expect(shared, ['🛒 To buy\n\n▫️ Çörək\n\nnush.']);
+    expect(find.byType(ToastIsland), findsNothing);
+  });
+
   testWidgets('without estimates there is no note', (tester) async {
     await openBasket(tester, language: 'en', ownItems: _twoItems);
     await share(tester);
@@ -208,12 +245,12 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('nothing left to buy hides the share button', (tester) async {
+  testWidgets('nothing left to buy hides the share bar', (tester) async {
     await openBasket(tester, ownItems: _twoItems);
     await tester.tap(find.text('Çörək'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ShareListButton), findsNothing);
+    expect(find.byType(ShareBar), findsNothing);
   });
 
   for (final language in ['az', 'ru', 'en']) {

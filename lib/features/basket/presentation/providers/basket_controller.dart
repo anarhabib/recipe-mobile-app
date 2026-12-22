@@ -1,5 +1,4 @@
 import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/data/notify_me.dart';
 import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
@@ -44,7 +43,6 @@ class BasketController extends _$BasketController {
       items: ref.read(shoppingListProvider) ?? const [],
       ownItems: ref.read(ownItemsProvider),
       pantryIds: ref.read(pantryStoreProvider),
-      notifyMe: ref.read(notifyMeProvider),
     );
   }
 
@@ -74,13 +72,5 @@ class BasketController extends _$BasketController {
     if (current == null) return;
 
     ref.read(pantryStoreProvider.notifier).addAll(current.newAtHomeIds);
-  }
-
-  void toggleNotifyMe() {
-    final current = state.value;
-    if (current == null) return;
-
-    ref.read(notifyMeProvider.notifier).toggle();
-    state = AsyncData(current.copyWith(notifyMe: ref.read(notifyMeProvider)));
   }
 }

@@ -4,8 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/shopping_list_text.dart';
-import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
@@ -16,14 +14,14 @@ import 'package:mise/features/basket/presentation/widgets/basket_body.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_header.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
-import 'package:mise/features/basket/presentation/widgets/order_bar.dart';
-import 'package:mise/features/basket/presentation/widgets/order_sheet.dart';
 import 'package:mise/features/basket/presentation/widgets/plan_to_basket_card.dart';
+import 'package:mise/features/basket/presentation/widgets/share_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
 import 'package:mise/features/planner/data/plan_to_buy.dart';
 import 'package:mise/features/planner/domain/services/plan_shopping.dart';
 
-/// The Basket tab: one shopping list for all recipes, and the order bar.
+/// The Basket tab: one shopping list for all recipes, and the bar
+/// that shares it.
 /// Design: `docs/DESIGN.md` §5 for the list, and
 /// `design/screens/Basket.dc.html` for the rest.
 class BasketScreen extends ConsumerWidget {
@@ -39,10 +37,7 @@ class BasketScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          BasketHeader(
-            state: basket.value,
-            onShare: (origin) => _share(context, ref, basket.value, origin),
-          ),
+          BasketHeader(state: basket.value),
           Expanded(
             child: basket.when(
               data: (state) => _Content(state: state),
@@ -63,37 +58,10 @@ class BasketScreen extends ConsumerWidget {
       ),
     );
   }
-
-  /// Opens the share sheet with what is still to buy. [origin] is the place
-  /// of the share button.
-  Future<void> _share(
-    BuildContext context,
-    WidgetRef ref,
-    BasketState? state,
-    Rect? origin,
-  ) async {
-    if (state == null) return;
-
-    final texts = AppLocalizations.of(context);
-    final text = ShoppingListText.write(
-      texts,
-      languageCode: ref.read(appLocaleProvider).languageCode,
-      items: state.items,
-      ownItems: state.ownItems,
-    );
-
-    final isOpen = await ref.read(textSharerProvider)(text, origin: origin);
-    if (isOpen || !context.mounted) return;
-
-    AppToast.show(
-      context,
-      title: texts.shareListError,
-      message: texts.shareListErrorMore,
-    );
-  }
 }
 
-/// The loaded basket. While it is empty, the order bar is left out.
+/// The loaded basket. With nothing left to buy there is nothing to share, so
+/// the bar is left out.
 class _Content extends StatelessWidget {
   const new({required this.state});
 
@@ -101,25 +69,11 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-
     return BasketBody(
       list: RiseIn(order: 1, child: _List(state: state)),
-      orderBar: state.isEmpty
+      shareBar: state.leftCount == 0
           ? null
-          : RiseIn(
-              order: 2,
-              child: OrderBar(
-                onTap: () => showOrderSheet(
-                  context,
-                  onOrdered: () => AppToast.show(
-                    context,
-                    title: texts.basketSaved,
-                    message: texts.basketSavedMore,
-                  ),
-                ),
-              ),
-            ),
+          : RiseIn(order: 2, child: ShareBar(state: state)),
     );
   }
 }

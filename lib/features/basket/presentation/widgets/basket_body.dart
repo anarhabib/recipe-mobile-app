@@ -3,18 +3,18 @@ import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// Places the shopping list, and under it the slim order bar, which stays
+/// Places the shopping list, and under it the share bar, which stays
 /// above the tab bar while the list scrolls.
 ///
 /// The list keeps its place in the tree when the bar appears, so the text
 /// field in it keeps the keyboard.
 class BasketBody extends StatelessWidget {
-  const new({required this.list, required this.orderBar, super.key});
+  const new({required this.list, required this.shareBar, super.key});
 
   final Widget list;
 
-  /// Null while the basket is empty.
-  final Widget? orderBar;
+  /// Null while there is nothing left to buy.
+  final Widget? shareBar;
 
   @override
   Widget build(BuildContext context) {
@@ -25,15 +25,15 @@ class BasketBody extends StatelessWidget {
         MediaQuery.paddingOf(context).bottom -
         keyboard.bottom +
         AppSpacing.gap12;
-    final hasBar = orderBar != null;
+    final hasBar = shareBar != null;
     final bar = Padding(
       padding: .fromLTRB(
-        BasketLayout.orderSide,
+        BasketLayout.shareSide,
         0,
-        BasketLayout.orderSide,
+        BasketLayout.shareSide,
         bottom,
       ),
-      child: orderBar,
+      child: shareBar,
     );
     // Without the bar, the list itself ends above the tab bar.
     final lastList = Padding(
@@ -52,7 +52,7 @@ class BasketBody extends StatelessWidget {
   }
 }
 
-/// Fades the list out just above the order bar, instead of cutting it.
+/// Fades the list out just above the share bar, instead of cutting it.
 class _BottomFade extends StatelessWidget {
   const new({required this.child});
 

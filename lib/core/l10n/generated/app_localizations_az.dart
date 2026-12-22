@@ -580,50 +580,6 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get basketPartner => 'Sifariş tərəfdaşı';
-
-  @override
-  String get basketMarket => 'Wolt Market';
-
-  @override
-  String get basketSoon => 'Tezliklə';
-
-  @override
-  String get basketDelivery => 'Çatdırılma';
-
-  @override
-  String get basketCourier => 'Kuryerlə, qapına';
-
-  @override
-  String get basketAddress => 'Ünvan';
-
-  @override
-  String get basketNoAddress => 'Əlavə edilməyib';
-
-  @override
-  String get basketNotify => 'Wolt qoşulanda xəbər ver';
-
-  @override
-  String get basketOrder => 'Wolt Market ilə sifariş et';
-
-  @override
-  String basketOrderCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'məhsul',
-    );
-    return '$_temp0 · kuryerlə';
-  }
-
-  @override
-  String get basketSaved => 'Siyahın saxlanıldı.';
-
-  @override
-  String get basketSavedMore =>
-      'Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.';
-
-  @override
   String get basketEmpty => 'Səbətin hələ boşdur.';
 
   @override
@@ -797,6 +753,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get shareList => 'Siyahını paylaş';
+
+  @override
+  String get shareListWhatsApp => 'WhatsApp-da paylaş';
 
   @override
   String get shareListEstimates => '≈ təxmini miqdar';

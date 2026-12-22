@@ -29,9 +29,6 @@ abstract final class AppCurves {
   /// The dot that flies to the basket.
   static const fly = Cubic(0.5, 0, 0.4, 1);
 
-  /// The highlight that sweeps once across the order card.
-  static const glint = Cubic(0.4, 0, 0.2, 1);
-
   /// Loops and nudges that go back and forth.
   static const Curve easeInOut = Curves.easeInOut;
 

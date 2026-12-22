@@ -632,51 +632,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get basketPartner => 'Ordering partner';
-
-  @override
-  String get basketMarket => 'Wolt Market';
-
-  @override
-  String get basketSoon => 'Soon';
-
-  @override
-  String get basketDelivery => 'Delivery';
-
-  @override
-  String get basketCourier => 'By courier, to your door';
-
-  @override
-  String get basketAddress => 'Address';
-
-  @override
-  String get basketNoAddress => 'Not added yet';
-
-  @override
-  String get basketNotify => 'Tell me when Wolt is connected';
-
-  @override
-  String get basketOrder => 'Order with Wolt Market';
-
-  @override
-  String basketOrderCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'items',
-      one: 'item',
-    );
-    return '$_temp0 · by courier';
-  }
-
-  @override
-  String get basketSaved => 'Your list is saved.';
-
-  @override
-  String get basketSavedMore =>
-      'Once Wolt Market is connected, your basket goes there in one tap.';
-
-  @override
   String get basketEmpty => 'Your basket is empty.';
 
   @override
@@ -855,6 +810,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareList => 'Share the list';
+
+  @override
+  String get shareListWhatsApp => 'Share on WhatsApp';
 
   @override
   String get shareListEstimates => '≈ estimated amount';

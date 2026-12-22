@@ -197,6 +197,7 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
   - Decided (Anar): the list is shared as a tidy text. A picture in the app's look was tried and dropped: text can be ticked in a notes app, changed and copied. A picture fits sharing a recipe better.
   - Decided (Anar): an own item can have an amount without an extra step. It is typed in the same line, before or after the name ("2 çörək", "süd 1 l"), and is never required.
   - Decided: own items are typed in the first row of the list, also while the basket is empty. The newest comes first. The same name is never listed twice: typing it again moves it up, unticked. They count in every "to buy" number, but are never offered to the pantry.
+  - Changed (Anar, 2026-12-22): sharing moved to the bottom of the basket, in the place of the Wolt order bar: "WhatsApp-da paylaş", and a round button for every other app.
 - [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
 - [x] **3.7 Search and filters** on the seed data, in all three languages.
   - Decided: results show over the open tab while the tab bar keeps the text field (`/search`, `/diary/search`, …). Words are looked for in dish, ingredient and kitchen names; filters are category, kitchen, calories per serving (300, 500, 800) and diet.
@@ -267,6 +268,9 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 You learn: performance profiling, testing, and signing release builds.
 
 ### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
+
+**Set aside (Anar, 2026-12-22):** the app doesn't order for now, and nothing in it mentions Wolt. The Basket shares the list on WhatsApp or in any other app instead. The old order card is in git at `bf09776`.
+
 This phase waits for a partner and needs users first, so Phases 8 to 10 may come before it.
 Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
 - [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.

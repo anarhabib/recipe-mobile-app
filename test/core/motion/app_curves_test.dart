@@ -20,7 +20,6 @@ void main() {
       AppCurves.smoothOut,
       AppCurves.morph,
       AppCurves.fly,
-      AppCurves.glint,
       AppCurves.easeInOut,
       AppCurves.easeOut,
       AppCurves.linear,

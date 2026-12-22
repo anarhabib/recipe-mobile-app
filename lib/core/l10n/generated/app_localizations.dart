@@ -877,78 +877,6 @@ abstract class AppLocalizations {
   /// **'{amount} l'**
   String amountLitres(num amount);
 
-  /// Small label above the market's name.
-  ///
-  /// In az, this message translates to:
-  /// **'Sifariş tərəfdaşı'**
-  String get basketPartner;
-
-  /// The market's name. A brand, not translated.
-  ///
-  /// In az, this message translates to:
-  /// **'Wolt Market'**
-  String get basketMarket;
-
-  /// Tag on the order card: ordering is not possible yet.
-  ///
-  /// In az, this message translates to:
-  /// **'Tezliklə'**
-  String get basketSoon;
-
-  /// Small label above how the order arrives.
-  ///
-  /// In az, this message translates to:
-  /// **'Çatdırılma'**
-  String get basketDelivery;
-
-  /// How the order arrives.
-  ///
-  /// In az, this message translates to:
-  /// **'Kuryerlə, qapına'**
-  String get basketCourier;
-
-  /// Small label above the delivery address.
-  ///
-  /// In az, this message translates to:
-  /// **'Ünvan'**
-  String get basketAddress;
-
-  /// Shown instead of an address when there is none.
-  ///
-  /// In az, this message translates to:
-  /// **'Əlavə edilməyib'**
-  String get basketNoAddress;
-
-  /// Switch on the order card.
-  ///
-  /// In az, this message translates to:
-  /// **'Wolt qoşulanda xəbər ver'**
-  String get basketNotify;
-
-  /// Main button of the Basket. For now it only keeps the list.
-  ///
-  /// In az, this message translates to:
-  /// **'Wolt Market ilə sifariş et'**
-  String get basketOrder;
-
-  /// Second line of the order button. Follows the number of items, which is drawn separately in front.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{məhsul}} · kuryerlə'**
-  String basketOrderCount(int count);
-
-  /// Bold first sentence of the message after tapping the order button.
-  ///
-  /// In az, this message translates to:
-  /// **'Siyahın saxlanıldı.'**
-  String get basketSaved;
-
-  /// Second sentence of the message after tapping the order button.
-  ///
-  /// In az, this message translates to:
-  /// **'Wolt Market qoşulan kimi səbətin bir toxunuşla oraya keçəcək.'**
-  String get basketSavedMore;
-
   /// Shown when the basket has no recipes.
   ///
   /// In az, this message translates to:
@@ -1189,11 +1117,17 @@ abstract class AppLocalizations {
   /// **'Digər reseptlərdə də hazır işarələnəcək. Siyahı Profildədir.'**
   String get recipeKeptAtHomeMore;
 
-  /// Screen reader name of the share button on the Basket. It opens the phone's share sheet.
+  /// Screen reader name of the round button next to it. It opens the phone's share sheet, for every other app.
   ///
   /// In az, this message translates to:
   /// **'Siyahını paylaş'**
   String get shareList;
+
+  /// Main button at the bottom of the Basket. It opens WhatsApp with the shopping list written out. WhatsApp is a brand, not translated.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp-da paylaş'**
+  String get shareListWhatsApp;
 
   /// Near the end of the shared shopping list, when an amount has the sign ≈. Keep the sign.
   ///

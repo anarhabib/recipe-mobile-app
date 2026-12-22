@@ -48,8 +48,7 @@ void main() {
     expect(state().leftRose, isTrue);
   });
 
-  test('a recipe added later appears, and the switch stays on', () async {
-    controller().toggleNotifyMe();
+  test('a recipe added later appears', () async {
     await container
         .read(basketStoreProvider.notifier)
         .add(
@@ -63,7 +62,6 @@ void main() {
 
     expect(state().items.last.ingredient.id, 'eggs');
     expect(state().leftRose, isTrue);
-    expect(state().notifyMe, isTrue);
   });
 
   test('bought things can be kept in the pantry', () async {
@@ -75,13 +73,5 @@ void main() {
     await container.pump();
     expect(container.read(pantryStoreProvider), {'basmati-rice'});
     expect(state().newAtHomeIds, isEmpty);
-  });
-
-  test('the Wolt switch turns on and off', () {
-    controller().toggleNotifyMe();
-    expect(state().notifyMe, isTrue);
-
-    controller().toggleNotifyMe();
-    expect(state().notifyMe, isFalse);
   });
 }
