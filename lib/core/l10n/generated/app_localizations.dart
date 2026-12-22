@@ -319,6 +319,18 @@ abstract class AppLocalizations {
   /// **'Doyumlu'**
   String get categoryHearty;
 
+  /// Meal category: burgers, pizza, wraps and other fast food made at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Fast food'**
+  String get categoryFastFood;
+
+  /// Meal category: pastries and other sweets.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirniyyat'**
+  String get categorySweets;
+
   /// Last choice in the category row. Opens the row of world kitchens.
   ///
   /// In az, this message translates to:
@@ -1884,6 +1896,126 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.'**
   String get goalEmptyBody;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Kolbasa, hə? 👀'**
+  String get jokeMeatTitle1;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaxşı, görmədim say.'**
+  String get jokeMeatBody1;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Kolbasanı tutduq 😄'**
+  String get jokeMeatTitle2;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti dəfə toyuq, danışdıq?'**
+  String get jokeMeatBody2;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə duzludur!'**
+  String get jokeSaltTitle1;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Su içməyi unutma 💧'**
+  String get jokeSaltBody1;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Duzu kim tökdü bura? 😅'**
+  String get jokeSaltTitle2;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir stəkan su iç.'**
+  String get jokeSaltBody2;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Duz bir az çox oldu.'**
+  String get jokeSaltTitle3;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Suyu yaxına qoy 💧'**
+  String get jokeSaltBody3;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Dadlı idi, hə? 😋'**
+  String get jokeFatTitle1;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi bir az yüngül gedək.'**
+  String get jokeFatBody1;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish} 1 : 0 Salat ⚽'**
+  String jokeFatTitle2(String dish);
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti yeməkdə hesabı bərabərləşdir.'**
+  String get jokeFatBody2;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirin şirin yedin 🍰'**
+  String get jokeSugarTitle1;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Sonrakı meyvə olsun, danışdıq?'**
+  String get jokeSugarBody1;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu qədər şəkərlə çaya qənd lazım deyil 😄'**
+  String get jokeSugarTitle2;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəs salat hanı? 🥗'**
+  String get jokeGreensTitle1;
+
+  /// First line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Dadlıdır, sözüm yox.'**
+  String get jokeGreensTitle2;
+
+  /// Second line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body.
+  ///
+  /// In az, this message translates to:
+  /// **'Amma bir xiyar da doğra 🥒'**
+  String get jokeGreensBody2;
 
   /// Small badge: how many weeks the calorie goal was reached every day.
   ///

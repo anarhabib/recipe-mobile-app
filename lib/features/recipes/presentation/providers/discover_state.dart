@@ -40,6 +40,20 @@ abstract class DiscoverState with _$DiscoverState {
         : recipes;
   }
 
+  /// The categories to choose from. Fast food and sweets are left out while
+  /// there are none: with recipes saved before they came, or [healthyOnly].
+  List<MealCategory> get offeredCategories {
+    return MealCategory.values.where(_isOffered).toList();
+  }
+
+  bool _isOffered(MealCategory category) {
+    return switch (category) {
+      .fastFood ||
+      .sweets => CategoryFilter.recipesFor(offered, category).isNotEmpty,
+      _ => true,
+    };
+  }
+
   /// The kitchens to choose from: with [healthyOnly], the ones that have a
   /// healthy dish.
   List<Kitchen> get offeredKitchens {

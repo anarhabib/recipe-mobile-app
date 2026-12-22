@@ -130,6 +130,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryHearty => 'Hearty';
 
   @override
+  String get categoryFastFood => 'Fast food';
+
+  @override
+  String get categorySweets => 'Sweets';
+
+  @override
   String get categoryKitchens => 'Kitchens';
 
   @override
@@ -1304,6 +1310,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goalEmptyBody =>
       'Write it in the diary and see how far your goal is.';
+
+  @override
+  String get jokeMeatTitle1 => 'Sausage, huh? 👀';
+
+  @override
+  String get jokeMeatBody1 => 'Fine, I didn\'t see a thing.';
+
+  @override
+  String get jokeMeatTitle2 => 'Caught the sausage 😄';
+
+  @override
+  String get jokeMeatBody2 => 'Chicken next time, deal?';
+
+  @override
+  String get jokeSaltTitle1 => 'That\'s salty!';
+
+  @override
+  String get jokeSaltBody1 => 'Don\'t forget to drink water 💧';
+
+  @override
+  String get jokeSaltTitle2 => 'Who spilled the salt here? 😅';
+
+  @override
+  String get jokeSaltBody2 => 'Have a glass of water.';
+
+  @override
+  String get jokeSaltTitle3 => 'That was a bit too much salt.';
+
+  @override
+  String get jokeSaltBody3 => 'Keep some water close 💧';
+
+  @override
+  String get jokeFatTitle1 => 'Tasty, wasn\'t it? 😋';
+
+  @override
+  String get jokeFatBody1 => 'Let\'s go a bit lighter now.';
+
+  @override
+  String jokeFatTitle2(String dish) {
+    return '$dish 1 : 0 Salad ⚽';
+  }
+
+  @override
+  String get jokeFatBody2 => 'Level the score at the next meal.';
+
+  @override
+  String get jokeSugarTitle1 => 'That was a sweet one 🍰';
+
+  @override
+  String get jokeSugarBody1 => 'Fruit next, deal?';
+
+  @override
+  String get jokeSugarTitle2 => 'With this much sugar, your tea needs none 😄';
+
+  @override
+  String get jokeGreensTitle1 => 'So where\'s the salad? 🥗';
+
+  @override
+  String get jokeGreensTitle2 => 'Tasty, no argument.';
+
+  @override
+  String get jokeGreensBody2 => 'But slice a cucumber too 🥒';
 
   @override
   String goalWeeks(int count) {

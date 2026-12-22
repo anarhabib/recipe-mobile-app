@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/goal_weeks_badge.dart';
@@ -9,9 +8,9 @@ import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
 import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
+import 'package:mise/features/nutrition/presentation/widgets/diary_meals.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_place.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
+import 'package:mise/features/nutrition/presentation/widgets/food_joke_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
 import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
@@ -60,55 +59,18 @@ class DiaryBody extends StatelessWidget {
             onShare: actions.shareDay,
           ),
         ),
+        if (state.selectedDay == state.today)
+          FoodJokeCard(languageCode: languageCode),
       ],
     );
     final lists = [
       if (!state.isAhead)
-        _Meals(state: state, languageCode: languageCode, actions: actions),
+        DiaryMeals(state: state, languageCode: languageCode, actions: actions),
       if (showsPlans)
         PlanSection(state: state, languageCode: languageCode, actions: actions),
     ];
 
     return DiaryPlace(day: day, lists: lists);
-  }
-}
-
-/// The picked day's meals under their title.
-class _Meals extends StatelessWidget {
-  const new({
-    required this.state,
-    required this.languageCode,
-    required this.actions,
-  });
-
-  final DiaryState state;
-  final String languageCode;
-  final DiaryActions actions;
-
-  @override
-  Widget build(BuildContext context) {
-    final meals = state.meals;
-
-    return Padding(
-      padding: const .only(top: AppSpacing.gap18),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        spacing: AppSpacing.gap10,
-        children: [
-          DiaryListTitle(
-            title: AppLocalizations.of(context).diaryMeals,
-            count: AppLocalizations.of(context).diaryMealCount(meals.length),
-          ),
-          MealList(
-            key: ValueKey((state.weekOffset, state.selectedIndex)),
-            meals: meals,
-            languageCode: languageCode,
-            onOpen: actions.openMeal,
-            onRemove: actions.removeMeal,
-          ),
-        ],
-      ),
-    );
   }
 }
 

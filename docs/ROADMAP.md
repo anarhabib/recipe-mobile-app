@@ -83,7 +83,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | Table | Main fields |
 |---|---|
 | kitchens | id, name, short_name, image |
-| recipes | id, kitchen_id, categories (`bowl`, `breakfast`, `hearty`, `soup`; *fit* is calculated, not stored), title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
+| recipes | id, kitchen_id, categories (`bowl`, `breakfast`, `fast-food`, `hearty`, `soup`, `sweets`; *fit* is calculated, not stored), title, image, time_minutes, difficulty (`easy`, `medium`, `hard`), servings, diets (`halal`, `vegetarian`, `gluten_free`), plate_colors |
 | recipe_steps | recipe_id, step_number, tag, title, text, image, video_url (later), timer_seconds (optional), ingredient_ids |
 | ingredients | id, name, unit (`g`, `piece`, `sheet`, `tbsp`, `clove`), grams_per_unit, calories_per_100g, protein, carbs, fat, fiber (all per 100 g), color, icon (a code such as `rice`), sold (how a market sells it, see `assets/seed/README.md`), is_approximate (the values are from a similar food, so the app shows ≈) |
 | recipe_ingredients | recipe_id, ingredient_id, amount |
@@ -217,6 +217,11 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
 - [x] **4.5 Sync:** favorites, pantry, basket and diary go to the account. What is already on the phone is kept at the first login.
 - [x] **4.6 Google sign-in:** built together with 4.4 and tried from start to finish with a real Google account (2026-12-20). Discover greets a signed-in user by name. Apple's button is built but off; the rest of it moved to Phase 6.
 - [x] **4.7 About 50 real recipes** across 5 kitchens, with steps, ingredients and free-license photos, in all three languages.
+- [ ] **4.8 More recipes** (Anar, 2026-12-22: as many as possible, fast food too, from reliable sources and measured with our healthy rule), in batches:
+  - Fast food made at home: 31 recipes, the category **Fast food** and the American kitchen.
+  - Azerbaijani national dishes from azerbaijan.az: 25 recipes, and the category **Sweets** (Şirniyyat; Anar: "sirniyatlar da ayri basliq olmalidir").
+  - Left: Anar checks the Azerbaijani texts, then both batches are loaded into `nush-dev` once the new app is on the phone.
+  - Next: national dishes that only wait for a good free photo (the vegetable and fruit dolmas, shashandaz, umaj, arishta, sulu khangal, Ordubad roll, Baku gurabiya and others). Anar's own photos would do.
 
 You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
 
@@ -233,6 +238,7 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
   - Done (2026-12-20, from the cloud): design `design/screens/OwnMeal.dc.html`, the Add sheet, the own meal page, ingredient search over all 418, the amount sheet, ≈ everywhere, own meals in the Diary, goals and sync. The migration `own_meals` must be in `nush-dev` before this build runs with an account.
 - [x] **5.5 Weekly planner** inside Diary.
 - [x] **5.6 Recipes for my goals** (from Anar's wish, 2026-12-20): Discover suggests recipes that fit what is left of the day's goals.
+- [x] **5.7 Playful notes** (Anar's idea, 2026-12-22): a user with own goals who eats something that isn't healthy gets a small joke as a notification and on the Diary. Rules in `docs/NUTRITION_GOALS.md`.
 
 You learn: calculations in Dart, dates, forms and validation, and charts.
 

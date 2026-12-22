@@ -5,8 +5,10 @@
 enum RecipeCategory {
   bowl('bowl'),
   breakfast('breakfast'),
+  fastFood('fast-food'),
   hearty('hearty'),
-  soup('soup');
+  soup('soup'),
+  sweets('sweets');
 
   new(this.code);
 

@@ -162,6 +162,14 @@
   "@categoryHearty": {
     "description": "Meal category: filling dishes."
   },
+  "categoryFastFood": "Fast food",
+  "@categoryFastFood": {
+    "description": "Meal category: burgers, pizza, wraps and other fast food made at home."
+  },
+  "categorySweets": "Şirniyyat",
+  "@categorySweets": {
+    "description": "Meal category: pastries and other sweets."
+  },
   "categoryKitchens": "Mətbəxlər",
   "@categoryKitchens": {
     "description": "Last choice in the category row. Opens the row of world kitchens."
@@ -1575,6 +1583,91 @@
   "goalEmptyBody": "Gündəliyə yaz, hədəfinə nə qədər qaldığını görəsən.",
   "@goalEmptyBody": {
     "description": "Notification in the evening when the diary is empty."
+  },
+  "jokeMeatTitle1": "Kolbasa, hə? 👀",
+  "@jokeMeatTitle1": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeMeatBody1": "Yaxşı, görmədim say.",
+  "@jokeMeatBody1": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeMeatTitle2": "Kolbasanı tutduq 😄",
+  "@jokeMeatTitle2": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeMeatBody2": "Növbəti dəfə toyuq, danışdıq?",
+  "@jokeMeatBody2": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has processed meat (sausage, ham, bacon). Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltTitle1": "Nə duzludur!",
+  "@jokeSaltTitle1": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltBody1": "Su içməyi unutma 💧",
+  "@jokeSaltBody1": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltTitle2": "Duzu kim tökdü bura? 😅",
+  "@jokeSaltTitle2": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltBody2": "Bir stəkan su iç.",
+  "@jokeSaltBody2": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltTitle3": "Duz bir az çox oldu.",
+  "@jokeSaltTitle3": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSaltBody3": "Suyu yaxına qoy 💧",
+  "@jokeSaltBody3": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much salt. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeFatTitle1": "Dadlı idi, hə? 😋",
+  "@jokeFatTitle1": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeFatBody1": "İndi bir az yüngül gedək.",
+  "@jokeFatBody1": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeFatTitle2": "{dish} 1 : 0 Salat ⚽",
+  "@jokeFatTitle2": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "jokeFatBody2": "Növbəti yeməkdə hesabı bərabərləşdir.",
+  "@jokeFatBody2": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much saturated fat. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSugarTitle1": "Şirin şirin yedin 🍰",
+  "@jokeSugarTitle1": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSugarBody1": "Sonrakı meyvə olsun, danışdıq?",
+  "@jokeSugarBody1": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeSugarTitle2": "Bu qədər şəkərlə çaya qənd lazım deyil 😄",
+  "@jokeSugarTitle2": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has far too much added sugar. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeGreensTitle1": "Bəs salat hanı? 🥗",
+  "@jokeGreensTitle1": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeGreensTitle2": "Dadlıdır, sözüm yox.",
+  "@jokeGreensTitle2": {
+    "description": "First line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body."
+  },
+  "jokeGreensBody2": "Amma bir xiyar da doğra 🥒",
+  "@jokeGreensBody2": {
+    "description": "Second line of a short message in a notification and in the Diary, when a dish has few vegetables. Sounds like a friend, not like an ad. Never about the person's body."
   },
   "goalWeeks": "{count, plural, other{{count} həftə hədəfdə}}",
   "@goalWeeks": {

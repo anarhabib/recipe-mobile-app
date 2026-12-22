@@ -1,6 +1,8 @@
 import 'package:mise/features/recipes/domain/entities/health_limit.dart';
+import 'package:mise/features/recipes/domain/entities/health_problem.dart';
 import 'package:mise/features/recipes/domain/entities/health_warning.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/services/serving_health.dart';
 
 /// Whether a dish is healthy. Calories don't count: a big plate of beans is
@@ -38,11 +40,56 @@ abstract final class HealthyCheck {
     return _servingOf(recipe)?.warnings ?? const [];
   }
 
-  /// Null when an ingredient's facts are unknown.
+  /// The main reason why [recipe] isn't healthy. Null for a healthy dish,
+  /// and when that isn't certain because an ingredient's facts are unknown.
+  static HealthProblem? problemOf(Recipe recipe) {
+    final serving = _servingOf(recipe);
+    if (serving == null) return null;
+
+    final isShortOfFresh = serving.freshPortions < _enoughFresh;
+
+    return _excessOf(serving) ?? (isShortOfFresh ? .fewVegetables : null);
+  }
+
+  /// The same for one part of the day, such as an own meal of [lines]. Only
+  /// too much of something counts: a boiled egg needs no vegetables.
+  static HealthProblem? excessOf(
+    List<RecipeIngredient> lines, {
+    required int servings,
+  }) {
+    final serving = _servingOfLines(lines, servings: servings);
+
+    return serving == null ? null : _excessOf(serving);
+  }
+
+  static HealthProblem? _excessOf(ServingHealth serving) {
+    if (serving.hasProcessedMeat) return .processedMeat;
+
+    for (final limit in HealthLimit.values) {
+      if (serving.amountOf(limit) <= limit.most) continue;
+
+      return switch (limit) {
+        .salt => .salt,
+        .saturates => .saturates,
+        .addedSugar => .addedSugar,
+      };
+    }
+
+    return null;
+  }
+
   static ServingHealth? _servingOf(Recipe recipe) {
+    return _servingOfLines(recipe.ingredients, servings: recipe.servings);
+  }
+
+  /// Null when an ingredient's facts are unknown.
+  static ServingHealth? _servingOfLines(
+    List<RecipeIngredient> lines, {
+    required int servings,
+  }) {
     final serving = ServingHealth();
 
-    for (final line in recipe.ingredients) {
+    for (final line in lines) {
       final ingredient = line.ingredient;
       if (ingredient.id == _waterId) continue;
 
@@ -52,7 +99,7 @@ abstract final class HealthyCheck {
       serving.add(
         ingredient,
         facts,
-        line.amount * ingredient.gramsPerUnit / recipe.servings,
+        line.amount * ingredient.gramsPerUnit / servings,
       );
     }
 

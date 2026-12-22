@@ -22,6 +22,8 @@ One serving (without tap water) must have all of this:
 
 **The note** (`HealthNote`) stands under the nutrition card on Recipe detail while "Only healthy dishes" is on: "Duzu çoxdur: porsiyada 2,5 q". It comes for every dish above the first column. A healthy dish also gets advice: "Daha sağlam olması üçün azalda bilərsən: Soya sousu". It names only what a cook can use less of (oil, butter, sauce, cheese, sugar) and only when that brings at least a quarter of the total; never the eggs, the lean meat or the main part of the dish.
 
+**The joke** (`HealthyCheck.problemOf`, `docs/NUTRITION_GOALS.md`) names the main reason why a dish isn't healthy: processed meat, then salt, saturated fat, added sugar, and last too few vegetables.
+
 The portions are in `FoodGroup`. An ingredient without the facts makes the dish not healthy.
 
 ## Adding a recipe
@@ -47,7 +49,7 @@ Whether a dish is healthy is never typed in: the app works it out, and the note 
 
 So the app must never say that the FDA or WHO approved a dish.
 
-- The FDA asks a meal for three kinds of food and three portions. With that only about 5 of our 50 recipes pass, so we ask for two.
+- The FDA asks a meal for three kinds of food and three portions. With that only about 5 of our first 50 recipes passed, so we ask for two.
 - The FDA names only game meat, because other meat isn't its job. We count lean chicken, beef and lamb the same way. Fatty meat doesn't count as good food.
 - The limits are the ones for a whole meal, also for a small dish.
 - 80 g for a portion of vegetables is the WHO's; the FDA measures half a cup.
@@ -58,9 +60,9 @@ So the app must never say that the FDA or WHO approved a dish.
 
 ## What it can't know
 
-- **Salt that the cook adds.** 48 of the 50 recipes don't list it, so a dish can be saltier than we count.
+- **Salt that the cook adds.** 48 of the first 50 recipes don't list it; the newer ones do when their source does, so a dish can be saltier than we count.
 - Trans fat, and how much an ingredient was processed.
 
 ## Now
 
-34 of the 50 recipes pass, 20 of them with a note; `test/assets/seed/healthy_recipes_test.dart` lists them. The salt from soy sauce is counted but the cook's salt in other dishes isn't, so the two can't be compared exactly. The other 16 have too few vegetables or too little good food, except spinach chighirtma (13 g of saturated fat, from butter).
+52 of the 106 recipes pass, 36 of them with a note; `test/assets/seed/healthy_recipes_test.dart` lists them. The salt from soy sauce is counted but the cook's salt in other dishes isn't, so the two can't be compared exactly. Of the first 50, the other 16 have too few vegetables or too little good food, except spinach chighirtma (13 g of saturated fat, from butter). Of the 31 fast food recipes 14 pass, 12 of them with a note. Of the 25 national dishes from azerbaijan.az 4 pass, all with a note, and none of the sweets does. The rest fail as fast food usually does: too few vegetables, and in the cheeseburger, the pide, the kumpir and the meat qutab also too much saturated fat. The hot dog is processed meat.

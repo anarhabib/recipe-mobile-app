@@ -38,6 +38,8 @@ void main() {
       'three-bean-chili',
       'black-bean-bowl',
       'choban-salad',
+      'oven-fish-and-chips',
+      'southwest-turkey-burger',
     });
     // A lot of salt or saturated fat.
     expect(withNote, {
@@ -61,6 +63,22 @@ void main() {
       'red-lentil-soup',
       'three-sisters-dolma',
       'tortilla-soup',
+      'balik-ekmek',
+      'beef-tacos',
+      'beetroot-fisinjan',
+      'chicken-durum',
+      'chicken-okonomiyaki',
+      'chicken-plov',
+      'chicken-quesadillas',
+      'chicken-yakisoba',
+      'crispy-chicken-burger',
+      'loaded-nachos',
+      'pizza-margherita',
+      'spinach-cheese-gozleme',
+      'sturgeon-kebab',
+      'tantuni',
+      'tika-kebab',
+      'vegetable-pizza',
     });
     // Healthy isn't the same as low in calories: the bowl has 708 kcal.
     final bowl = healthy.singleWhere((it) => it.id == 'black-bean-bowl');

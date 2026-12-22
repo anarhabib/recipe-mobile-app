@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/features/recipes/domain/entities/food_group.dart';
 import 'package:mise/features/recipes/domain/entities/health_facts.dart';
 import 'package:mise/features/recipes/domain/entities/health_limit.dart';
+import 'package:mise/features/recipes/domain/entities/health_problem.dart';
 import 'package:mise/features/recipes/domain/entities/health_warning.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/services/healthy_check.dart';
@@ -131,5 +132,43 @@ void main() {
 
     expect(_isHealthy([...good, unknown]), isFalse);
     expect(_isHealthy([]), isFalse);
+  });
+
+  test('the main reason why a dish is not healthy', () {
+    HealthProblem? problemOf(List<RecipeIngredient> lines) {
+      return HealthyCheck.problemOf(testRecipe(ingredients: lines));
+    }
+
+    expect(problemOf(good), isNull);
+    expect(problemOf([_line(.other, 100)]), HealthProblem.fewVegetables);
+    expect(
+      problemOf([...good, _line(.other, 50, salt: 6)]),
+      HealthProblem.salt,
+    );
+    expect(
+      problemOf([...good, _line(.other, 50, saturates: 12)]),
+      HealthProblem.saturates,
+    );
+    expect(
+      problemOf([...good, _line(.addedSugar, 50, sugars: 26)]),
+      HealthProblem.addedSugar,
+    );
+    expect(
+      problemOf([_line(.processedMeat, 50, salt: 6)]),
+      HealthProblem.processedMeat,
+    );
+    // Nothing is certain without the facts.
+    expect(
+      problemOf([RecipeIngredient(amount: 1, ingredient: testIngredient())]),
+      isNull,
+    );
+  });
+
+  test('an own meal only has too much of something', () {
+    final fatty = [_line(.other, 100, saturates: 20)];
+
+    expect(HealthyCheck.excessOf([_line(.egg, 50)], servings: 1), isNull);
+    expect(HealthyCheck.excessOf(fatty, servings: 1), HealthProblem.saturates);
+    expect(HealthyCheck.excessOf(fatty, servings: 2), isNull);
   });
 }

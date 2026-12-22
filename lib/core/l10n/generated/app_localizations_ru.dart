@@ -129,6 +129,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get categoryHearty => 'Сытное';
 
   @override
+  String get categoryFastFood => 'Фастфуд';
+
+  @override
+  String get categorySweets => 'Сладости';
+
+  @override
   String get categoryKitchens => 'Кухни';
 
   @override
@@ -1325,6 +1331,68 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get goalEmptyBody =>
       'Запишите в дневник и узнайте, сколько осталось до цели.';
+
+  @override
+  String get jokeMeatTitle1 => 'Колбаса, да? 👀';
+
+  @override
+  String get jokeMeatBody1 => 'Ладно, считайте, что никто не видел.';
+
+  @override
+  String get jokeMeatTitle2 => 'Колбаса поймана 😄';
+
+  @override
+  String get jokeMeatBody2 => 'В следующий раз курица, договорились?';
+
+  @override
+  String get jokeSaltTitle1 => 'Как солоно!';
+
+  @override
+  String get jokeSaltBody1 => 'Не забудьте попить воды 💧';
+
+  @override
+  String get jokeSaltTitle2 => 'Кто сюда столько соли насыпал? 😅';
+
+  @override
+  String get jokeSaltBody2 => 'Выпейте стакан воды.';
+
+  @override
+  String get jokeSaltTitle3 => 'Соли вышло многовато.';
+
+  @override
+  String get jokeSaltBody3 => 'Держите воду поближе 💧';
+
+  @override
+  String get jokeFatTitle1 => 'Вкусно было, да? 😋';
+
+  @override
+  String get jokeFatBody1 => 'Теперь что-нибудь полегче.';
+
+  @override
+  String jokeFatTitle2(String dish) {
+    return '$dish 1 : 0 Салат ⚽';
+  }
+
+  @override
+  String get jokeFatBody2 => 'Сравняйте счёт в следующий раз.';
+
+  @override
+  String get jokeSugarTitle1 => 'Сладко получилось 🍰';
+
+  @override
+  String get jokeSugarBody1 => 'Дальше фрукты, договорились?';
+
+  @override
+  String get jokeSugarTitle2 => 'С таким десертом чаю сахар не нужен 😄';
+
+  @override
+  String get jokeGreensTitle1 => 'А где же салат? 🥗';
+
+  @override
+  String get jokeGreensTitle2 => 'Вкусно, спору нет.';
+
+  @override
+  String get jokeGreensBody2 => 'Но и огурчик нарежьте 🥒';
 
   @override
   String goalWeeks(int count) {

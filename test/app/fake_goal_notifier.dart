@@ -8,6 +8,7 @@ class FakeGoalNotifier implements GoalNotifier {
   bool isAllowed;
   int asked = 0;
   final List<GoalNotice> shown = [];
+  final List<GoalNotice> jokes = [];
   List<PlannedGoalNotice> planned = [];
 
   @override
@@ -19,6 +20,9 @@ class FakeGoalNotifier implements GoalNotifier {
 
   @override
   Future<void> show(GoalNotice notice) async => shown.add(notice);
+
+  @override
+  Future<void> joke(GoalNotice joke) async => jokes.add(joke);
 
   @override
   Future<void> plan(List<PlannedGoalNotice> notices) async {

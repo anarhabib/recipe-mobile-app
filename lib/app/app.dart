@@ -13,6 +13,7 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_theme.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/food_joke_notices.dart';
 import 'package:mise/features/nutrition/data/goal_notices.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/domain/entities/account_state.dart';
@@ -39,7 +40,8 @@ class _AppState extends ConsumerState<App> {
     // Listening keeps them at work while the app is open.
     ref
       ..listenManual(accountSyncProvider, (_, _) {})
-      ..listenManual(goalNoticesProvider, (_, _) {});
+      ..listenManual(goalNoticesProvider, (_, _) {})
+      ..listenManual(foodJokeNoticesProvider, (_, _) {});
     _lifecycle = AppLifecycleListener(
       onResume: _onResume,
       onHide: () => unawaited(ref.read(accountSyncProvider.notifier).onHide()),

@@ -10,7 +10,14 @@ import 'seed_json.dart';
 const _units = {'g', 'piece', 'sheet', 'tbsp', 'clove'};
 const _difficulties = {'easy', 'medium', 'hard'};
 const _diets = {'halal', 'vegetarian', 'gluten_free'};
-const _categories = {'bowl', 'breakfast', 'hearty', 'soup'};
+const _categories = {
+  'bowl',
+  'breakfast',
+  'fast-food',
+  'hearty',
+  'soup',
+  'sweets',
+};
 final _hexColor = RegExp(r'^#[0-9A-F]{6}$');
 
 void main() {
@@ -28,9 +35,9 @@ void main() {
     recipes = listOf(seed, 'recipes');
   });
 
-  test('has 5 kitchens and 50 recipes', () {
-    expect(kitchens, hasLength(5));
-    expect(recipes, hasLength(50));
+  test('has 6 kitchens and 106 recipes', () {
+    expect(kitchens, hasLength(6));
+    expect(recipes, hasLength(106));
   });
 
   test('ids are unique in every list', () {
