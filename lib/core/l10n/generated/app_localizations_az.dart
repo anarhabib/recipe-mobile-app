@@ -1218,6 +1218,51 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dayMissed => 'hədəfdən kənar';
 
   @override
+  String dayNoteReached(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Hədəfə çatmısan: $eatenString / $goalString kkal';
+  }
+
+  @override
+  String dayNoteOver(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Hədəfi keçmisən: $eatenString / $goalString kkal';
+  }
+
+  @override
+  String dayNoteUnder(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Hədəfə çatmamısan: $eatenString / $goalString kkal';
+  }
+
+  @override
+  String get dayLegendReached => 'hədəfə çatılan gün';
+
+  @override
+  String get dayLegendMissed => 'hədəfdən kənar gün';
+
+  @override
   String noteSalt(String grams) {
     return 'Duzu çoxdur: porsiyada $grams q';
   }

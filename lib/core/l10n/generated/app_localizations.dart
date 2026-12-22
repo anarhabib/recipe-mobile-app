@@ -1867,6 +1867,36 @@ abstract class AppLocalizations {
   /// **'hədəfdən kənar'**
   String get dayMissed;
 
+  /// Line under the week in the Diary: the picked day's calories were within a tenth of the goal.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmısan: {eaten} / {goal} kkal'**
+  String dayNoteReached(int eaten, int goal);
+
+  /// The same line when more than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfi keçmisən: {eaten} / {goal} kkal'**
+  String dayNoteOver(int eaten, int goal);
+
+  /// The same line when less than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmamısan: {eaten} / {goal} kkal'**
+  String dayNoteUnder(int eaten, int goal);
+
+  /// Under the week, next to the green check: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfə çatılan gün'**
+  String get dayLegendReached;
+
+  /// Under the week, next to the red line: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfdən kənar gün'**
+  String get dayLegendMissed;
+
   /// Small note on Recipe detail.
   ///
   /// In az, this message translates to:

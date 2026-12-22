@@ -7,6 +7,7 @@ import 'package:mise/core/widgets/goal_weeks_badge.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
@@ -143,6 +144,7 @@ class _Week extends StatelessWidget {
           languageCode: languageCode,
           onSelected: actions.selectDay,
         ),
+        DayResultNote(state: state),
       ],
     );
   }

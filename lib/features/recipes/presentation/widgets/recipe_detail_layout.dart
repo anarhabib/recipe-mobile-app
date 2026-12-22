@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_spacing.dart';
@@ -30,9 +32,6 @@ abstract final class RecipeDetailLayout {
   /// The photo runs this far under the sheet's round top corners.
   static const photoOverlap = 36.0;
 
-  /// The photo settles from this zoom when the screen opens from a link.
-  static const photoSettle = 1.04;
-
   /// The dark shade at the top of the photo, behind the round buttons.
   static const shadeHeight = 140.0;
   static const shadeAlpha = 0.45;
@@ -46,8 +45,8 @@ abstract final class RecipeDetailLayout {
   static const sheetSide = 22.0;
   static const titleGap = 2.0;
 
-  /// Room under the last row, so it can scroll above the bottom buttons.
-  static const scrollEnd = 120.0;
+  /// Between the last row and the bottom buttons' bar, scrolled to the end.
+  static const double scrollGap = AppSpacing.gap22;
   static const handleWidth = 40.0;
   static const handleHeight = 5.0;
   static const handleTop = 10.0;
@@ -83,6 +82,20 @@ abstract final class RecipeDetailLayout {
   static const inBasketFill = 0.6;
   static const inBasketBorder = 2.0;
   static const morphScale = 0.96;
+
+  /// The space under the bottom buttons. [safeBottom] is what the phone
+  /// keeps free, such as for an iPhone's home bar.
+  static double footerBottom(double safeBottom) {
+    return math.max(AppSpacing.navBottom, safeBottom + AppSpacing.gap12);
+  }
+
+  /// Room under the last row, so it can scroll above the bottom buttons.
+  static double scrollEnd(double safeBottom) {
+    return footerTop +
+        AppSpacing.ctaHeight +
+        footerBottom(safeBottom) +
+        scrollGap;
+  }
 
   /// The photo and sheet on a screen of [size]. The design is 390 × 844;
   /// shorter phones keep the same shares. Pulled up, the sheet stops under

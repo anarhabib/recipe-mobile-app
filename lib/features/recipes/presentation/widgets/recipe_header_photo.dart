@@ -1,10 +1,7 @@
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/animate_once.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
@@ -15,7 +12,7 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.
 ///
 /// Coming from Discover, the card's photo flies here and its round corners
 /// open into this rectangle (animation 11). Opened from a link, the photo
-/// settles from a slight zoom and fades in instead.
+/// fades in instead.
 class RecipeHeaderPhoto extends StatelessWidget {
   const new({required this.recipe, required this.languageCode, super.key});
 
@@ -30,30 +27,14 @@ class RecipeHeaderPhoto extends StatelessWidget {
       image: true,
       label: recipe.title.resolve(languageCode),
       excludeSemantics: true,
-      child: Hero(
-        tag: 'photo-${recipe.id}',
-        flightShuttleBuilder: (context, animation, direction, from, to) =>
-            _RoundingPhoto(animation: animation, child: photo),
-        child: Stack(
-          fit: .expand,
-          children: [
-            photo
-                .animateOnce(context)
-                .fadeIn(
-                  duration: AppDurations.heroEnter,
-                  curve: AppCurves.smoothOut,
-                )
-                .scale(
-                  begin: const Offset(
-                    RecipeDetailLayout.photoSettle,
-                    RecipeDetailLayout.photoSettle,
-                  ),
-                  end: const Offset(1, 1),
-                  duration: AppDurations.heroEnter,
-                  curve: AppCurves.smoothOut,
-                ),
-            const _TopShade(),
-          ],
+      // Around the Hero, so it has ended when a flying photo lands.
+      child: RiseIn(
+        distance: 0,
+        child: Hero(
+          tag: 'photo-${recipe.id}',
+          flightShuttleBuilder: (context, animation, direction, from, to) =>
+              _RoundingPhoto(animation: animation, child: photo),
+          child: Stack(fit: .expand, children: [photo, const _TopShade()]),
         ),
       ),
     );
