@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/widgets/dish_mesh.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 
@@ -17,7 +18,6 @@ class OwnMealStandIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = summary.icon;
-    final white = Theme.of(context).colorScheme.onPrimary;
 
     return DishMesh(
       colors: [for (final color in summary.colors) Color(color)],
@@ -33,7 +33,7 @@ class OwnMealStandIn extends StatelessWidget {
               width: size,
               height: size,
               excludeFromSemantics: true,
-              colorFilter: .mode(white, .srcIn),
+              colorFilter: const .mode(AppColors.onDark, .srcIn),
             ),
           );
         },

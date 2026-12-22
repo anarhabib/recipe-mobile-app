@@ -397,5 +397,22 @@
   "shareOwnPhoto": "Снять своё фото",
   "shareRecipePhoto": "Вернуть фото рецепта",
   "shareCameraTitle": "Камера не открылась",
-  "shareCameraText": "Разреши Nush доступ к камере в настройках телефона."
+  "shareCameraText": "Разреши Nush доступ к камере в настройках телефона.",
+  "shareDay": "Поделиться итогом",
+  "shareRecipe": "Поделиться рецептом",
+  "shareShowCalories": "Показать калории",
+  "shareShowCaloriesMore": "Без них на карточке останется только белок.",
+  "storyToday": "Сегодня",
+  "storyDayResult": "Итог дня",
+  "storyCalories": "Калории",
+  "storyProteinName": "Белок",
+  "storyCaloriesGoal": " / {goal} ккал",
+  "storyProteinGoal": " / {goal} г",
+  "storyProteinReached": " / {goal} г, цель достигнута",
+  "storyMeal": "{slot} · {grams} г",
+  "storyTryStart": "Это стоит",
+  "storyTryEnd": "попробовать",
+  "storyRecipeNumbers": "{kcal} ккал · {protein} г белка",
+  "storyOpenRecipe": "Открой рецепт в Nush",
+  "storyProteinEaten": "белка"
 }

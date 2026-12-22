@@ -12,17 +12,27 @@ import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_rings.dart';
 import 'package:mise/features/nutrition/presentation/widgets/goal_line.dart';
+import 'package:mise/features/nutrition/presentation/widgets/ring_share_button.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 
 /// The dark glass card with the day's rings and what they mean.
 class RingCard extends ConsumerWidget {
-  const new({required this.eaten, required this.languageCode, super.key});
+  const new({
+    required this.eaten,
+    required this.languageCode,
+    this.onShare,
+    super.key,
+  });
 
   final Nutrition eaten;
   final String languageCode;
 
+  /// Null shows no share button.
+  final VoidCallback? onShare;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final onShare = this.onShare;
     final goals = ref.watch(dailyGoalsStoreProvider);
     const light = AppColors.onDark;
 
@@ -36,21 +46,28 @@ class RingCard extends ConsumerWidget {
         blurred: false,
         child: Padding(
           padding: const .all(AppSpacing.screenSide),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: .stretch,
             spacing: AppSpacing.gap16,
             children: [
-              DiaryRings(
-                eaten: eaten,
-                goals: goals,
-                languageCode: languageCode,
+              Row(
+                spacing: AppSpacing.gap16,
+                children: [
+                  DiaryRings(
+                    eaten: eaten,
+                    goals: goals,
+                    languageCode: languageCode,
+                  ),
+                  Expanded(
+                    child: _Goals(
+                      eaten: eaten,
+                      goals: goals,
+                      languageCode: languageCode,
+                    ),
+                  ),
+                ],
               ),
-              Expanded(
-                child: _Goals(
-                  eaten: eaten,
-                  goals: goals,
-                  languageCode: languageCode,
-                ),
-              ),
+              if (onShare != null) RingShareButton(onTap: onShare),
             ],
           ),
         ),

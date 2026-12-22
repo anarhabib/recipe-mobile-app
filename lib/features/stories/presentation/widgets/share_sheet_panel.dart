@@ -15,17 +15,17 @@ import 'package:mise/features/stories/presentation/widgets/share_main_button.dar
 class ShareSheetPanel extends StatelessWidget {
   const new({
     required this.preview,
-    required this.photoRow,
     required this.onInstagram,
     required this.onOtherApp,
     required this.onSave,
+    this.option,
     super.key,
   });
 
   final Widget preview;
 
-  /// Switches between the recipe's photo and the user's own.
-  final Widget photoRow;
+  /// What can be changed on the card, such as the photo on it.
+  final Widget? option;
   final VoidCallback onInstagram;
   final VoidCallback onOtherApp;
   final VoidCallback onSave;
@@ -33,6 +33,7 @@ class ShareSheetPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final option = this.option;
     final bottom = MediaQuery.paddingOf(context).bottom + AppSpacing.gap16;
 
     return ClipRRect(
@@ -53,7 +54,7 @@ class ShareSheetPanel extends StatelessWidget {
               const SheetGrab(),
               RiseIn(child: _Title(texts: texts)),
               RiseIn(order: 1, child: preview),
-              RiseIn(order: 2, child: photoRow),
+              if (option != null) RiseIn(order: 2, child: option),
               RiseIn(
                 order: 3,
                 child: ShareMainButton(

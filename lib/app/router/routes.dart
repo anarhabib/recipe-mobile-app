@@ -57,7 +57,13 @@ enum AppRoute {
   cook('/recipe/:id/cook'),
 
   /// After the last step: "Enjoy your meal!" and sharing the story card.
-  cooked('/recipe/:id/cooked');
+  cooked('/recipe/:id/cooked'),
+
+  /// Sharing the "try this" story card of one recipe.
+  shareRecipe('/recipe/:id/share'),
+
+  /// Sharing the "today's result" story card of one day, as `yyyy-mm-dd`.
+  shareDay('/share/day/:day');
 
   new(this.path);
 

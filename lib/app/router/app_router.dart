@@ -26,6 +26,8 @@ import 'package:mise/features/recipes/presentation/screens/discover_screen.dart'
 import 'package:mise/features/recipes/presentation/screens/favorites_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/search_screen.dart';
 import 'package:mise/features/stories/presentation/screens/cooked_share_screen.dart';
+import 'package:mise/features/stories/presentation/screens/day_share_screen.dart';
+import 'package:mise/features/stories/presentation/screens/recipe_share_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -66,6 +68,26 @@ GoRouter appRouter(Ref ref) {
           context,
           state,
           CookedShareScreen(recipeId: state.pathParameters['id'] ?? ''),
+        ),
+      ),
+      GoRoute(
+        path: AppRoute.shareRecipe.path,
+        name: AppRoute.shareRecipe.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          RecipeShareScreen(recipeId: state.pathParameters['id'] ?? ''),
+        ),
+      ),
+      GoRoute(
+        path: AppRoute.shareDay.path,
+        name: AppRoute.shareDay.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          DayShareScreen(
+            day: DateTime.tryParse(state.pathParameters['day'] ?? ''),
+          ),
         ),
       ),
       _above(AppRoute.photoCredits, const PhotoCreditsScreen()),

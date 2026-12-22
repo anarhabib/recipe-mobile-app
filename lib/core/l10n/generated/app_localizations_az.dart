@@ -1675,4 +1675,65 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get shareCameraText =>
       'Telefonun ayarlarında Nush üçün kameraya icazə ver.';
+
+  @override
+  String get shareDay => 'Nəticəni paylaş';
+
+  @override
+  String get shareRecipe => 'Resepti paylaş';
+
+  @override
+  String get shareShowCalories => 'Kalorini göstər';
+
+  @override
+  String get shareShowCaloriesMore => 'Söndürsən, kartda yalnız zülal qalır.';
+
+  @override
+  String get storyToday => 'Bu gün';
+
+  @override
+  String get storyDayResult => 'Günün nəticəsi';
+
+  @override
+  String get storyCalories => 'Kalori';
+
+  @override
+  String get storyProteinName => 'Zülal';
+
+  @override
+  String storyCaloriesGoal(String goal) {
+    return ' / $goal kkal';
+  }
+
+  @override
+  String storyProteinGoal(int goal) {
+    return ' / $goal q';
+  }
+
+  @override
+  String storyProteinReached(int goal) {
+    return ' / $goal q, hədəf keçildi';
+  }
+
+  @override
+  String storyMeal(String slot, int grams) {
+    return '$slot · $grams q';
+  }
+
+  @override
+  String get storyTryStart => 'Bunu';
+
+  @override
+  String get storyTryEnd => 'sınamalısan';
+
+  @override
+  String storyRecipeNumbers(int kcal, int protein) {
+    return '$kcal kkal · $protein q zülal';
+  }
+
+  @override
+  String get storyOpenRecipe => 'Resepti Nush-da aç';
+
+  @override
+  String get storyProteinEaten => 'zülal';
 }

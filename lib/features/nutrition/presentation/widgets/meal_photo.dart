@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/core/widgets/own_meal_stand_in.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_stand_in.dart';
 
 /// A dish's photo as a small rounded square. An own meal has its colors
 /// instead.

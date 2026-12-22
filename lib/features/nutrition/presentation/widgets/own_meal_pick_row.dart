@@ -4,11 +4,11 @@ import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/core/widgets/own_meal_stand_in.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/core/widgets/step_button.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_stand_in.dart';
 
 /// One saved own meal on the Add sheet. A tap opens it, + writes down one
 /// serving now.

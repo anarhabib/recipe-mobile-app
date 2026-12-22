@@ -75,6 +75,62 @@ abstract final class AppStoryTypography {
     letterSpacing: -0.4,
   );
 
+  /// "nush" alone, on the cards without a pill.
+  static const wordmark = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 19,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.5,
+  );
+
+  /// "Bu gün" and "zülal" around the day's grams of protein.
+  static const dayWords = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 28,
+    height: 1,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.8,
+  );
+
+  static const dayNumber = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 68,
+    height: 1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -2,
+  );
+
+  static const goalNumber = TextStyle(
+    fontFamily: AppTypography.bodyFont,
+    fontSize: 17,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+  );
+
+  static const mealName = TextStyle(
+    fontFamily: AppTypography.bodyFont,
+    fontSize: 12,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+  );
+
+  static const tryHeadline = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 30,
+    height: 1.02,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -1,
+  );
+
+  static const tryDish = TextStyle(
+    fontFamily: AppTypography.displayFont,
+    fontSize: 26,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.8,
+  );
+
   static const statUnit = TextStyle(
     fontFamily: AppTypography.bodyFont,
     fontSize: 10,

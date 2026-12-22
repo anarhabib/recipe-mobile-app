@@ -11,6 +11,7 @@ class DiaryActions {
     required this.removeMeal,
     required this.removePlan,
     required this.eatPlanned,
+    required this.shareDay,
   });
 
   final ValueChanged<int> selectDay;
@@ -23,4 +24,7 @@ class DiaryActions {
   final ValueChanged<DiaryMeal> removeMeal;
   final ValueChanged<DiaryMeal> removePlan;
   final ValueChanged<DiaryMeal> eatPlanned;
+
+  /// Opens the story card of the picked day.
+  final VoidCallback shareDay;
 }
