@@ -31,5 +31,20 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+
+        val stories = StoryShare(this)
+        // The same name as in lib/features/stories/data/phone_story_sharer.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nush/story_share")
+            .setMethodCallHandler { call, result ->
+                val picture = call.argument<ByteArray>("picture") ?: ByteArray(0)
+                when (call.method) {
+                    "instagram" ->
+                        result.success(
+                            stories.toInstagram(picture, call.argument<String>("appId").orEmpty())
+                        )
+                    "save" -> result.success(stories.save(picture))
+                    else -> result.notImplemented()
+                }
+            }
     }
 }

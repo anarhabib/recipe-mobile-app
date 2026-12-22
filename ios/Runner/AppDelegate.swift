@@ -14,6 +14,7 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerTimerAlarm(engineBridge.applicationRegistrar.messenger())
+    StoryShare.register(engineBridge.applicationRegistrar.messenger())
   }
 
   /// The same name as in lib/features/cooking/data/timer_alarm.dart.

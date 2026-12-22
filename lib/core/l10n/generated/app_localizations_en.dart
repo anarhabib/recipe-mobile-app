@@ -1740,4 +1740,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planToBasketAdd => 'Add';
+
+  @override
+  String get storyCooked => 'I cooked it';
+
+  @override
+  String storyCookedDate(String date) {
+    return 'Cooked at home today · $date';
+  }
+
+  @override
+  String get storyMinutes => 'min';
+
+  @override
+  String get storyKcalPerServing => 'kcal / serving';
+
+  @override
+  String get storyProtein => 'protein';
+
+  @override
+  String get shareDoneTitle => 'Enjoy your meal!';
+
+  @override
+  String shareDoneSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done · $count steps',
+      one: 'Done · $count step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareTitleStart => 'Share to ';
+
+  @override
+  String get shareTitleEnd => 'your story';
+
+  @override
+  String get shareInstagram => 'Instagram Story';
+
+  @override
+  String get shareOtherApp => 'Other app';
+
+  @override
+  String get shareSave => 'Save picture';
+
+  @override
+  String get shareSavedTitle => 'Picture saved';
+
+  @override
+  String get shareSavedText => 'You\'ll find it in your photos.';
+
+  @override
+  String get shareFailedTitle => 'That didn\'t work';
+
+  @override
+  String get shareFailedText => 'Try again in a moment.';
+
+  @override
+  String get shareClose => 'Close';
+
+  @override
+  String sharePreview(String dish) {
+    return 'Story card: $dish';
+  }
 }

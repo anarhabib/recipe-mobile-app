@@ -2418,6 +2418,114 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Səbətə at'**
   String get planToBasketAdd;
+
+  /// The label next to the Nush logo on the "I cooked it" Instagram story card.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirdim'**
+  String get storyCooked;
+
+  /// The line above the dish on the story card. {date} is the day and month, such as 18 dekabr.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün evdə bişirdim · {date}'**
+  String storyCookedDate(String date);
+
+  /// Under the cooking time on the story card, such as 120.
+  ///
+  /// In az, this message translates to:
+  /// **'dəqiqə'**
+  String get storyMinutes;
+
+  /// Under the calories of one serving on the story card.
+  ///
+  /// In az, this message translates to:
+  /// **'kkal / porsiya'**
+  String get storyKcalPerServing;
+
+  /// Under the grams of protein on the story card.
+  ///
+  /// In az, this message translates to:
+  /// **'zülal'**
+  String get storyProtein;
+
+  /// The big title after the last step of How to make, above the share sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Nuş olsun!'**
+  String get shareDoneTitle;
+
+  /// The small line above "Enjoy your meal!": how many steps the recipe had.
+  ///
+  /// In az, this message translates to:
+  /// **'Bitdi · {count} addım'**
+  String shareDoneSteps(int count);
+
+  /// The light first part of the share sheet's title. The bold part follows it.
+  ///
+  /// In az, this message translates to:
+  /// **'Story-də '**
+  String get shareTitleStart;
+
+  /// The bold second part of the share sheet's title.
+  ///
+  /// In az, this message translates to:
+  /// **'paylaş'**
+  String get shareTitleEnd;
+
+  /// The main button: opens Instagram's story editor with the card.
+  ///
+  /// In az, this message translates to:
+  /// **'Instagram Story'**
+  String get shareInstagram;
+
+  /// Opens the phone's share sheet with the card picture.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa tətbiq'**
+  String get shareOtherApp;
+
+  /// Saves the card picture in the phone's photos.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkli saxla'**
+  String get shareSave;
+
+  /// Toast title after the card was saved.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil saxlandı'**
+  String get shareSavedTitle;
+
+  /// Toast text after the card was saved.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalereyada tapa bilərsən.'**
+  String get shareSavedText;
+
+  /// Toast title when sharing or saving the card failed.
+  ///
+  /// In az, this message translates to:
+  /// **'Alınmadı'**
+  String get shareFailedTitle;
+
+  /// Toast text when sharing or saving the card failed.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir az sonra yenidən cəhd et.'**
+  String get shareFailedText;
+
+  /// What a screen reader says for the share page's close button, which goes to the Diary.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağla'**
+  String get shareClose;
+
+  /// What a screen reader says for the card preview.
+  ///
+  /// In az, this message translates to:
+  /// **'Story kartı: {dish}'**
+  String sharePreview(String dish);
 }
 
 class _AppLocalizationsDelegate

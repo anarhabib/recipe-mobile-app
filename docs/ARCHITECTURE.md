@@ -133,6 +133,7 @@ recipe_app/
 │       │   ├── domain/ (shopping_item.dart, purchase_planner.dart, shopping_list_builder.dart, market.dart)
 │       │   ├── data/
 │       │   └── presentation/
+│       ├── stories/              ← Instagram story cards and the share page (DESIGN §7)
 │       ├── ordering/             ← v2.0 only, behind a feature flag
 │       ├── profile/              ← account, settings, language
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges

@@ -1643,4 +1643,64 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get planToBasketAdd => 'Səbətə at';
+
+  @override
+  String get storyCooked => 'Bişirdim';
+
+  @override
+  String storyCookedDate(String date) {
+    return 'Bu gün evdə bişirdim · $date';
+  }
+
+  @override
+  String get storyMinutes => 'dəqiqə';
+
+  @override
+  String get storyKcalPerServing => 'kkal / porsiya';
+
+  @override
+  String get storyProtein => 'zülal';
+
+  @override
+  String get shareDoneTitle => 'Nuş olsun!';
+
+  @override
+  String shareDoneSteps(int count) {
+    return 'Bitdi · $count addım';
+  }
+
+  @override
+  String get shareTitleStart => 'Story-də ';
+
+  @override
+  String get shareTitleEnd => 'paylaş';
+
+  @override
+  String get shareInstagram => 'Instagram Story';
+
+  @override
+  String get shareOtherApp => 'Başqa tətbiq';
+
+  @override
+  String get shareSave => 'Şəkli saxla';
+
+  @override
+  String get shareSavedTitle => 'Şəkil saxlandı';
+
+  @override
+  String get shareSavedText => 'Qalereyada tapa bilərsən.';
+
+  @override
+  String get shareFailedTitle => 'Alınmadı';
+
+  @override
+  String get shareFailedText => 'Bir az sonra yenidən cəhd et.';
+
+  @override
+  String get shareClose => 'Bağla';
+
+  @override
+  String sharePreview(String dish) {
+    return 'Story kartı: $dish';
+  }
 }
