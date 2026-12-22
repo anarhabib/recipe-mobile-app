@@ -72,7 +72,10 @@ void main() {
     await eat(app, _plov);
 
     expect(phone.jokes, hasLength(1));
-    expect(phone.jokes.single.body, startsWith('Şah plov'));
+    expect(
+      phone.jokes.single.title,
+      anyOf('Dadlı idi, hə? 😋', 'Şah plov 1 : 0 Salat ⚽'),
+    );
   });
 
   test('taking the meal out and eating again tells nothing new', () async {

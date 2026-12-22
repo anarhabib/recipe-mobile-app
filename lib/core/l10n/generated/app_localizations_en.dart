@@ -1300,84 +1300,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodJokesMore => 'When a dish isn\'t the healthiest';
 
   @override
-  String get jokeMeatTitle1 => 'The sausage family says hi';
+  String get jokeMeatTitle1 => 'Sausage, huh? 👀';
 
   @override
-  String jokeMeatBody1(String dish) {
-    return '$dish: tasty, we believe you. Next time, let chicken, fish or beans have a word.';
+  String get jokeMeatBody1 => 'Fine, I didn\'t see a thing.';
+
+  @override
+  String get jokeMeatTitle2 => 'Caught the sausage 😄';
+
+  @override
+  String get jokeMeatBody2 => 'Chicken next time, deal?';
+
+  @override
+  String get jokeSaltTitle1 => 'That\'s salty!';
+
+  @override
+  String get jokeSaltBody1 => 'Don\'t forget to drink water 💧';
+
+  @override
+  String get jokeSaltTitle2 => 'Who spilled the salt here? 😅';
+
+  @override
+  String get jokeSaltBody2 => 'Have a glass of water.';
+
+  @override
+  String get jokeSaltTitle3 => 'That was a bit too much salt.';
+
+  @override
+  String get jokeSaltBody3 => 'Keep some water close 💧';
+
+  @override
+  String get jokeFatTitle1 => 'Tasty, wasn\'t it? 😋';
+
+  @override
+  String get jokeFatBody1 => 'Let\'s go a bit lighter now.';
+
+  @override
+  String jokeFatTitle2(String dish) {
+    return '$dish 1 : 0 Salad ⚽';
   }
 
   @override
-  String get jokeMeatTitle2 => 'Sausage has the lead role today';
+  String get jokeFatBody2 => 'Level the score at the next meal.';
 
   @override
-  String jokeMeatBody2(String dish) {
-    return '$dish left the stage to applause. Vegetables are up next.';
-  }
+  String get jokeSugarTitle1 => 'That was a sweet one 🍰';
 
   @override
-  String get jokeSaltTitle1 => 'The Caspian Sea is jealous';
+  String get jokeSugarBody1 => 'Fruit next, deal?';
 
   @override
-  String jokeSaltBody1(String dish) {
-    return '$dish is competing with it on salt. Have a glass of water and pick something less salty next.';
-  }
+  String get jokeSugarTitle2 => 'With this much sugar, your tea needs none 😄';
 
   @override
-  String get jokeSaltTitle2 => 'The salt shaker wants a holiday';
+  String get jokeGreensTitle1 => 'So where\'s the salad? 🥗';
 
   @override
-  String jokeSaltBody2(String dish) {
-    return '$dish kept it busy. Let it rest at the next meal.';
-  }
+  String get jokeGreensTitle2 => 'Tasty, no argument.';
 
   @override
-  String get jokeFatTitle1 => 'Fat is today\'s VIP guest';
-
-  @override
-  String jokeFatBody1(String dish) {
-    return '$dish gave it the best seat. Invite some greens to the next table.';
-  }
-
-  @override
-  String get jokeFatTitle2 => 'The fork nearly slipped away';
-
-  @override
-  String jokeFatBody2(String dish) {
-    return '$dish is on the rich side. A light salad would fit in nicely next.';
-  }
-
-  @override
-  String get jokeSugarTitle1 => 'The bees are asking for your address';
-
-  @override
-  String jokeSugarBody1(String dish) {
-    return '$dish is very sweet. Make the next treat a fruit and the bees will calm down.';
-  }
-
-  @override
-  String get jokeSugarTitle2 => 'Tea can skip the sugar today';
-
-  @override
-  String jokeSugarBody2(String dish) {
-    return '$dish brought enough for both. Next time, fruit will do.';
-  }
-
-  @override
-  String get jokeGreensTitle1 => 'Cucumber is sulking, and so is tomato';
-
-  @override
-  String jokeGreensBody1(String dish) {
-    return '$dish left little room for vegetables. Make up over a salad next time.';
-  }
-
-  @override
-  String get jokeGreensTitle2 => 'Broccoli is looking for you';
-
-  @override
-  String jokeGreensBody2(String dish) {
-    return '$dish is tasty but short on vegetables. Meet up at the next meal.';
-  }
+  String get jokeGreensBody2 => 'But slice a cucumber too 🥒';
 
   @override
   String goalWeeks(int count) {

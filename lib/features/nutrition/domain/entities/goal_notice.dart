@@ -1,5 +1,5 @@
-/// What a notification about the day's calories says.
-typedef GoalNotice = ({String title, String body});
+/// What a notification about the day says. A short one has no body.
+typedef GoalNotice = ({String title, String? body});
 
 /// A [GoalNotice] for later.
 typedef PlannedGoalNotice = ({DateTime at, GoalNotice notice});

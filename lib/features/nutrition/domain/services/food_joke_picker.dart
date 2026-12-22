@@ -14,7 +14,7 @@ abstract final class FoodJokePicker {
       final problem = _problemOf(meal.dish);
       if (problem == null) continue;
 
-      return (meal: meal, problem: problem, isSecond: _isOddDay(day));
+      return (meal: meal, problem: problem, dayNumber: _numberOf(day));
     }
 
     return null;
@@ -31,9 +31,9 @@ abstract final class FoodJokePicker {
   }
 
   // Counted in UTC, where every day has 24 hours.
-  static bool _isOddDay(DateTime day) {
+  static int _numberOf(DateTime day) {
     final date = DateTime.utc(day.year, day.month, day.day);
 
-    return (date.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay).isOdd;
+    return date.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
   }
 }

@@ -75,7 +75,7 @@ class _Words extends StatelessWidget {
   const new({required this.title, required this.body});
 
   final String title;
-  final String body;
+  final String? body;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +83,7 @@ class _Words extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         Text(title, style: AppTypography.titleSmall),
-        Text(body, style: AppTypography.caption),
+        if (body case final body?) Text(body, style: AppTypography.caption),
       ],
     );
   }
