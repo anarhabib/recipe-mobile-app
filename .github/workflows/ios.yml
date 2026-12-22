@@ -1,14 +1,28 @@
 # Builds the iPhone app on GitHub's Mac, because our computer can't. The file
 # isn't signed: Sideloadly signs it with a free Apple ID when it is installed.
-# Start it by hand: Actions tab > iPhone build > Run workflow.
+# Every change of the app in main makes a new file. It can also be started by
+# hand: Actions tab > iPhone build > Run workflow.
 name: iPhone build
 
 on:
+  # Also how ci.yml starts it: GitHub doesn't count a merge made by a workflow
+  # as a push.
   workflow_dispatch:
-  # A change to this file tests itself. Other pushes don't build.
+  # A merge made by hand. Keep the list the same as in ci.yml.
   push:
-    branches-ignore: [main]
-    paths: [.github/workflows/ios.yml]
+    branches: [main]
+    paths:
+      - lib/**
+      - ios/**
+      - assets/**
+      - l10n/**
+      - pubspec.*
+      - .github/workflows/ios.yml
+  # Changes to the iPhone side are tried before they are merged.
+  pull_request:
+    paths:
+      - ios/**
+      - .github/workflows/ios.yml
 
 permissions:
   contents: read
