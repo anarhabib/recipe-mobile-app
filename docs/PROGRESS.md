@@ -408,6 +408,8 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-22:** The migration `own_meals` is in `nush-dev` (applied 20:11 UTC, checked: columns, grants and the policy match the file). Dark mode design `design/screens/DarkMode.dc.html` drawn, waiting for Anar's OK before any code.
+
 - **2026-12-22:** Phase 6 test gaps (Anar's pick): 21 new tests. `test/core/sync/table_sync_test.dart` checks the rules that protect server rows (another account, a damaged list, removals); `test/app/sync/synced_tables_test.dart` has one server row per synced table and fails when a new table has none, so add one with each new table. Also `today_left_test`, `favorites_screen_test`, `plan_sheet_test`, `amount_stepper_test`, `rise_in_test`. Analyze clean, the new and touched tests pass.
 
 - **2026-12-20:** Phase 6 "merged shopping list from planned meals" done from the cloud: `PlanShopping`, `planToBuyProvider`, `PlanToBasketCard`. Analyze clean; planner and basket tests pass (105).
