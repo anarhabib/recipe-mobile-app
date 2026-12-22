@@ -16,6 +16,9 @@ import 'package:mise/features/basket/data/shopping_list.dart';
 ///
 /// While search opens, the other circles fold to nothing, so the bar
 /// shrinks around the open tab. Tapping that tab then closes search.
+///
+/// On a wide screen the bar stands at the left ([axis] is vertical). There
+/// is room for everything, so nothing folds.
 class NavBar extends ConsumerWidget {
   const new({
     required this.tabs,
@@ -23,7 +26,8 @@ class NavBar extends ConsumerWidget {
     required this.onTap,
     required this.isSearching,
     required this.onBack,
-    required this.progress,
+    this.progress = 0,
+    this.axis = .horizontal,
     super.key,
   });
 
@@ -37,12 +41,14 @@ class NavBar extends ConsumerWidget {
 
   /// How far search has opened, from 0 to 1.
   final double progress;
+  final Axis axis;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     // Dots added to the basket fly to its icon (animation 10).
     final basketKey = ref.watch(basketTargetProvider);
+    final folds = axis == .horizontal;
     final shown = (1 - progress).clamp(0.0, 1.0);
     // While searching, the open tab's name says that it closes search.
     final texts = AppLocalizations.of(context);
@@ -60,8 +66,13 @@ class NavBar extends ConsumerWidget {
         padding: const .all(NavLayout.barInset),
         child: Stack(
           children: [
-            NavActiveCircle(index: currentIndex, slot: NavLayout.slot * shown),
-            Row(
+            NavActiveCircle(
+              index: currentIndex,
+              slot: NavLayout.slot * shown,
+              axis: axis,
+            ),
+            Flex(
+              direction: axis,
               mainAxisSize: .min,
               spacing: NavLayout.circleGap * shown,
               children: [
@@ -77,7 +88,7 @@ class NavBar extends ConsumerWidget {
                         _ => tabs[index].label,
                       },
                       isActive: index == currentIndex,
-                      isHidden: isSearching && index != currentIndex,
+                      isHidden: folds && isSearching && index != currentIndex,
                       onTap: _isBack(index) ? onBack : () => onTap(index),
                       width: index == currentIndex
                           ? NavLayout.circle

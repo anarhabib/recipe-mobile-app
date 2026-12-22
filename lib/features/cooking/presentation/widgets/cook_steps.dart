@@ -4,6 +4,7 @@ import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_actions.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_body.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:mise/features/cooking/presentation/widgets/cook_step_list.dart';
 
 /// The loaded recipe: the current step with the buttons under it. Swiping
 /// left or right also changes the step.
@@ -14,14 +15,20 @@ class CookSteps extends StatelessWidget {
     required this.controller,
     required this.onToggleTimer,
     required this.onDone,
+    this.showsList = false,
     super.key,
   });
 
   final CookingSession session;
   final String languageCode;
   final CookModeController controller;
-  final VoidCallback onToggleTimer;
+
+  /// Null leaves the timer out: a wide screen has it next to the text.
+  final VoidCallback? onToggleTimer;
   final VoidCallback onDone;
+
+  /// Whether all steps are listed under the current one.
+  final bool showsList;
 
   void _onSwipe(DragEndDetails details) {
     final speed = details.primaryVelocity ?? 0;
@@ -43,6 +50,13 @@ class CookSteps extends StatelessWidget {
               session: session,
               languageCode: languageCode,
               onToggleTimer: onToggleTimer,
+              end: showsList
+                  ? CookStepList(
+                      session: session,
+                      languageCode: languageCode,
+                      onPicked: controller.goToStep,
+                    )
+                  : null,
             ),
           ),
         ),

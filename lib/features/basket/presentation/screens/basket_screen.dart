@@ -5,6 +5,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
@@ -34,27 +35,29 @@ class BasketScreen extends ConsumerWidget {
 
     return SafeArea(
       bottom: false,
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          BasketHeader(state: basket.value),
-          Expanded(
-            child: basket.when(
-              data: (state) => _Content(state: state),
-              loading: () => const BasketLoading(),
-              error: (_, _) => SingleChildScrollView(
-                child: BasketMessage(
-                  text: texts.basketLoadError,
-                  action: texts.retry,
-                  onAction: () => ref
-                    ..invalidate(basketRecipesProvider)
-                    ..invalidate(basketStoreProvider)
-                    ..invalidate(basketControllerProvider),
+      child: ContentWidth(
+        child: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            BasketHeader(state: basket.value),
+            Expanded(
+              child: basket.when(
+                data: (state) => _Content(state: state),
+                loading: () => const BasketLoading(),
+                error: (_, _) => SingleChildScrollView(
+                  child: BasketMessage(
+                    text: texts.basketLoadError,
+                    action: texts.retry,
+                    onAction: () => ref
+                      ..invalidate(basketRecipesProvider)
+                      ..invalidate(basketStoreProvider)
+                      ..invalidate(basketControllerProvider),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

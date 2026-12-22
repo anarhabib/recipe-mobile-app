@@ -65,6 +65,14 @@ abstract class CookingSession with _$CookingSession {
 
   CookingSession previous() => isFirst ? this : _moveTo(stepIndex - 1);
 
+  /// The step the cook picked in the list. An index the recipe doesn't have
+  /// changes nothing.
+  CookingSession goTo(int index) {
+    final isStep = index >= 0 && index < stepCount;
+
+    return isStep && index != stepIndex ? _moveTo(index) : this;
+  }
+
   /// Every step opens with its own full timer.
   CookingSession _moveTo(int index) {
     return copyWith(

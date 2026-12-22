@@ -432,6 +432,16 @@
       }
     }
   },
+  "cookMinutes": "{minutes} dəq",
+  "@cookMinutes": {
+    "description": "How long a step takes, in the list of all steps on a tablet. Keep it short.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "cookStepTag": "Addım {step} · {tag}",
   "@cookStepTag": {
     "description": "Label above the step title: the step number and a one-word name of the step.",
@@ -843,6 +853,10 @@
   "seeAll": "Hamısına bax",
   "@seeAll": {
     "description": "Button next to a category's name on Discover. Opens all its recipes."
+  },
+  "discoverMore": "Bu bölmədən",
+  "@discoverMore": {
+    "description": "Title over more recipes of the picked category, next to the deck on a tablet or an open foldable."
   },
   "swipeHint": "Sürüşdür",
   "@swipeHint": {

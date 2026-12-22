@@ -9,6 +9,7 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/healthy_only_row.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
@@ -38,26 +39,28 @@ class ProfileScreen extends ConsumerWidget {
 
     return SafeArea(
       bottom: false,
-      child: CustomScrollView(
-        slivers: [
-          // As tall as the screen, so the link can sit at its bottom.
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Padding(
-              padding: .fromLTRB(
-                AppSpacing.screenSide,
-                AppSpacing.screenTop,
-                AppSpacing.screenSide,
-                bottom,
-              ),
-              child: _Content(
-                selected: AppLanguage.fromCode(code),
-                onSelected: (language) =>
-                    ref.read(appLocaleProvider.notifier).choose(language),
+      child: ContentWidth(
+        child: CustomScrollView(
+          slivers: [
+            // As tall as the screen, so the link can sit at its bottom.
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: .fromLTRB(
+                  AppSpacing.screenSide,
+                  AppSpacing.screenTop,
+                  AppSpacing.screenSide,
+                  bottom,
+                ),
+                child: _Content(
+                  selected: AppLanguage.fromCode(code),
+                  onSelected: (language) =>
+                      ref.read(appLocaleProvider.notifier).choose(language),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

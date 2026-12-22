@@ -68,6 +68,8 @@ class CookModeController extends _$CookModeController {
 
   void previousStep() => _move((session) => session.previous());
 
+  void goToStep(int index) => _move((session) => session.goTo(index));
+
   /// Writes the finished dish into the diary.
   Future<void> logMeal() {
     return ref.read(mealLogStoreProvider.notifier).logNow(recipeId);

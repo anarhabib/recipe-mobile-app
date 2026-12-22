@@ -57,8 +57,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      # To start the iPhone build after the merge.
-      actions: write
 
     steps:
       - name: Open a pull request if there is none, and merge it
@@ -105,9 +103,3 @@ jobs:
 
           # Only the commit that was checked, not one pushed in the meantime.
           gh pr merge "$number" --merge --match-head-commit "$CHECKED"
-
-          # GitHub doesn't count this merge as a push, so the iPhone build is
-          # started here. Keep the list the same as in ios.yml.
-          if grep -qE '^(lib|ios|assets|l10n)/|^pubspec\.' <<< "$files"; then
-            gh workflow run ios.yml --ref main
-          fi

@@ -1,7 +1,29 @@
+import 'package:mise/core/theme/app_spacing.dart';
+
 /// Sizes of the swipe deck on Discover (animations 39 and 40). It has no
 /// HTML design; the rules are in `docs/DESIGN.md` §5.
 abstract final class SwipeLayout {
   static const cardHeight = 330.0;
+
+  /// On a wide screen the cards are as tall as the page allows, between
+  /// these two. The rest of Discover, above and below them, needs
+  /// [aroundCard].
+  static const wideCardMin = 260.0;
+  static const wideCardMax = 560.0;
+  static const aroundCard = 372.0;
+
+  /// [pageHeight] is the screen without the status bar and the tab bar.
+  static double wideCardHeight(double pageHeight) {
+    return (pageHeight - aroundCard).clamp(wideCardMin, wideCardMax);
+  }
+
+  /// The deck with its peeking cards and the buttons.
+  static double deckHeight(double cardHeight) {
+    return cardHeight +
+        depthDrop * (shownCards - 1) +
+        AppSpacing.gap16 +
+        button;
+  }
 
   /// Cards on screen: the one to swipe and the next ones peeking out below.
   static const shownCards = 3;
