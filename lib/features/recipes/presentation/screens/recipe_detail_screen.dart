@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,17 +20,14 @@ import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_frame_view.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_loading.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
+import 'package:mise/features/recipes/presentation/widgets/recipe_detail_scaffold.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_content.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_top_bar.dart';
 
-/// One recipe: its photo across the top, then a sheet with servings,
-/// nutrition, ingredients and the buttons to cook or shop.
+/// One recipe: its photo, and a sheet with servings, nutrition, ingredients
+/// and the buttons to cook or shop.
 /// Design: `design/screens/Recipe.dc.html`.
 class RecipeDetailScreen extends ConsumerStatefulWidget {
   const new({required this.recipeId, this.initialRecipe, super.key});
@@ -151,48 +147,31 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final languageCode = ref.watch(appLocaleProvider).languageCode;
     final recipe = detail.value?.recipe ?? widget.initialRecipe;
 
-    final sheetChild = detail.when(
-      data: (state) => RecipeSheetContent(
-        state: state,
-        languageCode: languageCode,
-        actions: _actions,
+    return RecipeDetailScaffold(
+      recipe: recipe,
+      languageCode: languageCode,
+      topBar: RecipeTopBar(
+        basketKey: _basketKey,
+        basketCount: ref.watch(basketCountProvider),
+        isFavorite: ref
+            .watch(favoriteRecipesProvider)
+            .contains(widget.recipeId),
+        onBack: _back,
+        onFavorite: () =>
+            ref.read(favoriteRecipesProvider.notifier).toggle(widget.recipeId),
+        onBasket: _openBasket,
+        onShare: recipe == null ? null : _share,
       ),
-      loading: () => const RecipeDetailLoading(),
-      error: (error, _) => RecipeDetailError(
-        notFound: error is NotFoundFailure,
-        onRetry: () => ref.invalidate(_provider),
-      ),
-    );
-
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      // Light status bar icons on the shaded top of the photo.
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: AppPalette.of(context).meshBase,
-        body: LayoutBuilder(
-          builder: (context, constraints) => RecipeDetailFrameView(
-            frame: RecipeDetailLayout.frameFor(
-              constraints.biggest,
-              safeTop: MediaQuery.paddingOf(context).top,
-            ),
-            photo: recipe == null
-                ? null
-                : RecipeHeaderPhoto(recipe: recipe, languageCode: languageCode),
-            sheet: RecipeSheet(child: sheetChild),
-            topBar: RecipeTopBar(
-              basketKey: _basketKey,
-              basketCount: ref.watch(basketCountProvider),
-              isFavorite: ref
-                  .watch(favoriteRecipesProvider)
-                  .contains(widget.recipeId),
-              onBack: _back,
-              onFavorite: () => ref
-                  .read(favoriteRecipesProvider.notifier)
-                  .toggle(widget.recipeId),
-              onBasket: _openBasket,
-              onShare: recipe == null ? null : _share,
-            ),
-          ),
+      content: detail.when(
+        data: (state) => RecipeSheetContent(
+          state: state,
+          languageCode: languageCode,
+          actions: _actions,
+        ),
+        loading: () => const RecipeDetailLoading(),
+        error: (error, _) => RecipeDetailError(
+          notFound: error is NotFoundFailure,
+          onRetry: () => ref.invalidate(_provider),
         ),
       ),
     );

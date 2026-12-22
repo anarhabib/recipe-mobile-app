@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/layout/app_layout.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/utils/widget_picture.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/pull_down_to_close.dart';
 import 'package:mise/features/stories/data/story_sharer_provider.dart';
 import 'package:mise/features/stories/presentation/widgets/share_backdrop.dart';
@@ -145,7 +147,12 @@ class _StorySharePageState extends ConsumerState<StorySharePage> {
                         child: Align(
                           alignment: .bottomCenter,
                           // Scrolls only when the phone's text is very large.
-                          child: SingleChildScrollView(child: _sheet(card)),
+                          child: SingleChildScrollView(
+                            child: ContentWidth(
+                              maxWidth: AppLayout.sheetMax,
+                              child: _sheet(card),
+                            ),
+                          ),
                         ),
                       ),
                   ],

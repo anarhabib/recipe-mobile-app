@@ -24,12 +24,16 @@ class DiscoverDeck extends ConsumerWidget {
     required this.state,
     required this.languageCode,
     required this.onOpen,
+    this.height = SwipeLayout.cardHeight,
     super.key,
   });
 
   final DiscoverState state;
   final String languageCode;
   final ValueChanged<Recipe> onOpen;
+
+  /// How tall a card is.
+  final double height;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,7 +81,7 @@ class DiscoverDeck extends ConsumerWidget {
         kitchen: state.kitchenOf(recipe),
         missing: state.missingOf(recipe),
         languageCode: languageCode,
-        height: SwipeLayout.cardHeight,
+        height: height,
         index: depth,
         onTap: () => onOpen(recipe),
       ),

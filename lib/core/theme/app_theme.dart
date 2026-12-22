@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/layout/app_layout.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_dark_colors.dart';
 import 'package:mise/core/theme/app_palette.dart';
@@ -34,6 +35,10 @@ abstract final class AppTheme {
       fontFamily: AppTypography.bodyFont,
       textTheme: _textTheme,
       extensions: [palette],
+      // On a phone a sheet is narrower than this anyway.
+      bottomSheetTheme: const BottomSheetThemeData(
+        constraints: BoxConstraints(maxWidth: AppLayout.sheetMax),
+      ),
     );
   }
 

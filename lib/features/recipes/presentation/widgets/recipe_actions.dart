@@ -33,9 +33,7 @@ class RecipeActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = RecipeDetailLayout.footerBottom(
-      MediaQuery.paddingOf(context).bottom,
-    );
+    final safe = MediaQuery.paddingOf(context);
 
     return GlassSurface(
       borderRadius: BorderRadius.zero,
@@ -46,8 +44,8 @@ class RecipeActions extends StatelessWidget {
         padding: .fromLTRB(
           RecipeDetailLayout.sheetSide,
           RecipeDetailLayout.footerTop,
-          RecipeDetailLayout.sheetSide,
-          bottom,
+          RecipeDetailLayout.sheetSide + safe.right,
+          RecipeDetailLayout.footerBottom(safe.bottom),
         ),
         child: Row(
           spacing: AppSpacing.gap10,

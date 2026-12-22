@@ -54,6 +54,15 @@ void turnOffAnimations(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 }
 
+/// Gives one test the size of a phone. The test screen is 800 × 600, where
+/// the app shows its layout for open foldables.
+void usePhone(WidgetTester tester) {
+  tester.view
+    ..physicalSize = const Size(390, 844)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 /// The whole app with the real seed recipes, optionally in [language].
 ///
 /// [recipes] replaces the seed recipes, such as with a repository that

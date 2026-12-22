@@ -112,12 +112,15 @@ void main() {
     });
 
     testWidgets('the cards come in with animations on', (tester) async {
+      usePhone(tester);
       await tester.pumpWidget(testApp(language: 'az'));
       goTo(tester, AppRoute.discover);
       for (var frame = 0; frame < 40; frame++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
+      await tester.ensureVisible(chip('Fit'));
+      await tester.pump();
       await tester.tap(chip('Fit'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));

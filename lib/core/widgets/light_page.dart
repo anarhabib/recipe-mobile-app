@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/layout/app_layout.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/status_bar.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/glass_back_button.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
 import 'package:mise/core/widgets/rise_in.dart';
@@ -16,6 +18,7 @@ class LightPage extends StatelessWidget {
     required this.children,
     this.onBack,
     this.side = AppSpacing.screenSide,
+    this.maxWidth = AppLayout.contentMax,
     super.key,
   });
 
@@ -26,6 +29,10 @@ class LightPage extends StatelessWidget {
 
   /// The padding on the left and right.
   final double side;
+
+  /// On a wide screen the content stays in the middle, at most this wide.
+  /// Pages with a grid of cards use the whole width.
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -39,16 +46,19 @@ class LightPage extends StatelessWidget {
           child: MeshBackground(
             child: SafeArea(
               bottom: false,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: _content(context)),
-                  if (onBack != null)
-                    Positioned(
-                      left: side,
-                      top: AppSpacing.screenTop,
-                      child: RiseIn(child: GlassBackButton(onTap: onBack)),
-                    ),
-                ],
+              child: ContentWidth(
+                maxWidth: maxWidth,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: _content(context)),
+                    if (onBack != null)
+                      Positioned(
+                        left: side,
+                        top: AppSpacing.screenTop,
+                        child: RiseIn(child: GlassBackButton(onTap: onBack)),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

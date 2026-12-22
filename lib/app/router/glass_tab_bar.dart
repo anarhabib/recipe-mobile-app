@@ -21,6 +21,7 @@ class GlassTabBar extends StatelessWidget {
     required this.onSearchOpen,
     required this.onSearchClose,
     required this.onSearchChanged,
+    this.searchKey,
     super.key,
   });
 
@@ -30,6 +31,9 @@ class GlassTabBar extends StatelessWidget {
   final VoidCallback onSearchOpen;
   final VoidCallback onSearchClose;
   final ValueChanged<String> onSearchChanged;
+
+  /// Keeps the typed text when a fold moves the bar to the left side.
+  final Key? searchKey;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +75,7 @@ class GlassTabBar extends StatelessWidget {
                 right: 0,
                 top: 0,
                 child: NavSearch(
+                  key: searchKey,
                   isSearching: isSearching,
                   onOpen: onSearchOpen,
                   onClose: onSearchClose,

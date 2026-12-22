@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/layout/app_layout.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_theme.dart';
 import 'package:mise/core/widgets/app_toast.dart';
@@ -62,6 +63,10 @@ void main() {
   testWidgets('stretches from a small capsule to the full width', (
     tester,
   ) async {
+    tester.view
+      ..physicalSize = const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await _pumpButton(tester);
     await tester.tap(find.text('Show'));
     await tester.pump();
@@ -74,12 +79,24 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
     final end = tester.getSize(capsule);
 
-    expect(end.width, 800 - 32);
+    expect(end.width, 390 - 32);
     expect(start.width, lessThan(end.width / 3));
     expect(start.height, end.height);
 
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('stays narrow in the middle of a wide screen', (tester) async {
+    await _pumpButton(tester, still: true);
+    await tester.tap(find.text('Show'));
+    await tester.pump();
+
+    final toast = tester.getRect(find.byType(ToastIsland));
+    expect(toast.width, AppLayout.toastMax);
+    expect(toast.center.dx, 400);
+
+    await tester.pump(const Duration(seconds: 4));
   });
 
   testWidgets('a new toast replaces the old one', (tester) async {

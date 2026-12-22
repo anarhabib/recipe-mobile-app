@@ -1,3 +1,6 @@
+import 'package:flutter/painting.dart';
+import 'package:mise/core/theme/app_radii.dart';
+
 /// Sizes of How to make, from `design/screens/Cook.dc.html`.
 abstract final class CookLayout {
   /// The photo covers this share of the screen's height, from the top.
@@ -8,6 +11,20 @@ abstract final class CookLayout {
   /// the bottom it is solid, so the photo melts into the background.
   static const double shadeTop = 0.55;
   static const double shadeMiddle = 0.35;
+
+  /// On a wide screen the photo takes 5 of 12 parts of the width.
+  static const int photoFlex = 5;
+  static const int stepFlex = 7;
+
+  // The list of all steps on a wide screen. The rows' corners run parallel
+  // to the card's.
+  static const double listFill = 0.08;
+  static const double listInset = 6;
+  static const BorderRadius listRowRadius = AppRadii.listCardSmall;
+  static final BorderRadius listRadius = AppRadii.concentric(
+    listRowRadius,
+    listInset,
+  );
 
   static const double segmentHeight = 4;
   static const double segmentGap = 5;

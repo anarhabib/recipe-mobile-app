@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
@@ -14,10 +15,19 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.
 /// open into this rectangle (animation 11). Opened from a link, the photo
 /// fades in instead.
 class RecipeHeaderPhoto extends StatelessWidget {
-  const new({required this.recipe, required this.languageCode, super.key});
+  const new({
+    required this.recipe,
+    required this.languageCode,
+    this.isBesidePage = false,
+    super.key,
+  });
 
   final Recipe recipe;
   final String languageCode;
+
+  /// On a wide screen the photo is at the left of the page. The status bar
+  /// then lies over both, with the page's icon color.
+  final bool isBesidePage;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +44,13 @@ class RecipeHeaderPhoto extends StatelessWidget {
           tag: 'photo-${recipe.id}',
           flightShuttleBuilder: (context, animation, direction, from, to) =>
               _RoundingPhoto(animation: animation, child: photo),
-          child: Stack(fit: .expand, children: [photo, const _TopShade()]),
+          child: Stack(
+            fit: .expand,
+            children: [
+              photo,
+              _TopShade(isLight: isBesidePage),
+            ],
+          ),
         ),
       ),
     );
@@ -62,19 +78,28 @@ class _RoundingPhoto extends StatelessWidget {
   }
 }
 
-/// A dark shade fading down from the top edge.
+/// A shade fading down from the top edge.
 class _TopShade extends StatelessWidget {
-  const new();
+  const new({required this.isLight});
+
+  /// In the page's color, for status bar icons that fit the page.
+  final bool isLight;
 
   @override
   Widget build(BuildContext context) {
-    // The shade is dark in both modes, under light buttons.
-    const ink = AppColors.ink;
+    // Else the shade is dark in both modes, under light buttons.
+    final color = isLight ? AppPalette.of(context).meshBase : AppColors.ink;
+    final alpha = isLight
+        ? RecipeDetailLayout.lightShadeAlpha
+        : RecipeDetailLayout.shadeAlpha;
+    final height = isLight
+        ? MediaQuery.paddingOf(context).top * 2
+        : RecipeDetailLayout.shadeHeight;
 
     return Align(
       alignment: .topCenter,
       child: SizedBox(
-        height: RecipeDetailLayout.shadeHeight,
+        height: height,
         width: double.infinity,
         child: DecoratedBox(
           decoration: BoxDecoration(
@@ -82,8 +107,8 @@ class _TopShade extends StatelessWidget {
               begin: .topCenter,
               end: .bottomCenter,
               colors: [
-                ink.withValues(alpha: RecipeDetailLayout.shadeAlpha),
-                ink.withValues(alpha: 0),
+                color.withValues(alpha: alpha),
+                color.withValues(alpha: 0),
               ],
             ),
           ),

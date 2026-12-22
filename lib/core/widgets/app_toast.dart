@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/layout/app_layout.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/toast_island.dart';
 
 /// A short message that drops in from the top, stays about 3 seconds and
@@ -115,10 +117,13 @@ class _AppToastState extends State<AppToast>
           // Above the screens there is no Material to set a text style.
           child: Material(
             type: .transparency,
-            child: ToastIsland(
-              animation: _controller,
-              title: widget.title,
-              message: widget.message,
+            child: ContentWidth(
+              maxWidth: AppLayout.toastMax,
+              child: ToastIsland(
+                animation: _controller,
+                title: widget.title,
+                message: widget.message,
+              ),
             ),
           ),
         ),

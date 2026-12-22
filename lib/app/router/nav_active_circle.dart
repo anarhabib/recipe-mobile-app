@@ -11,14 +11,22 @@ import 'package:mise/core/theme/app_shadows.dart';
 ///
 /// It returns a `Positioned`, so it must sit directly in a `Stack`.
 class NavActiveCircle extends StatelessWidget {
-  const new({required this.index, required this.slot, super.key});
+  const new({
+    required this.index,
+    required this.slot,
+    this.axis = .horizontal,
+    super.key,
+  });
 
   /// The open tab.
   final int index;
 
-  /// From one tab's left edge to the next one's. It shrinks to 0 while
+  /// From one tab's start to the next one's. It shrinks to 0 while
   /// search is open, when the other tabs fold away.
   final double slot;
+
+  /// Vertical in the tab bar at the left of a wide screen.
+  final Axis axis;
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +35,8 @@ class NavActiveCircle extends StatelessWidget {
       duration: ReducedMotion.duration(context, AppDurations.navSlide),
       curve: AppCurves.softSpring,
       builder: (context, place, circle) => Positioned(
-        left: place * slot,
-        top: 0,
+        left: axis == .horizontal ? place * slot : 0,
+        top: axis == .vertical ? place * slot : 0,
         child: circle ?? const SizedBox.shrink(),
       ),
       child: const DecoratedBox(

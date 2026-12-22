@@ -121,6 +121,7 @@ void main() {
   });
 
   testWidgets('the card nudges until the first swipe ever', (tester) async {
+    usePhone(tester);
     final phone = MemoryLocalStore();
     await phone.write(StoreKey.welcomeSeen, 'true');
 

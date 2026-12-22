@@ -34,6 +34,12 @@ abstract final class NavLayout {
   static const double searchClosed = height;
   static const double searchOpen = 270;
 
+  /// The bar at the left of a wide screen: its four circles, and the whole
+  /// column with the Search circle below it.
+  static const double railGap = 16;
+  static const double railBar = circle * 4 + circleGap * 3 + barInset * 2;
+  static const double railHeight = railBar + railGap + searchClosed;
+
   static const double tabIcon = 24;
 
   /// How far the basket's number sticks out at the top and right. The middle
