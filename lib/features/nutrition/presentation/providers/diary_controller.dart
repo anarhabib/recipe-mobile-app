@@ -77,9 +77,10 @@ class DiaryController extends _$DiaryController {
   Future<void> eatPlanned(DiaryMeal plan) async {
     ref.read(mealPlanStoreProvider.notifier).remove(plan.log);
     final meals = ref.read(mealLogStoreProvider.notifier);
+    final servings = plan.log.servings;
     await switch (plan.log.dish) {
-      RecipeDish(:final id) => meals.logNow(id),
-      OwnDish(:final id) => meals.logOwnNow(id),
+      RecipeDish(:final id) => meals.logNow(id, servings: servings),
+      OwnDish(:final id) => meals.logOwnNow(id, servings: servings),
     };
   }
 

@@ -14,6 +14,7 @@ import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
 import 'package:mise/features/nutrition/presentation/screens/own_meal_screen.dart';
+import 'package:mise/features/nutrition/presentation/screens/week_menu_screen.dart';
 import 'package:mise/features/onboarding/data/welcome_seen.dart';
 import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
@@ -120,6 +121,7 @@ GoRouter appRouter(Ref ref) {
           ),
         ),
       ),
+      _above(AppRoute.weekMenu, const WeekMenuScreen()),
       _above(AppRoute.signIn, const SignInScreen()),
       _above(AppRoute.pickHandle, const PickHandleScreen()),
       _above(AppRoute.newPassword, const NewPasswordScreen()),

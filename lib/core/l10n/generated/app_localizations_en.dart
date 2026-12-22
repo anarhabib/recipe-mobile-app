@@ -1899,4 +1899,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyProteinEaten => 'protein';
+
+  @override
+  String get plusMark => 'Plus';
+
+  @override
+  String get weekMenuTitle => 'Week menu';
+
+  @override
+  String get weekMenuText =>
+      'We pick 7 days of meals for your goal and put the shopping in your basket.';
+
+  @override
+  String get weekMenuStart => 'Make a menu';
+
+  @override
+  String weekMenuFor(String days, String kcal) {
+    return '$days · $kcal kcal a day';
+  }
+
+  @override
+  String get weekMenuAllDishes => 'Everything';
+
+  @override
+  String get weekMenuCookAhead => 'Cook once, eat twice';
+
+  @override
+  String get weekMenuCookAheadMore => 'Dinner is also tomorrow\'s lunch';
+
+  @override
+  String get weekMenuKeeps =>
+      'What you have planned stays. Only the empty places are filled.';
+
+  @override
+  String get weekMenuBuild => 'Make the menu';
+
+  @override
+  String get weekMenuHeadlineStart => 'Your menu';
+
+  @override
+  String get weekMenuHeadlineEnd => 'for the week';
+
+  @override
+  String get weekMenuOther => 'Another one';
+
+  @override
+  String get weekMenuKcal => 'kcal a day';
+
+  @override
+  String weekMenuGrams(int grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get weekMenuProtein => 'protein a day';
+
+  @override
+  String get weekMenuDishes => 'different dishes';
+
+  @override
+  String weekMenuReady(String slot) {
+    return '$slot · ready from yesterday';
+  }
+
+  @override
+  String mealServings(num count, String servings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$servings servings',
+      one: '$servings serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekMenuSwap(String dish) {
+    return '$dish: swap for another';
+  }
+
+  @override
+  String get weekMenuSave => 'Add to plan and basket';
+
+  @override
+  String get weekMenuSavePlan => 'Add only to the plan';
+
+  @override
+  String get weekMenuSaved => 'The menu is planned';
+
+  @override
+  String weekMenuSavedBasket(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added to your basket',
+      one: '1 item added to your basket',
+      zero: 'Nothing new to buy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuSavedPlan =>
+      'The dishes are in your Diary, each on its day';
+
+  @override
+  String get weekMenuNothing =>
+      'No dish fits these choices. Go back and change them.';
+
+  @override
+  String get weekMenuError => 'The menu couldn\'t be made.';
 }

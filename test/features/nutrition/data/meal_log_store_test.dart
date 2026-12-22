@@ -32,6 +32,14 @@ void main() {
     ]);
   });
 
+  test('logs the servings that were planned', () async {
+    await container
+        .read(mealLogStoreProvider.notifier)
+        .logNow('menemen', servings: 1.5);
+
+    expect((await logs()).single.servings, 1.5);
+  });
+
   test('after midnight the meal and today are on the new day', () async {
     container.listen(todayProvider, (_, _) {});
     expect(container.read(todayProvider), DateTime(2026, 12, 18));
