@@ -1,32 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/glass_icon_button.dart';
+import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_radii.dart';
+import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// Opens the phone's share sheet with the list. [onShare] gets the button's
-/// place on the screen, because an iPad points the sheet at it.
+/// Shares the list with any app: a glass circle as tall as the WhatsApp
+/// button next to it.
 class ShareListButton extends StatelessWidget {
-  const new({required this.onShare, super.key});
+  const new({required this.onTap, super.key});
 
-  static const _iconSize = 21.0;
-
-  final ValueChanged<Rect?> onShare;
-
-  void _share(BuildContext context) {
-    final box = context.findRenderObject();
-    final place = box is RenderBox
-        ? box.localToGlobal(Offset.zero) & box.size
-        : null;
-
-    onShare(place);
-  }
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GlassIconButton(
-      icon: Icons.share_outlined,
-      iconSize: _iconSize,
+    final surface = Theme.of(context).colorScheme.surface;
+
+    return Pressable(
+      onTap: onTap,
       semanticLabel: AppLocalizations.of(context).shareList,
-      onTap: () => _share(context),
+      child: GlassSurface(
+        borderRadius: AppRadii.pill,
+        fill: surface.withValues(alpha: AppGlass.meshCardFill),
+        // See ShoppingListCard: no blur on the smooth gradient.
+        blurred: false,
+        child: const SizedBox.square(
+          dimension: AppSpacing.ctaHeight,
+          child: Icon(Icons.share_outlined, size: BasketLayout.shareIcon),
+        ),
+      ),
     );
   }
 }

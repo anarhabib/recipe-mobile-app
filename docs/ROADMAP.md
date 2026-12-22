@@ -197,6 +197,7 @@ One task per session, in this order. Split on 2026-12-18. The servings stepper, 
   - Decided (Anar): the list is shared as a tidy text. A picture in the app's look was tried and dropped: text can be ticked in a notes app, changed and copied. A picture fits sharing a recipe better.
   - Decided (Anar): an own item can have an amount without an extra step. It is typed in the same line, before or after the name ("2 çörək", "süd 1 l"), and is never required.
   - Decided: own items are typed in the first row of the list, also while the basket is empty. The newest comes first. The same name is never listed twice: typing it again moves it up, unticked. They count in every "to buy" number, but are never offered to the pantry.
+  - Changed (Anar, 2026-12-22): sharing moved to the bottom of the basket, in the place of the Wolt order bar: "WhatsApp-da paylaş", and a round button for every other app.
 - [x] **3.6 Favorites:** done early, together with 3.2, when Anar asked for a swipe deck on Discover. Swipe right or tap the heart to save, a heart on Recipe detail, and the list under Profile. Saved on the phone.
 - [x] **3.7 Search and filters** on the seed data, in all three languages.
   - Decided: results show over the open tab while the tab bar keeps the text field (`/search`, `/diary/search`, …). Words are looked for in dish, ingredient and kitchen names; filters are category, kitchen, calories per serving (300, 500, 800) and diet.
@@ -259,7 +260,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [ ] **3.9 Share "I cooked it" to Instagram Stories** (Anar's idea, 2026-12-18; design: DESIGN.md §7). After Done in How to make, a share sheet offers the story cards. This task builds the shared parts and the first card:
   - `StoryCard` widgets are drawn at 360 × 640 and saved as a 1080 × 1920 PNG (`RepaintBoundary` → `toImage(pixelRatio: 3)`), off screen, so the picture never depends on the phone's size. Nothing important in the top 80 px or the bottom 110 px: Instagram puts its own buttons there.
   - Sending to Instagram: Android intent `com.instagram.share.ADD_TO_STORY`, iOS `instagram-stories://share` with the pasteboard, through our own small platform channel (no pub.dev package for this is kept up to date). Instagram takes a background picture and a sticker picture. It needs a Facebook App ID since 2023 (free, from Meta for Developers; it is public, so it lives in the app config, not in `env/`). When Instagram isn't installed, the sheet still has "Other app" (`share_plus`, the phone's share sheet) and "Save picture".
-  - **Done (2026-12-22):** the card "Bişirdim", the share page after Done, "Other app", "Save picture", "Take my own photo" with the sticker card, and the code that opens Instagram. **Left:** the Facebook App ID (Anar makes it; it goes in `lib/core/env/meta_app.dart`) and a try on a real Android phone and iPhone.
+  - **Done (2026-12-22):** the card "Bişirdim", the share page after Done, "Other app", "Save picture", "Take my own photo" with the sticker card, and the code that opens Instagram. The Facebook App ID is in `lib/core/env/meta_app.dart`. **Left:** a try on a real Android phone and iPhone.
   - Card "Bişirdim": the recipe's real photo full screen, name, time and the real per-serving kcal and protein, the `nush` wordmark. "Take my own photo" (`image_picker`, camera) sends the user's photo as the background and only the glass card as a sticker, which they can move in Instagram.
 - [ ] **3.10 Share today's result** (Anar's idea, 2026-12-18; needs 3.9): a share button on the Diary ring card makes the "Bugünkü nəticə" card: the day's protein large, the calorie and protein rings, and the day's meals with their photos. All numbers come from the diary (`DiaryCalculator`). A "Show calories" switch hides the calories, so only protein is shared.
 - [ ] **3.11 Recipe card "Bunu sınamalısan"** (Anar's idea, 2026-12-18; needs 3.9): a share button on Recipe detail. Light mesh card with the photo, kitchen, time, difficulty and the first ingredients, and an empty place under it for Instagram's link sticker. The link itself comes with Recipe links below; until then the card goes without one.
@@ -268,6 +269,9 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 You learn: performance profiling, testing, and signing release builds.
 
 ### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
+
+**Set aside (Anar, 2026-12-22):** the app doesn't order for now, and nothing in it mentions Wolt. The Basket shares the list on WhatsApp or in any other app instead. The old order card is in git at `bf09776`.
+
 This phase waits for a partner and needs users first, so Phases 8 to 10 may come before it.
 Wolt's developer platform (developer.wolt.com) has two API families: **Marketplace** integrations for merchants (orders, menus, assortment) and **Wolt Drive** for businesses that deliver their own orders with Wolt couriers. It has no public API for an app to fill a Wolt Market cart for a user, so ordering needs a partner agreement first.
 - [ ] Apply as a Wolt integration partner with the beta and its user numbers; ask for a cart hand-off (deep link that opens Wolt Market with our items) or an affiliate link.

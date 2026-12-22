@@ -17,9 +17,6 @@ class PhoneStorySharer implements StorySharer {
 
   @override
   Future<bool> toInstagram(Uint8List picture, {Uint8List? sticker}) async {
-    // Instagram refuses a story without the app's Facebook App ID.
-    if (MetaApp.id.isEmpty) return false;
-
     return await _call('instagram', {
       'picture': picture,
       'sticker': ?sticker,
