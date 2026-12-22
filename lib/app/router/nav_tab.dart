@@ -3,7 +3,8 @@ import 'package:mise/app/router/nav_layout.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
@@ -98,11 +99,9 @@ class _TabCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final duration = ReducedMotion.duration(context, AppDurations.navFill);
-    final fill = isActive
-        ? AppGlass.darkCircle.withValues(alpha: 0)
-        : AppGlass.darkCircle;
+    final circle = AppPalette.of(context).navCircle;
+    final fill = isActive ? circle.withValues(alpha: 0) : circle;
 
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: fill),
@@ -119,7 +118,8 @@ class _TabCircle extends StatelessWidget {
       ),
       child: Center(
         child: TweenAnimationBuilder<Color?>(
-          tween: ColorTween(end: isActive ? colors.onSurface : colors.surface),
+          // The open tab's circle is white in both modes.
+          tween: ColorTween(end: isActive ? AppColors.ink : AppColors.onDark),
           duration: duration,
           curve: AppCurves.smoothOut,
           builder: (context, color, _) =>

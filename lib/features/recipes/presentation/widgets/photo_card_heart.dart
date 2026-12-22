@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_radii.dart';
@@ -51,7 +52,7 @@ class PhotoCardHeart extends StatelessWidget {
                   size: DiscoverLayout.heartIcon,
                   color: isFavorite
                       ? AppPalette.of(context).saffron
-                      : Theme.of(context).colorScheme.surface,
+                      : AppColors.onDark,
                 ),
               ),
             ),

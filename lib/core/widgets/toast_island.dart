@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/motion/app_curves.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
@@ -136,8 +137,8 @@ class _Content extends StatelessWidget {
           Container(
             width: ToastIsland._icon,
             height: ToastIsland._icon,
-            decoration: BoxDecoration(
-              color: colors.onInverseSurface,
+            decoration: const BoxDecoration(
+              color: AppColors.onDark,
               shape: .circle,
             ),
             child: Icon(
@@ -155,7 +156,7 @@ class _Content extends StatelessWidget {
                   TextSpan(text: ' $message', style: AppTypography.caption),
                 ],
               ),
-              style: TextStyle(color: colors.onInverseSurface),
+              style: const TextStyle(color: AppColors.onDark),
             ),
           ),
         ],

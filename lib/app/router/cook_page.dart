@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/features/cooking/presentation/cook_mode_screen.dart';
 
 /// The page for `/recipe/:id/cook`. How to make slides up over the recipe.
@@ -24,6 +25,9 @@ Page<void> cookPage(BuildContext context, GoRouterState state) {
           ),
           child: child,
         ),
-    child: CookModeScreen(recipeId: state.pathParameters['id'] ?? ''),
+    // Cook mode is dark in both modes.
+    child: LightThemeScope(
+      child: CookModeScreen(recipeId: state.pathParameters['id'] ?? ''),
+    ),
   );
 }

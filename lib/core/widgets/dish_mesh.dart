@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
 
@@ -27,7 +28,8 @@ class DishMesh extends StatelessWidget {
     final lively = colors.where(_isLively).toList();
 
     return MeshBackground(
-      base: Theme.of(context).colorScheme.primary,
+      // Olive in both modes, like the opening.
+      base: AppColors.olive,
       glows: lively.isEmpty ? AppMesh.glows : lively,
       child: child,
     );

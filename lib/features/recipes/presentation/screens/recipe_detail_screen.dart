@@ -8,7 +8,6 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_mesh.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/widgets/app_toast.dart';
@@ -160,7 +159,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       // Light status bar icons on the shaded top of the photo.
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: AppMesh.base,
+        backgroundColor: AppPalette.of(context).meshBase,
         body: LayoutBuilder(
           builder: (context, constraints) => RecipeDetailFrameView(
             frame: RecipeDetailLayout.frameFor(

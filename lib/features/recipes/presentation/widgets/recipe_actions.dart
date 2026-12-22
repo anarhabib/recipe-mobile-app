@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_mesh.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
@@ -42,7 +42,8 @@ class RecipeActions extends StatelessWidget {
 
     return GlassSurface(
       borderRadius: BorderRadius.zero,
-      fill: AppMesh.base.withValues(alpha: RecipeDetailLayout.footerFill),
+      fill: AppPalette.of(context).meshBase
+          .withValues(alpha: RecipeDetailLayout.footerFill),
       shadows: const [],
       child: Padding(
         padding: .fromLTRB(

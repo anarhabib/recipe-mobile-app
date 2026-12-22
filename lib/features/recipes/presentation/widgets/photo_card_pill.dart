@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_glass.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
@@ -29,7 +30,7 @@ class PhotoCardPill extends StatelessWidget {
             text,
             maxLines: 1,
             style: AppTypography.captionStrong.copyWith(
-              color: Theme.of(context).colorScheme.surface,
+              color: AppColors.onDark,
             ),
           ),
         ),

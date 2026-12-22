@@ -11,11 +11,17 @@ class GlassEdgePainter extends CustomPainter {
     required this.borderRadius,
     required this.tinted,
     this.dark = false,
+    this.plainBorder = AppGlass.plainBorder,
+    this.plainHighlight = AppGlass.plainHighlight,
   });
 
   final BorderRadius borderRadius;
   final bool tinted;
   final bool dark;
+
+  /// The edge of plain glass, which is fainter in dark mode.
+  final double plainBorder;
+  final double plainHighlight;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -23,7 +29,7 @@ class GlassEdgePainter extends CustomPainter {
     final (highlight, border) = switch ((dark, tinted)) {
       (true, _) => (AppGlass.darkHighlight, AppGlass.darkBorder),
       (_, true) => (AppGlass.tintedHighlight, AppGlass.tintedBorder),
-      _ => (AppGlass.plainHighlight, AppGlass.plainBorder),
+      _ => (plainHighlight, plainBorder),
     };
 
     // A CSS "inset 0 1px 0" line: the part of the shape that is not covered
@@ -71,6 +77,8 @@ class GlassEdgePainter extends CustomPainter {
   bool shouldRepaint(GlassEdgePainter oldDelegate) {
     return oldDelegate.borderRadius != borderRadius ||
         oldDelegate.tinted != tinted ||
-        oldDelegate.dark != dark;
+        oldDelegate.dark != dark ||
+        oldDelegate.plainBorder != plainBorder ||
+        oldDelegate.plainHighlight != plainHighlight;
   }
 }

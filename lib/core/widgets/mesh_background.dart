@@ -1,29 +1,35 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_mesh.dart';
+import 'package:mise/core/theme/app_palette.dart';
 
 /// The shared mesh gradient (`docs/DESIGN.md` §0): saffron at the top
 /// right, sage in the middle left and peach at the bottom right, each
-/// fading out on [base]. Light glass cards go on top of it.
+/// fading out on [base]. Glass cards go on top of it.
+///
+/// Without [base], the theme's calm color is used, and in dark mode the
+/// glows are much fainter. With a [base], such as olive, the glows keep
+/// their full strength.
 ///
 /// [glows] replaces the three colors, in that order, such as with a dish's
 /// own. Fewer than three are repeated.
 class MeshBackground extends StatelessWidget {
-  const new({
-    this.child,
-    this.base = AppMesh.base,
-    this.glows = AppMesh.glows,
-    super.key,
-  });
+  const new({this.child, this.base, this.glows = AppMesh.glows, super.key});
 
   final Widget? child;
-  final Color base;
+  final Color? base;
   final List<Color> glows;
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final strength = base == null ? palette.glowStrength : 1.0;
+    final shown = [
+      for (final glow in glows) glow.withValues(alpha: glow.a * strength),
+    ];
+
     return CustomPaint(
-      painter: _MeshPainter(base: base, colors: glows),
+      painter: _MeshPainter(base: base ?? palette.meshBase, colors: shown),
       child: child ?? const SizedBox.expand(),
     );
   }
