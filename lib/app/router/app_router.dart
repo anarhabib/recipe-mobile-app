@@ -25,6 +25,7 @@ import 'package:mise/features/recipes/presentation/screens/category_screen.dart'
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/favorites_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/search_screen.dart';
+import 'package:mise/features/stories/presentation/screens/cooked_share_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -57,6 +58,15 @@ GoRouter appRouter(Ref ref) {
         path: AppRoute.cook.path,
         name: AppRoute.cook.name,
         pageBuilder: cookPage,
+      ),
+      GoRoute(
+        path: AppRoute.cooked.path,
+        name: AppRoute.cooked.name,
+        pageBuilder: (context, state) => fadePage(
+          context,
+          state,
+          CookedShareScreen(recipeId: state.pathParameters['id'] ?? ''),
+        ),
       ),
       _above(AppRoute.photoCredits, const PhotoCreditsScreen()),
       _above(AppRoute.favorites, const FavoritesScreen()),

@@ -9,6 +9,7 @@ import 'package:mise/features/cooking/presentation/widgets/done_morph.dart';
 import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:mise/features/stories/presentation/screens/cooked_share_screen.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../app/open_app.dart';
@@ -54,29 +55,35 @@ void main() {
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
     });
 
-    testWidgets('moves through the steps to Done, which opens the diary', (
-      tester,
-    ) async {
-      final plov = await seedRecipe('shah-plov');
-      setScreen(tester, const Size(390, 844));
-      await openCook(tester);
+    testWidgets(
+      'moves through the steps to Done, then sharing, then the diary',
+      (tester) async {
+        final plov = await seedRecipe('shah-plov');
+        setScreen(tester, const Size(390, 844));
+        await openCook(tester);
 
-      for (final step in plov.steps.take(plov.steps.length - 1)) {
-        expect(find.text(step.title.az), findsOneWidget);
+        for (final step in plov.steps.take(plov.steps.length - 1)) {
+          expect(find.text(step.title.az), findsOneWidget);
+          await _tap(tester, 'Növbəti addım');
+        }
+
+        expect(find.text(plov.steps.last.title.az), findsOneWidget);
+        expect(find.byType(DoneMorph), findsOneWidget);
+
+        await tester.tap(buttonNamed('Əvvəlki addım'));
+        await tester.pumpAndSettle();
+        expect(find.text('5 / 6'), findsOneWidget);
+
         await _tap(tester, 'Növbəti addım');
-      }
+        await _tap(tester, 'Hazırdır · gündəliyə yaz');
+        expect(find.byType(CookedShareScreen), findsOneWidget);
+        expect(find.text('Bitdi · 6 addım'), findsOneWidget);
 
-      expect(find.text(plov.steps.last.title.az), findsOneWidget);
-      expect(find.byType(DoneMorph), findsOneWidget);
-
-      await tester.tap(buttonNamed('Əvvəlki addım'));
-      await tester.pumpAndSettle();
-      expect(find.text('5 / 6'), findsOneWidget);
-
-      await _tap(tester, 'Növbəti addım');
-      await _tap(tester, 'Hazırdır · gündəliyə yaz');
-      expect(find.byType(DiaryScreen), findsOneWidget);
-    });
+        await tester.tap(buttonNamed('Bağla'));
+        await tester.pumpAndSettle();
+        expect(find.byType(DiaryScreen), findsOneWidget);
+      },
+    );
 
     testWidgets('swiping changes the step', (tester) async {
       setScreen(tester, const Size(390, 844));
