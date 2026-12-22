@@ -7,19 +7,6 @@ import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
 import 'believable_nutrition.dart';
 import 'seed_json.dart';
 
-/// Foods whose calories USDA doesn't count as 4 per gram of protein and carbs
-/// and 9 per gram of fat.
-const _otherCalories = {
-  'allspice': 'spices have their own, lower factors',
-  'baking-powder': 'most of its carbs give no energy',
-  'cloves': 'spices have their own, lower factors',
-  'cocoa': 'cocoa has its own, much lower factors',
-  'dried-dill': 'spices have their own, lower factors',
-  'rose-hips': 'USDA counts its fiber like other carbs',
-  'vanilla-extract': 'a third of it is alcohol',
-  'wheat-bran': 'much of it passes through undigested',
-};
-
 /// USDA measured 0.1 g of protein next to 99.98 g of fat.
 const _pureOil = 'flaxseed-oil';
 
@@ -86,7 +73,6 @@ void main() {
     for (final item in ingredients) {
       expectBelievableNutrition(
         item,
-        checksCalories: !_otherCalories.containsKey(item['id']),
         mostInTotal: item['id'] == _pureOil ? 100.1 : 100,
       );
     }

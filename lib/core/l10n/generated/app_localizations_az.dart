@@ -129,6 +129,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get categoryHearty => 'Doyumlu';
 
   @override
+  String get categoryFastFood => 'Fast food';
+
+  @override
+  String get categorySweets => 'Şirniyyat';
+
+  @override
   String get categoryKitchens => 'Mətbəxlər';
 
   @override

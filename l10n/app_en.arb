@@ -37,6 +37,8 @@
   "categoryFit": "Fit",
   "categoryBreakfast": "Breakfast",
   "categoryHearty": "Hearty",
+  "categoryFastFood": "Fast food",
+  "categorySweets": "Sweets",
   "categoryKitchens": "Kitchens",
   "discoverWorldKitchens": "World kitchens",
   "discoverCardKitchen": "{kitchen} cuisine",

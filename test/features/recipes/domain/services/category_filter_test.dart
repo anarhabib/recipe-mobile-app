@@ -90,6 +90,8 @@ void main() {
         MealCategory.fit,
         MealCategory.breakfast,
         MealCategory.hearty,
+        MealCategory.fastFood,
+        MealCategory.sweets,
         MealCategory.kitchens,
       ]);
     });

@@ -319,6 +319,18 @@ abstract class AppLocalizations {
   /// **'Doyumlu'**
   String get categoryHearty;
 
+  /// Meal category: burgers, pizza, wraps and other fast food made at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Fast food'**
+  String get categoryFastFood;
+
+  /// Meal category: pastries and other sweets.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirniyyat'**
+  String get categorySweets;
+
   /// Last choice in the category row. Opens the row of world kitchens.
   ///
   /// In az, this message translates to:

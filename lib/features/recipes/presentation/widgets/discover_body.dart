@@ -42,6 +42,7 @@ class DiscoverBody extends StatelessWidget {
         RiseIn(
           order: 1,
           child: CategorySelector(
+            categories: state.offeredCategories,
             selected: state.category,
             coverOf: state.coverOf,
             collage: state.collage,

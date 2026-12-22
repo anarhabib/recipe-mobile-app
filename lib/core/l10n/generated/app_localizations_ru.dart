@@ -129,6 +129,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get categoryHearty => 'Сытное';
 
   @override
+  String get categoryFastFood => 'Фастфуд';
+
+  @override
+  String get categorySweets => 'Сладости';
+
+  @override
   String get categoryKitchens => 'Кухни';
 
   @override

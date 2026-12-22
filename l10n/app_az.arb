@@ -162,6 +162,14 @@
   "@categoryHearty": {
     "description": "Meal category: filling dishes."
   },
+  "categoryFastFood": "Fast food",
+  "@categoryFastFood": {
+    "description": "Meal category: burgers, pizza, wraps and other fast food made at home."
+  },
+  "categorySweets": "Şirniyyat",
+  "@categorySweets": {
+    "description": "Meal category: pastries and other sweets."
+  },
   "categoryKitchens": "Mətbəxlər",
   "@categoryKitchens": {
     "description": "Last choice in the category row. Opens the row of world kitchens."

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/recipes/data/healthy_only.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/food_group.dart';
 import 'package:mise/features/recipes/domain/entities/health_facts.dart';
@@ -97,6 +98,25 @@ void main() {
       expect(state?.shown.map((recipe) => recipe.id), ['plov', 'gnocchi']);
     });
 
+    test('healthy only goes back to bowls when the category leaves', () async {
+      final container = _containerWith(
+        _StubRepository(kitchenList: [testKitchen('az')]),
+      );
+      final watcher = container.listen(discoverControllerProvider, (_, _) {});
+      await container.read(discoverControllerProvider.future);
+
+      // No healthy sweets, so the row has no Sweets chip.
+      container
+          .read(discoverControllerProvider.notifier)
+          .selectCategory(MealCategory.sweets);
+      container.read(healthyOnlyProvider.notifier).toggle();
+      await container.pump();
+
+      final state = watcher.read().value;
+      expect(state?.healthyOnly, isTrue);
+      expect(state?.category, MealCategory.bowl);
+    });
+
     test('selectKitchen shows that kitchen under kitchens', () async {
       final container = _containerWith(
         _StubRepository(kitchenList: [testKitchen('az'), testKitchen('it')]),
@@ -132,6 +152,25 @@ void main() {
       // The Mexican kitchen has no recipe, so it is skipped.
       expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
       expect(state.kitchenOf(state.shown.first)?.id, 'jp');
+    });
+
+    test('fast food and sweets are offered only when there are some', () {
+      final state = DiscoverState(
+        kitchens: [testKitchen('us')],
+        recipes: [testRecipe(id: 'plov')],
+        selectedKitchenId: 'us',
+      );
+      final withBurger = state.copyWith(
+        recipes: [
+          ...state.recipes,
+          testRecipe(id: 'burger', kitchenId: 'us', categories: {.fastFood}),
+          testRecipe(id: 'pakhlava', categories: {.sweets}),
+        ],
+      );
+
+      expect(state.offeredCategories, isNot(contains(MealCategory.fastFood)));
+      expect(state.offeredCategories, isNot(contains(MealCategory.sweets)));
+      expect(withBurger.offeredCategories, MealCategory.values);
     });
 
     test('healthy only leaves out other dishes and empty kitchens', () {
