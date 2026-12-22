@@ -1,0 +1,76 @@
+# Builds the iPhone app on GitHub's Mac, because our computer can't. The file
+# isn't signed: Sideloadly signs it with a free Apple ID when it is installed.
+# Start it by hand: Actions tab > iPhone build > Run workflow.
+name: iPhone build
+
+on:
+  workflow_dispatch:
+  # A change to this file tests itself. Other pushes don't build.
+  push:
+    branches-ignore: [main]
+    paths: [.github/workflows/ios.yml]
+
+permissions:
+  contents: read
+
+# A new build of the same branch stops the old one.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the .ipa file
+    runs-on: macos-26
+    timeout-minutes: 45
+    # Settings > Secrets and variables > Actions > Variables.
+    env:
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The same version as in ci.yml. Change both together.
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build without signing
+        run: >-
+          flutter build ios --release --no-codesign
+          --dart-define=SUPABASE_URL="$SUPABASE_URL"
+          --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+
+      # The app stops at its first screen without them, so the build above only
+      # shows that the code compiles, and no file is made.
+      - name: Check the Supabase settings
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add the variables SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY."
+            exit 1
+          fi
+
+      # An .ipa is a zip with the app inside a folder named Payload.
+      - name: Pack the .ipa file
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry nush.ipa Payload
+          ls -lh nush.ipa
+
+      - name: Save the file for download
+        uses: actions/upload-artifact@v7
+        with:
+          name: nush-iphone
+          path: build/ipa/nush.ipa
+          if-no-files-found: error
+          retention-days: 14
