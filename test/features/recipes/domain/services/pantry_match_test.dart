@@ -71,6 +71,14 @@ void main() {
     expect(_almost([recipe], {'salt'}), isEmpty);
   });
 
+  test('cooking oil is a basic, butter is not', () {
+    final fried = _recipeOf('fried', ['potato', 'sunflower-oil']);
+    final mash = _recipeOf('mash', ['potato', 'butter']);
+
+    expect(_ready([fried, mash], {'potato'}), ['fried']);
+    expect(_almost([fried, mash], {'potato'}), ['mash']);
+  });
+
   group('PantryMatch lists', () {
     test('keep what is ready apart from what misses something', () {
       final recipes = [

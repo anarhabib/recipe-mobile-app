@@ -10,7 +10,16 @@ abstract final class PantryMatch {
 
   /// Nearly every kitchen has these, so a recipe is shown without them too
   /// (Anar, 2026-12-22). Tap water is one as well: it is never bought.
-  static const basicIds = {'salt', 'sugar', 'black-pepper'};
+  /// Butter, ghee and sesame oil are not: they give a dish its taste.
+  static const basicIds = {
+    'salt',
+    'sugar',
+    'black-pepper',
+    'sunflower-oil',
+    'olive-oil',
+    'corn-oil',
+    'rapeseed-oil',
+  };
 
   /// How many of [recipe]'s ingredients are not in [pantryIds], without the
   /// basics and tap water.
