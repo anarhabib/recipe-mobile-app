@@ -1,0 +1,84 @@
+# Builds the iPhone app on GitHub's Mac, because our computer can't. The file
+# isn't signed: Sideloadly signs it with a free Apple ID when it is installed.
+# Every change of the app in main makes a new file. It can also be started by
+# hand: Actions tab > iPhone build > Run workflow.
+name: iPhone build
+
+on:
+  # Also how ci.yml starts it: GitHub doesn't count a merge made by a workflow
+  # as a push.
+  workflow_dispatch:
+  # A merge made by hand. Keep the list the same as in ci.yml.
+  push:
+    branches: [main]
+    paths:
+      - lib/**
+      - ios/**
+      - assets/**
+      - l10n/**
+      - pubspec.*
+      - .github/workflows/ios.yml
+  # Changes to the iPhone side are tried before they are merged.
+  pull_request:
+    paths:
+      - ios/**
+      - .github/workflows/ios.yml
+
+permissions:
+  contents: read
+
+# A new build of the same branch stops the old one.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the .ipa file
+    # The Intel Mac: the newer ones (macos-26) are often all taken, and a job
+    # that gets no Mac in 15 minutes is cancelled. If so, run it again.
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    # Both are public: every copy of the app carries them, and the database's own
+    # rules decide what they may read. Never put a secret key here.
+    env:
+      SUPABASE_URL: https://fppumxfikohudnzwkgge.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_0q4mOQ7foAgVbc1tqGGI7g_HIzZQGHB
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The same version as in ci.yml. Change both together.
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build without signing
+        run: >-
+          flutter build ios --release --no-codesign
+          --dart-define=SUPABASE_URL="$SUPABASE_URL"
+          --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+
+      # An .ipa is a zip with the app inside a folder named Payload.
+      - name: Pack the .ipa file
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry nush.ipa Payload
+          ls -lh nush.ipa
+
+      - name: Save the file for download
+        uses: actions/upload-artifact@v7
+        with:
+          name: nush-iphone
+          path: build/ipa/nush.ipa
+          if-no-files-found: error
+          retention-days: 14
