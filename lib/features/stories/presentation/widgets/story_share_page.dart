@@ -7,6 +7,7 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/utils/widget_picture.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/pull_down_to_close.dart';
 import 'package:mise/features/stories/data/story_sharer_provider.dart';
 import 'package:mise/features/stories/presentation/widgets/share_backdrop.dart';
 import 'package:mise/features/stories/presentation/widgets/share_sheet_panel.dart';
@@ -127,28 +128,31 @@ class _StorySharePageState extends ConsumerState<StorySharePage> {
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: AppColors.ink,
-        body: Stack(
-          fit: .expand,
-          children: [
-            ShareBackdrop(photo: widget.photo),
-            SafeArea(
-              bottom: false,
-              child: Column(
-                crossAxisAlignment: .stretch,
-                children: [
-                  ShareTopBar(onClose: widget.onClose, header: widget.header),
-                  if (card != null)
-                    Expanded(
-                      child: Align(
-                        alignment: .bottomCenter,
-                        // Scrolls only when the phone's text is very large.
-                        child: SingleChildScrollView(child: _sheet(card)),
+        body: PullDownToClose(
+          onClose: widget.onClose,
+          child: Stack(
+            fit: .expand,
+            children: [
+              ShareBackdrop(photo: widget.photo),
+              SafeArea(
+                bottom: false,
+                child: Column(
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    ShareTopBar(onClose: widget.onClose, header: widget.header),
+                    if (card != null)
+                      Expanded(
+                        child: Align(
+                          alignment: .bottomCenter,
+                          // Scrolls only when the phone's text is very large.
+                          child: SingleChildScrollView(child: _sheet(card)),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

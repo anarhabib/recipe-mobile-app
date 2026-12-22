@@ -803,6 +803,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пока нет подходящих рецептов. Добавьте ещё продукты, которые есть дома.';
 
   @override
+  String get pantryNoneReady =>
+      'Пока нет рецепта, на который хватает всего. Те, где не хватает 1–2 продуктов, — в «Смотреть все».';
+
+  @override
+  String get pantryNothingReady =>
+      'Пока нет рецепта, на который хватает всего.';
+
+  @override
+  String get pantryAlmostReady => 'Не хватает 1–2 продуктов';
+
+  @override
+  String pantryNoBasics(String names) {
+    return 'Нет: $names';
+  }
+
+  @override
   String get pantryChoose => 'Выбрать продукты';
 
   @override
@@ -1315,6 +1331,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dayMissed => 'мимо цели';
+
+  @override
+  String dayNoteReached(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Цель выполнена: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String dayNoteOver(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Больше цели: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String dayNoteUnder(int eaten, int goal) {
+    final intl.NumberFormat eatenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String eatenString = eatenNumberFormat.format(eaten);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return 'Меньше цели: $eatenString / $goalString ккал';
+  }
+
+  @override
+  String get dayLegendReached => 'цель выполнена';
+
+  @override
+  String get dayLegendMissed => 'мимо цели';
 
   @override
   String noteSalt(String grams) {

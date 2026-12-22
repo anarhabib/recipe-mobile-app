@@ -1087,6 +1087,30 @@ abstract class AppLocalizations {
   /// **'Evdəkilərə yaxın resept tapılmadı. Siyahıya başqa məhsullar da əlavə et.'**
   String get pantryNoMatch;
 
+  /// On Discover, in place of the recipes, when none can be cooked now but some miss one or two ingredients. Name the See all button as it is written there.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur. 1–2 məhsulu çatmayanlar “Hamısına bax” səhifəsindədir.'**
+  String get pantryNoneReady;
+
+  /// On See all of the pantry category, above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərlə tam bişən resept hələ yoxdur.'**
+  String get pantryNothingReady;
+
+  /// Title above the recipes that miss one or two ingredients.
+  ///
+  /// In az, this message translates to:
+  /// **'1–2 məhsul çatmır'**
+  String get pantryAlmostReady;
+
+  /// On a recipe card: basics such as salt or sugar that are not at home. The recipe is shown anyway.
+  ///
+  /// In az, this message translates to:
+  /// **'{names} yoxdur'**
+  String pantryNoBasics(String names);
+
   /// Button under both notes. Opens the pantry.
   ///
   /// In az, this message translates to:
@@ -1866,6 +1890,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'hədəfdən kənar'**
   String get dayMissed;
+
+  /// Line under the week in the Diary: the picked day's calories were within a tenth of the goal.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmısan: {eaten} / {goal} kkal'**
+  String dayNoteReached(int eaten, int goal);
+
+  /// The same line when more than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfi keçmisən: {eaten} / {goal} kkal'**
+  String dayNoteOver(int eaten, int goal);
+
+  /// The same line when less than the goal was eaten.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfə çatmamısan: {eaten} / {goal} kkal'**
+  String dayNoteUnder(int eaten, int goal);
+
+  /// Under the week, next to the green check: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfə çatılan gün'**
+  String get dayLegendReached;
+
+  /// Under the week, next to the red line: what the mark on a date means.
+  ///
+  /// In az, this message translates to:
+  /// **'hədəfdən kənar gün'**
+  String get dayLegendMissed;
 
   /// Small note on Recipe detail.
   ///

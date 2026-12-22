@@ -5,10 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
+import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/open_recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
@@ -25,6 +28,8 @@ class RecipeListPage extends ConsumerWidget {
     required this.emptyText,
     required this.backTo,
     this.missingOf,
+    this.moreTitle,
+    this.moreOf,
     super.key,
   });
 
@@ -38,13 +43,17 @@ class RecipeListPage extends ConsumerWidget {
   /// Where Back goes when the page was opened from a link.
   final AppRoute backTo;
 
-  /// How many ingredients are not at home, for cards that say it.
-  final int? Function(DiscoverState state, Recipe recipe)? missingOf;
+  /// What is not at home, for cards that say it.
+  final PantryGap? Function(DiscoverState state, Recipe recipe)? missingOf;
+
+  /// A second list under its own title, such as the recipes that miss an
+  /// ingredient. Not there while it is empty.
+  final String? moreTitle;
+  final List<Recipe> Function(DiscoverState state)? moreOf;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final discover = ref.watch(discoverControllerProvider);
-    final favoriteIds = ref.watch(favoriteRecipesProvider);
 
     return LightPage(
       onBack: () =>
@@ -59,19 +68,23 @@ class RecipeListPage extends ConsumerWidget {
         discover.when(
           data: (state) {
             final recipes = recipesOf(state);
-            if (recipes.isEmpty) {
-              return Text(emptyText, style: AppTypography.body);
-            }
+            final more = moreOf?.call(state) ?? const [];
+            final moreTitle = this.moreTitle;
 
-            return RecipeCardColumn(
-              recipes: recipes,
-              kitchenOf: state.kitchenOf,
-              missingOf: (recipe) => missingOf?.call(state, recipe),
-              isFavorite: (recipe) => favoriteIds.contains(recipe.id),
-              onFavorite: (recipe) =>
-                  ref.read(favoriteRecipesProvider.notifier).toggle(recipe.id),
-              languageCode: ref.watch(appLocaleProvider).languageCode,
-              onOpen: (recipe) => unawaited(openRecipe(context, recipe)),
+            return Column(
+              crossAxisAlignment: .stretch,
+              spacing: AppSpacing.gap18,
+              children: [
+                if (recipes.isEmpty)
+                  RiseIn(child: Text(emptyText, style: AppTypography.body))
+                else
+                  _Cards(state: state, recipes: recipes, missingOf: missingOf),
+                if (more.isNotEmpty) ...[
+                  if (moreTitle != null)
+                    RiseIn(order: 1, child: SectionTitle(moreTitle)),
+                  _Cards(state: state, recipes: more, missingOf: missingOf),
+                ],
+              ],
             );
           },
           loading: () => const DiscoverLoading(),
@@ -81,6 +94,35 @@ class RecipeListPage extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// One of the page's lists, with the favorites and the language it needs.
+class _Cards extends ConsumerWidget {
+  const new({
+    required this.state,
+    required this.recipes,
+    required this.missingOf,
+  });
+
+  final DiscoverState state;
+  final List<Recipe> recipes;
+  final PantryGap? Function(DiscoverState state, Recipe recipe)? missingOf;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final favoriteIds = ref.watch(favoriteRecipesProvider);
+
+    return RecipeCardColumn(
+      recipes: recipes,
+      kitchenOf: state.kitchenOf,
+      missingOf: (recipe) => missingOf?.call(state, recipe),
+      isFavorite: (recipe) => favoriteIds.contains(recipe.id),
+      onFavorite: (recipe) =>
+          ref.read(favoriteRecipesProvider.notifier).toggle(recipe.id),
+      languageCode: ref.watch(appLocaleProvider).languageCode,
+      onOpen: (recipe) => unawaited(openRecipe(context, recipe)),
     );
   }
 }

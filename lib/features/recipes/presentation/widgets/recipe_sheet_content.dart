@@ -90,11 +90,14 @@ class _Scrolling extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const side = RecipeDetailLayout.sheetSide;
+    final end = RecipeDetailLayout.scrollEnd(
+      MediaQuery.paddingOf(context).bottom,
+    );
 
     return SingleChildScrollView(
       // Scrolls together with the sheet: see RecipePullSheet.
       primary: true,
-      padding: const .fromLTRB(side, 0, side, RecipeDetailLayout.scrollEnd),
+      padding: .fromLTRB(side, 0, side, end),
       child: Column(
         crossAxisAlignment: .stretch,
         children: [

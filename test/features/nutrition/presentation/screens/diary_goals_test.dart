@@ -63,6 +63,29 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('the marks are explained in words', (tester) async {
+    await _open(tester);
+    // Today has no mark yet, so the marks of the other days are explained.
+    expect(find.text('hədəfə çatılan gün'), findsOneWidget);
+    expect(find.text('hədəfdən kənar gün'), findsOneWidget);
+
+    await tester.tap(find.byType(WeekDay).at(3));
+    await tester.pumpAndSettle();
+    expect(find.text('Hədəfə çatmısan: 1.576 / 1.550 kkal'), findsOneWidget);
+    expect(find.text('hədəfə çatılan gün'), findsNothing);
+
+    final results = [
+      for (final day in tester.widgetList<WeekDay>(find.byType(WeekDay)))
+        day.result,
+    ];
+    await tester.tap(find.byType(WeekDay).at(results.indexOf(.missed)));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining(RegExp('^Hədəfi keçmisən|^Hədəfə çatmamısan')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('without own goals there are no results or badge', (
     tester,
   ) async {
@@ -71,6 +94,7 @@ void main() {
     final days = tester.widgetList<WeekDay>(find.byType(WeekDay));
     expect(days.any((day) => day.result != null), isFalse);
     expect(find.byType(GoalWeeksBadge), findsNothing);
+    expect(find.text('hədəfə çatılan gün'), findsNothing);
   });
 
   for (final language in ['az', 'ru', 'en']) {

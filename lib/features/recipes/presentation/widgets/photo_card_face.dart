@@ -38,6 +38,9 @@ class PhotoCardFace extends StatelessWidget {
         // The photo flies to Recipe detail (animation 11).
         Hero(
           tag: 'photo-${recipe.id}',
+          // The card keeps its photo while a copy flies. Flutter would leave
+          // an empty box, and it stays empty when the way back has no flight.
+          placeholderBuilder: (context, size, photo) => photo,
           child: DishPhoto(recipe: recipe),
         ),
         const PhotoCardShade(),

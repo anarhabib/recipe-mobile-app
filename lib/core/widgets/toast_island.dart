@@ -122,8 +122,6 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
     return Padding(
       padding: const .fromLTRB(
         ToastIsland._inset,
@@ -141,10 +139,11 @@ class _Content extends StatelessWidget {
               color: AppColors.onDark,
               shape: .circle,
             ),
-            child: Icon(
+            child: const Icon(
               Icons.check_rounded,
               size: _check,
-              color: colors.onSurface,
+              // The circle is white in both modes.
+              color: AppColors.ink,
             ),
           ),
           Expanded(
