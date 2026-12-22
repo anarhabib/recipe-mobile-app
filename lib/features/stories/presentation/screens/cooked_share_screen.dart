@@ -102,8 +102,7 @@ class _CookedShareScreenState extends ConsumerState<CookedShareScreen> {
     AppToast.show(context, title: title, message: message);
   }
 
-  /// Without Instagram, or before the app has its Facebook App ID, the
-  /// phone's share sheet opens instead, which offers Instagram too.
+  /// Without Instagram the phone's share sheet opens instead.
   Future<bool> _toInstagram(Uint8List picture) async {
     final sharer = ref.read(storySharerProvider);
     final hasOwnPhoto = _ownPhoto != null;
