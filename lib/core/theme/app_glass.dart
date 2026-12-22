@@ -43,6 +43,21 @@ abstract final class AppGlass {
   /// Dark glass on How to make: a faint light fill on the dark screen.
   static const double darkFill = 0.08;
 
+  /// Dark mode (`design/screens/DarkMode.dc.html`). The mesh glows at 16%:
+  /// stronger, and muted text over the brightest glow drops under 4.5:1.
+  static const double darkGlowStrength = 0.16;
+
+  /// The edge of plain glass in dark mode.
+  static const double nightBorder = 0.12;
+
+  /// The tab circles in dark mode: light glass at 14%, or they disappear
+  /// into the dark screen.
+  static const nightCircle = Color(0x24FBFCF7);
+
+  /// The Diary's ring card in dark mode: white glass at 7%, like the
+  /// other cards, so it doesn't melt into the screen.
+  static const nightCard = Color(0x12FFFFFF);
+
   /// Used instead of blur when the phone asks for high contrast.
   static const double solidFill = 0.92;
 

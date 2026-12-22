@@ -8,7 +8,9 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
@@ -44,7 +46,7 @@ class NavSearch extends StatelessWidget {
         NavLayout.searchClosed;
     final fill = isSearching
         ? colors.surface.withValues(alpha: AppGlass.fieldFill)
-        : AppGlass.darkCircle;
+        : AppPalette.of(context).navCircle;
 
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: fill),
@@ -97,12 +99,12 @@ class _SearchButton extends StatelessWidget {
     return Pressable(
       onTap: onOpen,
       semanticLabel: AppLocalizations.of(context).navSearch,
-      child: SizedBox.square(
+      child: const SizedBox.square(
         dimension: NavLayout.searchClosed,
         child: Icon(
           Icons.search,
           size: NavLayout.searchIcon,
-          color: Theme.of(context).colorScheme.surface,
+          color: AppColors.onDark,
         ),
       ),
     );

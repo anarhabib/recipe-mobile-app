@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/status_bar.dart';
 import 'package:mise/core/widgets/glass_back_button.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
 import 'package:mise/core/widgets/rise_in.dart';
@@ -31,8 +32,7 @@ class LightPage extends StatelessWidget {
     final onBack = this.onBack;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // Dark status bar icons on the light background.
-      value: SystemUiOverlayStyle.dark,
+      value: statusBarFor(context),
       child: Scaffold(
         // Fills the screen also when there is little to show.
         body: SizedBox.expand(

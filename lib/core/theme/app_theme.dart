@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_dark_colors.dart';
 import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_typography.dart';
 
@@ -7,14 +8,34 @@ import 'package:mise/core/theme/app_typography.dart';
 ///
 /// The getters run again on hot reload. Stored `static final` values would not.
 abstract final class AppTheme {
-  static ThemeData get light => ThemeData(
-    useMaterial3: true,
-    colorScheme: _lightColors,
-    scaffoldBackgroundColor: AppColors.background,
-    fontFamily: AppTypography.bodyFont,
-    textTheme: _textTheme,
-    extensions: const [AppPalette.light],
+  static ThemeData get light => _build(
+    colors: _lightColors,
+    background: AppColors.background,
+    palette: AppPalette.light,
   );
+
+  /// Dark mode (`design/screens/DarkMode.dc.html`). It follows the phone's
+  /// setting.
+  static ThemeData get dark => _build(
+    colors: _darkColors,
+    background: AppDarkColors.background,
+    palette: AppPalette.dark,
+  );
+
+  static ThemeData _build({
+    required ColorScheme colors,
+    required Color background,
+    required AppPalette palette,
+  }) {
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colors,
+      scaffoldBackgroundColor: background,
+      fontFamily: AppTypography.bodyFont,
+      textTheme: _textTheme,
+      extensions: [palette],
+    );
+  }
 
   // `error` stays as Material made it: tomato is too light for error text.
   static ColorScheme get _lightColors =>
@@ -33,6 +54,29 @@ abstract final class AppTheme {
         inverseSurface: AppColors.ink,
         onInverseSurface: AppColors.surface,
         inversePrimary: AppColors.oliveLight,
+      );
+
+  // Main buttons and selected chips turn light, with ink text. Olive is too
+  // dark on the dark screen, so its light shade takes its place.
+  static ColorScheme get _darkColors =>
+      ColorScheme.fromSeed(
+        seedColor: AppColors.olive,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: AppColors.oliveLight,
+        onPrimary: AppColors.ink,
+        primaryContainer: AppColors.olive,
+        onPrimaryContainer: AppDarkColors.ink,
+        secondary: AppColors.saffron,
+        onSecondary: AppColors.ink,
+        surface: AppDarkColors.surface,
+        onSurface: AppDarkColors.ink,
+        onSurfaceVariant: AppDarkColors.muted,
+        outline: AppDarkColors.line,
+        outlineVariant: AppDarkColors.track,
+        inverseSurface: AppDarkColors.inverse,
+        onInverseSurface: AppColors.ink,
+        inversePrimary: AppColors.olive,
       );
 
   static const _textTheme = TextTheme(

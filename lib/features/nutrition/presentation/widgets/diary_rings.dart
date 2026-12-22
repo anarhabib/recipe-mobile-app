@@ -82,7 +82,7 @@ class _Ring extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final light = Theme.of(context).colorScheme.onInverseSurface;
+    const light = AppColors.onDark;
 
     return ProgressRing(
       value: share,

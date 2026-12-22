@@ -5,7 +5,8 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_glass.dart';
+import 'package:mise/core/theme/app_colors.dart';
+import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
@@ -26,18 +27,17 @@ class PlanCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final light = colors.onInverseSurface;
+    const light = AppColors.onDark;
     final goal = ref.watch(dailyGoalsStoreProvider).of(.calories);
     final calories = planned.calories.round();
     final share = goal <= 0 ? 0.0 : (calories / goal).clamp(0.0, 1.0);
     final format = NumberFormat.decimalPattern(languageCode);
 
     return DefaultTextStyle.merge(
-      style: TextStyle(color: light),
+      style: const TextStyle(color: light),
       child: GlassSurface(
         dark: true,
-        fill: AppGlass.darkCard,
+        fill: AppPalette.of(context).ringCard,
         borderRadius: AppRadii.card,
         blurred: false,
         child: Padding(
@@ -88,7 +88,7 @@ class _Bar extends StatelessWidget {
           fit: .expand,
           children: [
             ColoredBox(
-              color: colors.onInverseSurface.withValues(
+              color: AppColors.onDark.withValues(
                 alpha: DiaryLayout.planTrackAlpha,
               ),
             ),

@@ -59,6 +59,10 @@ class AppColors {
 }
 ```
 
+### Dark mode (2026-12-22)
+
+The app follows the phone's setting. Screen `#12160D`, text `#EEF1E6`, muted `#A7B096`, accent `oliveLight` `#C9D77A`, tomato `#F27A52`. The mesh keeps its three glows at 16%. Glass cards are the dark surface `#2A3022` at their usual opacity, with a 12% white edge and no shadow. Main buttons and the selected chip turn light (`#F4F5F1`) with ink text. Tab circles are light glass at 14%, the open one stays white. Photos, Cook mode and Welcome don't change. Reference: `design/screens/DarkMode.dc.html`.
+
 ## 1b. Glass material (frosted glass like Apple's)
 
 **v3 update:** glass is now used only where something sits on a photo (buttons and pills on photos, sheets over the photo header) and for the tab bar. Cards on the light page are solid white (§0), and the soft color circles behind the tabs are removed.

@@ -3,6 +3,7 @@ import 'package:mise/app/router/nav_layout.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_shadows.dart';
 
 /// The solid white circle behind the open tab's icon (animation 30). It
@@ -30,13 +31,13 @@ class NavActiveCircle extends StatelessWidget {
         top: 0,
         child: circle ?? const SizedBox.shrink(),
       ),
-      child: DecoratedBox(
+      child: const DecoratedBox(
         decoration: BoxDecoration(
           shape: .circle,
-          color: Theme.of(context).colorScheme.surface,
+          color: AppColors.onDark,
           boxShadow: AppShadows.navActive,
         ),
-        child: const SizedBox.square(dimension: NavLayout.circle),
+        child: SizedBox.square(dimension: NavLayout.circle),
       ),
     );
   }

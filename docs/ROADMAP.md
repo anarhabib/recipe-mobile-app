@@ -236,7 +236,8 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
 You learn: calculations in Dart, dates, forms and validation, and charts.
 
 ### Phase 6: Polish and beta (weeks 16–19)
-- [ ] Empty states and dark mode.
+- [x] Dark mode (follows the phone; `design/screens/DarkMode.dc.html`).
+- [ ] Empty states.
 - [ ] Have native speakers check all Azerbaijani and Russian texts.
 - [x] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b. Done (2026-12-20, from the cloud): a card above the Basket's list, "Səbətə at" adds the plan's recipes.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).

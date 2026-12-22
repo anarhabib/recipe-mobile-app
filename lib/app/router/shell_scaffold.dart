@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/glass_tab_bar.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/status_bar.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
@@ -37,8 +38,7 @@ class ShellScaffold extends ConsumerWidget {
     // extendBody lets the tab run under the floating bar instead of stopping
     // above it.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // Dark status bar icons on the light background.
-      value: SystemUiOverlayStyle.dark,
+      value: statusBarFor(context),
       child: Scaffold(
         extendBody: true,
         body: Stack(

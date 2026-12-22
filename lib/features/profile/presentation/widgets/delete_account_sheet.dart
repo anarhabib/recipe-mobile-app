@@ -3,9 +3,11 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/motion/app_curves.dart';
 import 'package:mise/core/motion/app_durations.dart';
 import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/light_theme_scope.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
 /// Asks before the account is deleted. Gives true when the user is sure.
@@ -14,7 +16,8 @@ Future<bool> showDeleteAccountSheet(BuildContext context) async {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: Theme.of(context).colorScheme.inverseSurface,
+    // A dark sheet in both modes.
+    backgroundColor: AppColors.ink,
     shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),
     sheetAnimationStyle: AnimationStyle(
       duration: ReducedMotion.duration(context, AppDurations.orderSheetEnter),
@@ -24,7 +27,7 @@ Future<bool> showDeleteAccountSheet(BuildContext context) async {
       ),
       curve: AppCurves.smoothOut,
     ),
-    builder: (_) => const DeleteAccountSheet(),
+    builder: (_) => const LightThemeScope(child: DeleteAccountSheet()),
   );
 
   return isSure ?? false;
