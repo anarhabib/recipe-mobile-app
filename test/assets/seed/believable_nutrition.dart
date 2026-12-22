@@ -3,18 +3,26 @@ import 'package:mise/features/recipes/domain/entities/food_group.dart';
 
 import 'seed_json.dart';
 
+/// Foods whose calories USDA doesn't count as 4 per gram of protein and carbs
+/// and 9 per gram of fat.
+const _otherCalories = {
+  'allspice': 'spices have their own, lower factors',
+  'baking-powder': 'most of its carbs give no energy',
+  'cloves': 'spices have their own, lower factors',
+  'cocoa': 'cocoa has its own, much lower factors',
+  'dried-dill': 'spices have their own, lower factors',
+  'rose-hips': 'USDA counts its fiber like other carbs',
+  'vanilla-extract': 'a third of it is alcohol',
+  'wheat-bran': 'much of it passes through undigested',
+};
+
 /// Catches typos such as 36 instead of 3.6. Calories should be close to
 /// 4 per gram of protein and carbs and 9 per gram of fat (Atwater factors).
 /// Fiber gives only about 2 per gram, which matters for spices and dried
 /// herbs. `carbs` includes the fiber, as in USDA data.
 ///
-/// [checksCalories] is false for the few foods whose calories USDA counts in
-/// another way, and [mostInTotal] is how many grams 100 g may add up to.
-void expectBelievableNutrition(
-  Json ingredient, {
-  bool checksCalories = true,
-  double mostInTotal = 100,
-}) {
+/// [mostInTotal] is how many grams 100 g may add up to.
+void expectBelievableNutrition(Json ingredient, {double mostInTotal = 100}) {
   final id = ingredient['id'];
   final protein = numberOf(ingredient, 'protein');
   final carbs = numberOf(ingredient, 'carbs');
@@ -34,7 +42,7 @@ void expectBelievableNutrition(
   expect(numberOf(ingredient, 'salt'), inInclusiveRange(0, 100));
   final group = ingredient['food_group'] as String?;
   expect(FoodGroup.fromCode(group), isNotNull, reason: '$id');
-  if (checksCalories) {
+  if (!_otherCalories.containsKey(id)) {
     expect(
       (calories - atwater).abs(),
       lessThanOrEqualTo(allowed),

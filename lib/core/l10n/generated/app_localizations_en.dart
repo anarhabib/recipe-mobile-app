@@ -130,6 +130,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryHearty => 'Hearty';
 
   @override
+  String get categoryFastFood => 'Fast food';
+
+  @override
+  String get categorySweets => 'Sweets';
+
+  @override
   String get categoryKitchens => 'Kitchens';
 
   @override

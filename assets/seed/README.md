@@ -1,10 +1,10 @@
 # seed
 
-`recipes.json`: 5 kitchens, 50 recipes and 96 ingredients in three languages.
+`recipes.json`: 6 kitchens, 106 recipes and 165 ingredients in three languages.
 It is the source of `supabase/seed.sql` and isn't in the app.
 `test/assets/seed/` checks it.
 
-`ingredients.json`: 322 more ingredients that no recipe uses, one per line,
+`ingredients.json`: 253 more ingredients that no recipe uses, one per line,
 for the users' own meals. They are in the same database table, but the app
 loads only the ones that recipes use. They have no `sold`. Instead of it:
 
@@ -23,7 +23,7 @@ The file copies the Supabase tables in `docs/ROADMAP.md` (Data model), with
 the same snake_case names, so one set of DTOs can read both.
 
 - `version`: the format of this file. Raise it if the shape ever changes.
-- `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`), `name` (the cuisine,
+- `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`, `us`), `name` (the cuisine,
   as in "Azerbaijani · 75 min") and `short_name` (the label under a kitchen
   in the Discover selector, about 72 px wide).
 - `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, `icon`, and
@@ -41,9 +41,9 @@ the same snake_case names, so one set of DTOs can read both.
 
 - Every text a user reads is `{"az": "…", "ru": "…", "en": "…"}`, all three
   filled in.
-- `categories` are codes: `bowl`, `breakfast`, `hearty` and `soup`. Fit is
-  never stored: the app works it out from each recipe's nutrition, so it
-  can't go stale when the numbers are corrected.
+- `categories` are codes: `bowl`, `breakfast`, `fast-food`, `hearty`, `soup`
+  and `sweets`. Fit is never stored: the app works it out from each recipe's
+  nutrition, so it can't go stale when the numbers are corrected.
 - `unit`, `difficulty` and `diets` are codes, not text. Their labels come
   from the ARB files, because units need plurals (1 лист, 2 листа, 5 листов).
 - `grams_per_unit` turns a count into grams for nutrition: one `sheet` of

@@ -60,7 +60,11 @@ class DiscoverController extends _$DiscoverController {
     final current = state.value;
     if (current == null) return;
 
-    state = AsyncData(current.copyWith(healthyOnly: isOn));
+    final next = current.copyWith(healthyOnly: isOn);
+    // Sweets, for example, have no healthy dish and leave the row.
+    final isOffered = next.offeredCategories.contains(next.category);
+
+    state = AsyncData(isOffered ? next : next.copyWith(category: .bowl));
   }
 
   void _useLeft(Nutrition? left) {

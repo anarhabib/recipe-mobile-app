@@ -13,6 +13,7 @@ import 'package:mise/features/recipes/presentation/widgets/kitchen_collage.dart'
 /// The row of meal categories on Discover. It scrolls sideways.
 class CategorySelector extends StatelessWidget {
   const new({
+    required this.categories,
     required this.selected,
     required this.coverOf,
     required this.collage,
@@ -20,6 +21,7 @@ class CategorySelector extends StatelessWidget {
     super.key,
   });
 
+  final List<MealCategory> categories;
   final MealCategory selected;
 
   /// The recipe whose photo stands for a category.
@@ -43,7 +45,7 @@ class CategorySelector extends StatelessWidget {
         child: Row(
           spacing: AppSpacing.gap8,
           children: [
-            for (final category in MealCategory.values)
+            for (final category in categories)
               CategoryChip(
                 label: RecipeLabels.mealCategory(texts, category),
                 photo: switch (category) {

@@ -48,6 +48,83 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Ovdukh with beef (`ovduq`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/295) | - |
 | Choban salad (`choban-salad`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/300) | amounts follow the Sheki salad on the same page, two portions each |
 
+### National dishes from azerbaijan.az
+
+Added on 2026-12-23. The state portal gives a norm for one portion, so four
+portions are four times that. Its sweets are given for a whole batch. Nothing
+was made lighter: all of its butter and tail fat is counted. Mutton is counted
+as lean leg of lamb, as in our earlier recipes from this site. Salt (6 g) and
+pepper (1 g) for four, the water, and most times are ours: the page gives none.
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Chicken plov (`chicken-plov`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/293) | - |
+| Parcha doshama plov (`parcha-doshama-plov`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/293) | Prunes instead of dried cherry plums (albukhara) |
+| Plov with white beans (`bean-plov`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/293) | - |
+| Lankaran fried fish (`lankaran-fried-fish`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/294) | Carp instead of bream |
+| Pan-fried salmon (`fried-salmon`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/294) | The narsharab served beside it is not counted |
+| Sturgeon kebab (`sturgeon-kebab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/294) | Sour cream chosen over oil; the narsharab served beside it is not counted |
+| Fish cutlets (`fish-cutlets`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/294) | Cod instead of sturgeon; the page gives no amount for the onion (80 g) and the breadcrumbs (40 g) |
+| Chicken levengi (`chicken-levengi`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/291) | The page says one chicken: 1000 g of meat and skin is ours. Prunes instead of lavashana (sour plum leather) |
+| Tika kebab (`tika-kebab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/289) | - |
+| Spring chicken kebab (`spring-chicken-kebab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/289) | - |
+| Lamb liver kebab (`liver-kebab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/289) | 4 g of sumac is ours |
+| Potato kebab (`potato-kebab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/289) | - |
+| Boz govurma (`boz-govurma`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/291) | - |
+| Riza kufta in tomato sauce (`rizo-kufta`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/291) | - |
+| Dushbara (`dushbara`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/295) | The page prints 4 g of flour and 10 g of dried mint per portion, which cannot be right: 40 g and 1 g are taken from its Sulu khangal. Garlic (2 cloves) has no amount on the page. One egg for the whole dough: one per portion, as printed, is more than 40 g of flour can take |
+| Kufta bozbash (`kufta-bozbash`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/295) | Plums instead of cherry plums; 240 g of cooked chickpeas for 100 g of dry ones |
+| Parcha bozbash (`parcha-bozbash`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/295) | Tomato instead of cherry plums, as the page allows; 240 g of cooked chickpeas for 100 g of dry ones |
+| Beetroot fisinjan (`beetroot-fisinjan`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/300) | - |
+| Bean fisinjan (`bean-fisinjan`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/300) | Pomegranate juice chosen over vinegar |
+| Guymag (`guymag`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/296) | The page gives no amount for the water (600 g) |
+| Firni (`firni`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/296) | Time without soaking the rice |
+| Shekerbura (`shekerbura`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/297) | 3 g of dry yeast for 8 g of fresh. One piece per portion: the page weighs a ball of dough at 30 g, which makes 16 |
+| Baku pakhlava (`baku-pakhlava`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/297) | Walnuts chosen over almonds; 3 g of dry yeast for 8 g of fresh; without the 0.2 g of vanillin. The page does not say how many pieces it makes: 16 is ours |
+| Ganja pakhlava (`ganja-pakhlava`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/297) | The sugar is 180 g for the filling and 160 g for the syrup; the water (160 g) and the number of pieces (16) are ours |
+| Badambura (`badambura`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/297) | 24 pieces of 15-20 g of filling, two per portion |
+
+### Fast food made at home
+
+Added on 2026-12-22. Here nothing was made lighter: where the source fries in
+butter, we do too. No pork and no alcohol. The pages were read through a
+search tool that shortens them, and nine of them a second time.
+Amounts that a page leaves open ("salt to taste") are ours and named here.
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Southwest turkey burger with sweet potato fries (`southwest-turkey-burger`) | [recipes.heart.org](https://recipes.heart.org/en/recipes/southwest-turkey-burger-and-sweet-potato-fries) | Chili powder -> paprika. Whole-wheat buns -> 200 g whole-wheat bread (4 x 50 g). Red onion -> onion. Cooking spray not listed. Canola -> rapeseed oil. 74 C doneness temperature added. |
+| Classic beef cheeseburger (`beef-cheeseburger`) | [olivemagazine.com](https://olivemagazine.com/recipes/meat-and-poultry/perfect-cheeseburger) | Brioche buns -> plain burger buns (44 g, smaller). 15% mince -> 20% mince (closest id). Cheese slices taken as cheddar, 20 g each. Pickles taken as 80 g. Pickle liquid -> wine vinegar. Onion powder (no id) left out. Dijon -> mustard. Salt 5 g and pepper assumed (no amount on page). 71 C added. |
+| Black bean burger (`black-bean-burger`) | [myplate.gov](https://www.myplate.gov/recipes/myplate-cnpp/black-bean-burgers) | Whole-wheat buns -> 200 g whole-wheat bread (4 x 50 g). Vegetable oil -> sunflower oil. Drained can taken as 260 g. |
+| Crispy oven-baked chicken burger (`crispy-chicken-burger`) | [lovefood.com](https://www.lovefood.com/recipes/92219/easy-crispy-chicken-burger-recipe) | Breast taken as 150 g each. Source's milk + lemon juice option used. Sriracha/sweet chilli sauce -> ketchup + pul biber (no id). Vegetable oil -> sunflower, 1.5 tbsp. Calories count all the milk and flour although part is discarded, so they are somewhat high. 74 C added. |
+| Baked chicken nuggets (`chicken-nuggets`) | [myplate-prod.azureedge.us](https://myplate-prod.azureedge.us/recipes/baked-chicken-nuggets) | Cornflakes (no id) -> breadcrumbs, same weight. Italian seasoning -> dried oregano. Onion powder (no id) left out. No salt in source. 74 C added. |
+| Oven french fries (`oven-french-fries`) | [nhlbi.nih.gov](https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-french-fries) | Onion powder and allspice (no ids) left out. Pepper flakes -> pul biber. Vegetable oil -> sunflower. Our kcal (~170) is lower than the source's 238: 908 g raw potato at 77 kcal/100 g is only about 700 kcal for 5 servings, so the source's figure cannot come from the listed 2 lb; it was not forced to match. |
+| Oven fish and chips (`oven-fish-and-chips`) | [nhs.uk](https://www.nhs.uk/healthier-families/recipes/homemade-fish-and-chips/) | Potatoes taken as 175 g each, fish as cod 125 g per fillet. Mushy peas -> cooked green peas, crushed. Vegetable oil -> sunflower. 63 C added. |
+| Tuna melt sandwich (`tuna-melt`) | [spendsmart.extension.iastate.edu](https://spendsmart.extension.iastate.edu/recipe/tuna-melt-sandwich/) | Light mayonnaise -> mayonnaise (only one id), so fat and kcal are higher. Drained tuna taken as 115 g per can; bread 35 g per slice. |
+| Chicken hot dog with onions (`chicken-hot-dog`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/nyc-style-hot-dogs-with-street-cart-onions/) | Chicken frankfurters (45 g) instead of large frankfurters. Hot dog buns -> burger buns. 4 servings assumed from 4 buns. Sauerkraut taken as 150 g. Chilli powder -> pul biber. Vegetable oil -> sunflower. 74 C added. |
+| Pizza Margherita (`pizza-margherita`) | [giallozafferano.com](https://giallozafferano.com/recipes/Pizza-Margherita.html) | Both flours as plain flour; 4 g fresh yeast as 1.5 g dry yeast; tomato purée (passata) as canned tomatoes; to-taste amounts set to basil 10 g, olive oil 20 g, semolina 15 g. |
+| Whole-wheat vegetable pizza (`vegetable-pizza`) | [rc.riverford.co.uk](https://rc.riverford.co.uk/recipes/red-onion-pepper-wholemeal-pizza) | Red onions as onion; Italian herbs and oregano as dried oregano (2 g); unquantified topping oil 1 tbsp, parmesan 30 g, pepper 1 g; no extra topping salt counted beyond the 1 tsp in the dough. |
+| Spinach and mushroom calzone (`spinach-mushroom-calzone`) | [tesco.com](https://www.tesco.com/recipes/en-GB/recipe/cheesy-mushroom-and-spinach-calzone) | Salt and water taken from the method; brushing oil set to 5 g. |
+| Caprese panini (`caprese-panini`) | [williams-sonoma.com](https://www.williams-sonoma.com/m/recipe/caprese-panini.amp.html) | Doubled to 2 servings. Bread slice taken as 45 g, mozzarella slice as 28 g, 6 tomato slices as 1 tomato; brushing oil 14 g. |
+| Ground beef tacos (`beef-tacos`) | [goldringcenter.tulane.edu](https://goldringcenter.tulane.edu/wp-content/uploads/sites/10/2026/05/Tacos-with-Beef-Vegetables-Taco-2.pdf) | Seasoning from Tulane's Salt-Free Taco Seasoning (https://goldringcenter.tulane.edu/wp-content/uploads/sites/10/2024/04/Salt-Free-Taco-Seasoning.pdf), 1/3 of its yield: chili powder replaced by paprika + pul biber, onion powder omitted (no id), coriander as coriander seeds, optional cayenne omitted. |
+| Chicken quesadillas with salsa (`chicken-quesadillas`) | [nhlbi.nih.gov](https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf) | Whole-wheat tortillas as 49 g wheat tortillas (no whole-wheat id; smaller than 10-inch); pepper jack as cheddar; chili sauce as sriracha; red onion as onion; cooking spray as 2 g oil. |
+| Bean and rice burrito (`bean-burrito`) | [myplate-prod.azureedge.us](https://myplate-prod.azureedge.us/recipes/bean-and-rice-burritos) | Salsa as fresh chopped tomato; shredded cheese as cheddar; 300°F written as 150 °C. |
+| Chicken fajitas (`chicken-fajitas`) | [mayoclinic.org](https://mayoclinic.org/healthy-lifestyle/recipes/chicken-fajitas/rcp-20049943) | Whole-wheat tortillas as wheat tortillas; chili powder as paprika + pul biber; lime juice as 2 limes; salsa as chopped tomato; fat-free sour cream and low-fat cheddar as regular sour cream and cheddar (no low-fat ids). Half of the source, for 6 instead of 12. |
+| Loaded nachos (`loaded-nachos`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/lighter-nachos/) | Crème fraîche as sour cream; chilli powder as paprika; Tabasco as sriracha; lime juice as 1 lime; red onion as onion; drained beans 240 g. Source lists no salt. |
+| Beef enchiladas (`beef-enchiladas`) | [mayoclinic.org](https://www.mayoclinic.org/healthy-lifestyle/recipes/beef-enchiladas/rcp-20125121?p=1) | Canola as rapeseed oil; Monterey Jack as cheddar; fat-free sour cream as regular (no low-fat id); red pepper flakes and cayenne as pul biber; drained beans 260 g. |
+| Lahmacun (`lahmacun`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/lahmacun/) | Narsharab used for the pomegranate molasses. The mince's extra salt has no amount in the source: 4 g salt in total (matches its 1 g per portion). The unquantified side salad is left out. |
+| Minced meat pide (`kiymali-pide`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/turkish-spiced-beef-pide/) | Ground coriander listed as coriander seeds. Mince fat not stated: 20% fat mince used. Unquantified topping oil taken as 1 tbsp; handfuls as parsley 15 g, mint 15+10 g, coriander 10 g. Rising time (about 1 hour) is our estimate. |
+| Balık ekmek (fish sandwich) (`balik-ekmek`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/istanbul-style-fish-sandwiches/) | Fillets taken as 100 g each, ciabatta rolls as 90 g white bread each, little gem as romaine 100 g. Salt for seasoning (2 g) is our amount. Total time includes our estimate for pickling and cooking. |
+| Tantuni (beef wrap) (`tantuni`) | [themediterraneandish.com](https://www.themediterraneandish.com/tantuni-turkish-steak-wraps/) | Flank steak listed as lean beef; Aleppo pepper as pul biber; 3 Roma tomatoes as 210 g. Salt has no amount: 6 g (close to the source's sodium). Lavash taken as 50 g sheets. |
+| Kumpir (loaded baked potato) (`kumpir`) | [themediterraneandish.com](https://www.themediterraneandish.com/kumpir-turkish-baked-potatoes/) | Cremini mushrooms listed as champignons; salted butter as butter; cheese taken as 85 g (3 oz). Unquantified salt, pepper, parsley and Aleppo pepper: salt 6 g in total, parsley 10 g. |
+| Spinach and cheese gözleme (`spinach-cheese-gozleme`) | [woolworths.com.au](https://woolworths.com.au/shop/recipes/spinach-and-feta-gozleme) | Water (3/4 cup) is from the method, not the list. Chilli flakes listed as pul biber. Parsley 1/4 bunch taken as 15 g. Flour converted at 125 g per cup. |
+| Chicken karaage (`chicken-karaage`) | [justonecookbook.com](https://www.justonecookbook.com/chicken-karaage/) | Sake replaced with water and a little sugar (halal). Table salt is half the kosher salt volume. Only the absorbed frying oil is counted, estimated at 60 g. Optional lemon, mayonnaise and togarashi left out. |
+| Chicken yakisoba (`chicken-yakisoba`) | [justonecookbook.com](https://www.justonecookbook.com/recipes/yakisoba/) | Pork belly replaced with the same weight of boneless chicken thigh (halal), which is why calories and fat are far below the source. Yakisoba noodles have no id: cooked wheat pasta, same weight. Optional toppings left out. |
+| Chicken okonomiyaki (`chicken-okonomiyaki`) | [australianeggs.org.au](https://www.australianeggs.org.au/recipes-and-cooking/bbq-chicken-okonomiyaki) | Self-raising flour split into flour and baking powder. Coleslaw mix taken as 240 g cabbage and 60 g carrot. Salt-reduced soy sauce listed as soy sauce. Japanese mayonnaise listed as mayonnaise; tonkatsu sauce replaced with ketchup and Worcestershire sauce. |
+| Chicken gyoza (`chicken-gyoza`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/gyoza) | Chicken used (the source allows it). Sake replaced with water and a little sugar. Gyoza skins made as 150 g flour plus water. Water chestnuts replaced with celery, rice vinegar with apple vinegar, yuzu juice with lemon juice, peanut oil with sunflower oil. The source gives no portion count beyond 26 gyoza: 6 servings, to match its per-serving calories. |
+| Meat qutab (`meat-qutab`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/296) | Page gives a one-portion norm: multiplied by 4. Mutton listed as minced lamb; pomegranate chosen instead of lavashana; frying fat is the melted butter (ghee). Water, salt (6 g) and pepper amounts and all times are our estimates. |
+| Chicken dürüm (`chicken-durum`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/quick-chicken-kebabs/) | Source is a grilled yogurt-marinated chicken kebab wrap (not spit-roasted). Thin lavash used for the flatbreads. Garlic is in the method but not the list, with no amount: 1 clove added. Salt (6 g, close to the source's 2 g per serving total) and pepper amounts are ours. Pickled chillies (no amount) left out. Our calories are about 31% below the source's 524: its own macros (16.4 g fat, 40.5 g protein, 5.1 g carbs) add up to only about 330 kcal, and 5.1 g carbs cannot include a flatbread. |
+
 The first 10 recipes came with the design. They were checked against
 traditional recipes in task 2.9c (see `docs/SEED_FIXES.md`), but the sources
 were not written down.
@@ -103,6 +180,75 @@ raw unless the name says cooked. Open one at
 | Sugar (`sugar`) | 169655 |
 | Wine vinegar (`vinegar`) | 172240 |
 | Sunflower oil (`sunflower-oil`) | 171025 |
+| Almonds (`almonds`) | 170567 |
+| Raisins (`raisins`) | 168165 |
+| Black pepper (`black-pepper`) | 170931 |
+| Dates (`dates`) | 171726 |
+| Pumpkin (`pumpkin`) | 168448 |
+| Dry white beans (`dry-white-beans`) | 175202 |
+| Cinnamon (`cinnamon`) | 171320 |
+| Carp (`carp`) | 171952 |
+| Sturgeon (`sturgeon`) | 173701 |
+| Cod (`cod`) | 171955 |
+| White bread (`white-bread`) | 174924 |
+| Whole milk (`milk`) | 172217 |
+| Breadcrumbs (`breadcrumbs`) | 174928 |
+| Lamb liver (`lamb-liver`) | 172531 |
+| Medium-grain rice (`medium-grain-rice`) | 168879 |
+| Plum (`plum`) | 169949 |
+| Quince (`quince`) | 168163 |
+| Beetroot (`beetroot`) | 169145 |
+| Dry kidney beans (`dry-kidney-beans`) | 173744 |
+| Pomegranate juice (`pomegranate-juice`) | 167787 |
+| Dry yeast (`dry-yeast`) | 175043 |
+| Cardamom (`cardamom`) | 170919 |
+| Honey (`honey`) | 169640 |
+| Powdered sugar (`powdered-sugar`) | 169656 |
+| Baking soda (`baking-soda`) | 175040 |
+| Minced turkey (`minced-turkey`) | 171505 |
+| Garlic powder (`garlic-powder`) | 171325 |
+| Paprika (`paprika`) | 171329 |
+| Whole-wheat bread (`whole-wheat-bread`) | 172688 |
+| Sweet potato (`sweet-potato`) | 168482 |
+| Rapeseed oil (`rapeseed-oil`) | 172336 |
+| Burger bun (`burger-bun`) | 172796 |
+| Minced beef, 20% fat (`fatty-minced-beef`) | 174036 |
+| Cheddar (`cheddar`) | 173414 |
+| Pickled cucumber (`pickled-cucumber`) | 168558 |
+| Shallot (`shallot`) | 170499 |
+| Mayonnaise (`mayonnaise`) | 171009 |
+| Ketchup (`ketchup`) | 168556 |
+| Mustard (`mustard`) | 172234 |
+| Cooked brown rice (`cooked-brown-rice`) | 169704 |
+| Dried oregano (`dried-oregano`) | 171328 |
+| Lemon juice (`lemon-juice`) | 167747 |
+| Iceberg lettuce (`iceberg-lettuce`) | 169248 |
+| White pepper (`white-pepper`) | 170933 |
+| Green peas (`green-peas`) | 170419 |
+| Chicken frankfurters (`chicken-frankfurters`) | 171624 |
+| Sauerkraut (`sauerkraut`) | 169279 |
+| Apple cider vinegar (`apple-vinegar`) | 173469 |
+| Worcestershire sauce (`worcestershire-sauce`) | 171610 |
+| Canned tomatoes (`canned-tomatoes`) | 170051 |
+| Semolina (`semolina`) | 168933 |
+| Whole-wheat flour (`whole-wheat-flour`) | 168893 |
+| Yellow bell pepper (`yellow-pepper`) | 169383 |
+| Balsamic vinegar (`balsamic-vinegar`) | 172241 |
+| Coriander seeds (`coriander-seeds`) | 170922 |
+| Wheat tortilla (`wheat-tortilla`) | 175037 |
+| Sriracha (`sriracha`) | 171186 |
+| Cooked white rice (`cooked-rice`) | 169757 |
+| Chicken stock (`chicken-stock`) | 172884 |
+| Cornstarch (`cornstarch`) | 169698 |
+| Soy milk (`soy-milk`) | 172446 |
+| Allspice (`allspice`) | 171315 |
+| Mackerel (`mackerel`) | 175119 |
+| Green olives (`green-olives`) | 169096 |
+| Cooked pasta (`cooked-pasta`) | 168928 |
+| Shiitake (`shiitake`) | 169242 |
+| Oyster sauce (`oyster-sauce`) | 174529 |
+| Baking powder (`baking-powder`) | 172803 |
+| Cooked chicken breast (`cooked-chicken-breast`) | 171477 |
 
 ## Saturates, sugars and salt
 
@@ -209,10 +355,79 @@ portions in that file.
 | Sugar (`sugar`) | 169655 |  |
 | Wine vinegar (`vinegar`) | 172240 |  |
 | Sunflower oil (`sunflower-oil`) | 171025 |  |
+| Almonds (`almonds`) | 170567 |  |
+| Raisins (`raisins`) | 168165 |  |
+| Black pepper (`black-pepper`) | 170931 |  |
+| Dates (`dates`) | 171726 |  |
+| Pumpkin (`pumpkin`) | 168448 |  |
+| Dry white beans (`dry-white-beans`) | 175202 |  |
+| Cinnamon (`cinnamon`) | 171320 |  |
+| Carp (`carp`) | 171952 |  |
+| Sturgeon (`sturgeon`) | 173701 |  |
+| Cod (`cod`) | 171955 |  |
+| White bread (`white-bread`) | 174924 |  |
+| Whole milk (`milk`) | 172217 |  |
+| Breadcrumbs (`breadcrumbs`) | 174928 |  |
+| Lamb liver (`lamb-liver`) | 172531 | no sugars in USDA: worst case counted |
+| Medium-grain rice (`medium-grain-rice`) | 168879 | no sugars in USDA: worst case counted |
+| Plum (`plum`) | 169949 |  |
+| Quince (`quince`) | 168163 | no sugars in USDA: worst case counted |
+| Beetroot (`beetroot`) | 169145 |  |
+| Dry kidney beans (`dry-kidney-beans`) | 173744 |  |
+| Pomegranate juice (`pomegranate-juice`) | 167787 |  |
+| Dry yeast (`dry-yeast`) | 175043 |  |
+| Cardamom (`cardamom`) | 170919 | no sugars in USDA: worst case counted |
+| Honey (`honey`) | 169640 |  |
+| Powdered sugar (`powdered-sugar`) | 169656 |  |
+| Baking soda (`baking-soda`) | 175040 |  |
+| Minced turkey (`minced-turkey`) | 171505 |  |
+| Garlic powder (`garlic-powder`) | 171325 |  |
+| Paprika (`paprika`) | 171329 |  |
+| Whole-wheat bread (`whole-wheat-bread`) | 172688 |  |
+| Sweet potato (`sweet-potato`) | 168482 |  |
+| Rapeseed oil (`rapeseed-oil`) | 172336 |  |
+| Burger bun (`burger-bun`) | 172796 |  |
+| Minced beef, 20% fat (`fatty-minced-beef`) | 174036 |  |
+| Cheddar (`cheddar`) | 173414 |  |
+| Pickled cucumber (`pickled-cucumber`) | 168558 |  |
+| Shallot (`shallot`) | 170499 |  |
+| Mayonnaise (`mayonnaise`) | 171009 |  |
+| Ketchup (`ketchup`) | 168556 |  |
+| Mustard (`mustard`) | 172234 |  |
+| Cooked brown rice (`cooked-brown-rice`) | 169704 |  |
+| Dried oregano (`dried-oregano`) | 171328 |  |
+| Lemon juice (`lemon-juice`) | 167747 |  |
+| Iceberg lettuce (`iceberg-lettuce`) | 169248 |  |
+| White pepper (`white-pepper`) | 170933 | no sugars in USDA: worst case counted |
+| Green peas (`green-peas`) | 170419 |  |
+| Chicken frankfurters (`chicken-frankfurters`) | 171624 |  |
+| Sauerkraut (`sauerkraut`) | 169279 |  |
+| Apple cider vinegar (`apple-vinegar`) | 173469 |  |
+| Worcestershire sauce (`worcestershire-sauce`) | 171610 |  |
+| Canned tomatoes (`canned-tomatoes`) | 170051 |  |
+| Semolina (`semolina`) | 168933 | no sugars in USDA: worst case counted |
+| Whole-wheat flour (`whole-wheat-flour`) | 168893 |  |
+| Yellow bell pepper (`yellow-pepper`) | 169383 | no sugars in USDA: worst case counted |
+| Balsamic vinegar (`balsamic-vinegar`) | 172241 | no fiber in USDA: worst case counted |
+| Coriander seeds (`coriander-seeds`) | 170922 | no sugars in USDA: worst case counted |
+| Wheat tortilla (`wheat-tortilla`) | 175037 |  |
+| Sriracha (`sriracha`) | 171186 | no saturates in USDA: worst case counted |
+| Cooked white rice (`cooked-rice`) | 169757 |  |
+| Chicken stock (`chicken-stock`) | 172884 |  |
+| Cornstarch (`cornstarch`) | 169698 |  |
+| Soy milk (`soy-milk`) | 172446 |  |
+| Allspice (`allspice`) | 171315 | no sugars in USDA: worst case counted |
+| Mackerel (`mackerel`) | 175119 |  |
+| Green olives (`green-olives`) | 169096 |  |
+| Cooked pasta (`cooked-pasta`) | 168928 |  |
+| Shiitake (`shiitake`) | 169242 | no saturates in USDA: worst case counted |
+| Oyster sauce (`oyster-sauce`) | 174529 |  |
+| Baking powder (`baking-powder`) | 172803 |  |
+| Cooked chicken breast (`cooked-chicken-breast`) | 171477 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 322 more, for the users' own meals. Anar corrected
+`ingredients.json` has 253 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April

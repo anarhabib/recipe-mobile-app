@@ -41,6 +41,8 @@ abstract final class RecipeLabels {
       MealCategory.fit => texts.categoryFit,
       MealCategory.breakfast => texts.categoryBreakfast,
       MealCategory.hearty => texts.categoryHearty,
+      MealCategory.fastFood => texts.categoryFastFood,
+      MealCategory.sweets => texts.categorySweets,
       MealCategory.kitchens => texts.categoryKitchens,
     };
   }

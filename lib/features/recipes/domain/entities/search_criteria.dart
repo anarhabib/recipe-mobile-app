@@ -31,6 +31,8 @@ abstract class SearchCriteria with _$SearchCriteria {
     .fit,
     .breakfast,
     .hearty,
+    .fastFood,
+    .sweets,
   ];
 
   /// The calorie limits to filter by, per serving.

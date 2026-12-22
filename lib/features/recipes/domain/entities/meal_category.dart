@@ -4,4 +4,14 @@
 /// [goals] shows what fits what is left of today's goals.
 /// [fit] is not stored on recipes: it is worked out from their nutrition.
 /// [kitchens] shows a second row, where a world kitchen is picked.
-enum MealCategory { pantry, goals, bowl, fit, breakfast, hearty, kitchens }
+enum MealCategory {
+  pantry,
+  goals,
+  bowl,
+  fit,
+  breakfast,
+  hearty,
+  fastFood,
+  sweets,
+  kitchens,
+}

@@ -41,6 +41,8 @@ abstract final class CategoryFilter {
       .fit => recipes.where(isFit).toList(),
       .breakfast => tagged(.breakfast),
       .hearty => tagged(.hearty),
+      .fastFood => tagged(.fastFood),
+      .sweets => tagged(.sweets),
       .kitchens =>
         recipes.where((recipe) => recipe.kitchenId == kitchenId).toList(),
     };
