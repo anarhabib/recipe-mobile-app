@@ -33,7 +33,8 @@ abstract final class OwnMealCalculator {
       lines: lines,
       perServing: perServing,
       total: NutritionCalculator.scaled(perServing, meal.servings.toDouble()),
-      isApproximate: lines.any((line) => line.ingredient.isApproximate),
+      isApproximate:
+          meal.isEstimate || lines.any((line) => line.ingredient.isApproximate),
       colors: _colorsOf(lines),
       icon: icons.isEmpty ? null : icons.first,
     );

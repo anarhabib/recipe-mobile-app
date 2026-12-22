@@ -11,6 +11,7 @@ import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_more.dart';
 import 'package:mise/features/recipes/presentation/widgets/goals_left_note.dart';
+import 'package:mise/features/recipes/presentation/widgets/pantry_idea_row.dart';
 import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// The picked category's title and deck. A wide screen shows more of the
@@ -94,6 +95,8 @@ class DiscoverPicks extends StatelessWidget {
           height: height,
           onOpen: onOpen,
         ),
+        if (state.category == .pantry && state.pantryIds.isNotEmpty)
+          const PantryIdeaRow(),
       ],
     );
   }

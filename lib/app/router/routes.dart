@@ -45,6 +45,17 @@ enum AppRoute {
   /// of logging it, give the day as [ownMealPlanDay].
   ownMeal('/own-meal'),
 
+  /// Calories from a photo of the plate. Open it with `pushNamed` from the
+  /// Diary.
+  platePhoto('/plate-photo'),
+
+  /// My pantry from a photo of the fridge.
+  fridgePhoto('/profile/pantry/photo'),
+
+  /// A meal idea from what is at home. Open it with `pushNamed` from
+  /// Discover.
+  pantryIdea('/pantry-idea'),
+
   /// The automatic week menu, made for the saved choices.
   weekMenu('/week-menu'),
 

@@ -8,8 +8,8 @@ import 'package:mise/core/widgets/blur_swap.dart';
 import 'package:mise/core/widgets/ingredient_tile.dart';
 import 'package:mise/core/widgets/light_sheet.dart';
 import 'package:mise/core/widgets/sheet_grab.dart';
+import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_button.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/unit_word.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
@@ -106,7 +106,7 @@ class _AmountSheetState extends State<AmountSheet> {
             ),
           ),
           _Numbers(ingredient: widget.ingredient, amount: _amount),
-          GoalsButton(
+          WideButton(
             label: texts.ownMealAmountDone,
             onTap: () => Navigator.of(context).pop(_amount),
           ),

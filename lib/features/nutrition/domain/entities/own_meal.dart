@@ -21,5 +21,9 @@ abstract class OwnMeal with _$OwnMeal {
     /// Taken off the user's list of meals. It stays, so the days it was
     /// eaten keep their numbers.
     @Default(false) bool isHidden,
+
+    /// The amounts were judged from a photo, so its numbers are shown with
+    /// ≈.
+    @Default(false) bool isEstimate,
   }) = _OwnMeal;
 }

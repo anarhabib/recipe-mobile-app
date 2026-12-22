@@ -32,9 +32,12 @@ import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 /// [mealId], it changes that saved meal.
 /// Design: `design/screens/OwnMeal.dc.html`, screen 2.
 class OwnMealScreen extends ConsumerStatefulWidget {
-  const new({this.mealId, this.planDay, super.key});
+  const new({this.mealId, this.draft, this.planDay, super.key});
 
   final String? mealId;
+
+  /// A new meal that is already filled in, such as from a photo.
+  final OwnMeal? draft;
   final DateTime? planDay;
 
   @override
@@ -42,7 +45,9 @@ class OwnMealScreen extends ConsumerStatefulWidget {
 }
 
 class _OwnMealScreenState extends ConsumerState<OwnMealScreen> {
-  late OwnMeal _meal = _startingMeal();
+  late OwnMeal _meal =
+      widget.draft ??
+      ref.read(ownMealsProvider.notifier).byIdOrNew(widget.mealId);
   late final _name = TextEditingController(text: _meal.name);
   var _servingsRose = true;
 
@@ -50,15 +55,6 @@ class _OwnMealScreenState extends ConsumerState<OwnMealScreen> {
   var _showsProblem = false;
 
   bool get _isNew => widget.mealId == null;
-
-  OwnMeal _startingMeal() {
-    final saved = ref.read(ownMealsProvider);
-    for (final meal in saved) {
-      if (meal.id == widget.mealId) return meal;
-    }
-
-    return OwnMeal(id: ref.read(ownMealsProvider.notifier).newId(), name: '');
-  }
 
   @override
   void initState() {
@@ -168,7 +164,7 @@ class _OwnMealScreenState extends ConsumerState<OwnMealScreen> {
     return LightPage(
       onBack: _close,
       children: [
-        const RiseIn(child: OwnMealTitle()),
+        RiseIn(child: OwnMealTitle(isEstimate: _meal.isEstimate)),
         RiseIn(order: 1, child: OwnMealNameField(controller: _name)),
         ...switch (ingredients) {
           AsyncData(:final value) => [

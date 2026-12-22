@@ -21,6 +21,9 @@ import 'package:mise/features/cooking/data/screen_awake.dart';
 import 'package:mise/features/cooking/data/timer_alarm.dart';
 import 'package:mise/features/cooking/data/timer_notices.dart';
 import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:mise/features/food_ai/data/food_photo.dart';
+import 'package:mise/features/food_ai/data/repositories/food_ai_repository_provider.dart';
+import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
@@ -89,7 +92,7 @@ void usePhone(WidgetTester tester) {
 /// the real app. Null doesn't wait, so screens can be tested while loading.
 ///
 /// [stories] replaces how a story card leaves the app, and [takePhoto] the
-/// camera.
+/// camera. [foodAi] replaces the AI, and [takeFoodPhoto] its camera.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -111,6 +114,8 @@ Widget testApp({
   AccountRepository? accounts,
   StorySharer? stories,
   OwnPhotoTaker? takePhoto,
+  FoodAiRepository? foodAi,
+  FoodPhotoTaker? takeFoodPhoto,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -150,6 +155,9 @@ Widget testApp({
       ),
       timerAlarmProvider.overrideWithValue(ring ?? () async {}),
       if (takePhoto != null) ownPhotoTakerProvider.overrideWithValue(takePhoto),
+      if (foodAi != null) foodAiRepositoryProvider.overrideWithValue(foodAi),
+      if (takeFoodPhoto != null)
+        foodPhotoTakerProvider.overrideWithValue(takeFoodPhoto),
       if (stories != null) storySharerProvider.overrideWithValue(stories),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
@@ -189,6 +197,8 @@ Future<void> openApp(
   AccountRepository? accounts,
   StorySharer? stories,
   OwnPhotoTaker? takePhoto,
+  FoodAiRepository? foodAi,
+  FoodPhotoTaker? takeFoodPhoto,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -210,6 +220,8 @@ Future<void> openApp(
       accounts: accounts,
       stories: stories,
       takePhoto: takePhoto,
+      foodAi: foodAi,
+      takeFoodPhoto: takeFoodPhoto,
       features: features,
     ),
   );

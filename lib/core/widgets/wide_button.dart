@@ -4,8 +4,8 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/pressable.dart';
 
-/// The wide ink button of the goals and body pages.
-class GoalsButton extends StatelessWidget {
+/// The wide ink button at the end of a page, such as "Save".
+class WideButton extends StatelessWidget {
   const new({required this.label, required this.onTap, super.key});
 
   final String label;

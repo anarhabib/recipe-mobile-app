@@ -33,6 +33,34 @@ where key = 'ordering';
 it off. A new feature needs a value in `Feature` (`lib/core/flags/`) and a row
 here, added with a migration.
 
+## AI (`functions/food-ai`)
+
+The app's one door to Gemini (Phase 10). It needs a signed-in user, the switch
+of the feature and, while `plan_required` is `plus`, a Plus profile.
+
+- **Key:** *Edge Functions > Secrets*, `GEMINI_API_KEY`, from a Google AI
+  Studio project **without billing**. Then a used-up free quota only stops the
+  feature and never costs money.
+- **Limits:** 20 calls a user and 200 in all per day. The secrets
+  `AI_USER_CAP` and `AI_TOTAL_CAP` change them, and `GEMINI_MODELS` the models
+  (the first that answers wins). Google's own free limits are in
+  [AI Studio](https://aistudio.google.com/rate-limit).
+- **Before anyone but us uses it:** switch to the paid tier. Google may use
+  what is sent to the free one, and doesn't allow it for users in the EEA,
+  Switzerland and the UK.
+- Photos are passed on and never saved or logged. When there is no answer, the
+  function's log has the reason.
+- **Tests:** `deno test` in `functions/food-ai`. **Deploy:**
+  `supabase functions deploy food-ai`.
+
+```sql
+-- on for Plus users
+update public.feature_flags set enabled = true
+where key in ('plate_photo', 'fridge_photo', 'pantry_idea');
+-- how much it was used
+select day, feature, sum(count) from public.usage_counters group by 1, 2;
+```
+
 ## Accounts
 
 `profiles` has one row per account, made when the user picks the `@name`. The

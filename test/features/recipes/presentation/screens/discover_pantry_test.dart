@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/app.dart';
+import 'package:mise/core/widgets/at_home_chip.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_chip.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import 'discover_test_helpers.dart';
@@ -98,7 +98,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PantryScreen), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(PantryChip, 'Avokado'));
+    await tester.tap(find.widgetWithText(AtHomeChip, 'Avokado'));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Geri'));
     await tester.pumpAndSettle();

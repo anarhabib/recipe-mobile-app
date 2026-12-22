@@ -14,7 +14,16 @@ enum Feature {
   weekMenu('week_menu'),
 
   /// "Continue with Apple". Needs the paid Apple account (Phase 6).
-  appleSignIn('apple_sign_in');
+  appleSignIn('apple_sign_in'),
+
+  /// Calories from a photo of a plate, with AI (Phase 10).
+  platePhoto('plate_photo'),
+
+  /// Filling My pantry from a photo of the fridge, with AI.
+  fridgePhoto('fridge_photo'),
+
+  /// A meal thought up from what is at home, with AI.
+  pantryIdea('pantry_idea');
 
   new(this.code);
 

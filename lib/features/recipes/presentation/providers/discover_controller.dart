@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/nutrition/data/today_left.dart';
@@ -22,7 +24,12 @@ class DiscoverController extends _$DiscoverController {
     ref
       ..listen(pantryStoreProvider, (_, ids) => _usePantry(ids))
       ..listen(healthyOnlyProvider, (_, isOn) => _useHealthyOnly(isOn: isOn))
-      ..listen(todayLeftProvider, (_, left) => _useLeft(left.value));
+      // Coming back to Discover brings the news while the screen is being
+      // built, and nothing may change then. So it waits until after that.
+      ..listen(
+        todayLeftProvider,
+        (_, left) => unawaited(Future.microtask(() => _useLeft(left.value))),
+      );
 
     final repository = ref.watch(recipeRepositoryProvider);
     final kitchens = _valueOf(await repository.kitchens());
@@ -57,6 +64,8 @@ class DiscoverController extends _$DiscoverController {
   }
 
   void _useLeft(Nutrition? left) {
+    if (!ref.mounted) return;
+
     final current = state.value;
     if (current == null || left == null) return;
 

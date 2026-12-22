@@ -22,8 +22,8 @@ abstract class OwnMealSummary with _$OwnMealSummary {
     /// For all the servings together.
     required Nutrition total,
 
-    /// True when one of [lines] has a similar food's numbers, so the
-    /// numbers are shown with ≈.
+    /// True when one of [lines] has a similar food's numbers, or a photo
+    /// gave the amounts, so the numbers are shown with ≈.
     required bool isApproximate,
 
     /// The tints of the heaviest ingredients first, for the place of the

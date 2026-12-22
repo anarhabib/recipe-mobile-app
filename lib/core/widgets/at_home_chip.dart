@@ -7,15 +7,14 @@ import 'package:mise/core/theme/app_palette.dart';
 import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/at_home_chip_icon.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_chip_icon.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_layout.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
 
 /// One ingredient to tap. At home it turns light olive, like a ticked row
 /// on Recipe detail, and a check mark draws itself over the icon (15).
-class PantryChip extends StatelessWidget {
+class AtHomeChip extends StatelessWidget {
   const new({
     required this.name,
     required this.icon,
@@ -33,11 +32,13 @@ class PantryChip extends StatelessWidget {
   final bool isAtHome;
   final VoidCallback onTap;
 
+  /// How strong the light olive of an ingredient at home is.
+  static const _atHomeFill = 0.35;
+
   @override
   Widget build(BuildContext context) {
     final fill = isAtHome
-        ? AppPalette.of(context).oliveLight
-              .withValues(alpha: PantryLayout.atHomeFill)
+        ? AppPalette.of(context).oliveLight.withValues(alpha: _atHomeFill)
         : Theme.of(context).colorScheme.surface
               .withValues(alpha: AppGlass.meshCardFill);
 
@@ -62,7 +63,7 @@ class PantryChip extends StatelessWidget {
               ),
               child: _Content(
                 name: name,
-                icon: PantryChipIcon(
+                icon: AtHomeChipIcon(
                   icon: icon,
                   color: color,
                   checked: isAtHome,
@@ -84,7 +85,8 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const inset = PantryLayout.chipInset;
+    // 4 px of padding and the 1 px glass line, the same on three sides.
+    const inset = 4 + AppGlass.lineWidth;
 
     return Padding(
       padding: const .fromLTRB(inset, inset, AppSpacing.gap16, inset),

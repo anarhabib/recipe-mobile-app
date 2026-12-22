@@ -15,6 +15,7 @@ abstract class OwnMealDto with _$OwnMealDto {
     required int servings,
     required List<OwnMealLineDto> lines,
     @Default(false) bool isHidden,
+    @Default(false) bool isEstimate,
   }) = _OwnMealDto;
 
   const new _();
@@ -28,6 +29,7 @@ abstract class OwnMealDto with _$OwnMealDto {
       servings: meal.servings,
       lines: [for (final line in meal.lines) OwnMealLineDto.fromEntity(line)],
       isHidden: meal.isHidden,
+      isEstimate: meal.isEstimate,
     );
   }
 
@@ -38,6 +40,7 @@ abstract class OwnMealDto with _$OwnMealDto {
       servings: servings,
       lines: [for (final line in lines) line.toEntity()],
       isHidden: isHidden,
+      isEstimate: isEstimate,
     );
   }
 }

@@ -7,23 +7,51 @@ import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/rolling_number.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
+import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 
-/// The dark card with one serving's calories, protein, carbs and fat. The
-/// numbers roll to their new value at every change.
-class OwnMealNumbers extends StatelessWidget {
-  const new({required this.summary, required this.languageCode, super.key});
+/// The dark card with calories, protein, carbs and fat. The numbers roll to
+/// their new value at every change.
+class NumbersCard extends StatelessWidget {
+  const new({
+    required this.nutrition,
+    required this.isApproximate,
+    required this.caption,
+    required this.languageCode,
+    super.key,
+  });
 
-  final OwnMealSummary summary;
+  final Nutrition nutrition;
+
+  /// Puts ≈ before the calories.
+  final bool isApproximate;
+
+  /// Under the calories: what they are for, such as "kcal · per serving".
+  final String caption;
   final String languageCode;
+
+  static const _padding = 20.0;
+  static const _gap = 18.0;
+  static const _largeText = 1.4;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     const light = AppColors.onDark;
-    final serving = summary.perServing;
-    final approx = summary.isApproximate ? texts.approxSign : '';
+    final hasLargeText =
+        MediaQuery.textScalerOf(context).scale(1) >= _largeText;
+    final calories = _Calories(
+      calories: nutrition.calories.round(),
+      approx: isApproximate ? texts.approxSign : '',
+      caption: caption,
+      languageCode: languageCode,
+    );
+    final macros = Row(
+      children: [
+        _Grams(label: texts.macroProtein, grams: nutrition.protein),
+        _Grams(label: texts.macroCarbsShort, grams: nutrition.carbs),
+        _Grams(label: texts.macroFat, grams: nutrition.fat),
+      ],
+    );
 
     return DefaultTextStyle.merge(
       style: const TextStyle(color: light),
@@ -33,26 +61,21 @@ class OwnMealNumbers extends StatelessWidget {
         borderRadius: AppRadii.card,
         blurred: false,
         child: Padding(
-          padding: const .all(OwnMealLayout.numbersPadding),
-          child: Row(
-            spacing: OwnMealLayout.numbersGap,
-            children: [
-              _Calories(
-                calories: serving.calories.round(),
-                approx: approx,
-                languageCode: languageCode,
-              ),
-              Expanded(
-                child: Row(
+          padding: const .all(_padding),
+          // Large text gets the whole width for the calories.
+          child: hasLargeText
+              ? Column(
+                  crossAxisAlignment: .stretch,
+                  spacing: _gap,
+                  children: [calories, macros],
+                )
+              : Row(
+                  spacing: _gap,
                   children: [
-                    _Grams(label: texts.macroProtein, grams: serving.protein),
-                    _Grams(label: texts.macroCarbs, grams: serving.carbs),
-                    _Grams(label: texts.macroFat, grams: serving.fat),
+                    calories,
+                    Expanded(child: macros),
                   ],
                 ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -85,11 +108,12 @@ class _Grams extends StatelessWidget {
   }
 }
 
-/// One serving's calories, large, rolling to each new value.
+/// The calories, large, rolling to each new value.
 class _Calories extends StatelessWidget {
   const new({
     required this.calories,
     required this.approx,
+    required this.caption,
     required this.languageCode,
   });
 
@@ -97,6 +121,7 @@ class _Calories extends StatelessWidget {
 
   /// The sign ≈, or empty.
   final String approx;
+  final String caption;
   final String languageCode;
 
   @override
@@ -119,7 +144,7 @@ class _Calories extends StatelessWidget {
             ),
           ],
         ),
-        Text(texts.ownMealKcalServing, style: AppTypography.caption),
+        Text(caption, style: AppTypography.caption),
       ],
     );
   }
