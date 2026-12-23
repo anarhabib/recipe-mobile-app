@@ -7,7 +7,7 @@ import 'package:nush/app/router/routes.dart';
 import 'package:nush/core/l10n/generated/app_localizations.dart';
 import 'package:nush/core/theme/app_spacing.dart';
 import 'package:nush/core/theme/app_typography.dart';
-import 'package:nush/core/widgets/ink_pill_button.dart';
+import 'package:nush/core/widgets/wide_button.dart';
 import 'package:nush/features/profile/data/account_store.dart';
 
 /// Says that something, such as following friends, needs an account with a
@@ -29,7 +29,7 @@ class NeedAccount extends ConsumerWidget {
       spacing: AppSpacing.gap18,
       children: [
         Text(text ?? texts.friendsNeedAccount, style: AppTypography.body),
-        InkPillButton(
+        WideButton(
           label: isSignedIn ? texts.accountPickName : texts.accountLogIn,
           onTap: () => unawaited(context.pushNamed(page.name)),
         ),

@@ -11,7 +11,7 @@ import 'package:nush/core/widgets/app_toast.dart';
 import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
 import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
 import 'package:nush/features/cooked/presentation/screens/cooks_screen.dart';
-import 'package:nush/features/cooked/presentation/widgets/add_cooked_tile.dart';
+import 'package:nush/features/cooked/presentation/widgets/add_cooked_button.dart';
 import 'package:nush/features/cooked/presentation/widgets/cooked_tile.dart';
 import 'package:nush/features/cooked/presentation/widgets/share_cooked_sheet.dart';
 import 'package:nush/features/profile/domain/entities/user_profile.dart';
@@ -87,12 +87,12 @@ void main() {
 
     expect(find.text('14 nəfər bişirib'), findsOneWidget);
     expect(find.byType(CookedTile), findsOneWidget);
-    expect(find.byType(AddCookedTile), findsOneWidget);
+    expect(find.byType(AddCookedButton), findsOneWidget);
   });
 
   testWidgets('a shared photo joins the strip', (tester) async {
     await open(tester);
-    await tapOn(tester, find.byType(AddCookedTile));
+    await tapOn(tester, find.byType(AddCookedButton));
     await tapOn(tester, find.text('Qalereyadan seç'));
     expect(find.byType(ShareCookedSheet), findsOneWidget);
     await tapOn(tester, find.text('Nush-da paylaş').last);
@@ -100,14 +100,14 @@ void main() {
     expect(server.shared.single.$1, 'shah-plov');
     expect(find.text('15 nəfər bişirib'), findsOneWidget);
     expect(find.byType(CookedTile), findsNWidgets(2));
-    expect(find.byType(AddCookedTile), findsNothing);
+    expect(find.byType(AddCookedButton), findsNothing);
     expect(find.byType(AppToast), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('a photo without food is not sent', (tester) async {
     await open(tester, labels: {'Car': 0.9});
-    await tapOn(tester, find.byType(AddCookedTile));
+    await tapOn(tester, find.byType(AddCookedButton));
     await tapOn(tester, find.text('Qalereyadan seç'));
     await tapOn(tester, find.text('Nush-da paylaş').last);
 
@@ -117,7 +117,7 @@ void main() {
 
   testWidgets('a failed upload keeps the sheet', (tester) async {
     await open(tester);
-    await tapOn(tester, find.byType(AddCookedTile));
+    await tapOn(tester, find.byType(AddCookedButton));
     await tapOn(tester, find.text('Qalereyadan seç'));
     server.failure = const NetworkFailure();
     await tapOn(tester, find.text('Nush-da paylaş').last);
@@ -128,7 +128,7 @@ void main() {
 
   testWidgets('without an account it asks for one first', (tester) async {
     await open(tester, isSignedIn: false);
-    await tapOn(tester, find.byType(AddCookedTile));
+    await tapOn(tester, find.byType(AddCookedButton));
 
     expect(find.text('Hesabın lazımdır'), findsOneWidget);
     expect(find.byType(ShareCookedSheet), findsNothing);

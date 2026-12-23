@@ -390,12 +390,12 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 **Dostlardan on Discover:** a category chip after Evdəkilərdən, with three overlapping 22 px round profile photos instead of a dish photo. The deck holds friends' recipes and cooked photos, and the line under a card's title says "@ali · 2 saat əvvəl" in place of the kitchen. Without anyone followed: "Hələ heç kimi izləmirsən" and an ink "Dost tap" button (invite link and people search). Search shows a row of people above the recipes when the words match a name.
 
 **On Recipe detail** (a user's recipe or ours):
-- **Bişirənlər:** after the ingredients, a sideways row of 72 px rounded photos (radius 18) of cooked posts, rising in (44). The first tile is light glass with a + and "Mən də bişirdim". The title line says "14 nəfər bişirib ›" and opens them all.
+- **Bişirənlər:** after the ingredients, a sideways row of 72 px rounded photos (radius 18) of cooked posts, rising in (44). The title line says "14 nəfər bişirib ›" and opens them all.
 - The ⋯ circle at the top has Remiks et, Paylaş and Şikayət et.
 
 **Report sheet:** a light mesh bottom sheet (radius 36): "Nə problemdir?", four glass rows with a radio circle (Yemək deyil, Təhqiredici, Spam və ya reklam, Oğurlanmış şəkil), an optional note, and an ink "Göndər". The island toast says "Təşəkkürlər, baxacağıq" and the post disappears for the reporter at once.
 
-**Built ("I cooked it too", 2026-12-23):** the strip stands under the ingredients, before the buttons. The first tile is as wide as its words, and is there only while the user has no photo yet; the title is "Bunu bişirmisən?" while nobody cooked it. It and every photo open `/recipe/:id/cooks`: one glass card per photo with who cooked it, a flag to report it, or a ⋯ menu on one's own (change, remove). Before a photo is shared, a sheet shows it and says who sees it. After How to make the button is light glass under "Instagram Story". A profile's third number is "Bişirilib" in place of "İzləyir".
+**Built ("I cooked it too", 2026-12-23):** the strip stands under the ingredients, before the buttons. "Mən də bişirdim" is a full-width light glass pill under the photos, like "Rəy bildir", so either thumb reaches it (Anar, 2026-12-23), and is there only while the user has no photo yet; the title is "Bunu bişirmisən?" while nobody cooked it. It and every photo open `/recipe/:id/cooks`: one glass card per photo with who cooked it, a flag to report it, or a ⋯ menu on one's own (change, remove). Before a photo is shared, a sheet shows it and says who sees it. After How to make the button is light glass under "Instagram Story". A profile's third number is "Bişirilib" in place of "İzləyir".
 
 **Dish of the week (built 2026-12-23):** a slim glass card on Discover under the chips, at least 62 px tall, radius 31: a 44 px saffron circle with a flame icon, "Bu həftə: Qutab", under it "14 nəfər bişirib" or "İlk sən bişir", and ›. It opens the recipe.
 
