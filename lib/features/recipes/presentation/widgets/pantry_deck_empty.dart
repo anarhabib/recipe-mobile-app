@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 
 /// In place of the deck when the pantry is empty or not enough for any
 /// recipe, with a button that opens the pantry.
@@ -30,13 +28,11 @@ class PantryDeckEmpty extends StatelessWidget {
       (true, false) => texts.pantryNoMatch,
     };
 
-    return Column(
-      crossAxisAlignment: .start,
-      spacing: AppSpacing.gap18,
-      children: [
-        Text(note, style: AppTypography.body),
-        InkPillButton(label: texts.pantryChoose, onTap: onChoose),
-      ],
+    return EmptyNote(
+      icon: Icons.kitchen_outlined,
+      text: note,
+      actionLabel: texts.pantryChoose,
+      onAction: onChoose,
     );
   }
 }

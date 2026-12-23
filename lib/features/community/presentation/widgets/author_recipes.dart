@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/features/community/data/author_recipes_shown.dart';
@@ -48,7 +48,10 @@ class AuthorRecipes extends ConsumerWidget {
         if (recipes.isEmpty)
           RiseIn(
             order: 3,
-            child: Text(_noteOf(texts), style: AppTypography.body),
+            child: EmptyNote(
+              icon: Icons.menu_book_rounded,
+              text: _noteOf(texts),
+            ),
           )
         else
           RecipeCardColumn(
