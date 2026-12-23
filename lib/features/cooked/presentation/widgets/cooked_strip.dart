@@ -9,12 +9,12 @@ import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
 import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
 import 'package:nush/features/cooked/presentation/open_cooks.dart';
 import 'package:nush/features/cooked/presentation/share_cooked.dart';
-import 'package:nush/features/cooked/presentation/widgets/add_cooked_tile.dart';
+import 'package:nush/features/cooked/presentation/widgets/add_cooked_button.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_photo_row.dart';
 import 'package:nush/features/cooked/presentation/widgets/cooked_strip_title.dart';
-import 'package:nush/features/cooked/presentation/widgets/cooked_tile.dart';
 
 /// Under the ingredients: how many people cooked the recipe, their photos,
-/// and a tile to add one's own (animation 44). Nothing until the server has
+/// and a button to add one's own (animation 44). Nothing until the server has
 /// answered, and nothing on the user's own recipe that nobody cooked.
 class CookedStrip extends ConsumerWidget {
   const new({required this.recipeId, super.key});
@@ -37,33 +37,16 @@ class CookedStrip extends ConsumerWidget {
         crossAxisAlignment: .stretch,
         children: [
           RiseIn(child: _title(context, cooks)),
-          if (canAdd || cooks.posts.isNotEmpty)
-            SingleChildScrollView(
-              scrollDirection: .horizontal,
-              clipBehavior: .none,
-              child: Row(
-                spacing: AppSpacing.gap8,
-                children: [
-                  if (canAdd)
-                    RiseIn(
-                      order: 1,
-                      child: AddCookedTile(
-                        onTap: () =>
-                            unawaited(shareCooked(context, ref, recipeId)),
-                      ),
-                    ),
-                  for (final (index, post) in cooks.posts.indexed)
-                    RiseIn(
-                      key: ValueKey(post.id),
-                      order: index + (canAdd ? 2 : 1),
-                      child: CookedTile(
-                        post: post,
-                        onTap: () => unawaited(
-                          openCooks(context, recipeId, firstPostId: post.id),
-                        ),
-                      ),
-                    ),
-                ],
+          if (cooks.posts.isNotEmpty)
+            CookedPhotoRow(recipeId: recipeId, posts: cooks.posts),
+          if (canAdd)
+            RiseIn(
+              order: cooks.posts.length + 1,
+              child: Padding(
+                padding: .only(top: cooks.posts.isEmpty ? 0 : AppSpacing.gap8),
+                child: AddCookedButton(
+                  onTap: () => unawaited(shareCooked(context, ref, recipeId)),
+                ),
               ),
             ),
         ],

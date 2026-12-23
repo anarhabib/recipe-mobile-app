@@ -4,10 +4,8 @@
 /// They place these pieces and are not part of the shared spacing scale in
 /// `AppSpacing`.
 abstract final class CookedLayout {
-  /// A photo in the strip, and the least size of the tile with the +.
+  /// A photo in the strip.
   static const tile = 72.0;
-  static const tileFill = 0.5;
-  static const addIcon = 22.0;
 
   /// On the page and before sharing.
   static const double photoShape = 4 / 3;
