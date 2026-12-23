@@ -8983,7 +8983,7 @@
       "time_minutes": 25,
       "difficulty": "easy",
       "servings": 4,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#C98A35", "#E8B55C", "#F6DFA6", "#C0392B", "#8A5520"],
       "image": "french-toast.jpg",
       "ingredients": [
@@ -9246,7 +9246,7 @@
       "time_minutes": 25,
       "difficulty": "easy",
       "servings": 30,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#C68B4E", "#A9672F", "#3B2016", "#E5BE85", "#7A4A25"],
       "image": "chocolate-chip-cookies.jpg",
       "ingredients": [
@@ -9335,7 +9335,7 @@
       "time_minutes": 55,
       "difficulty": "medium",
       "servings": 6,
-      "diets": ["halal", "vegetarian", "gluten_free"],
+      "diets": ["vegetarian", "gluten_free"],
       "plate_colors": ["#F6EBCB", "#D99A2B", "#8A4F16", "#FFF8E4", "#B4652A"],
       "image": "sutlac.jpg",
       "ingredients": [
@@ -9498,7 +9498,7 @@
       "time_minutes": 60,
       "difficulty": "medium",
       "servings": 20,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#C47A2C", "#E3A849", "#3B2016", "#F5E1B0", "#8A4F1D"],
       "image": "churros.jpg",
       "ingredients": [
@@ -10176,7 +10176,7 @@
       "time_minutes": 25,
       "difficulty": "easy",
       "servings": 6,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#F3D08A", "#C98A3F", "#FFFFFF", "#B94A2C", "#EFE2C7"],
       "image": "pancakes.jpg",
       "ingredients": [
@@ -10608,7 +10608,7 @@
       "time_minutes": 105,
       "difficulty": "easy",
       "servings": 10,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#8B5A2B", "#C98B4E", "#E8C48E", "#5C3A1E", "#FFF4DC"],
       "image": "banana-bread.jpg",
       "ingredients": [
@@ -10883,7 +10883,7 @@
       "time_minutes": 180,
       "difficulty": "medium",
       "servings": 8,
-      "diets": ["halal", "vegetarian"],
+      "diets": ["vegetarian"],
       "plate_colors": ["#6B3A1E", "#9C5A2B", "#C98B4E", "#E8C48E", "#FFF4DC"],
       "image": "pecan-pie.jpg",
       "ingredients": [
