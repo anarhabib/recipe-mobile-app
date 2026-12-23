@@ -3044,4 +3044,40 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Qaydalar';
+
+  @override
+  String get remix => 'Remiks et';
+
+  @override
+  String get remixText => 'Resepti istədiyin kimi dəyiş və özünə saxla';
+
+  @override
+  String get remixNewLight => 'Sənin';
+
+  @override
+  String get remixNewBold => 'remiksin';
+
+  @override
+  String remixOfPerson(String handle) {
+    return 'Remiks: @$handle';
+  }
+
+  @override
+  String get remixOfNush => 'Nush reseptinin remiksi';
+
+  @override
+  String get remixOfOther => 'Başqa reseptin remiksi';
+
+  @override
+  String get remixSaved => 'Remiks saxlandı.';
+
+  @override
+  String get remixSavedMore => 'Reseptlərim bölməsində tapa bilərsən.';
+
+  @override
+  String get shareRecipeText => 'Story və ya mesaj üçün hazır kart';
+
+  @override
+  String get reportRecipeText =>
+      'Bizə yazırsan və resepti daha görmürsən. Kimin şikayət etdiyini demirik.';
 }

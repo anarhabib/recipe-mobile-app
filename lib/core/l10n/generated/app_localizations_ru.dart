@@ -3200,4 +3200,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Условия';
+
+  @override
+  String get remix => 'Сделать ремикс';
+
+  @override
+  String get remixText => 'Измените рецепт по-своему и сохраните себе';
+
+  @override
+  String get remixNewLight => 'Ваш';
+
+  @override
+  String get remixNewBold => 'ремикс';
+
+  @override
+  String remixOfPerson(String handle) {
+    return 'Ремикс: @$handle';
+  }
+
+  @override
+  String get remixOfNush => 'Ремикс рецепта Nush';
+
+  @override
+  String get remixOfOther => 'Ремикс другого рецепта';
+
+  @override
+  String get remixSaved => 'Ремикс сохранён.';
+
+  @override
+  String get remixSavedMore => 'Он в разделе «Мои рецепты».';
+
+  @override
+  String get shareRecipeText => 'Готовая карточка для истории или сообщения';
+
+  @override
+  String get reportRecipeText =>
+      'Вы сообщите нам и больше не увидите рецепт. Мы не говорим, кто пожаловался.';
 }

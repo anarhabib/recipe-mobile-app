@@ -3161,4 +3161,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Terms';
+
+  @override
+  String get remix => 'Remix';
+
+  @override
+  String get remixText => 'Change the recipe your way and keep it as yours';
+
+  @override
+  String get remixNewLight => 'Your';
+
+  @override
+  String get remixNewBold => 'remix';
+
+  @override
+  String remixOfPerson(String handle) {
+    return 'Remix of @$handle';
+  }
+
+  @override
+  String get remixOfNush => 'Remix of a Nush recipe';
+
+  @override
+  String get remixOfOther => 'Remix of another recipe';
+
+  @override
+  String get remixSaved => 'Remix saved.';
+
+  @override
+  String get remixSavedMore => 'You will find it in My recipes.';
+
+  @override
+  String get shareRecipeText => 'A card for a story or a message';
+
+  @override
+  String get reportRecipeText =>
+      'You tell us and don\'t see the recipe any more. We never say who reported.';
 }

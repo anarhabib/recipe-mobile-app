@@ -145,7 +145,7 @@ void main() {
   ) async {
     await openList(tester, [ownPorridge]);
     await tapText(tester, 'Bananlı yulaf');
-    expect(find.bySemanticsLabel('Resepti paylaş'), findsNothing);
+    expect(find.bySemanticsLabel('Daha çox'), findsNothing);
     expect(find.byType(FeedbackButton), findsNothing);
     await tapLabel(tester, 'Resepti dəyiş');
     await tapText(tester, 'Resepti sil');

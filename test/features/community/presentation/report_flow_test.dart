@@ -85,6 +85,8 @@ void main() {
     await open(tester, AppRoute.discover);
     await tapText(tester, 'Dostlardan');
     await tapText(tester, 'Leylanın yulafı');
+    await tester.tap(find.bySemanticsLabel('Daha çox').last);
+    await tester.pumpAndSettle();
     await tapText(tester, 'Şikayət et');
     await tapText(tester, 'Oğurlanmış şəkil');
     await tapText(tester, 'Göndər');

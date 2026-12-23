@@ -3,6 +3,7 @@ import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
 import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:mise/features/own_recipes/domain/entities/remix_source.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
@@ -36,6 +37,9 @@ abstract class OwnRecipe with _$OwnRecipe {
 
     /// Who else can see it.
     @Default(RecipeAudience.onlyMe) RecipeAudience audience,
+
+    /// The recipe it was made from, or null when the user began it empty.
+    RemixSource? remixOf,
 
     /// Deleted by the user. It stays, so the days it was eaten keep their
     /// numbers.
