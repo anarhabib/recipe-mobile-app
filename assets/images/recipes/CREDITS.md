@@ -167,6 +167,31 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | cacio-e-pepe.jpg | [Cacio e pepe at trattoria in Rome.jpg](https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg) | Schellack | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | pasta-e-fagioli.jpg | [Pasta e fagioli - minestra.jpg](https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_-_minestra.jpg) | valtercirillo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | cinnamon-rolls.jpg | [2021-12-25 10 58 36 A cinnamon roll in the Dulles section of Sterling, Loudoun County, Virginia.jpg](https://commons.wikimedia.org/wiki/File:2021-12-25_10_58_36_A_cinnamon_roll_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg) | Famartin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| eggplant-parmigiana.jpg | [Sous Vide Eggplant Parmigiana](https://www.flickr.com/photos/140547216@N04/41758617114) | sousvideguy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| pasta-alla-norma.jpg | [pasta alla norma](https://www.flickr.com/photos/21001756@N06/4859882345) | Stacy Spensley | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| beef-meatballs-tomato.jpg | [Meatballs](https://www.flickr.com/photos/7633518@N08/52768547182) | Sarah Stierch | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| chicken-piccata.jpg | [Chicken Piccata](https://www.flickr.com/photos/27874898@N00/52060244637) | MattCC716 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| meatloaf-roasted-vegetables.jpg | [Mmm... meatloaf](https://www.flickr.com/photos/7927684@N03/21086285849) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| creamy-potato-salad.jpg | [Impromptu Potato Salad Recipe](https://www.flickr.com/photos/41993463@N08/7653034044) | Andrea Nguyen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| baked-mac-and-cheese.jpg | [Mac and Cheese](https://www.flickr.com/photos/25182329@N02/4346570226) | Ted Murphy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| iskender-kebab.jpg | [iskender-kebab](https://www.flickr.com/photos/88916555@N00/7203345104) | Scott Dexter | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| shrimp-tempura.jpg | [Shrimp tempura made-to-order.2](https://www.flickr.com/photos/70176840@N00/340250764) | citymama | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| chicken-nanban.jpg | [Chicken Nanban](https://www.flickr.com/photos/32539604@N00/16633683605) | Kakei.R | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| takoyaki.jpg | [Takoyaki](https://www.flickr.com/photos/12173213@N00/6436223289) | Toshiyuki IMAI | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| california-roll.jpg | [California Roll](https://www.flickr.com/photos/44124372247@N01/3763459665) | Jennifer Kramer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| ebi-fry.jpg | [Ebi Fry with dipping sauce - Takumi AUD6.80](https://www.flickr.com/photos/10559879@N00/4656014594) | Alpha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| chicken-shumai.jpg | [Shrimp Shumai 蝦仁燒賣](https://www.flickr.com/photos/12057629@N04/9232626110) | Shou-Hui Wang | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| japanese-chicken-curry.jpg | [Japanese Chicken Curry](https://www.flickr.com/photos/25802865@N08/54357231653) | Choo Yut Shing | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| nasu-dengaku.jpg | [Nasu dengaku](https://www.flickr.com/photos/85936780@N00/15284831066) | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| peanut-butter-cookies.jpg | [ultimate peanut butter cookies](https://www.flickr.com/photos/8830972@N08/3724783905) | Maggie Hoffman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| oatmeal-raisin-cookies.jpg | [cinammon-raisin-oatmeal cookies sweetened with maple syrup](https://www.flickr.com/photos/46275835@N00/300611858) | Bonbon | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| carrot-cake.jpg | [Carrot cake with cheesecake layer covered in orange cointreau buttercream](https://www.flickr.com/photos/89056228@N00/4938474284) | kgroovy | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| blueberry-muffins.jpg | [Blueberry Muffins](https://www.flickr.com/photos/29332685@N07/7159612575) | Jo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| pumpkin-muffins.jpg | [Last march of the pumpkin muffin](https://www.flickr.com/photos/89185819@N00/11023159893) | Matthew | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| lemon-meringue-pie.jpg | [Lemon Meringue Pie - Kew Greenhouse Cafe](https://www.flickr.com/photos/21309047@N00/5775125543) | Annie Mole | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| gingerbread-cookies.jpg | [Gingerbread](https://www.flickr.com/photos/84395561@N00/332558903) | James | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| tres-leches-cake.jpg | [Tres Leches Cake (2)](https://www.flickr.com/photos/47854142@N04/5183215671) | Hungry Dudes | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| flan-napolitano.jpg | [Flan Napolitano “traditional flan made with grandparents’ recipe”, Restaurante Kinich, Izamal, Yucatan, Mexico](https://www.flickr.com/photos/41980486@N07/51099735846) | Sharon Hahn Darlin | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 
 The app reads this table for the Photo credits screen in Profile, so keep its four columns, and write the original and the license as links. Tests check every row.
 
