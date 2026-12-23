@@ -41,8 +41,7 @@ enum StoreKey {
   sentOwnPhotos,
   droppedOwnPhotos,
 
-  /// The planned meals, in the diary's JSON shape. Only on the phone for
-  /// now: the account has no table for them yet.
+  /// The planned meals, in the diary's JSON shape.
   mealPlan,
 
   /// What the user last chose for the week menu, as JSON.
@@ -89,6 +88,7 @@ enum StoreKey {
   syncedBasket,
   syncedOwnItems,
   syncedMeals,
+  syncedMealPlan,
   syncedGoals,
   syncedOwnMeals,
   syncedOwnRecipes,
