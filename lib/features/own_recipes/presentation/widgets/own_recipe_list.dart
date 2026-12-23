@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/even_grid.dart';
+import 'package:mise/features/community/data/hidden_content.dart';
+import 'package:mise/features/community/presentation/hidden_text.dart';
 import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
@@ -86,6 +88,7 @@ class _Card extends ConsumerWidget {
       );
     }
 
+    final hidden = ref.watch(hiddenContentProvider).value?[own.id];
     final kitchens = ref.watch(kitchensProvider).value ?? const <Kitchen>[];
 
     return RecipePhotoCard(
@@ -93,6 +96,9 @@ class _Card extends ConsumerWidget {
       kitchen: kitchens
           .where((kitchen) => kitchen.id == recipe.kitchenId)
           .firstOrNull,
+      note: hidden == null || !own.isPublished
+          ? null
+          : HiddenText.short(AppLocalizations.of(context), hidden),
       languageCode: languageCode,
       height: DiscoverLayout.cardHeight,
       index: index,

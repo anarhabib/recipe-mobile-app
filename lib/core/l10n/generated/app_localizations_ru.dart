@@ -2821,4 +2821,67 @@ class AppLocalizationsRu extends AppLocalizations {
   String friendCardLine(String handle, String when) {
     return '@$handle · $when';
   }
+
+  @override
+  String get report => 'Пожаловаться';
+
+  @override
+  String get reportTitle => 'Что не так?';
+
+  @override
+  String get reportNotFood => 'Это не еда';
+
+  @override
+  String get reportOffensive => 'Оскорбительно или непристойно';
+
+  @override
+  String get reportSpam => 'Спам или реклама';
+
+  @override
+  String get reportStolenPhoto => 'Чужое фото';
+
+  @override
+  String get reportNoteHint => 'Можно коротко объяснить';
+
+  @override
+  String get reportThanks => 'Спасибо, мы проверим.';
+
+  @override
+  String get reportThanksMore => 'Этот рецепт вы больше не увидите.';
+
+  @override
+  String get reportProfileThanksMore =>
+      'Мы также заблокировали этого человека.';
+
+  @override
+  String get reportProfileText =>
+      'Вы сообщите нам и заблокируете этого человека. Мы не говорим, кто пожаловался.';
+
+  @override
+  String get hiddenWords => 'Скрыто: есть недопустимое слово';
+
+  @override
+  String get hiddenReports => 'Скрыто: проверяем жалобы';
+
+  @override
+  String get hiddenRemoved => 'Скрыто: нарушает правила';
+
+  @override
+  String get hiddenWordsMore =>
+      'Другие этого не видят: есть недопустимое слово. Измените его, и всё снова появится.';
+
+  @override
+  String get hiddenReportsMore =>
+      'Несколько человек пожаловались. Пока мы не проверим, другие этого не видят.';
+
+  @override
+  String get hiddenRemovedMore =>
+      'Мы проверили: это нарушает правила, и другие этого не видят.';
+
+  @override
+  String get profileBadWords => 'Здесь есть недопустимое слово. Измените его.';
+
+  @override
+  String get ownRecipeNoFood =>
+      'На фото не видно еды. Выберите другое фото или «Только я».';
 }

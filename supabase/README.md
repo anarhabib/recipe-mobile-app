@@ -88,9 +88,29 @@ rows. The app calls functions that give only what a user may see:
 `public_profile`, `find_people`, `my_people`, `friend_recipes`, `follow`,
 `unfollow`, `block`, `unblock`, `save_public_profile` and
 `set_profile_photo`. The security advisor warns that signed-in users can call
-them: that is on purpose. The bucket `avatars` is public, and only its owner
-can write into a folder. To switch everything off:
+them: that is on purpose. The bucket `avatars` opens only for signed-in
+users, and only its owner can write into a folder. To switch everything off:
 `update public.feature_flags set enabled = false where key = 'community';`
+
+### Reports
+
+Three reports from different people hide a recipe or a profile until we look.
+Look at least once a day while people share: Apple's rule 1.2 wants a timely
+answer. In the SQL editor:
+
+```sql
+-- what waits; the photo is in Storage under the address in `photo`
+select * from public.open_reports;
+-- it is fine: show it again (an empty recipe id is the whole profile)
+select public.close_reports('<author_id>', '<recipe_id>', true);
+-- it stays hidden for good
+select public.close_reports('<author_id>', '<recipe_id>', false);
+```
+
+Shared texts with a word from `blocked_words` are hidden by themselves. Add one
+with `insert into public.blocked_words values ('word');`, in small letters, and
+with `*` at the end to catch longer words that start with it. Recipes that are
+already shared are checked again only when they change.
 
 ## Set up by hand
 

@@ -3516,5 +3516,81 @@
         "example": "2 saat əvvəl"
       }
     }
+  },
+  "report": "Şikayət et",
+  "@report": {
+    "description": "The button that reports a friend's recipe or a profile."
+  },
+  "reportTitle": "Nə problemdir?",
+  "@reportTitle": {
+    "description": "Title of the report sheet."
+  },
+  "reportNotFood": "Yemək deyil",
+  "@reportNotFood": {
+    "description": "A reason to report a recipe."
+  },
+  "reportOffensive": "Təhqiredici və ya ədəbsiz",
+  "@reportOffensive": {
+    "description": "A reason to report something."
+  },
+  "reportSpam": "Spam və ya reklam",
+  "@reportSpam": {
+    "description": "A reason to report something."
+  },
+  "reportStolenPhoto": "Oğurlanmış şəkil",
+  "@reportStolenPhoto": {
+    "description": "A reason to report something."
+  },
+  "reportNoteHint": "İstəsən, bir az izah et",
+  "@reportNoteHint": {
+    "description": "Hint in the optional note of a report."
+  },
+  "reportThanks": "Təşəkkürlər, baxacağıq.",
+  "@reportThanks": {
+    "description": "Toast after a report was sent."
+  },
+  "reportThanksMore": "Bu resepti daha görməyəcəksən.",
+  "@reportThanksMore": {
+    "description": "Under the thanks for reporting a recipe."
+  },
+  "reportProfileThanksMore": "Onu həm də blokladıq.",
+  "@reportProfileThanksMore": {
+    "description": "Under the thanks for reporting a profile."
+  },
+  "reportProfileText": "Bizə yazırsan və onu bloklayırsan. Kimin şikayət etdiyini demirik.",
+  "@reportProfileText": {
+    "description": "Under Report in the menu of a profile."
+  },
+  "hiddenWords": "Gizlədilib: uyğunsuz söz var",
+  "@hiddenWords": {
+    "description": "On the card of the user's own recipe that others don't see."
+  },
+  "hiddenReports": "Gizlədilib: şikayətlərə baxırıq",
+  "@hiddenReports": {
+    "description": "On the card of the user's own recipe that others don't see."
+  },
+  "hiddenRemoved": "Gizlədilib: qaydalara uyğun deyil",
+  "@hiddenRemoved": {
+    "description": "On the card of the user's own recipe that others don't see."
+  },
+  "hiddenWordsMore": "Bunu başqaları görmür, çünki uyğunsuz söz var. Sözü dəyişsən, yenə görünəcək.",
+  "@hiddenWordsMore": {
+    "description": "Tells an author why others don't see something."
+  },
+  "hiddenReportsMore": "Bir neçə nəfər şikayət edib. Biz baxana qədər bunu başqaları görmür.",
+  "@hiddenReportsMore": {
+    "description": "Tells an author why others don't see something."
+  },
+  "hiddenRemovedMore": "Baxdıq: bu, qaydalara uyğun deyil və başqalarına görünmür.",
+  "@hiddenRemovedMore": {
+    "description": "Tells an author why others don't see something."
+  },
+  "profileBadWords": "Burada uyğunsuz söz var. Onu dəyiş.",
+  "@profileBadWords": {
+    "description": "When the public name or bio has a blocked word."
+  },
+  "ownRecipeNoFood": "Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.",
+  "@ownRecipeNoFood": {
+    "description": "Over the save button when the phone sees no food in the photo of a shared recipe."
   }
 }

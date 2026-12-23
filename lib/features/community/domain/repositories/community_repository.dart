@@ -1,8 +1,10 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/community/domain/entities/author_profile.dart';
 import 'package:mise/features/community/domain/entities/friend_recipe.dart';
+import 'package:mise/features/community/domain/entities/hidden_reason.dart';
 import 'package:mise/features/community/domain/entities/people_list.dart';
 import 'package:mise/features/community/domain/entities/person.dart';
+import 'package:mise/features/community/domain/entities/report.dart';
 
 /// Other users and what they share. Everything needs an account with a
 /// picked `@name`.
@@ -28,7 +30,16 @@ abstract interface class CommunityRepository {
 
   Future<Result<void>> unblock(String userId);
 
-  /// What others read about the user. Empty texts are taken away.
+  /// Tells us about a recipe or a profile. The user doesn't see it any more,
+  /// and a reported person is also blocked.
+  Future<Result<void>> report(Report report);
+
+  /// What others don't see of the user, and why, by the recipe's id.
+  /// `Report.wholeProfile` is the profile.
+  Future<Result<Map<String, HiddenReason>>> hiddenContent();
+
+  /// What others read about the user. Empty texts are taken away. Gives
+  /// `BadWordsFailure` for a word that isn't allowed.
   Future<Result<void>> saveProfile({
     required String displayName,
     required String bio,

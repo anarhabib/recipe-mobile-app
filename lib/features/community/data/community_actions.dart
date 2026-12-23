@@ -4,6 +4,7 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/community/data/friend_sync.dart';
 import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
+import 'package:mise/features/community/domain/entities/report.dart';
 import 'package:mise/features/community/domain/repositories/community_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -27,20 +28,36 @@ class CommunityActions {
 
   Future<bool> unblock(String userId) => _do(_repository.unblock(userId));
 
-  Future<bool> saveProfile({required String displayName, required String bio}) {
-    return _do(_repository.saveProfile(displayName: displayName, bio: bio));
+  Future<bool> report(Report report) => _do(_repository.report(report));
+
+  /// Gives the answer itself: it can be a word that isn't allowed.
+  Future<Result<void>> saveProfile({
+    required String displayName,
+    required String bio,
+  }) async {
+    final result = await _repository.saveProfile(
+      displayName: displayName,
+      bio: bio,
+    );
+    if (result is Ok) _refresh();
+
+    return result;
   }
 
   Future<bool> _do(Future<Result<void>> change) async {
     if (await change is! Ok) return false;
 
+    _refresh();
+
+    return true;
+  }
+
+  void _refresh() {
     _ref
       ..invalidate(authorProfileProvider)
       ..invalidate(peopleProvider)
       ..invalidate(foundPeopleProvider);
     unawaited(_ref.read(friendSyncProvider.notifier).load());
-
-    return true;
   }
 }
 

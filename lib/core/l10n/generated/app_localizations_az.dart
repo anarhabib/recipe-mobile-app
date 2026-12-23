@@ -2675,4 +2675,66 @@ class AppLocalizationsAz extends AppLocalizations {
   String friendCardLine(String handle, String when) {
     return '@$handle · $when';
   }
+
+  @override
+  String get report => 'Şikayət et';
+
+  @override
+  String get reportTitle => 'Nə problemdir?';
+
+  @override
+  String get reportNotFood => 'Yemək deyil';
+
+  @override
+  String get reportOffensive => 'Təhqiredici və ya ədəbsiz';
+
+  @override
+  String get reportSpam => 'Spam və ya reklam';
+
+  @override
+  String get reportStolenPhoto => 'Oğurlanmış şəkil';
+
+  @override
+  String get reportNoteHint => 'İstəsən, bir az izah et';
+
+  @override
+  String get reportThanks => 'Təşəkkürlər, baxacağıq.';
+
+  @override
+  String get reportThanksMore => 'Bu resepti daha görməyəcəksən.';
+
+  @override
+  String get reportProfileThanksMore => 'Onu həm də blokladıq.';
+
+  @override
+  String get reportProfileText =>
+      'Bizə yazırsan və onu bloklayırsan. Kimin şikayət etdiyini demirik.';
+
+  @override
+  String get hiddenWords => 'Gizlədilib: uyğunsuz söz var';
+
+  @override
+  String get hiddenReports => 'Gizlədilib: şikayətlərə baxırıq';
+
+  @override
+  String get hiddenRemoved => 'Gizlədilib: qaydalara uyğun deyil';
+
+  @override
+  String get hiddenWordsMore =>
+      'Bunu başqaları görmür, çünki uyğunsuz söz var. Sözü dəyişsən, yenə görünəcək.';
+
+  @override
+  String get hiddenReportsMore =>
+      'Bir neçə nəfər şikayət edib. Biz baxana qədər bunu başqaları görmür.';
+
+  @override
+  String get hiddenRemovedMore =>
+      'Baxdıq: bu, qaydalara uyğun deyil və başqalarına görünmür.';
+
+  @override
+  String get profileBadWords => 'Burada uyğunsuz söz var. Onu dəyiş.';
+
+  @override
+  String get ownRecipeNoFood =>
+      'Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.';
 }

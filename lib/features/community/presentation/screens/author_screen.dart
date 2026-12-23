@@ -12,10 +12,11 @@ import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/features/community/data/community_actions.dart';
 import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/domain/entities/author_profile.dart';
+import 'package:mise/features/community/presentation/ask_report.dart';
 import 'package:mise/features/community/presentation/say_community_failed.dart';
+import 'package:mise/features/community/presentation/widgets/author_menu_sheet.dart';
 import 'package:mise/features/community/presentation/widgets/author_page.dart';
 import 'package:mise/features/community/presentation/widgets/author_problem.dart';
-import 'package:mise/features/community/presentation/widgets/block_sheet.dart';
 import 'package:mise/features/community/presentation/widgets/edit_profile_sheet.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 
@@ -38,8 +39,23 @@ class AuthorScreen extends ConsumerWidget {
     WidgetRef ref,
     AuthorProfile profile,
   ) async {
-    if (!await askToBlock(context, profile.handle) || !context.mounted) return;
+    final choice = await showAuthorMenu(context, profile.handle);
+    if (choice == null || !context.mounted) return;
 
+    switch (choice) {
+      case .report:
+        final isSent = await askReport(context, ref, authorId: profile.id);
+        if (isSent && context.mounted) _back(context);
+      case .block:
+        await _block(context, ref, profile);
+    }
+  }
+
+  Future<void> _block(
+    BuildContext context,
+    WidgetRef ref,
+    AuthorProfile profile,
+  ) async {
     final isDone = await ref.read(communityActionsProvider).block(profile.id);
     if (!context.mounted) return;
     if (!isDone) return sayCommunityFailed(context);

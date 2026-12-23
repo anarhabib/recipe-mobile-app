@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/community/data/hidden_content.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
 
@@ -15,9 +16,10 @@ class OwnRecipesSeen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final hidden = ref.watch(hiddenContentProvider).value ?? const {};
     final shared = ref
         .watch(ownRecipesProvider)
-        .where((own) => own.isPublished)
+        .where((own) => own.isPublished && !hidden.containsKey(own.id))
         .length;
 
     return Row(
