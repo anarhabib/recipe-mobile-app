@@ -8,8 +8,6 @@ import 'package:mise/features/community/presentation/screens/author_screen.dart'
 import 'package:mise/features/profile/domain/entities/user_profile.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
 
-import '../features/community/example_community.dart';
-import '../features/recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import '../features/stories/fake_story_sharer.dart';
 import '../features/stories/presentation/share_test_helpers.dart';
 import 'fake_account_repository.dart';
