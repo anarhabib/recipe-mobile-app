@@ -2083,6 +2083,26 @@
   "@ownMealNotFound": {
     "description": "Shown when the ingredient search finds nothing."
   },
+  "ingredientMissing": "Siyahıda yoxdur?",
+  "@ingredientMissing": {
+    "description": "Quiet link under the ingredient search. Opens the sheet to send us the name of a missing ingredient."
+  },
+  "ingredientRequestTitle": "Hansı məhsul yoxdur?",
+  "@ingredientRequestTitle": {
+    "description": "Title of the sheet where the user sends the name of a missing ingredient."
+  },
+  "ingredientRequestName": "Məhsulun adı",
+  "@ingredientRequestName": {
+    "description": "Label of the text field on that sheet."
+  },
+  "ingredientRequestSent": "Siyahıya əlavə etməyə baxacağıq.",
+  "@ingredientRequestSent": {
+    "description": "Second line of the toast after the name was sent."
+  },
+  "ingredientRequestFailed": "Ad göndərilmədi",
+  "@ingredientRequestFailed": {
+    "description": "Bold title of the toast when sending the name failed."
+  },
   "ownMealAmountLess": "Azalt",
   "@ownMealAmountLess": {
     "description": "Screen reader name of − on the amount sheet."

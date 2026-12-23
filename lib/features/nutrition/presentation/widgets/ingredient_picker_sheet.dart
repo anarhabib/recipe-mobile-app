@@ -9,6 +9,7 @@ import 'package:mise/core/widgets/sheet_grab.dart';
 import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ingredient_pick_row.dart';
 import 'package:mise/features/nutrition/presentation/widgets/ingredient_search_field.dart';
+import 'package:mise/features/nutrition/presentation/widgets/missing_ingredient_link.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
 import 'package:mise/features/pantry/domain/services/ingredient_search.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
@@ -91,23 +92,39 @@ class _Results extends ConsumerWidget {
     );
     final bottom = MediaQuery.paddingOf(context).bottom;
 
+    final missing = MissingIngredientLink(
+      query: query,
+      languageCode: languageCode,
+    );
+
     if (found.isEmpty) {
-      return Text(
-        AppLocalizations.of(context).ownMealNotFound,
-        textAlign: .center,
-        style: AppTypography.body,
+      return Column(
+        spacing: AppSpacing.gap10,
+        children: [
+          Text(
+            AppLocalizations.of(context).ownMealNotFound,
+            textAlign: .center,
+            style: AppTypography.body,
+          ),
+          missing,
+        ],
       );
     }
 
     return ListView.builder(
       keyboardDismissBehavior: .onDrag,
       padding: .only(bottom: AppSpacing.gap22 + bottom),
-      itemCount: found.length,
-      itemBuilder: (context, index) => IngredientPickRow(
-        ingredient: found[index],
-        languageCode: languageCode,
-        onTap: () => Navigator.of(context).pop(found[index]),
-      ),
+      // The link comes after the last ingredient.
+      itemCount: found.length + 1,
+      itemBuilder: (context, index) {
+        if (index == found.length) return missing;
+
+        return IngredientPickRow(
+          ingredient: found[index],
+          languageCode: languageCode,
+          onTap: () => Navigator.of(context).pop(found[index]),
+        );
+      },
     );
   }
 }

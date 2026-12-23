@@ -1615,6 +1615,21 @@ class AppLocalizationsAz extends AppLocalizations {
   String get ownMealNotFound => 'Belə inqrediyent tapılmadı.';
 
   @override
+  String get ingredientMissing => 'Siyahıda yoxdur?';
+
+  @override
+  String get ingredientRequestTitle => 'Hansı məhsul yoxdur?';
+
+  @override
+  String get ingredientRequestName => 'Məhsulun adı';
+
+  @override
+  String get ingredientRequestSent => 'Siyahıya əlavə etməyə baxacağıq.';
+
+  @override
+  String get ingredientRequestFailed => 'Ad göndərilmədi';
+
+  @override
   String get ownMealAmountLess => 'Azalt';
 
   @override
