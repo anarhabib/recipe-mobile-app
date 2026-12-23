@@ -37,6 +37,19 @@ abstract class BasketEntry with _$BasketEntry {
     );
   }
 
+  /// This entry without [ingredientId], which is no longer to be bought.
+  BasketEntry without(String ingredientId) {
+    if (!ingredientIds.contains(ingredientId)) return this;
+
+    return copyWith(
+      ingredientIds: [
+        for (final id in ingredientIds)
+          if (id != ingredientId) id,
+      ],
+      boughtIds: boughtIds.difference({ingredientId}),
+    );
+  }
+
   /// Ticks [ingredientId] as bought, or unticks it. Nothing changes when
   /// this recipe doesn't need it.
   BasketEntry withBought(String ingredientId, {required bool isBought}) {

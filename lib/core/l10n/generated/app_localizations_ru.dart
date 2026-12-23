@@ -615,6 +615,16 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get basketClear => 'Очистить корзину';
+
+  @override
+  String get basketClearTitle => 'Очистить корзину?';
+
+  @override
+  String get basketClearText =>
+      'Все продукты из списка будут удалены, и добавленные вами тоже. То, что есть дома, останется.';
+
+  @override
   String get basketToBuy => 'Купить';
 
   @override

@@ -913,6 +913,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{məhsul alınacaq}}{recipes, plural, =0{} other{ · {recipes} resept}}'**
   String basketSummary(int count, int recipes);
 
+  /// The bin next to the Basket title, and the button that confirms emptying the basket.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbəti təmizlə'**
+  String get basketClear;
+
+  /// Title of the sheet that asks before the whole basket is emptied.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət təmizlənsin?'**
+  String get basketClearTitle;
+
+  /// What emptying the basket removes.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahıdakı bütün məhsullar silinəcək, özün yazdıqların da. Evdə olanlar qalacaq.'**
+  String get basketClearText;
+
   /// Title of the shopping list on the Basket.
   ///
   /// In az, this message translates to:
@@ -1303,7 +1321,7 @@ abstract class AppLocalizations {
   /// **'Siyahıya əlavə et'**
   String get ownItemAdd;
 
-  /// Screen reader text of the cross on something the user typed into the shopping list.
+  /// Screen reader action that removes a row of the shopping list.
   ///
   /// In az, this message translates to:
   /// **'{item}: siyahıdan sil'**

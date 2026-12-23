@@ -53,6 +53,18 @@ class BasketController extends _$BasketController {
         .setBought(item.ingredient.id, isBought: !item.isBought);
   }
 
+  /// Takes [item] off the list.
+  void remove(ShoppingItem item) {
+    ref.read(basketStoreProvider.notifier).removeIngredient(item.ingredient.id);
+  }
+
+  /// Empties the whole list: the recipes' things and the user's own. The
+  /// pantry is not touched.
+  void clear() {
+    ref.read(basketStoreProvider.notifier).clear();
+    ref.read(ownItemsProvider.notifier).clear();
+  }
+
   /// Puts something the user typed on the list.
   void addOwn(String text) => ref.read(ownItemsProvider.notifier).add(text);
 

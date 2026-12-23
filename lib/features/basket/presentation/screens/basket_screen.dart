@@ -9,6 +9,7 @@ import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:mise/features/basket/presentation/ask_to_clear.dart';
 import 'package:mise/features/basket/presentation/providers/basket_controller.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_body.dart';
@@ -39,7 +40,13 @@ class BasketScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            BasketHeader(state: basket.value),
+            BasketHeader(
+              state: basket.value,
+              onClear: () async {
+                final controller = ref.read(basketControllerProvider.notifier);
+                if (await askToClearBasket(context)) controller.clear();
+              },
+            ),
             Expanded(
               child: basket.when(
                 data: (state) => _Content(state: state),
@@ -100,6 +107,7 @@ class _List extends ConsumerWidget {
           state: state,
           languageCode: ref.watch(appLocaleProvider).languageCode,
           onItemTap: controller.toggleBought,
+          onItemRemove: controller.remove,
           onAddOwn: controller.addOwn,
           onOwnTap: controller.toggleOwn,
           onOwnRemove: controller.removeOwn,
