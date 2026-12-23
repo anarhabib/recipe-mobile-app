@@ -1717,6 +1717,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ownMealNotFound => 'Такой ингредиент не найден.';
 
   @override
+  String get ingredientMissing => 'Нет в списке?';
+
+  @override
+  String get ingredientRequestTitle => 'Какого продукта не хватает?';
+
+  @override
+  String get ingredientRequestName => 'Название продукта';
+
+  @override
+  String get ingredientRequestSent =>
+      'Мы посмотрим, можно ли добавить его в список.';
+
+  @override
+  String get ingredientRequestFailed => 'Название не отправлено';
+
+  @override
   String get ownMealAmountLess => 'Меньше';
 
   @override

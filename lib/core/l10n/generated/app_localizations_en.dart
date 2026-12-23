@@ -1694,6 +1694,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ownMealNotFound => 'No such ingredient.';
 
   @override
+  String get ingredientMissing => 'Not in the list?';
+
+  @override
+  String get ingredientRequestTitle => 'Which ingredient is missing?';
+
+  @override
+  String get ingredientRequestName => 'Ingredient name';
+
+  @override
+  String get ingredientRequestSent =>
+      'We will see about adding it to the list.';
+
+  @override
+  String get ingredientRequestFailed => 'The name was not sent';
+
+  @override
   String get ownMealAmountLess => 'Less';
 
   @override

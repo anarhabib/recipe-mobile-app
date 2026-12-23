@@ -27,8 +27,10 @@ import 'package:mise/features/food_ai/data/food_photo.dart';
 import 'package:mise/features/food_ai/data/repositories/food_ai_repository_provider.dart';
 import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
+import 'package:mise/features/nutrition/data/repositories/ingredient_request_repository_provider.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
+import 'package:mise/features/nutrition/domain/repositories/ingredient_request_repository.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:mise/features/own_recipes/data/food_check.dart';
 import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
@@ -105,6 +107,7 @@ void usePhone(WidgetTester tester) {
 /// [feedback] replaces where feedback about recipes goes, and [community]
 /// the server with other users. [makeAvatar] replaces how a profile photo is
 /// made small. [labelPhoto] replaces the phone's look at a photo of food.
+/// [ingredientRequests] replaces where missing ingredient names go.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -133,6 +136,7 @@ Widget testApp({
   CommunityRepository? community,
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
+  IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -179,6 +183,10 @@ Widget testApp({
         ownPhotoPickerProvider.overrideWithValue(pickOwnPhoto),
       if (feedback != null)
         recipeFeedbackRepositoryProvider.overrideWithValue(feedback),
+      if (ingredientRequests != null)
+        ingredientRequestRepositoryProvider.overrideWithValue(
+          ingredientRequests,
+        ),
       communityRepositoryProvider.overrideWithValue(
         community ?? FakeCommunityRepository(),
       ),
@@ -235,6 +243,7 @@ Future<void> openApp(
   CommunityRepository? community,
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
+  IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -263,6 +272,7 @@ Future<void> openApp(
       community: community,
       makeAvatar: makeAvatar,
       labelPhoto: labelPhoto,
+      ingredientRequests: ingredientRequests,
       features: features,
     ),
   );

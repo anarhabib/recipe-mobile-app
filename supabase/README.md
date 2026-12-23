@@ -41,6 +41,14 @@ select created_at, recipe_id, kind, note from public.recipe_feedback
 order by created_at desc;
 ```
 
+`ingredient_requests` holds the names sent with "Siyahıda yoxdur?" in the
+ingredient search. Also add only:
+
+```sql
+select created_at, name, language_code from public.ingredient_requests
+order by created_at desc;
+```
+
 ## AI (`functions/food-ai`)
 
 The app's one door to Gemini (Phase 10). It needs a signed-in user, the switch
