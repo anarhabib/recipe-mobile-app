@@ -161,6 +161,12 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | nikujaga.jpg | [Beef and potato stew in Japanese-style (6225795153).jpg](https://commons.wikimedia.org/wiki/File:Beef_and_potato_stew_in_Japanese-style_%286225795153%29.jpg) | pelican from Tokyo, Japan | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | chilaquiles-verdes.jpg | [01 Chilaquiles verdes con frijoles chinos.jpg](https://commons.wikimedia.org/wiki/File:01_Chilaquiles_verdes_con_frijoles_chinos.jpg) | ismael villafranco | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | chicken-pozole-rojo.jpg | [2015EncuentroChilenero004.JPG](https://commons.wikimedia.org/wiki/File:2015EncuentroChilenero004.JPG) | AlejandroLinaresGarcia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| haydari.jpg | [Haydari (Turkish meze).jpg](https://commons.wikimedia.org/wiki/File:Haydari_%28Turkish_meze%29.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| ezme.jpg | [Ezme - afiyet olsun.jpg](https://commons.wikimedia.org/wiki/File:Ezme_-_afiyet_olsun.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| su-boregi.jpg | [Su böreği 2025.jpg](https://commons.wikimedia.org/wiki/File:Su_b%C3%B6re%C4%9Fi_2025.jpg) | Samizambak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| cacio-e-pepe.jpg | [Cacio e pepe at trattoria in Rome.jpg](https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg) | Schellack | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| pasta-e-fagioli.jpg | [Pasta e fagioli - minestra.jpg](https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_-_minestra.jpg) | valtercirillo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| cinnamon-rolls.jpg | [2021-12-25 10 58 36 A cinnamon roll in the Dulles section of Sterling, Loudoun County, Virginia.jpg](https://commons.wikimedia.org/wiki/File:2021-12-25_10_58_36_A_cinnamon_roll_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg) | Famartin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The app reads this table for the Photo credits screen in Profile, so keep its four columns, and write the original and the license as links. Tests check every row.
 
