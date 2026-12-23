@@ -9,9 +9,9 @@ import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/week_days.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/domain/services/plan_days.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -30,7 +30,7 @@ class DiaryController extends _$DiaryController {
 
   @override
   Future<DiaryState> build() async {
-    final repository = ref.watch(recipeRepositoryProvider);
+    final repository = ref.watch(recipesWithOwnProvider);
     _today = ref.watch(todayProvider);
     _recipes = _valueOf(await repository.recipes());
     _ownMeals = await ref.read(ownMealSummariesProvider.future);

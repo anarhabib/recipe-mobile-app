@@ -2240,4 +2240,183 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get weekMenuError => 'Menyunu qurmaq alınmadı.';
+
+  @override
+  String get ownRecipes => 'Reseptlərim';
+
+  @override
+  String get ownRecipesLight => 'Mənim';
+
+  @override
+  String get ownRecipesBold => 'reseptlərim';
+
+  @override
+  String get ownRecipesPrivate => 'Bunları yalnız sən görürsən';
+
+  @override
+  String get ownRecipesEmpty =>
+      'Hələ öz reseptin yoxdur. Evdə bişirdiyin bir yeməklə başla.';
+
+  @override
+  String get ownRecipeNew => 'Yeni resept';
+
+  @override
+  String get ownRecipeDraft => 'Qaralama';
+
+  @override
+  String get ownRecipeNoName => 'Adsız resept';
+
+  @override
+  String get ownRecipeNewLight => 'Yeni';
+
+  @override
+  String get ownRecipeNewBold => 'resept';
+
+  @override
+  String get ownRecipeEditLight => 'Resepti';
+
+  @override
+  String get ownRecipeEditBold => 'dəyiş';
+
+  @override
+  String get ownRecipeEdit => 'Resepti dəyiş';
+
+  @override
+  String get ownRecipePhotoAdd => 'Şəkil əlavə et';
+
+  @override
+  String get ownRecipePhotoChange => 'Dəyiş';
+
+  @override
+  String get ownRecipePhotoChangeLabel => 'Şəkli dəyiş';
+
+  @override
+  String get ownRecipePhotoTitle => 'Yeməyin şəkli';
+
+  @override
+  String get ownRecipePhotoCamera => 'Şəkil çək';
+
+  @override
+  String get ownRecipePhotoCameraMore => 'Kamera ilə, indi';
+
+  @override
+  String get ownRecipePhotoGallery => 'Qalereyadan seç';
+
+  @override
+  String get ownRecipePhotoGalleryMore => 'Hazır şəkillərindən';
+
+  @override
+  String get ownRecipePhotoFailed => 'Şəkil açılmadı';
+
+  @override
+  String get ownRecipePhotoFailedMore =>
+      'Telefonun ayarlarında Nush üçün icazəni yoxla və ya başqa şəkil seç.';
+
+  @override
+  String get ownRecipeName => 'Reseptin adı';
+
+  @override
+  String get ownRecipeNameHint => 'Məsələn, nənəmin qutabı';
+
+  @override
+  String get ownRecipeKitchen => 'Mətbəx';
+
+  @override
+  String get ownRecipeKitchenOther => 'Başqa';
+
+  @override
+  String get ownRecipeCategory => 'Növü';
+
+  @override
+  String get ownRecipeOptional => 'istəyə görə';
+
+  @override
+  String get ownRecipeCategorySoup => 'Şorba';
+
+  @override
+  String get ownRecipeDifficulty => 'Çətinlik';
+
+  @override
+  String get ownRecipeTime => 'Hazırlama vaxtı';
+
+  @override
+  String get ownRecipeMinutes => 'dəq';
+
+  @override
+  String get ownRecipeTimeLess => 'Vaxtı azalt';
+
+  @override
+  String get ownRecipeTimeMore => 'Vaxtı artır';
+
+  @override
+  String get ownRecipeSteps => 'Hazırlanması';
+
+  @override
+  String get ownRecipeAddStep => 'Addım əlavə et';
+
+  @override
+  String get ownRecipeMoveStep => 'Addımın yerini dəyiş';
+
+  @override
+  String get ownRecipeStepText => 'Nə etmək lazımdır?';
+
+  @override
+  String get ownRecipeTimer => 'Taymer';
+
+  @override
+  String get ownRecipeTimerMore => 'Bişirəndə vaxtı özü sayacaq';
+
+  @override
+  String get ownRecipeTimerNone => 'yoxdur';
+
+  @override
+  String get ownRecipeProblem =>
+      'Reseptə ad ver, ən azı bir inqrediyent və bir addım əlavə et.';
+
+  @override
+  String get ownRecipeDraftSaved => 'Qaralama saxlandı';
+
+  @override
+  String get ownRecipeDraftSavedMore =>
+      'Reseptlərim bölməsindən davam edə bilərsən.';
+
+  @override
+  String get ownRecipeSaveFailed => 'Resept saxlanmadı';
+
+  @override
+  String get ownRecipeLeaveTitle => 'Dəyişikliklər saxlanmayıb';
+
+  @override
+  String get ownRecipeLeaveText => 'Çıxsan, resept əvvəlki kimi qalacaq.';
+
+  @override
+  String get ownRecipeStay => 'Davam et';
+
+  @override
+  String get ownRecipeLeave => 'Saxlamadan çıx';
+
+  @override
+  String get ownRecipeDelete => 'Resepti sil';
+
+  @override
+  String get ownRecipeDeleteTitle => 'Resept silinsin?';
+
+  @override
+  String get ownRecipeDeleteText =>
+      'Resept və şəkli silinəcək. Gündəlikdəki keçmiş yeməklərin qalır.';
+
+  @override
+  String ownRecipeStepNumber(int step) {
+    return 'Addım $step';
+  }
+
+  @override
+  String ownRecipeStepTimer(int minutes) {
+    return '$minutes dəq';
+  }
+
+  @override
+  String ownRecipeRemoveStep(int step) {
+    return 'Addım $step: sil';
+  }
 }

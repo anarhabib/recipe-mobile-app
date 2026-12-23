@@ -248,8 +248,8 @@ return $default(_that.stepNumber,_that.tag,_that.title,_that.text,_that.timer,_t
 /// @nodoc
 
 
-class _RecipeStep implements RecipeStep {
-  const _RecipeStep({required this.stepNumber, required this.tag, required this.title, required this.text, this.timer,  List<String> ingredientIds = const <String>[], this.image}): _ingredientIds = ingredientIds;
+class _RecipeStep extends RecipeStep {
+  const _RecipeStep({required this.stepNumber, required this.tag, required this.title, required this.text, this.timer,  List<String> ingredientIds = const <String>[], this.image}): _ingredientIds = ingredientIds,super._();
   
 
 /// Counts from 1.

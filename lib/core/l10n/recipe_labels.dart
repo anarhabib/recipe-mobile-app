@@ -4,6 +4,7 @@ import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 import 'package:mise/features/recipes/domain/entities/search_facet.dart';
 
 /// Turns recipe codes into words in the app's language.
@@ -45,6 +46,18 @@ abstract final class RecipeLabels {
       MealCategory.fastFood => texts.categoryFastFood,
       MealCategory.sweets => texts.categorySweets,
       MealCategory.kitchens => texts.categoryKitchens,
+    };
+  }
+
+  /// A recipe's kind, in the same words as Discover's categories.
+  static String recipeCategory(AppLocalizations texts, RecipeCategory kind) {
+    return switch (kind) {
+      RecipeCategory.bowl => texts.categoryBowl,
+      RecipeCategory.breakfast => texts.categoryBreakfast,
+      RecipeCategory.fastFood => texts.categoryFastFood,
+      RecipeCategory.hearty => texts.categoryHearty,
+      RecipeCategory.soup => texts.ownRecipeCategorySoup,
+      RecipeCategory.sweets => texts.categorySweets,
     };
   }
 

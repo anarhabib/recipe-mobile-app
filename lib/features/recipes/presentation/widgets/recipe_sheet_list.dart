@@ -5,6 +5,7 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/even_grid.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/two_pane.dart';
+import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
@@ -51,12 +52,6 @@ class RecipeSheetList extends StatelessWidget {
       onKeepAtHome: actions.keepAtHome,
     );
 
-    final feedback = RiseIn(
-      delay: AppDurations.ingredientDelay,
-      order: state.recipe.ingredients.length,
-      child: FeedbackButton(recipe: state.recipe, languageCode: languageCode),
-    );
-
     return SingleChildScrollView(
       // Scrolls together with the sheet: see RecipePullSheet.
       primary: true,
@@ -73,8 +68,19 @@ class RecipeSheetList extends StatelessWidget {
             facts,
             ingredients,
           ],
-          const SizedBox(height: AppSpacing.gap6),
-          feedback,
+          // Feedback goes to us, and an own recipe isn't ours.
+          if (OwnRecipe.idIn(state.recipe.id) == null)
+            RiseIn(
+              delay: AppDurations.ingredientDelay,
+              order: state.recipe.ingredients.length,
+              child: Padding(
+                padding: const .only(top: AppSpacing.gap14),
+                child: FeedbackButton(
+                  recipe: state.recipe,
+                  languageCode: languageCode,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -107,6 +113,7 @@ class _Facts extends StatelessWidget {
           child: NutritionCard(
             nutrition: NutritionCalculator.perServing(state.recipe),
             languageCode: languageCode,
+            isApproximate: state.recipe.isApproximate,
           ),
         ),
         RiseIn(

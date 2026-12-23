@@ -29,15 +29,22 @@ class CookStepText extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            step.title.resolve(languageCode),
-            style: AppTypography.stepTitle.copyWith(color: white),
+            step.headline.resolve(languageCode),
+            style:
+                (step.title.az.isEmpty
+                        ? AppTypography.h2
+                        : AppTypography.stepTitle)
+                    .copyWith(color: white),
           ),
         ),
-        const SizedBox(height: AppSpacing.gap10),
-        Text(
-          step.text.resolve(languageCode),
-          style: AppTypography.body.copyWith(color: AppColors.softOnDark),
-        ),
+        // An own recipe's step has only its text, which stands above.
+        if (step.headline != step.text) ...[
+          const SizedBox(height: AppSpacing.gap10),
+          Text(
+            step.text.resolve(languageCode),
+            style: AppTypography.body.copyWith(color: AppColors.softOnDark),
+          ),
+        ],
         if (ingredients.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.gap14),
           Wrap(
@@ -78,7 +85,9 @@ class _StepTag extends StatelessWidget {
           vertical: AppSpacing.gap6,
         ),
         child: Text(
-          AppLocalizations.of(context).cookStepTag(number, tag),
+          tag.isEmpty
+              ? AppLocalizations.of(context).ownRecipeStepNumber(number)
+              : AppLocalizations.of(context).cookStepTag(number, tag),
           style: AppTypography.captionSmallStrong.copyWith(
             color: Theme.of(context).colorScheme.onSurface,
           ),
