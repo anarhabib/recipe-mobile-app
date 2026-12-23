@@ -403,6 +403,66 @@
   "@recipeLoadError": {
     "description": "Shown on Recipe detail when the recipe can't be read."
   },
+  "feedbackButton": "Rəy bildir",
+  "@feedbackButton": {
+    "description": "Recipe detail button under the ingredients. Opens the feedback sheet."
+  },
+  "feedbackTitle": "Bu resept haqqında rəyin",
+  "@feedbackTitle": {
+    "description": "Title of the feedback sheet, above the name of the dish."
+  },
+  "feedbackLiked": "Bəyəndim",
+  "@feedbackLiked": {
+    "description": "Feedback choice."
+  },
+  "feedbackWrongAmount": "Miqdar səhvdir",
+  "@feedbackWrongAmount": {
+    "description": "Feedback choice: the amount of an ingredient is wrong."
+  },
+  "feedbackUnclearStep": "Addım aydın deyil",
+  "@feedbackUnclearStep": {
+    "description": "Feedback choice: a cooking step is hard to follow."
+  },
+  "feedbackTextMistake": "Mətndə səhv var",
+  "@feedbackTextMistake": {
+    "description": "Feedback choice: a mistake in the words."
+  },
+  "feedbackWrongPhoto": "Şəkil uyğun deyil",
+  "@feedbackWrongPhoto": {
+    "description": "Feedback choice: the photo shows another dish."
+  },
+  "feedbackOther": "Başqa fikir",
+  "@feedbackOther": {
+    "description": "Feedback choice: anything else."
+  },
+  "feedbackNote": "Qeyd (istəyə bağlı)",
+  "@feedbackNote": {
+    "description": "Label of the optional text field on the feedback sheet."
+  },
+  "feedbackNoteHint": "Məsələn: 2-ci addımda duz yazılmayıb",
+  "@feedbackNoteHint": {
+    "description": "Example in the empty text field on the feedback sheet."
+  },
+  "feedbackSend": "Göndər",
+  "@feedbackSend": {
+    "description": "Button of the feedback sheet."
+  },
+  "feedbackThanks": "Təşəkkür edirik!",
+  "@feedbackThanks": {
+    "description": "Bold title of the toast after feedback was sent."
+  },
+  "feedbackThanksMore": "Rəyin bizə çatdı.",
+  "@feedbackThanksMore": {
+    "description": "Second line of the toast after feedback was sent."
+  },
+  "feedbackFailed": "Rəy göndərilmədi",
+  "@feedbackFailed": {
+    "description": "Bold title of the toast when feedback was not sent."
+  },
+  "feedbackFailedMore": "İnterneti yoxla və yenidən cəhd et.",
+  "@feedbackFailedMore": {
+    "description": "Second line of the toast when feedback was not sent."
+  },
   "recipeNotFound": "Bu resept tapılmadı.",
   "@recipeNotFound": {
     "description": "Shown on Recipe detail when no recipe has the id in the link."

@@ -346,6 +346,51 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recipeLoadError => 'Не удалось загрузить рецепт.';
 
   @override
+  String get feedbackButton => 'Оставить отзыв';
+
+  @override
+  String get feedbackTitle => 'Ваш отзыв о рецепте';
+
+  @override
+  String get feedbackLiked => 'Понравилось';
+
+  @override
+  String get feedbackWrongAmount => 'Неверное количество';
+
+  @override
+  String get feedbackUnclearStep => 'Непонятный шаг';
+
+  @override
+  String get feedbackTextMistake => 'Ошибка в тексте';
+
+  @override
+  String get feedbackWrongPhoto => 'Фото не подходит';
+
+  @override
+  String get feedbackOther => 'Другое';
+
+  @override
+  String get feedbackNote => 'Комментарий (по желанию)';
+
+  @override
+  String get feedbackNoteHint => 'Например: в шаге 2 не указана соль';
+
+  @override
+  String get feedbackSend => 'Отправить';
+
+  @override
+  String get feedbackThanks => 'Спасибо!';
+
+  @override
+  String get feedbackThanksMore => 'Мы получили ваш отзыв.';
+
+  @override
+  String get feedbackFailed => 'Отзыв не отправлен';
+
+  @override
+  String get feedbackFailedMore => 'Проверьте интернет и попробуйте ещё раз.';
+
+  @override
   String get recipeNotFound => 'Такой рецепт не найден.';
 
   @override

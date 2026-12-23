@@ -345,6 +345,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeLoadError => 'Couldn\'t load the recipe.';
 
   @override
+  String get feedbackButton => 'Give feedback';
+
+  @override
+  String get feedbackTitle => 'Your thoughts on this recipe';
+
+  @override
+  String get feedbackLiked => 'I liked it';
+
+  @override
+  String get feedbackWrongAmount => 'Wrong amount';
+
+  @override
+  String get feedbackUnclearStep => 'Unclear step';
+
+  @override
+  String get feedbackTextMistake => 'Mistake in the text';
+
+  @override
+  String get feedbackWrongPhoto => 'Photo doesn\'t match';
+
+  @override
+  String get feedbackOther => 'Something else';
+
+  @override
+  String get feedbackNote => 'Note (optional)';
+
+  @override
+  String get feedbackNoteHint => 'For example: step 2 leaves out the salt';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackThanks => 'Thank you!';
+
+  @override
+  String get feedbackThanksMore => 'We got your feedback.';
+
+  @override
+  String get feedbackFailed => 'Feedback wasn\'t sent';
+
+  @override
+  String get feedbackFailedMore => 'Check the internet and try again.';
+
+  @override
   String get recipeNotFound => 'This recipe wasn\'t found.';
 
   @override

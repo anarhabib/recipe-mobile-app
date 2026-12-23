@@ -319,6 +319,51 @@ class AppLocalizationsAz extends AppLocalizations {
   String get recipeLoadError => 'Resepti yükləmək alınmadı.';
 
   @override
+  String get feedbackButton => 'Rəy bildir';
+
+  @override
+  String get feedbackTitle => 'Bu resept haqqında rəyin';
+
+  @override
+  String get feedbackLiked => 'Bəyəndim';
+
+  @override
+  String get feedbackWrongAmount => 'Miqdar səhvdir';
+
+  @override
+  String get feedbackUnclearStep => 'Addım aydın deyil';
+
+  @override
+  String get feedbackTextMistake => 'Mətndə səhv var';
+
+  @override
+  String get feedbackWrongPhoto => 'Şəkil uyğun deyil';
+
+  @override
+  String get feedbackOther => 'Başqa fikir';
+
+  @override
+  String get feedbackNote => 'Qeyd (istəyə bağlı)';
+
+  @override
+  String get feedbackNoteHint => 'Məsələn: 2-ci addımda duz yazılmayıb';
+
+  @override
+  String get feedbackSend => 'Göndər';
+
+  @override
+  String get feedbackThanks => 'Təşəkkür edirik!';
+
+  @override
+  String get feedbackThanksMore => 'Rəyin bizə çatdı.';
+
+  @override
+  String get feedbackFailed => 'Rəy göndərilmədi';
+
+  @override
+  String get feedbackFailedMore => 'İnterneti yoxla və yenidən cəhd et.';
+
+  @override
   String get recipeNotFound => 'Bu resept tapılmadı.';
 
   @override
