@@ -16,6 +16,7 @@ class GoalChoice extends StatelessWidget {
     required this.isSelected,
     required this.onTap,
     this.detail,
+    this.isCentered = false,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class GoalChoice extends StatelessWidget {
 
   /// A small line under [title] that explains it.
   final String? detail;
+
+  /// Puts the text in the middle, for short answers next to each other.
+  final bool isCentered;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -57,7 +61,7 @@ class GoalChoice extends StatelessWidget {
               ),
               child: Column(
                 mainAxisAlignment: .center,
-                crossAxisAlignment: .start,
+                crossAxisAlignment: isCentered ? .center : .start,
                 spacing: GoalsLayout.choiceTextGap,
                 children: [
                   Text(title, style: AppTypography.labelStrong),

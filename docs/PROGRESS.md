@@ -423,6 +423,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** Text in the middle: checked every small box with text on every screen (all screen tests, three languages); only the chips fixed in PR #60 were off. "Qadın / Kişi" on the body page now stand in the middle of their buttons too.
 - **2026-12-22:** My recipes from the cloud: the design, the table and private bucket, the form with photo, ingredients and steps, drafts, and own recipes in the diary, basket, plan, favorites, search and How to make. About 55 new texts, Anar still has to check the Azerbaijani. Analyze clean; tests of the app, `core/`, own recipes, recipes, nutrition, basket, cooking and profile pass. Who can read what was checked on `nush-dev` with two made-up users. Checked with rendered screenshots in light and dark, on phone, foldable and tablet sizes; nothing has run on a device.
 - **2026-12-23:** "Rəy bildir" on every recipe, with its table in `nush-dev`. Fixed: the text in `ChoiceChipRow` chips (also on the plan sheet) stood at the top of the chip. Analyze clean; Recipe detail and sheet tests pass. Not run on a phone yet.
 - **2026-12-22:** 4.8 from the cloud: 31 fast food recipes and 25 Azerbaijani national dishes with sources and free photos, the categories Fast food and Sweets, and the American kitchen. Dishes with no source that gives real amounts, or no fitting free photo, were left out. Analyze clean; tests of the seed, tools and every feature pass. Not run on a phone, and not in `nush-dev` yet.

@@ -59,6 +59,25 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('every choice stands in the middle of its chip', (tester) async {
+    setScreen(tester, const Size(390, 844));
+    await openRecipe(tester, feedback: _FakeFeedback());
+    await _openSheet(tester);
+
+    for (final label in ['Bəyəndim', 'Miqdar səhvdir', 'Başqa fikir']) {
+      final text = find.text(label);
+      final chip = find.ancestor(
+        of: text,
+        matching: find.byType(AnimatedContainer),
+      );
+
+      expect(
+        tester.getCenter(text),
+        offsetMoreOrLessEquals(tester.getCenter(chip.first), epsilon: 1),
+      );
+    }
+  });
+
   testWidgets('nothing is sent until a kind is picked', (tester) async {
     final feedback = _FakeFeedback();
     setScreen(tester, const Size(390, 844));
