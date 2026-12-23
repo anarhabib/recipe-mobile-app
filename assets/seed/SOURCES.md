@@ -48,6 +48,23 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Ovdukh with beef (`ovduq`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/295) | - |
 | Choban salad (`choban-salad`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/300) | amounts follow the Sheki salad on the same page, two portions each |
 
+### More recipes, batch 1 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Guacamole (`guacamole`) | [loveandlemons.com](https://www.loveandlemons.com/GUACAMOLE-RECIPE/) | The optional tomatoes are left out. |
+| Tomato bruschetta (`bruschetta`) | [giallozafferano.com](https://giallozafferano.com/recipes/tomato-bruschetta.html) | Bread is 40 g a slice (white bread). Amounts left to taste are ours: 40 g oil, 3 g salt, 1 g oregano, 0.5 g pepper. |
+| Panzanella (`panzanella`) | [loveandlemons.com](https://loveandlemons.com/panzanella) | White bread for ciabatta, our vinegar for sherry vinegar, ready mustard for Dijon. The optional mozzarella is left out. |
+| Mushroom risotto (`mushroom-risotto`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/mushroom-risotto/) | No alcohol: water replaces the wine. 400 g fresh mushrooms replace dried porcini and part of the fresh ones; water and 5 g salt replace the stock cube. |
+| French toast (`french-toast`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/french-toast/) | White bread for brioche (50 g a slice). The optional sugar and berries are left out. |
+| Beef lasagne (`beef-lasagne`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/lasagne) | No pork and no alcohol: pancetta is left out, beef replaces pork mince, 500 g beef stock replaces the wine and the stock cubes. Dried herbs for the fresh sprigs; 3 g salt is ours. |
+| Chocolate brownies (`chocolate-brownies`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/classic-chocolate-brownies/) | Whole almonds, ground, stand for ground almonds; 3 g salt. |
+| Chocolate chip cookies (`chocolate-chip-cookies`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/vintage-chocolate-chip-cookies) | The page gives no number of cookies: we count 30. Brown sugar for muscovado. |
+| Baked rice pudding (sütlaç) (`sutlac`) | [yemek.com](https://yemek.com/tarif/firinda-sutlac/) | Cups weighed by us: 50 g rice, 300 g water plus 30 g for the starch, 180 g sugar. Vanilla extract for the sachet. |
+| Cheese sigara börek (`sigara-boregi`) | [themediterraneandish.com](https://www.themediterraneandish.com/sigara-boregi-turkish-cheese-rolls/) | A portion is 3 rolls. 19 g a phyllo sheet; 27 g oil for brushing (ours) on top of 2 tbsp in the filling; dried thyme for fresh. |
+| Churros with chocolate sauce (`churros`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/churros-with-chocolate-dipping-sauce) | The page gives no number of servings: we count 20. Frying oil that is eaten is estimated at 50 g; bread cubes only test the oil. Water (300 g) and 1 g salt are ours; honey for golden syrup. |
+| Chicken Caesar salad (`caesar-salad`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/chicken-caesar-salad) | White bread (200 g) for ciabatta; 150 g a chicken breast, 400 g lettuce, 60 g Parmesan and 2 g salt are ours. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -249,6 +266,20 @@ raw unless the name says cooked. Open one at
 | Oyster sauce (`oyster-sauce`) | 174529 |
 | Baking powder (`baking-powder`) | 172803 |
 | Cooked chicken breast (`cooked-chicken-breast`) | 171477 |
+| Heavy cream (36%) (`heavy-cream`) | 170859 |
+| Vanilla extract (`vanilla-extract`) | 173471 |
+| Bay leaf (`bay-leaf`) | 170917 |
+| Dried rosemary (`dried-rosemary`) | 171333 |
+| Dried thyme (`dried-thyme`) | 170938 |
+| Beef stock (`beef-stock`) | 172883 |
+| Pasta (dry) (`pasta`) | 168927 |
+| Cloves (`cloves`) | 171321 |
+| Nutmeg (`nutmeg`) | 171326 |
+| Dark chocolate (70–85%) (`dark-chocolate`) | 170273 |
+| Brown sugar (`brown-sugar`) | 168833 |
+| Egg yolk (`egg-yolk`) | 172184 |
+| Phyllo dough (`phyllo`) | 172791 |
+| Anchovies in oil (`anchovies`) | 174183 |
 
 ## Saturates, sugars and salt
 
@@ -424,10 +455,24 @@ portions in that file.
 | Oyster sauce (`oyster-sauce`) | 174529 |  |
 | Baking powder (`baking-powder`) | 172803 |  |
 | Cooked chicken breast (`cooked-chicken-breast`) | 171477 |  |
+| Heavy cream (36%) (`heavy-cream`) | 170859 |  |
+| Vanilla extract (`vanilla-extract`) | 173471 |  |
+| Bay leaf (`bay-leaf`) | 170917 | no sugars in USDA: worst case counted |
+| Dried rosemary (`dried-rosemary`) | 171333 | no sugars in USDA: worst case counted |
+| Dried thyme (`dried-thyme`) | 170938 |  |
+| Beef stock (`beef-stock`) | 172883 |  |
+| Pasta (dry) (`pasta`) | 168927 |  |
+| Cloves (`cloves`) | 171321 |  |
+| Nutmeg (`nutmeg`) | 171326 |  |
+| Dark chocolate (70–85%) (`dark-chocolate`) | 170273 |  |
+| Brown sugar (`brown-sugar`) | 168833 |  |
+| Egg yolk (`egg-yolk`) | 172184 |  |
+| Phyllo dough (`phyllo`) | 172791 |  |
+| Anchovies in oil (`anchovies`) | 174183 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 253 more, for the users' own meals. Anar corrected
+`ingredients.json` has 239 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April

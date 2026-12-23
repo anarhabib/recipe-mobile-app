@@ -35,9 +35,9 @@ void main() {
     recipes = listOf(seed, 'recipes');
   });
 
-  test('has 6 kitchens and 106 recipes', () {
+  test('has 6 kitchens and 118 recipes', () {
     expect(kitchens, hasLength(6));
-    expect(recipes, hasLength(106));
+    expect(recipes, hasLength(118));
   });
 
   test('ids are unique in every list', () {
