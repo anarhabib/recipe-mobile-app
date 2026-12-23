@@ -18,7 +18,9 @@ import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
+import 'package:mise/features/community/data/repositories/family_repository_provider.dart';
 import 'package:mise/features/community/domain/repositories/community_repository.dart';
+import 'package:mise/features/community/domain/repositories/family_repository.dart';
 import 'package:mise/features/cooking/data/screen_awake.dart';
 import 'package:mise/features/cooking/data/timer_alarm.dart';
 import 'package:mise/features/cooking/data/timer_notices.dart';
@@ -51,6 +53,7 @@ import 'package:mise/features/stories/domain/story_sharer.dart';
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
 import 'fake_community_repository.dart';
+import 'fake_family_repository.dart';
 import 'fake_goal_notifier.dart';
 import 'fake_photo.dart';
 import 'fake_sync_remote.dart';
@@ -105,7 +108,8 @@ void usePhone(WidgetTester tester) {
 /// camera. [foodAi] replaces the AI, and [takeFoodPhoto] its camera.
 /// [pickOwnPhoto] replaces the camera and the gallery for own recipes.
 /// [feedback] replaces where feedback about recipes goes, and [community]
-/// the server with other users. [makeAvatar] replaces how a profile photo is
+/// the server with other users and [family] the one with
+/// families. [makeAvatar] replaces how a profile photo is
 /// made small. [labelPhoto] replaces the phone's look at a photo of food.
 /// [ingredientRequests] replaces where missing ingredient names go.
 ///
@@ -134,6 +138,7 @@ Widget testApp({
   OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
   CommunityRepository? community,
+  FamilyRepository? family,
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
@@ -190,6 +195,9 @@ Widget testApp({
       communityRepositoryProvider.overrideWithValue(
         community ?? FakeCommunityRepository(),
       ),
+      familyRepositoryProvider.overrideWithValue(
+        family ?? FakeFamilyRepository(),
+      ),
       // Tests have no second thread to make it on.
       avatarMakerProvider.overrideWithValue(
         makeAvatar ?? (photo) async => photo,
@@ -241,6 +249,7 @@ Future<void> openApp(
   OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
   CommunityRepository? community,
+  FamilyRepository? family,
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
@@ -270,6 +279,7 @@ Future<void> openApp(
       pickOwnPhoto: pickOwnPhoto,
       feedback: feedback,
       community: community,
+      family: family,
       makeAvatar: makeAvatar,
       labelPhoto: labelPhoto,
       ingredientRequests: ingredientRequests,
