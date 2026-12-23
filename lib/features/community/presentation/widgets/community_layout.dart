@@ -19,6 +19,10 @@ abstract final class CommunityLayout {
   /// The photo of a recipe's author on Recipe detail.
   static const lineAvatar = 28.0;
 
+  /// A member of the family, with the name under the photo.
+  static const memberAvatar = 60.0;
+  static const memberWidth = 76.0;
+
   /// The follow button in a row.
   static const smallButton = 36.0;
   static const smallButtonSide = 14.0;

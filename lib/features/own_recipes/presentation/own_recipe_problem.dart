@@ -3,7 +3,7 @@ import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 
 /// What must still be added to a recipe before it can be saved as finished.
 abstract final class OwnRecipeProblem {
-  /// Null when nothing is missing. Followers see a dish by its photo, so a
+  /// Null when nothing is missing. Others see a dish by its photo, so a
   /// shared one needs it, with food in it ([hasFood]).
   static String? textOf(
     AppLocalizations texts,

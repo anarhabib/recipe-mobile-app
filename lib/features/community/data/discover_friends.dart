@@ -8,7 +8,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'discover_friends.g.dart';
 
-/// The recipes behind "From friends" on Discover, the newest first. Null
+/// The recipes behind "From friends" on Discover, the newest first. What
+/// the family shares is on its own page. Null
 /// while the community is off, and then there is no such category.
 @riverpod
 List<Recipe>? discoverFriends(Ref ref) {
@@ -19,5 +20,8 @@ List<Recipe>? discoverFriends(Ref ref) {
 
   final cards = ref.watch(friendCardsProvider).value ?? const [];
 
-  return [for (final card in cards) card.recipe];
+  return [
+    for (final card in cards)
+      if (!card.post.isForFamily) card.recipe,
+  ];
 }

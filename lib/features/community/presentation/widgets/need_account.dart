@@ -10,10 +10,13 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/ink_pill_button.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 
-/// Says that following friends needs an account with a `@name`, with a
-/// button to the step that is missing.
+/// Says that something, such as following friends, needs an account with a
+/// `@name`, with a button to the step that is missing.
 class NeedAccount extends ConsumerWidget {
-  const new({super.key});
+  const new({this.text, super.key});
+
+  /// Why it is needed. Null says that following needs it.
+  final String? text;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,7 +28,7 @@ class NeedAccount extends ConsumerWidget {
       crossAxisAlignment: .start,
       spacing: AppSpacing.gap18,
       children: [
-        Text(texts.friendsNeedAccount, style: AppTypography.body),
+        Text(text ?? texts.friendsNeedAccount, style: AppTypography.body),
         InkPillButton(
           label: isSignedIn ? texts.accountPickName : texts.accountLogIn,
           onTap: () => unawaited(context.pushNamed(page.name)),

@@ -52,6 +52,13 @@ enum AppRoute {
   /// `pushNamed` from Profile.
   friends('/profile/friends'),
 
+  /// The user's family and its recipes. Open it with `pushNamed` from
+  /// Profile.
+  family('/profile/family'),
+
+  /// The same page from an invite link, which asks to join with the code.
+  familyJoin('/family/join/:code'),
+
   /// The public profile of one user, by their `@name` without the @. Open it
   /// with `openAuthor`.
   author('/u/:handle'),

@@ -2662,15 +2662,14 @@ class AppLocalizationsAz extends AppLocalizations {
       'Səni izləyən hər kəs görür. Səni istənilən adam izləyə bilər.';
 
   @override
-  String get ownRecipeNeedsPhoto =>
-      'İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.';
+  String get ownRecipeNeedsPhoto => 'Paylaşmaq üçün yeməyin şəklini əlavə et.';
 
   @override
   String ownRecipesShared(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reseptini izləyicilərin görür',
+      other: '$count reseptini başqaları da görür',
     );
     return '$_temp0';
   }
@@ -2847,4 +2846,145 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get cookedReportThanks => 'Bu şəkli daha görməyəcəksən.';
+
+  @override
+  String get family => 'Ailə';
+
+  @override
+  String get familyDetail => 'Yalnız ailə görür';
+
+  @override
+  String get familyLight => 'Ailənin';
+
+  @override
+  String get familyBold => 'reseptləri';
+
+  @override
+  String get familyOurs => 'Ailəmiz';
+
+  @override
+  String get familyAbout =>
+      'Nənənin dolması ailədə qalsın. Ailə qur və yaxınlarını dəvət et: \"Ailə\" seçdiyin reseptləri yalnız onlar görür.';
+
+  @override
+  String get familyNeedAccount =>
+      'Ailə üçün hesabın və @adın olmalıdır. Dəvət linki ilə gəlmisənsə, sonra linkə yenidən toxun.';
+
+  @override
+  String get familyName => 'Ailənin adı';
+
+  @override
+  String get familyNameHint => 'Məsələn, Nənəgil';
+
+  @override
+  String get familyNameMissing => 'Ailəyə ad ver.';
+
+  @override
+  String get familyCreate => 'Ailə qur';
+
+  @override
+  String get familyCodeTitle => 'Səni dəvət ediblər?';
+
+  @override
+  String get familyCodeLabel => 'Dəvət kodu';
+
+  @override
+  String get familyCodeHint => '10 hərf və rəqəm';
+
+  @override
+  String get familyCodeMissing => 'Kodda 10 hərf və rəqəm olmalıdır.';
+
+  @override
+  String get familyJoin => 'Qoşul';
+
+  @override
+  String familyJoinTitle(String name) {
+    return '\"$name\" ailəsinə qoşulursan?';
+  }
+
+  @override
+  String familyJoinText(String handle, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'İndi $count nəfərdir.',
+    );
+    return 'Dəvət edən: @$handle. $_temp0 \"Ailə\" seçdiyin reseptləri onlar görəcək.';
+  }
+
+  @override
+  String get familyNotNow => 'İndi yox';
+
+  @override
+  String get familyCodeFailed => 'Bu kod işləmir.';
+
+  @override
+  String get familyCodeFailedMore =>
+      'Səhvdir və ya vaxtı keçib. Ailəndən yenisini istə.';
+
+  @override
+  String get familyFull => 'Bu ailədə yer yoxdur.';
+
+  @override
+  String familyFullMore(int count) {
+    return 'Bir ailədə ən çoxu $count nəfər ola bilər.';
+  }
+
+  @override
+  String get familyAlready => 'Artıq ailən var.';
+
+  @override
+  String get familyAlreadyMore =>
+      'Başqasına qoşulmaq üçün əvvəl bu ailədən çıx.';
+
+  @override
+  String get familyInvite => 'Ailəni dəvət et';
+
+  @override
+  String get familyInviteNote =>
+      'Kod 7 gün işləyir. Onu yalnız yaxınlarına göndər.';
+
+  @override
+  String familyInviteText(String name, String code) {
+    return 'Nush-da \"$name\" ailəsinə qoşul, reseptlərimiz bir yerdə olsun. Tətbiqdə Profil, sonra Ailə bölməsini aç və bu kodu yaz: $code';
+  }
+
+  @override
+  String get familyOwner => 'Qurucu';
+
+  @override
+  String get familyMe => 'Sən';
+
+  @override
+  String get familyNoRecipes =>
+      'Hələ resept yoxdur. Öz reseptini açıb \"Kim görür\" bölməsində \"Ailə\" seç.';
+
+  @override
+  String get familyLeave => 'Ailədən çıx';
+
+  @override
+  String get familyLeaveTitle => 'Ailədən çıxırsan?';
+
+  @override
+  String get familyLeaveText =>
+      'Ailənin reseptlərini daha görməyəcəksən. Ailəyə açdığın reseptləri də yalnız sən görəcəksən.';
+
+  @override
+  String get familyRemove => 'Ailədən çıxar';
+
+  @override
+  String get familyRemoveText =>
+      'Ailənin reseptlərini daha görməyəcək. Köhnə dəvət kodu da işləməyəcək.';
+
+  @override
+  String get familySeeProfile => 'Profilə bax';
+
+  @override
+  String get familySeeProfileText => 'Adı, sözləri və paylaşdıqları';
+
+  @override
+  String get ownRecipeFamily => 'Ailə';
+
+  @override
+  String get ownRecipeFamilyNote => 'Yalnız ailənin üzvləri görür.';
 }
