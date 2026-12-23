@@ -116,6 +116,8 @@ market, add its size to the seed and a row above.
 - Nar dənəsi (`pomegranate-seeds`)
 - Süzmə qatıq (`strained-yogurt`)
 - Üzüm sirkəsi (`vinegar`)
+- Tərəvəz bulyonu (`vegetable-broth`)
+- Krem pendir (`cream-cheese`)
 - Dana əti (`veal`)
 - Konserv tunes (yağda) (`tuna-in-oil`)
 - Kapers (`capers`)

@@ -119,6 +119,17 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Green chilaquiles (chilaquiles verdes) (`chilaquiles-verdes`) | [patijinich.com](https://patijinich.com/es/chilaquiles-verdes/) | Amounts are the fetch tool's paraphrase with 'about' values, not character-exact: 18 tortillas, about 1 kg tomatillos, 2 cups broth, 3 Tbsp oil plus oil for brushing (we use 40 g oil in total). Jalapeño 2 pieces (14 g each) stands for the serrano or jalapeño (ours). Chicken broth = chicken stock 480 g. Corn tortilla 26 g each (our id). Queso fresco 80 g and sour cream 60 g are ours (the page says 'queso fresco or cotija' and 'Mexican crema' with no weights). Coriander 5 g (2 to 3 sprigs, ours). No salt is listed on the page, so none is added. Lard and pork are not used. |
 | Red chicken pozole (`chicken-pozole-rojo`) | [foodhero.org](https://foodhero.org/recipes/pozole-chicken) | Pork not used: chicken only. Red chile sauce is not an id, so we used the page's option with tomato sauce 227 g (8 oz can) and 2 Tbsp chili powder = 16 g (ours). Low-sodium broth is not an id: chicken stock 710 g (3 cups). Onion 1 cup chopped = 1.5 pieces (ours). Oil 1 tsp = 5 g. Cumin 1 tsp = 2 g and oregano 1 tsp = 2 g (ours). Hominy 1 can drained = 280 g and 2 cups cooked chicken = 280 g (ours). The page makes 6 cups without a serving count; we count 4 servings of 1½ cups. Avocado and lettuce omitted. No nutrition on the page. |
 
+### More recipes, batch 5 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Haydari (Turkish yogurt dip) (`haydari`) | [themediterraneandish.com](https://www.themediterraneandish.com/haydari-turkish-yogurt-dip/) | Labneh has no id: strained yogurt (Greek yogurt) used instead; it is richer (97 kcal/100 g), so ours is about 86 kcal per serving against the source's 62 kcal (+38%, from that swap). Dill 1 tbsp = 5 g (ours). Dried mint 1 tsp = 1 g (ours). Salt to taste = 2 g (ours). Aleppo pepper left out. Ingredient lines above are as shown on the fetched summary of the page, not copied word for word. |
+| Ezme (spicy tomato salad) (`ezme`) | [themediterraneandish.com](https://www.themediterraneandish.com/ezme-recipe) | Red pepper paste has no id: tomato paste 2 tbsp plus paprika 3 g used instead (ours). Jalapeño used for the hot pepper (3 pieces, ours). Half lemon juice = 15 g lemon juice (ours). Salt and pepper to taste = 2 g and 1 g (ours). Mint 1 tbsp = 4 g (ours). Parsley 1/4 cup = 15 g (ours). Walnuts 2 tbsp = 15 g (ours). Ingredient lines are as shown on the fetched summary of the page, not copied word for word. |
+| Su börek (water börek) (`su-boregi`) | [ktb.gov.tr](https://www.ktb.gov.tr/EN-99168/water-borek.html) | Cups and pounds converted with real weights: flour 3 cup = 375 g, butter 1 cup = 227 g, feta 1 lb = 454 g, parsley 1 cup = 60 g, water 1/2 cup = 120 g (ours). Salt 1 tsp = 6 g and olive oil 1 tsp = 5 g (ours). Oil and salt in the boiling water are not listed (thrown away). The page gives 10 and 15 cups of water for the boiling step: the amount is not listed because it is discarded. Oven given as 350 without a unit; read as 350 F and converted to 180 C (ours). Eggs total 6: 4 in the dough and 2 in the filling. Source has no nutrition, so the kcal check is ours only. |
+| Cacio e pepe (Pecorino and black pepper spaghetti) (`cacio-e-pepe`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Spaghetti-Cacio-e-Pepe-Pecorino-and-black-pepper-spaghetti.html) | Black pepper (4 g) and salt (3 g) have no amount on the page, so these are our estimate. Pasta is the page's 320 g spaghetti. Pasta water and the salt in it are not counted. |
+| Pasta e fagioli (pasta and bean soup) (`pasta-e-fagioli`) | [loveandlemons.com](https://www.loveandlemons.com/pasta-fagioli/) | Page gives cups and tablespoons, converted with real weights: olive oil 2 tbsp = 27 g plus a little for drizzling (30 g). Celery 2 ribs used instead of fennel (80 g). Fresh rosemary replaced by 1 g dried rosemary. Red pepper flakes replaced by 1 g cayenne, the closest id. Parmesan rind left out. Servings set to 4 (the page says 4 to 6). Black pepper amount (1 g) is ours. |
+| Cinnamon rolls (`cinnamon-rolls`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/simple-cinnamon-rolls/) | Self-raising flour replaced by 300 g flour plus 9 g baking powder (our estimate). Caster sugar 2 tbsp = 25 g, twice (50 g). Butter 100 g + 1 tbsp (14 g) + ½ tbsp (7 g) = 121 g. Cinnamon 2 tsp = 5 g. Water 2 tbsp = 30 g. Vanilla essence = 2.5 g vanilla-extract. Milk 200 ml + 20 ml for glazing = 220 g. Servings 8 = the 8 slices in the method. A pinch of salt set to 1 g. The vanilla extract contains alcohol, so this recipe is not halal. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -366,6 +377,8 @@ raw unless the name says cooked. Open one at
 | Queso fresco (`queso-fresco`) | 172223 |
 | Tomato sauce (`tomato-sauce`) | 170054 |
 | Canned hominy (`hominy`) | 169701 |
+| Vegetable broth (`vegetable-broth`) | 171583 |
+| Cream cheese (`cream-cheese`) | 173418 |
 
 ## Saturates, sugars and salt
 
@@ -587,10 +600,12 @@ portions in that file.
 | Queso fresco (`queso-fresco`) | 172223 |  |
 | Tomato sauce (`tomato-sauce`) | 170054 |  |
 | Canned hominy (`hominy`) | 169701 |  |
+| Vegetable broth (`vegetable-broth`) | 171583 |  |
+| Cream cheese (`cream-cheese`) | 173418 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 237 more, for the users' own meals. Anar corrected
+`ingredients.json` has 235 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April
