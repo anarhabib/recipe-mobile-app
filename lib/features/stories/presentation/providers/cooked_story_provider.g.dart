@@ -68,7 +68,7 @@ final class CookedStoryProvider
   }
 }
 
-String _$cookedStoryHash() => r'2c806dfc500362348b540eb14536a0522e854da5';
+String _$cookedStoryHash() => r'c178f6b15611abbcfee1c6e4870dc7c2ded6086e';
 
 /// The "Bişirdim" card of the recipe just cooked, dated today.
 

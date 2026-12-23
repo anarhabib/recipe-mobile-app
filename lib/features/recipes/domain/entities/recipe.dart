@@ -40,6 +40,11 @@ abstract class Recipe with _$Recipe {
 
   const new _();
 
+  /// True when one of the ingredients has a similar food's numbers, so the
+  /// dish's own are shown with ≈.
+  bool get isApproximate =>
+      ingredients.any((line) => line.ingredient.isApproximate);
+
   /// [image] without its version, as the photo credits know it.
   String? get photoFile => image?.split('?').first;
 }

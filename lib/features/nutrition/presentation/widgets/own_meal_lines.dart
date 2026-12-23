@@ -1,11 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/core/widgets/add_line_button.dart';
 import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/core/widgets/swipe_to_remove.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
@@ -61,7 +58,7 @@ class OwnMealLines extends StatelessWidget {
               onTap: () => onChange(line),
             ),
           ),
-        _AddButton(onTap: onAdd),
+        AddLineButton(label: texts.ownMealAddIngredient, onTap: onAdd),
         if (approximate.isNotEmpty)
           Padding(
             padding: const .only(top: AppSpacing.gap10),
@@ -73,41 +70,6 @@ class OwnMealLines extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// "+ Add an ingredient" in a white pill as wide as the list.
-class _AddButton extends StatelessWidget {
-  const new({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
-    return Pressable(
-      onTap: onTap,
-      child: GlassSurface(
-        borderRadius: AppRadii.pill,
-        fill: colors.surface.withValues(alpha: AppGlass.fieldFill),
-        blurred: false,
-        child: SizedBox(
-          height: AppSpacing.tapTarget,
-          child: Row(
-            mainAxisAlignment: .center,
-            spacing: AppSpacing.gap6,
-            children: [
-              Icon(Icons.add_rounded, color: colors.onSurface),
-              Text(
-                AppLocalizations.of(context).ownMealAddIngredient,
-                style: AppTypography.labelStrong,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

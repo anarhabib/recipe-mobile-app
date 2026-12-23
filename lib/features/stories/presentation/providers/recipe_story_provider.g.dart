@@ -68,7 +68,7 @@ final class RecipeStoryProvider
   }
 }
 
-String _$recipeStoryHash() => r'b6e15c69f48c305cd38572b6fde3c274d4eac2c3';
+String _$recipeStoryHash() => r'84566ff14a27b350755884e948e5aa8d3e7420f6';
 
 /// The "Bunu sınamalısan" card of one recipe.
 

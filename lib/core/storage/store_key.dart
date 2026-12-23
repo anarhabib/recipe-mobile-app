@@ -30,6 +30,14 @@ enum StoreKey {
   /// The meals the user put together, newest first, as JSON.
   ownMeals,
 
+  /// The recipes the user wrote, newest first, as JSON.
+  ownRecipes,
+
+  /// The file names of own recipe photos the account has, and of the ones
+  /// still to delete there, as JSON lists.
+  sentOwnPhotos,
+  droppedOwnPhotos,
+
   /// The planned meals, in the diary's JSON shape. Only on the phone for
   /// now: the account has no table for them yet.
   mealPlan,
@@ -80,4 +88,5 @@ enum StoreKey {
   syncedMeals,
   syncedGoals,
   syncedOwnMeals,
+  syncedOwnRecipes,
 }

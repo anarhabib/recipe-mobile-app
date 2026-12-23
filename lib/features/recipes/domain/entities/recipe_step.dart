@@ -22,4 +22,10 @@ abstract class RecipeStep with _$RecipeStep {
     @Default(<String>[]) List<String> ingredientIds,
     String? image,
   }) = _RecipeStep;
+
+  const new _();
+
+  /// The step in one line: its title, or its text for a step of an own
+  /// recipe, which has no title.
+  LocalizedText get headline => title.az.isEmpty ? text : title;
 }

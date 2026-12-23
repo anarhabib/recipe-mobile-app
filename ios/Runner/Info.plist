@@ -40,7 +40,9 @@
 		<string>instagram-stories</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Yeməyin və ya soyuducunun şəklini çəkmək üçün: story kartına qoymaq və ya AI ilə tanımaq.</string>
+	<string>Yeməyin və ya soyuducunun şəklini çəkmək üçün: öz reseptinə və ya story kartına qoymaq, yaxud AI ilə tanımaq.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Öz reseptinə qalereyadan şəkil seçmək üçün.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Nush story kartını şəkillərinə saxlayır.</string>
 	<key>FlutterDeepLinkingEnabled</key>

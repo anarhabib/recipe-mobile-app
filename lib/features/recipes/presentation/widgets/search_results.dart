@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/recipe_search.dart';
@@ -25,8 +26,11 @@ class SearchResults extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final criteria = ref.watch(recipeSearchControllerProvider);
     final favoriteIds = ref.watch(favoriteRecipesProvider);
+    // The user's own recipes are found first. The healthy dishes switch
+    // doesn't hide them: it is about what the app offers.
+    final own = ref.watch(ownRecipeCardsProvider).value ?? const [];
     final found = RecipeSearch.find(
-      state.offered,
+      [...own, ...state.offered],
       criteria,
       kitchens: state.kitchens,
     );

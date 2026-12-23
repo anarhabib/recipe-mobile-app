@@ -5,8 +5,8 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/services/recipe_start.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -23,7 +23,7 @@ part 'recipe_detail_controller.g.dart';
 class RecipeDetailController extends _$RecipeDetailController {
   @override
   Future<RecipeDetailState> build(String recipeId) async {
-    final repository = ref.watch(recipeRepositoryProvider);
+    final repository = ref.watch(recipesWithOwnProvider);
     final recipe = _valueOf(await repository.recipeById(recipeId));
     // Not waited for: How to make then opens at once, also without internet.
     unawaited(repository.recipeSteps(recipeId));

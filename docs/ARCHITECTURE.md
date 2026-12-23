@@ -275,6 +275,8 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 **Photos (Phase 8)**
 - Resized on the phone to 1080 px on the long side, JPEG, with EXIF (and GPS) removed, before upload. At about 200 KB a photo, Supabase's free 1 GB holds about 5 000 photos; when the bucket is 90% full, uploads say to try later and Anar decides what comes next.
 - Photos of our own recipes are in the public bucket `catalog-photos`, made by `tool/make_photos.dart`. The app keeps them without asking again; a photo uploaded under the same name raises `recipes.photo_version` (a trigger on `storage.objects`), which changes its address to `…jpg?v=2`.
+- **Own recipes (built 2026-12-22, `features/own_recipes/`)** are in the table `own_recipes`, not in `recipes`: every phone downloads that one whole. Ingredients and steps are JSON columns, and only their author can read a row. Screens that open, cook or count a dish use `recipesWithOwnProvider` (ours and the user's finished ones, as `my:` + id). Screens that suggest dishes keep `recipeRepositoryProvider`, which has only ours. A recipe is a draft while its name, ingredients or steps are missing; nothing else marks it.
+- The photo of an own recipe is a file on the phone (`OwnPhotoFiles`), and `OwnPhotoSync` copies it to the private bucket `recipe-photos` at `<user id>/<file>` after the rows are sent. Each new photo gets a new name. Deleting the account removes the photos first.
 - Buckets for users: `recipe-photos`, `cooked-photos`, `avatars`. Deleting an account deletes its rows and photos.
 
 **Subscriptions (Phase 9)**

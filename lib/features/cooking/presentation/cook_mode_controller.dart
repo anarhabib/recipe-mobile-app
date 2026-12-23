@@ -14,7 +14,7 @@ import 'package:mise/features/cooking/domain/cooking_session.dart';
 import 'package:mise/features/cooking/domain/step_alarm.dart';
 import 'package:mise/features/cooking/domain/step_timer.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -46,7 +46,7 @@ class CookModeController extends _$CookModeController {
 
   /// The recipe together with its steps.
   Future<Recipe> _loadRecipe() async {
-    final repository = ref.watch(recipeRepositoryProvider);
+    final repository = ref.watch(recipesWithOwnProvider);
     final recipe = _valueOf(await repository.recipeById(recipeId));
     final steps = _valueOf(await repository.recipeSteps(recipeId));
     if (steps.isEmpty) {
@@ -109,7 +109,7 @@ class CookModeController extends _$CookModeController {
     final languageCode = ref.read(appLocaleProvider).languageCode;
     final access = await _alarm.start((
       endsAt: endsAt,
-      stepTitle: session.step.title.resolve(languageCode),
+      stepTitle: session.step.headline.resolve(languageCode),
       recipeTitle: session.recipe.title.resolve(languageCode),
     ));
     if (!ref.mounted || access != .inexact) return false;

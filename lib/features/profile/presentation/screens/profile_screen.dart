@@ -14,6 +14,7 @@ import 'package:mise/core/widgets/healthy_only_row.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
+import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/presentation/widgets/account_row.dart';
@@ -25,9 +26,9 @@ import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/data/healthy_only.dart';
 
 /// The Profile tab: who is signed in, the app's language, the favorite
-/// recipes, the pantry, the daily goals, the healthy dishes switch, and a
-/// small link to the photo credits at the bottom. Without an account, a row
-/// offers to log in.
+/// recipes, the user's own recipes, the pantry, the daily goals, the healthy
+/// dishes switch, and a small link to the photo credits at the bottom.
+/// Without an account, a row offers to log in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -107,6 +108,17 @@ class _Content extends ConsumerWidget {
         RiseIn(
           order: 4,
           child: ProfileLinkRow(
+            icon: Icons.menu_book_outlined,
+            iconColor: Theme.of(context).colorScheme.primary,
+            title: texts.ownRecipes,
+            detail: texts.favoritesCount(ref.watch(ownRecipeCountProvider)),
+            onTap: () => unawaited(context.pushNamed(AppRoute.ownRecipes.name)),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.gap10),
+        RiseIn(
+          order: 5,
+          child: ProfileLinkRow(
             icon: Icons.kitchen_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
             title: texts.pantry,
@@ -116,7 +128,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 5,
+          order: 6,
           child: ProfileLinkRow(
             icon: Icons.flag_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
@@ -129,7 +141,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 6,
+          order: 7,
           child: HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),
             onTap: ref.read(healthyOnlyProvider.notifier).toggle,

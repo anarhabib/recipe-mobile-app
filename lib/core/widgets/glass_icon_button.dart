@@ -13,6 +13,7 @@ class GlassIconButton extends StatelessWidget {
     required this.onTap,
     this.iconSize,
     this.blurred = false,
+    this.isInk = false,
     super.key,
   });
 
@@ -28,9 +29,12 @@ class GlassIconButton extends StatelessWidget {
   /// Whether what scrolls behind the button is blurred.
   final bool blurred;
 
+  /// Ink like the main buttons, for the one thing a page is for.
+  final bool isInk;
+
   @override
   Widget build(BuildContext context) {
-    final surface = Theme.of(context).colorScheme.surface;
+    final colors = Theme.of(context).colorScheme;
 
     return Pressable(
       onTap: onTap,
@@ -40,11 +44,17 @@ class GlassIconButton extends StatelessWidget {
         child: Center(
           child: GlassSurface(
             borderRadius: AppRadii.pill,
-            fill: surface.withValues(alpha: AppGlass.meshCardFill),
+            fill: isInk
+                ? colors.inverseSurface
+                : colors.surface.withValues(alpha: AppGlass.meshCardFill),
             blurred: blurred,
             child: SizedBox.square(
               dimension: AppSpacing.iconButton,
-              child: Icon(icon, size: iconSize),
+              child: Icon(
+                icon,
+                size: iconSize,
+                color: isInk ? colors.onInverseSurface : null,
+              ),
             ),
           ),
         ),

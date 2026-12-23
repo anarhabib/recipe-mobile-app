@@ -3,7 +3,7 @@ import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/domain/services/shopping_list_builder.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,7 +12,7 @@ part 'shopping_list.g.dart';
 /// The recipes the shopping list takes its amounts from.
 @riverpod
 Future<List<Recipe>> basketRecipes(Ref ref) async {
-  return switch (await ref.watch(recipeRepositoryProvider).recipes()) {
+  return switch (await ref.watch(recipesWithOwnProvider).recipes()) {
     Ok(:final value) => value,
     // It becomes Riverpod's error state, which the Basket shows.
     Err(:final failure) => throw failure,

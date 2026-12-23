@@ -2956,5 +2956,247 @@
   "weekMenuError": "Menyunu qurmaq alınmadı.",
   "@weekMenuError": {
     "description": "On the week menu page when the recipes could not be loaded."
+  },
+  "ownRecipes": "Reseptlərim",
+  "@ownRecipes": {
+    "description": "Row on Profile that opens the recipes the user wrote."
+  },
+  "ownRecipesLight": "Mənim",
+  "@ownRecipesLight": {
+    "description": "The light first line of the page with the user's recipes."
+  },
+  "ownRecipesBold": "reseptlərim",
+  "@ownRecipesBold": {
+    "description": "The bold second line, after ownRecipesLight."
+  },
+  "ownRecipesPrivate": "Bunları yalnız sən görürsən",
+  "@ownRecipesPrivate": {
+    "description": "Under the title of the user's recipes, next to a lock."
+  },
+  "ownRecipesEmpty": "Hələ öz reseptin yoxdur. Evdə bişirdiyin bir yeməklə başla.",
+  "@ownRecipesEmpty": {
+    "description": "On the page with the user's recipes while there are none."
+  },
+  "ownRecipeNew": "Yeni resept",
+  "@ownRecipeNew": {
+    "description": "The + button that starts a recipe, for screen readers, and the button on the empty page."
+  },
+  "ownRecipeDraft": "Qaralama",
+  "@ownRecipeDraft": {
+    "description": "On the card of a recipe that isn't finished."
+  },
+  "ownRecipeNoName": "Adsız resept",
+  "@ownRecipeNoName": {
+    "description": "In place of the name of a draft without one."
+  },
+  "ownRecipeNewLight": "Yeni",
+  "@ownRecipeNewLight": {
+    "description": "The light first line of the page where a recipe is written."
+  },
+  "ownRecipeNewBold": "resept",
+  "@ownRecipeNewBold": {
+    "description": "The bold second line, after ownRecipeNewLight."
+  },
+  "ownRecipeEditLight": "Resepti",
+  "@ownRecipeEditLight": {
+    "description": "The light first line when a saved recipe is changed."
+  },
+  "ownRecipeEditBold": "dəyiş",
+  "@ownRecipeEditBold": {
+    "description": "The bold second line, after ownRecipeEditLight."
+  },
+  "ownRecipeEdit": "Resepti dəyiş",
+  "@ownRecipeEdit": {
+    "description": "The pencil button on the user's own recipe, for screen readers."
+  },
+  "ownRecipePhotoAdd": "Şəkil əlavə et",
+  "@ownRecipePhotoAdd": {
+    "description": "On the empty place for the dish's photo."
+  },
+  "ownRecipePhotoChange": "Dəyiş",
+  "@ownRecipePhotoChange": {
+    "description": "The pill on the dish's photo."
+  },
+  "ownRecipePhotoChangeLabel": "Şəkli dəyiş",
+  "@ownRecipePhotoChangeLabel": {
+    "description": "What a screen reader says for the dish's photo."
+  },
+  "ownRecipePhotoTitle": "Yeməyin şəkli",
+  "@ownRecipePhotoTitle": {
+    "description": "Title of the sheet that asks where the photo comes from."
+  },
+  "ownRecipePhotoCamera": "Şəkil çək",
+  "@ownRecipePhotoCamera": {
+    "description": "Choice that opens the camera."
+  },
+  "ownRecipePhotoCameraMore": "Kamera ilə, indi",
+  "@ownRecipePhotoCameraMore": {
+    "description": "Under ownRecipePhotoCamera."
+  },
+  "ownRecipePhotoGallery": "Qalereyadan seç",
+  "@ownRecipePhotoGallery": {
+    "description": "Choice that opens the phone's photos."
+  },
+  "ownRecipePhotoGalleryMore": "Hazır şəkillərindən",
+  "@ownRecipePhotoGalleryMore": {
+    "description": "Under ownRecipePhotoGallery."
+  },
+  "ownRecipePhotoFailed": "Şəkil açılmadı",
+  "@ownRecipePhotoFailed": {
+    "description": "Toast title when the camera or a photo can't be opened."
+  },
+  "ownRecipePhotoFailedMore": "Telefonun ayarlarında Nush üçün icazəni yoxla və ya başqa şəkil seç.",
+  "@ownRecipePhotoFailedMore": {
+    "description": "Toast text, after ownRecipePhotoFailed."
+  },
+  "ownRecipeName": "Reseptin adı",
+  "@ownRecipeName": {
+    "description": "Label of the name field."
+  },
+  "ownRecipeNameHint": "Məsələn, nənəmin qutabı",
+  "@ownRecipeNameHint": {
+    "description": "Hint in the name field."
+  },
+  "ownRecipeKitchen": "Mətbəx",
+  "@ownRecipeKitchen": {
+    "description": "Title over the kitchens to pick from."
+  },
+  "ownRecipeKitchenOther": "Başqa",
+  "@ownRecipeKitchenOther": {
+    "description": "The choice when none of the kitchens fits."
+  },
+  "ownRecipeCategory": "Növü",
+  "@ownRecipeCategory": {
+    "description": "Title over the kinds of dish to pick from."
+  },
+  "ownRecipeOptional": "istəyə görə",
+  "@ownRecipeOptional": {
+    "description": "Next to a title: this may be left out."
+  },
+  "ownRecipeCategorySoup": "Şorba",
+  "@ownRecipeCategorySoup": {
+    "description": "A kind of dish."
+  },
+  "ownRecipeDifficulty": "Çətinlik",
+  "@ownRecipeDifficulty": {
+    "description": "Title over easy, medium and hard."
+  },
+  "ownRecipeTime": "Hazırlama vaxtı",
+  "@ownRecipeTime": {
+    "description": "Next to the stepper for the minutes."
+  },
+  "ownRecipeMinutes": "dəq",
+  "@ownRecipeMinutes": {
+    "description": "The small word under a number of minutes."
+  },
+  "ownRecipeTimeLess": "Vaxtı azalt",
+  "@ownRecipeTimeLess": {
+    "description": "The − button, for screen readers."
+  },
+  "ownRecipeTimeMore": "Vaxtı artır",
+  "@ownRecipeTimeMore": {
+    "description": "The + button, for screen readers."
+  },
+  "ownRecipeSteps": "Hazırlanması",
+  "@ownRecipeSteps": {
+    "description": "Title over the steps of the recipe."
+  },
+  "ownRecipeAddStep": "Addım əlavə et",
+  "@ownRecipeAddStep": {
+    "description": "Button under the steps."
+  },
+  "ownRecipeMoveStep": "Addımın yerini dəyiş",
+  "@ownRecipeMoveStep": {
+    "description": "The handle that drags a step, for screen readers."
+  },
+  "ownRecipeStepText": "Nə etmək lazımdır?",
+  "@ownRecipeStepText": {
+    "description": "Hint in the field for a step's text."
+  },
+  "ownRecipeTimer": "Taymer",
+  "@ownRecipeTimer": {
+    "description": "Next to the stepper for a step's timer."
+  },
+  "ownRecipeTimerMore": "Bişirəndə vaxtı özü sayacaq",
+  "@ownRecipeTimerMore": {
+    "description": "Under ownRecipeTimer."
+  },
+  "ownRecipeTimerNone": "yoxdur",
+  "@ownRecipeTimerNone": {
+    "description": "Under the dash when a step has no timer."
+  },
+  "ownRecipeProblem": "Reseptə ad ver, ən azı bir inqrediyent və bir addım əlavə et.",
+  "@ownRecipeProblem": {
+    "description": "Over the save button when something is missing."
+  },
+  "ownRecipeDraftSaved": "Qaralama saxlandı",
+  "@ownRecipeDraftSaved": {
+    "description": "Toast title after leaving an unfinished recipe."
+  },
+  "ownRecipeDraftSavedMore": "Reseptlərim bölməsindən davam edə bilərsən.",
+  "@ownRecipeDraftSavedMore": {
+    "description": "Toast text, after ownRecipeDraftSaved."
+  },
+  "ownRecipeSaveFailed": "Resept saxlanmadı",
+  "@ownRecipeSaveFailed": {
+    "description": "Toast title when the phone couldn't save the photo."
+  },
+  "ownRecipeLeaveTitle": "Dəyişikliklər saxlanmayıb",
+  "@ownRecipeLeaveTitle": {
+    "description": "Title of the sheet shown when leaving a changed recipe."
+  },
+  "ownRecipeLeaveText": "Çıxsan, resept əvvəlki kimi qalacaq.",
+  "@ownRecipeLeaveText": {
+    "description": "Text of that sheet."
+  },
+  "ownRecipeStay": "Davam et",
+  "@ownRecipeStay": {
+    "description": "Main button of that sheet: stay on the page."
+  },
+  "ownRecipeLeave": "Saxlamadan çıx",
+  "@ownRecipeLeave": {
+    "description": "Quiet button of that sheet."
+  },
+  "ownRecipeDelete": "Resepti sil",
+  "@ownRecipeDelete": {
+    "description": "Link at the end of the form, and the button that confirms it."
+  },
+  "ownRecipeDeleteTitle": "Resept silinsin?",
+  "@ownRecipeDeleteTitle": {
+    "description": "Title of the sheet that asks before deleting."
+  },
+  "ownRecipeDeleteText": "Resept və şəkli silinəcək. Gündəlikdəki keçmiş yeməklərin qalır.",
+  "@ownRecipeDeleteText": {
+    "description": "Text of that sheet."
+  },
+  "ownRecipeStepNumber": "Addım {step}",
+  "@ownRecipeStepNumber": {
+    "description": "The number of a step.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "ownRecipeStepTimer": "{minutes} dəq",
+  "@ownRecipeStepTimer": {
+    "description": "The timer of a step, next to a clock.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "ownRecipeRemoveStep": "Addım {step}: sil",
+  "@ownRecipeRemoveStep": {
+    "description": "What a screen reader offers for a step.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   }
 }
