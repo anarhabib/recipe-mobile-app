@@ -255,6 +255,13 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - The user's body (`BodyProfileStore`) is health data and stays on the phone on purpose: never synced, sent or logged. Only the goals made from it sync.
 - Logging out leaves the lists on the phone. Another account gets only rows that were never sent.
 
+**Profiles, following and recipes for followers (built 2026-12-23, `features/community/`)**
+- The app never reads another user's rows. Everything about others comes from database functions (`public_profile`, `find_people`, `my_people`, `friend_recipes`), which give only public fields and check blocks. The policies of `profiles` and `own_recipes` stayed "only my own rows". `follows` and `blocks` have no policies at all.
+- `own_recipes.visibility` is `private` or `followers`. A recipe is given to followers only when it is finished and has a photo (the view `shared_recipes`, `OwnRecipe.isPublished`).
+- Friends' recipes are kept on the phone (`FriendRecipes`), and `recipesWithOwnProvider` has them as `by:<author>:<id>`. One that is no longer shared disappears, or stays hidden while the diary, plan or basket count it (`FriendMerge`). `UserRecipeId` tells ours, own and friends' recipes apart.
+- Anyone who knows the `@name` can follow; there is no approval, and the texts say so. Photos and texts aren't checked yet, so sharing with everyone waits for the food check and reports. The switch for all of it is `community`.
+- Profile photos: a 320 px square JPEG in the public bucket `avatars`, at `<user id>/<random name>.jpg`. Google's name and photo are never given to others.
+
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 - The app inserts a post with status `checking`. Only the moderation Edge Function moves it to `published` or `rejected`, and only auto-hide or Anar moves it to `hidden`.

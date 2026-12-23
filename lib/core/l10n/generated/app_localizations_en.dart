@@ -2556,4 +2556,236 @@ class AppLocalizationsEn extends AppLocalizations {
   String ownRecipeRemoveStep(int step) {
     return 'Remove step $step';
   }
+
+  @override
+  String get categoryFriends => 'From friends';
+
+  @override
+  String get friends => 'Friends';
+
+  @override
+  String get friendsDetail => 'Follow and share';
+
+  @override
+  String get friendsLight => 'Find';
+
+  @override
+  String get friendsBold => 'your friends';
+
+  @override
+  String get friendsSearch => 'Name or @name';
+
+  @override
+  String get friendsFollowing => 'Following';
+
+  @override
+  String get friendsFollowers => 'Followers';
+
+  @override
+  String get friendsBlocked => 'Blocked';
+
+  @override
+  String get friendsNobodyFollowing =>
+      'You don\'t follow anyone yet. Search for a friend by name above.';
+
+  @override
+  String get friendsNobodyFollowers =>
+      'Nobody follows you yet. Tell your friends your @name.';
+
+  @override
+  String get friendsNobodyBlocked => 'You haven\'t blocked anyone.';
+
+  @override
+  String get friendsNobodyFound => 'Nobody found.';
+
+  @override
+  String get friendsLoadFailed =>
+      'It didn\'t load. Check your internet and try again.';
+
+  @override
+  String get friendsMyProfile => 'My profile';
+
+  @override
+  String get friendsNeedAccount =>
+      'To follow friends you need an account and a @name.';
+
+  @override
+  String get friendsFind => 'Find friends';
+
+  @override
+  String get friendsDeckNobody =>
+      'You don\'t follow anyone yet. Recipes of the people you follow will show up here.';
+
+  @override
+  String get friendsDeckEmpty =>
+      'The people you follow haven\'t shared a recipe yet.';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get following => 'Following';
+
+  @override
+  String followLabel(String name) {
+    return 'Follow $name';
+  }
+
+  @override
+  String get communityFailed => 'That didn\'t work.';
+
+  @override
+  String get communityFailedMore => 'Check your internet and try again.';
+
+  @override
+  String get authorRecipes => 'Recipes';
+
+  @override
+  String get authorFollowers => 'Followers';
+
+  @override
+  String get authorFollowing => 'Following';
+
+  @override
+  String get authorRecipesTitle => 'Recipes';
+
+  @override
+  String get authorFollowToSee => 'Follow to see the recipes.';
+
+  @override
+  String get authorNoRecipes => 'No shared recipes yet.';
+
+  @override
+  String get authorNoOwnRecipes =>
+      'You haven\'t shared a recipe yet. Open one of yours and pick Followers under Who sees it.';
+
+  @override
+  String get authorNotFound => 'This profile wasn\'t found.';
+
+  @override
+  String get authorMore => 'More';
+
+  @override
+  String get authorBlock => 'Block';
+
+  @override
+  String get authorUnblock => 'Unblock';
+
+  @override
+  String get authorBlockText =>
+      'You will no longer follow each other or see each other\'s recipes. We don\'t tell them.';
+
+  @override
+  String get authorBlocked => 'Blocked.';
+
+  @override
+  String get authorBlockedMore => 'You can unblock them on the Friends page.';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profileNameHint => 'What do your friends call you?';
+
+  @override
+  String get profileBio => 'About you';
+
+  @override
+  String get profileBioHint => 'For example, I cook my grandma\'s recipes';
+
+  @override
+  String get profilePublicNote =>
+      'Everyone on Nush can see your name, photo and these words.';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get avatarTitle => 'Profile photo';
+
+  @override
+  String get avatarAdd => 'Add a profile photo';
+
+  @override
+  String get avatarChange => 'Change the profile photo';
+
+  @override
+  String get avatarRemove => 'Remove the photo';
+
+  @override
+  String get avatarRemoveMore => 'The first letter of your name stays';
+
+  @override
+  String get avatarFailed => 'The photo wasn\'t saved.';
+
+  @override
+  String get ownRecipeAudience => 'Who sees it';
+
+  @override
+  String get ownRecipeOnlyMe => 'Only me';
+
+  @override
+  String get ownRecipeFollowers => 'Followers';
+
+  @override
+  String get ownRecipeFollowersNote =>
+      'Everyone who follows you sees it. Anyone can follow you.';
+
+  @override
+  String get ownRecipeNeedsPhoto => 'Add a photo of the dish to share it.';
+
+  @override
+  String ownRecipesShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your followers see $count recipes',
+      one: 'Your followers see $count recipe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedJustNow => 'just now';
+
+  @override
+  String sharedMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '$count minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '$count hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String friendCardLine(String handle, String when) {
+    return '@$handle · $when';
+  }
 }

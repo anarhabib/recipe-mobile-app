@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/features/community/data/discover_friends.dart';
+import 'package:mise/features/community/data/friend_sync.dart';
 import 'package:mise/features/recipes/presentation/open_recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
@@ -41,9 +43,16 @@ class DiscoverScreen extends ConsumerWidget {
             const _Side(child: DiscoverHeader()),
             discover.when(
               data: (state) => DiscoverBody(
-                state: state,
+                state: state.withFriends(ref.watch(discoverFriendsProvider)),
                 languageCode: languageCode,
-                onCategorySelected: controller.selectCategory,
+                onCategorySelected: (category) {
+                  controller.selectCategory(category);
+                  if (category == .friends) {
+                    unawaited(
+                      ref.read(friendSyncProvider.notifier).loadIfOld(),
+                    );
+                  }
+                },
                 onKitchenSelected: controller.selectKitchen,
                 onOpen: (recipe) => unawaited(openRecipe(context, recipe)),
                 onSeeAll: () => unawaited(_seeAll(context, state)),

@@ -1,0 +1,36 @@
+import 'package:mise/features/community/data/friend_cards.dart';
+import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:mise/features/own_recipes/data/own_recipes.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'author_recipes_shown.g.dart';
+
+/// The recipes on the profile of the user with [authorId], the newest first.
+/// The user's own profile ([isMe]) shows what their followers see.
+@riverpod
+Future<List<Recipe>> authorRecipesShown(
+  Ref ref,
+  String authorId, {
+  required bool isMe,
+}) async {
+  if (isMe) {
+    final sharedIds = {
+      for (final own in ref.watch(ownRecipesProvider))
+        if (own.isPublished) own.recipeId,
+    };
+    final recipes = await ref.watch(ownRecipeCardsProvider.future);
+
+    return [
+      for (final recipe in recipes)
+        if (sharedIds.contains(recipe.id)) recipe,
+    ];
+  }
+
+  final cards = await ref.watch(friendCardsProvider.future);
+
+  return [
+    for (final card in cards)
+      if (card.post.authorId == authorId) card.recipe,
+  ];
+}

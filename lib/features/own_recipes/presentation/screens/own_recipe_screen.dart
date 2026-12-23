@@ -7,15 +7,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/community/data/can_share_recipes.dart';
 import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_name_field.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/ask_before_losing.dart';
 import 'package:mise/features/own_recipes/presentation/ask_own_photo.dart';
+import 'package:mise/features/own_recipes/presentation/own_recipe_problem.dart';
+import 'package:mise/features/own_recipes/presentation/say_about_recipe.dart';
+import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_audience.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_ending.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_form.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
@@ -74,6 +77,12 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
     super.dispose();
   }
 
+  String? get _problem => OwnRecipeProblem.textOf(
+    AppLocalizations.of(context),
+    _recipe,
+    hasNewPhoto: _newPhoto != null,
+  );
+
   void _change(OwnRecipe Function(OwnRecipe recipe) change) {
     setState(() => _recipe = change(_recipe));
   }
@@ -103,24 +112,16 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
       _isLeaving = false;
       if (!mounted) return;
 
-      final texts = AppLocalizations.of(context);
-      return _say(texts.ownRecipeSaveFailed, texts.shareListErrorMore);
+      return sayRecipeNotSaved(context);
     }
     if (!mounted) return;
 
-    if (!_recipe.isComplete) {
-      final texts = AppLocalizations.of(context);
-      _say(texts.ownRecipeDraftSaved, texts.ownRecipeDraftSavedMore);
-    }
+    if (!_recipe.isComplete) sayRecipeIsDraft(context);
     _pop();
   }
 
-  void _say(String title, String message) {
-    AppToast.show(context, title: title, message: message);
-  }
-
   Future<void> _save() async {
-    if (!_recipe.isComplete) return setState(() => _showsProblem = true);
+    if (_problem != null) return setState(() => _showsProblem = true);
 
     await _keep();
   }
@@ -175,10 +176,20 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
             ),
           ),
           OwnRecipeForm(recipe: _recipe, onChanged: _change),
+          // One that is shared can always be taken back.
+          if (_recipe.isShared || ref.watch(canShareRecipesProvider))
+            RiseIn(
+              order: 8,
+              child: OwnRecipeAudience(
+                audience: _recipe.audience,
+                onChanged: (audience) =>
+                    _change((recipe) => recipe.copyWith(audience: audience)),
+              ),
+            ),
           RiseIn(
             order: 8,
             child: OwnRecipeEnding(
-              showsProblem: _showsProblem && !_recipe.isComplete,
+              problem: _showsProblem ? _problem : null,
               onSave: () => unawaited(_save()),
               onDelete: isNew ? null : () => unawaited(_delete()),
             ),

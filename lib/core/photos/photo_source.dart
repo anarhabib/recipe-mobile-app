@@ -25,7 +25,10 @@ PhotoSource photoSource(Ref ref) {
 
   return (file, size) {
     final own = OwnPhotoName.fileOf(file);
-    if (own != null) return ownPhotos.imageOf(own) ?? _fromAccount(own);
+    if (own != null) return ownPhotos.imageOf(own) ?? _ownFromAccount(own);
+
+    final friendPath = OwnPhotoName.friendPathOf(file);
+    if (friendPath != null) return _fromAccount(friendPath);
 
     return CachedNetworkImageProvider(
       '$_storage/public/catalog-photos/${size.name}/$file',
@@ -34,15 +37,20 @@ PhotoSource photoSource(Ref ref) {
   };
 }
 
-/// A photo the user took on another phone. Only they can open it, so the
-/// request says who asks.
-ImageProvider _fromAccount(String file) {
-  final auth = Supabase.instance.client.auth;
-  final session = auth.currentSession;
+/// A photo the user took on another phone.
+ImageProvider _ownFromAccount(String file) {
+  final userId = Supabase.instance.client.auth.currentSession?.user.id;
+
+  return _fromAccount('$userId/$file');
+}
+
+/// A photo in the private bucket. Only its author and their followers can
+/// open it, so the request says who asks.
+ImageProvider _fromAccount(String path) {
+  final session = Supabase.instance.client.auth.currentSession;
 
   return CachedNetworkImageProvider(
-    '$_storage/authenticated/${SupabaseOwnPhotoRemote.bucket}/'
-    '${session?.user.id}/$file',
+    '$_storage/authenticated/${SupabaseOwnPhotoRemote.bucket}/$path',
     headers: {
       'apikey': Env.supabasePublishableKey,
       if (session != null) 'Authorization': 'Bearer ${session.accessToken}',

@@ -20,7 +20,8 @@ mixin _$OwnRecipe {
  String get name; String get kitchenId;/// The file name of the user's photo, or null without one.
  String? get photo; RecipeCategory? get category; Difficulty get difficulty; int get timeMinutes;/// How many servings [lines] make.
  int get servings; List<OwnMealLine> get lines;/// In cooking order.
- List<OwnStep> get steps;/// Deleted by the user. It stays, so the days it was eaten keep their
+ List<OwnStep> get steps;/// Who else can see it.
+ RecipeAudience get audience;/// Deleted by the user. It stays, so the days it was eaten keep their
 /// numbers.
  bool get isHidden;
 /// Create a copy of OwnRecipe
@@ -34,20 +35,20 @@ $OwnRecipeCopyWith<OwnRecipe> get copyWith => _$OwnRecipeCopyWithImpl<OwnRecipe>
 @override
 bool operator ==(Object other) {
   final _this = this as OwnRecipe;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnRecipe&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.kitchenId, _this.kitchenId) || other.kitchenId == _this.kitchenId)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.timeMinutes, _this.timeMinutes) || other.timeMinutes == _this.timeMinutes)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.isHidden, _this.isHidden) || other.isHidden == _this.isHidden));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnRecipe&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.kitchenId, _this.kitchenId) || other.kitchenId == _this.kitchenId)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.timeMinutes, _this.timeMinutes) || other.timeMinutes == _this.timeMinutes)&&(identical(other.servings, _this.servings) || other.servings == _this.servings)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.audience, _this.audience) || other.audience == _this.audience)&&(identical(other.isHidden, _this.isHidden) || other.isHidden == _this.isHidden));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OwnRecipe;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.kitchenId,_this.photo,_this.category,_this.difficulty,_this.timeMinutes,_this.servings,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.steps),_this.isHidden);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.kitchenId,_this.photo,_this.category,_this.difficulty,_this.timeMinutes,_this.servings,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.steps),_this.audience,_this.isHidden);
 }
 
 @override
 String toString() {
   final _this = this as OwnRecipe;
-  return 'OwnRecipe(id: ${_this.id}, name: ${_this.name}, kitchenId: ${_this.kitchenId}, photo: ${_this.photo}, category: ${_this.category}, difficulty: ${_this.difficulty}, timeMinutes: ${_this.timeMinutes}, servings: ${_this.servings}, lines: ${_this.lines}, steps: ${_this.steps}, isHidden: ${_this.isHidden})';
+  return 'OwnRecipe(id: ${_this.id}, name: ${_this.name}, kitchenId: ${_this.kitchenId}, photo: ${_this.photo}, category: ${_this.category}, difficulty: ${_this.difficulty}, timeMinutes: ${_this.timeMinutes}, servings: ${_this.servings}, lines: ${_this.lines}, steps: ${_this.steps}, audience: ${_this.audience}, isHidden: ${_this.isHidden})';
 }
 
 
@@ -58,7 +59,7 @@ abstract mixin class $OwnRecipeCopyWith<$Res>  {
   factory $OwnRecipeCopyWith(OwnRecipe value, $Res Function(OwnRecipe) _then) = _$OwnRecipeCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String kitchenId, String? photo, RecipeCategory? category, Difficulty difficulty, int timeMinutes, int servings, List<OwnMealLine> lines, List<OwnStep> steps, bool isHidden
+ String id, String name, String kitchenId, String? photo, RecipeCategory? category, Difficulty difficulty, int timeMinutes, int servings, List<OwnMealLine> lines, List<OwnStep> steps, RecipeAudience audience, bool isHidden
 });
 
 
@@ -75,7 +76,7 @@ class _$OwnRecipeCopyWithImpl<$Res>
 
 /// Create a copy of OwnRecipe
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? kitchenId = null,Object? photo = freezed,Object? category = freezed,Object? difficulty = null,Object? timeMinutes = null,Object? servings = null,Object? lines = null,Object? steps = null,Object? isHidden = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? kitchenId = null,Object? photo = freezed,Object? category = freezed,Object? difficulty = null,Object? timeMinutes = null,Object? servings = null,Object? lines = null,Object? steps = null,Object? audience = null,Object? isHidden = null,}) {
   return _then(OwnRecipe(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -87,7 +88,8 @@ as Difficulty,timeMinutes: null == timeMinutes ? _self.timeMinutes : timeMinutes
 as int,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OwnMealLine>,steps: null == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
-as List<OwnStep>,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
+as List<OwnStep>,audience: null == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as RecipeAudience,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -173,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  bool isHidden)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  RecipeAudience audience,  bool isHidden)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OwnRecipe() when $default != null:
-return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.audience,_that.isHidden);case _:
   return orElse();
 
 }
@@ -194,10 +196,10 @@ return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  bool isHidden)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  RecipeAudience audience,  bool isHidden)  $default,) {final _that = this;
 switch (_that) {
 case _OwnRecipe():
-return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.audience,_that.isHidden);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +216,10 @@ return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  bool isHidden)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String kitchenId,  String? photo,  RecipeCategory? category,  Difficulty difficulty,  int timeMinutes,  int servings,  List<OwnMealLine> lines,  List<OwnStep> steps,  RecipeAudience audience,  bool isHidden)?  $default,) {final _that = this;
 switch (_that) {
 case _OwnRecipe() when $default != null:
-return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.isHidden);case _:
+return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_that.difficulty,_that.timeMinutes,_that.servings,_that.lines,_that.steps,_that.audience,_that.isHidden);case _:
   return null;
 
 }
@@ -229,7 +231,7 @@ return $default(_that.id,_that.name,_that.kitchenId,_that.photo,_that.category,_
 
 
 class _OwnRecipe extends OwnRecipe {
-  const _OwnRecipe({required this.id, required this.name, required this.kitchenId, this.photo, this.category, this.difficulty = Difficulty.easy, this.timeMinutes = 30, this.servings = 2,  List<OwnMealLine> lines = const <OwnMealLine>[],  List<OwnStep> steps = const <OwnStep>[], this.isHidden = false}): _lines = lines,_steps = steps,super._();
+  const _OwnRecipe({required this.id, required this.name, required this.kitchenId, this.photo, this.category, this.difficulty = Difficulty.easy, this.timeMinutes = 30, this.servings = 2,  List<OwnMealLine> lines = const <OwnMealLine>[],  List<OwnStep> steps = const <OwnStep>[], this.audience = RecipeAudience.onlyMe, this.isHidden = false}): _lines = lines,_steps = steps,super._();
   
 
 /// Made on the phone when the recipe is started.
@@ -260,6 +262,8 @@ class _OwnRecipe extends OwnRecipe {
   return EqualUnmodifiableListView(_steps);
 }
 
+/// Who else can see it.
+@override@JsonKey() final  RecipeAudience audience;
 /// Deleted by the user. It stays, so the days it was eaten keep their
 /// numbers.
 @override@JsonKey() final  bool isHidden;
@@ -274,18 +278,18 @@ _$OwnRecipeCopyWith<_OwnRecipe> get copyWith => __$OwnRecipeCopyWithImpl<_OwnRec
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnRecipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kitchenId, kitchenId) || other.kitchenId == kitchenId)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.category, category) || other.category == category)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.timeMinutes, timeMinutes) || other.timeMinutes == timeMinutes)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnRecipe&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kitchenId, kitchenId) || other.kitchenId == kitchenId)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.category, category) || other.category == category)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.timeMinutes, timeMinutes) || other.timeMinutes == timeMinutes)&&(identical(other.servings, servings) || other.servings == servings)&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.audience, audience) || other.audience == audience)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,kitchenId,photo,category,difficulty,timeMinutes,servings,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_steps),isHidden);
+    return Object.hash(runtimeType,id,name,kitchenId,photo,category,difficulty,timeMinutes,servings,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_steps),audience,isHidden);
 }
 
 @override
 String toString() {
-    return 'OwnRecipe(id: $id, name: $name, kitchenId: $kitchenId, photo: $photo, category: $category, difficulty: $difficulty, timeMinutes: $timeMinutes, servings: $servings, lines: $lines, steps: $steps, isHidden: $isHidden)';
+    return 'OwnRecipe(id: $id, name: $name, kitchenId: $kitchenId, photo: $photo, category: $category, difficulty: $difficulty, timeMinutes: $timeMinutes, servings: $servings, lines: $lines, steps: $steps, audience: $audience, isHidden: $isHidden)';
 }
 
 
@@ -296,7 +300,7 @@ abstract mixin class _$OwnRecipeCopyWith<$Res> implements $OwnRecipeCopyWith<$Re
   factory _$OwnRecipeCopyWith(_OwnRecipe value, $Res Function(_OwnRecipe) _then) = __$OwnRecipeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String kitchenId, String? photo, RecipeCategory? category, Difficulty difficulty, int timeMinutes, int servings, List<OwnMealLine> lines, List<OwnStep> steps, bool isHidden
+ String id, String name, String kitchenId, String? photo, RecipeCategory? category, Difficulty difficulty, int timeMinutes, int servings, List<OwnMealLine> lines, List<OwnStep> steps, RecipeAudience audience, bool isHidden
 });
 
 
@@ -313,7 +317,7 @@ class __$OwnRecipeCopyWithImpl<$Res>
 
 /// Create a copy of OwnRecipe
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? kitchenId = null,Object? photo = freezed,Object? category = freezed,Object? difficulty = null,Object? timeMinutes = null,Object? servings = null,Object? lines = null,Object? steps = null,Object? isHidden = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? kitchenId = null,Object? photo = freezed,Object? category = freezed,Object? difficulty = null,Object? timeMinutes = null,Object? servings = null,Object? lines = null,Object? steps = null,Object? audience = null,Object? isHidden = null,}) {
   return _then(_OwnRecipe(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -325,7 +329,8 @@ as Difficulty,timeMinutes: null == timeMinutes ? _self.timeMinutes : timeMinutes
 as int,servings: null == servings ? _self.servings : servings // ignore: cast_nullable_to_non_nullable
 as int,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OwnMealLine>,steps: null == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
-as List<OwnStep>,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
+as List<OwnStep>,audience: null == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as RecipeAudience,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

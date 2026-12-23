@@ -3,6 +3,8 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/recipe_labels.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
+import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 import 'package:mise/features/recipes/presentation/widgets/servings_stepper.dart';
@@ -27,8 +29,14 @@ class RecipeTitleRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final recipe = state.recipe;
+    // "Other" is called "My recipe", which a friend's isn't.
+    final isOthers =
+        state.kitchen == OtherKitchen.kitchen &&
+        UserRecipeId.isFriends(recipe.id);
     final meta = texts.recipeMeta(
-      state.kitchen.name.resolve(languageCode),
+      isOthers
+          ? texts.ownRecipeKitchenOther
+          : state.kitchen.name.resolve(languageCode),
       recipe.timeMinutes,
       RecipeLabels.difficulty(texts, recipe.difficulty),
     );

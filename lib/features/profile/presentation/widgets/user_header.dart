@@ -4,17 +4,26 @@ import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/features/profile/domain/entities/account_state.dart';
+import 'package:mise/features/profile/presentation/widgets/avatar_button.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
 import 'package:mise/features/profile/presentation/widgets/user_avatar.dart';
 
 /// Who is signed in, in the middle of Profile and of the account page: the
 /// photo, the name and the `@name`. Without a full name, the `@name` is the
 /// big one.
+///
+/// With [onPhoto], a tap on the photo changes it.
 class UserHeader extends StatelessWidget {
-  const new({required this.account, this.showsEmail = false, super.key});
+  const new({
+    required this.account,
+    this.showsEmail = false,
+    this.onPhoto,
+    super.key,
+  });
 
   final AccountState account;
   final bool showsEmail;
+  final Future<void> Function()? onPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -24,16 +33,26 @@ class UserHeader extends StatelessWidget {
     final nothing = AppLocalizations.of(context).account;
     final letter = (fullName ?? handle ?? nothing).characters.first;
 
+    final onPhoto = this.onPhoto;
+    final avatar = UserAvatar(
+      photoUrl: account.photoUrl,
+      letter: capitalizeFirst(
+        letter,
+        Localizations.localeOf(context).languageCode,
+      ),
+    );
+
     return Column(
       spacing: ProfileLayout.textGap,
       children: [
-        UserAvatar(
-          photoUrl: account.user?.photoUrl,
-          letter: capitalizeFirst(
-            letter,
-            Localizations.localeOf(context).languageCode,
+        if (onPhoto == null)
+          avatar
+        else
+          AvatarButton(
+            avatar: avatar,
+            hasPhoto: account.photoUrl != null,
+            onTap: onPhoto,
           ),
-        ),
         const SizedBox(height: AppSpacing.gap6),
         Semantics(
           header: true,

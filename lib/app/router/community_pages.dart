@@ -1,0 +1,20 @@
+import 'package:go_router/go_router.dart';
+import 'package:mise/app/router/page_above.dart';
+import 'package:mise/app/router/routes.dart';
+import 'package:mise/app/router/stacked_page.dart';
+import 'package:mise/features/community/presentation/screens/author_screen.dart';
+import 'package:mise/features/community/presentation/screens/friends_screen.dart';
+
+/// Finding friends, and the public profile of one user.
+final List<RouteBase> communityPages = [
+  pageAbove(AppRoute.friends, const FriendsScreen()),
+  GoRoute(
+    path: AppRoute.author.path,
+    name: AppRoute.author.name,
+    pageBuilder: (context, state) => stackedPage(
+      context,
+      state,
+      AuthorScreen(handle: state.pathParameters['handle'] ?? ''),
+    ),
+  ),
+];

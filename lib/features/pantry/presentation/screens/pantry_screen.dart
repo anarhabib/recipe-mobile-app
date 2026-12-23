@@ -9,6 +9,7 @@ import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/add_choice_row.dart';
+import 'package:mise/core/widgets/glass_search_field.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
@@ -17,7 +18,6 @@ import 'package:mise/features/pantry/presentation/widgets/pantry_chips.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_header.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_search_field.dart';
 
 /// My pantry: tap the ingredients that are at home. Every recipe then
 /// starts with them ticked. Opened from Profile.
@@ -71,7 +71,13 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
                   unawaited(context.pushNamed(AppRoute.fridgePhoto.name)),
             ),
           ),
-        RiseIn(order: 1, child: PantrySearchField(controller: _search)),
+        RiseIn(
+          order: 1,
+          child: GlassSearchField(
+            controller: _search,
+            hint: texts.pantrySearch,
+          ),
+        ),
         RiseIn(
           order: 2,
           child: ingredients.when(

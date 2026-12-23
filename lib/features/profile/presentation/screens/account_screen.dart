@@ -14,6 +14,7 @@ import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/domain/entities/account_state.dart';
 import 'package:mise/features/profile/presentation/back_to_profile.dart';
+import 'package:mise/features/profile/presentation/change_avatar.dart';
 import 'package:mise/features/profile/presentation/widgets/account_button.dart';
 import 'package:mise/features/profile/presentation/widgets/account_glass_button.dart';
 import 'package:mise/features/profile/presentation/widgets/account_problem_note.dart';
@@ -96,7 +97,15 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     return LightPage(
       onBack: () => backToProfile(context),
       children: [
-        RiseIn(child: UserHeader(account: account, showsEmail: true)),
+        RiseIn(
+          child: UserHeader(
+            account: account,
+            showsEmail: true,
+            onPhoto: account.profile == null
+                ? null
+                : () => changeAvatar(context, ref),
+          ),
+        ),
         if (account.needsHandle)
           RiseIn(
             order: 1,

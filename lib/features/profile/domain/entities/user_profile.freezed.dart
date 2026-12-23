@@ -19,7 +19,8 @@ mixin _$UserProfile {
 /// The id of the account.
  String get id;/// The unique name, without the @. Null until the user has picked one:
 /// the server has no row for them yet.
- String? get handle;/// Only the server changes it. A plan this app doesn't know is free.
+ String? get handle;/// The file name of the photo the user picked. Null without one.
+ String? get photo;/// Only the server changes it. A plan this app doesn't know is free.
 @JsonKey(unknownEnumValue: UserPlan.free) UserPlan get plan;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
@@ -34,20 +35,20 @@ $UserProfileCopyWith<UserProfile> get copyWith => _$UserProfileCopyWithImpl<User
 @override
 bool operator ==(Object other) {
   final _this = this as UserProfile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.handle, _this.handle) || other.handle == _this.handle)&&(identical(other.plan, _this.plan) || other.plan == _this.plan));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.handle, _this.handle) || other.handle == _this.handle)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.plan, _this.plan) || other.plan == _this.plan));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserProfile;
-  return Object.hash(runtimeType,_this.id,_this.handle,_this.plan);
+  return Object.hash(runtimeType,_this.id,_this.handle,_this.photo,_this.plan);
 }
 
 @override
 String toString() {
   final _this = this as UserProfile;
-  return 'UserProfile(id: ${_this.id}, handle: ${_this.handle}, plan: ${_this.plan})';
+  return 'UserProfile(id: ${_this.id}, handle: ${_this.handle}, photo: ${_this.photo}, plan: ${_this.plan})';
 }
 
 
@@ -58,7 +59,7 @@ abstract mixin class $UserProfileCopyWith<$Res>  {
   factory $UserProfileCopyWith(UserProfile value, $Res Function(UserProfile) _then) = _$UserProfileCopyWithImpl;
 @useResult
 $Res call({
- String id, String? handle,@JsonKey(unknownEnumValue: UserPlan.free) UserPlan plan
+ String id, String? handle, String? photo,@JsonKey(unknownEnumValue: UserPlan.free) UserPlan plan
 });
 
 
@@ -75,10 +76,11 @@ class _$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? handle = freezed,Object? plan = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? handle = freezed,Object? photo = freezed,Object? plan = null,}) {
   return _then(UserProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,handle: freezed == handle ? _self.handle : handle // ignore: cast_nullable_to_non_nullable
+as String?,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
 as String?,plan: null == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
 as UserPlan,
   ));
@@ -165,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? handle, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? handle,  String? photo, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.id,_that.handle,_that.plan);case _:
+return $default(_that.id,_that.handle,_that.photo,_that.plan);case _:
   return orElse();
 
 }
@@ -186,10 +188,10 @@ return $default(_that.id,_that.handle,_that.plan);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? handle, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? handle,  String? photo, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile():
-return $default(_that.id,_that.handle,_that.plan);case _:
+return $default(_that.id,_that.handle,_that.photo,_that.plan);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +208,10 @@ return $default(_that.id,_that.handle,_that.plan);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? handle, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? handle,  String? photo, @JsonKey(unknownEnumValue: UserPlan.free)  UserPlan plan)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.id,_that.handle,_that.plan);case _:
+return $default(_that.id,_that.handle,_that.photo,_that.plan);case _:
   return null;
 
 }
@@ -221,7 +223,7 @@ return $default(_that.id,_that.handle,_that.plan);case _:
 @JsonSerializable()
 
 class _UserProfile implements UserProfile {
-  const _UserProfile({required this.id, this.handle, @JsonKey(unknownEnumValue: UserPlan.free) this.plan = UserPlan.free});
+  const _UserProfile({required this.id, this.handle, this.photo, @JsonKey(unknownEnumValue: UserPlan.free) this.plan = UserPlan.free});
   factory _UserProfile.fromJson(Map<String, dynamic> json) => _$UserProfileFromJson(json);
 
 /// The id of the account.
@@ -229,6 +231,8 @@ class _UserProfile implements UserProfile {
 /// The unique name, without the @. Null until the user has picked one:
 /// the server has no row for them yet.
 @override final  String? handle;
+/// The file name of the photo the user picked. Null without one.
+@override final  String? photo;
 /// Only the server changes it. A plan this app doesn't know is free.
 @override@JsonKey(unknownEnumValue: UserPlan.free) final  UserPlan plan;
 
@@ -245,18 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.handle, handle) || other.handle == handle)&&(identical(other.plan, plan) || other.plan == plan));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.handle, handle) || other.handle == handle)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.plan, plan) || other.plan == plan));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,handle,plan);
+    return Object.hash(runtimeType,id,handle,photo,plan);
 }
 
 @override
 String toString() {
-    return 'UserProfile(id: $id, handle: $handle, plan: $plan)';
+    return 'UserProfile(id: $id, handle: $handle, photo: $photo, plan: $plan)';
 }
 
 
@@ -267,7 +271,7 @@ abstract mixin class _$UserProfileCopyWith<$Res> implements $UserProfileCopyWith
   factory _$UserProfileCopyWith(_UserProfile value, $Res Function(_UserProfile) _then) = __$UserProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? handle,@JsonKey(unknownEnumValue: UserPlan.free) UserPlan plan
+ String id, String? handle, String? photo,@JsonKey(unknownEnumValue: UserPlan.free) UserPlan plan
 });
 
 
@@ -284,10 +288,11 @@ class __$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? handle = freezed,Object? plan = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? handle = freezed,Object? photo = freezed,Object? plan = null,}) {
   return _then(_UserProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,handle: freezed == handle ? _self.handle : handle // ignore: cast_nullable_to_non_nullable
+as String?,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
 as String?,plan: null == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
 as UserPlan,
   ));

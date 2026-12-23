@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
+import 'package:mise/core/flags/feature.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/app_language.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -115,9 +117,22 @@ class _Content extends ConsumerWidget {
             onTap: () => unawaited(context.pushNamed(AppRoute.ownRecipes.name)),
           ),
         ),
+        if (ref.watch(featureFlagsProvider).isOn(Feature.community)) ...[
+          const SizedBox(height: AppSpacing.gap10),
+          RiseIn(
+            order: 5,
+            child: ProfileLinkRow(
+              icon: Icons.group_outlined,
+              iconColor: Theme.of(context).colorScheme.primary,
+              title: texts.friends,
+              detail: texts.friendsDetail,
+              onTap: () => unawaited(context.pushNamed(AppRoute.friends.name)),
+            ),
+          ),
+        ],
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 5,
+          order: 6,
           child: ProfileLinkRow(
             icon: Icons.kitchen_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
@@ -128,7 +143,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 6,
+          order: 7,
           child: ProfileLinkRow(
             icon: Icons.flag_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
@@ -141,7 +156,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 7,
+          order: 8,
           child: HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),
             onTap: ref.read(healthyOnlyProvider.notifier).toggle,

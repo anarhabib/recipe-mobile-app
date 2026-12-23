@@ -21,6 +21,7 @@ import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/data/plan_day.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_loading.dart';
@@ -155,8 +156,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final languageCode = ref.watch(appLocaleProvider).languageCode;
     final recipe = detail.value?.recipe ?? widget.initialRecipe;
     final own = ref.watch(shownOwnRecipeProvider(widget.recipeId));
-    // Nobody else can open an own recipe, so there is nothing to share.
-    final canShare = recipe != null && OwnRecipe.idIn(recipe.id) == null;
+    // A user's recipe has no page that everybody can open.
+    final canShare = recipe != null && !UserRecipeId.isUsers(recipe.id);
 
     return RecipeDetailScaffold(
       recipe: recipe,

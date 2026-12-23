@@ -48,6 +48,7 @@ const Map<String, SyncRow> _rows = {
       {'text': 'Xəmiri yoğur.', 'timer_minutes': 20},
       {'text': 'Sacda bişir.', 'timer_minutes': null},
     ],
+    'visibility': 'followers',
     'is_hidden': false,
   },
   'meal_logs': {

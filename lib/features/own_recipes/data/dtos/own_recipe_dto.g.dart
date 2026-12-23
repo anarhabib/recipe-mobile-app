@@ -36,6 +36,10 @@ _OwnRecipeDto _$OwnRecipeDtoFromJson(Map<String, dynamic> json) =>
                 .toList(),
           ),
           isHidden: $checkedConvert('is_hidden', (v) => v as bool),
+          visibility: $checkedConvert(
+            'visibility',
+            (v) => v as String? ?? 'private',
+          ),
         );
         return val;
       },
@@ -59,4 +63,5 @@ Map<String, dynamic> _$OwnRecipeDtoToJson(_OwnRecipeDto instance) =>
       'lines': instance.lines,
       'steps': instance.steps,
       'is_hidden': instance.isHidden,
+      'visibility': instance.visibility,
     };

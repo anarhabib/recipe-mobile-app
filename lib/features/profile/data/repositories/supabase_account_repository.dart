@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
 import 'package:mise/core/errors/account_problem.dart';
@@ -6,6 +7,7 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/photos/own_photo_remote.dart';
 import 'package:mise/features/profile/data/sources/account_failures.dart';
+import 'package:mise/features/profile/data/sources/avatar_remote.dart';
 import 'package:mise/features/profile/domain/entities/account_change.dart';
 import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
 import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
@@ -16,18 +18,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Accounts with Supabase Auth, and the table `profiles`.
 class SupabaseAccountRepository implements AccountRepository {
-  const new(this._client, {required this._photos});
+  const new(this._client, {required this._photos, required this._avatars});
 
   /// Brings the user back from an email or the browser. The same address is
   /// in AndroidManifest.xml, in Info.plist and in Supabase's redirect URLs.
   static const _backToApp = 'nush://account';
 
   static const _timeout = Duration(seconds: 15);
-  static const _profileColumns = 'id, handle, plan';
+  static const _profileColumns = 'id, handle, plan, photo';
   static final _log = Logger('SupabaseAccountRepository');
 
   final SupabaseClient _client;
   final OwnPhotoRemote _photos;
+  final AvatarRemote _avatars;
 
   GoTrueClient get _auth => _client.auth;
 
@@ -126,6 +129,16 @@ class SupabaseAccountRepository implements AccountRepository {
   }
 
   @override
+  Future<Result<UserProfile>> changePhoto(Uint8List? jpeg) {
+    return _run(() async {
+      final profile = await _loadProfile();
+      await _avatars.replace(profile.id, jpeg);
+
+      return await _loadProfile();
+    });
+  }
+
+  @override
   Future<void> logOut() async {
     // The phone forgets the user first, and only then the server is told.
     final result = await _run(_auth.signOut);
@@ -139,7 +152,10 @@ class SupabaseAccountRepository implements AccountRepository {
     final result = await _run(() async {
       // Before the account: afterwards nobody may delete them.
       final userId = _auth.currentUser?.id;
-      if (userId != null) await _photos.removeAll(userId);
+      if (userId != null) {
+        await _photos.removeAll(userId);
+        await _avatars.removeAll(userId);
+      }
 
       await _client.rpc<void>('delete_my_account');
     });

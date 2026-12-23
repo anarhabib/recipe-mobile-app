@@ -18,7 +18,8 @@ abstract final class CategoryFilter {
   ///
   /// For [MealCategory.pantry] they are the ones that need nothing but
   /// [pantryIds]. For [MealCategory.goals] they fit [left], what is left
-  /// of today's goals, the best first. For [MealCategory.kitchens] they are
+  /// of today's goals, the best first. [MealCategory.friends] has none here:
+  /// its recipes aren't the app's. For [MealCategory.kitchens] they are
   /// the recipes of the kitchen with [kitchenId], or none when no kitchen is
   /// picked.
   static List<Recipe> recipesFor(
@@ -36,6 +37,7 @@ abstract final class CategoryFilter {
 
     return switch (category) {
       .pantry => PantryMatch.ready(recipes, pantryIds),
+      .friends => const [],
       .goals => GoalFit.suggest(recipes, left),
       .bowl => tagged(.bowl),
       .fit => recipes.where(isFit).toList(),

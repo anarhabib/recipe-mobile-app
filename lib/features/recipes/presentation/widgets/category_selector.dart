@@ -50,6 +50,7 @@ class CategorySelector extends StatelessWidget {
                 label: RecipeLabels.mealCategory(texts, category),
                 photo: switch (category) {
                   .pantry => const _IconCover(Icons.kitchen_outlined),
+                  .friends => const _IconCover(Icons.group_outlined),
                   .goals => const _IconCover(Icons.track_changes_rounded),
                   .kitchens => KitchenCollage(recipes: collage),
                   _ => _CoverPhoto(recipe: coverOf(category)),

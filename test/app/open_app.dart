@@ -17,6 +17,8 @@ import 'package:mise/core/utils/link_opener.dart';
 import 'package:mise/core/utils/text_sharer.dart';
 import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
+import 'package:mise/features/community/domain/repositories/community_repository.dart';
 import 'package:mise/features/cooking/data/screen_awake.dart';
 import 'package:mise/features/cooking/data/timer_alarm.dart';
 import 'package:mise/features/cooking/data/timer_notices.dart';
@@ -29,6 +31,7 @@ import 'package:mise/features/nutrition/data/repositories/meal_log_repository_pr
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
+import 'package:mise/features/profile/data/avatar_maker.dart';
 import 'package:mise/features/profile/data/avatar_source.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
@@ -44,6 +47,7 @@ import 'package:mise/features/stories/domain/story_sharer.dart';
 
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
+import 'fake_community_repository.dart';
 import 'fake_goal_notifier.dart';
 import 'fake_photo.dart';
 import 'fake_sync_remote.dart';
@@ -97,7 +101,9 @@ void usePhone(WidgetTester tester) {
 /// [stories] replaces how a story card leaves the app, and [takePhoto] the
 /// camera. [foodAi] replaces the AI, and [takeFoodPhoto] its camera.
 /// [pickOwnPhoto] replaces the camera and the gallery for own recipes.
-/// [feedback] replaces where feedback about recipes goes.
+/// [feedback] replaces where feedback about recipes goes, and [community]
+/// the server with other users. [makeAvatar] replaces how a profile photo is
+/// made small.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -123,6 +129,8 @@ Widget testApp({
   FoodPhotoTaker? takeFoodPhoto,
   OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
+  CommunityRepository? community,
+  AvatarMaker? makeAvatar,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -169,6 +177,13 @@ Widget testApp({
         ownPhotoPickerProvider.overrideWithValue(pickOwnPhoto),
       if (feedback != null)
         recipeFeedbackRepositoryProvider.overrideWithValue(feedback),
+      communityRepositoryProvider.overrideWithValue(
+        community ?? FakeCommunityRepository(),
+      ),
+      // Tests have no second thread to make it on.
+      avatarMakerProvider.overrideWithValue(
+        makeAvatar ?? (photo) async => photo,
+      ),
       if (stories != null) storySharerProvider.overrideWithValue(stories),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
@@ -212,6 +227,8 @@ Future<void> openApp(
   FoodPhotoTaker? takeFoodPhoto,
   OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
+  CommunityRepository? community,
+  AvatarMaker? makeAvatar,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -237,6 +254,8 @@ Future<void> openApp(
       takeFoodPhoto: takeFoodPhoto,
       pickOwnPhoto: pickOwnPhoto,
       feedback: feedback,
+      community: community,
+      makeAvatar: makeAvatar,
       features: features,
     ),
   );

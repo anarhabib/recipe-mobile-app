@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/nutrition/data/dtos/own_meal_line_dto.dart';
 import 'package:mise/features/own_recipes/data/dtos/own_step_dto.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 
@@ -24,6 +25,9 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
     required List<OwnMealLineDto> lines,
     required List<OwnStepDto> steps,
     required bool isHidden,
+
+    /// Recipes saved before there was a choice are private.
+    @Default('private') String visibility,
   }) = _OwnRecipeDto;
 
   const new _();
@@ -43,6 +47,7 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
       lines: [for (final line in recipe.lines) OwnMealLineDto.fromEntity(line)],
       steps: [for (final step in recipe.steps) OwnStepDto.fromEntity(step)],
       isHidden: recipe.isHidden,
+      visibility: recipe.audience.code,
     );
   }
 
@@ -63,6 +68,7 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
       lines: [for (final line in lines) line.toEntity()],
       steps: [for (final step in steps) step.toEntity()],
       isHidden: isHidden,
+      audience: RecipeAudience.fromCode(visibility),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
 import 'package:mise/core/errors/result.dart';
@@ -68,6 +69,18 @@ class AccountStore extends _$AccountStore {
   Future<Result<UserProfile>> pickHandle(String handle) async {
     final user = state.user;
     final result = await ref.read(accountRepositoryProvider).pickHandle(handle);
+
+    if (result case Ok(:final value)) {
+      if (ref.mounted && state.user?.id == user?.id) _setProfile(value);
+    }
+
+    return result;
+  }
+
+  /// Makes [jpeg] the user's photo, or takes the photo away.
+  Future<Result<void>> changePhoto(Uint8List? jpeg) async {
+    final user = state.user;
+    final result = await ref.read(accountRepositoryProvider).changePhoto(jpeg);
 
     if (result case Ok(:final value)) {
       if (ref.mounted && state.user?.id == user?.id) _setProfile(value);

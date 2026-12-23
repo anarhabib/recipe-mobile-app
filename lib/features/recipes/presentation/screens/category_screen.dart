@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/community/data/discover_friends.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_list_page.dart';
@@ -23,27 +25,33 @@ class CategoryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
     final languageCode = ref.watch(appLocaleProvider).languageCode;
+    final friends = ref.watch(discoverFriendsProvider);
+    DiscoverState picked(DiscoverState state) => _picked(state, friends);
 
     return RecipeListPage(
       titleOf: (state) => state == null
           ? ''
-          : CategoryTitle.textOf(texts, _picked(state), languageCode),
-      recipesOf: (state) => _picked(state).shown,
-      missingOf: (state, recipe) => _picked(state).missingOf(recipe),
+          : CategoryTitle.textOf(texts, picked(state), languageCode),
+      recipesOf: (state) => picked(state).shown,
+      missingOf: (state, recipe) => picked(state).missingOf(recipe),
       moreTitle: texts.pantryAlmostReady,
-      moreOf: (state) => _picked(state).almostReady,
-      emptyText: categoryName == MealCategory.pantry.name
-          ? texts.pantryNothingReady
-          : texts.discoverNoRecipes,
+      moreOf: (state) => picked(state).almostReady,
+      emptyText: switch (MealCategory.values.asNameMap()[categoryName]) {
+        .pantry => texts.pantryNothingReady,
+        .friends => texts.friendsDeckEmpty,
+        _ => texts.discoverNoRecipes,
+      },
       backTo: AppRoute.discover,
     );
   }
 
   /// Discover's data with this page's own choice, whatever Discover shows.
-  DiscoverState _picked(DiscoverState state) {
-    return state.copyWith(
+  DiscoverState _picked(DiscoverState state, List<Recipe>? friends) {
+    final picked = state.copyWith(
       category: MealCategory.values.asNameMap()[categoryName] ?? .bowl,
       selectedKitchenId: kitchenId ?? state.kitchens.first.id,
     );
+
+    return picked.withFriends(friends);
   }
 }

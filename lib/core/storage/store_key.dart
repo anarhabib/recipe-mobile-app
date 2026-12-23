@@ -33,6 +33,9 @@ enum StoreKey {
   /// The recipes the user wrote, newest first, as JSON.
   ownRecipes,
 
+  /// What the people the user follows have shared, newest first, as JSON.
+  friendRecipes,
+
   /// The file names of own recipe photos the account has, and of the ones
   /// still to delete there, as JSON lists.
   sentOwnPhotos,

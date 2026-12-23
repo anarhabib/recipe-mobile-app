@@ -15,6 +15,9 @@ abstract class UserProfile with _$UserProfile {
     /// the server has no row for them yet.
     String? handle,
 
+    /// The file name of the photo the user picked. Null without one.
+    String? photo,
+
     /// Only the server changes it. A plan this app doesn't know is free.
     @Default(UserPlan.free)
     @JsonKey(unknownEnumValue: UserPlan.free)

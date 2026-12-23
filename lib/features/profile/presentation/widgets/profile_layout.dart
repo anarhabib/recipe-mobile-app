@@ -35,6 +35,11 @@ abstract final class ProfileLayout {
   /// The round photo of the user.
   static const avatar = 88.0;
 
+  /// The camera on the edge of the user's own photo.
+  static const cameraBadge = 30.0;
+  static const cameraIcon = 16.0;
+  static const cameraRing = 2.0;
+
   // Account pages.
   static const fieldInset = 20.0;
   static const fieldIcon = 22.0;

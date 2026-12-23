@@ -361,6 +361,8 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 
 **Built (private part, 2026-12-22):** `design/screens/OwnRecipe.dc.html` is the approved design for "Reseptlərim", the form and the step sheet, and wins over points 1 to 7 below. Different from them: the numbers stand on the dark `NumbersCard` of own meals, and a step is written in a sheet with its timer. Back keeps an unfinished recipe as a draft (white "Qaralama" pill on its card), so there is no draft button; a finished recipe with changes asks first (`AskSheet`, ink). Without point 8 yet: everything is private, which a lock line under the title says.
 
+**Built (profile and follow, 2026-12-23):** the canvas https://claude.ai/code/artifact/15a2b40b-bb19-471e-99a0-44efaf7c30ce has `AuthorProfile` and `Friends`. Different from the text below for now: the third number is "İzləyir" until cooking is counted, there are no badges, the recipes use the normal photo cards (`RecipeCardColumn`), ⋯ has only Blokla, and the Dostlardan chip has an icon like the pantry's. "Kim görür" is two pills, Yalnız mən and İzləyicilər, and shows only to a user with a `@name`. The user's own photo has a small ink camera on its edge (`AvatarButton`), on Profile, on the account page and on their public profile.
+
 **New recipe** (Profile → "Reseptlərim" → +, or "Remiks et"; a light page above the tabs). One scrolling column of glass cards, each with a section title:
 1. **Photo:** a 4:3 glass drop area (radius 30) with a camera icon and "Şəkil əlavə et" (camera or gallery). After picking, the photo fills it with a dark glass "Dəyiş" pill at the bottom left.
 2. **Name:** a 52 px glass text field.

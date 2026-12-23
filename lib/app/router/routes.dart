@@ -48,6 +48,14 @@ enum AppRoute {
   /// The recipes the user wrote. Open it with `pushNamed` from Profile.
   ownRecipes('/profile/recipes'),
 
+  /// Finding friends, and the people the user follows. Open it with
+  /// `pushNamed` from Profile.
+  friends('/profile/friends'),
+
+  /// The public profile of one user, by their `@name` without the @. Open it
+  /// with `openAuthor`.
+  author('/u/:handle'),
+
   /// Writing a recipe. To change a saved one, give its id as the query
   /// parameter [ownRecipeId]. Gives true when the recipe was deleted.
   ownRecipe('/own-recipe'),

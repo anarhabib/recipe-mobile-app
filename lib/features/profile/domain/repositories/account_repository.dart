@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/profile/domain/entities/account_change.dart';
 import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
@@ -34,6 +36,10 @@ abstract interface class AccountRepository {
   Future<Result<UserProfile>> loadProfile();
 
   Future<Result<UserProfile>> pickHandle(String handle);
+
+  /// Makes [jpeg] the photo that others see too, or takes it away when it
+  /// is null. Gives the changed profile.
+  Future<Result<UserProfile>> changePhoto(Uint8List? jpeg);
 
   /// Always works on this phone, also without internet.
   Future<void> logOut();
