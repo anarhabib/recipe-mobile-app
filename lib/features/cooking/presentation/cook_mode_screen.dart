@@ -18,6 +18,9 @@ import 'package:mise/features/cooking/presentation/widgets/cook_scaffold.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_steps.dart';
 import 'package:mise/features/cooking/presentation/widgets/cook_top_bar.dart';
 import 'package:mise/features/cooking/presentation/widgets/exact_alarm_sheet.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
+import 'package:mise/features/pantry/presentation/used_up_sheet.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// How to make: one step at a time, in large text on a dark screen, with a
 /// timer for the steps that need one.
@@ -36,11 +39,31 @@ class CookModeScreen extends ConsumerWidget {
     }
   }
 
+  /// Asks what ran out, when something at home was cooked with.
+  Future<void> _askUsedUp(BuildContext context, WidgetRef ref) async {
+    final session = ref.read(cookModeControllerProvider(recipeId)).value;
+    final atHome = ref.read(pantryIdsProvider);
+    final used = [
+      for (final line in session?.recipe.ingredients ?? <RecipeIngredient>[])
+        if (atHome.contains(line.ingredient.id)) line.ingredient,
+    ];
+    if (used.isEmpty) return;
+
+    await showUsedUpSheet(
+      context,
+      ingredients: used,
+      languageCode: ref.read(appLocaleProvider).languageCode,
+    );
+  }
+
   /// Logs the meal, then offers to share it as a story. Closing that page
   /// goes to the Diary.
-  void _finish(BuildContext context, WidgetRef ref) {
+  Future<void> _finish(BuildContext context, WidgetRef ref) async {
     final controller = ref.read(cookModeControllerProvider(recipeId).notifier);
     unawaited(controller.logMeal());
+    await _askUsedUp(context, ref);
+    if (!context.mounted) return;
+
     context.pushReplacementNamed(
       AppRoute.cooked.name,
       pathParameters: {'id': recipeId},
@@ -81,7 +104,7 @@ class CookModeScreen extends ConsumerWidget {
       onToggleTimer: hasPanes
           ? null
           : () => unawaited(_toggleTimer(context, ref)),
-      onDone: () => _finish(context, ref),
+      onDone: () => unawaited(_finish(context, ref)),
       showsList: WindowSize.of(context).isExpanded,
     );
 

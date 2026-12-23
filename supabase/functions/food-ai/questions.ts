@@ -91,9 +91,11 @@ function fridge(catalog: Catalog): Question {
   return {
     text: `Look at the photo of a fridge, a shelf or a table with groceries.
 ${ignoreWriting}
-List the ids of the foods that you can really see or read on a package. Use
-only ids from INGREDIENTS. Leave out what you only guess. When there is no
-food, give an empty list.
+- ingredient_ids: the foods that you can really see or read on a package.
+- unsure_ids: foods that are probably there but you can't tell for sure, such
+  as something half hidden or in a closed box. The user checks these.
+Use only ids from INGREDIENTS. Leave out what you can't see at all. When there
+is no food, give empty lists.
 
 INGREDIENTS
 ${listed(known)}`,
@@ -101,8 +103,9 @@ ${listed(known)}`,
       type: 'object',
       properties: {
         ingredient_ids: { type: 'array', maxItems: 60, items: text },
+        unsure_ids: { type: 'array', maxItems: 20, items: text },
       },
-      required: ['ingredient_ids'],
+      required: ['ingredient_ids', 'unsure_ids'],
     },
   };
 }

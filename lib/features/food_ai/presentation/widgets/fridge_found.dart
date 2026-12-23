@@ -2,45 +2,46 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/at_home_chip.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/wide_button.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:mise/features/food_ai/presentation/widgets/fridge_chips.dart';
+import 'package:mise/features/food_ai/presentation/widgets/quiet_button.dart';
 import 'package:mise/features/food_ai/presentation/widgets/quiet_note.dart';
 import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/nutrition/data/all_ingredients.dart';
 
-/// What the AI saw in the fridge, all ticked. The user takes out what is
-/// wrong and puts the rest into My pantry.
+/// What the AI saw, ticked, and what it isn't sure of, unticked. The user
+/// corrects the list, takes more photos and puts it into My pantry.
 /// Design: `design/screens/AiPhoto.dc.html`, screen 6.
-class FridgeFound extends ConsumerStatefulWidget {
+class FridgeFound extends ConsumerWidget {
   const new({
-    required this.ingredientIds,
+    required this.scan,
+    required this.picked,
     required this.languageCode,
+    required this.onToggle,
+    required this.onAnotherPhoto,
+    required this.onAddByHand,
     required this.onAdd,
     super.key,
   });
 
-  final Set<String> ingredientIds;
+  final FridgeScan scan;
+
+  /// Also what was added by hand.
+  final Set<String> picked;
   final String languageCode;
-  final ValueChanged<Set<String>> onAdd;
+  final ValueChanged<String> onToggle;
+  final VoidCallback onAnotherPhoto;
+  final VoidCallback onAddByHand;
+  final VoidCallback onAdd;
 
   @override
-  ConsumerState<FridgeFound> createState() => _FridgeFoundState();
-}
-
-class _FridgeFoundState extends ConsumerState<FridgeFound> {
-  late final Set<String> _picked = {...widget.ingredientIds};
-
-  void _toggle(String id) {
-    setState(() {
-      if (!_picked.remove(id)) _picked.add(id);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
     final all = ref.watch(allIngredientsProvider).value ?? const [];
+    final unsure = scan.unsureIds;
+    final listed = {...scan.seenIds, ...picked}.difference(unsure);
 
     return Column(
       crossAxisAlignment: .stretch,
@@ -56,29 +57,48 @@ class _FridgeFoundState extends ConsumerState<FridgeFound> {
         RiseIn(order: 2, child: QuietNote(texts.fridgeFoundNote)),
         RiseIn(
           order: 3,
-          child: Wrap(
-            spacing: AppSpacing.gap8,
-            runSpacing: AppSpacing.gap6,
-            children: [
-              for (final ingredient in all)
-                if (widget.ingredientIds.contains(ingredient.id))
-                  AtHomeChip(
-                    key: ValueKey(ingredient.id),
-                    name: ingredient.name.resolve(widget.languageCode),
-                    icon: ingredient.icon,
-                    color: Color(ingredient.color),
-                    isAtHome: _picked.contains(ingredient.id),
-                    onTap: () => _toggle(ingredient.id),
-                  ),
+          child: FridgeChips(
+            ingredients: [
+              for (final one in all)
+                if (listed.contains(one.id)) one,
             ],
+            picked: picked,
+            languageCode: languageCode,
+            onToggle: onToggle,
           ),
         ),
-        if (_picked.isNotEmpty)
+        if (unsure.isNotEmpty) ...[
+          RiseIn(order: 3, child: QuietNote(texts.fridgeUnsure)),
+          RiseIn(
+            order: 3,
+            child: FridgeChips(
+              ingredients: [
+                for (final one in all)
+                  if (unsure.contains(one.id)) one,
+              ],
+              picked: picked,
+              languageCode: languageCode,
+              onToggle: onToggle,
+            ),
+          ),
+        ],
+        RiseIn(
+          order: 4,
+          child: QuietButton(
+            label: texts.fridgeAnotherPhoto,
+            onTap: onAnotherPhoto,
+          ),
+        ),
+        RiseIn(
+          order: 4,
+          child: QuietButton(label: texts.fridgeAddByHand, onTap: onAddByHand),
+        ),
+        if (picked.isNotEmpty)
           RiseIn(
             order: 4,
             child: WideButton(
-              label: texts.fridgeAdd(_picked.length),
-              onTap: () => widget.onAdd(_picked),
+              label: texts.fridgeAdd(picked.length),
+              onTap: onAdd,
             ),
           ),
       ],

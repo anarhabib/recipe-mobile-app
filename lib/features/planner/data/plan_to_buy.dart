@@ -2,7 +2,7 @@ import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/domain/services/plan_shopping.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -20,7 +20,7 @@ List<BasketEntry> planToBuy(Ref ref) {
   return PlanShopping.entriesFor(
     plans: ref.watch(mealPlanStoreProvider),
     recipes: recipes,
-    pantryIds: ref.watch(pantryStoreProvider),
+    pantryIds: ref.watch(pantryIdsProvider),
     basket: basket,
     today: ref.watch(todayProvider),
   );

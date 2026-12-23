@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/nutrition/data/today_left.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/recipes/data/healthy_only.dart';
 import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
@@ -22,7 +22,7 @@ class DiscoverController extends _$DiscoverController {
     // Listened to, not watched: watching would load everything again and
     // forget the picked category at every change.
     ref
-      ..listen(pantryStoreProvider, (_, ids) => _usePantry(ids))
+      ..listen(pantryIdsProvider, (_, ids) => _usePantry(ids))
       ..listen(healthyOnlyProvider, (_, isOn) => _useHealthyOnly(isOn: isOn))
       // Coming back to Discover brings the news while the screen is being
       // built, and nothing may change then. So it waits until after that.
@@ -43,7 +43,7 @@ class DiscoverController extends _$DiscoverController {
       kitchens: kitchens,
       recipes: recipes,
       selectedKitchenId: kitchens.first.id,
-      pantryIds: ref.read(pantryStoreProvider),
+      pantryIds: ref.read(pantryIdsProvider),
       healthyOnly: ref.read(healthyOnlyProvider),
       left: ref.read(todayLeftProvider).value,
     );

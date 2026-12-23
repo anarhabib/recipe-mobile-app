@@ -98,7 +98,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PantryScreen), findsOneWidget);
 
+    await tester.tap(find.text('Əlavə et'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Avokado');
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(AtHomeChip, 'Avokado'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1 məhsul əlavə et'));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Geri'));
     await tester.pumpAndSettle();

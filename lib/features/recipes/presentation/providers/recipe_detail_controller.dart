@@ -6,6 +6,7 @@ import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/recipes/domain/services/recipe_start.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
@@ -39,7 +40,7 @@ class RecipeDetailController extends _$RecipeDetailController {
     // Read, not watched: this screen changes both, and watching would load
     // everything again at every change.
     final entries = await ref.read(basketStoreProvider.future);
-    final pantryIds = ref.read(pantryStoreProvider);
+    final pantryIds = ref.read(pantryIdsProvider);
     final start = RecipeStart.of(recipe, pantryIds: pantryIds, basket: entries);
 
     return RecipeDetailState(
@@ -96,9 +97,7 @@ class RecipeDetailController extends _$RecipeDetailController {
     if (current == null) return;
 
     ref.read(pantryStoreProvider.notifier).addAll(current.newAtHomeIds);
-    state = AsyncData(
-      current.copyWith(pantryIds: ref.read(pantryStoreProvider)),
-    );
+    state = AsyncData(current.copyWith(pantryIds: ref.read(pantryIdsProvider)));
   }
 
   /// Puts the missing ingredients into the basket, for the picked servings.

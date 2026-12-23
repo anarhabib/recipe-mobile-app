@@ -160,10 +160,10 @@ void main() {
           ..toggleHave('ghee');
         expect(current().newAtHomeIds, {'ghee'});
         // A tick is only for this recipe until it is kept.
-        expect(container.read(pantryStoreProvider), {'saffron'});
+        expect(container.read(pantryStoreProvider).keys, {'saffron'});
 
         controller().keepInPantry();
-        expect(container.read(pantryStoreProvider), {'saffron', 'ghee'});
+        expect(container.read(pantryStoreProvider).keys, {'saffron', 'ghee'});
         expect(current().newAtHomeIds, isEmpty);
         expect(current().haveIds, {'ghee'});
       },

@@ -48,4 +48,4 @@ final class PantryIdeaProvider
   }
 }
 
-String _$pantryIdeaHash() => r'b6b028e6d66f95f656bcbcfae1c9054f87cfb03f';
+String _$pantryIdeaHash() => r'7e494ced5b1716205f20e7cbbeda01247693a011';

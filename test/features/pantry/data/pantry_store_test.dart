@@ -4,6 +4,7 @@ import 'package:mise/core/storage/local_store_provider.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
 
 void main() {
   late MemoryLocalStore phone;
@@ -24,8 +25,25 @@ void main() {
       ..addAll({'salt', 'onion', 'ghee'})
       ..toggle('onion');
 
-    expect(app.read(pantryStoreProvider), {'salt', 'ghee'});
-    expect(startApp().read(pantryStoreProvider), {'salt', 'ghee'});
+    expect(app.read(pantryStoreProvider).keys, {'salt', 'ghee'});
+    expect(startApp().read(pantryStoreProvider).keys, {'salt', 'ghee'});
+  });
+
+  test('running low is kept, and buying it again fills it up', () async {
+    await phone.write(StoreKey.pantry, '["milk"]');
+    final app = startApp();
+    final store = app.read(pantryStoreProvider.notifier)
+      ..setLow('milk', isLow: true)
+      ..setPlace('milk', PantryPlace.freezer);
+
+    expect(startApp().read(pantryStoreProvider)['milk']?.isLow, isTrue);
+
+    store.addAll({'milk'});
+    final milk = app.read(pantryStoreProvider)['milk']!;
+
+    expect(milk.isLow, isFalse);
+    expect(milk.addedAt, isNotNull);
+    expect(milk.place, PantryPlace.freezer);
   });
 
   test('an unreadable pantry starts empty', () async {

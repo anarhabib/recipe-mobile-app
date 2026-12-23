@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/switch_row.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/planner/data/menu_choices_store.dart';
 
 /// "Use what's at home" with its switch, on the week menu's sheet. While
@@ -16,7 +16,7 @@ class WeekMenuPantryRow extends ConsumerWidget {
 
   static Future<void> _pickFirst(BuildContext context, WidgetRef ref) async {
     await context.pushNamed(AppRoute.pantry.name);
-    if (!context.mounted || ref.read(pantryStoreProvider).isEmpty) return;
+    if (!context.mounted || ref.read(pantryIdsProvider).isEmpty) return;
 
     ref.read(menuChoicesStoreProvider.notifier).setUsesPantry(isOn: true);
   }
@@ -24,7 +24,7 @@ class WeekMenuPantryRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
-    final count = ref.watch(pantryStoreProvider).length;
+    final count = ref.watch(pantryIdsProvider).length;
     final isOn = count > 0 && ref.watch(menuChoicesStoreProvider).usesPantry;
 
     return SwitchRow(

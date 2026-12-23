@@ -16,8 +16,10 @@ import 'package:mise/features/basket/presentation/providers/basket_controller.da
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_body.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_header.dart';
+import 'package:mise/features/basket/presentation/widgets/basket_home.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_loading.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_message.dart';
+import 'package:mise/features/basket/presentation/widgets/basket_mode_switch.dart';
 import 'package:mise/features/basket/presentation/widgets/plan_to_basket_card.dart';
 import 'package:mise/features/basket/presentation/widgets/share_bar.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_card.dart';
@@ -28,11 +30,19 @@ import 'package:mise/features/planner/domain/services/plan_shopping.dart';
 /// that shares it.
 /// Design: `docs/DESIGN.md` §5 for the list, and
 /// `design/screens/Basket.dc.html` for the rest.
-class BasketScreen extends ConsumerWidget {
+class BasketScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BasketScreen> createState() => _BasketScreenState();
+}
+
+class _BasketScreenState extends ConsumerState<BasketScreen> {
+  /// Whether "At home" is shown instead of the shopping list.
+  var _showsHome = false;
+
+  @override
+  Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final basket = ref.watch(basketControllerProvider);
 
@@ -43,27 +53,35 @@ class BasketScreen extends ConsumerWidget {
           crossAxisAlignment: .stretch,
           children: [
             BasketHeader(
-              state: basket.value,
+              // The count and the bin belong to the shopping list.
+              state: _showsHome ? null : basket.value,
               onClear: () async {
                 final controller = ref.read(basketControllerProvider.notifier);
                 if (await askToClearBasket(context)) controller.clear();
               },
             ),
+            BasketModeSwitch(
+              toBuyCount: basket.value?.leftCount ?? 0,
+              showsHome: _showsHome,
+              onChanged: (showsHome) => setState(() => _showsHome = showsHome),
+            ),
             Expanded(
-              child: basket.when(
-                data: (state) => _Content(state: state),
-                loading: () => const BasketLoading(),
-                error: (_, _) => SingleChildScrollView(
-                  child: BasketMessage(
-                    text: texts.basketLoadError,
-                    action: texts.retry,
-                    onAction: () => ref
-                      ..invalidate(basketRecipesProvider)
-                      ..invalidate(basketStoreProvider)
-                      ..invalidate(basketControllerProvider),
-                  ),
-                ),
-              ),
+              child: _showsHome
+                  ? const BasketHome()
+                  : basket.when(
+                      data: (state) => _Content(state: state),
+                      loading: () => const BasketLoading(),
+                      error: (_, _) => SingleChildScrollView(
+                        child: BasketMessage(
+                          text: texts.basketLoadError,
+                          action: texts.retry,
+                          onAction: () => ref
+                            ..invalidate(basketRecipesProvider)
+                            ..invalidate(basketStoreProvider)
+                            ..invalidate(basketControllerProvider),
+                        ),
+                      ),
+                    ),
             ),
           ],
         ),

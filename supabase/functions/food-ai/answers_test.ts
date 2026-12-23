@@ -71,7 +71,10 @@ Deno.test('a fridge gives only what My pantry has, each once', () => {
     ingredient_ids: ['eggs', 'eggs', 'cooked-buckwheat', 7, 'tomato'],
   }, catalog);
 
-  assertEquals(answer, { ingredient_ids: ['eggs', 'tomato'] });
+  assertEquals(answer, {
+    ingredient_ids: ['eggs', 'tomato'],
+    unsure_ids: [],
+  });
 });
 
 Deno.test('an idea needs a name, two ingredients and steps', () => {

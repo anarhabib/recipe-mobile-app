@@ -36,7 +36,7 @@ final class BasketControllerProvider
   BasketController create() => BasketController();
 }
 
-String _$basketControllerHash() => r'f8cee469818b1a6ecdd1908fc5e1afad05a8f0f4';
+String _$basketControllerHash() => r'b746c92283d3e1e36936efcc3bea8090a6d628e7';
 
 /// Shows the app's shopping list, and what to do with it.
 

@@ -6,11 +6,17 @@ import 'package:mise/core/theme/app_radii.dart';
 
 /// Opens [sheet] from below on the light background (smoothOut, no
 /// spring), like the own meal and plan sheets. Gives what the sheet pops
-/// with.
-Future<T?> showLightSheet<T>(BuildContext context, Widget sheet) {
+/// with. With [isOverTabs] it also covers the tab bar, for a tall sheet with
+/// a button at its bottom.
+Future<T?> showLightSheet<T>(
+  BuildContext context,
+  Widget sheet, {
+  bool isOverTabs = false,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
+    useRootNavigator: isOverTabs,
     useSafeArea: true,
     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),

@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
 import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
+import 'package:mise/features/pantry/data/low_items.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -29,7 +33,7 @@ class BasketController extends _$BasketController {
 
         state = AsyncData(current.withItems(ownItems: ownItems));
       })
-      ..listen(pantryStoreProvider, (_, pantryIds) {
+      ..listen(pantryIdsProvider, (_, pantryIds) {
         final current = state.value;
         if (current == null) return;
 
@@ -42,7 +46,7 @@ class BasketController extends _$BasketController {
     return BasketState(
       items: ref.read(shoppingListProvider) ?? const [],
       ownItems: ref.read(ownItemsProvider),
-      pantryIds: ref.read(pantryStoreProvider),
+      pantryIds: ref.read(pantryIdsProvider),
     );
   }
 
@@ -69,8 +73,12 @@ class BasketController extends _$BasketController {
   void addOwn(String text) => ref.read(ownItemsProvider.notifier).add(text);
 
   /// Ticks one of the user's own things as bought, or unticks it.
+  /// Buying what was running low at home fills it up.
   void toggleOwn(OwnItem item) {
     ref.read(ownItemsProvider.notifier).toggle(item);
+    if (!item.isBought) {
+      unawaited(ref.read(lowItemsProvider).restockNamed(item.name));
+    }
   }
 
   void removeOwn(OwnItem item) {

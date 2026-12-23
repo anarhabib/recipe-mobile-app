@@ -83,7 +83,7 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
       onBack: _close,
       manualLabel: texts.platePhotoManual,
       onManual: _openMeal,
-      answerBuilder: (answer, _) => switch (answer.recipe) {
+      answerBuilder: (answer, _, _) => switch (answer.recipe) {
         final recipe? => PlateDish(
           recipe: recipe,
           portion: answer.portion,

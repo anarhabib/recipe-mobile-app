@@ -133,7 +133,7 @@ void main() {
     await pumpEventQueue();
 
     expect(favorites(other), ['dolma', 'plov']);
-    expect(other.read(pantryStoreProvider), {'salt'});
+    expect(other.read(pantryStoreProvider).keys, {'salt'});
     expect(other.read(ownItemsProvider), app.read(ownItemsProvider));
     expect(other.read(basketStoreProvider).value, [entry]);
     expect(other.read(dailyGoalsStoreProvider).picked, {Nutrient.protein: 55});

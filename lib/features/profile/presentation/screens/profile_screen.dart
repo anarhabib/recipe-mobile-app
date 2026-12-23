@@ -17,7 +17,7 @@ import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/presentation/widgets/account_row.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
@@ -148,7 +148,7 @@ class _Content extends ConsumerWidget {
             icon: Icons.kitchen_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
             title: texts.pantry,
-            detail: texts.pantryCount(ref.watch(pantryStoreProvider).length),
+            detail: texts.pantryCount(ref.watch(pantryIdsProvider).length),
             onTap: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
           ),
         ),

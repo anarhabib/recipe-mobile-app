@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as images;
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/food_ai/data/food_photo.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
@@ -12,7 +13,7 @@ class FakeFoodAi implements FoodAiRepository {
   new({this.plateAnswer, this.fridgeAnswer, this.ideaAnswer});
 
   Result<PlateGuess>? plateAnswer;
-  Result<Set<String>>? fridgeAnswer;
+  Result<FridgeScan>? fridgeAnswer;
   Result<MealIdea>? ideaAnswer;
 
   int asked = 0;
@@ -28,7 +29,7 @@ class FakeFoodAi implements FoodAiRepository {
   }
 
   @override
-  Future<Result<Set<String>>> fridge(Uint8List photo) async {
+  Future<Result<FridgeScan>> fridge(Uint8List photo) async {
     asked++;
 
     return fridgeAnswer!;

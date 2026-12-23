@@ -863,7 +863,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pantryIntro =>
-      'Выберите, что есть дома. В рецептах эти продукты будут уже отмечены и не попадут в корзину.';
+      'То, что есть дома, уже отмечено в рецептах и не попадает в корзину.';
 
   @override
   String get pantrySearch => 'Найти продукт';
@@ -2212,7 +2212,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fridgeFoundBold => 'есть это';
 
   @override
-  String get fridgeFoundNote => 'Нажмите на лишнее, чтобы убрать его.';
+  String get fridgeFoundNote =>
+      'То, чего нет на фото, не удаляется. Полки и дверцу можно снять отдельно.';
 
   @override
   String fridgeAdd(int count) {
@@ -3200,4 +3201,117 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Условия';
+
+  @override
+  String get pantryTabToBuy => 'Купить';
+
+  @override
+  String get pantryTabHome => 'Дома';
+
+  @override
+  String get placeFridge => 'Холодильник';
+
+  @override
+  String get placeFreezer => 'Морозилка';
+
+  @override
+  String get placeShelf => 'Полка';
+
+  @override
+  String get levelHave => 'Есть';
+
+  @override
+  String get levelLow => 'Мало';
+
+  @override
+  String get levelOut => 'Кончилось';
+
+  @override
+  String get pantryUseSoon => 'Пора использовать';
+
+  @override
+  String get pantryWhatCook => 'Что приготовить?';
+
+  @override
+  String get pantryAdd => 'Добавить';
+
+  @override
+  String get pantryAddTitle => 'Что есть дома?';
+
+  @override
+  String get pantryCommon => 'Часто есть дома';
+
+  @override
+  String pantryAddCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Добавить $count продуктов',
+      few: 'Добавить $count продукта',
+      one: 'Добавить $count продукт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryEmpty =>
+      'Пока пусто. Добавьте продукты, чтобы рецепты о них знали.';
+
+  @override
+  String pantryDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дней назад',
+      few: '$days дня назад',
+      one: '$days день назад',
+      zero: 'сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pantrySoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '$_temp0 · пора использовать';
+  }
+
+  @override
+  String get pantryWhere => 'Где хранится?';
+
+  @override
+  String get pantryRemove => 'Нет дома';
+
+  @override
+  String get usedUpTitle => 'Что-то закончилось?';
+
+  @override
+  String get usedUpHint => 'Одно касание: мало. Два: кончилось.';
+
+  @override
+  String get usedUpToBasket => 'Добавить в корзину';
+
+  @override
+  String get usedUpToBasketDetail => 'То, чего мало или нет';
+
+  @override
+  String get fridgeAnotherPhoto => 'Ещё одно фото';
+
+  @override
+  String get fridgeAddByHand => 'Добавить вручную';
+
+  @override
+  String get fridgeUnsure => 'В этом я не уверен. Нажмите, если есть.';
+
+  @override
+  String get fridgeNothingMoreTitle => 'Ничего нового';
+
+  @override
+  String get fridgeNothingMoreText => 'Прежний список на месте';
 }

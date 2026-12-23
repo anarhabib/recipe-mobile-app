@@ -789,7 +789,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get pantryIntro =>
-      'Evdə olanları seç. Reseptlərdə hazır işarələnəcək və səbətə düşməyəcək.';
+      'Evdə olanlar reseptlərdə hazır işarələnir və səbətə düşmür.';
 
   @override
   String get pantrySearch => 'Məhsul axtar';
@@ -2080,7 +2080,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get fridgeFoundBold => 'bunlar var';
 
   @override
-  String get fridgeFoundNote => 'Səhv olana toxun, siyahıdan çıxsın.';
+  String get fridgeFoundNote =>
+      'Şəkildə görünməyənlər silinmir. Rəfləri və qapını ayrıca çəkə bilərsən.';
 
   @override
   String fridgeAdd(int count) {
@@ -3044,4 +3045,102 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Qaydalar';
+
+  @override
+  String get pantryTabToBuy => 'Alınacaqlar';
+
+  @override
+  String get pantryTabHome => 'Evdə';
+
+  @override
+  String get placeFridge => 'Soyuducu';
+
+  @override
+  String get placeFreezer => 'Dondurucu';
+
+  @override
+  String get placeShelf => 'Rəf';
+
+  @override
+  String get levelHave => 'Var';
+
+  @override
+  String get levelLow => 'Az qalıb';
+
+  @override
+  String get levelOut => 'Bitdi';
+
+  @override
+  String get pantryUseSoon => 'Tez işlət';
+
+  @override
+  String get pantryWhatCook => 'Nə bişirim?';
+
+  @override
+  String get pantryAdd => 'Əlavə et';
+
+  @override
+  String get pantryAddTitle => 'Evdə nə var?';
+
+  @override
+  String get pantryCommon => 'Tez-tez evdə olanlar';
+
+  @override
+  String pantryAddCount(int count) {
+    return '$count məhsul əlavə et';
+  }
+
+  @override
+  String get pantryEmpty =>
+      'Hələ heç nə yoxdur. Evdə olanları əlavə et: reseptlər onları bilsin.';
+
+  @override
+  String pantryDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün əvvəl',
+      one: 'dünən',
+      zero: 'bu gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pantrySoonDays(int days) {
+    return '$days gündür · tez işlət';
+  }
+
+  @override
+  String get pantryWhere => 'Harada saxlanır?';
+
+  @override
+  String get pantryRemove => 'Evdə yoxdur';
+
+  @override
+  String get usedUpTitle => 'Nəsə qurtardı?';
+
+  @override
+  String get usedUpHint => 'Bir toxunuş: az qalıb. İki toxunuş: bitdi.';
+
+  @override
+  String get usedUpToBasket => 'Səbətə əlavə et';
+
+  @override
+  String get usedUpToBasketDetail => 'Az qalan və bitənlər';
+
+  @override
+  String get fridgeAnotherPhoto => 'Daha bir şəkil';
+
+  @override
+  String get fridgeAddByHand => 'Əllə əlavə et';
+
+  @override
+  String get fridgeUnsure => 'Bunlara əmin deyiləm. Evdə varsa, toxun.';
+
+  @override
+  String get fridgeNothingMoreTitle => 'Yeni heç nə tapılmadı';
+
+  @override
+  String get fridgeNothingMoreText => 'Əvvəlki siyahı qalır';
 }

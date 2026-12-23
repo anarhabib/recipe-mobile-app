@@ -16,7 +16,7 @@ import 'package:mise/features/food_ai/presentation/widgets/idea_view.dart';
 import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/nutrition/data/own_meals.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 
 /// A meal the AI thinks up from what is at home. Saving puts it into the
 /// user's own meals.
@@ -59,7 +59,7 @@ class PantryIdeaScreen extends ConsumerWidget {
               _title(texts),
               IdeaView(
                 idea: value,
-                atHomeIds: ref.watch(pantryStoreProvider),
+                atHomeIds: ref.watch(pantryIdsProvider),
                 languageCode: ref.watch(appLocaleProvider).languageCode,
                 onSave: () => _save(context, ref, value.summary.meal),
                 onAnother: askAgain,
