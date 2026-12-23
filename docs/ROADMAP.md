@@ -222,6 +222,7 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
   - Fast food made at home: 31 recipes, the category **Fast food** and the American kitchen.
   - Azerbaijani national dishes from azerbaijan.az: 25 recipes, and the category **Sweets** (Şirniyyat; Anar: "sirniyatlar da ayri basliq olmalidir").
   - Feedback button on every recipe, read only by Anar (2026-12-23).
+  - Goal (Anar, 2026-12-23): at least 500 recipes, Azerbaijani and world cuisine. Batches of 10-20; each one reaches `main`. 126 so far.
   - Left: both batches are loaded into `nush-dev` once the new app is on the phone.
   - Next: national dishes that only wait for a good free photo (the vegetable and fruit dolmas, shashandaz, umaj, arishta, sulu khangal, Ordubad roll, Baku gurabiya and others). Anar's own photos would do.
 

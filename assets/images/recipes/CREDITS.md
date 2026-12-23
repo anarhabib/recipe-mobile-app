@@ -110,6 +110,26 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | chicken-gyoza.jpg | [Gyoza @ Djizan Ramen @ Lyon (40253816454).jpg](https://commons.wikimedia.org/wiki/File:Gyoza_%40_Djizan_Ramen_%40_Lyon_%2840253816454%29.jpg) | Guilhem Vellut from Annecy, France | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | meat-qutab.jpg | [Azerbaijani national dish Qutab with meat.jpg](https://commons.wikimedia.org/wiki/File:Azerbaijani_national_dish_Qutab_with_meat.jpg) | Interfase | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | chicken-durum.jpg | [Шаурма 3.jpg](https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B0%D1%83%D1%80%D0%BC%D0%B0_3.jpg) | Varvara Kless-Kaminskaia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| guacamole.jpg | [-i---i- (52388742136).jpg](https://commons.wikimedia.org/wiki/File:-i---i-_%2852388742136%29.jpg) | Carlos Pacheco from Toronto, Canada | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| bruschetta.jpg | [2014 Bruschetta The Larder Chiang Mai.jpg](https://commons.wikimedia.org/wiki/File:2014_Bruschetta_The_Larder_Chiang_Mai.jpg) | Takeaway | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| panzanella.jpg | [Italian Panzanella.jpg](https://commons.wikimedia.org/wiki/File:Italian_Panzanella.jpg) | Heather Katsoulis | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| mushroom-risotto.jpg | [At Morocco 2023 50.jpg](https://commons.wikimedia.org/wiki/File:At_Morocco_2023_50.jpg) | Mike Peel (www.mikepeel.net) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| french-toast.jpg | [00 French Toast.jpg](https://commons.wikimedia.org/wiki/File:00_French_Toast.jpg) | Ralph Daily | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| beef-lasagne.jpg | [Lasagna al forno.jpg](https://commons.wikimedia.org/wiki/File:Lasagna_al_forno.jpg) | Schellenberg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| chocolate-brownies.jpg | [Chocolate brownies without table.jpg](https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg) | Gdr, modified by Lyzzy | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| chocolate-chip-cookies.jpg | [109 365 - Double Choc Chip Cookies (6343791094).jpg](https://commons.wikimedia.org/wiki/File:109_365_-_Double_Choc_Chip_Cookies_%286343791094%29.jpg) | Kelly Hunter from Gold Coast, Australia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| sutlac.jpg | [Baked Rice Pudding 11.06.2025.jpg](https://commons.wikimedia.org/wiki/File:Baked_Rice_Pudding_11.06.2025.jpg) | Wiki leylek | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| sigara-boregi.jpg | [Sigara Börek.jpg](https://commons.wikimedia.org/wiki/File:Sigara_B%C3%B6rek.jpg) | Garrett Ziegler | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| churros.jpg | [A quien no les gustan los churros.jpg](https://commons.wikimedia.org/wiki/File:A_quien_no_les_gustan_los_churros.jpg) | PapiPijuan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| caesar-salad.jpg | [A Caesar salad.jpg](https://commons.wikimedia.org/wiki/File:A_Caesar_salad.jpg) | Altitonantis | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| ribollita.jpg | [Ribollita toscana.JPG](https://commons.wikimedia.org/wiki/File:Ribollita_toscana.JPG) | Ithunn | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| onion-potato-frittata.jpg | [-2019-10-27 Potato & onion frittata, Cromer.JPG](https://commons.wikimedia.org/wiki/File:-2019-10-27_Potato_%26_onion_frittata,_Cromer.JPG) | Kolforn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| apple-dolma.jpg | [Alma dolması Azerbaijani cuisine.jpg](https://commons.wikimedia.org/wiki/File:Alma_dolmas%C4%B1_Azerbaijani_cuisine.jpg) | MrArifnajafov | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| tamagoyaki.jpg | [Dashimaki tamago by yajico in Ebisu, Tokyo.jpg](https://commons.wikimedia.org/wiki/File:Dashimaki_tamago_by_yajico_in_Ebisu,_Tokyo.jpg) | yajico from Japanese restaurant Toneri in Ebisu, Shibuya, Tokyo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| chicken-teriyaki.jpg | [202407171828 IMG 7142.jpg](https://commons.wikimedia.org/wiki/File:202407171828_IMG_7142.jpg) | ウィ貴公子 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| enfrijoladas.jpg | [Enfrijoladas con queso.jpg](https://commons.wikimedia.org/wiki/File:Enfrijoladas_con_queso.jpg) | Dahyana Yasada R. R. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| pancakes.jpg | [Bodega Pancakes.jpg](https://commons.wikimedia.org/wiki/File:Bodega_Pancakes.jpg) | Andrew Currie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| cornbread.jpg | [Aunt Caroline’s Corn Bread served.jpg](https://commons.wikimedia.org/wiki/File:Aunt_Caroline%E2%80%99s_Corn_Bread_served.jpg) | KaMan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The app reads this table for the Photo credits screen in Profile, so keep its four columns, and write the original and the license as links. Tests check every row.
 
