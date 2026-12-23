@@ -58,7 +58,7 @@ final class LinkFollowerProvider extends $NotifierProvider<LinkFollower, void> {
   }
 }
 
-String _$linkFollowerHash() => r'e1889ba62f128a71679a761a0172f30b7c52f781';
+String _$linkFollowerHash() => r'd10f1c8bf9dff2ded5ccbfcd0a0b47cba0d691d3';
 
 /// Opens the pages that links from our website lead to, above the page that
 /// is open.

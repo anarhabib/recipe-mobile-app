@@ -271,8 +271,12 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Tables `families` and `family_members` without policies; database functions only, like following. A user is in one family at most, of 20 (`FamilyRules`).
 - `own_recipes.visibility = 'family'` is given only to members (view `family_recipes`), through the same `friend_recipes` list as followers' recipes, so cooking, plan and basket work unchanged. `FriendRecipe.isForFamily` keeps them off Discover's Dostlardan; they are on the Family page.
 - Without a family a `family` recipe is saved as private. Leaving (also by removal or account deletion) makes the member's family recipes private, hands the family to the longest member, and cancels the invite code.
-- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's links will open it (not connected yet).
+- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's `/f/<code>` link opens it.
 - Who may see a recipe of another person: `is_shared_with` (follower or family, minus blocks). Reports, photos and "I cooked it too" go through it. Cooked photos are still seen only by followers.
+
+**Dish of the week and badges (built 2026-12-23)**
+- `DishOfWeek` (`recipes/domain/`) picks one of our recipes from the Monday of the week, the same on every phone, so there is no table for it. It shows while `community` is on. With "only healthy dishes" it picks among those.
+- `ProfileBadge.earned` (`community/domain/`) makes the badges from three numbers: shared recipes, `cooks_by` (dishes the person cooked and shared) and `cooked_total`. Nothing about badges is stored.
 
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.

@@ -306,7 +306,7 @@ Design first: every screen here is in DESIGN.md §8 and gets its HTML reference 
 - [ ] **Remix:** "Remiks et" opens the form filled with someone's recipe; `remix_of` keeps "@leyla-nın reseptindən" on it.
 - [x] **Family recipes** (2026-12-23): a family group joined by an invite code (the invite link works once `web_links` is on); "Nənəmin dolması" is seen only by its members. Free, not part of Plus.
 - [ ] **Recipe pages, story cards and invites:** every public user recipe gets its `nush-app.pages.dev/r/…` page (Phase 6), and the story cards from 3.9 to 3.11 show the author's `@name` next to the logo. Each user has an invite link (`nush-app.pages.dev/i/<code>`); a friend who joins gives the inviter a bonus (a badge now, a Plus week once Phase 9 exists).
-- [ ] **Weekly challenge and badges:** "Bu həftə: qutab" as a slim card on Discover; the most cooked entries show there. Badges on the profile, such as the first recipe or 10 cooks.
+- [x] **Dish of the week and badges** (2026-12-23): "Bu həftə: …" as a slim card on Discover opens one of our recipes, a new one every Monday, with how many cooked it. A profile shows its badges: first dish, 10 dishes, first recipe, cooked 10 times by others. Not built: a challenge with users' own entries, which needs them to say which dish their recipe is.
 - Not planned yet: direct messages. They are the hardest part to keep safe, so they wait until the community needs them.
 
 You learn: user-generated content, Row Level Security by visibility, Supabase Storage, Edge Functions, on-device ML.
@@ -325,6 +325,8 @@ You learn: in-app purchases, webhooks, entitlement checks on the server.
 ### Phase 10: AI in Plus (v1.5)
 Screens in DESIGN.md §10. **Built 2026-12-22, to be tried with the real AI on a phone before ticking.** Every AI call goes through an Edge Function with a daily cap per user and a global cap under Gemini's free quota.
 **Gemini tier (Anar, 2026-12-23):** stays free until there are 10 Plus subscribers, then moves to the paid tier. Before that, AI is not opened to users in the EEA, Switzerland or the UK: [Google's terms](https://ai.google.dev/gemini-api/terms) allow only the paid tier there, and on the free tier Google may use what is sent to improve its products.
+
+**Limits on the paid tier (Anar, 2026-12-23; build it when Gemini moves to paid):** 20 requests a day per user stays, with no monthly limit. A user's first 150 requests of a month use the stronger model and the rest the cheaper `gemini-3.5-flash-lite`, so nobody is blocked. Estimate (about 2,000 tokens in and 1,000 out per request, not measured): the heaviest user's monthly cost drops from about $6 to $3.
 - [ ] **Calories from a plate photo.** If the dish is one of ours (or was just cooked), the user confirms it and the photo only estimates the portion, so the numbers are the recipe's own per serving × the portion. Otherwise Gemini suggests the dishes or ingredients with grams, the user corrects them ("plov, 1 boşqab, yağlı") and confirms. The AI only gives names and grams; calories always come from our ingredient table (USDA per 100 g), so the "real numbers" rule holds. Photo meals are marked ≈ in the Diary, because portions from a photo are often 20–40% off.
 - [ ] **What can I cook, with AI:** suggestions from the pantry and what's missing, our recipes first.
 - [ ] **Ingredients from a fridge photo** fill the pantry after the user confirms them.

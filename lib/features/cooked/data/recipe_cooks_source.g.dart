@@ -270,6 +270,89 @@ final class CookedTotalFamily extends $Family
   String toString() => r'cookedTotalProvider';
 }
 
+/// How many dishes the user with [userId] cooked and shared. Null without an
+/// answer.
+
+@ProviderFor(cookedBy)
+final cookedByProvider = CookedByFamily._();
+
+/// How many dishes the user with [userId] cooked and shared. Null without an
+/// answer.
+
+final class CookedByProvider
+    extends $FunctionalProvider<AsyncValue<int?>, int?, FutureOr<int?>>
+    with $FutureModifier<int?>, $FutureProvider<int?> {
+  /// How many dishes the user with [userId] cooked and shared. Null without an
+  /// answer.
+  CookedByProvider._({
+    required CookedByFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'cookedByProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$cookedByHash();
+
+  @override
+  String toString() {
+    return r'cookedByProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<int?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int?> create(Ref ref) {
+    final argument = this.argument as String;
+    return cookedBy(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CookedByProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$cookedByHash() => r'7526bbc52dc2099ae7fe77b47d5069fa4b8514a5';
+
+/// How many dishes the user with [userId] cooked and shared. Null without an
+/// answer.
+
+final class CookedByFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<int?>, String> {
+  CookedByFamily._()
+    : super(
+        retry: null,
+        name: r'cookedByProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// How many dishes the user with [userId] cooked and shared. Null without an
+  /// answer.
+
+  CookedByProvider call(String userId) =>
+      CookedByProvider._(argument: userId, from: this);
+
+  @override
+  String toString() => r'cookedByProvider';
+}
+
 @ProviderFor(_communityIsOn)
 final _communityIsOnProvider = _CommunityIsOnProvider._();
 

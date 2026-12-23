@@ -15,6 +15,7 @@ import 'package:mise/features/community/presentation/widgets/author_recipes.dart
 import 'package:mise/features/community/presentation/widgets/follow_button.dart';
 import 'package:mise/features/community/presentation/widgets/need_account.dart';
 import 'package:mise/features/community/presentation/widgets/person_avatar.dart';
+import 'package:mise/features/community/presentation/widgets/profile_badges.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/presentation/change_avatar.dart';
 import 'package:mise/features/profile/presentation/widgets/avatar_button.dart';
@@ -85,6 +86,7 @@ class AuthorPage extends ConsumerWidget {
                   : const NeedAccount(),
             ),
           ),
+        ProfileBadges(profile: profile),
         AuthorRecipes(profile: profile, isMe: isMe),
       ],
     );

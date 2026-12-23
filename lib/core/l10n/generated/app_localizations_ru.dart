@@ -61,6 +61,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Готовьте шаг за шагом, время посчитает таймер.';
 
   @override
+  String get welcomeRecipesOwn =>
+      'Записывайте свои рецепты и делитесь с друзьями.';
+
+  @override
   String get welcomeDiaryLight => 'Что вы едите —';
 
   @override
@@ -72,6 +76,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get welcomeDiaryLog => 'Записывайте еду в дневник одним касанием.';
+
+  @override
+  String get welcomeDiaryPlan => 'Планируйте блюда на неделю вперёд.';
 
   @override
   String get welcomeBasketLight => 'Всё нужное';
@@ -86,6 +93,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get welcomeBasketPantry =>
       'Отметьте, что есть дома, и узнайте, что из этого приготовить.';
+
+  @override
+  String get welcomeBasketShare => 'Отправляйте список близким в WhatsApp.';
+
+  @override
+  String get welcomePlusLight => 'Ещё больше —';
+
+  @override
+  String get welcomePlusBold => 'в Nush Plus.';
+
+  @override
+  String get welcomePlusWeekMenu =>
+      'Меню на неделю под вашу цель составится само.';
+
+  @override
+  String get welcomePlusPlate => 'Сфотографируйте тарелку и узнайте калории.';
+
+  @override
+  String get welcomePlusFridge =>
+      'Снимите холодильник, и AI подскажет, что приготовить.';
 
   @override
   String get welcomeNext => 'Далее';
@@ -3116,6 +3143,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ownRecipeFamilyNote => 'Видят только члены твоей семьи.';
+
+  @override
+  String dishOfWeek(String dish) {
+    return 'На этой неделе: $dish';
+  }
+
+  @override
+  String get dishOfWeekFirst => 'Приготовьте первым';
+
+  @override
+  String get badgeFirstCook => 'Первое блюдо';
+
+  @override
+  String get badgeTenCooks => '10 блюд';
+
+  @override
+  String get badgeFirstRecipe => 'Первый рецепт';
+
+  @override
+  String get badgePopular => 'Готовили 10 раз';
 
   @override
   String get authorFollowThem => 'Подпишитесь:';
