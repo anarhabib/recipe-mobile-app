@@ -2413,6 +2413,36 @@ abstract class AppLocalizations {
   /// **'Belə inqrediyent tapılmadı.'**
   String get ownMealNotFound;
 
+  /// Quiet link under the ingredient search. Opens the sheet to send us the name of a missing ingredient.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahıda yoxdur?'**
+  String get ingredientMissing;
+
+  /// Title of the sheet where the user sends the name of a missing ingredient.
+  ///
+  /// In az, this message translates to:
+  /// **'Hansı məhsul yoxdur?'**
+  String get ingredientRequestTitle;
+
+  /// Label of the text field on that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsulun adı'**
+  String get ingredientRequestName;
+
+  /// Second line of the toast after the name was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahıya əlavə etməyə baxacağıq.'**
+  String get ingredientRequestSent;
+
+  /// Bold title of the toast when sending the name failed.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad göndərilmədi'**
+  String get ingredientRequestFailed;
+
   /// Screen reader name of − on the amount sheet.
   ///
   /// In az, this message translates to:
