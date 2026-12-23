@@ -419,6 +419,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** Text in the middle: checked every small box with text on every screen (all screen tests, three languages); only the chips fixed in PR #60 were off. "Qadın / Kişi" on the body page now stand in the middle of their buttons too.
 - **2026-12-23:** "Rəy bildir" on every recipe, with its table in `nush-dev`. Fixed: the text in `ChoiceChipRow` chips (also on the plan sheet) stood at the top of the chip. Analyze clean; Recipe detail and sheet tests pass. Not run on a phone yet.
 - **2026-12-22:** 4.8 from the cloud: 31 fast food recipes and 25 Azerbaijani national dishes with sources and free photos, the categories Fast food and Sweets, and the American kitchen. Dishes with no source that gives real amounts, or no fitting free photo, were left out. Analyze clean; tests of the seed, tools and every feature pass. Not run on a phone, and not in `nush-dev` yet.
 - **2026-12-22:** Tablets and foldables: all screens adapted to the approved design. 2 new texts (`discoverMore`, `cookMinutes`), Anar still has to check the Azerbaijani. Analyze clean; tests of the app, shared widgets and every feature's screens pass. Checked with rendered screenshots at 7 sizes, and for overflow in three languages; nothing has run on a device.
