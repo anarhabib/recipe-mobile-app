@@ -5,8 +5,7 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 
-/// A sentence with one button, for an empty basket or one that can't be
-/// read.
+/// A sentence with one button, for a basket that can't be read.
 class BasketMessage extends StatelessWidget {
   const new({
     required this.text,

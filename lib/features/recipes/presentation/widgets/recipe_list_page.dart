@@ -7,6 +7,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/section_title.dart';
@@ -27,6 +28,9 @@ class RecipeListPage extends ConsumerWidget {
     required this.recipesOf,
     required this.emptyText,
     required this.backTo,
+    this.emptyIcon = Icons.restaurant_rounded,
+    this.emptyActionLabel,
+    this.onEmptyAction,
     this.missingOf,
     this.moreTitle,
     this.moreOf,
@@ -39,6 +43,11 @@ class RecipeListPage extends ConsumerWidget {
 
   /// Shown instead of the cards when there are none.
   final String emptyText;
+  final IconData emptyIcon;
+
+  /// A button under [emptyText], when there is a next step.
+  final String? emptyActionLabel;
+  final VoidCallback? onEmptyAction;
 
   /// Where Back goes when the page was opened from a link.
   final AppRoute backTo;
@@ -77,7 +86,14 @@ class RecipeListPage extends ConsumerWidget {
               spacing: AppSpacing.gap18,
               children: [
                 if (recipes.isEmpty)
-                  RiseIn(child: Text(emptyText, style: AppTypography.body))
+                  RiseIn(
+                    child: EmptyNote(
+                      icon: emptyIcon,
+                      text: emptyText,
+                      actionLabel: emptyActionLabel,
+                      onAction: onEmptyAction,
+                    ),
+                  )
                 else
                   _Cards(state: state, recipes: recipes, missingOf: missingOf),
                 if (more.isNotEmpty) ...[

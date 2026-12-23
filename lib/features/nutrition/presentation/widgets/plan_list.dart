@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/swipe_to_remove.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
@@ -82,13 +82,9 @@ class _NoPlans extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const .symmetric(vertical: AppSpacing.gap22),
-      child: Text(
-        AppLocalizations.of(context).diaryNoPlans,
-        textAlign: .center,
-        style: AppTypography.body,
-      ),
+    return EmptyNote(
+      icon: Icons.event_note_rounded,
+      text: AppLocalizations.of(context).diaryNoPlans,
     );
   }
 }

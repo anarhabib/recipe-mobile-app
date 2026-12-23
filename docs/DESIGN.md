@@ -189,6 +189,7 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
   In Flutter, compute it instead of typing it: `outerRadius = innerRadius + padding + borderWidth` (add a helper `AppRadii.concentric(inner, gap)` in `lib/core/`).
 - Radius scale otherwise: chips and pill buttons 999 (stadium), bottom sheets 36 (top corners only).
 - Touch targets are at least 44 px. Round icon buttons are 46 px, the main CTA is 56 px tall, and nav items are 48 px.
+- **Empty states** (`EmptyNote`, `core/widgets/`): where content isn't there yet (nothing saved, nothing found), a 64 px olive-tint circle with an icon of what belongs there (28 px), one centered sentence and, when there is a next step, an ink pill button. No new animation: the page brings it in with `RiseIn`.
 - Shadows are soft and tinted olive, for example `BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10))`.
 
 ## 3b. Tablets and foldables (approved by Anar 2026-12-22)
