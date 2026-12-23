@@ -122,6 +122,14 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | sigara-boregi.jpg | [Sigara Börek.jpg](https://commons.wikimedia.org/wiki/File:Sigara_B%C3%B6rek.jpg) | Garrett Ziegler | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | churros.jpg | [A quien no les gustan los churros.jpg](https://commons.wikimedia.org/wiki/File:A_quien_no_les_gustan_los_churros.jpg) | PapiPijuan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | caesar-salad.jpg | [A Caesar salad.jpg](https://commons.wikimedia.org/wiki/File:A_Caesar_salad.jpg) | Altitonantis | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| ribollita.jpg | [Ribollita toscana.JPG](https://commons.wikimedia.org/wiki/File:Ribollita_toscana.JPG) | Ithunn | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| onion-potato-frittata.jpg | [-2019-10-27 Potato & onion frittata, Cromer.JPG](https://commons.wikimedia.org/wiki/File:-2019-10-27_Potato_%26_onion_frittata,_Cromer.JPG) | Kolforn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| apple-dolma.jpg | [Alma dolması Azerbaijani cuisine.jpg](https://commons.wikimedia.org/wiki/File:Alma_dolmas%C4%B1_Azerbaijani_cuisine.jpg) | MrArifnajafov | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| tamagoyaki.jpg | [Dashimaki tamago by yajico in Ebisu, Tokyo.jpg](https://commons.wikimedia.org/wiki/File:Dashimaki_tamago_by_yajico_in_Ebisu,_Tokyo.jpg) | yajico from Japanese restaurant Toneri in Ebisu, Shibuya, Tokyo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| chicken-teriyaki.jpg | [202407171828 IMG 7142.jpg](https://commons.wikimedia.org/wiki/File:202407171828_IMG_7142.jpg) | ウィ貴公子 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| enfrijoladas.jpg | [Enfrijoladas con queso.jpg](https://commons.wikimedia.org/wiki/File:Enfrijoladas_con_queso.jpg) | Dahyana Yasada R. R. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| pancakes.jpg | [Bodega Pancakes.jpg](https://commons.wikimedia.org/wiki/File:Bodega_Pancakes.jpg) | Andrew Currie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| cornbread.jpg | [Aunt Caroline’s Corn Bread served.jpg](https://commons.wikimedia.org/wiki/File:Aunt_Caroline%E2%80%99s_Corn_Bread_served.jpg) | KaMan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The app reads this table for the Photo credits screen in Profile, so keep its four columns, and write the original and the license as links. Tests check every row.
 

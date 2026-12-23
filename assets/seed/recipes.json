@@ -211,7 +211,12 @@
     { "id": "brown-sugar", "name": { "az": "Qəhvəyi şəkər", "ru": "Коричневый сахар", "en": "Brown sugar" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 380, "protein": 0.12, "carbs": 98.09, "fat": 0, "fiber": 0, "saturates": 0, "sugars": 97.02, "salt": 0.07, "food_group": "added-sugar", "color": "#B9783A", "icon": "salt" },
     { "id": "egg-yolk", "name": { "az": "Yumurta sarısı", "ru": "Яичный желток", "en": "Egg yolk" }, "unit": "piece", "grams_per_unit": 17, "calories_per_100g": 322, "protein": 15.86, "carbs": 3.59, "fat": 26.54, "fiber": 0, "saturates": 9.55, "sugars": 0.56, "salt": 0.12, "food_group": "egg", "color": "#F2A82A", "icon": "egg" },
     { "id": "phyllo", "name": { "az": "Yufka", "ru": "Тесто фило", "en": "Phyllo dough" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 299, "protein": 7.1, "carbs": 52.6, "fat": 6, "fiber": 1.9, "saturates": 1.47, "sugars": 0.18, "salt": 1.21, "food_group": "other", "color": "#FBF3DC", "icon": "bread" },
-    { "id": "anchovies", "name": { "az": "Ançous (yağda)", "ru": "Анчоусы в масле", "en": "Anchovies in oil" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 210, "protein": 28.89, "carbs": 0, "fat": 9.71, "fiber": 0, "saturates": 2.2, "sugars": 0, "salt": 9.17, "food_group": "seafood", "color": "#8A5A4A", "icon": "fish" }
+    { "id": "anchovies", "name": { "az": "Ançous (yağda)", "ru": "Анчоусы в масле", "en": "Anchovies in oil" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 210, "protein": 28.89, "carbs": 0, "fat": 9.71, "fiber": 0, "saturates": 2.2, "sugars": 0, "salt": 9.17, "food_group": "seafood", "color": "#8A5A4A", "icon": "fish" },
+    { "id": "kale", "name": { "az": "Keyl kələmi", "ru": "Кейл", "en": "Kale" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 35, "protein": 2.92, "carbs": 4.42, "fat": 1.49, "fiber": 4.1, "saturates": 0.18, "sugars": 0.99, "salt": 0.13, "food_group": "vegetable", "color": "#4A6E2A", "icon": "leafy-green" },
+    { "id": "chard", "name": { "az": "Pazı", "ru": "Мангольд", "en": "Swiss chard" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 19, "protein": 1.8, "carbs": 3.74, "fat": 0.2, "fiber": 1.6, "saturates": 0.03, "sugars": 1.1, "salt": 0.53, "food_group": "vegetable", "color": "#5E8A22", "icon": "leafy-green" },
+    { "id": "apple", "name": { "az": "Alma", "ru": "Яблоко", "en": "Apple" }, "unit": "piece", "grams_per_unit": 182, "calories_per_100g": 52, "protein": 0.26, "carbs": 13.81, "fat": 0.17, "fiber": 2.4, "saturates": 0.03, "sugars": 10.39, "salt": 0, "food_group": "fruit", "color": "#D9431C", "icon": "apricot" },
+    { "id": "kefir", "name": { "az": "Kefir", "ru": "Кефир", "en": "Kefir" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 43, "protein": 3.79, "carbs": 4.77, "fat": 1.02, "fiber": 0, "saturates": 0.66, "sugars": 4.61, "salt": 0.1, "food_group": "dairy", "color": "#FBFCF7", "icon": "milk" },
+    { "id": "corn-flour", "name": { "az": "Qarğıdalı unu", "ru": "Кукурузная мука", "en": "Cornmeal" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 362, "protein": 8.12, "carbs": 76.89, "fat": 3.59, "fiber": 7.3, "saturates": 0.51, "sugars": 0.64, "salt": 0.09, "food_group": "whole-grain", "color": "#F7D94A", "icon": "corn" }
   ],
   "recipes": [
     {
@@ -9643,6 +9648,693 @@
           },
           "timer_seconds": null,
           "ingredient_ids": ["romaine", "chicken-breast", "white-bread", "parmesan"]
+        }
+      ]
+    },
+    {
+      "id": "ribollita",
+      "kitchen_id": "it",
+      "categories": ["soup", "hearty"],
+      "title": {
+        "az": "Ribollita (Toskana lobya şorbası)",
+        "ru": "Рибольмита (тосканский фасолевый суп)",
+        "en": "Ribollita, Tuscan bean soup"
+      },
+      "time_minutes": 150,
+      "difficulty": "easy",
+      "servings": 6,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#8B5A2B", "#C8A165", "#6B8E23", "#E07B39", "#F4EBD0"],
+      "image": "ribollita.jpg",
+      "ingredients": [
+        { "ingredient_id": "dry-white-beans", "amount": 400 },
+        { "ingredient_id": "white-bread", "amount": 300 },
+        { "ingredient_id": "cabbage", "amount": 300 },
+        { "ingredient_id": "kale", "amount": 400 },
+        { "ingredient_id": "chard", "amount": 300 },
+        { "ingredient_id": "potato", "amount": 300 },
+        { "ingredient_id": "canned-tomatoes", "amount": 300 },
+        { "ingredient_id": "carrot", "amount": 1.7 },
+        { "ingredient_id": "celery", "amount": 100 },
+        { "ingredient_id": "onion", "amount": 1 },
+        { "ingredient_id": "garlic", "amount": 1 },
+        { "ingredient_id": "olive-oil", "amount": 40 },
+        { "ingredient_id": "dried-thyme", "amount": 1 },
+        { "ingredient_id": "salt", "amount": 8 },
+        { "ingredient_id": "black-pepper", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Lobya", "ru": "Фасоль", "en": "Beans" },
+          "title": { "az": "Lobyanı bişirin", "ru": "Сварите фасоль", "en": "Cook the beans" },
+          "text": {
+            "az": "Lobyanı gecə suda isladın, səhər süzüb çox suda təxminən 1 saat bişirin. Bişmiş lobyanın yarısını ayırın, qalanını öz suyu ilə püre edin.",
+            "ru": "Замочите фасоль на ночь, утром слейте воду и варите ее в большом количестве воды около 1 часа. Половину отложите, остальную измельчите блендером вместе с отваром.",
+            "en": "Soak the beans overnight, drain them and cook in plenty of water for about 1 hour. Set half aside and blend the rest with its cooking water."
+          },
+          "timer_seconds": 3600,
+          "ingredient_ids": ["dry-white-beans"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qovurma", "ru": "Обжарка", "en": "Sauté" },
+          "title": { "az": "Soğan, kərəviz və yerkökü qovurun", "ru": "Обжарьте лук, сельдерей и морковь", "en": "Sauté the onion, celery and carrot" },
+          "text": {
+            "az": "Doğranmış soğanı, kərəvizi, yerkökü və sarımsağı zeytun yağında, kəklikotu ilə, kiçik odda təxminən 10 dəqiqə yumşalana qədər qovurun.",
+            "ru": "Нарежьте лук, сельдерей, морковь и чеснок и в оливковом масле с тимьяном на слабом огне потушите около 10 минут, до мягкости.",
+            "en": "Cook the chopped onion, celery, carrot and garlic in the olive oil with the thyme over low heat for about 10 minutes until soft."
+          },
+          "timer_seconds": 600,
+          "ingredient_ids": ["onion", "celery", "carrot", "garlic", "olive-oil", "dried-thyme"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qaynatma", "ru": "Тушение", "en": "Stew" },
+          "title": { "az": "Tərəvəzləri əlavə edib bişirin", "ru": "Добавьте овощи и варите", "en": "Add the vegetables and simmer" },
+          "text": {
+            "az": "Kartofu, kələmi, kale və mangold yarpaqlarını doğrayın, qaba əlavə edib bir neçə dəqiqə qarışdırın. Sonra əzilmiş pomidoru və lobya suyunu əlavə edib duz və istiotla 45 dəqiqə orta-aşağı odda bişirin.",
+            "ru": "Нарежьте картофель, капусту, кале и мангольд, добавьте в кастрюлю и потушите несколько минут. Затем добавьте раздавленные помидоры и бульон из фасоли , посолите, поперчите и варите 45 минут на умеренно слабом огне.",
+            "en": "Chop the potato, cabbage, kale and chard, add them to the pot and stew a few minutes. Then add the crushed tomatoes and bean broth season with salt and pepper and simmer for 45 minutes over medium-low heat."
+          },
+          "timer_seconds": 2700,
+          "ingredient_ids": ["potato", "cabbage", "kale", "chard", "canned-tomatoes", "dry-white-beans", "salt", "black-pepper"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Çörək", "ru": "Хлеб", "en": "Bread" },
+          "title": { "az": "Çörəyi əlavə edib dincəldin", "ru": "Добавьте хлеб и дайте настояться", "en": "Add the bread and let it rest" },
+          "text": {
+            "az": "Lobyanın qalan hissəsini qaba qarışdırın. Bayat çörəyi dilimləyib şorbaya basdırın, örtüb soyudun və ən azı 2 saat soyuducuda saxlayın.",
+            "ru": "Верните целую фасоль в суп. Нарежьте черствый хлеб, погрузите в суп и прижмите. Накройте, остудите и выдержите в холодильнике 2 часа.",
+            "en": "Return the whole beans to the pot. Slice the stale bread, press it into the soup, cover, cool and rest in the fridge for 2 hours."
+          },
+          "timer_seconds": 7200,
+          "ingredient_ids": ["white-bread", "dry-white-beans"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Servis", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Yenidən qızdırıb verin", "ru": "Разогрейте и подавайте", "en": "Reheat and serve" },
+          "text": {
+            "az": "Qabı yavaş odda yenidən qızdırın, lazım gələrsə bir az su əlavə edib qıvamı tənzimləyin və isti verin.",
+            "ru": "Разогрейте суп на слабом огне, при необходимости добавьте немного воды, чтобы подобрать густоту, и подавайте горячим.",
+            "en": "Reheat gently over low heat, add a little water if it is too thick, and serve hot."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "onion-potato-frittata",
+      "kitchen_id": "it",
+      "categories": ["breakfast", "hearty"],
+      "title": {
+        "az": "Soğanlı və kartoflu frittata",
+        "ru": "Фриттата с картофелем и луком",
+        "en": "Potato and onion frittata"
+      },
+      "time_minutes": 60,
+      "difficulty": "easy",
+      "servings": 4,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#E9B44C", "#F6E7C1", "#D9482B", "#7A9E3A", "#FFFFFF"],
+      "image": "onion-potato-frittata.jpg",
+      "ingredients": [
+        { "ingredient_id": "eggs", "amount": 8 },
+        { "ingredient_id": "potato", "amount": 600 },
+        { "ingredient_id": "onion", "amount": 2.3 },
+        { "ingredient_id": "parmesan", "amount": 50 },
+        { "ingredient_id": "olive-oil", "amount": 30 },
+        { "ingredient_id": "salt", "amount": 4 },
+        { "ingredient_id": "black-pepper", "amount": 0.5 },
+        { "ingredient_id": "dried-thyme", "amount": 0.5 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Hazırlıq", "ru": "Подготовка", "en": "Prep" },
+          "title": { "az": "Kartofu və soğanı doğrayın", "ru": "Нарежьте картофель и лук", "en": "Cut the potato and onion" },
+          "text": {
+            "az": "Kartofu soyun və orta ölçülü parçalara bölün. Qırmızı soğanı təmizləyib incə dilimləyin.",
+            "ru": "Очистите картофель и нарежьте средними кусочками. Очистите красный лук и тонко нарежьте его.",
+            "en": "Peel the potatoes and cut them into medium pieces. Peel the red onion and slice it thinly."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["potato", "onion"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qovurma", "ru": "Обжарка", "en": "Sauté" },
+          "title": { "az": "Soğanı qovurun, sonra kartofu bişirin", "ru": "Обжарьте лук, затем добавьте картофель", "en": "Sauté the onion, then cook the potato" },
+          "text": {
+            "az": "Soğanı zeytun yağında orta odda təxminən 5 dəqiqə qovurun. Kartofu əlavə edib duz, istiot və kəklikotu səpin, qapağı örtərək təxminən 20 dəqiqə yumşalana və qızarana qədər bişirin.",
+            "ru": "Обжарьте лук в оливковом масле на среднем огне около 5 минут. Добавьте картофель, соль, перец и тимьян, накройте крышкой и готовьте около 20 минут, пока он не станет мягким и румяным.",
+            "en": "Fry the onion in the olive oil over medium heat for about 5 minutes. Add the potato, salt, pepper and thyme, cover and cook for about 20 minutes until soft and golden."
+          },
+          "timer_seconds": 1500,
+          "ingredient_ids": ["onion", "potato", "olive-oil", "salt", "black-pepper", "dried-thyme"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Yumurta", "ru": "Яйца", "en": "Eggs" },
+          "title": { "az": "Yumurtanı pendirlə çalın", "ru": "Взбейте яйца с сыром", "en": "Whisk the eggs with cheese" },
+          "text": {
+            "az": "Yumurtaları çırpın və rendələnmiş parmezan pendiri ilə qarışdırın.",
+            "ru": "Взбейте яйца и смешайте их с тертым пармезаном.",
+            "en": "Beat the eggs and mix in the grated Parmesan."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["eggs", "parmesan"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Bişirmə", "ru": "Запекание", "en": "Cook" },
+          "title": { "az": "Yumurta qarışığını tökün və bişirin", "ru": "Залейте яйцами и готовьте", "en": "Pour in the eggs and cook" },
+          "text": {
+            "az": "Yumurta qarışığını kartof və soğanın üzərinə tökün. Qapağı örtün və orta-aşağı odda təxminən 10 dəqiqə bişirin, kənarları spatula ilə formalayın.",
+            "ru": "Вылейте яичную смесь на картофель с луком. Накройте крышкой и готовьте на среднем-слабом огне около 10 минут, подравнивая края лопаткой.",
+            "en": "Pour the egg mixture over the potato and onion. Cover and cook over medium-low heat for about 10 minutes, shaping the edges with a spatula."
+          },
+          "timer_seconds": 600,
+          "ingredient_ids": ["eggs", "potato", "onion", "parmesan"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Çevirmə", "ru": "Переворот", "en": "Flip" },
+          "title": { "az": "Çevirin və verin", "ru": "Переверните и подавайте", "en": "Flip and serve" },
+          "text": {
+            "az": "Frittatanı bir boşqaba çevirib yenidən tavaya sürüşdürün və açıq halda bir neçə dəqiqə bişirin. İsti halda verin.",
+            "ru": "Переверните фриттату на тарелку, верните обратно на сковороду и готовьте без крышки пару минут, пока не схватится. Подавайте горячей.",
+            "en": "Flip the frittata onto a plate, slide it back into the pan and cook uncovered for a couple of minutes until set. Serve hot."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "apple-dolma",
+      "kitchen_id": "az",
+      "categories": ["hearty"],
+      "title": {
+        "az": "Alma dolması",
+        "ru": "Долма из яблок",
+        "en": "Apple dolma (stuffed apples)"
+      },
+      "time_minutes": 35,
+      "difficulty": "medium",
+      "servings": 4,
+      "diets": ["halal", "gluten_free"],
+      "plate_colors": ["#B22222", "#F4C430", "#8B4513", "#E8C872", "#F5F0E1"],
+      "image": "apple-dolma.jpg",
+      "ingredients": [
+        { "ingredient_id": "minced-lamb", "amount": 240 },
+        { "ingredient_id": "butter", "amount": 40 },
+        { "ingredient_id": "apple", "amount": 4.4 },
+        { "ingredient_id": "onion", "amount": 0.56 },
+        { "ingredient_id": "sugar", "amount": 20 },
+        { "ingredient_id": "vinegar", "amount": 40 },
+        { "ingredient_id": "salt", "amount": 4 },
+        { "ingredient_id": "black-pepper", "amount": 2.0 },
+        { "ingredient_id": "saffron", "amount": 0.4 },
+        { "ingredient_id": "water", "amount": 200 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Doldurma", "ru": "Начинка", "en": "Filling" },
+          "title": { "az": "Qiyməni qovurun", "ru": "Обжарьте фарш", "en": "Fry the minced lamb" },
+          "text": {
+            "az": "Kərə yağında doğranmış soğanı yumşaldın, sonra quzu qiyməsini əlavə edib rəngi dəyişənə qədər qovurun.",
+            "ru": "Растопите сливочное масло, слегка обжарьте мелко нарезанный лук, затем добавьте фарш и жарьте, пока он не изменит цвет.",
+            "en": "Melt the butter, soften the chopped onion, then add the lamb and fry until its colour changes."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter", "onion", "minced-lamb"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Ləzzət", "ru": "Специи", "en": "Seasoning" },
+          "title": { "az": "Şəkər və sirkə əlavə edin", "ru": "Добавьте сахар и уксус", "en": "Add sugar and vinegar" },
+          "text": {
+            "az": "Şəkəri, şərab sirkəsini, duz və istiotu əlavə edib bir neçə dəqiqə qarışdırın.",
+            "ru": "Добавьте сахар, винный уксус, соль и чёрный перец, перемешайте несколько минут.",
+            "en": "Stir in the sugar, wine vinegar, salt and black pepper for a few minutes."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["sugar", "vinegar", "salt", "black-pepper"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Almalar", "ru": "Яблоки", "en": "Apples" },
+          "title": { "az": "Almaları doldurun", "ru": "Наполните яблоки", "en": "Fill the apples" },
+          "text": {
+            "az": "Almaların üst hissəsini kəsib özəyini çıxarın, içini qiymə ilə doldurun və qapaqlarını yerinə qoyun.",
+            "ru": "Срежьте верх яблок, выньте сердцевину и наполните их фаршем, затем верните срезанные крышечки.",
+            "en": "Cut off the top of each apple, scoop out the core and fill the hole with the lamb mix, then put the lids back."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["apple", "minced-lamb"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Bişirmə", "ru": "Варка", "en": "Cooking" },
+          "title": { "az": "Almaları yumşaldın", "ru": "Тушите яблоки", "en": "Simmer the apples" },
+          "text": {
+            "az": "Almaları qazana düzün, bir az su əlavə edib qapağını örtün və orta odda yumşalana qədər bişirin. Verməzdən əvvəl zəfəran suyunu üzərinə gəzdirin.",
+            "ru": "Выложите яблоки в кастрюлю, добавьте немного воды, накройте крышкой и тушите на среднем огне до мягкости. Перед подачей полейте шафрановой водой.",
+            "en": "Set the apples in a pot with a little water, cover and simmer on medium heat until soft. Drizzle with saffron water before serving."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": ["apple", "water", "saffron"]
+        }
+      ]
+    },
+    {
+      "id": "tamagoyaki",
+      "kitchen_id": "jp",
+      "categories": ["breakfast"],
+      "title": {
+        "az": "Tamaqoyaki, yapon yumurta rulonu",
+        "ru": "Тамагояки, японский свёрнутый омлет",
+        "en": "Tamagoyaki, Japanese rolled omelette"
+      },
+      "time_minutes": 15,
+      "difficulty": "medium",
+      "servings": 2,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#F5C242", "#FBE7A1", "#E89B2D", "#FFFFFF", "#7BA23F"],
+      "image": "tamagoyaki.jpg",
+      "ingredients": [
+        { "ingredient_id": "eggs", "amount": 3 },
+        { "ingredient_id": "water", "amount": 45 },
+        { "ingredient_id": "sugar", "amount": 8 },
+        { "ingredient_id": "soy-sauce", "amount": 0.33 },
+        { "ingredient_id": "salt", "amount": 1 },
+        { "ingredient_id": "sunflower-oil", "amount": 27 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Yumurta", "ru": "Яйца", "en": "Eggs" },
+          "title": { "az": "Yumurtanı çalın", "ru": "Взбейте яйца", "en": "Whisk the eggs" },
+          "text": {
+            "az": "Yumurtaları çubuqla kəsə-kəsə çalın, sonra suyu, şəkəri, soya sousunu və duzu əlavə edib qarışdırın.",
+            "ru": "Взбивайте яйца палочками, разрезая их, затем добавьте воду, сахар, соевый соус и соль.",
+            "en": "Cut through the eggs with chopsticks without overbeating, then mix in the water, sugar, soy sauce and salt."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["eggs", "water", "sugar", "soy-sauce", "salt"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Tava", "ru": "Сковорода", "en": "Pan" },
+          "title": { "az": "Tavanı qızdırın", "ru": "Разогрейте сковороду", "en": "Heat the pan" },
+          "text": {
+            "az": "Tavanı orta odda qızdırın, yağı kağız dəsmalla sürtün və bir damla yumurta ilə yoxlayın.",
+            "ru": "Разогрейте сковороду на среднем огне, смажьте маслом бумажной салфеткой и проверьте каплей яйца.",
+            "en": "Heat the pan over medium heat, oil it with a paper towel and check it with a drop of egg."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["sunflower-oil"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "İlk təbəqə", "ru": "Первый слой", "en": "First layer" },
+          "title": { "az": "Nazik təbəqə tökün", "ru": "Вылейте тонкий слой", "en": "Pour a thin layer" },
+          "text": {
+            "az": "Qatışığın bir hissəsini tökün, tavanı çevirərək yayın və qabarcıqları çubuqla sındırın. Alt tərəf bərkiyəndə yuvarlamağa başlayın.",
+            "ru": "Вылейте часть смеси, наклоняйте сковороду, чтобы она растеклась, и проколите пузырьки палочкой. Когда низ схватится, начинайте скатывать.",
+            "en": "Pour part of the mix, tilt the pan to spread it, and pop the bubbles with chopsticks. Start rolling when the bottom is set."
+          },
+          "timer_seconds": 90,
+          "ingredient_ids": ["eggs"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Yuvarlayın", "ru": "Скатайте", "en": "Roll" },
+          "title": { "az": "Yuvarlayın və kəsin", "ru": "Скатайте и нарежьте", "en": "Roll and slice" },
+          "text": {
+            "az": "Hər təbəqədən sonra yağı yenidən sürtün, omleti tavanın kənarına itələyin və qalan qatışıqla təkrarlayın. Bambuk həsirdə 5 dəqiqə saxlayıb 1 sm dilimləyin.",
+            "ru": "После каждого слоя смажьте сковороду маслом, сдвиньте омлет к краю и повторите с оставшейся смесью. Дайте постоять 5 минут на бамбуковом коврике и нарежьте по 1 см.",
+            "en": "After each layer, oil the pan again, push the omelette to one side and repeat with the rest of the mix. Rest it 5 minutes on a bamboo mat, then slice 1 cm thick."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["eggs", "sunflower-oil"]
+        }
+      ]
+    },
+    {
+      "id": "chicken-teriyaki",
+      "kitchen_id": "jp",
+      "categories": ["hearty"],
+      "title": {
+        "az": "Toyuq teriyaki",
+        "ru": "Курица терияки",
+        "en": "Chicken teriyaki"
+      },
+      "time_minutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "diets": ["halal"],
+      "plate_colors": ["#5C3A1E", "#A8642C", "#F3E3C2", "#6B9A3E", "#2B2B2B"],
+      "image": "chicken-teriyaki.jpg",
+      "ingredients": [
+        { "ingredient_id": "soy-sauce", "amount": 2 },
+        { "ingredient_id": "sugar", "amount": 25 },
+        { "ingredient_id": "water", "amount": 45 },
+        { "ingredient_id": "chicken-thigh", "amount": 340 },
+        { "ingredient_id": "salt", "amount": 0.5 },
+        { "ingredient_id": "black-pepper", "amount": 0.3 },
+        { "ingredient_id": "sunflower-oil", "amount": 14 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Sous", "ru": "Соус", "en": "Sauce" },
+          "title": { "az": "Sousu hazırlayın", "ru": "Приготовьте соус", "en": "Make the sauce" },
+          "text": {
+            "az": "Kiçik qabda soya sousunu, şəkəri və suyu qarışdırıb isidin, şəkər tamam əriyənə qədər qarışdırın.",
+            "ru": "В небольшой миске смешайте соевый соус, сахар и воду, подогрейте и мешайте, пока сахар полностью не растворится.",
+            "en": "In a small bowl, mix the soy sauce, sugar and water, warm them and stir until the sugar dissolves."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["soy-sauce", "sugar", "water"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Toyuq", "ru": "Курица", "en": "Chicken" },
+          "title": { "az": "Toyuğu hazırlayın", "ru": "Подготовьте курицу", "en": "Prepare the chicken" },
+          "text": {
+            "az": "Toyuq budlarını 1 sm aralıqla kəsin, azca basıb yastılayın və hər tərəfinə duz və istiot səpin.",
+            "ru": "Сделайте на бёдрах надрезы с шагом около 1 см, слегка расплющите и посолите и поперчите с обеих сторон.",
+            "en": "Score the thighs about 1 cm apart without cutting through, flatten lightly, then season both sides with salt and pepper."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["chicken-thigh", "salt", "black-pepper"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qızartma", "ru": "Обжарка", "en": "Fry" },
+          "title": { "az": "Tavada qızardın", "ru": "Обжарьте на сковороде", "en": "Pan-fry" },
+          "text": {
+            "az": "Tavada yağı orta-yüksək odda qızdırın, toyuğu hamar tərəfi aşağı qoyun və 5 dəqiqə basaraq bişirin, sonra çevirib 5-10 saniyə yenidən basın.",
+            "ru": "Разогрейте масло на сковороде на средне-сильном огне, положите курицу гладкой стороной вниз и жарьте 5 минут, слегка прижимая, затем переверните и ещё раз прижмите на 5-10 секунд.",
+            "en": "Heat the oil in a frying pan over medium-high heat, lay the chicken smooth side down and press for 5 minutes, then flip and press again for 5-10 seconds."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": ["sunflower-oil", "chicken-thigh"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Buxar", "ru": "На пару", "en": "Steam" },
+          "title": { "az": "Örtüb buxarda bişirin", "ru": "Тушите под крышкой", "en": "Steam under a lid" },
+          "text": {
+            "az": "Odu aşağı salıb tavanı örtün və 3 dəqiqə buxarda bişirin, sonra örtüyü açıb artıq yağı kağız dəsmalla silin.",
+            "ru": "Убавьте огонь, накройте крышкой и дайте пропариться 3 минуты, затем снимите крышку и промокните лишний жир бумажным полотенцем.",
+            "en": "Lower the heat, cover and steam for 3 minutes. Uncover and wipe away excess fat with a paper towel."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["chicken-thigh"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Sousla", "ru": "С соусом", "en": "Glaze" },
+          "title": { "az": "Sousu əlavə edib qalınlaşdırın", "ru": "Добавьте соус и загустите", "en": "Add the sauce and thicken" },
+          "text": {
+            "az": "Odu orta edin, sousu tökün və toyuğu hər tərəfdən qaşıqla gəzdirərək örtün. Sousu 2-3 dəqiqə qaynadın ki, qalınlaşsın.",
+            "ru": "Сделайте огонь средним, влейте соус и поливайте курицу ложкой со всех сторон. Варите соус 2-3 минуты, чтобы он загустел.",
+            "en": "Turn the heat to medium, pour in the sauce and spoon it over the chicken until coated. Simmer 2-3 minutes until it thickens."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["soy-sauce", "sugar", "water", "chicken-thigh"]
+        },
+        {
+          "step_number": 6,
+          "tag": { "az": "Servis", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Dilimləyib verin", "ru": "Нарежьте и подайте", "en": "Slice and serve" },
+          "text": {
+            "az": "Toyuğu dilimləyin və üzərinə sousu gəzdirib verin.",
+            "ru": "Нарежьте курицу и полейте соусом перед подачей.",
+            "en": "Slice the chicken and drizzle the sauce over it before serving."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["chicken-thigh", "soy-sauce"]
+        }
+      ]
+    },
+    {
+      "id": "enfrijoladas",
+      "kitchen_id": "mx",
+      "categories": ["hearty"],
+      "title": {
+        "az": "Enfrixoladas (lobya souslu tortilya)",
+        "ru": "Энфрихоладас",
+        "en": "Enfrijoladas"
+      },
+      "time_minutes": 15,
+      "difficulty": "easy",
+      "servings": 8,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#4A2A1C", "#7A4A2A", "#F6EFE1", "#E8D7B2", "#D9472B"],
+      "image": "enfrijoladas.jpg",
+      "ingredients": [
+        { "ingredient_id": "black-beans", "amount": 688 },
+        { "ingredient_id": "corn-tortilla", "amount": 16 },
+        { "ingredient_id": "heavy-cream", "amount": 238 },
+        { "ingredient_id": "feta", "amount": 150 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Lobya püresi", "ru": "Фасолевое пюре", "en": "Bean puree" },
+          "title": { "az": "Lobya püresini qızdırın", "ru": "Подогрейте фасолевое пюре", "en": "Warm the bean puree" },
+          "text": {
+            "az": "Qara lobya püresini qazanda yavaş qaynamağa yaxın qədər qızdırın.",
+            "ru": "Подогрейте фасолевое пюре в кастрюле почти до лёгкого кипения.",
+            "en": "Warm the black bean puree in a pot until it barely simmers."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["black-beans"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Tortilya", "ru": "Тортилья", "en": "Tortilla" },
+          "title": { "az": "Tortilyanı qızardın", "ru": "Прогрейте тортильи", "en": "Warm the tortillas" },
+          "text": {
+            "az": "Komal və ya quru tavada orta odda hər tortilyanı təxminən 30 saniyə hər tərəfdən qızdırın.",
+            "ru": "На комале или сухой сковороде на среднем огне прогрейте каждую тортилью примерно по 30 секунд с каждой стороны.",
+            "en": "On a comal or dry skillet over medium heat, warm each tortilla about 30 seconds per side."
+          },
+          "timer_seconds": 60,
+          "ingredient_ids": ["corn-tortilla"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Batırma", "ru": "Макаем", "en": "Dip" },
+          "title": { "az": "Tortilyanı batırın", "ru": "Обмакните тортильи", "en": "Dip the tortillas" },
+          "text": {
+            "az": "Tortilyanı maşa ilə lobya sousuna batırın, boşqaba qoyun və yarım ay kimi bükün.",
+            "ru": "Щипцами обмакните каждую тортилью в фасолевый соус, положите на тарелку и сложите пополам, как полумесяц.",
+            "en": "Use tongs to dip each tortilla in the bean sauce, put it on a plate and fold it like a half-moon."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["corn-tortilla", "black-beans"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Bəzək", "ru": "Подача", "en": "Finish" },
+          "title": { "az": "Krem və pendir əlavə edin", "ru": "Добавьте сливки и сыр", "en": "Add cream and cheese" },
+          "text": {
+            "az": "Üstünə krem gəzdirin və feta pendiri səpin, dərhal verin.",
+            "ru": "Полейте сверху сливками, посыпьте фетой и подавайте сразу.",
+            "en": "Drizzle the cream over the top, sprinkle with feta and serve straight away."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["heavy-cream", "feta"]
+        }
+      ]
+    },
+    {
+      "id": "pancakes",
+      "kitchen_id": "us",
+      "categories": ["breakfast"],
+      "title": {
+        "az": "Pancake, kefirli",
+        "ru": "Панкейки на кефире",
+        "en": "Buttermilk-style pancakes"
+      },
+      "time_minutes": 25,
+      "difficulty": "easy",
+      "servings": 6,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#F3D08A", "#C98A3F", "#FFFFFF", "#B94A2C", "#EFE2C7"],
+      "image": "pancakes.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 375 },
+        { "ingredient_id": "sugar", "amount": 67 },
+        { "ingredient_id": "baking-powder", "amount": 4 },
+        { "ingredient_id": "baking-soda", "amount": 3 },
+        { "ingredient_id": "salt", "amount": 3 },
+        { "ingredient_id": "eggs", "amount": 2 },
+        { "ingredient_id": "kefir", "amount": 610 },
+        { "ingredient_id": "vanilla-extract", "amount": 4 },
+        { "ingredient_id": "butter", "amount": 113 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Quru qarışıq", "ru": "Сухая смесь", "en": "Dry mix" },
+          "title": { "az": "Quru maddələri qarışdırın", "ru": "Смешайте сухие ингредиенты", "en": "Mix the dry ingredients" },
+          "text": {
+            "az": "Böyük qabda unu, şəkəri, qabartma tozunu, çay sodasını və duzu qarışdırın.",
+            "ru": "В большой миске смешайте муку, сахар, разрыхлитель, пищевую соду и соль.",
+            "en": "In a large bowl, whisk the flour, sugar, baking powder, baking soda and salt."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["flour", "sugar", "baking-powder", "baking-soda", "salt"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Maye qarışıq", "ru": "Жидкая смесь", "en": "Wet mix" },
+          "title": { "az": "Maye hissəni çalın", "ru": "Взбейте жидкую часть", "en": "Whisk the wet mix" },
+          "text": {
+            "az": "Yumurtanı, kefiri, vanil ekstraktını və əridilmiş kərə yağını ayrı qabda çalın, sonra quru qarışıqla birləşdirin. Bir az topa qalsın, həddindən artıq qarışdırmayın.",
+            "ru": "В отдельной миске взбейте яйца, кефир, ванильный экстракт и растопленное сливочное масло, затем соедините с сухой смесью. Немного комочков не страшно, не перемешивайте слишком долго.",
+            "en": "In another bowl, whisk the eggs, kefir, vanilla and melted butter, then pour into the dry mix. Stir only until combined; a few lumps are fine."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["eggs", "kefir", "vanilla-extract", "butter"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Tava", "ru": "Сковорода", "en": "Pan" },
+          "title": { "az": "Tavanı qızdırın", "ru": "Разогрейте сковороду", "en": "Heat the pan" },
+          "text": {
+            "az": "Tavanı orta odda qızdırın və bir az kərə yağı ilə sürtün.",
+            "ru": "Разогрейте сковороду на среднем огне и смажьте её небольшим количеством масла.",
+            "en": "Heat a griddle or skillet over medium heat and brush it lightly with butter."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Bişirmə", "ru": "Жарка", "en": "Cook" },
+          "title": { "az": "Pancake-ləri bişirin", "ru": "Жарьте панкейки", "en": "Cook the pancakes" },
+          "text": {
+            "az": "Hər pancake üçün təxminən yarım stəkan xəmir tökün, üstündə qabarcıqlar görünənə qədər təxminən 3 dəqiqə bişirin, çevirib daha 1 dəqiqə qızardın.",
+            "ru": "На каждый панкейк вылейте около половины стакана теста, жарьте примерно 3 минуты, пока сверху не появятся пузырьки, переверните и жарьте ещё минуту.",
+            "en": "Pour about half a cup of batter per pancake and cook about 3 minutes, until bubbles form on top. Flip and cook about 1 minute more."
+          },
+          "timer_seconds": 180,
+          "ingredient_ids": ["flour", "kefir", "eggs"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Servis", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Yığın və verin", "ru": "Сложите и подайте", "en": "Stack and serve" },
+          "text": {
+            "az": "Pancake-ləri boşqabda yığın və üzərinə kərə yağı qoyub sıcaq verin.",
+            "ru": "Сложите панкейки стопкой на тарелке, положите сверху масло и подавайте горячими.",
+            "en": "Stack the pancakes on a plate, top with butter and serve warm."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter"]
+        }
+      ]
+    },
+    {
+      "id": "cornbread",
+      "kitchen_id": "us",
+      "categories": ["hearty"],
+      "title": {
+        "az": "Qarğıdalı çörəyi",
+        "ru": "Кукурузный хлеб",
+        "en": "Cornbread"
+      },
+      "time_minutes": 75,
+      "difficulty": "easy",
+      "servings": 8,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#E5B452", "#F7D88A", "#C9892F", "#FFF6DC", "#8A5A2B"],
+      "image": "cornbread.jpg",
+      "ingredients": [
+        { "ingredient_id": "butter", "amount": 82 },
+        { "ingredient_id": "flour", "amount": 188 },
+        { "ingredient_id": "corn-flour", "amount": 138 },
+        { "ingredient_id": "sugar", "amount": 100 },
+        { "ingredient_id": "baking-powder", "amount": 12 },
+        { "ingredient_id": "salt", "amount": 4.5 },
+        { "ingredient_id": "black-pepper", "amount": 0.5 },
+        { "ingredient_id": "kefir", "amount": 360 },
+        { "ingredient_id": "sunflower-oil", "amount": 82 },
+        { "ingredient_id": "honey", "amount": 3 },
+        { "ingredient_id": "eggs", "amount": 2 },
+        { "ingredient_id": "egg-yolk", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Soba", "ru": "Духовка", "en": "Oven" },
+          "title": { "az": "Sobanı qızdırın", "ru": "Разогрейте духовку", "en": "Heat the oven" },
+          "text": {
+            "az": "Sobanı 175 °C-yə qədər qızdırın və 23 sm kvadrat qabı kərə yağı ilə yağlayın.",
+            "ru": "Разогрейте духовку до 175 °C и смажьте маслом форму 23 см на 23 см.",
+            "en": "Heat the oven to 175 °C and grease a 23 cm square dish with butter."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Quru qarışıq", "ru": "Сухая смесь", "en": "Dry mix" },
+          "title": { "az": "Quru maddələri qarışdırın", "ru": "Смешайте сухие ингредиенты", "en": "Mix the dry ingredients" },
+          "text": {
+            "az": "Böyük qabda unu, qarğıdalı unu, şəkəri, qabartma tozunu, duzu və istiotu qarışdırın.",
+            "ru": "В большой миске смешайте муку, кукурузную муку, сахар, разрыхлитель, соль и чёрный перец.",
+            "en": "In a large bowl, whisk the flour, cornmeal, sugar, baking powder, salt and black pepper."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["flour", "corn-flour", "sugar", "baking-powder", "salt", "black-pepper"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Maye qarışıq", "ru": "Жидкая смесь", "en": "Wet mix" },
+          "title": { "az": "Maye hissəni çalın", "ru": "Взбейте жидкую часть", "en": "Whisk the wet mix" },
+          "text": {
+            "az": "Əridilmiş və soyudulmuş kərə yağı, kefir, bitki yağı, bal, 2 yumurta və bir sarısını hamar olana qədər çalın.",
+            "ru": "Взбейте растопленное и остывшее масло, кефир, растительное масло, мёд, 2 яйца и один желток до гладкости.",
+            "en": "Whisk the cooled melted butter, kefir, oil, honey, 2 eggs and 1 yolk until smooth."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter", "kefir", "sunflower-oil", "honey", "eggs", "egg-yolk"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Qarışdırın və bişirin", "ru": "Смешайте и выпекайте", "en": "Mix and bake" },
+          "text": {
+            "az": "Maye qarışığı quru qarışığa tökün, spatula ilə yalnız quru ləkələr getməyənə qədər qarışdırın və qaba bərabər yayın. 30-35 dəqiqə üstü qızarana qədər bişirin.",
+            "ru": "Вылейте жидкую смесь в сухую, перемешайте лопаткой только до исчезновения сухих пятен и равномерно распределите в форме. Выпекайте 30-35 минут, пока верх не станет золотистым.",
+            "en": "Pour the wet mix into the dry, stir with a spatula just until no dry streaks remain, and spread in the dish. Bake 30-35 minutes, until golden."
+          },
+          "timer_seconds": 2100,
+          "ingredient_ids": ["flour", "corn-flour", "eggs", "egg-yolk", "butter"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Soyutma", "ru": "Охлаждение", "en": "Cool" },
+          "title": { "az": "Soyudun və kəsin", "ru": "Остудите и нарежьте", "en": "Cool and slice" },
+          "text": {
+            "az": "20 dəqiqə qabda soyudun, sonra dilimləyin və yumşaq duzlu kərə ilə verin.",
+            "ru": "Остудите в форме около 20 минут, затем нарежьте и подавайте с мягким солёным маслом.",
+            "en": "Let it cool in the pan for about 20 minutes, then slice and serve with softened salted butter."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": ["butter"]
         }
       ]
     }

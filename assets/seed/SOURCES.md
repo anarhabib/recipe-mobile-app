@@ -65,6 +65,19 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Churros with chocolate sauce (`churros`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/churros-with-chocolate-dipping-sauce) | The page gives no number of servings: we count 20. Frying oil that is eaten is estimated at 50 g; bread cubes only test the oil. Water (300 g) and 1 g salt are ours; honey for golden syrup. |
 | Chicken Caesar salad (`caesar-salad`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/chicken-caesar-salad) | White bread (200 g) for ciabatta; 150 g a chicken breast, 400 g lettuce, 60 g Parmesan and 2 g salt are ours. |
 
+### More recipes, batch 2 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Ribollita, Tuscan bean soup (`ribollita`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Ribollita-Tuscan-soup.html) | Dried cannellini -> dry-white-beans; stale Tuscan bread -> white-bread; savoy cabbage -> cabbage; peeled tomatoes -> canned-tomatoes; carrots 100 g = 1.7 pieces (carrot is 60 g each). The page leaves oil, salt, pepper and thyme to taste: the amounts are ours. |
+| Potato and onion frittata (`onion-potato-frittata`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Onion-and-potato-frittata.html) | Grana Padano -> parmesan (same kind of hard cheese). Red onions 250 g = 2.3 pieces (onion is 110 g each). Medium eggs are our 50 g eggs. The page leaves oil, salt, pepper and thyme to taste: the amounts are ours. |
+| Apple dolma (stuffed apples) (`apple-dolma`) | [azerbaijan.az](https://azerbaijan.az/en/related-information/288) | The page gives one portion; four are four times that. Salt, pepper, saffron, 200 g water and the cooking time are ours. Mutton is counted as lean lamb mince. |
+| Tamagoyaki, Japanese rolled omelette (`tamagoyaki`) | [justonecookbook.com](https://justonecookbook.com/tamagoyaki-japanese-rolled-omelette) | Mirin (1 tsp) removed, because it is alcohol-based and we have no halal substitute id; the sugar stays as on the page. Dashi (3 tbsp) replaced by 45 g water, since no dashi id exists: the umami of dashi is missing. 2 tsp sugar = 8 g, 1 tsp soy sauce = 1/3 tbsp, 2 pinches salt = 1 g (estimates). Our kcal is about 22% higher than the page: we count all 2 tbsp of oil as eaten, and the page calculator probably counts less of it. This gap is not resolved. |
+| Chicken teriyaki (`chicken-teriyaki`) | [justonecookbook.com](https://www.justonecookbook.com/recipes/chicken-teriyaki/) | Mirin (2 Tbsp) and sake (2 Tbsp) removed: no alcohol. Mirin is replaced by 1 Tbsp sugar (12.5 g) plus 1 Tbsp water (15 g), an approximate sweetness; sake is replaced by 2 Tbsp water (30 g). Sugar total is 25 g. Chicken: 3/4 lb = 340 g (the page says 3/4-1 lb). Soy sauce 2 Tbsp kept as 2 tbsp. Our total is about 649 kcal for the whole batch, close to the page's 652; per serving about 325. |
+| Enfrijoladas (`enfrijoladas`) | [patijinich.com](https://patijinich.com/queso_fresco_enfrijoladas/) | Frijoles colados: the page does not name the bean; we used cooked black beans. 4 cups of puree = 688 g (4 x 172 g, the usual weight of a cup of cooked beans; estimate). Mexican cream = heavy cream 238 g. Queso fresco 1 cup = feta 150 g (the page allows a mild feta). 16 corn tortillas = 16 pieces of 26 g. Avocado and chipotle left out (optional). The page gives no nutrition. |
+| Buttermilk-style pancakes (`pancakes`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-buttermilk-pancakes-3363750.amp) | Buttermilk has no id: we used kefir 610 g (2 1/2 cups; cultured milk, closest to buttermilk but not identical). 3 cups flour = 375 g (125 g per cup, spec). 1/3 cup sugar = 67 g. 1 tsp baking powder = 4 g, 1/2 tsp baking soda = 3 g, 1 tsp kosher salt = 3 g. 1 stick butter = 113 g; the extra butter for brushing is not weighed and not counted. Maple syrup is not in the list. Servings: the page gives only 'about 12 pancakes'; we set 6 servings of 2 pancakes, our assumption. The page gives no nutrition. |
+| Cornbread (`cornbread`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-cornbread-24711416) | Buttermilk: kefir 360 g (cultured milk, not identical). 6 tbsp butter = 82 g. 1 1/2 cups flour = 188 g. 1 cup cornmeal = 138 g corn flour. 1/2 cup sugar = 100 g. 1 tbsp baking powder = 12 g. 3/4 tsp kosher salt = 4.5 g. Several grinds of pepper = 0.5 g (estimate). 1/4 cup + 2 tbsp vegetable oil = 82 g sunflower oil. Honey 3 tbsp kept. Serving butter not counted. Servings: the page says 6 to 8; we use 8. The page gives no nutrition. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -280,6 +293,11 @@ raw unless the name says cooked. Open one at
 | Egg yolk (`egg-yolk`) | 172184 |
 | Phyllo dough (`phyllo`) | 172791 |
 | Anchovies in oil (`anchovies`) | 174183 |
+| Kale (`kale`) | 168421 |
+| Swiss chard (`chard`) | 169991 |
+| Apple (`apple`) | 171688 |
+| Kefir (`kefir`) | 170904 |
+| Cornmeal (`corn-flour`) | 169697 |
 
 ## Saturates, sugars and salt
 
@@ -469,10 +487,15 @@ portions in that file.
 | Egg yolk (`egg-yolk`) | 172184 |  |
 | Phyllo dough (`phyllo`) | 172791 |  |
 | Anchovies in oil (`anchovies`) | 174183 |  |
+| Kale (`kale`) | 168421 |  |
+| Swiss chard (`chard`) | 169991 |  |
+| Apple (`apple`) | 171688 |  |
+| Kefir (`kefir`) | 170904 |  |
+| Cornmeal (`corn-flour`) | 169697 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 239 more, for the users' own meals. Anar corrected
+`ingredients.json` has 234 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April

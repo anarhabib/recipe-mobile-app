@@ -67,6 +67,7 @@ void main() {
       'beef-tacos',
       'beetroot-fisinjan',
       'caesar-salad',
+      'ribollita',
       'chicken-durum',
       'chicken-okonomiyaki',
       'chicken-plov',
