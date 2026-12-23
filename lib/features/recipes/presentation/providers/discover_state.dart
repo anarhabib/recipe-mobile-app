@@ -26,6 +26,10 @@ abstract class DiscoverState with _$DiscoverState {
     /// Whether only healthy dishes are offered.
     @Default(false) bool healthyOnly,
 
+    /// What the people the user follows share, or null while the community is
+    /// off.
+    List<Recipe>? friends,
+
     /// What is left of today's goals, or null until it is known.
     Nutrition? left,
   }) = _DiscoverState;
@@ -48,6 +52,7 @@ abstract class DiscoverState with _$DiscoverState {
 
   bool _isOffered(MealCategory category) {
     return switch (category) {
+      .friends => friends != null,
       .fastFood ||
       .sweets => CategoryFilter.recipesFor(offered, category).isNotEmpty,
       _ => true,
@@ -74,14 +79,29 @@ abstract class DiscoverState with _$DiscoverState {
         : ids.firstOrNull ?? selectedKitchenId;
   }
 
+  /// This state with what friends share. Once the community is off, their
+  /// category is closed.
+  DiscoverState withFriends(List<Recipe>? friends) {
+    final isClosed = friends == null && category == MealCategory.friends;
+
+    return copyWith(
+      friends: friends,
+      category: isClosed ? MealCategory.bowl : category,
+    );
+  }
+
   /// The recipe cards under the category row.
-  List<Recipe> get shown => CategoryFilter.recipesFor(
-    offered,
-    category,
-    kitchenId: openKitchenId,
-    pantryIds: pantryIds,
-    left: left,
-  );
+  List<Recipe> get shown {
+    if (category == MealCategory.friends) return friends ?? const [];
+
+    return CategoryFilter.recipesFor(
+      offered,
+      category,
+      kitchenId: openKitchenId,
+      pantryIds: pantryIds,
+      left: left,
+    );
+  }
 
   /// The recipes that miss one or two ingredients. They never mix with
   /// [shown]: See all lists them under their own title. Empty outside
@@ -101,13 +121,13 @@ abstract class DiscoverState with _$DiscoverState {
   }
 
   /// The recipe whose photo stands for [choice] in the category row, or
-  /// null when it has none. Mətbəxlər shows [collage] instead, and the pantry
-  /// and goals an icon.
+  /// null when it has none. Mətbəxlər shows [collage] instead, and the
+  /// pantry, friends and goals an icon.
   ///
   /// A bowl can also be fit, so a category skips the covers of the ones
   /// before it and no photo is shown twice.
   Recipe? coverOf(MealCategory choice) {
-    if (choice case .kitchens || .pantry || .goals) return null;
+    if (choice case .kitchens || .pantry || .friends || .goals) return null;
 
     final earlier = MealCategory.values.takeWhile((it) => it != choice);
     final taken = {for (final category in earlier) ?coverOf(category)?.id};

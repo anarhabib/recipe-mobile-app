@@ -2435,4 +2435,234 @@ class AppLocalizationsAz extends AppLocalizations {
   String ownRecipeRemoveStep(int step) {
     return 'Addım $step: sil';
   }
+
+  @override
+  String get categoryFriends => 'Dostlardan';
+
+  @override
+  String get friends => 'Dostlar';
+
+  @override
+  String get friendsDetail => 'İzlə və paylaş';
+
+  @override
+  String get friendsLight => 'Dostlarını';
+
+  @override
+  String get friendsBold => 'tap';
+
+  @override
+  String get friendsSearch => 'Ad və ya @ad ilə axtar';
+
+  @override
+  String get friendsFollowing => 'İzlədiklərin';
+
+  @override
+  String get friendsFollowers => 'İzləyicilərin';
+
+  @override
+  String get friendsBlocked => 'Blokladıqların';
+
+  @override
+  String get friendsNobodyFollowing =>
+      'Hələ heç kimi izləmirsən. Dostunu yuxarıda adı ilə axtar.';
+
+  @override
+  String get friendsNobodyFollowers =>
+      'Hələ heç kim səni izləmir. Dostlarına @adını de.';
+
+  @override
+  String get friendsNobodyBlocked => 'Heç kimi bloklamamısan.';
+
+  @override
+  String get friendsNobodyFound => 'Belə adam tapılmadı.';
+
+  @override
+  String get friendsLoadFailed =>
+      'Yüklənmədi. İnternetə qoşul və yenidən yoxla.';
+
+  @override
+  String get friendsMyProfile => 'Profilim';
+
+  @override
+  String get friendsNeedAccount =>
+      'Dostlarını izləmək üçün hesabın və @adın olmalıdır.';
+
+  @override
+  String get friendsFind => 'Dost tap';
+
+  @override
+  String get friendsDeckNobody =>
+      'Hələ heç kimi izləmirsən. İzlədiyin adamların reseptləri burada görünəcək.';
+
+  @override
+  String get friendsDeckEmpty => 'İzlədiyin adamlar hələ resept paylaşmayıb.';
+
+  @override
+  String get follow => 'İzlə';
+
+  @override
+  String get following => 'İzləyirsən';
+
+  @override
+  String followLabel(String name) {
+    return '$name: izlə';
+  }
+
+  @override
+  String get communityFailed => 'Alınmadı.';
+
+  @override
+  String get communityFailedMore => 'İnternetə qoşul və yenidən yoxla.';
+
+  @override
+  String get authorRecipes => 'Resept';
+
+  @override
+  String get authorFollowers => 'İzləyici';
+
+  @override
+  String get authorFollowing => 'İzləyir';
+
+  @override
+  String get authorRecipesTitle => 'Reseptlər';
+
+  @override
+  String get authorFollowToSee => 'Reseptlərini görmək üçün izlə.';
+
+  @override
+  String get authorNoRecipes => 'Hələ resept paylaşmayıb.';
+
+  @override
+  String get authorNoOwnRecipes =>
+      'Hələ resept paylaşmamısan. Reseptini açıb \"Kim görür\" bölməsində İzləyicilər seç.';
+
+  @override
+  String get authorNotFound => 'Bu profil tapılmadı.';
+
+  @override
+  String get authorMore => 'Daha çox';
+
+  @override
+  String get authorBlock => 'Blokla';
+
+  @override
+  String get authorUnblock => 'Blokdan çıxar';
+
+  @override
+  String get authorBlockText =>
+      'Bir-birinizi izləməyəcək və reseptlərinizi görməyəcəksiniz. Blokladığını ona demirik.';
+
+  @override
+  String get authorBlocked => 'Bloklandı.';
+
+  @override
+  String get authorBlockedMore =>
+      'Dostlar səhifəsində blokdan çıxara bilərsən.';
+
+  @override
+  String get profileEdit => 'Profili dəyiş';
+
+  @override
+  String get profileName => 'Adın';
+
+  @override
+  String get profileNameHint => 'Dostların səni necə tanıyır?';
+
+  @override
+  String get profileBio => 'Özün haqqında';
+
+  @override
+  String get profileBioHint => 'Məsələn, nənəmin reseptlərini bişirirəm';
+
+  @override
+  String get profilePublicNote =>
+      'Adını, şəklini və bu sözləri Nush-da hamı görə bilər.';
+
+  @override
+  String get profileSave => 'Yadda saxla';
+
+  @override
+  String get avatarTitle => 'Profil şəkli';
+
+  @override
+  String get avatarAdd => 'Profil şəkli əlavə et';
+
+  @override
+  String get avatarChange => 'Profil şəklini dəyiş';
+
+  @override
+  String get avatarRemove => 'Şəkli sil';
+
+  @override
+  String get avatarRemoveMore => 'Yerində adının ilk hərfi qalacaq';
+
+  @override
+  String get avatarFailed => 'Şəkil saxlanmadı.';
+
+  @override
+  String get ownRecipeAudience => 'Kim görür';
+
+  @override
+  String get ownRecipeOnlyMe => 'Yalnız mən';
+
+  @override
+  String get ownRecipeFollowers => 'İzləyicilər';
+
+  @override
+  String get ownRecipeFollowersNote =>
+      'Səni izləyən hər kəs görür. Səni istənilən adam izləyə bilər.';
+
+  @override
+  String get ownRecipeNeedsPhoto =>
+      'İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.';
+
+  @override
+  String ownRecipesShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reseptini izləyicilərin görür',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedJustNow => 'indicə';
+
+  @override
+  String sharedMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dəqiqə əvvəl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saat əvvəl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün əvvəl',
+      one: 'dünən',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String friendCardLine(String handle, String when) {
+    return '@$handle · $when';
+  }
 }

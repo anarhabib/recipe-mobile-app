@@ -6,6 +6,7 @@ import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 
 import '../../../app/seeded_recipe_repository.dart';
+import '../../community/example_community.dart';
 import '../example_own_recipe.dart';
 
 T _value<T>(Result<T> result) {
@@ -53,6 +54,19 @@ void main() {
       expect(result, isA<Err<Recipe>>(), reason: id);
       expect((result as Err<Recipe>).failure, isA<NotFoundFailure>());
     }
+  });
+
+  test("friends' recipes are found by their author's id", () async {
+    final shared = RecipesWithOwn(
+      catalog: seededRecipeRepository(),
+      own: const [],
+      friends: [leylasPorridge],
+    );
+    final recipe = _value(await shared.recipeById('by:leyla-id:porridge'));
+
+    expect(recipe.title.az, 'Leylanın yulafı');
+    expect(recipe.image, leylasPorridge.image);
+    expect(_value(await shared.recipeSteps(recipe.id)), hasLength(2));
   });
 
   test('its kitchen has a name', () async {

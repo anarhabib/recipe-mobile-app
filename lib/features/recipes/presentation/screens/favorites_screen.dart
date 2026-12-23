@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/features/community/data/friend_cards.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_list_page.dart';
@@ -30,12 +31,14 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final own = ref.watch(ownRecipeCardsProvider).value ?? const [];
+    final friends = ref.watch(friendCardsProvider).value ?? const [];
 
     return RecipeListPage(
       titleOf: (_) => texts.favorites,
       recipesOf: (state) {
         final byId = {
           for (final recipe in [...state.recipes, ...own]) recipe.id: recipe,
+          for (final card in friends) card.recipe.id: card.recipe,
         };
 
         return [for (final id in _ids) ?byId[id]];

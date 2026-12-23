@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/features/community/presentation/widgets/friends_deck_empty.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/data/swipe_learned.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
@@ -44,6 +45,9 @@ class DiscoverDeck extends ConsumerWidget {
         hasAlmostReady: state.almostReady.isNotEmpty,
         onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
       );
+    }
+    if (recipes.isEmpty && state.category == .friends) {
+      return const FriendsDeckEmpty();
     }
     if (recipes.isEmpty && state.category == .goals) {
       return GoalsDeckEmpty(left: state.left);

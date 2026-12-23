@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/core/flags/user_plan.dart';
 import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
 import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:mise/features/profile/domain/services/avatar_url.dart';
 
 part 'account_state.freezed.dart';
 
@@ -29,6 +30,14 @@ abstract class AccountState with _$AccountState {
   bool get isSignedIn => user != null;
 
   String? get handle => profile?.handle;
+
+  /// The address of the photo the user picked, or else Google's.
+  String? get photoUrl {
+    return switch (profile) {
+      UserProfile(:final id, :final photo?) => AvatarUrl.of(id, photo),
+      _ => user?.photoUrl,
+    };
+  }
 
   /// The full name from Google. Null without one.
   String? get fullName {

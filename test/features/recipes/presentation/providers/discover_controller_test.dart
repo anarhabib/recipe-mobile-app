@@ -170,7 +170,27 @@ void main() {
 
       expect(state.offeredCategories, isNot(contains(MealCategory.fastFood)));
       expect(state.offeredCategories, isNot(contains(MealCategory.sweets)));
-      expect(withBurger.offeredCategories, MealCategory.values);
+      expect(
+        withBurger.withFriends(const []).offeredCategories,
+        MealCategory.values,
+      );
+    });
+
+    test('friends are offered only while the community is on', () {
+      final state = DiscoverState(
+        kitchens: [testKitchen('az')],
+        recipes: [testRecipe(id: 'plov')],
+        selectedKitchenId: 'az',
+        category: MealCategory.friends,
+      );
+      final shared = [testRecipe(id: 'by:leyla-id:qutab')];
+
+      expect(state.withFriends(shared).shown, shared);
+      expect(state.withFriends(null).category, MealCategory.bowl);
+      expect(
+        state.withFriends(null).offeredCategories,
+        isNot(contains(MealCategory.friends)),
+      );
     });
 
     test('healthy only leaves out other dishes and empty kitchens', () {

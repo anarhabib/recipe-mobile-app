@@ -3216,5 +3216,293 @@
         "example": "2"
       }
     }
+  },
+  "categoryFriends": "Dostlardan",
+  "@categoryFriends": {
+    "description": "A category on Discover: recipes of the people the user follows."
+  },
+  "friends": "Dostlar",
+  "@friends": {
+    "description": "The row on Profile and the page with the people the user follows."
+  },
+  "friendsDetail": "İzlə və paylaş",
+  "@friendsDetail": {
+    "description": "Next to the Friends row on Profile."
+  },
+  "friendsLight": "Dostlarını",
+  "@friendsLight": {
+    "description": "The light half of the title on the friends page."
+  },
+  "friendsBold": "tap",
+  "@friendsBold": {
+    "description": "The bold half of the title on the friends page."
+  },
+  "friendsSearch": "Ad və ya @ad ilə axtar",
+  "@friendsSearch": {
+    "description": "In the field that searches for people."
+  },
+  "friendsFollowing": "İzlədiklərin",
+  "@friendsFollowing": {
+    "description": "The people the user follows."
+  },
+  "friendsFollowers": "İzləyicilərin",
+  "@friendsFollowers": {
+    "description": "The people who follow the user."
+  },
+  "friendsBlocked": "Blokladıqların",
+  "@friendsBlocked": {
+    "description": "The people the user has blocked."
+  },
+  "friendsNobodyFollowing": "Hələ heç kimi izləmirsən. Dostunu yuxarıda adı ilə axtar.",
+  "@friendsNobodyFollowing": {
+    "description": "The empty list of followed people."
+  },
+  "friendsNobodyFollowers": "Hələ heç kim səni izləmir. Dostlarına @adını de.",
+  "@friendsNobodyFollowers": {
+    "description": "The empty list of followers."
+  },
+  "friendsNobodyBlocked": "Heç kimi bloklamamısan.",
+  "@friendsNobodyBlocked": {
+    "description": "The empty list of blocked people."
+  },
+  "friendsNobodyFound": "Belə adam tapılmadı.",
+  "@friendsNobodyFound": {
+    "description": "When a search for people finds no one."
+  },
+  "friendsLoadFailed": "Yüklənmədi. İnternetə qoşul və yenidən yoxla.",
+  "@friendsLoadFailed": {
+    "description": "When people or a profile couldn't be loaded."
+  },
+  "friendsMyProfile": "Profilim",
+  "@friendsMyProfile": {
+    "description": "Under the user's own name; opens their public profile."
+  },
+  "friendsNeedAccount": "Dostlarını izləmək üçün hesabın və @adın olmalıdır.",
+  "@friendsNeedAccount": {
+    "description": "On the friends page and in the friends deck without an account."
+  },
+  "friendsFind": "Dost tap",
+  "@friendsFind": {
+    "description": "A button that opens the friends page."
+  },
+  "friendsDeckNobody": "Hələ heç kimi izləmirsən. İzlədiyin adamların reseptləri burada görünəcək.",
+  "@friendsDeckNobody": {
+    "description": "In place of the friends deck when the user follows no one."
+  },
+  "friendsDeckEmpty": "İzlədiyin adamlar hələ resept paylaşmayıb.",
+  "@friendsDeckEmpty": {
+    "description": "In place of the friends deck when nothing is shared."
+  },
+  "follow": "İzlə",
+  "@follow": {
+    "description": "A button on a profile and in lists of people."
+  },
+  "following": "İzləyirsən",
+  "@following": {
+    "description": "The follow button once the user follows them."
+  },
+  "followLabel": "{name}: izlə",
+  "@followLabel": {
+    "description": "What a screen reader says for the follow button.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Leyla"
+      }
+    }
+  },
+  "communityFailed": "Alınmadı.",
+  "@communityFailed": {
+    "description": "A toast's first sentence when following and so on failed."
+  },
+  "communityFailedMore": "İnternetə qoşul və yenidən yoxla.",
+  "@communityFailedMore": {
+    "description": "A toast's second sentence."
+  },
+  "authorRecipes": "Resept",
+  "@authorRecipes": {
+    "description": "Under the number of recipes on a profile."
+  },
+  "authorFollowers": "İzləyici",
+  "@authorFollowers": {
+    "description": "Under the number of followers on a profile."
+  },
+  "authorFollowing": "İzləyir",
+  "@authorFollowing": {
+    "description": "Under the number of people somebody follows."
+  },
+  "authorRecipesTitle": "Reseptlər",
+  "@authorRecipesTitle": {
+    "description": "Above the recipes on a profile."
+  },
+  "authorFollowToSee": "Reseptlərini görmək üçün izlə.",
+  "@authorFollowToSee": {
+    "description": "On the profile of somebody the user doesn't follow."
+  },
+  "authorNoRecipes": "Hələ resept paylaşmayıb.",
+  "@authorNoRecipes": {
+    "description": "On a profile without recipes."
+  },
+  "authorNoOwnRecipes": "Hələ resept paylaşmamısan. Reseptini açıb \"Kim görür\" bölməsində İzləyicilər seç.",
+  "@authorNoOwnRecipes": {
+    "description": "On the user's own public profile without recipes."
+  },
+  "authorNotFound": "Bu profil tapılmadı.",
+  "@authorNotFound": {
+    "description": "When a profile doesn't exist."
+  },
+  "authorMore": "Daha çox",
+  "@authorMore": {
+    "description": "A round button on a profile that opens a menu."
+  },
+  "authorBlock": "Blokla",
+  "@authorBlock": {
+    "description": "Blocks a user."
+  },
+  "authorUnblock": "Blokdan çıxar",
+  "@authorUnblock": {
+    "description": "Takes a block away."
+  },
+  "authorBlockText": "Bir-birinizi izləməyəcək və reseptlərinizi görməyəcəksiniz. Blokladığını ona demirik.",
+  "@authorBlockText": {
+    "description": "What blocking does."
+  },
+  "authorBlocked": "Bloklandı.",
+  "@authorBlocked": {
+    "description": "A toast's first sentence after blocking."
+  },
+  "authorBlockedMore": "Dostlar səhifəsində blokdan çıxara bilərsən.",
+  "@authorBlockedMore": {
+    "description": "A toast's second sentence after blocking."
+  },
+  "profileEdit": "Profili dəyiş",
+  "@profileEdit": {
+    "description": "Opens the sheet with the name and the few words about the user."
+  },
+  "profileName": "Adın",
+  "@profileName": {
+    "description": "The label of the name field."
+  },
+  "profileNameHint": "Dostların səni necə tanıyır?",
+  "@profileNameHint": {
+    "description": "In the empty name field."
+  },
+  "profileBio": "Özün haqqında",
+  "@profileBio": {
+    "description": "The label of the field for a few words."
+  },
+  "profileBioHint": "Məsələn, nənəmin reseptlərini bişirirəm",
+  "@profileBioHint": {
+    "description": "In the empty field for a few words."
+  },
+  "profilePublicNote": "Adını, şəklini və bu sözləri Nush-da hamı görə bilər.",
+  "@profilePublicNote": {
+    "description": "In the sheet that changes the public profile."
+  },
+  "profileSave": "Yadda saxla",
+  "@profileSave": {
+    "description": "Saves the public profile."
+  },
+  "avatarTitle": "Profil şəkli",
+  "@avatarTitle": {
+    "description": "The title of the sheet that asks for a photo."
+  },
+  "avatarAdd": "Profil şəkli əlavə et",
+  "@avatarAdd": {
+    "description": "What a screen reader says for the avatar without a photo."
+  },
+  "avatarChange": "Profil şəklini dəyiş",
+  "@avatarChange": {
+    "description": "What a screen reader says for the avatar with a photo."
+  },
+  "avatarRemove": "Şəkli sil",
+  "@avatarRemove": {
+    "description": "Takes the profile photo away."
+  },
+  "avatarRemoveMore": "Yerində adının ilk hərfi qalacaq",
+  "@avatarRemoveMore": {
+    "description": "Under the choice that removes the photo."
+  },
+  "avatarFailed": "Şəkil saxlanmadı.",
+  "@avatarFailed": {
+    "description": "A toast's first sentence."
+  },
+  "ownRecipeAudience": "Kim görür",
+  "@ownRecipeAudience": {
+    "description": "The title over the choice of who sees an own recipe."
+  },
+  "ownRecipeOnlyMe": "Yalnız mən",
+  "@ownRecipeOnlyMe": {
+    "description": "Only the author sees the recipe."
+  },
+  "ownRecipeFollowers": "İzləyicilər",
+  "@ownRecipeFollowers": {
+    "description": "The author's followers see the recipe."
+  },
+  "ownRecipeFollowersNote": "Səni izləyən hər kəs görür. Səni istənilən adam izləyə bilər.",
+  "@ownRecipeFollowersNote": {
+    "description": "Under the choice Followers."
+  },
+  "ownRecipeNeedsPhoto": "İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.",
+  "@ownRecipeNeedsPhoto": {
+    "description": "Over the save button when a shared recipe has no photo."
+  },
+  "ownRecipesShared": "{count, plural, other{{count} reseptini izləyicilərin görür}}",
+  "@ownRecipesShared": {
+    "description": "Under the title of the user's recipes when some are shared.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sharedJustNow": "indicə",
+  "@sharedJustNow": {
+    "description": "When a friend shared a recipe less than a minute ago."
+  },
+  "sharedMinutes": "{count, plural, other{{count} dəqiqə əvvəl}}",
+  "@sharedMinutes": {
+    "description": "When a friend shared a recipe.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "sharedHours": "{count, plural, other{{count} saat əvvəl}}",
+  "@sharedHours": {
+    "description": "When a friend shared a recipe.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sharedDays": "{count, plural, =1{dünən} other{{count} gün əvvəl}}",
+  "@sharedDays": {
+    "description": "When a friend shared a recipe.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "friendCardLine": "@{handle} · {when}",
+  "@friendCardLine": {
+    "description": "Under a friend's recipe on a photo card.",
+    "placeholders": {
+      "handle": {
+        "type": "String",
+        "example": "leyla"
+      },
+      "when": {
+        "type": "String",
+        "example": "2 saat əvvəl"
+      }
+    }
   }
 }

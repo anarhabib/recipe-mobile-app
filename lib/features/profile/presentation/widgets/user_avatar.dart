@@ -11,10 +11,16 @@ import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
 /// The user's round photo. Without one, or until it has loaded, the first
 /// letter of the name stands there.
 class UserAvatar extends ConsumerWidget {
-  const new({required this.photoUrl, required this.letter, super.key});
+  const new({
+    required this.photoUrl,
+    required this.letter,
+    this.size = ProfileLayout.avatar,
+    super.key,
+  });
 
   final String? photoUrl;
   final String letter;
+  final double size;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +29,7 @@ class UserAvatar extends ConsumerWidget {
     return ExcludeSemantics(
       child: ClipOval(
         child: SizedBox.square(
-          dimension: ProfileLayout.avatar,
+          dimension: size,
           child: ColoredBox(
             color: AppPalette.of(context).oliveTint,
             child: Stack(
@@ -32,7 +38,9 @@ class UserAvatar extends ConsumerWidget {
                 Center(
                   child: Text(
                     letter,
-                    style: AppTypography.h1,
+                    style: size < ProfileLayout.avatar
+                        ? AppTypography.labelStrong
+                        : AppTypography.h1,
                     textScaler: TextScaler.noScaling,
                   ),
                 ),

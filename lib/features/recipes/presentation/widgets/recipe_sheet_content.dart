@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/features/community/presentation/widgets/author_line.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
@@ -38,6 +39,10 @@ class RecipeSheetContent extends StatelessWidget {
             onAddServing: actions.addServing,
             onRemoveServing: actions.removeServing,
           ),
+        ),
+        Padding(
+          padding: .fromLTRB(side, 0, right, 0),
+          child: AuthorLine(recipeId: state.recipe.id),
         ),
         const SizedBox(height: AppSpacing.gap12),
         Expanded(

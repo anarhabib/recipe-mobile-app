@@ -6,13 +6,17 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_layout.dart';
 
-/// The glass search field over the ingredients. An X clears it.
-class PantrySearchField extends StatelessWidget {
-  const new({required this.controller, super.key});
+/// A glass search field, such as the one over the pantry's ingredients. An X
+/// clears it.
+class GlassSearchField extends StatelessWidget {
+  const new({required this.controller, required this.hint, super.key});
 
   final TextEditingController controller;
+  final String hint;
+
+  static const _searchIcon = 22.0;
+  static const _clearIcon = 20.0;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +33,7 @@ class PantrySearchField extends StatelessWidget {
           children: [
             Icon(
               Icons.search,
-              size: PantryLayout.searchIcon,
+              size: _searchIcon,
               color: colors.onSurfaceVariant,
             ),
             Expanded(
@@ -38,7 +42,7 @@ class PantrySearchField extends StatelessWidget {
                 style: AppTypography.body.copyWith(color: colors.onSurface),
                 textInputAction: .search,
                 decoration: InputDecoration(
-                  hintText: AppLocalizations.of(context).pantrySearch,
+                  hintText: hint,
                   hintStyle: AppTypography.body.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -78,7 +82,7 @@ class _ClearButton extends StatelessWidget {
             semanticLabel: AppLocalizations.of(context).pantrySearchClear,
             child: const Icon(
               Icons.close_rounded,
-              size: PantryLayout.clearIcon,
+              size: GlassSearchField._clearIcon,
             ),
           );
         },

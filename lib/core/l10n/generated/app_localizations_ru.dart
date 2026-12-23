@@ -2572,4 +2572,243 @@ class AppLocalizationsRu extends AppLocalizations {
   String ownRecipeRemoveStep(int step) {
     return 'Удалить шаг $step';
   }
+
+  @override
+  String get categoryFriends => 'От друзей';
+
+  @override
+  String get friends => 'Друзья';
+
+  @override
+  String get friendsDetail => 'Подписки и профиль';
+
+  @override
+  String get friendsLight => 'Найдите';
+
+  @override
+  String get friendsBold => 'друзей';
+
+  @override
+  String get friendsSearch => 'Имя или @имя';
+
+  @override
+  String get friendsFollowing => 'Подписки';
+
+  @override
+  String get friendsFollowers => 'Подписчики';
+
+  @override
+  String get friendsBlocked => 'Заблокированные';
+
+  @override
+  String get friendsNobodyFollowing =>
+      'Вы пока ни на кого не подписаны. Найдите друга по имени выше.';
+
+  @override
+  String get friendsNobodyFollowers =>
+      'На вас пока никто не подписан. Скажите друзьям своё @имя.';
+
+  @override
+  String get friendsNobodyBlocked => 'Вы никого не заблокировали.';
+
+  @override
+  String get friendsNobodyFound => 'Никого не нашли.';
+
+  @override
+  String get friendsLoadFailed =>
+      'Не загрузилось. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get friendsMyProfile => 'Мой профиль';
+
+  @override
+  String get friendsNeedAccount =>
+      'Чтобы подписываться на друзей, нужны аккаунт и @имя.';
+
+  @override
+  String get friendsFind => 'Найти друзей';
+
+  @override
+  String get friendsDeckNobody =>
+      'Вы пока ни на кого не подписаны. Здесь появятся рецепты тех, на кого вы подпишетесь.';
+
+  @override
+  String get friendsDeckEmpty =>
+      'Те, на кого вы подписаны, ещё не поделились рецептами.';
+
+  @override
+  String get follow => 'Подписаться';
+
+  @override
+  String get following => 'Вы подписаны';
+
+  @override
+  String followLabel(String name) {
+    return 'Подписаться: $name';
+  }
+
+  @override
+  String get communityFailed => 'Не получилось.';
+
+  @override
+  String get communityFailedMore => 'Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get authorRecipes => 'Рецепты';
+
+  @override
+  String get authorFollowers => 'Подписчики';
+
+  @override
+  String get authorFollowing => 'Подписки';
+
+  @override
+  String get authorRecipesTitle => 'Рецепты';
+
+  @override
+  String get authorFollowToSee => 'Подпишитесь, чтобы увидеть рецепты.';
+
+  @override
+  String get authorNoRecipes => 'Пока нет общих рецептов.';
+
+  @override
+  String get authorNoOwnRecipes =>
+      'Вы ещё не поделились рецептами. Откройте свой рецепт и в «Кто видит» выберите «Подписчики».';
+
+  @override
+  String get authorNotFound => 'Профиль не найден.';
+
+  @override
+  String get authorMore => 'Ещё';
+
+  @override
+  String get authorBlock => 'Заблокировать';
+
+  @override
+  String get authorUnblock => 'Разблокировать';
+
+  @override
+  String get authorBlockText =>
+      'Вы больше не будете подписаны друг на друга и не увидите рецепты друг друга. Мы не сообщим об этом.';
+
+  @override
+  String get authorBlocked => 'Заблокировано.';
+
+  @override
+  String get authorBlockedMore => 'Разблокировать можно на странице «Друзья».';
+
+  @override
+  String get profileEdit => 'Изменить профиль';
+
+  @override
+  String get profileName => 'Ваше имя';
+
+  @override
+  String get profileNameHint => 'Как вас знают друзья?';
+
+  @override
+  String get profileBio => 'О себе';
+
+  @override
+  String get profileBioHint => 'Например, готовлю по бабушкиным рецептам';
+
+  @override
+  String get profilePublicNote => 'Имя, фото и этот текст видны всем в Nush.';
+
+  @override
+  String get profileSave => 'Сохранить';
+
+  @override
+  String get avatarTitle => 'Фото профиля';
+
+  @override
+  String get avatarAdd => 'Добавить фото профиля';
+
+  @override
+  String get avatarChange => 'Изменить фото профиля';
+
+  @override
+  String get avatarRemove => 'Удалить фото';
+
+  @override
+  String get avatarRemoveMore => 'Останется первая буква имени';
+
+  @override
+  String get avatarFailed => 'Фото не сохранилось.';
+
+  @override
+  String get ownRecipeAudience => 'Кто видит';
+
+  @override
+  String get ownRecipeOnlyMe => 'Только я';
+
+  @override
+  String get ownRecipeFollowers => 'Подписчики';
+
+  @override
+  String get ownRecipeFollowersNote =>
+      'Увидят все ваши подписчики. Подписаться может любой.';
+
+  @override
+  String get ownRecipeNeedsPhoto => 'Чтобы поделиться, добавьте фото блюда.';
+
+  @override
+  String ownRecipesShared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рецепта видят подписчики',
+      many: '$count рецептов видят подписчики',
+      few: '$count рецепта видят подписчики',
+      one: '$count рецепт видят подписчики',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedJustNow => 'только что';
+
+  @override
+  String sharedMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минуты назад',
+      many: '$count минут назад',
+      few: '$count минуты назад',
+      one: '$count минуту назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа назад',
+      many: '$count часов назад',
+      few: '$count часа назад',
+      one: '$count час назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня назад',
+      many: '$count дней назад',
+      few: '$count дня назад',
+      one: '$count день назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String friendCardLine(String handle, String when) {
+    return '@$handle · $when';
+  }
 }

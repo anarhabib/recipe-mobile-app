@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
@@ -78,6 +79,12 @@ class FakeAccountRepository implements AccountRepository {
   Future<Result<UserProfile>> pickHandle(String handle) => _answer(
     'pickHandle $handle',
     () => profile = profile.copyWith(handle: handle),
+  );
+
+  @override
+  Future<Result<UserProfile>> changePhoto(Uint8List? jpeg) => _answer(
+    jpeg == null ? 'removePhoto' : 'changePhoto',
+    () => profile = profile.copyWith(photo: jpeg == null ? null : 'new.jpg'),
   );
 
   @override

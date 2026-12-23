@@ -11,6 +11,7 @@ import 'package:mise/core/widgets/glass_icon_button.dart';
 import 'package:mise/core/widgets/goal_weeks_badge.dart';
 import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
 import 'package:mise/features/profile/data/account_store.dart';
+import 'package:mise/features/profile/presentation/change_avatar.dart';
 import 'package:mise/features/profile/presentation/widgets/user_header.dart';
 
 /// The top of Profile: the user's photo and name with a button to the
@@ -48,7 +49,12 @@ class ProfileTop extends ConsumerWidget {
           child: Column(
             spacing: AppSpacing.gap10,
             children: [
-              UserHeader(account: account),
+              UserHeader(
+                account: account,
+                onPhoto: account.profile == null
+                    ? null
+                    : () => changeAvatar(context, ref),
+              ),
               weeks,
             ],
           ),

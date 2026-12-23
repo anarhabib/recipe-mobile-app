@@ -2,12 +2,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
+import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
 
 part 'own_recipe.freezed.dart';
 
-/// A recipe the user wrote. Only they can see it. Its calories are never
+/// A recipe the user wrote. Its calories are never
 /// typed in: they come from the ingredients.
 @freezed
 abstract class OwnRecipe with _$OwnRecipe {
@@ -32,6 +34,9 @@ abstract class OwnRecipe with _$OwnRecipe {
     /// In cooking order.
     @Default(<OwnStep>[]) List<OwnStep> steps,
 
+    /// Who else can see it.
+    @Default(RecipeAudience.onlyMe) RecipeAudience audience,
+
     /// Deleted by the user. It stays, so the days it was eaten keep their
     /// numbers.
     @Default(false) bool isHidden,
@@ -39,17 +44,13 @@ abstract class OwnRecipe with _$OwnRecipe {
 
   const new _();
 
-  /// The start of the ids that the diary, the basket and the favorites use
-  /// for own recipes.
-  static const _prefix = 'my:';
-
   /// This recipe's id among all recipes, such as `my:k3x9`.
-  String get recipeId => '$_prefix$id';
+  String get recipeId => '${UserRecipeId.ownPrefix}$id';
 
   /// The [id] behind a [recipeId], or null for one of the app's recipes.
   static String? idIn(String recipeId) {
-    return recipeId.startsWith(_prefix)
-        ? recipeId.substring(_prefix.length)
+    return recipeId.startsWith(UserRecipeId.ownPrefix)
+        ? recipeId.substring(UserRecipeId.ownPrefix.length)
         : null;
   }
 
@@ -57,6 +58,11 @@ abstract class OwnRecipe with _$OwnRecipe {
   /// Until then it is a draft.
   bool get isComplete =>
       name.trim().isNotEmpty && lines.isNotEmpty && steps.isNotEmpty;
+
+  bool get isShared => audience != RecipeAudience.onlyMe;
+
+  /// Whether followers can see it now: finished, and with a photo.
+  bool get isPublished => isShared && isComplete && photo != null && !isHidden;
 
   /// Whether there is nothing in it worth keeping.
   bool get isEmpty =>

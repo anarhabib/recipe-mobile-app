@@ -1,7 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/community/data/friend_cards.dart';
+import 'package:mise/features/community/presentation/shared_line.dart';
 import 'package:mise/features/recipes/domain/entities/kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
 import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
@@ -15,7 +19,9 @@ import 'package:mise/features/recipes/presentation/widgets/photo_card_heart.dart
 /// A large photo card for one dish on Discover. The whole card is a button
 /// that opens the recipe. Its numbers are per serving and worked out from
 /// the recipe's ingredients.
-class RecipePhotoCard extends StatefulWidget {
+///
+/// A friend's recipe says who shared it and when, in place of the kitchen.
+class RecipePhotoCard extends ConsumerStatefulWidget {
   const new({
     required this.recipe,
     required this.kitchen,
@@ -49,10 +55,10 @@ class RecipePhotoCard extends StatefulWidget {
   final VoidCallback? onFavorite;
 
   @override
-  State<RecipePhotoCard> createState() => _RecipePhotoCardState();
+  ConsumerState<RecipePhotoCard> createState() => _RecipePhotoCardState();
 }
 
-class _RecipePhotoCardState extends State<RecipePhotoCard> {
+class _RecipePhotoCardState extends ConsumerState<RecipePhotoCard> {
   var _isPressed = false;
 
   @override
@@ -108,6 +114,11 @@ class _RecipePhotoCardState extends State<RecipePhotoCard> {
     final texts = AppLocalizations.of(context);
     final missing = widget.missing;
     if (missing != null) return _missingLine(texts, missing);
+
+    final post = ref.watch(friendPostProvider(widget.recipe.id));
+    if (post != null) {
+      return SharedLine.textOf(texts, post, ref.watch(clockProvider)());
+    }
 
     final name = widget.kitchen?.name.resolve(widget.languageCode);
     if (name == null || widget.kitchen == OtherKitchen.kitchen) return null;

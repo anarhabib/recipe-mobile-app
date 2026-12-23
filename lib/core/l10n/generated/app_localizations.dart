@@ -3744,6 +3744,378 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Addım {step}: sil'**
   String ownRecipeRemoveStep(int step);
+
+  /// A category on Discover: recipes of the people the user follows.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostlardan'**
+  String get categoryFriends;
+
+  /// The row on Profile and the page with the people the user follows.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostlar'**
+  String get friends;
+
+  /// Next to the Friends row on Profile.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlə və paylaş'**
+  String get friendsDetail;
+
+  /// The light half of the title on the friends page.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostlarını'**
+  String get friendsLight;
+
+  /// The bold half of the title on the friends page.
+  ///
+  /// In az, this message translates to:
+  /// **'tap'**
+  String get friendsBold;
+
+  /// In the field that searches for people.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad və ya @ad ilə axtar'**
+  String get friendsSearch;
+
+  /// The people the user follows.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlədiklərin'**
+  String get friendsFollowing;
+
+  /// The people who follow the user.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyicilərin'**
+  String get friendsFollowers;
+
+  /// The people the user has blocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Blokladıqların'**
+  String get friendsBlocked;
+
+  /// The empty list of followed people.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ heç kimi izləmirsən. Dostunu yuxarıda adı ilə axtar.'**
+  String get friendsNobodyFollowing;
+
+  /// The empty list of followers.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ heç kim səni izləmir. Dostlarına @adını de.'**
+  String get friendsNobodyFollowers;
+
+  /// The empty list of blocked people.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç kimi bloklamamısan.'**
+  String get friendsNobodyBlocked;
+
+  /// When a search for people finds no one.
+  ///
+  /// In az, this message translates to:
+  /// **'Belə adam tapılmadı.'**
+  String get friendsNobodyFound;
+
+  /// When people or a profile couldn't be loaded.
+  ///
+  /// In az, this message translates to:
+  /// **'Yüklənmədi. İnternetə qoşul və yenidən yoxla.'**
+  String get friendsLoadFailed;
+
+  /// Under the user's own name; opens their public profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Profilim'**
+  String get friendsMyProfile;
+
+  /// On the friends page and in the friends deck without an account.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostlarını izləmək üçün hesabın və @adın olmalıdır.'**
+  String get friendsNeedAccount;
+
+  /// A button that opens the friends page.
+  ///
+  /// In az, this message translates to:
+  /// **'Dost tap'**
+  String get friendsFind;
+
+  /// In place of the friends deck when the user follows no one.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ heç kimi izləmirsən. İzlədiyin adamların reseptləri burada görünəcək.'**
+  String get friendsDeckNobody;
+
+  /// In place of the friends deck when nothing is shared.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlədiyin adamlar hələ resept paylaşmayıb.'**
+  String get friendsDeckEmpty;
+
+  /// A button on a profile and in lists of people.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlə'**
+  String get follow;
+
+  /// The follow button once the user follows them.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyirsən'**
+  String get following;
+
+  /// What a screen reader says for the follow button.
+  ///
+  /// In az, this message translates to:
+  /// **'{name}: izlə'**
+  String followLabel(String name);
+
+  /// A toast's first sentence when following and so on failed.
+  ///
+  /// In az, this message translates to:
+  /// **'Alınmadı.'**
+  String get communityFailed;
+
+  /// A toast's second sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternetə qoşul və yenidən yoxla.'**
+  String get communityFailedMore;
+
+  /// Under the number of recipes on a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept'**
+  String get authorRecipes;
+
+  /// Under the number of followers on a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyici'**
+  String get authorFollowers;
+
+  /// Under the number of people somebody follows.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyir'**
+  String get authorFollowing;
+
+  /// Above the recipes on a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlər'**
+  String get authorRecipesTitle;
+
+  /// On the profile of somebody the user doesn't follow.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlərini görmək üçün izlə.'**
+  String get authorFollowToSee;
+
+  /// On a profile without recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ resept paylaşmayıb.'**
+  String get authorNoRecipes;
+
+  /// On the user's own public profile without recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ resept paylaşmamısan. Reseptini açıb \"Kim görür\" bölməsində İzləyicilər seç.'**
+  String get authorNoOwnRecipes;
+
+  /// When a profile doesn't exist.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu profil tapılmadı.'**
+  String get authorNotFound;
+
+  /// A round button on a profile that opens a menu.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çox'**
+  String get authorMore;
+
+  /// Blocks a user.
+  ///
+  /// In az, this message translates to:
+  /// **'Blokla'**
+  String get authorBlock;
+
+  /// Takes a block away.
+  ///
+  /// In az, this message translates to:
+  /// **'Blokdan çıxar'**
+  String get authorUnblock;
+
+  /// What blocking does.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir-birinizi izləməyəcək və reseptlərinizi görməyəcəksiniz. Blokladığını ona demirik.'**
+  String get authorBlockText;
+
+  /// A toast's first sentence after blocking.
+  ///
+  /// In az, this message translates to:
+  /// **'Bloklandı.'**
+  String get authorBlocked;
+
+  /// A toast's second sentence after blocking.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostlar səhifəsində blokdan çıxara bilərsən.'**
+  String get authorBlockedMore;
+
+  /// Opens the sheet with the name and the few words about the user.
+  ///
+  /// In az, this message translates to:
+  /// **'Profili dəyiş'**
+  String get profileEdit;
+
+  /// The label of the name field.
+  ///
+  /// In az, this message translates to:
+  /// **'Adın'**
+  String get profileName;
+
+  /// In the empty name field.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostların səni necə tanıyır?'**
+  String get profileNameHint;
+
+  /// The label of the field for a few words.
+  ///
+  /// In az, this message translates to:
+  /// **'Özün haqqında'**
+  String get profileBio;
+
+  /// In the empty field for a few words.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn, nənəmin reseptlərini bişirirəm'**
+  String get profileBioHint;
+
+  /// In the sheet that changes the public profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Adını, şəklini və bu sözləri Nush-da hamı görə bilər.'**
+  String get profilePublicNote;
+
+  /// Saves the public profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get profileSave;
+
+  /// The title of the sheet that asks for a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil şəkli'**
+  String get avatarTitle;
+
+  /// What a screen reader says for the avatar without a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil şəkli əlavə et'**
+  String get avatarAdd;
+
+  /// What a screen reader says for the avatar with a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil şəklini dəyiş'**
+  String get avatarChange;
+
+  /// Takes the profile photo away.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkli sil'**
+  String get avatarRemove;
+
+  /// Under the choice that removes the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Yerində adının ilk hərfi qalacaq'**
+  String get avatarRemoveMore;
+
+  /// A toast's first sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil saxlanmadı.'**
+  String get avatarFailed;
+
+  /// The title over the choice of who sees an own recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Kim görür'**
+  String get ownRecipeAudience;
+
+  /// Only the author sees the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız mən'**
+  String get ownRecipeOnlyMe;
+
+  /// The author's followers see the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyicilər'**
+  String get ownRecipeFollowers;
+
+  /// Under the choice Followers.
+  ///
+  /// In az, this message translates to:
+  /// **'Səni izləyən hər kəs görür. Səni istənilən adam izləyə bilər.'**
+  String get ownRecipeFollowersNote;
+
+  /// Over the save button when a shared recipe has no photo.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.'**
+  String get ownRecipeNeedsPhoto;
+
+  /// Under the title of the user's recipes when some are shared.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} reseptini izləyicilərin görür}}'**
+  String ownRecipesShared(int count);
+
+  /// When a friend shared a recipe less than a minute ago.
+  ///
+  /// In az, this message translates to:
+  /// **'indicə'**
+  String get sharedJustNow;
+
+  /// When a friend shared a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} dəqiqə əvvəl}}'**
+  String sharedMinutes(int count);
+
+  /// When a friend shared a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} saat əvvəl}}'**
+  String sharedHours(int count);
+
+  /// When a friend shared a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =1{dünən} other{{count} gün əvvəl}}'**
+  String sharedDays(int count);
+
+  /// Under a friend's recipe on a photo card.
+  ///
+  /// In az, this message translates to:
+  /// **'@{handle} · {when}'**
+  String friendCardLine(String handle, String when);
 }
 
 class _AppLocalizationsDelegate

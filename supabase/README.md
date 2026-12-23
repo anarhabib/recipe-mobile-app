@@ -78,10 +78,23 @@ account. The security advisor warns that signed-in users can call it: that is
 on purpose.
 
 `favorites`, `pantry_items`, `basket_recipes`, `basket_own_items`,
-`meal_logs`, `daily_goals` and `own_meals` hold what a user keeps in the account. Everyone reads and writes
+`meal_logs`, `daily_goals`, `own_meals` and `own_recipes` hold what a user keeps in the account. Everyone reads and writes
 only their own rows, and deleting the account deletes them.
 
-Set up by hand in the dashboard of `nush-dev`:
+## Community
+
+`follows` and `blocks` can't be read or written directly, not even one's own
+rows. The app calls functions that give only what a user may see:
+`public_profile`, `find_people`, `my_people`, `friend_recipes`, `follow`,
+`unfollow`, `block`, `unblock`, `save_public_profile` and
+`set_profile_photo`. The security advisor warns that signed-in users can call
+them: that is on purpose. The bucket `avatars` is public, and only its owner
+can write into a folder. To switch everything off:
+`update public.feature_flags set enabled = false where key = 'community';`
+
+## Set up by hand
+
+In the dashboard of `nush-dev`:
 
 1. **Authentication > URL Configuration > Redirect URLs** (done 2026-12-20):
    add

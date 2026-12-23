@@ -8,13 +8,14 @@ import 'package:mise/features/profile/presentation/widgets/account_text_link.dar
 /// The end of the form: what is missing, the save button, and deleting.
 class OwnRecipeEnding extends StatelessWidget {
   const new({
-    required this.showsProblem,
+    required this.problem,
     required this.onSave,
     required this.onDelete,
     super.key,
   });
 
-  final bool showsProblem;
+  /// What must be added before it can be saved, or null.
+  final String? problem;
   final VoidCallback onSave;
 
   /// Null for a recipe that isn't saved yet.
@@ -23,17 +24,18 @@ class OwnRecipeEnding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final problem = this.problem;
     final onDelete = this.onDelete;
 
     return Column(
       crossAxisAlignment: .stretch,
       spacing: AppSpacing.gap12,
       children: [
-        if (showsProblem)
+        if (problem != null)
           Semantics(
             liveRegion: true,
             child: Text(
-              texts.ownRecipeProblem,
+              problem,
               textAlign: .center,
               style: AppTypography.labelStrong.copyWith(
                 color: Theme.of(context).colorScheme.error,

@@ -1,0 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart'
+    show ProviderListenableSelect;
+import 'package:mise/core/flags/feature.dart';
+import 'package:mise/core/flags/feature_flags.dart';
+import 'package:mise/features/community/data/friend_cards.dart';
+import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'discover_friends.g.dart';
+
+/// The recipes behind "From friends" on Discover, the newest first. Null
+/// while the community is off, and then there is no such category.
+@riverpod
+List<Recipe>? discoverFriends(Ref ref) {
+  final isOn = ref.watch(
+    featureFlagsProvider.select((flags) => flags.isOn(Feature.community)),
+  );
+  if (!isOn) return null;
+
+  final cards = ref.watch(friendCardsProvider).value ?? const [];
+
+  return [for (final card in cards) card.recipe];
+}

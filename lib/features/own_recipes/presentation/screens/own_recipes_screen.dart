@@ -13,8 +13,8 @@ import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_list.dart';
+import 'package:mise/features/own_recipes/presentation/widgets/own_recipes_seen.dart';
 
 /// The recipes the user wrote, the newest first, with the unfinished ones.
 /// Design: `design/screens/OwnRecipe.dc.html`, screen 1.
@@ -49,7 +49,7 @@ class OwnRecipesScreen extends ConsumerWidget {
                 light: texts.ownRecipesLight,
                 bold: texts.ownRecipesBold,
               ),
-              const _OnlyYou(),
+              const OwnRecipesSeen(),
             ],
           ),
         ),
@@ -64,33 +64,6 @@ class OwnRecipesScreen extends ConsumerWidget {
           ),
         ] else
           const OwnRecipeList(),
-      ],
-    );
-  }
-}
-
-/// A lock and "Only you can see them".
-class _OnlyYou extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-
-    return Row(
-      spacing: AppSpacing.gap6,
-      children: [
-        Icon(
-          Icons.lock_outline_rounded,
-          size: OwnRecipeLayout.lockIcon,
-          color: muted,
-        ),
-        Expanded(
-          child: Text(
-            AppLocalizations.of(context).ownRecipesPrivate,
-            style: AppTypography.caption.copyWith(color: muted),
-          ),
-        ),
       ],
     );
   }
