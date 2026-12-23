@@ -86,7 +86,7 @@ account. The security advisor warns that signed-in users can call it: that is
 on purpose.
 
 `favorites`, `pantry_items`, `basket_recipes`, `basket_own_items`,
-`meal_logs`, `daily_goals`, `own_meals` and `own_recipes` hold what a user keeps in the account. Everyone reads and writes
+`meal_logs`, `meal_plans`, `daily_goals`, `own_meals` and `own_recipes` hold what a user keeps in the account. Everyone reads and writes
 only their own rows, and deleting the account deletes them.
 
 ## Community
