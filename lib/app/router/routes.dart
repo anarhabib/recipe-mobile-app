@@ -95,6 +95,10 @@ enum AppRoute {
   /// After the last step: "Enjoy your meal!" and sharing the story card.
   cooked('/recipe/:id/cooked'),
 
+  /// The photos of the people who cooked one recipe. The one with the id in
+  /// the query parameter [firstPost] comes first.
+  cooks('/recipe/:id/cooks'),
+
   /// Sharing the "try this" story card of one recipe.
   shareRecipe('/recipe/:id/share'),
 
@@ -106,6 +110,9 @@ enum AppRoute {
   final String path;
 
   static const firstStart = 'first';
+
+  /// The query parameter of [cooks] with a photo's id.
+  static const firstPost = 'post';
 
   /// The query parameter of [ownMeal] with the meal's id.
   static const ownMealId = 'id';

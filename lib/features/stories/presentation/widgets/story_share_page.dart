@@ -28,6 +28,7 @@ class StorySharePage extends ConsumerStatefulWidget {
     this.photo,
     this.header,
     this.option,
+    this.extraButton,
     this.stickerParts,
     super.key,
   });
@@ -47,6 +48,9 @@ class StorySharePage extends ConsumerStatefulWidget {
 
   /// What can be changed on the card, such as the photo on it.
   final Widget? option;
+
+  /// Another way to share, under the main button.
+  final Widget? extraButton;
 
   /// For a card whose background and small card go to Instagram apart, so
   /// the small one can be moved there: where the two are drawn.
@@ -113,7 +117,8 @@ class _StorySharePageState extends ConsumerState<StorySharePage> {
     final others =
         StoryLayout.pageWithoutPreview +
         (widget.header == null ? 0 : StoryLayout.headerRoom) +
-        (widget.option == null ? 0 : StoryLayout.optionRoom);
+        (widget.option == null ? 0 : StoryLayout.optionRoom) +
+        (widget.extraButton == null ? 0 : StoryLayout.extraRoom);
 
     return (MediaQuery.sizeOf(context).height - others).clamp(
       StoryLayout.previewMinHeight,
@@ -176,6 +181,7 @@ class _StorySharePageState extends ConsumerState<StorySharePage> {
         card: card,
       ),
       option: widget.option,
+      extraButton: widget.extraButton,
       onInstagram: () => unawaited(_share(_toInstagram)),
       onOtherApp: () => unawaited(_share(sharer.toOtherApp)),
       onSave: () => unawaited(_share(sharer.save, isSave: true)),

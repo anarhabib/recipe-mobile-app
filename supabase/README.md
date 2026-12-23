@@ -86,7 +86,7 @@ account. The security advisor warns that signed-in users can call it: that is
 on purpose.
 
 `favorites`, `pantry_items`, `basket_recipes`, `basket_own_items`,
-`meal_logs`, `daily_goals`, `own_meals` and `own_recipes` hold what a user keeps in the account. Everyone reads and writes
+`meal_logs`, `meal_plans`, `daily_goals`, `own_meals` and `own_recipes` hold what a user keeps in the account. Everyone reads and writes
 only their own rows, and deleting the account deletes them.
 
 ## Community
@@ -95,10 +95,23 @@ only their own rows, and deleting the account deletes them.
 rows. The app calls functions that give only what a user may see:
 `public_profile`, `find_people`, `my_people`, `friend_recipes`, `follow`,
 `unfollow`, `block`, `unblock`, `save_public_profile` and
-`set_profile_photo`. The security advisor warns that signed-in users can call
+`set_profile_photo`. `cooked_posts` (the photos of "I cooked it too", bucket
+`cooked-photos`) works the same way, with `recipe_cooks`, `share_cooked`,
+`remove_cooked` and `cooked_total`; `recipe_cooks` also answers without an
+account, with the number only. The security advisor warns that signed-in users can call
 them: that is on purpose. The bucket `avatars` opens only for signed-in
 users, and only its owner can write into a folder. To switch everything off:
 `update public.feature_flags set enabled = false where key = 'community';`
+
+## Families
+
+`families` and `family_members` can't be read directly either. The app calls
+`my_family`, `create_family`, `family_code`, `family_by_code`, `join_family`,
+`leave_family` and `remove_family_member`. A user is in one family at most,
+of 20 people at most. The invite code works for 7 days, and stops working
+when somebody leaves or is removed. Recipes with `visibility = 'family'` are
+given only to members, and become private again for somebody who leaves.
+They are part of the switch `community`.
 
 ### Reports
 
@@ -108,6 +121,7 @@ answer. In the SQL editor:
 
 ```sql
 -- what waits; the photo is in Storage under the address in `photo`
+-- (a cooked photo has the recipe id `cooked:<number>`)
 select * from public.open_reports;
 -- it is fine: show it again (an empty recipe id is the whole profile)
 select public.close_reports('<author_id>', '<recipe_id>', true);

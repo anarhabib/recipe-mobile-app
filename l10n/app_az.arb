@@ -3359,10 +3359,6 @@
   "@authorFollowers": {
     "description": "Under the number of followers on a profile."
   },
-  "authorFollowing": "İzləyir",
-  "@authorFollowing": {
-    "description": "Under the number of people somebody follows."
-  },
   "authorRecipesTitle": "Reseptlər",
   "@authorRecipesTitle": {
     "description": "Above the recipes on a profile."
@@ -3612,6 +3608,96 @@
   "ownRecipeNoFood": "Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.",
   "@ownRecipeNoFood": {
     "description": "Over the save button when the phone sees no food in the photo of a shared recipe."
+  },
+  "authorCooked": "Bişirilib",
+  "@authorCooked": {
+    "description": "Under how often others cooked somebody's recipes, on their profile."
+  },
+  "cookedTitle": "Bunu bişirmisən?",
+  "@cookedTitle": {
+    "description": "Over the strip on a recipe that nobody has cooked yet."
+  },
+  "cookedCount": "{count, plural, other{{count} nəfər bişirib}}",
+  "@cookedCount": {
+    "description": "How many people cooked a recipe.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookedMe": "Mən də bişirdim",
+  "@cookedMe": {
+    "description": "The first tile of the strip: adds the user's photo of the dish."
+  },
+  "cookedPhotoMine": "Sənin şəklin",
+  "@cookedPhotoMine": {
+    "description": "The user's own photo of a cooked dish."
+  },
+  "cookedPhotoBy": "@{handle} bişirib",
+  "@cookedPhotoBy": {
+    "description": "For screen readers: a photo in the strip.",
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "cookedOnlyFriends": "Yalnız izlədiyin insanların şəkillərini görürsən.",
+  "@cookedOnlyFriends": {
+    "description": "On the page with all photos, when more people cooked it than the user sees."
+  },
+  "cookedShare": "Nush-da paylaş",
+  "@cookedShare": {
+    "description": "Button and title: shows the user's photo under the recipe."
+  },
+  "cookedShared": "Nush-da paylaşıldı",
+  "@cookedShared": {
+    "description": "The same button once it is done, and the title of the toast."
+  },
+  "cookedSharedMore": "Şəklin reseptin altında görünür.",
+  "@cookedSharedMore": {
+    "description": "The toast after sharing."
+  },
+  "cookedWhoSees": "Şəkli yalnız səni izləyənlər görür. Neçə nəfərin bişirdiyini hamı görür.",
+  "@cookedWhoSees": {
+    "description": "Under the photo before it is shared."
+  },
+  "cookedSending": "Paylaşılır…",
+  "@cookedSending": {
+    "description": "The share button while the photo is checked and sent."
+  },
+  "cookedNoFood": "Şəkildə yemək görünmür. Başqa şəkil seç.",
+  "@cookedNoFood": {
+    "description": "When the phone sees no food in the photo."
+  },
+  "cookedNeedAccountTitle": "Hesabın lazımdır",
+  "@cookedNeedAccountTitle": {
+    "description": "Asked before sharing a photo without an account or a @name."
+  },
+  "cookedNeedAccount": "Şəklini paylaşmaq üçün hesabın və @adın olmalıdır.",
+  "@cookedNeedAccount": {
+    "description": "Under cookedNeedAccountTitle."
+  },
+  "cookedNotNow": "İndi yox",
+  "@cookedNotNow": {
+    "description": "Closes the question about an account."
+  },
+  "cookedRemove": "Şəkli sil",
+  "@cookedRemove": {
+    "description": "In the menu of the user's own photo."
+  },
+  "cookedRemoveMore": "Şəkil reseptin altından silinir",
+  "@cookedRemoveMore": {
+    "description": "Under cookedRemove."
+  },
+  "cookedChangeMore": "Köhnə şəklin yerinə yenisi görünür",
+  "@cookedChangeMore": {
+    "description": "Under 'change the photo' in the menu of the user's own photo."
+  },
+  "cookedReportThanks": "Bu şəkli daha görməyəcəksən.",
+  "@cookedReportThanks": {
+    "description": "The toast after reporting a photo."
   },
   "family": "Ailə",
   "@family": {

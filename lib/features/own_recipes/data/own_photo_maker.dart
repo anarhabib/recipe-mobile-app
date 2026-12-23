@@ -22,6 +22,14 @@ typedef OwnPhotoPicker = Future<Result<Uint8List?>> Function(
 @riverpod
 OwnPhotoPicker ownPhotoPicker(Ref ref) => _pick;
 
+/// Makes a photo small enough to share. Throws an [Exception] for bytes
+/// that aren't a photo.
+typedef OwnPhotoShrinker = Future<Uint8List> Function(Uint8List original);
+
+/// A provider, because tests have no second thread to do it on.
+@riverpod
+OwnPhotoShrinker ownPhotoShrinker(Ref ref) => makeOwnPhoto;
+
 /// The longest side in pixels (docs/ARCHITECTURE.md §13, Photos).
 const _longestSide = 1080;
 const _quality = 80;

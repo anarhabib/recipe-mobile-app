@@ -51,7 +51,7 @@ final class BasketStoreProvider
   BasketStore create() => BasketStore();
 }
 
-String _$basketStoreHash() => r'63bfa01486e5b5988122690f6ab900c8adb49bbd';
+String _$basketStoreHash() => r'fc34d8b30f03ed40c3fc4e39b6dfbeb998cc17e3';
 
 /// The one basket of the app. Recipe detail adds to it, the Basket shows
 /// it, and the tab bar counts it.

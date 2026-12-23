@@ -6,13 +6,14 @@ import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
 import 'package:mise/features/community/domain/entities/report.dart';
 import 'package:mise/features/community/domain/repositories/community_repository.dart';
+import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'community_actions.g.dart';
 
 /// What the user does with other people. After each change that worked, the
-/// profiles, the lists and the friends' recipes are asked for again. Every
-/// method gives true when the server agreed.
+/// profiles, the lists, the friends' recipes and their photos are asked for
+/// again. Every method gives true when the server agreed.
 class CommunityActions {
   const new(this._ref);
 
@@ -56,7 +57,8 @@ class CommunityActions {
     _ref
       ..invalidate(authorProfileProvider)
       ..invalidate(peopleProvider)
-      ..invalidate(foundPeopleProvider);
+      ..invalidate(foundPeopleProvider)
+      ..invalidate(recipeCooksProvider);
     unawaited(_ref.read(friendSyncProvider.notifier).load());
   }
 }

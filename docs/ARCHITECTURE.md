@@ -262,6 +262,18 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Anyone who knows the `@name` can follow; there is no approval, and the texts say so. The switch for all of it is `community`.
 - Profile photos: a 320 px square JPEG in the bucket `avatars`, at `<user id>/<random name>.jpg`. It is private since 2026-12-23: signed-in users open the photos with their key (`accountPhotoHeaders`), except those of blocked or hidden people. Google's name and photo are never given to others.
 
+**"I cooked it too" (built 2026-12-23, `features/cooked/`)**
+- One row per person and recipe in `cooked_posts`, so the count counts people. A new photo replaces the old one. The count is for everyone, also without an account; a photo only for the people who follow whoever took it, because nothing finds nudity yet.
+- Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
+- A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
+
+**Families (built 2026-12-23, `features/community/`)**
+- Tables `families` and `family_members` without policies; database functions only, like following. A user is in one family at most, of 20 (`FamilyRules`).
+- `own_recipes.visibility = 'family'` is given only to members (view `family_recipes`), through the same `friend_recipes` list as followers' recipes, so cooking, plan and basket work unchanged. `FriendRecipe.isForFamily` keeps them off Discover's Dostlardan; they are on the Family page.
+- Without a family a `family` recipe is saved as private. Leaving (also by removal or account deletion) makes the member's family recipes private, hands the family to the longest member, and cancels the invite code.
+- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's links will open it (not connected yet).
+- Who may see a recipe of another person: `is_shared_with` (follower or family, minus blocks). Reports, photos and "I cooked it too" go through it. Cooked photos are still seen only by followers.
+
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 

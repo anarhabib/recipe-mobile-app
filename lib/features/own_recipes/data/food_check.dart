@@ -57,8 +57,12 @@ class FoodCheck {
 
     final file = recipe.photo;
     final jpeg = newPhoto ?? (file == null ? null : await _files.read(file));
-    if (jpeg == null) return true;
 
+    return jpeg == null || await showsFood(jpeg);
+  }
+
+  /// Also true for a photo the phone can't look at.
+  Future<bool> showsFood(Uint8List jpeg) async {
     final labels = await _label(jpeg);
 
     return labels == null || FoodLabels.showFood(labels);
