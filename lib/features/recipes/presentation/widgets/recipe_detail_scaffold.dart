@@ -12,7 +12,7 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
 
 /// Recipe detail around its content: a sheet over the photo, or on a wide
 /// screen a page next to it.
-class RecipeDetailScaffold extends StatelessWidget {
+class RecipeDetailScaffold extends StatefulWidget {
   const new({
     required this.recipe,
     required this.languageCode,
@@ -28,14 +28,33 @@ class RecipeDetailScaffold extends StatelessWidget {
   final Widget topBar;
 
   @override
+  State<RecipeDetailScaffold> createState() => _RecipeDetailScaffoldState();
+}
+
+class _RecipeDetailScaffoldState extends State<RecipeDetailScaffold> {
+  /// How far the sheet is pulled up over the photo, in pixels. The flying
+  /// photo reads it when the page closes, so nothing has to be rebuilt.
+  double _pulled = 0;
+
+  bool _onSheetMoved(DraggableScrollableNotification sheet) {
+    final height = context.size?.height ?? 0;
+    _pulled = (sheet.extent - sheet.minExtent) * height;
+
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final RecipeDetailScaffold(:languageCode, :content, :topBar, :recipe) =
+        widget;
     final isWide = WindowSize.of(context).isExpanded;
-    final recipe = this.recipe;
     final photo = recipe == null
         ? null
         : RecipeHeaderPhoto(
             recipe: recipe,
             languageCode: languageCode,
+            covered: () =>
+                isWide ? 0 : RecipeDetailLayout.photoOverlap + _pulled,
             isBesidePage: isWide,
           );
 
@@ -46,15 +65,18 @@ class RecipeDetailScaffold extends StatelessWidget {
         backgroundColor: AppPalette.of(context).meshBase,
         body: isWide
             ? RecipeDetailPanes(photo: photo, page: content, topBar: topBar)
-            : LayoutBuilder(
-                builder: (context, constraints) => RecipeDetailFrameView(
-                  frame: RecipeDetailLayout.frameFor(
-                    constraints.biggest,
-                    safeTop: MediaQuery.paddingOf(context).top,
+            : NotificationListener(
+                onNotification: _onSheetMoved,
+                child: LayoutBuilder(
+                  builder: (context, constraints) => RecipeDetailFrameView(
+                    frame: RecipeDetailLayout.frameFor(
+                      constraints.biggest,
+                      safeTop: MediaQuery.paddingOf(context).top,
+                    ),
+                    photo: photo,
+                    sheet: RecipeSheet(child: content),
+                    topBar: topBar,
                   ),
-                  photo: photo,
-                  sheet: RecipeSheet(child: content),
-                  topBar: topBar,
                 ),
               ),
       ),

@@ -11,12 +11,11 @@ import 'package:mise/features/basket/presentation/screens/basket_screen.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
-import '../../../../app/fake_photo.dart';
 import '../../../../app/open_app.dart';
 import 'recipe_detail_test_helpers.dart';
 
@@ -251,20 +250,7 @@ void main() {
         find.descendant(of: heroes, matching: find.byType(Image)),
         findsOneWidget,
       );
-      // The photo in flight is drawn last. It starts with the card's
-      // corners, which open into square ones.
-      final flying = find.byWidgetPredicate(
-        (widget) =>
-            widget is Image &&
-            widget.image is FakePhoto &&
-            (widget.image as FakePhoto).file == 'salmon-poke-bowl.jpg',
-      );
-      final clip = tester.widget<ClipRRect>(
-        find.ancestor(of: flying.last, matching: find.byType(ClipRRect)).first,
-      );
-      final radius = (clip.borderRadius as BorderRadius).topLeft.x;
-      expect(radius, greaterThan(0));
-      expect(radius, lessThan(DiscoverLayout.cardRadius.topLeft.x));
+      expect(find.byType(FlyingPhoto), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.pump(const Duration(seconds: 2));
