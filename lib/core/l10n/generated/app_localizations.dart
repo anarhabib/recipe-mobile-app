@@ -4120,13 +4120,13 @@ abstract class AppLocalizations {
   /// Over the save button when a shared recipe has no photo.
   ///
   /// In az, this message translates to:
-  /// **'İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.'**
+  /// **'Paylaşmaq üçün yeməyin şəklini əlavə et.'**
   String get ownRecipeNeedsPhoto;
 
   /// Under the title of the user's recipes when some are shared.
   ///
   /// In az, this message translates to:
-  /// **'{count, plural, other{{count} reseptini izləyicilərin görür}}'**
+  /// **'{count, plural, other{{count} reseptini başqaları da görür}}'**
   String ownRecipesShared(int count);
 
   /// When a friend shared a recipe less than a minute ago.
@@ -4392,6 +4392,246 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu şəkli daha görməyəcəksən.'**
   String get cookedReportThanks;
+
+  /// The row on Profile and the page of the user's family.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailə'**
+  String get family;
+
+  /// Next to Family on Profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız ailə görür'**
+  String get familyDetail;
+
+  /// The thin first line of the page's title, before the user has a family. The next line is familyBold.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailənin'**
+  String get familyLight;
+
+  /// The bold second line, after familyLight.
+  ///
+  /// In az, this message translates to:
+  /// **'reseptləri'**
+  String get familyBold;
+
+  /// The thin first line of the title. The family's name is under it.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailəmiz'**
+  String get familyOurs;
+
+  /// What a family is for, on the page without one.
+  ///
+  /// In az, this message translates to:
+  /// **'Nənənin dolması ailədə qalsın. Ailə qur və yaxınlarını dəvət et: \"Ailə\" seçdiyin reseptləri yalnız onlar görür.'**
+  String get familyAbout;
+
+  /// On the family page without an account.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailə üçün hesabın və @adın olmalıdır. Dəvət linki ilə gəlmisənsə, sonra linkə yenidən toxun.'**
+  String get familyNeedAccount;
+
+  /// The label of the field.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailənin adı'**
+  String get familyName;
+
+  /// The hint in the field for the family's name.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn, Nənəgil'**
+  String get familyNameHint;
+
+  /// Over the button when the name is empty.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailəyə ad ver.'**
+  String get familyNameMissing;
+
+  /// The button that starts a family.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailə qur'**
+  String get familyCreate;
+
+  /// The title over the field for an invite code.
+  ///
+  /// In az, this message translates to:
+  /// **'Səni dəvət ediblər?'**
+  String get familyCodeTitle;
+
+  /// The label of the field.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət kodu'**
+  String get familyCodeLabel;
+
+  /// The hint in the field for the code.
+  ///
+  /// In az, this message translates to:
+  /// **'10 hərf və rəqəm'**
+  String get familyCodeHint;
+
+  /// Under the field when the text can't be a code.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodda 10 hərf və rəqəm olmalıdır.'**
+  String get familyCodeMissing;
+
+  /// The button that joins a family.
+  ///
+  /// In az, this message translates to:
+  /// **'Qoşul'**
+  String get familyJoin;
+
+  /// Asks before the user joins.
+  ///
+  /// In az, this message translates to:
+  /// **'\"{name}\" ailəsinə qoşulursan?'**
+  String familyJoinTitle(String name);
+
+  /// Under familyJoinTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət edən: @{handle}. {count, plural, other{İndi {count} nəfərdir.}} \"Ailə\" seçdiyin reseptləri onlar görəcək.'**
+  String familyJoinText(String handle, int count);
+
+  /// Closes the question without joining.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi yox'**
+  String get familyNotNow;
+
+  /// A toast's first sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu kod işləmir.'**
+  String get familyCodeFailed;
+
+  /// The rest of the toast.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhvdir və ya vaxtı keçib. Ailəndən yenisini istə.'**
+  String get familyCodeFailedMore;
+
+  /// A toast's first sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu ailədə yer yoxdur.'**
+  String get familyFull;
+
+  /// The rest of the toast.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir ailədə ən çoxu {count} nəfər ola bilər.'**
+  String familyFullMore(int count);
+
+  /// A toast's first sentence, after an invite link.
+  ///
+  /// In az, this message translates to:
+  /// **'Artıq ailən var.'**
+  String get familyAlready;
+
+  /// The rest of the toast.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqasına qoşulmaq üçün əvvəl bu ailədən çıx.'**
+  String get familyAlreadyMore;
+
+  /// The owner's button that shares the invite code.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailəni dəvət et'**
+  String get familyInvite;
+
+  /// Under the invite button.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod 7 gün işləyir. Onu yalnız yaxınlarına göndər.'**
+  String get familyInviteNote;
+
+  /// The message the owner sends to their family.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush-da \"{name}\" ailəsinə qoşul, reseptlərimiz bir yerdə olsun. Tətbiqdə Profil, sonra Ailə bölməsini aç və bu kodu yaz: {code}'**
+  String familyInviteText(String name, String code);
+
+  /// Under the name of who started the family.
+  ///
+  /// In az, this message translates to:
+  /// **'Qurucu'**
+  String get familyOwner;
+
+  /// The user themselves among the members.
+  ///
+  /// In az, this message translates to:
+  /// **'Sən'**
+  String get familyMe;
+
+  /// In place of the family's recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ resept yoxdur. Öz reseptini açıb \"Kim görür\" bölməsində \"Ailə\" seç.'**
+  String get familyNoRecipes;
+
+  /// The button that leaves.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailədən çıx'**
+  String get familyLeave;
+
+  /// Asks before leaving.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailədən çıxırsan?'**
+  String get familyLeaveTitle;
+
+  /// Under familyLeaveTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailənin reseptlərini daha görməyəcəksən. Ailəyə açdığın reseptləri də yalnız sən görəcəksən.'**
+  String get familyLeaveText;
+
+  /// The owner's choice for a member.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailədən çıxar'**
+  String get familyRemove;
+
+  /// Under familyRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailənin reseptlərini daha görməyəcək. Köhnə dəvət kodu da işləməyəcək.'**
+  String get familyRemoveText;
+
+  /// The owner's other choice for a member.
+  ///
+  /// In az, this message translates to:
+  /// **'Profilə bax'**
+  String get familySeeProfile;
+
+  /// Under familySeeProfile.
+  ///
+  /// In az, this message translates to:
+  /// **'Adı, sözləri və paylaşdıqları'**
+  String get familySeeProfileText;
+
+  /// The user's family sees the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Ailə'**
+  String get ownRecipeFamily;
+
+  /// Under the choice Family.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız ailənin üzvləri görür.'**
+  String get ownRecipeFamilyNote;
 }
 
 class _AppLocalizationsDelegate

@@ -28,8 +28,9 @@ import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/data/healthy_only.dart';
 
 /// The Profile tab: who is signed in, the app's language, the favorite
-/// recipes, the user's own recipes, the pantry, the daily goals, the healthy
-/// dishes switch, and a small link to the photo credits at the bottom.
+/// recipes, the user's own recipes, friends and family, the pantry, the daily
+/// goals, the healthy dishes switch, and a small link to the photo credits at
+/// the bottom.
 /// Without an account, a row offers to log in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
@@ -129,10 +130,21 @@ class _Content extends ConsumerWidget {
               onTap: () => unawaited(context.pushNamed(AppRoute.friends.name)),
             ),
           ),
+          const SizedBox(height: AppSpacing.gap10),
+          RiseIn(
+            order: 6,
+            child: ProfileLinkRow(
+              icon: Icons.cottage_outlined,
+              iconColor: Theme.of(context).colorScheme.primary,
+              title: texts.family,
+              detail: texts.familyDetail,
+              onTap: () => unawaited(context.pushNamed(AppRoute.family.name)),
+            ),
+          ),
         ],
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 6,
+          order: 7,
           child: ProfileLinkRow(
             icon: Icons.kitchen_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
@@ -143,7 +155,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 7,
+          order: 8,
           child: ProfileLinkRow(
             icon: Icons.flag_outlined,
             iconColor: Theme.of(context).colorScheme.primary,
@@ -156,7 +168,7 @@ class _Content extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 8,
+          order: 9,
           child: HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),
             onTap: ref.read(healthyOnlyProvider.notifier).toggle,
