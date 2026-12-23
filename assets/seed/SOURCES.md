@@ -130,6 +130,36 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Pasta e fagioli (pasta and bean soup) (`pasta-e-fagioli`) | [loveandlemons.com](https://www.loveandlemons.com/pasta-fagioli/) | Page gives cups and tablespoons, converted with real weights: olive oil 2 tbsp = 27 g plus a little for drizzling (30 g). Celery 2 ribs used instead of fennel (80 g). Fresh rosemary replaced by 1 g dried rosemary. Red pepper flakes replaced by 1 g cayenne, the closest id. Parmesan rind left out. Servings set to 4 (the page says 4 to 6). Black pepper amount (1 g) is ours. |
 | Cinnamon rolls (`cinnamon-rolls`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/simple-cinnamon-rolls/) | Self-raising flour replaced by 300 g flour plus 9 g baking powder (our estimate). Caster sugar 2 tbsp = 25 g, twice (50 g). Butter 100 g + 1 tbsp (14 g) + ½ tbsp (7 g) = 121 g. Cinnamon 2 tsp = 5 g. Water 2 tbsp = 30 g. Vanilla essence = 2.5 g vanilla-extract. Milk 200 ml + 20 ml for glazing = 220 g. Servings 8 = the 8 slices in the method. A pinch of salt set to 1 g. The vanilla extract contains alcohol, so this recipe is not halal. |
 
+### More recipes, batch 6 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Eggplant parmigiana (`eggplant-parmigiana`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/grilled-eggplant-parmigiana.html) | Tomato purée 1 l = 1000 g tomato-sauce; grated cheese = parmesan; Oil 30 g, basil 10 g, salt 4 g, pepper 1 g and 50 g water are ours (to taste); the page says the dish is 28x21 cm. Steps are our own wording, and the page's bake temperature 392 °F is 200 °C. |
+| Pasta alla norma (`pasta-alla-norma`) | [themediterraneandish.com](https://www.themediterraneandish.com/pasta-alla-norma/) | Ricotta salata has no id: pecorino used (50 g, grated, our estimate). Crushed red pepper: pul-biber (2 g). Rigatoni 3/4 lb = pasta 340 g. Cans 2 x 14.5 oz = 822 g canned-tomatoes. Olive oil 40 g, salt 5 g and black pepper 1 g are ours (to taste). Rest time and cooking times for the sauce are our own steps. Pasta cooking water not listed. |
+| Beef meatballs in tomato sauce (`beef-meatballs-tomato`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/meatballs-with-sauce.html) | The page's sausage (pork) is replaced by 165 g lean minced beef, so the meat is 385 g beef (no pork). Lean beef id used for 220 g ground beef. Parsley 1 spoon = 5 g, oregano 1 pinch = 1 g, nutmeg 1 pinch = 1 g, salt 4 g and pepper 1 g are ours. Basil 5 g ours. Oil 40 g is the page's sauce oil, also used to brown the meatballs. |
+| Lemon caper chicken piccata (`chicken-piccata`) | [themediterraneandish.com](https://www.themediterraneandish.com/lemon-chicken-piccata/) | White wine left out (page allows chicken broth instead, used 120 g chicken-stock). Ghee or butter = butter 42 g. Lemon juice 1/3 cup = 80 g, flour 1/2 cup = 63 g, capers 1/4 cup = 40 g, parsley 5 g, salt 4 g, pepper 1 g are our conversions or estimates. Lemon 1 piece for wedges (page says plus wedges). Oil 68 g from the page (5 tbsp). Our 442 kcal per serving is about 27% above the page auto-calculation (348 kcal, approximate, not stated per serving): we followed the page amounts, and the gap is likely its estimate of the oil and butter absorbed. |
+| Meatloaf with roasted vegetables (`meatloaf-roasted-vegetables`) | [recipes.heart.org](https://recipes.heart.org/en/recipes/meat-loaf-with-roasted-vegetables) | Dried sage (1/4 tsp) has no id and is left out. Lean beef 8 oz = 227 g, chicken breast 8 oz = 227 g as minced chicken (page allows chicken or turkey). Fat-free milk = low-fat-milk. Medium potatoes 150 g each and carrots 60 g each are our estimates. Cooking spray = 3 g sunflower oil. Regular barbecue sauce used instead of the lowest-sodium one; the page's low-sodium choices are not copied. Salt 1 g and pepper 0.5 g are our conversions of the page's 1/8 tsp. |
+| Creamy potato salad (`creamy-potato-salad`) | [loveandlemons.com](https://www.loveandlemons.com/potato-salad-recipe/) | Dill pickle brine (2 tbsp) has no id and is left out. Mayonnaise 3/4 cup = 12 tbsp. Potatoes 2 lb = 907 g (the page says Yukon Gold; id potato). Celery 2 stalks = 80 g, diced pickles 1/2 cup = 75 g, chives 1/2 cup = 15 g and dill 2 tbsp = 2 g are our estimates. Salt 1 tsp = 6 g. Pepper 1 g is ours (page says several grinds). Eggs are included (page calls them optional). Category bowl (salad). |
+| Baked mac and cheese (`baked-mac-and-cheese`) | [loveandlemons.com](https://www.loveandlemons.com/mac-and-cheese/) | Panko 1 cup = 45 g breadcrumbs. Gruyere has no id: swiss-cheese (closest true equivalent). Dijon 1 tsp = 0.33 tbsp mustard. Smoked paprika = paprika. Sea salt = salt. Elbow macaroni 1 lb = 454 g pasta. Cheeses 10 oz = 283 g each. Milk 4 cups = 960 g. Parmesan 1/4 cup = 25 g, black pepper 1 g, olive oil 15 g and our times are ours. Halal is not claimed because cheese sourcing is not stated on the page. |
+| Iskender kebab (`iskender-kebab`) | [yemek.com](https://yemek.com/tarif/iskender/) | Tırnak pide = pita (closest id). Sauce water is not quantified on the page: 250 g is ours. Kcal is 683 with our amounts vs 524 on the page; the page also says 700-900 kcal elsewhere, so the page disagrees with itself. Honey is optional, included as 1 tsp. The photo shows a grilled green pepper and a tomato, which the source does not list: we added 1 of each as garnish. Salt, pepper, butter and oil are as on the page; no to-taste amounts. Kcal differs from the page: see check output. |
+| Shrimp tempura (`shrimp-tempura`) | [justonecookbook.com](https://www.justonecookbook.com/shrimp-tempura/) | Dashi replaced by fish stock. Mirin removed (alcohol), not replaced. Source makes 10 pieces; here 4 servings of the same amounts. Potato starch replaced by cornstarch. Frying oil listed as the eaten estimate (40 g), not 3 cups. Daikon replaced by radish. Prawns entered as about 200 g peeled shrimp (estimate). Calories: ours is about 305 kcal per serving (about 1220 in total) against 820 in total from the page (82 x 10); the gap is the eaten oil estimate (40 g, about 354 kcal), which the page calculator probably counts less. Source lines are the page text as read, condensed. |
+| Chicken nanban with tartar sauce (`chicken-nanban`) | [justonecookbook.com](https://www.justonecookbook.com/chicken-nanban/) | Mirin removed (alcohol) from the nanban sauce. Yellow onion replaced by 50 g shallot. Oil listed as the eaten estimate (40 g), not 2 cups. Rice vinegar in total 35 g. Kewpie mayonnaise entered as mayonnaise. Source lines condensed on the page. |
+| Takoyaki (octopus balls) (`takoyaki`) | [justonecookbook.com](https://www.justonecookbook.com/takoyaki-recipe/) | Katsuobushi, tenkasu and aonori are not in our list and are left out; aonori replaced by nori. Pickled red ginger replaced by fresh ginger. Dashi replaced by fish stock. Takoyaki sauce replaced by ketchup and Worcestershire sauce (our estimate of 2 Tbsp each); the page links its sauce recipe, which we did not read. Soy sauce (1 tsp) left out. Source makes 26 pieces; here 4 servings. Mayonnaise entered as 2 Tbsp. |
+| California roll (`california-roll`) | [justonecookbook.com](https://www.justonecookbook.com/california-roll/) | Kombu (optional) left out. Rice 540 g uncooked (3 rice cooker cups). Crab 140 g; sesame 30 g; rice vinegar 80 g; sugar 36 g; salt 9 g. Lemon juice 15 g (half a lemon). Source makes 8 rolls; here 4 servings of the whole batch. Calories: ours is about 685 kcal per serving against 567 on the page (basis not stated), about 21 % higher, mostly from the rice. Source lines are the recipe card as read, paraphrased. 3 rice cooker cups counted as 450 g. |
+| Ebi fry (Japanese fried shrimp) (`ebi-fry`) | [justonecookbook.com](https://www.justonecookbook.com/ebi-fry-fried-shrimp/) | Sake used to clean the shrimp left out (alcohol). Panko entered as breadcrumbs (closest). Yellow onion replaced by 50 g shallot; pickle by 40 g pickled cucumber. Oil listed as the eaten estimate (60 g), not 4 cups. Shredded cabbage salad replaced by 100 g plain shredded cabbage. Eggs: 3 for the coating and 2 for the tartar. Parsley 5 g. Calories: ours is about 584 kcal per serving against 436 on the page (basis not stated), about 34 % higher; the eaten oil estimate (60 g) adds about 130 kcal per serving. |
+| Chicken shumai (steamed dumplings) (`chicken-shumai`) | [justonecookbook.com](https://www.justonecookbook.com/shumai/) | Pork replaced by minced chicken (400 g) for halal. Sake removed (alcohol). Dipping sauce: soy sauce 2 Tbsp and rice vinegar 15 g (ours); la-yu and karashi left out (not in our list). Onion entered as 1 piece. Wonton wrappers 245 g (about 35 sheets, our estimate). Ingredient amounts are from the method text, because the page list did not load. Calories: ours is about 389 kcal per serving (about 1557 in total for 35 pieces) against 59 per piece on the page (about 2065 in total), about 25 % lower, because the page used fattier pork. |
+| Japanese chicken curry (`japanese-chicken-curry`) | [justonecookbook.com](https://www.justonecookbook.com/simple-chicken-curry/) | Curry roux block (200–230 g) replaced by homemade roux: 80 g flour, 80 g butter, 25 g curry powder (our estimate; the block is mostly fat and flour). Apple ½ used: entered as 1 piece. Rice 1200 g cooked (8 servings of 150 g). Fukujinzuke left out. Source lines paraphrased from the page. |
+| Nasu dengaku (eggplant with miso glaze) (`nasu-dengaku`) | [justonecookbook.com](https://www.justonecookbook.com/miso-dengaku/) | The page is Miso Dengaku with tofu, daikon and konnyaku; we make only the eggplant part, which the page allows. Sake and mirin removed (alcohol); replaced by 30 g water, sugar kept at 25 g. Eggplant 450 g (3 Japanese). Sesame 3 g. Oil 14 g (1 Tbsp). Nutrition is not comparable, as the page covers four items together. Green shishito in the photo is not in our recipe. |
+| Peanut butter cookies (`peanut-butter-cookies`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/peanut-butter-cookies/) | Page gives no servings. We make 16 cookies, which matches its 126 kcal per serving. 200 g peanut butter = 12.5 tbsp (16 g each). 1/4 tsp salt = 1.5 g. 1 large egg = 1 piece (50 g). Ingredient lines are restated from the page text we read, not copied word for word. Dough shaping and baking details are ours in our own words. |
+| Oatmeal raisin cookies (`oatmeal-raisin-cookies`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-oatmeal-raisin-cookies-18796274.amp) | Ingredient lines are restated from the page text we read, not copied word for word. Weights: 1 1/2 cups flour = 187.5 g; 1 cup butter = 227 g; 1 cup packed brown sugar = 220 g; 3 cups oats = 240 g; 1 cup raisins = 145 g; 1/4 cup sugar = 50 g. Kosher salt 3/4 tsp = 4.5 g. Vanilla extract has alcohol, so no halal tag. Page shows no nutrition, so the kcal check is not possible. |
+| Carrot cake (`carrot-cake`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/carrot-cake-with-cream-cheese-frosting-1-10020598.amp) | Ingredient lines are restated from the page text we read. We made 12 slices, the top of the page's 10 to 12. Weights: 3 cups walnuts = 300 g; 3 cups flour = 375 g; 1 cup oil = 218 g (vegetable oil = sunflower oil, closest id); 3/4 cup sugar = 150 g; 3/4 cup packed brown sugar = 165 g; 1 1/2 cups buttermilk = 360 g; 1 lb carrots = 7.6 pieces of 60 g; 2/3 cup raisins = 97 g; 4 sticks butter = 454 g; 3 x 8 oz cream cheese = 681 g; 4 cups confectioners sugar = 480 g. Vanilla from both lines = 4 tsp = 16.8 g in one entry; contains alcohol, so no halal tag. Cooking spray is not listed (not eaten). Page shows no nutrition. |
+| Blueberry muffins (`blueberry-muffins`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/blueberry-muffin/) | Ingredient lines are restated from the page text we read. The page gives no serving count; we make 12 muffins from its 12-hole tin. The 1 tbsp butter for greasing is not listed (not eaten). Weights: 2 tsp baking powder = 8 g; 1 tsp bicarbonate = 4.6 g. Vanilla extract has alcohol, so no halal tag. Our salt (1.5 g) is lower than the page's 0.6 g per muffin, because the page's serving count is unknown; we did not change the salt in the method. |
+| Pumpkin muffins (`pumpkin-muffins`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/pumpkin-muffins/) | Ingredient lines are restated from the page text we read. The page's pumpkin is purée; the closest id is raw pumpkin, so we list 200 g pumpkin. Raw pumpkin has about 26 kcal per 100 g, purée about 49, so our kcal are about 4 per muffin lower; the batter may be a little looser, so use canned purée if you can. We use 1 tbsp cinnamon as the page's first option. Halal: no alcohol and no vanilla. |
+| Lemon meringue pie (`lemon-meringue-pie`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/lemon-meringue-pie/) | Ingredient lines are restated from the page text we read. Changes: the vanilla pod is replaced by 4.2 g vanilla extract (closest id; it has alcohol, so no halal tag). Liquid glucose = corn syrup (closest id). Double cream = heavy cream 175 g. Icing sugar = powdered sugar. Both caster sugar lines and the meringue sugar are one entry: 140 + 300 g = 440 g. Lemons: 4 for the filling and 1 for the pastry zest = 5 pieces. Pinch of salt = 1 g. 65 ml water = 65 g. 2 egg yolks = 2 pieces of 17 g. |
+| Gingerbread cookies (`gingerbread-cookies`) | [bbcgoodfoodme.com](https://www.bbcgoodfoodme.com/recipes/gingerbread-cookies/) | Ingredient lines are restated from the page text we read. The page gives no serving count; we make 20 cookies from its 20 balls, which matches its 135 kcal per serving. Black treacle = molasses (closest id), 1 1/2 tbsp = 30 g. 1/4 tsp ground cloves = 0.5 g. 1/2 tsp salt = 3 g. Halal: no alcohol and no vanilla. |
+| Tres leches cake (`tres-leches-cake`) | [patijinich.com](https://patijinich.com/tres_leches_cake/) | Ingredient lines are restated from the page text we read, not copied word for word. Weights: 9 eggs = 9 pieces (50 g each); 1 cup sugar = 200 g; 2 cups flour = 250 g; 14 oz condensed milk = 397 g; 12 oz evaporated milk = 354 g; 1 cup milk = 240 g; 2 cups cream = 476 g; 1/4 cup confectioners sugar = 30 g. The two tablespoons of vanilla (cake and sauce) = 25.2 g in one entry. Vanilla extract has alcohol, so no halal tag. The butter for the pan is not listed (not eaten). We make 12 pieces, the top of the page's 10 to 12. The page shows no nutrition. |
+| Flan napolitano (`flan-napolitano`) | [patijinich.com](https://patijinich.com/flan-napolitano/) | Ingredient lines are restated from the page text we read, not copied word for word. Weights: 1 1/4 cups sugar = 250 g; 14 oz condensed milk = 397 g; 12 oz evaporated milk = 354 g; 4 eggs = 4 pieces; 1 tbsp vanilla = 12.6 g (alcohol, so no halal tag); 4 oz cream cheese = 113 g. We use 170 ml ramekins for the page's 6-ounce ones. We set the bake timer to 45 minutes, the low end of the page's 45 to 50. The page shows no nutrition. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -379,6 +409,22 @@ raw unless the name says cooked. Open one at
 | Canned hominy (`hominy`) | 169701 |
 | Vegetable broth (`vegetable-broth`) | 171583 |
 | Cream cheese (`cream-cheese`) | 173418 |
+| Low-fat milk (1%) (`low-fat-milk`) | 170872 |
+| Barbecue sauce (`barbecue-sauce`) | 174523 |
+| Chives (`chives`) | 169994 |
+| Boiled egg (`boiled-egg`) | 173424 |
+| Swiss cheese (`swiss-cheese`) | 171251 |
+| Pita bread (`pita`) | 174915 |
+| Octopus (`octopus`) | 174218 |
+| Crab sticks (`crab-sticks`) | 174203 |
+| Wonton wrappers (`wonton-wrappers`) | 172802 |
+| Curry powder (`curry-powder`) | 170924 |
+| Peanut butter (`peanut-butter`) | 172470 |
+| Blueberries (`blueberries`) | 171711 |
+| Corn syrup (`corn-syrup`) | 168837 |
+| Molasses (`molasses`) | 168820 |
+| Sweetened condensed milk (`condensed-milk`) | 171275 |
+| Evaporated milk (`evaporated-milk`) | 171276 |
 
 ## Saturates, sugars and salt
 
@@ -602,10 +648,26 @@ portions in that file.
 | Canned hominy (`hominy`) | 169701 |  |
 | Vegetable broth (`vegetable-broth`) | 171583 |  |
 | Cream cheese (`cream-cheese`) | 173418 |  |
+| Low-fat milk (1%) (`low-fat-milk`) | 170872 |  |
+| Barbecue sauce (`barbecue-sauce`) | 174523 |  |
+| Chives (`chives`) | 169994 |  |
+| Boiled egg (`boiled-egg`) | 173424 |  |
+| Swiss cheese (`swiss-cheese`) | 171251 |  |
+| Pita bread (`pita`) | 174915 |  |
+| Octopus (`octopus`) | 174218 |  |
+| Crab sticks (`crab-sticks`) | 174203 |  |
+| Wonton wrappers (`wonton-wrappers`) | 172802 | no sugars in USDA: worst case counted |
+| Curry powder (`curry-powder`) | 170924 |  |
+| Peanut butter (`peanut-butter`) | 172470 |  |
+| Blueberries (`blueberries`) | 171711 |  |
+| Corn syrup (`corn-syrup`) | 168837 |  |
+| Molasses (`molasses`) | 168820 |  |
+| Sweetened condensed milk (`condensed-milk`) | 171275 |  |
+| Evaporated milk (`evaporated-milk`) | 171276 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 235 more, for the users' own meals. Anar corrected
+`ingredients.json` has 219 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April
