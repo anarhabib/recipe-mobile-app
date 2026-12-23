@@ -51,6 +51,21 @@ class BasketStore extends _$BasketStore {
     ]);
   }
 
+  /// Takes an ingredient off the list, in every recipe that needs it. A
+  /// recipe with nothing left leaves the basket.
+  void removeIngredient(String ingredientId) {
+    final entries = state.value;
+    if (entries == null) return;
+
+    final changed = [for (final entry in entries) entry.without(ingredientId)];
+    _update([
+      for (final entry in changed)
+        if (entry.ingredientIds.isNotEmpty) entry,
+    ]);
+  }
+
+  void clear() => _update(const []);
+
   /// Takes over the list from the account.
   void replaceAll(List<BasketEntry> entries) => _update(entries);
 

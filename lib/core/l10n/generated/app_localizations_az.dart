@@ -575,6 +575,16 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String get basketClear => 'Səbəti təmizlə';
+
+  @override
+  String get basketClearTitle => 'Səbət təmizlənsin?';
+
+  @override
+  String get basketClearText =>
+      'Siyahıdakı bütün məhsullar silinəcək, özün yazdıqların da. Evdə olanlar qalacaq.';
+
+  @override
   String get basketToBuy => 'Alınacaqlar';
 
   @override

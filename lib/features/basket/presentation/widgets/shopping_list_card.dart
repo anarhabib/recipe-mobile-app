@@ -8,10 +8,10 @@ import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/features/basket/domain/entities/own_item.dart';
 import 'package:mise/features/basket/domain/entities/shopping_item.dart';
 import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
 import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
+import 'package:mise/features/basket/presentation/widgets/shopping_item_row.dart';
 import 'package:mise/features/basket/presentation/widgets/shopping_list_title.dart';
 
 /// The glass card with everything to buy: first what the user typed in, then
@@ -21,6 +21,7 @@ class ShoppingListCard extends StatelessWidget {
     required this.state,
     required this.languageCode,
     required this.onItemTap,
+    required this.onItemRemove,
     required this.onKeepAtHome,
     required this.onAddOwn,
     required this.onOwnTap,
@@ -31,6 +32,7 @@ class ShoppingListCard extends StatelessWidget {
   final BasketState state;
   final String languageCode;
   final ValueChanged<ShoppingItem> onItemTap;
+  final ValueChanged<ShoppingItem> onItemRemove;
   final VoidCallback onKeepAtHome;
   final ValueChanged<String> onAddOwn;
   final ValueChanged<OwnItem> onOwnTap;
@@ -80,11 +82,15 @@ class ShoppingListCard extends StatelessWidget {
                   onRemove: () => onOwnRemove(item),
                   showsHint: index == 0,
                 ),
-              for (final item in state.items)
-                _Item(
+              for (final (index, item) in state.items.indexed)
+                ShoppingItemRow(
+                  key: ValueKey(item.ingredient.id),
                   item: item,
                   languageCode: languageCode,
                   onTap: () => onItemTap(item),
+                  onRemove: () => onItemRemove(item),
+                  // Only one row on the screen shows how.
+                  showsHint: index == 0 && state.ownItems.isEmpty,
                 ),
             ],
           ),
@@ -108,35 +114,6 @@ class _EstimateNote extends StatelessWidget {
           color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
-    );
-  }
-}
-
-/// Turns one item into words.
-class _Item extends StatelessWidget {
-  const new({
-    required this.item,
-    required this.languageCode,
-    required this.onTap,
-  });
-
-  final ShoppingItem item;
-  final String languageCode;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-
-    return BasketItemRow(
-      name: item.ingredient.name.resolve(languageCode),
-      recipes: [
-        for (final recipe in item.recipes) recipe.title.resolve(languageCode),
-      ].join(', '),
-      toBuy: PurchaseLabels.toBuy(texts, item),
-      needed: PurchaseLabels.needed(texts, item),
-      isBought: item.isBought,
-      onTap: onTap,
     );
   }
 }
