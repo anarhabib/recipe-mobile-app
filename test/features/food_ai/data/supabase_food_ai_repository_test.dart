@@ -8,6 +8,7 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/food_ai_problem.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/food_ai/data/repositories/supabase_food_ai_repository.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
 import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show FunctionsClient;
@@ -88,7 +89,7 @@ void main() {
     Future<FoodAiProblem> problemOf(Response response) async {
       final result = await serverThat((_) async => response).fridge(photo);
 
-      return FoodAiProblem.of((result as Err<Set<String>>).failure);
+      return FoodAiProblem.of((result as Err<FridgeScan>).failure);
     }
 
     expect(
@@ -111,13 +112,13 @@ void main() {
     final server = serverThat((_) => throw ClientException('offline'));
     final result = await server.fridge(photo);
 
-    expect((result as Err<Set<String>>).failure, isA<NetworkFailure>());
+    expect((result as Err<FridgeScan>).failure, isA<NetworkFailure>());
   });
 
   test('a photo that is not a JPEG is never sent', () async {
     final server = serverThat((_) => fail('It was sent'));
     final result = await server.fridge(Uint8List.fromList([1, 2, 3, 4]));
 
-    expect((result as Err<Set<String>>).failure, isA<DataFailure>());
+    expect((result as Err<FridgeScan>).failure, isA<DataFailure>());
   });
 }

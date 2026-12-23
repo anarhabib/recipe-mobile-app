@@ -8,7 +8,7 @@ import 'package:mise/features/nutrition/data/own_meals.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pantry_idea.g.dart';
@@ -23,7 +23,7 @@ Future<IdeaMeal> pantryIdea(Ref ref) async {
   final ai = ref.watch(foodAiRepositoryProvider);
   final newId = ref.watch(ownMealsProvider.notifier).newId;
   // Read, not watched: a change must not use up another turn.
-  final atHomeIds = ref.read(pantryStoreProvider);
+  final atHomeIds = ref.read(pantryIdsProvider);
   final languageCode = ref.read(appLocaleProvider).languageCode;
   final ingredients = await ref.watch(allIngredientsProvider.future);
 

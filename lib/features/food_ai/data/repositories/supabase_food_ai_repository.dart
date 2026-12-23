@@ -7,6 +7,7 @@ import 'package:mise/core/errors/food_ai_problem.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/jpeg_metadata.dart';
 import 'package:mise/features/food_ai/data/food_answers.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
@@ -39,7 +40,7 @@ class SupabaseFoodAiRepository implements FoodAiRepository {
   }
 
   @override
-  Future<Result<Set<String>>> fridge(Uint8List photo) {
+  Future<Result<FridgeScan>> fridge(Uint8List photo) {
     return _askWithPhoto('fridge_photo', photo, FoodAnswers.fridge);
   }
 

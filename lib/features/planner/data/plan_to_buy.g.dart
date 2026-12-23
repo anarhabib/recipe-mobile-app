@@ -61,4 +61,4 @@ final class PlanToBuyProvider
   }
 }
 
-String _$planToBuyHash() => r'c8aecd58816c8711d6a12389f813badc99a3192c';
+String _$planToBuyHash() => r'bf08d7b5fd35a624f6552786b2476d046f1f7c76';

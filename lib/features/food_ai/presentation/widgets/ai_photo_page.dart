@@ -37,7 +37,10 @@ class AiPhotoPage<T> extends ConsumerStatefulWidget {
   /// Under the photo while the AI looks at it.
   final String lookingText;
   final Future<Result<T>> Function(Uint8List photo) ask;
-  final Widget Function(T answer, Uint8List photo) answerBuilder;
+
+  /// `takeAnother` opens the camera again.
+  final Widget Function(T answer, Uint8List photo, VoidCallback takeAnother)
+  answerBuilder;
   final VoidCallback onBack;
   final String? manualLabel;
   final VoidCallback? onManual;
@@ -134,7 +137,7 @@ class _AiPhotoPageState<T> extends ConsumerState<AiPhotoPage<T>> {
         child: UserPhoto(photo: photo, isLow: result != null),
       ),
       if (result case Ok(:final value))
-        widget.answerBuilder(value, photo)
+        widget.answerBuilder(value, photo, () => unawaited(_take()))
       else
         RiseIn(order: 1, child: AiLooking(text: widget.lookingText)),
     ];

@@ -71,7 +71,7 @@ void main() {
 
     controller().keepBoughtAtHome();
     await container.pump();
-    expect(container.read(pantryStoreProvider), {'basmati-rice'});
+    expect(container.read(pantryStoreProvider).keys, {'basmati-rice'});
     expect(state().newAtHomeIds, isEmpty);
   });
 }

@@ -4,6 +4,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
 
 import '../../../app/fake_food_ai.dart';
@@ -20,9 +21,14 @@ void main() {
     await openWithAi(
       tester,
       AppRoute.pantry,
-      FakeFoodAi(fridgeAnswer: const Ok({'eggs', 'tomato', 'butter'})),
+      FakeFoodAi(
+        fridgeAnswer: const Ok(
+          FridgeScan(seenIds: {'eggs', 'tomato', 'butter'}),
+        ),
+      ),
       store: phone,
     );
+    await tapText(tester, 'Əlavə et');
     await tapText(tester, 'Soyuducunun şəkli');
     await tapText(tester, 'Şəkil çək');
     expect(find.text('3 məhsulu əlavə et'), findsOneWidget);
@@ -71,7 +77,7 @@ void main() {
       setScreen(tester, const Size(360, 640));
       final ai = FakeFoodAi(
         plateAnswer: const Ok(plov),
-        fridgeAnswer: const Ok({'eggs', 'tomato'}),
+        fridgeAnswer: const Ok(FridgeScan(seenIds: {'eggs', 'tomato'})),
         ideaAnswer: const Ok(idea),
       );
       await openWithAi(

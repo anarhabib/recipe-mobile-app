@@ -53,14 +53,21 @@ function plate(fields: Record<string, unknown>, catalog: Catalog) {
 }
 
 function fridge(fields: Record<string, unknown>, catalog: Catalog) {
-  const found = Array.isArray(fields.ingredient_ids)
-    ? fields.ingredient_ids
-    : [];
-  const ids = [...new Set(found)]
-    .filter((id) => typeof id === 'string' && catalog.pantryIds.has(id));
-  if (ids.length === 0) throw new Problem('not_found');
+  const ids = pantryIdsOf(fields.ingredient_ids, catalog);
+  const unsure = pantryIdsOf(fields.unsure_ids, catalog)
+    .filter((id) => !ids.includes(id));
+  if (ids.length === 0 && unsure.length === 0) throw new Problem('not_found');
 
-  return { ingredient_ids: ids };
+  return { ingredient_ids: ids, unsure_ids: unsure };
+}
+
+/** The ids of [found] that My pantry has, each once. */
+function pantryIdsOf(found: unknown, catalog: Catalog): string[] {
+  const list = Array.isArray(found) ? found : [];
+
+  return [...new Set(list)].filter((id): id is string =>
+    typeof id === 'string' && catalog.pantryIds.has(id)
+  );
 }
 
 function idea(fields: Record<string, unknown>, catalog: Catalog) {

@@ -845,7 +845,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantryIntro =>
-      'Tap what you have at home. Recipes will have it ticked already and leave it out of the basket.';
+      'What is at home is ticked in recipes and left out of the basket.';
 
   @override
   String get pantrySearch => 'Find an ingredient';
@@ -2192,7 +2192,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fridgeFoundBold => 'there is this';
 
   @override
-  String get fridgeFoundNote => 'Tap what is wrong to take it out.';
+  String get fridgeFoundNote =>
+      'What a photo misses stays. You can shoot shelves and the door separately.';
 
   @override
   String fridgeAdd(int count) {
@@ -3203,4 +3204,114 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportRecipeText =>
       'You tell us and don\'t see the recipe any more. We never say who reported.';
+
+  @override
+  String get pantryTabToBuy => 'To buy';
+
+  @override
+  String get pantryTabHome => 'At home';
+
+  @override
+  String get placeFridge => 'Fridge';
+
+  @override
+  String get placeFreezer => 'Freezer';
+
+  @override
+  String get placeShelf => 'Shelf';
+
+  @override
+  String get levelHave => 'Have';
+
+  @override
+  String get levelLow => 'Low';
+
+  @override
+  String get levelOut => 'Used up';
+
+  @override
+  String get pantryUseSoon => 'Use soon';
+
+  @override
+  String get pantryWhatCook => 'What to cook?';
+
+  @override
+  String get pantryAdd => 'Add';
+
+  @override
+  String get pantryAddTitle => 'What is at home?';
+
+  @override
+  String get pantryCommon => 'Often at home';
+
+  @override
+  String pantryAddCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count items',
+      one: 'Add $count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantryEmpty =>
+      'Nothing here yet. Add what you have, so recipes know about it.';
+
+  @override
+  String pantryDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: 'yesterday',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pantrySoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+    );
+    return '$_temp0 · use soon';
+  }
+
+  @override
+  String get pantryWhere => 'Where is it kept?';
+
+  @override
+  String get pantryRemove => 'Not at home';
+
+  @override
+  String get usedUpTitle => 'Did anything run out?';
+
+  @override
+  String get usedUpHint => 'One tap: running low. Two: used up.';
+
+  @override
+  String get usedUpToBasket => 'Add to basket';
+
+  @override
+  String get usedUpToBasketDetail => 'What is low or used up';
+
+  @override
+  String get fridgeAnotherPhoto => 'Another photo';
+
+  @override
+  String get fridgeAddByHand => 'Add by hand';
+
+  @override
+  String get fridgeUnsure => 'Not sure about these. Tap what you have.';
+
+  @override
+  String get fridgeNothingMoreTitle => 'Nothing new';
+
+  @override
+  String get fridgeNothingMoreText => 'Your list is still here';
 }

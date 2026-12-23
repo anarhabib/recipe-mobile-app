@@ -9,7 +9,12 @@ import 'package:mise/core/sync/synced_table.dart';
 /// One row of each table, as the server sends it.
 const Map<String, SyncRow> _rows = {
   'favorites': {'recipe_id': 'shah-plov'},
-  'pantry_items': {'ingredient_id': 'eggs'},
+  'pantry_items': {
+    'ingredient_id': 'eggs',
+    'is_low': true,
+    'added_at': '2026-12-20T08:00:00.000Z',
+    'place': 'freezer',
+  },
   'basket_recipes': {
     'recipe_id': 'menemen',
     'servings': 2,

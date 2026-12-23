@@ -1,12 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:mise/core/storage/store_key.dart';
 import 'package:mise/core/widgets/at_home_chip.dart';
-import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
 import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
+import 'package:mise/features/pantry/presentation/widgets/pantry_row.dart';
 import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
 
 import '../../../../app/open_app.dart';
@@ -14,21 +16,35 @@ import '../../../profile/presentation/profile_test_helpers.dart';
 import '../../../recipes/presentation/screens/discover_test_repositories.dart';
 
 void main() {
-  // The tab bar's hidden search field is in the tree too.
-  final searchField = find.descendant(
-    of: find.byType(PantryScreen),
-    matching: find.byType(TextField),
-  );
-
   Finder chip(String name) => find.widgetWithText(AtHomeChip, name);
+
+  Future<void> openSheet(WidgetTester tester) async {
+    await tester.tap(find.text('Əlavə et'));
+    await tester.pumpAndSettle();
+  }
+
+  MemoryLocalStore phoneWith(String pantry) {
+    final phone = MemoryLocalStore();
+    unawaited(phone.write(StoreKey.pantry, pantry));
+
+    return phone;
+  }
 
   for (final language in ['az', 'ru', 'en']) {
     for (final size in phoneSizes) {
       testWidgets('fits a ${size.width.toInt()}×${size.height.toInt()} '
           'phone in $language, also with large text', (tester) async {
         setScreen(tester, size);
-        await openApp(tester, language: language, route: AppRoute.pantry);
-        expect(find.byType(AtHomeChip), findsNWidgets(53));
+        await openApp(
+          tester,
+          language: language,
+          route: AppRoute.pantry,
+          store: phoneWith(
+            '["avocado", {"ingredient_id": "eggs", "is_low": true, '
+            '"added_at": "2020-01-01T00:00:00Z"}]',
+          ),
+        );
+        expect(find.byType(PantryRow), findsNWidgets(2));
         expect(tester.takeException(), isNull);
 
         tester.platformDispatcher.textScaleFactorTestValue = 1.6;
@@ -39,56 +55,61 @@ void main() {
     }
   }
 
-  testWidgets('a tapped ingredient is at home, saved and counted', (
+  testWidgets('an added ingredient is at home, saved and counted', (
     tester,
   ) async {
     final phone = MemoryLocalStore();
-    setScreen(tester, phoneSizes.first);
+    setScreen(tester, const Size(390, 844));
     await openApp(tester, route: AppRoute.profile, store: phone);
     await tester.tap(find.text('Evdə olanlar'));
     await tester.pumpAndSettle();
+    await openSheet(tester);
 
-    final avocado = chip('Avokado');
-    await tester.tap(avocado);
+    await tester.tap(chip('Yumurta'));
     await tester.pumpAndSettle();
-    expect(phone.read(StoreKey.pantry), '["avocado"]');
-    expect(
-      tester.getSemantics(avocado),
-      isSemantics(
-        label: 'Avokado',
-        isButton: true,
-        isToggled: true,
-        hasToggledState: true,
-        hasTapAction: true,
-      ),
-    );
+    await tester.tap(find.text('1 məhsul əlavə et'));
+    await tester.pumpAndSettle();
 
+    expect(phone.read(StoreKey.pantry), contains('eggs'));
+    expect(find.byType(PantryRow), findsOneWidget);
     await tester.tap(control('Geri'));
     await tester.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
     expect(find.text('1 məhsul'), findsOneWidget);
   });
 
-  testWidgets('search narrows the list, and X brings it back', (tester) async {
-    await openApp(tester, route: AppRoute.pantry);
+  testWidgets('running low goes to the shopping list, and back', (
+    tester,
+  ) async {
+    final phone = phoneWith('["eggs"]');
+    await openApp(tester, route: AppRoute.pantry, store: phone);
 
-    await tester.enterText(searchField, 'sogan');
+    await tester.tap(find.text('Var'));
+    await tester.pumpAndSettle();
+    expect(find.text('Az qalıb'), findsOneWidget);
+    expect(phone.read(StoreKey.ownItems), contains('Yumurta'));
+
+    await tester.tap(find.text('Az qalıb'));
+    await tester.pumpAndSettle();
+    expect(phone.read(StoreKey.ownItems), '[]');
+  });
+
+  testWidgets('search finds what to add', (tester) async {
+    await openApp(tester, route: AppRoute.pantry);
+    await openSheet(tester);
+
+    await tester.enterText(find.byType(TextField).last, 'sogan');
     await tester.pumpAndSettle();
     expect(find.byType(AtHomeChip), findsNWidgets(2));
-    expect(chip('Soğan'), findsOneWidget);
     expect(chip('Yaşıl soğan'), findsOneWidget);
 
-    await tester.enterText(searchField, 'xyz');
+    await tester.enterText(find.byType(TextField).last, 'xyz');
     await tester.pumpAndSettle();
     expect(find.text('Belə məhsul tapılmadı.'), findsOneWidget);
-
-    await tester.tap(control('Axtarışı təmizlə'));
-    await tester.pumpAndSettle();
-    expect(find.byType(AtHomeChip), findsNWidgets(53));
   });
 
   testWidgets('every button is big enough and labeled', (tester) async {
-    await openApp(tester, route: AppRoute.pantry);
+    await openApp(tester, route: AppRoute.pantry, store: phoneWith('["eggs"]'));
 
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -102,7 +123,7 @@ void main() {
     recipes.failing = false;
     await tester.tap(find.text('Yenidən cəhd et'));
     await tester.pumpAndSettle();
-    expect(find.byType(AtHomeChip), findsNWidgets(53));
+    expect(find.byType(PantryError), findsNothing);
   });
 
   testWidgets('shows a quiet shape while loading', (tester) async {

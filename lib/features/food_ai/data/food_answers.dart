@@ -1,3 +1,4 @@
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
 import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
@@ -23,9 +24,16 @@ abstract final class FoodAnswers {
     return null;
   }
 
-  static Set<String>? fridge(Object? json) {
+  static FridgeScan? fridge(Object? json) {
     if (json case {'ingredient_ids': final List<Object?> ids}) {
-      return ids.whereType<String>().toSet();
+      return FridgeScan(
+        seenIds: ids.whereType<String>().toSet(),
+        // An older function sends none.
+        unsureIds: switch (json['unsure_ids']) {
+          final List<Object?> unsure => unsure.whereType<String>().toSet(),
+          _ => const {},
+        },
+      );
     }
 
     return null;

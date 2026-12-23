@@ -1216,7 +1216,7 @@ abstract class AppLocalizations {
   /// Under the title of the pantry screen.
   ///
   /// In az, this message translates to:
-  /// **'Evdə olanları seç. Reseptlərdə hazır işarələnəcək və səbətə düşməyəcək.'**
+  /// **'Evdə olanlar reseptlərdə hazır işarələnir və səbətə düşmür.'**
   String get pantryIntro;
 
   /// Hint in the search field of the pantry.
@@ -3178,7 +3178,7 @@ abstract class AppLocalizations {
   /// Over the foods found.
   ///
   /// In az, this message translates to:
-  /// **'Səhv olana toxun, siyahıdan çıxsın.'**
+  /// **'Şəkildə görünməyənlər silinmir. Rəfləri və qapını ayrıca çəkə bilərsən.'**
   String get fridgeFoundNote;
 
   /// Button that puts the foods into My pantry.
@@ -4860,6 +4860,174 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bizə yazırsan və resepti daha görmürsən. Kimin şikayət etdiyini demirik.'**
   String get reportRecipeText;
+
+  /// At home (pantry): To buy
+  ///
+  /// In az, this message translates to:
+  /// **'Alınacaqlar'**
+  String get pantryTabToBuy;
+
+  /// At home (pantry): At home
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə'**
+  String get pantryTabHome;
+
+  /// At home (pantry): Fridge
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducu'**
+  String get placeFridge;
+
+  /// At home (pantry): Freezer
+  ///
+  /// In az, this message translates to:
+  /// **'Dondurucu'**
+  String get placeFreezer;
+
+  /// At home (pantry): Shelf
+  ///
+  /// In az, this message translates to:
+  /// **'Rəf'**
+  String get placeShelf;
+
+  /// At home (pantry): Have
+  ///
+  /// In az, this message translates to:
+  /// **'Var'**
+  String get levelHave;
+
+  /// At home (pantry): Low
+  ///
+  /// In az, this message translates to:
+  /// **'Az qalıb'**
+  String get levelLow;
+
+  /// At home (pantry): Used up
+  ///
+  /// In az, this message translates to:
+  /// **'Bitdi'**
+  String get levelOut;
+
+  /// At home (pantry): Use soon
+  ///
+  /// In az, this message translates to:
+  /// **'Tez işlət'**
+  String get pantryUseSoon;
+
+  /// At home (pantry): What to cook?
+  ///
+  /// In az, this message translates to:
+  /// **'Nə bişirim?'**
+  String get pantryWhatCook;
+
+  /// At home (pantry): Add
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə et'**
+  String get pantryAdd;
+
+  /// At home (pantry): What is at home?
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə nə var?'**
+  String get pantryAddTitle;
+
+  /// At home (pantry): Often at home
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez evdə olanlar'**
+  String get pantryCommon;
+
+  /// At home (pantry): {count, plural, one{Add {count} item} other{Add {count} items}}
+  ///
+  /// In az, this message translates to:
+  /// **'{count} məhsul əlavə et'**
+  String pantryAddCount(int count);
+
+  /// At home (pantry): Nothing here yet. Add what you have, so recipes know about it.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ heç nə yoxdur. Evdə olanları əlavə et: reseptlər onları bilsin.'**
+  String get pantryEmpty;
+
+  /// At home (pantry): {days, plural, =0{today} =1{yesterday} other{{days} days ago}}
+  ///
+  /// In az, this message translates to:
+  /// **'{days, plural, =0{bu gün} =1{dünən} other{{days} gün əvvəl}}'**
+  String pantryDaysAgo(int days);
+
+  /// At home (pantry): {days, plural, one{{days} day} other{{days} days}} · use soon
+  ///
+  /// In az, this message translates to:
+  /// **'{days} gündür · tez işlət'**
+  String pantrySoonDays(int days);
+
+  /// At home (pantry): Where is it kept?
+  ///
+  /// In az, this message translates to:
+  /// **'Harada saxlanır?'**
+  String get pantryWhere;
+
+  /// At home (pantry): Not at home
+  ///
+  /// In az, this message translates to:
+  /// **'Evdə yoxdur'**
+  String get pantryRemove;
+
+  /// At home (pantry): Did anything run out?
+  ///
+  /// In az, this message translates to:
+  /// **'Nəsə qurtardı?'**
+  String get usedUpTitle;
+
+  /// At home (pantry): One tap: running low. Two: used up.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir toxunuş: az qalıb. İki toxunuş: bitdi.'**
+  String get usedUpHint;
+
+  /// At home (pantry): Add to basket
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətə əlavə et'**
+  String get usedUpToBasket;
+
+  /// At home (pantry): What is low or used up
+  ///
+  /// In az, this message translates to:
+  /// **'Az qalan və bitənlər'**
+  String get usedUpToBasketDetail;
+
+  /// At home (pantry): Another photo
+  ///
+  /// In az, this message translates to:
+  /// **'Daha bir şəkil'**
+  String get fridgeAnotherPhoto;
+
+  /// At home (pantry): Add by hand
+  ///
+  /// In az, this message translates to:
+  /// **'Əllə əlavə et'**
+  String get fridgeAddByHand;
+
+  /// At home (pantry): Not sure about these. Tap what you have.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunlara əmin deyiləm. Evdə varsa, toxun.'**
+  String get fridgeUnsure;
+
+  /// At home (pantry): Nothing new
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni heç nə tapılmadı'**
+  String get fridgeNothingMoreTitle;
+
+  /// At home (pantry): Your list is still here
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlki siyahı qalır'**
+  String get fridgeNothingMoreText;
 }
 
 class _AppLocalizationsDelegate

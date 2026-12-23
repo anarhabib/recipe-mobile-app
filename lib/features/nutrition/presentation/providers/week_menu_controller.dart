@@ -7,7 +7,7 @@ import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/presentation/providers/week_menu_state.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/pantry/data/pantry_ids.dart';
 import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/data/menu_choices_store.dart';
 import 'package:mise/features/planner/domain/entities/menu_request.dart';
@@ -46,7 +46,7 @@ class WeekMenuController extends _$WeekMenuController {
 
     final days = PlanDays.menuDays(ref.read(todayProvider));
     final choices = ref.read(menuChoicesStoreProvider);
-    final pantryIds = ref.read(pantryStoreProvider);
+    final pantryIds = ref.read(pantryIdsProvider);
     _request = MenuRequest(
       days: days,
       goals: ref.read(dailyGoalsStoreProvider).asNutrition,
@@ -132,7 +132,7 @@ class WeekMenuController extends _$WeekMenuController {
     final entries = PlanShopping.entriesFor(
       plans: ref.read(mealPlanStoreProvider),
       recipes: _recipes,
-      pantryIds: ref.read(pantryStoreProvider),
+      pantryIds: ref.read(pantryIdsProvider),
       basket: await ref.read(basketStoreProvider.future),
       today: ref.read(todayProvider),
     );

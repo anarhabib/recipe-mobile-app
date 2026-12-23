@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
 
@@ -13,8 +14,8 @@ abstract interface class FoodAiRepository {
     required String languageCode,
   });
 
-  /// The ids of the ingredients seen in [photo], a JPEG.
-  Future<Result<Set<String>>> fridge(Uint8List photo);
+  /// The ingredients seen in [photo], a JPEG.
+  Future<Result<FridgeScan>> fridge(Uint8List photo);
 
   /// A meal from the ingredients with [atHomeIds].
   Future<Result<MealIdea>> idea(
