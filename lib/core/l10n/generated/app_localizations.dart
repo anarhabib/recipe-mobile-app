@@ -193,6 +193,12 @@ abstract class AppLocalizations {
   /// **'Addım-addım bişir, taymer vaxtı özü saysın.'**
   String get welcomeRecipesCook;
 
+  /// Welcome page 1: own recipes, which followers can see.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz reseptini yaz, dostlarınla paylaş.'**
+  String get welcomeRecipesOwn;
+
   /// Welcome page 2 headline, line 1 of 2.
   ///
   /// In az, this message translates to:
@@ -217,6 +223,12 @@ abstract class AppLocalizations {
   /// **'Yediyini bir toxunuşla gündəliyə yaz.'**
   String get welcomeDiaryLog;
 
+  /// Welcome page 2: the weekly planner.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftənin yeməklərini əvvəlcədən planla.'**
+  String get welcomeDiaryPlan;
+
   /// Welcome page 3 headline, line 1 of 2.
   ///
   /// In az, this message translates to:
@@ -240,6 +252,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Evdə olanları seç, onlarla nə bişəcəyini gör.'**
   String get welcomeBasketPantry;
+
+  /// Welcome page 3: sharing the shopping list.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahını WhatsApp-da evdəkilərə göndər.'**
+  String get welcomeBasketShare;
 
   /// Main button on Welcome. Opens its next page.
   ///

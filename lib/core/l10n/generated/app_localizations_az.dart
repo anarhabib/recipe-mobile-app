@@ -62,6 +62,9 @@ class AppLocalizationsAz extends AppLocalizations {
       'Addım-addım bişir, taymer vaxtı özü saysın.';
 
   @override
+  String get welcomeRecipesOwn => 'Öz reseptini yaz, dostlarınla paylaş.';
+
+  @override
   String get welcomeDiaryLight => 'Nə yediyini';
 
   @override
@@ -75,6 +78,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get welcomeDiaryLog => 'Yediyini bir toxunuşla gündəliyə yaz.';
 
   @override
+  String get welcomeDiaryPlan => 'Həftənin yeməklərini əvvəlcədən planla.';
+
+  @override
   String get welcomeBasketLight => 'Nə lazımdırsa,';
 
   @override
@@ -86,6 +92,9 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get welcomeBasketPantry =>
       'Evdə olanları seç, onlarla nə bişəcəyini gör.';
+
+  @override
+  String get welcomeBasketShare => 'Siyahını WhatsApp-da evdəkilərə göndər.';
 
   @override
   String get welcomeNext => 'Növbəti';

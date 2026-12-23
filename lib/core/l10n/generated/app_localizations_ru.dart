@@ -61,6 +61,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Готовьте шаг за шагом, время посчитает таймер.';
 
   @override
+  String get welcomeRecipesOwn =>
+      'Записывайте свои рецепты и делитесь с друзьями.';
+
+  @override
   String get welcomeDiaryLight => 'Что вы едите —';
 
   @override
@@ -72,6 +76,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get welcomeDiaryLog => 'Записывайте еду в дневник одним касанием.';
+
+  @override
+  String get welcomeDiaryPlan => 'Планируйте блюда на неделю вперёд.';
 
   @override
   String get welcomeBasketLight => 'Всё нужное';
@@ -86,6 +93,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get welcomeBasketPantry =>
       'Отметьте, что есть дома, и узнайте, что из этого приготовить.';
+
+  @override
+  String get welcomeBasketShare => 'Отправляйте список близким в WhatsApp.';
 
   @override
   String get welcomeNext => 'Далее';

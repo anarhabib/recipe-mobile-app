@@ -70,6 +70,10 @@
   "@welcomeRecipesCook": {
     "description": "Welcome page 1: cooking mode."
   },
+  "welcomeRecipesOwn": "Öz reseptini yaz, dostlarınla paylaş.",
+  "@welcomeRecipesOwn": {
+    "description": "Welcome page 1: own recipes, which followers can see."
+  },
   "welcomeDiaryLight": "Nə yediyini",
   "@welcomeDiaryLight": {
     "description": "Welcome page 2 headline, line 1 of 2."
@@ -86,6 +90,10 @@
   "@welcomeDiaryLog": {
     "description": "Welcome page 2: the diary."
   },
+  "welcomeDiaryPlan": "Həftənin yeməklərini əvvəlcədən planla.",
+  "@welcomeDiaryPlan": {
+    "description": "Welcome page 2: the weekly planner."
+  },
   "welcomeBasketLight": "Nə lazımdırsa,",
   "@welcomeBasketLight": {
     "description": "Welcome page 3 headline, line 1 of 2."
@@ -101,6 +109,10 @@
   "welcomeBasketPantry": "Evdə olanları seç, onlarla nə bişəcəyini gör.",
   "@welcomeBasketPantry": {
     "description": "Welcome page 3: My pantry."
+  },
+  "welcomeBasketShare": "Siyahını WhatsApp-da evdəkilərə göndər.",
+  "@welcomeBasketShare": {
+    "description": "Welcome page 3: sharing the shopping list."
   },
   "welcomeNext": "Növbəti",
   "@welcomeNext": {
