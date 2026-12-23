@@ -2660,9 +2660,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authorFollowers => 'Followers';
 
   @override
-  String get authorFollowing => 'Following';
-
-  @override
   String get authorRecipesTitle => 'Recipes';
 
   @override
@@ -2867,4 +2864,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ownRecipeNoFood =>
       'There is no food in the photo. Pick another one, or choose \"Only me\".';
+
+  @override
+  String get authorCooked => 'Cooked';
+
+  @override
+  String get cookedTitle => 'Cooked this?';
+
+  @override
+  String cookedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people cooked it',
+      one: '$count person cooked it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookedMe => 'I cooked it too';
+
+  @override
+  String get cookedPhotoMine => 'Your photo';
+
+  @override
+  String cookedPhotoBy(String handle) {
+    return 'Cooked by @$handle';
+  }
+
+  @override
+  String get cookedOnlyFriends => 'You only see photos from people you follow.';
+
+  @override
+  String get cookedShare => 'Share on Nush';
+
+  @override
+  String get cookedShared => 'Shared on Nush';
+
+  @override
+  String get cookedSharedMore => 'Your photo is under the recipe.';
+
+  @override
+  String get cookedWhoSees =>
+      'Only your followers see the photo. Everyone sees how many people cooked it.';
+
+  @override
+  String get cookedSending => 'Sharing…';
+
+  @override
+  String get cookedNoFood => 'There is no food in the photo. Pick another one.';
+
+  @override
+  String get cookedNeedAccountTitle => 'You need an account';
+
+  @override
+  String get cookedNeedAccount =>
+      'To share your photo you need an account and a @name.';
+
+  @override
+  String get cookedNotNow => 'Not now';
+
+  @override
+  String get cookedRemove => 'Remove the photo';
+
+  @override
+  String get cookedRemoveMore => 'It disappears from the recipe';
+
+  @override
+  String get cookedChangeMore => 'The new one takes its place';
+
+  @override
+  String get cookedReportThanks => 'You won\'t see this photo any more.';
 }

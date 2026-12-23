@@ -19,6 +19,8 @@ import 'package:mise/features/basket/data/repositories/basket_repository_provide
 import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
 import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
 import 'package:mise/features/community/domain/repositories/community_repository.dart';
+import 'package:mise/features/cooked/data/repositories/cooked_repository_provider.dart';
+import 'package:mise/features/cooked/domain/repositories/cooked_repository.dart';
 import 'package:mise/features/cooking/data/screen_awake.dart';
 import 'package:mise/features/cooking/data/timer_alarm.dart';
 import 'package:mise/features/cooking/data/timer_notices.dart';
@@ -51,6 +53,7 @@ import 'package:mise/features/stories/domain/story_sharer.dart';
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
 import 'fake_community_repository.dart';
+import 'fake_cooked_repository.dart';
 import 'fake_goal_notifier.dart';
 import 'fake_photo.dart';
 import 'fake_sync_remote.dart';
@@ -107,7 +110,8 @@ void usePhone(WidgetTester tester) {
 /// [feedback] replaces where feedback about recipes goes, and [community]
 /// the server with other users. [makeAvatar] replaces how a profile photo is
 /// made small. [labelPhoto] replaces the phone's look at a photo of food.
-/// [ingredientRequests] replaces where missing ingredient names go.
+/// [ingredientRequests] replaces where missing ingredient names go. [cooked]
+/// replaces the server's photos of cooked dishes.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -137,6 +141,7 @@ Widget testApp({
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
+  CookedRepository? cooked,
   Set<Feature> features = const {},
 }) {
   return ProviderScope(
@@ -190,7 +195,11 @@ Widget testApp({
       communityRepositoryProvider.overrideWithValue(
         community ?? FakeCommunityRepository(),
       ),
+      cookedRepositoryProvider.overrideWithValue(
+        cooked ?? FakeCookedRepository(),
+      ),
       // Tests have no second thread to make it on.
+      ownPhotoShrinkerProvider.overrideWithValue((photo) async => photo),
       avatarMakerProvider.overrideWithValue(
         makeAvatar ?? (photo) async => photo,
       ),
@@ -244,6 +253,7 @@ Future<void> openApp(
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
+  CookedRepository? cooked,
   Set<Feature> features = const {},
 }) async {
   turnOffAnimations(tester);
@@ -273,6 +283,7 @@ Future<void> openApp(
       makeAvatar: makeAvatar,
       labelPhoto: labelPhoto,
       ingredientRequests: ingredientRequests,
+      cooked: cooked,
       features: features,
     ),
   );

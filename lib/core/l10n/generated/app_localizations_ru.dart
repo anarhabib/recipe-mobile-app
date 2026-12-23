@@ -2686,9 +2686,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authorFollowers => 'Подписчики';
 
   @override
-  String get authorFollowing => 'Подписки';
-
-  @override
   String get authorRecipesTitle => 'Рецепты';
 
   @override
@@ -2900,4 +2897,79 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ownRecipeNoFood =>
       'На фото не видно еды. Выберите другое фото или «Только я».';
+
+  @override
+  String get authorCooked => 'Готовили';
+
+  @override
+  String get cookedTitle => 'Уже готовили это?';
+
+  @override
+  String cookedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count человека приготовили',
+      many: '$count человек приготовили',
+      few: '$count человека приготовили',
+      one: '$count человек приготовил',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookedMe => 'Моё фото блюда';
+
+  @override
+  String get cookedPhotoMine => 'Ваше фото';
+
+  @override
+  String cookedPhotoBy(String handle) {
+    return 'Блюдо от @$handle';
+  }
+
+  @override
+  String get cookedOnlyFriends =>
+      'Вы видите фото только тех, на кого подписаны.';
+
+  @override
+  String get cookedShare => 'Поделиться в Nush';
+
+  @override
+  String get cookedShared => 'Опубликовано в Nush';
+
+  @override
+  String get cookedSharedMore => 'Ваше фото — под рецептом.';
+
+  @override
+  String get cookedWhoSees =>
+      'Фото видят только ваши подписчики. Сколько людей приготовили блюдо, видят все.';
+
+  @override
+  String get cookedSending => 'Публикуем…';
+
+  @override
+  String get cookedNoFood => 'На фото не видно еды. Выберите другое фото.';
+
+  @override
+  String get cookedNeedAccountTitle => 'Нужен аккаунт';
+
+  @override
+  String get cookedNeedAccount =>
+      'Чтобы поделиться фото, нужны аккаунт и @имя.';
+
+  @override
+  String get cookedNotNow => 'Не сейчас';
+
+  @override
+  String get cookedRemove => 'Удалить фото';
+
+  @override
+  String get cookedRemoveMore => 'Фото исчезнет из рецепта';
+
+  @override
+  String get cookedChangeMore => 'Новое фото заменит старое';
+
+  @override
+  String get cookedReportThanks => 'Это фото вы больше не увидите.';
 }
