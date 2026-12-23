@@ -1,5 +1,6 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
@@ -31,6 +32,8 @@ Future<Map<DateTime, DayResult>> goalDays(Ref ref) async {
 
   final ownMeals = await ref.watch(ownMealSummariesProvider.future);
 
+  final foods = await ref.watch(allIngredientsProvider.future);
+
   final logsByDay = <DateTime, List<MealLog>>{};
   for (final log in logs) {
     logsByDay.putIfAbsent(log.date, () => []).add(log);
@@ -40,7 +43,12 @@ Future<Map<DateTime, DayResult>> goalDays(Ref ref) async {
     for (final MapEntry(key: day, value: dayLogs) in logsByDay.entries)
       day: ?GoalDay.resultOf(
         eaten: DiaryCalculator.total(
-          DiaryCalculator.meals(dayLogs, recipes, ownMeals: ownMeals),
+          DiaryCalculator.meals(
+            dayLogs,
+            recipes,
+            ownMeals: ownMeals,
+            foods: foods,
+          ),
         ).calories,
         goal: goals.of(.calories),
         isOver: day.isBefore(today),

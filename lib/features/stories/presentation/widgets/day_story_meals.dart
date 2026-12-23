@@ -5,6 +5,7 @@ import 'package:mise/core/theme/app_colors.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_story_typography.dart';
 import 'package:mise/core/widgets/dish_photo.dart';
+import 'package:mise/core/widgets/ingredient_tile.dart';
 import 'package:mise/core/widgets/own_meal_stand_in.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
@@ -72,7 +73,7 @@ class _Meal extends StatelessWidget {
   }
 }
 
-/// A round photo in a white ring. An own meal has its colors instead.
+/// A round photo in a white ring. An own meal or a food has no photo.
 class _Photo extends StatelessWidget {
   const new({required this.dish});
 
@@ -99,6 +100,12 @@ class _Photo extends StatelessWidget {
             decodeWidth: pixels.round(),
           ),
           OwnDiaryDish(:final summary) => OwnMealStandIn(summary: summary),
+          FoodDiaryDish(:final ingredient) => IngredientTile(
+            icon: ingredient.icon,
+            color: Color(ingredient.color),
+            dimension: size,
+            isRound: true,
+          ),
         },
       ),
     );

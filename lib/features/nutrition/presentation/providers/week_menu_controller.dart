@@ -1,6 +1,7 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
@@ -73,6 +74,7 @@ class WeekMenuController extends _$WeekMenuController {
       ],
       _recipes,
       ownMeals: ownMeals,
+      foods: await ref.read(allIngredientsProvider.future),
     );
   }
 

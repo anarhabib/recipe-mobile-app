@@ -6,6 +6,7 @@ import 'package:mise/core/utils/today.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/domain/services/meal_slot_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -40,14 +41,29 @@ class MealLogStore extends _$MealLogStore {
     return _logNow(MealDish.own(ownMealId), servings);
   }
 
-  Future<void> _logNow(MealDish dish, double servings) async {
+  /// Writes down [amount] of a single food, in its own unit. It is eaten
+  /// between meals, so it is a snack at any hour.
+  Future<void> logFoodNow(String ingredientId, double amount) {
+    return _logNow(MealDish.food(ingredientId), amount, slot: MealSlot.snack);
+  }
+
+  /// Puts [changed] in [log]'s place.
+  void change(MealLog log, MealLog changed) {
+    final logs = state.value;
+    final index = logs?.indexOf(log) ?? -1;
+    if (logs == null || index < 0) return;
+
+    _update([...logs]..[index] = changed);
+  }
+
+  Future<void> _logNow(MealDish dish, double servings, {MealSlot? slot}) async {
     final now = ref.read(clockProvider)();
     // The app may have been open since yesterday.
     ref.invalidate(todayProvider);
 
     final log = MealLog(
       date: DateTime(now.year, now.month, now.day),
-      slot: MealSlotPicker.at(now),
+      slot: slot ?? MealSlotPicker.at(now),
       dish: dish,
       servings: servings,
     );

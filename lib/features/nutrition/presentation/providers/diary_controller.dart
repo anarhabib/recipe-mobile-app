@@ -1,5 +1,6 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
@@ -12,6 +13,7 @@ import 'package:mise/features/nutrition/presentation/providers/diary_state.dart'
 import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/domain/services/plan_days.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -27,6 +29,7 @@ class DiaryController extends _$DiaryController {
   List<Recipe> _recipes = const [];
   List<MealLog> _logs = const [];
   List<OwnMealSummary> _ownMeals = const [];
+  List<Ingredient> _foods = const [];
 
   @override
   Future<DiaryState> build() async {
@@ -34,6 +37,7 @@ class DiaryController extends _$DiaryController {
     _today = ref.watch(todayProvider);
     _recipes = _valueOf(await repository.recipes());
     _ownMeals = await ref.read(ownMealSummariesProvider.future);
+    _foods = await ref.read(allIngredientsProvider.future);
     _logs = await ref.read(mealLogStoreProvider.future);
     _listenToChanges();
 
@@ -81,6 +85,7 @@ class DiaryController extends _$DiaryController {
     await switch (plan.log.dish) {
       RecipeDish(:final id) => meals.logNow(id, servings: servings),
       OwnDish(:final id) => meals.logOwnNow(id, servings: servings),
+      FoodDish(:final id) => meals.logFoodNow(id, servings),
     };
   }
 
@@ -145,7 +150,12 @@ class DiaryController extends _$DiaryController {
   }
 
   List<DiaryMeal> _mealsOf(Iterable<MealLog> logs) {
-    return DiaryCalculator.meals(logs.toList(), _recipes, ownMeals: _ownMeals);
+    return DiaryCalculator.meals(
+      logs.toList(),
+      _recipes,
+      ownMeals: _ownMeals,
+      foods: _foods,
+    );
   }
 
   // A failure becomes Riverpod's error state, which the screen shows.

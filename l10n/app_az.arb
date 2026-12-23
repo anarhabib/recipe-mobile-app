@@ -1888,6 +1888,8 @@
   "@diaryAddRecipesText": {
     "description": "Line under diaryAddRecipes."
   },
+  "diaryAddSnack": "Qəlyanaltı",
+  "diaryAddSnackText": "Qoz, meyvə, quru meyvə və başqa ərzaq",
   "diaryAddOwn": "Öz yeməyim",
   "@diaryAddOwn": {
     "description": "Choice on the Add sheet: put a meal together from ingredients."

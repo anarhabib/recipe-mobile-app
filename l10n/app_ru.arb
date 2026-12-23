@@ -361,6 +361,8 @@
   "diaryAddTitle": "Что добавим?",
   "diaryAddRecipes": "Из рецептов",
   "diaryAddRecipesText": "Выбери блюдо в разделе «Открыть»",
+  "diaryAddSnack": "Перекус",
+  "diaryAddSnackText": "Орехи, фрукты, сухофрукты и другое",
   "diaryAddOwn": "Своё блюдо",
   "diaryAddOwnText": "Собери из ингредиентов",
   "ownMealsTitle": "Мои блюда",

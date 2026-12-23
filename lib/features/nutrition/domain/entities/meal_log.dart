@@ -13,6 +13,9 @@ abstract class MealLog with _$MealLog {
     required DateTime date,
     required MealSlot slot,
     required MealDish dish,
+
+    /// For a food ([FoodDish]) it is the amount eaten, in the ingredient's
+    /// own unit: 30 g of walnuts, 2 apricots.
     @Default(1) double servings,
   }) = _MealLog;
 }

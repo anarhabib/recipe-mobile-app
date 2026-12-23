@@ -15,7 +15,8 @@ abstract class MealLogDto with _$MealLogDto {
     required String date,
     required MealSlot slot,
 
-    /// A recipe's id, or `own:` and an own meal's id. Diaries saved before
+    /// A recipe's id, `own:` and an own meal's id, or `food:` and an
+    /// ingredient's id (then [servings] is the amount). Diaries saved before
     /// own meals, and older app versions, keep working with only recipes:
     /// they find no recipe with such an id and leave the meal out.
     required String recipeId,
@@ -33,6 +34,7 @@ abstract class MealLogDto with _$MealLogDto {
       recipeId: switch (log.dish) {
         RecipeDish(:final id) => id,
         OwnDish(:final id) => '$ownPrefix$id',
+        FoodDish(:final id) => '$foodPrefix$id',
       },
       servings: log.servings,
     );
@@ -41,8 +43,22 @@ abstract class MealLogDto with _$MealLogDto {
   /// Marks an own meal in [recipeId].
   static const ownPrefix = 'own:';
 
+  /// Marks a single food in [recipeId].
+  static const foodPrefix = 'food:';
+
   /// The length of `2026-12-18`.
   static const _dateLength = 10;
+
+  MealDish get _dish {
+    if (recipeId.startsWith(ownPrefix)) {
+      return MealDish.own(recipeId.substring(ownPrefix.length));
+    }
+    if (recipeId.startsWith(foodPrefix)) {
+      return MealDish.food(recipeId.substring(foodPrefix.length));
+    }
+
+    return MealDish.recipe(recipeId);
+  }
 
   /// Throws a [FormatException] when [date] is not a date.
   MealLog toEntity() {
@@ -51,9 +67,7 @@ abstract class MealLogDto with _$MealLogDto {
     return MealLog(
       date: DateTime(day.year, day.month, day.day),
       slot: slot,
-      dish: recipeId.startsWith(ownPrefix)
-          ? MealDish.own(recipeId.substring(ownPrefix.length))
-          : MealDish.recipe(recipeId),
+      dish: _dish,
       servings: servings,
     );
   }

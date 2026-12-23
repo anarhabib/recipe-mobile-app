@@ -10,6 +10,11 @@ class AddFromRecipes extends DiaryAddChoice {
   const new();
 }
 
+/// Log a single food eaten between meals.
+class AddSnack extends DiaryAddChoice {
+  const new();
+}
+
 /// Put a new meal together.
 class AddNewOwnMeal extends DiaryAddChoice {
   const new();

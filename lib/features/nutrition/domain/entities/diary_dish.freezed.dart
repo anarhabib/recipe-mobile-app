@@ -56,12 +56,13 @@ extension DiaryDishPatterns on DiaryDish {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RecipeDiaryDish value)?  recipe,TResult Function( OwnDiaryDish value)?  own,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RecipeDiaryDish value)?  recipe,TResult Function( OwnDiaryDish value)?  own,TResult Function( FoodDiaryDish value)?  food,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case RecipeDiaryDish() when recipe != null:
 return recipe(_that);case OwnDiaryDish() when own != null:
-return own(_that);case _:
+return own(_that);case FoodDiaryDish() when food != null:
+return food(_that);case _:
   return orElse();
 
 }
@@ -79,12 +80,13 @@ return own(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RecipeDiaryDish value)  recipe,required TResult Function( OwnDiaryDish value)  own,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RecipeDiaryDish value)  recipe,required TResult Function( OwnDiaryDish value)  own,required TResult Function( FoodDiaryDish value)  food,}){
 final _that = this;
 switch (_that) {
 case RecipeDiaryDish():
 return recipe(_that);case OwnDiaryDish():
-return own(_that);}
+return own(_that);case FoodDiaryDish():
+return food(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -98,12 +100,13 @@ return own(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RecipeDiaryDish value)?  recipe,TResult? Function( OwnDiaryDish value)?  own,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RecipeDiaryDish value)?  recipe,TResult? Function( OwnDiaryDish value)?  own,TResult? Function( FoodDiaryDish value)?  food,}){
 final _that = this;
 switch (_that) {
 case RecipeDiaryDish() when recipe != null:
 return recipe(_that);case OwnDiaryDish() when own != null:
-return own(_that);case _:
+return own(_that);case FoodDiaryDish() when food != null:
+return food(_that);case _:
   return null;
 
 }
@@ -120,11 +123,12 @@ return own(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Recipe recipe)?  recipe,TResult Function( OwnMealSummary summary)?  own,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Recipe recipe)?  recipe,TResult Function( OwnMealSummary summary)?  own,TResult Function( Ingredient ingredient)?  food,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RecipeDiaryDish() when recipe != null:
 return recipe(_that.recipe);case OwnDiaryDish() when own != null:
-return own(_that.summary);case _:
+return own(_that.summary);case FoodDiaryDish() when food != null:
+return food(_that.ingredient);case _:
   return orElse();
 
 }
@@ -142,11 +146,12 @@ return own(_that.summary);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Recipe recipe)  recipe,required TResult Function( OwnMealSummary summary)  own,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Recipe recipe)  recipe,required TResult Function( OwnMealSummary summary)  own,required TResult Function( Ingredient ingredient)  food,}) {final _that = this;
 switch (_that) {
 case RecipeDiaryDish():
 return recipe(_that.recipe);case OwnDiaryDish():
-return own(_that.summary);}
+return own(_that.summary);case FoodDiaryDish():
+return food(_that.ingredient);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -160,11 +165,12 @@ return own(_that.summary);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Recipe recipe)?  recipe,TResult? Function( OwnMealSummary summary)?  own,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Recipe recipe)?  recipe,TResult? Function( OwnMealSummary summary)?  own,TResult? Function( Ingredient ingredient)?  food,}) {final _that = this;
 switch (_that) {
 case RecipeDiaryDish() when recipe != null:
 return recipe(_that.recipe);case OwnDiaryDish() when own != null:
-return own(_that.summary);case _:
+return own(_that.summary);case FoodDiaryDish() when food != null:
+return food(_that.ingredient);case _:
   return null;
 
 }
@@ -322,6 +328,83 @@ $OwnMealSummaryCopyWith<$Res> get summary {
   
   return $OwnMealSummaryCopyWith<$Res>(_self.summary, (value) {
     return _then(_self.copyWith(summary: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class FoodDiaryDish implements DiaryDish {
+  const FoodDiaryDish(this.ingredient);
+  
+
+ final  Ingredient ingredient;
+
+/// Create a copy of DiaryDish
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FoodDiaryDishCopyWith<FoodDiaryDish> get copyWith => _$FoodDiaryDishCopyWithImpl<FoodDiaryDish>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FoodDiaryDish&&(identical(other.ingredient, ingredient) || other.ingredient == ingredient));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,ingredient);
+}
+
+@override
+String toString() {
+    return 'DiaryDish.food(ingredient: $ingredient)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $FoodDiaryDishCopyWith<$Res> implements $DiaryDishCopyWith<$Res> {
+  factory $FoodDiaryDishCopyWith(FoodDiaryDish value, $Res Function(FoodDiaryDish) _then) = _$FoodDiaryDishCopyWithImpl;
+@useResult
+$Res call({
+ Ingredient ingredient
+});
+
+
+$IngredientCopyWith<$Res> get ingredient;
+
+}
+/// @nodoc
+class _$FoodDiaryDishCopyWithImpl<$Res>
+    implements $FoodDiaryDishCopyWith<$Res> {
+  _$FoodDiaryDishCopyWithImpl(this._self, this._then);
+
+  final FoodDiaryDish _self;
+  final $Res Function(FoodDiaryDish) _then;
+
+/// Create a copy of DiaryDish
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? ingredient = null,}) {
+  return _then(FoodDiaryDish(
+null == ingredient ? _self.ingredient : ingredient // ignore: cast_nullable_to_non_nullable
+as Ingredient,
+  ));
+}
+
+/// Create a copy of DiaryDish
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$IngredientCopyWith<$Res> get ingredient {
+  
+  return $IngredientCopyWith<$Res>(_self.ingredient, (value) {
+    return _then(_self.copyWith(ingredient: value));
   });
 }
 }

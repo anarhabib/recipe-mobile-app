@@ -1,4 +1,5 @@
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
@@ -18,6 +19,7 @@ Future<DayStory> dayStory(Ref ref, DateTime day) async {
   final repository = ref.watch(recipesWithOwnProvider);
   final logs = await ref.watch(mealLogStoreProvider.future);
   final ownMeals = await ref.watch(ownMealSummariesProvider.future);
+  final foods = await ref.watch(allIngredientsProvider.future);
   final recipes = valueOf(await repository.recipes());
 
   return DayStory.of(
@@ -28,6 +30,7 @@ Future<DayStory> dayStory(Ref ref, DateTime day) async {
       logs.where((log) => log.date == day).toList(),
       recipes,
       ownMeals: ownMeals,
+      foods: foods,
     ),
   );
 }
