@@ -48,6 +48,7 @@ class BodyQuestions extends StatelessWidget {
                     .male => texts.bodyMale,
                   },
                   isSelected: answers.sex == sex,
+                  isCentered: true,
                   onTap: () => answers.sex = sex,
                 ),
               ),
