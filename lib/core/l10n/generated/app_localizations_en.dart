@@ -2936,4 +2936,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cookedReportThanks => 'You won\'t see this photo any more.';
+
+  @override
+  String dishOfWeek(String dish) {
+    return 'This week: $dish';
+  }
+
+  @override
+  String get dishOfWeekFirst => 'Be the first to cook it';
+
+  @override
+  String get badgeFirstCook => 'First dish';
+
+  @override
+  String get badgeTenCooks => '10 dishes';
+
+  @override
+  String get badgeFirstRecipe => 'First recipe';
+
+  @override
+  String get badgePopular => 'Cooked 10 times';
 }

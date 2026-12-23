@@ -52,6 +52,18 @@ Future<int?> cookedTotal(Ref ref, String userId) async {
   };
 }
 
+/// How many dishes the user with [userId] cooked and shared. Null without an
+/// answer.
+@riverpod
+Future<int?> cookedBy(Ref ref, String userId) async {
+  final result = await ref.watch(cookedRepositoryProvider).countBy(userId);
+
+  return switch (result) {
+    Ok(:final value) => value,
+    Err() => null,
+  };
+}
+
 @riverpod
 bool _communityIsOn(Ref ref) {
   return ref.watch(

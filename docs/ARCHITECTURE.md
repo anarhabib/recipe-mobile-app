@@ -267,6 +267,10 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
 - A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
 
+**Dish of the week and badges (built 2026-12-23)**
+- `DishOfWeek` (`recipes/domain/`) picks one of our recipes from the Monday of the week, the same on every phone, so there is no table for it. It shows while `community` is on. With "only healthy dishes" it picks among those.
+- `ProfileBadge.earned` (`community/domain/`) makes the badges from three numbers: shared recipes, `cooks_by` (dishes the person cooked and shared) and `cooked_total`. Nothing about badges is stored.
+
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 

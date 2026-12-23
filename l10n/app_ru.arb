@@ -715,5 +715,11 @@
   "cookedRemove": "Удалить фото",
   "cookedRemoveMore": "Фото исчезнет из рецепта",
   "cookedChangeMore": "Новое фото заменит старое",
-  "cookedReportThanks": "Это фото вы больше не увидите."
+  "cookedReportThanks": "Это фото вы больше не увидите.",
+  "dishOfWeek": "На этой неделе: {dish}",
+  "dishOfWeekFirst": "Приготовьте первым",
+  "badgeFirstCook": "Первое блюдо",
+  "badgeTenCooks": "10 блюд",
+  "badgeFirstRecipe": "Первый рецепт",
+  "badgePopular": "Готовили 10 раз"
 }

@@ -3698,5 +3698,34 @@
   "cookedReportThanks": "Bu şəkli daha görməyəcəksən.",
   "@cookedReportThanks": {
     "description": "The toast after reporting a photo."
+  },
+  "dishOfWeek": "Bu həftə: {dish}",
+  "@dishOfWeek": {
+    "description": "The card on Discover with the dish of the week.",
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "dishOfWeekFirst": "İlk sən bişir",
+  "@dishOfWeekFirst": {
+    "description": "Under the dish of the week while nobody cooked it."
+  },
+  "badgeFirstCook": "İlk bişirmə",
+  "@badgeFirstCook": {
+    "description": "A badge on a profile."
+  },
+  "badgeTenCooks": "10 bişirmə",
+  "@badgeTenCooks": {
+    "description": "A badge: cooked ten dishes."
+  },
+  "badgeFirstRecipe": "İlk resept",
+  "@badgeFirstRecipe": {
+    "description": "A badge: shared a recipe."
+  },
+  "badgePopular": "10 dəfə bişirilib",
+  "@badgePopular": {
+    "description": "A badge: others cooked this person's recipes ten times."
   }
 }

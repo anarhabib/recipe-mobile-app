@@ -7,6 +7,7 @@ import 'package:mise/features/recipes/presentation/providers/discover_state.dart
 import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
 import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart';
 import 'package:mise/features/recipes/presentation/widgets/discover_picks.dart';
+import 'package:mise/features/recipes/presentation/widgets/dish_of_week_card.dart';
 import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
 
 /// Discover below the headline: the meal categories, the world kitchens
@@ -55,6 +56,24 @@ class DiscoverBody extends StatelessWidget {
                 )
               : null,
         ),
+        // Part of the community, which is on while there are friends.
+        if (state.friends != null)
+          Padding(
+            padding: const .fromLTRB(
+              AppSpacing.screenSide,
+              AppSpacing.gap12,
+              AppSpacing.screenSide,
+              0,
+            ),
+            child: RiseIn(
+              order: 1,
+              child: DishOfWeekCard(
+                recipes: state.offered,
+                languageCode: languageCode,
+                onOpen: onOpen,
+              ),
+            ),
+          ),
         const SizedBox(height: AppSpacing.gap8),
         Padding(
           padding: const .symmetric(horizontal: AppSpacing.screenSide),

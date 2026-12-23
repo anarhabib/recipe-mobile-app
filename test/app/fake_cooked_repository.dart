@@ -8,11 +8,12 @@ import 'package:mise/features/cooked/domain/repositories/cooked_repository.dart'
 
 /// A server with the photos of cooked dishes. Sharing adds Anna's own.
 class FakeCookedRepository implements CookedRepository {
-  new({this.cooks = const {}, this.total = 0});
+  new({this.cooks = const {}, this.total = 0, this.cookedCount = 0});
 
   /// By the recipe's id.
   Map<String, RecipeCooks> cooks;
   int total;
+  int cookedCount;
 
   /// What was shared: the recipe and the photo.
   final List<(String, Uint8List)> shared = [];
@@ -71,4 +72,9 @@ class FakeCookedRepository implements CookedRepository {
 
   @override
   Future<Result<int>> totalOf(String userId) async => _answer(() => total);
+
+  @override
+  Future<Result<int>> countBy(String userId) async {
+    return _answer(() => cookedCount);
+  }
 }

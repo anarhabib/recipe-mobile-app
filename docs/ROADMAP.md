@@ -304,7 +304,7 @@ Design first: every screen here is in DESIGN.md §8 and gets its HTML reference 
 - [ ] **Remix:** "Remiks et" opens the form filled with someone's recipe; `remix_of` keeps "@leyla-nın reseptindən" on it.
 - [ ] **Family recipes:** a family group joined by an invite link; "Nənəmin dolması" is seen only by its members.
 - [ ] **Recipe pages, story cards and invites:** every public user recipe gets its `nush.pages.dev/r/…` page (Phase 6), and the story cards from 3.9 to 3.11 show the author's `@name` next to the logo. Each user has an invite link (`nush.pages.dev/i/<code>`); a friend who joins gives the inviter a bonus (a badge now, a Plus week once Phase 9 exists).
-- [ ] **Weekly challenge and badges:** "Bu həftə: qutab" as a slim card on Discover; the most cooked entries show there. Badges on the profile, such as the first recipe or 10 cooks.
+- [x] **Dish of the week and badges** (2026-12-23): "Bu həftə: …" as a slim card on Discover opens one of our recipes, a new one every Monday, with how many cooked it. A profile shows its badges: first dish, 10 dishes, first recipe, cooked 10 times by others. Not built: a challenge with users' own entries, which needs them to say which dish their recipe is.
 - Not planned yet: direct messages. They are the hardest part to keep safe, so they wait until the community needs them.
 
 You learn: user-generated content, Row Level Security by visibility, Supabase Storage, Edge Functions, on-device ML.

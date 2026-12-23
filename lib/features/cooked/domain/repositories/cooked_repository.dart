@@ -18,4 +18,7 @@ abstract interface class CookedRepository {
 
   /// How often others cooked the recipes of the user with [userId].
   Future<Result<int>> totalOf(String userId);
+
+  /// How many dishes the user with [userId] cooked and shared.
+  Future<Result<int>> countBy(String userId);
 }

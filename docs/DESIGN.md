@@ -394,7 +394,9 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 
 **Built ("I cooked it too", 2026-12-23):** the strip stands under the ingredients, before the buttons. The first tile is as wide as its words, and is there only while the user has no photo yet; the title is "Bunu bişirmisən?" while nobody cooked it. It and every photo open `/recipe/:id/cooks`: one glass card per photo with who cooked it, a flag to report it, or a ⋯ menu on one's own (change, remove). Before a photo is shared, a sheet shows it and says who sees it. After How to make the button is light glass under "Instagram Story". A profile's third number is "Bişirilib" in place of "İzləyir".
 
-**Weekly challenge:** a slim glass line on Discover under the chips, 62 px tall, radius 31: a 44 px saffron circle with a flame icon, "Bu həftə: Qutab", "23 resept" and ›. It opens a `RecipeListPage` of the entries, most cooked first.
+**Dish of the week (built 2026-12-23):** a slim glass card on Discover under the chips, at least 62 px tall, radius 31: a 44 px saffron circle with a flame icon, "Bu həftə: Qutab", under it "14 nəfər bişirib" or "İlk sən bişir", and ›. It opens the recipe.
+
+**Badges (built 2026-12-23):** on a profile, above the recipes: 34 px glass circles with line icons and the name under each. Only earned ones show.
 
 **Profile rows** (Phase 8 adds them to the middle): Reseptlərim, Ailə (members as round photos, an invite link button, the family's recipes) and "Dostunu dəvət et" (the share sheet with the invite link).
 

@@ -2821,4 +2821,24 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get cookedReportThanks => 'Bu şəkli daha görməyəcəksən.';
+
+  @override
+  String dishOfWeek(String dish) {
+    return 'Bu həftə: $dish';
+  }
+
+  @override
+  String get dishOfWeekFirst => 'İlk sən bişir';
+
+  @override
+  String get badgeFirstCook => 'İlk bişirmə';
+
+  @override
+  String get badgeTenCooks => '10 bişirmə';
+
+  @override
+  String get badgeFirstRecipe => 'İlk resept';
+
+  @override
+  String get badgePopular => '10 dəfə bişirilib';
 }

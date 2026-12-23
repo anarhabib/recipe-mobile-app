@@ -4392,6 +4392,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu şəkli daha görməyəcəksən.'**
   String get cookedReportThanks;
+
+  /// The card on Discover with the dish of the week.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu həftə: {dish}'**
+  String dishOfWeek(String dish);
+
+  /// Under the dish of the week while nobody cooked it.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk sən bişir'**
+  String get dishOfWeekFirst;
+
+  /// A badge on a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk bişirmə'**
+  String get badgeFirstCook;
+
+  /// A badge: cooked ten dishes.
+  ///
+  /// In az, this message translates to:
+  /// **'10 bişirmə'**
+  String get badgeTenCooks;
+
+  /// A badge: shared a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk resept'**
+  String get badgeFirstRecipe;
+
+  /// A badge: others cooked this person's recipes ten times.
+  ///
+  /// In az, this message translates to:
+  /// **'10 dəfə bişirilib'**
+  String get badgePopular;
 }
 
 class _AppLocalizationsDelegate
