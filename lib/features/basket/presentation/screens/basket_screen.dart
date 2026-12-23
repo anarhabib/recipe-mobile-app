@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/content_width.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/basket/data/basket_store.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
@@ -121,10 +123,17 @@ class _List extends ConsumerWidget {
           },
         ),
         if (state.isEmpty)
-          BasketMessage(
-            text: texts.basketEmpty,
-            action: texts.basketFindRecipe,
-            onAction: () => context.goNamed(AppRoute.discover.name),
+          Padding(
+            padding: const .symmetric(horizontal: AppSpacing.screenSide),
+            child: RiseIn(
+              order: 1,
+              child: EmptyNote(
+                icon: Icons.shopping_basket_outlined,
+                text: texts.basketEmpty,
+                actionLabel: texts.basketFindRecipe,
+                onAction: () => context.goNamed(AppRoute.discover.name),
+              ),
+            ),
           ),
       ],
     );

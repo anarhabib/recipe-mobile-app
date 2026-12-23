@@ -429,6 +429,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** Empty states (Phase 6) from the cloud: `EmptyNote` replaces the bare sentences on Favorites (now with "Resept seç"), Basket, My recipes, Diary, friends lists, a profile without recipes, Search, My pantry, the week menu and the empty Discover decks. No new texts. Analyze clean, screen and app tests pass. Not run on a phone.
 - **2026-12-23:** The meal plan syncs with the account, from the cloud. Analyze clean; tests of sync, planner and nutrition data pass (110). The table was checked on `nush-dev` (nobody sees or changes another account's plan). Not run on a phone.
 - 2026-12-23 (cloud): food check on the phone, blocked words, reports with auto-hide, and private profile photos. The tests of community, own recipes and profile pass.
 - **2026-12-23:** "I cooked it too" from the cloud. Analyze clean; tests of cooked, community, stories, own recipes, profile and the recipe screens pass. Looked at rendered screens, not run on a phone.
