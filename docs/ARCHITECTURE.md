@@ -267,6 +267,7 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
 - A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
 
+
 **Families (built 2026-12-23, `features/community/`)**
 - Tables `families` and `family_members` without policies; database functions only, like following. A user is in one family at most, of 20 (`FamilyRules`).
 - `own_recipes.visibility = 'family'` is given only to members (view `family_recipes`), through the same `friend_recipes` list as followers' recipes, so cooking, plan and basket work unchanged. `FriendRecipe.isForFamily` keeps them off Discover's Dostlardan; they are on the Family page.
@@ -307,3 +308,4 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 
 **Website (Phase 6)**
 - `web/` is plain HTML on Cloudflare Pages: the landing page, privacy policy, terms, `.well-known/apple-app-site-association` and `assetlinks.json`, and the recipe pages (`/r/…`), which read only published public recipes through Supabase's public API.
+

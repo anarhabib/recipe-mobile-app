@@ -68,6 +68,11 @@ class SupabaseCookedRepository implements CookedRepository {
     return _run(() => _ask('cooked_total', {'p_user_id': userId}));
   }
 
+  @override
+  Future<Result<int>> countBy(String userId) {
+    return _run(() => _ask('cooks_by', {'p_user_id': userId}));
+  }
+
   String get _userId {
     final id = _client.auth.currentUser?.id;
 

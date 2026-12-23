@@ -3106,6 +3106,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ownRecipeFamilyNote => 'Only the members of your family see it.';
 
   @override
+  String dishOfWeek(String dish) {
+    return 'This week: $dish';
+  }
+
+  @override
+  String get dishOfWeekFirst => 'Be the first to cook it';
+
+  @override
+  String get badgeFirstCook => 'First dish';
+
+  @override
+  String get badgeTenCooks => '10 dishes';
+
+  @override
+  String get badgeFirstRecipe => 'First recipe';
+
+  @override
+  String get badgePopular => 'Cooked 10 times';
+
+  @override
   String get remix => 'Remix';
 
   @override
