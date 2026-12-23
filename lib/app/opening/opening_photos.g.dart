@@ -8,7 +8,7 @@ part of 'opening_photos.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The photos the first screen shows: Welcome's three pages, or Discover's
+/// The photos the first screen shows: Welcome's four pages, or Discover's
 /// top cards and category chips. The opening stays until enough of them
 /// are loaded.
 ///
@@ -17,7 +17,7 @@ part of 'opening_photos.dart';
 @ProviderFor(openingPhotos)
 final openingPhotosProvider = OpeningPhotosProvider._();
 
-/// The photos the first screen shows: Welcome's three pages, or Discover's
+/// The photos the first screen shows: Welcome's four pages, or Discover's
 /// top cards and category chips. The opening stays until enough of them
 /// are loaded.
 ///
@@ -33,7 +33,7 @@ final class OpeningPhotosProvider
     with
         $FutureModifier<Set<PhotoRequest>>,
         $FutureProvider<Set<PhotoRequest>> {
-  /// The photos the first screen shows: Welcome's three pages, or Discover's
+  /// The photos the first screen shows: Welcome's four pages, or Discover's
   /// top cards and category chips. The opening stays until enough of them
   /// are loaded.
   ///
