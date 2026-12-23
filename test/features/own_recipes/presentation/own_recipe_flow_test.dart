@@ -16,6 +16,7 @@ import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/screens/own_recipe_screen.dart';
 import 'package:mise/features/own_recipes/presentation/screens/own_recipes_screen.dart';
 import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
 
 import '../../../app/open_app.dart';
 import '../../food_ai/presentation/food_ai_test_helpers.dart';
@@ -145,6 +146,7 @@ void main() {
     await openList(tester, [ownPorridge]);
     await tapText(tester, 'Bananlı yulaf');
     expect(find.bySemanticsLabel('Resepti paylaş'), findsNothing);
+    expect(find.byType(FeedbackButton), findsNothing);
     await tapLabel(tester, 'Resepti dəyiş');
     await tapText(tester, 'Resepti sil');
     await tapText(tester, 'Resepti sil');

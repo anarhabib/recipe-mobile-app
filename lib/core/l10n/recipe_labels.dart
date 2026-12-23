@@ -1,6 +1,7 @@
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/features/recipes/domain/entities/diet.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
 import 'package:mise/features/recipes/domain/entities/meal_category.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
@@ -57,6 +58,17 @@ abstract final class RecipeLabels {
       RecipeCategory.hearty => texts.categoryHearty,
       RecipeCategory.soup => texts.ownRecipeCategorySoup,
       RecipeCategory.sweets => texts.categorySweets,
+    };
+  }
+
+  static String feedbackKind(AppLocalizations texts, FeedbackKind kind) {
+    return switch (kind) {
+      FeedbackKind.liked => texts.feedbackLiked,
+      FeedbackKind.wrongAmount => texts.feedbackWrongAmount,
+      FeedbackKind.unclearStep => texts.feedbackUnclearStep,
+      FeedbackKind.textMistake => texts.feedbackTextMistake,
+      FeedbackKind.wrongPhoto => texts.feedbackWrongPhoto,
+      FeedbackKind.other => texts.feedbackOther,
     };
   }
 

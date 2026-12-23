@@ -559,6 +559,96 @@ abstract class AppLocalizations {
   /// **'Resepti yükləmək alınmadı.'**
   String get recipeLoadError;
 
+  /// Recipe detail button under the ingredients. Opens the feedback sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəy bildir'**
+  String get feedbackButton;
+
+  /// Title of the feedback sheet, above the name of the dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu resept haqqında rəyin'**
+  String get feedbackTitle;
+
+  /// Feedback choice.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəyəndim'**
+  String get feedbackLiked;
+
+  /// Feedback choice: the amount of an ingredient is wrong.
+  ///
+  /// In az, this message translates to:
+  /// **'Miqdar səhvdir'**
+  String get feedbackWrongAmount;
+
+  /// Feedback choice: a cooking step is hard to follow.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım aydın deyil'**
+  String get feedbackUnclearStep;
+
+  /// Feedback choice: a mistake in the words.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətndə səhv var'**
+  String get feedbackTextMistake;
+
+  /// Feedback choice: the photo shows another dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil uyğun deyil'**
+  String get feedbackWrongPhoto;
+
+  /// Feedback choice: anything else.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa fikir'**
+  String get feedbackOther;
+
+  /// Label of the optional text field on the feedback sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd (istəyə bağlı)'**
+  String get feedbackNote;
+
+  /// Example in the empty text field on the feedback sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn: 2-ci addımda duz yazılmayıb'**
+  String get feedbackNoteHint;
+
+  /// Button of the feedback sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Göndər'**
+  String get feedbackSend;
+
+  /// Bold title of the toast after feedback was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşəkkür edirik!'**
+  String get feedbackThanks;
+
+  /// Second line of the toast after feedback was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyin bizə çatdı.'**
+  String get feedbackThanksMore;
+
+  /// Bold title of the toast when feedback was not sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəy göndərilmədi'**
+  String get feedbackFailed;
+
+  /// Second line of the toast when feedback was not sent.
+  ///
+  /// In az, this message translates to:
+  /// **'İnterneti yoxla və yenidən cəhd et.'**
+  String get feedbackFailedMore;
+
   /// Shown on Recipe detail when no recipe has the id in the link.
   ///
   /// In az, this message translates to:

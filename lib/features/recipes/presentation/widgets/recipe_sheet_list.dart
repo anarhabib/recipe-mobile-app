@@ -5,8 +5,10 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/even_grid.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/two_pane.dart';
+import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/health_note.dart';
 import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
 import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
@@ -54,15 +56,33 @@ class RecipeSheetList extends StatelessWidget {
       // Scrolls together with the sheet: see RecipePullSheet.
       primary: true,
       padding: .fromLTRB(side, 0, side + safe.right, end),
-      child: isSideBySide
-          ? TwoPane(side: side, start: facts, end: ingredients)
-          : Column(
-              crossAxisAlignment: .stretch,
-              // The title is as tall as a button, so it brings its own
-              // space.
-              spacing: AppSpacing.gap8,
-              children: [facts, ingredients],
+      child: Column(
+        crossAxisAlignment: .stretch,
+        // The ingredients' title is as tall as a button, so it brings its own
+        // space.
+        spacing: AppSpacing.gap8,
+        children: [
+          if (isSideBySide)
+            TwoPane(side: side, start: facts, end: ingredients)
+          else ...[
+            facts,
+            ingredients,
+          ],
+          // Feedback goes to us, and an own recipe isn't ours.
+          if (OwnRecipe.idIn(state.recipe.id) == null)
+            RiseIn(
+              delay: AppDurations.ingredientDelay,
+              order: state.recipe.ingredients.length,
+              child: Padding(
+                padding: const .only(top: AppSpacing.gap14),
+                child: FeedbackButton(
+                  recipe: state.recipe,
+                  languageCode: languageCode,
+                ),
+              ),
             ),
+        ],
+      ),
     );
   }
 }

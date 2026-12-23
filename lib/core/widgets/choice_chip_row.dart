@@ -54,12 +54,17 @@ class ChoiceChipRow extends StatelessWidget {
                     : colors.surface,
                 borderRadius: AppRadii.listCardSmall,
               ),
-              child: chipBuilder(
-                context,
-                index,
-                index == selectedIndex
-                    ? colors.onInverseSurface
-                    : colors.onSurface,
+              // In the middle of the touch height, and as wide as its text.
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: chipBuilder(
+                  context,
+                  index,
+                  index == selectedIndex
+                      ? colors.onInverseSurface
+                      : colors.onSurface,
+                ),
               ),
             ),
           ),

@@ -220,7 +220,8 @@ Numbered on 2026-12-20. Accounts come after the recipes, because the app stays f
 - [ ] **4.8 More recipes** (Anar, 2026-12-22: as many as possible, fast food too, from reliable sources and measured with our healthy rule), in batches:
   - Fast food made at home: 31 recipes, the category **Fast food** and the American kitchen.
   - Azerbaijani national dishes from azerbaijan.az: 25 recipes, and the category **Sweets** (Şirniyyat; Anar: "sirniyatlar da ayri basliq olmalidir").
-  - Left: Anar checks the Azerbaijani texts, then both batches are loaded into `nush-dev` once the new app is on the phone.
+  - Feedback button on every recipe, read only by Anar (2026-12-23).
+  - Left: both batches are loaded into `nush-dev` once the new app is on the phone.
   - Next: national dishes that only wait for a good free photo (the vegetable and fruit dolmas, shashandaz, umaj, arishta, sulu khangal, Ordubad roll, Baku gurabiya and others). Anar's own photos would do.
 
 You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error states, authentication, and keeping secrets out of code.
