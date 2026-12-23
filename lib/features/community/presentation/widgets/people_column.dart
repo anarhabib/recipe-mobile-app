@@ -4,8 +4,8 @@ import 'package:nush/core/l10n/generated/app_localizations.dart';
 import 'package:nush/core/theme/app_spacing.dart';
 import 'package:nush/core/theme/app_typography.dart';
 import 'package:nush/core/widgets/empty_note.dart';
-import 'package:nush/core/widgets/ink_pill_button.dart';
 import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
 import 'package:nush/features/community/domain/entities/person.dart';
 import 'package:nush/features/community/presentation/widgets/person_row.dart';
 
@@ -79,10 +79,7 @@ class _Failed extends StatelessWidget {
         spacing: AppSpacing.gap18,
         children: [
           Text(text, style: AppTypography.body),
-          InkPillButton(
-            label: AppLocalizations.of(context).retry,
-            onTap: onRetry,
-          ),
+          WideButton(label: AppLocalizations.of(context).retry, onTap: onRetry),
         ],
       ),
     );
