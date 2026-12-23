@@ -9,6 +9,8 @@ import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
+import 'package:mise/features/cooked/presentation/widgets/share_cooked_button.dart';
 import 'package:mise/features/stories/data/own_photo.dart';
 import 'package:mise/features/stories/domain/entities/cooked_story.dart';
 import 'package:mise/features/stories/presentation/providers/cooked_story_provider.dart';
@@ -86,6 +88,9 @@ class _CookedShareScreenState extends ConsumerState<CookedShareScreen> {
         hasOwnPhoto: hasOwnPhoto,
         onTap: () => unawaited(_switchPhoto()),
       ),
+      extraButton: ref.watch(canShareCookedProvider(widget.recipeId))
+          ? ShareCookedButton(recipeId: widget.recipeId, photo: _ownPhoto)
+          : null,
       stickerParts: hasOwnPhoto
           ? (background: _photoKey, sticker: _stickerKey)
           : null,

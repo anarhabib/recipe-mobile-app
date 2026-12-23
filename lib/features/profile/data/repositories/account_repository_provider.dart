@@ -16,5 +16,6 @@ AccountRepository accountRepository(Ref ref) {
     client,
     avatars: AvatarRemote(client),
     photos: ref.watch(ownPhotoRemoteProvider),
+    cookedPhotos: ref.watch(cookedPhotoRemoteProvider),
   );
 }
