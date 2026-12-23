@@ -3,6 +3,7 @@ import 'package:mise/features/nutrition/data/dtos/own_meal_line_dto.dart';
 import 'package:mise/features/own_recipes/data/dtos/own_step_dto.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:mise/features/own_recipes/domain/entities/remix_source.dart';
 import 'package:mise/features/recipes/domain/entities/difficulty.dart';
 import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
 
@@ -28,6 +29,10 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
 
     /// Recipes saved before there was a choice are private.
     @Default('private') String visibility,
+
+    /// The id of the recipe a remix was made from, and its author's name.
+    String? remixOf,
+    String? remixHandle,
   }) = _OwnRecipeDto;
 
   const new _();
@@ -48,6 +53,8 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
       steps: [for (final step in recipe.steps) OwnStepDto.fromEntity(step)],
       isHidden: recipe.isHidden,
       visibility: recipe.audience.code,
+      remixOf: recipe.remixOf?.recipeId,
+      remixHandle: recipe.remixOf?.handle,
     );
   }
 
@@ -55,6 +62,7 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
   /// still opens.
   OwnRecipe toEntity() {
     final category = this.category;
+    final remixOf = this.remixOf;
 
     return OwnRecipe(
       id: id,
@@ -69,6 +77,9 @@ abstract class OwnRecipeDto with _$OwnRecipeDto {
       steps: [for (final step in steps) step.toEntity()],
       isHidden: isHidden,
       audience: RecipeAudience.fromCode(visibility),
+      remixOf: remixOf == null
+          ? null
+          : RemixSource(recipeId: remixOf, handle: remixHandle),
     );
   }
 }

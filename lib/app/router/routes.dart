@@ -57,7 +57,8 @@ enum AppRoute {
   author('/u/:handle'),
 
   /// Writing a recipe. To change a saved one, give its id as the query
-  /// parameter [ownRecipeId]. Gives true when the recipe was deleted.
+  /// parameter [ownRecipeId]. Gives true when the recipe was deleted. A new
+  /// remix comes from `openRemix`, as an `OwnRecipe` in `extra`.
   ownRecipe('/own-recipe'),
 
   /// Calories from a photo of the plate. Open it with `pushNamed` from the

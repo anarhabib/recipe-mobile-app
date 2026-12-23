@@ -12,3 +12,10 @@ Future<bool> openOwnRecipe(BuildContext context, String id) async {
 
   return isDeleted ?? false;
 }
+
+/// Closes the form. [isDeleted] is what [openOwnRecipe] gives.
+void closeOwnRecipe(BuildContext context, {bool isDeleted = false}) {
+  if (context.canPop()) return context.pop(isDeleted);
+
+  context.goNamed(AppRoute.profile.name);
+}

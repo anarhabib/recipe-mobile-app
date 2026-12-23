@@ -3,9 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
@@ -15,6 +13,7 @@ import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/ask_before_losing.dart';
 import 'package:mise/features/own_recipes/presentation/ask_own_photo.dart';
+import 'package:mise/features/own_recipes/presentation/open_own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/own_recipe_problem.dart';
 import 'package:mise/features/own_recipes/presentation/say_about_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_ending.dart';
@@ -22,16 +21,19 @@ import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_form.d
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_title.dart';
 
-/// Where the user writes a recipe, or changes the one with [recipeId]. Its
-/// numbers come from the ingredients at once.
+/// Where the user writes a recipe, changes the one with [recipeId], or makes
+/// a [remix]. Its numbers come from the ingredients at once.
 ///
 /// Leaving an unfinished recipe keeps it as a draft. Leaving a finished one
 /// with changes asks first. Gives true when the recipe was deleted.
 /// Design: `design/screens/OwnRecipe.dc.html`, screens 2 to 4.
 class OwnRecipeScreen extends ConsumerStatefulWidget {
-  const new({this.recipeId, super.key});
+  const new({this.recipeId, this.remix, super.key});
 
   final String? recipeId;
+
+  /// Somebody else's recipe as the user's own, which isn't saved yet.
+  final OwnRecipe? remix;
 
   @override
   ConsumerState<OwnRecipeScreen> createState() => _OwnRecipeScreenState();
@@ -42,7 +44,10 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
 
   /// The recipe as it is saved, or null for a new one.
   late final OwnRecipe? _saved = _recipes.byId(widget.recipeId);
-  late OwnRecipe _recipe = _saved ?? _recipes.start(kitchenId: _firstKitchenId);
+
+  /// What the form was filled with, or null when it began empty.
+  late final OwnRecipe? _first = _saved ?? widget.remix;
+  late OwnRecipe _recipe = _first ?? _recipes.start(kitchenId: _firstKitchenId);
   late final _name = TextEditingController(text: _recipe.name);
 
   /// Kept here until the recipe is saved, so leaving changes nothing.
@@ -59,10 +64,10 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
 
   /// Whether leaving now would lose something.
   bool get _hasChanges {
-    final saved = _saved;
+    final first = _first;
     if (_newPhoto != null) return true;
 
-    return saved == null ? !_recipe.isEmpty : _recipe != saved;
+    return first == null ? !_recipe.isEmpty : _recipe != first;
   }
 
   @override
@@ -92,12 +97,6 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
     setState(() => _recipe = change(_recipe));
   }
 
-  void _pop({bool isDeleted = false}) {
-    if (context.canPop()) return context.pop(isDeleted);
-
-    context.goNamed(AppRoute.profile.name);
-  }
-
   Future<void> _askPhoto() async {
     final photo = await askOwnPhoto(context, ref);
     if (photo != null && mounted) setState(() => _newPhoto = photo);
@@ -121,8 +120,9 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
     }
     if (!mounted) return;
 
-    if (!_recipe.isComplete) sayRecipeIsDraft(context);
-    _pop();
+    final isNewRemix = _saved == null && _recipe.remixOf != null;
+    sayRecipeIsKept(context, _recipe, isNewRemix: isNewRemix);
+    closeOwnRecipe(context);
   }
 
   Future<void> _save() async {
@@ -137,17 +137,17 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
   }
 
   Future<void> _leave() async {
-    if (!_hasChanges) return _pop();
-    if (!(_saved?.isComplete ?? false)) return await _keep();
+    if (!_hasChanges) return closeOwnRecipe(context);
+    if (!(_first?.isComplete ?? false)) return await _keep();
 
-    if (await askToLeaveRecipe(context) && mounted) _pop();
+    if (await askToLeaveRecipe(context) && mounted) closeOwnRecipe(context);
   }
 
   Future<void> _delete() async {
     if (!await askToDeleteRecipe(context) || !mounted) return;
 
     _recipes.delete(_recipe.id);
-    _pop(isDeleted: true);
+    closeOwnRecipe(context, isDeleted: true);
   }
 
   @override
@@ -163,7 +163,7 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
       child: LightPage(
         onBack: () => unawaited(_leave()),
         children: [
-          OwnRecipeTitle(isNew: isNew),
+          OwnRecipeTitle(isNew: isNew, remixOf: _recipe.remixOf),
           RiseIn(
             order: 1,
             child: OwnRecipePhotoField(

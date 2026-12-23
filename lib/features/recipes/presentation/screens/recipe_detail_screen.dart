@@ -13,6 +13,7 @@ import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/ask_plan.dart';
 import 'package:mise/core/widgets/fly_to_target.dart';
 import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:mise/features/community/data/friend_cards.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
@@ -21,8 +22,8 @@ import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/planner/data/plan_day.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
+import 'package:mise/features/recipes/presentation/recipe_menu.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_error.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_loading.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_scaffold.dart';
@@ -64,15 +65,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   void _openBasket() => context.goNamed(AppRoute.basket.name);
 
   void _openDiary() => context.goNamed(AppRoute.diary.name);
-
-  void _share() {
-    unawaited(
-      context.pushNamed(
-        AppRoute.shareRecipe.name,
-        pathParameters: {'id': widget.recipeId},
-      ),
-    );
-  }
 
   /// When an own recipe is deleted in its form, nothing is left here.
   Future<void> _edit(OwnRecipe own) async {
@@ -156,8 +148,10 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final languageCode = ref.watch(appLocaleProvider).languageCode;
     final recipe = detail.value?.recipe ?? widget.initialRecipe;
     final own = ref.watch(shownOwnRecipeProvider(widget.recipeId));
-    // A user's recipe has no page that everybody can open.
-    final canShare = recipe != null && !UserRecipeId.isUsers(recipe.id);
+    final post = ref.watch(friendPostProvider(widget.recipeId));
+    final hasMenu =
+        recipe != null &&
+        RecipeMenu.choicesFor(widget.recipeId, post).isNotEmpty;
 
     return RecipeDetailScaffold(
       recipe: recipe,
@@ -172,7 +166,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         onFavorite: () =>
             ref.read(favoriteRecipesProvider.notifier).toggle(widget.recipeId),
         onBasket: _openBasket,
-        onShare: canShare ? _share : null,
+        onMore: hasMenu
+            ? () => unawaited(RecipeMenu.open(context, ref, widget.recipeId))
+            : null,
         onEdit: own == null ? null : () => unawaited(_edit(own)),
       ),
       content: detail.when(

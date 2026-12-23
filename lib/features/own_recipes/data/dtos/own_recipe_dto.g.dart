@@ -40,6 +40,8 @@ _OwnRecipeDto _$OwnRecipeDtoFromJson(Map<String, dynamic> json) =>
             'visibility',
             (v) => v as String? ?? 'private',
           ),
+          remixOf: $checkedConvert('remix_of', (v) => v as String?),
+          remixHandle: $checkedConvert('remix_handle', (v) => v as String?),
         );
         return val;
       },
@@ -47,6 +49,8 @@ _OwnRecipeDto _$OwnRecipeDtoFromJson(Map<String, dynamic> json) =>
         'kitchenId': 'kitchen_id',
         'timeMinutes': 'time_minutes',
         'isHidden': 'is_hidden',
+        'remixOf': 'remix_of',
+        'remixHandle': 'remix_handle',
       },
     );
 
@@ -64,4 +68,6 @@ Map<String, dynamic> _$OwnRecipeDtoToJson(_OwnRecipeDto instance) =>
       'steps': instance.steps,
       'is_hidden': instance.isHidden,
       'visibility': instance.visibility,
+      'remix_of': instance.remixOf,
+      'remix_handle': instance.remixHandle,
     };

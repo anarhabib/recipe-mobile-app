@@ -5,7 +5,6 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/even_grid.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/core/widgets/two_pane.dart';
-import 'package:mise/features/community/presentation/widgets/report_recipe_button.dart';
 import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
@@ -69,13 +68,9 @@ class RecipeSheetList extends StatelessWidget {
             facts,
             ingredients,
           ],
-          // Feedback is about our own recipes. A friend's can be reported.
-          if (UserRecipeId.isFriends(state.recipe.id))
-            Padding(
-              padding: const .only(top: AppSpacing.gap14),
-              child: ReportRecipeButton(recipeId: state.recipe.id),
-            )
-          else if (!UserRecipeId.isUsers(state.recipe.id))
+          // Feedback is about our own recipes. A friend's can be reported
+          // from the menu at the top.
+          if (!UserRecipeId.isUsers(state.recipe.id))
             RiseIn(
               delay: AppDurations.ingredientDelay,
               order: state.recipe.ingredients.length,

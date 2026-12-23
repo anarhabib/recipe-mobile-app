@@ -35,11 +35,11 @@ Finder _onCard(String text) => find.descendant(
 );
 
 void main() {
-  testWidgets('the share button opens the card and Close goes back', (
-    tester,
-  ) async {
+  testWidgets('the menu opens the card and Close goes back', (tester) async {
     await _openRecipe(tester);
-    await tester.tap(buttonNamed('Resepti paylaş'));
+    await tester.tap(buttonNamed('Daha çox'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Resepti paylaş'));
     await tester.pumpAndSettle();
 
     expect(_onCard('Şah plov'), findsOneWidget);

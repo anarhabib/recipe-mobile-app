@@ -696,5 +696,16 @@
   "hiddenReportsMore": "Several people reported this. Others don't see it until we have looked.",
   "hiddenRemovedMore": "We looked: this breaks the rules, so others don't see it.",
   "profileBadWords": "There is a word here that isn't allowed. Change it.",
-  "ownRecipeNoFood": "There is no food in the photo. Pick another one, or choose \"Only me\"."
+  "ownRecipeNoFood": "There is no food in the photo. Pick another one, or choose \"Only me\".",
+  "remix": "Remix",
+  "remixText": "Change the recipe your way and keep it as yours",
+  "remixNewLight": "Your",
+  "remixNewBold": "remix",
+  "remixOfPerson": "Remix of @{handle}",
+  "remixOfNush": "Remix of a Nush recipe",
+  "remixOfOther": "Remix of another recipe",
+  "remixSaved": "Remix saved.",
+  "remixSavedMore": "You will find it in My recipes.",
+  "shareRecipeText": "A card for a story or a message",
+  "reportRecipeText": "You tell us and don't see the recipe any more. We never say who reported."
 }
