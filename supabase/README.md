@@ -49,6 +49,11 @@ select created_at, name, language_code from public.ingredient_requests
 order by created_at desc;
 ```
 
+## Website links
+
+The switch `web_links` shows the links to our website in the app. Switch it on
+only after the site is online (`web/README.md`).
+
 ## AI (`functions/food-ai`)
 
 The app's one door to Gemini (Phase 10). It needs a signed-in user, the switch

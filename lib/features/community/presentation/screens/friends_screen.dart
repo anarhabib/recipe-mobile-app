@@ -8,6 +8,7 @@ import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/community/domain/services/profile_rules.dart';
 import 'package:mise/features/community/presentation/widgets/found_people.dart';
+import 'package:mise/features/community/presentation/widgets/invite_row.dart';
 import 'package:mise/features/community/presentation/widgets/my_people.dart';
 import 'package:mise/features/community/presentation/widgets/my_profile_row.dart';
 import 'package:mise/features/community/presentation/widgets/need_account.dart';
@@ -82,6 +83,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       crossAxisAlignment: .stretch,
       children: [
         MyProfileRow(handle: handle),
+        InviteRow(handle: handle),
         const MyPeople(),
       ],
     );

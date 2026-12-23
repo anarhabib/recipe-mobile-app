@@ -3009,6 +3009,43 @@ class AppLocalizationsAz extends AppLocalizations {
   String get badgePopular => '10 dəfə bişirilib';
 
   @override
+  String get authorFollowThem => 'İzlə:';
+
+  @override
+  String get inviteFriend => 'Dostunu dəvət et';
+
+  @override
+  String get inviteFriendDetail => 'Linkini göndər';
+
+  @override
+  String inviteText(String link) {
+    return 'Nush-da məni izlə, reseptlərimi gör: $link';
+  }
+
+  @override
+  String get linkShare => 'Linki göndər';
+
+  @override
+  String linkShareText(String dish, String link) {
+    return '$dish: $link';
+  }
+
+  @override
+  String get linkCopiedTitle => 'Link kopyalandı';
+
+  @override
+  String get linkCopiedText => 'Instagram-da Link stikerinə yapışdır.';
+
+  @override
+  String get linkFailedTitle => 'Link açılmadı';
+
+  @override
+  String get privacyPolicy => 'Məxfilik';
+
+  @override
+  String get termsOfUse => 'Qaydalar';
+
+  @override
   String get remix => 'Remiks et';
 
   @override

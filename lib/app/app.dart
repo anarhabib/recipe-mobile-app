@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/opening/opening_splash.dart';
 import 'package:mise/app/router/account_steps.dart';
 import 'package:mise/app/router/app_router.dart';
+import 'package:mise/app/router/link_follower.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/sync/account_sync.dart';
 import 'package:mise/app/upright_phone.dart';
@@ -42,6 +43,7 @@ class _AppState extends ConsumerState<App> {
     ref
       ..listenManual(accountSyncProvider, (_, _) {})
       ..listenManual(friendSyncProvider, (_, _) {})
+      ..listenManual(linkFollowerProvider, (_, _) {})
       ..listenManual(goalNoticesProvider, (_, _) {})
       ..listenManual(foodJokeNoticesProvider, (_, _) {});
     _lifecycle = AppLifecycleListener(

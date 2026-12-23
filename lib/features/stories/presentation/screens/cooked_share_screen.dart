@@ -14,6 +14,7 @@ import 'package:mise/features/cooked/presentation/widgets/share_cooked_button.da
 import 'package:mise/features/stories/data/own_photo.dart';
 import 'package:mise/features/stories/domain/entities/cooked_story.dart';
 import 'package:mise/features/stories/presentation/providers/cooked_story_provider.dart';
+import 'package:mise/features/stories/presentation/providers/recipe_link.dart';
 import 'package:mise/features/stories/presentation/widgets/cooked_story_card.dart';
 import 'package:mise/features/stories/presentation/widgets/own_photo_story_card.dart';
 import 'package:mise/features/stories/presentation/widgets/share_done_header.dart';
@@ -82,6 +83,7 @@ class _CookedShareScreenState extends ConsumerState<CookedShareScreen> {
           : ShareDoneHeader(stepCount: story.stepCount),
       card: story == null ? null : _card(story, languageCode),
       cardName: story?.dish.resolve(languageCode) ?? '',
+      link: recipeLinkOf(ref, widget.recipeId),
       option: SharePhotoRow(
         hasOwnPhoto: hasOwnPhoto,
         onTap: () => unawaited(_switchPhoto()),

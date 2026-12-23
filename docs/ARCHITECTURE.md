@@ -36,7 +36,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
-| App links (Phase 6) | `app_links` | `nush.pages.dev/r/…` opens the recipe, handled by go_router |
+| App links (Phase 6) | `app_links` | `nush-app.pages.dev/r/…` opens the recipe, handled by go_router |
 | Photos (Phase 8) | `image_picker` | Camera and gallery for user recipes and cooked photos; resize and strip EXIF before upload (§13) |
 | Food check on the phone (Phase 8) | `google_mlkit_image_labeling` | Free, offline, iOS and Android |
 | Subscriptions (Phase 9) | `purchases_flutter` | RevenueCat |
@@ -141,7 +141,7 @@ recipe_app/
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges
 │       └── subscription/         ← Phase 9: plan, paywall, RevenueCat
 ├── supabase/                     ← Phase 4: migrations/ (tables, RLS) and functions/ (Edge Functions, §13)
-├── web/                          ← Phase 6: the nush.pages.dev site on Cloudflare Pages
+├── web/                          ← Phase 6: the nush-app.pages.dev site on Cloudflare Pages
 └── test/                         ← mirrors lib/ exactly
     ├── features/recipes/domain/nutrition_calculator_test.dart
     ├── features/basket/domain/shopping_list_builder_test.dart
@@ -267,13 +267,16 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
 - A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
 
-
 **Families (built 2026-12-23, `features/community/`)**
 - Tables `families` and `family_members` without policies; database functions only, like following. A user is in one family at most, of 20 (`FamilyRules`).
 - `own_recipes.visibility = 'family'` is given only to members (view `family_recipes`), through the same `friend_recipes` list as followers' recipes, so cooking, plan and basket work unchanged. `FriendRecipe.isForFamily` keeps them off Discover's Dostlardan; they are on the Family page.
 - Without a family a `family` recipe is saved as private. Leaving (also by removal or account deletion) makes the member's family recipes private, hands the family to the longest member, and cancels the invite code.
-- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's links will open it (not connected yet).
+- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's `/f/<code>` link opens it.
 - Who may see a recipe of another person: `is_shared_with` (follower or family, minus blocks). Reports, photos and "I cooked it too" go through it. Cooked photos are still seen only by followers.
+
+**Dish of the week and badges (built 2026-12-23)**
+- `DishOfWeek` (`recipes/domain/`) picks one of our recipes from the Monday of the week, the same on every phone, so there is no table for it. It shows while `community` is on. With "only healthy dishes" it picks among those.
+- `ProfileBadge.earned` (`community/domain/`) makes the badges from three numbers: shared recipes, `cooks_by` (dishes the person cooked and shared) and `cooked_total`. Nothing about badges is stored.
 
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
@@ -307,5 +310,5 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Edge Function `revenuecat-webhook` checks RevenueCat's signature header and writes `plan` and `plan_until`.
 
 **Website (Phase 6)**
-- `web/` is plain HTML on Cloudflare Pages: the landing page, privacy policy, terms, `.well-known/apple-app-site-association` and `assetlinks.json`, and the recipe pages (`/r/…`), which read only published public recipes through Supabase's public API.
-
+- `web/` is plain HTML on Cloudflare Pages, made by `web/build.mjs` (Node, no packages): the landing page, privacy policy, terms, the invitation pages (`/i/<name>`, `/f/<code>`) and the recipe pages (`/r/<id>`). The recipe pages have **only our own recipes**, from the seed: users' recipes are for followers, so none has a public page. The invitation pages ask no server.
+- **Links:** `core/links/` makes them (`NushSite`) and reads them (`LinkPath`); `LinkFollower` (`app/router/`) opens the page above the open one, and after sign-up opens an invitation again. They use `nush://` for now; `.well-known` files for `https://` links wait for the signing keys. Links show in the app only while the switch `web_links` is on.

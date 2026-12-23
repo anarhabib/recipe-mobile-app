@@ -30,6 +30,7 @@ class StorySharePage extends ConsumerStatefulWidget {
     this.option,
     this.extraButton,
     this.stickerParts,
+    this.link,
     super.key,
   });
 
@@ -55,6 +56,10 @@ class StorySharePage extends ConsumerStatefulWidget {
   /// For a card whose background and small card go to Instagram apart, so
   /// the small one can be moved there: where the two are drawn.
   final ({GlobalKey background, GlobalKey sticker})? stickerParts;
+
+  /// The web page of the dish. It is copied when the card goes to Instagram,
+  /// which only lets the user add a link by hand.
+  final Uri? link;
 
   @override
   ConsumerState<StorySharePage> createState() => _StorySharePageState();
@@ -106,10 +111,20 @@ class _StorySharePageState extends ConsumerState<StorySharePage> {
     final sticker = parts == null ? null : await _pictureOf(parts.sticker);
     if (background != null &&
         await sharer.toInstagram(background, sticker: sticker)) {
+      await _copyLink();
+
       return true;
     }
 
     return await sharer.toOtherApp(picture);
+  }
+
+  Future<void> _copyLink() async {
+    final link = widget.link;
+    if (link == null) return;
+
+    await Clipboard.setData(ClipboardData(text: link.toString()));
+    if (mounted) _tell(_texts.linkCopiedTitle, _texts.linkCopiedText);
   }
 
   /// What the page has left for the preview.

@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/flags/feature.dart';
+import 'package:mise/core/flags/feature_flags.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/links/nush_site.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/utils/text_sharer.dart';
@@ -43,8 +46,11 @@ class _FamilyInviteButtonState extends ConsumerState<FamilyInviteButton> {
     final texts = AppLocalizations.of(context);
     final share = ref.read(textSharerProvider);
 
+    final words = texts.familyInviteText(widget.familyName, code);
+    final hasSite = ref.read(featureFlagsProvider).isOn(Feature.webLinks);
+
     final isOpen = await share(
-      texts.familyInviteText(widget.familyName, code),
+      hasSite ? '$words\n${NushSite.family(code)}' : words,
       origin: _place,
     );
     if (isOpen || !mounted) return;

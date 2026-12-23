@@ -3952,6 +3952,66 @@
   "@badgePopular": {
     "description": "A badge: others cooked this person's recipes ten times."
   },
+  "authorFollowThem": "İzlə:",
+  "@authorFollowThem": {
+    "description": "First line of an invitation page, above the friend's @name, while nobody is signed in."
+  },
+  "inviteFriend": "Dostunu dəvət et",
+  "@inviteFriend": {
+    "description": "Row on the Friends page that shares the user's personal invitation link."
+  },
+  "inviteFriendDetail": "Linkini göndər",
+  "@inviteFriendDetail": {
+    "description": "Small text on the row that invites a friend."
+  },
+  "inviteText": "Nush-da məni izlə, reseptlərimi gör: {link}",
+  "@inviteText": {
+    "description": "The message that goes with the invitation link.",
+    "placeholders": {
+      "link": {
+        "type": "String",
+        "example": "https://nush-app.pages.dev/r/shah-plov"
+      }
+    }
+  },
+  "linkShare": "Linki göndər",
+  "@linkShare": {
+    "description": "Button on the share page of a recipe: opens the share sheet with the link to its web page."
+  },
+  "linkShareText": "{dish}: {link}",
+  "@linkShareText": {
+    "description": "The message with a link to a recipe's web page.",
+    "placeholders": {
+      "dish": {
+        "type": "String",
+        "example": "Şah plov"
+      },
+      "link": {
+        "type": "String",
+        "example": "https://nush-app.pages.dev/r/shah-plov"
+      }
+    }
+  },
+  "linkCopiedTitle": "Link kopyalandı",
+  "@linkCopiedTitle": {
+    "description": "Toast after a recipe card went to Instagram."
+  },
+  "linkCopiedText": "Instagram-da Link stikerinə yapışdır.",
+  "@linkCopiedText": {
+    "description": "Second sentence of the toast after a recipe card went to Instagram."
+  },
+  "linkFailedTitle": "Link açılmadı",
+  "@linkFailedTitle": {
+    "description": "Toast when the share sheet or the browser can't open."
+  },
+  "privacyPolicy": "Məxfilik",
+  "@privacyPolicy": {
+    "description": "Small link at the bottom of Profile to the privacy policy."
+  },
+  "termsOfUse": "Qaydalar",
+  "@termsOfUse": {
+    "description": "Small link at the bottom of Profile to the terms of use."
+  },
   "remix": "Remiks et",
   "@remix": {
     "description": "In the menu of a recipe: make an own version of it."

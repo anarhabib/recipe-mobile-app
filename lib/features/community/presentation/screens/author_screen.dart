@@ -6,9 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/widgets/app_toast.dart';
 import 'package:mise/core/widgets/glass_icon_button.dart';
 import 'package:mise/core/widgets/light_page.dart';
+import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/community/data/community_actions.dart';
 import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/domain/entities/author_profile.dart';
@@ -18,6 +20,8 @@ import 'package:mise/features/community/presentation/widgets/author_menu_sheet.d
 import 'package:mise/features/community/presentation/widgets/author_page.dart';
 import 'package:mise/features/community/presentation/widgets/author_problem.dart';
 import 'package:mise/features/community/presentation/widgets/edit_profile_sheet.dart';
+import 'package:mise/features/community/presentation/widgets/need_account.dart';
+import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 
 /// The public profile of the user called [handle]: who they are, a button to
@@ -72,8 +76,13 @@ class AuthorScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
-    final author = ref.watch(authorProfileProvider(handle));
-    final profile = author.value;
+    // The server shows people only to signed-in users. An invitation can open
+    // this page before that.
+    final isSignedIn = ref.watch(
+      accountStoreProvider.select((account) => account.isSignedIn),
+    );
+    final author = isSignedIn ? ref.watch(authorProfileProvider(handle)) : null;
+    final profile = author?.value;
     final isMe =
         ref.watch(accountStoreProvider.select((it) => it.handle)) == handle;
 
@@ -95,11 +104,38 @@ class AuthorScreen extends ConsumerWidget {
       children: [
         if (profile != null)
           AuthorPage(profile: profile, isMe: isMe)
+        else if (author == null)
+          _Invitation(handle: handle)
         else if (author.hasError)
           AuthorProblem(
             isNotFound: author.error is NotFoundFailure,
             onRetry: () => ref.invalidate(authorProfileProvider(handle)),
           ),
+      ],
+    );
+  }
+}
+
+/// In place of the profile while nobody is signed in: who it is, and the way
+/// to an account.
+class _Invitation extends StatelessWidget {
+  const new({required this.handle});
+
+  final String handle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: .stretch,
+      spacing: AppSpacing.gap18,
+      children: [
+        RiseIn(
+          child: TwoLineTitle(
+            light: AppLocalizations.of(context).authorFollowThem,
+            bold: '@$handle',
+          ),
+        ),
+        const RiseIn(order: 1, child: NeedAccount()),
       ],
     );
   }

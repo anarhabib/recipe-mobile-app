@@ -21,7 +21,7 @@ import 'package:mise/features/pantry/data/pantry_store.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/presentation/widgets/account_row.dart';
 import 'package:mise/features/profile/presentation/widgets/language_row.dart';
-import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
+import 'package:mise/features/profile/presentation/widgets/profile_footer.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
 import 'package:mise/features/profile/presentation/widgets/profile_top.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
@@ -29,8 +29,7 @@ import 'package:mise/features/recipes/data/healthy_only.dart';
 
 /// The Profile tab: who is signed in, the app's language, the favorite
 /// recipes, the user's own recipes, friends and family, the pantry, the daily
-/// goals, the healthy dishes switch, and a small link to the photo credits at
-/// the bottom.
+/// goals, the healthy dishes switch, and small links at the bottom.
 /// Without an account, a row offers to log in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
@@ -175,8 +174,9 @@ class _Content extends ConsumerWidget {
           ),
         ),
         const Spacer(),
-        PhotoCreditsLink(
-          onTap: () => unawaited(context.pushNamed(AppRoute.photoCredits.name)),
+        ProfileFooter(
+          onCredits: () =>
+              unawaited(context.pushNamed(AppRoute.photoCredits.name)),
         ),
       ],
     );

@@ -4717,6 +4717,72 @@ abstract class AppLocalizations {
   /// **'10 dəfə bişirilib'**
   String get badgePopular;
 
+  /// First line of an invitation page, above the friend's @name, while nobody is signed in.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlə:'**
+  String get authorFollowThem;
+
+  /// Row on the Friends page that shares the user's personal invitation link.
+  ///
+  /// In az, this message translates to:
+  /// **'Dostunu dəvət et'**
+  String get inviteFriend;
+
+  /// Small text on the row that invites a friend.
+  ///
+  /// In az, this message translates to:
+  /// **'Linkini göndər'**
+  String get inviteFriendDetail;
+
+  /// The message that goes with the invitation link.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush-da məni izlə, reseptlərimi gör: {link}'**
+  String inviteText(String link);
+
+  /// Button on the share page of a recipe: opens the share sheet with the link to its web page.
+  ///
+  /// In az, this message translates to:
+  /// **'Linki göndər'**
+  String get linkShare;
+
+  /// The message with a link to a recipe's web page.
+  ///
+  /// In az, this message translates to:
+  /// **'{dish}: {link}'**
+  String linkShareText(String dish, String link);
+
+  /// Toast after a recipe card went to Instagram.
+  ///
+  /// In az, this message translates to:
+  /// **'Link kopyalandı'**
+  String get linkCopiedTitle;
+
+  /// Second sentence of the toast after a recipe card went to Instagram.
+  ///
+  /// In az, this message translates to:
+  /// **'Instagram-da Link stikerinə yapışdır.'**
+  String get linkCopiedText;
+
+  /// Toast when the share sheet or the browser can't open.
+  ///
+  /// In az, this message translates to:
+  /// **'Link açılmadı'**
+  String get linkFailedTitle;
+
+  /// Small link at the bottom of Profile to the privacy policy.
+  ///
+  /// In az, this message translates to:
+  /// **'Məxfilik'**
+  String get privacyPolicy;
+
+  /// Small link at the bottom of Profile to the terms of use.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaydalar'**
+  String get termsOfUse;
+
   /// In the menu of a recipe: make an own version of it.
   ///
   /// In az, this message translates to:
