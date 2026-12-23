@@ -41,6 +41,7 @@ void main() {
       'oven-fish-and-chips',
       'southwest-turkey-burger',
       'pico-de-gallo',
+      'caponata',
     });
     // A lot of salt or saturated fat.
     expect(withNote, {
@@ -68,6 +69,8 @@ void main() {
       'beef-tacos',
       'beetroot-fisinjan',
       'caesar-salad',
+      'chilaquiles-verdes',
+      'chicken-pozole-rojo',
       'ribollita',
       'chicken-durum',
       'chicken-okonomiyaki',
