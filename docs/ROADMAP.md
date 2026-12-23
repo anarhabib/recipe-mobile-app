@@ -93,7 +93,7 @@ The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Di
 | custom_meals | id, user_id, name (one language, as typed), servings |
 | custom_meal_ingredients | custom_meal_id, ingredient_id, amount |
 | meal_logs | user_id, id (text, made by the app from the meal), date, meal (breakfast, lunch, dinner, snack), recipe_id (custom_meal_id comes with custom meals), servings |
-| meal_plans | user_id, date, meal, recipe_id, servings |
+| meal_plans | user_id, id (made as in meal_logs), date, meal, recipe_id, servings |
 | basket_recipes | user_id, recipe_id, servings, ingredient_ids, bought_ids. Amounts come from the recipe |
 | basket_own_items | user_id, name (as typed), amount, unit, is_bought |
 | feature_flags | key, enabled, plan_required (`free` or `plus`), min_app_version |
@@ -237,7 +237,7 @@ You learn: HTTP and JSON, `fromJson`/`toJson` with freezed, loading and error st
   - a place to store the user's meals, and a `MealLog` that can point to one of them as well as to a recipe (`meal_logs.recipe_id` can't be empty now, and `MealLogDto` and `MealsTable` are built on it);
   - a screen design first, including a meal without a photo.
   - Done (2026-12-20, from the cloud): design `design/screens/OwnMeal.dc.html`, the Add sheet, the own meal page, ingredient search over all 418, the amount sheet, ≈ everywhere, own meals in the Diary, goals and sync. The migration `own_meals` must be in `nush-dev` before this build runs with an account.
-- [x] **5.5 Weekly planner** inside Diary.
+- [x] **5.5 Weekly planner** inside Diary. The plan syncs with the account since 2026-12-23.
 - [x] **5.6 Recipes for my goals** (from Anar's wish, 2026-12-20): Discover suggests recipes that fit what is left of the day's goals.
 - [x] **5.7 Playful notes** (Anar's idea, 2026-12-22): a user with own goals who eats something that isn't healthy gets a small joke as a notification and on the Diary. Rules in `docs/NUTRITION_GOALS.md`.
 
