@@ -15,8 +15,8 @@ part 'meal_plan_store.g.dart';
 /// planned meal has the same shape as a diary line: a day, a meal of the
 /// day and a dish; it just isn't eaten yet.
 ///
-/// Saved on the phone only, until the account has a table for it. It is
-/// the user's own data, so nothing here is deleted for space.
+/// Every change is saved on the phone, and `MealPlanTable` takes it to the
+/// account. It is the user's own data, so nothing here is deleted for space.
 @Riverpod(keepAlive: true)
 class MealPlanStore extends _$MealPlanStore {
   static final _log = Logger('MealPlanStore');
@@ -44,6 +44,9 @@ class MealPlanStore extends _$MealPlanStore {
 
   /// Takes [meal] out. Of two equal ones, only one goes.
   void remove(MealLog meal) => _save([...state]..remove(meal));
+
+  /// Takes over the plan from the account.
+  void replaceAll(List<MealLog> meals) => _save(meals);
 
   void _save(List<MealLog> meals) {
     state = meals;
