@@ -7,7 +7,7 @@ import 'package:mise/features/nutrition/domain/entities/day_result.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/goal_day.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'goal_days.g.dart';
@@ -22,7 +22,7 @@ Future<Map<DateTime, DayResult>> goalDays(Ref ref) async {
   if (goals.isStandard) return const {};
 
   final today = ref.watch(todayProvider);
-  final repository = ref.watch(recipeRepositoryProvider);
+  final repository = ref.watch(recipesWithOwnProvider);
   final logs = await ref.watch(mealLogStoreProvider.future);
   final recipes = switch (await repository.recipes()) {
     Ok(:final value) => value,

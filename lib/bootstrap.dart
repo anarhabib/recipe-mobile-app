@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -7,17 +8,21 @@ import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:mise/core/env/env.dart';
 import 'package:mise/core/flags/app_version.dart';
+import 'package:mise/core/photos/own_photo_files.dart';
 import 'package:mise/core/storage/hive_local_store.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/memory_local_store.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 final _log = Logger('bootstrap');
 
 /// Prepares everything the app needs before the first frame, and returns
-/// the store with everything saved on the phone, and the app's version.
-Future<({LocalStore store, AppVersion version})> bootstrap() async {
+/// the store with everything saved on the phone, the app's version, and the
+/// user's photos.
+Future<({LocalStore store, AppVersion version, OwnPhotoFiles photos})>
+bootstrap() async {
   Env.check();
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -26,7 +31,11 @@ Future<({LocalStore store, AppVersion version})> bootstrap() async {
   registerFontLicenses();
   await _connect();
 
-  return (store: await _openStore(), version: await _readVersion());
+  return (
+    store: await _openStore(),
+    version: await _readVersion(),
+    photos: OwnPhotoFiles(await _findPhotoFolder()),
+  );
 }
 
 /// The version in `pubspec.yaml`, which the phone knows. Without it the app
@@ -40,6 +49,20 @@ Future<AppVersion> _readVersion() async {
     _log.severe('Could not read the app version', error, stack);
 
     return AppVersion.unknown;
+  }
+}
+
+/// The folder for the photos of the user's own recipes. If the phone gives
+/// none, they are forgotten when the app closes.
+Future<Directory?> _findPhotoFolder() async {
+  try {
+    final folder = await getApplicationSupportDirectory();
+
+    return Directory('${folder.path}/own_photos');
+  } on Object catch (error, stack) {
+    _log.severe('Could not find a folder for photos', error, stack);
+
+    return null;
   }
 }
 

@@ -1,0 +1,69 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
+import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
+import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+
+part 'own_recipe.freezed.dart';
+
+/// A recipe the user wrote. Only they can see it. Its calories are never
+/// typed in: they come from the ingredients.
+@freezed
+abstract class OwnRecipe with _$OwnRecipe {
+  const factory({
+    /// Made on the phone when the recipe is started.
+    required String id,
+
+    /// As the user typed it, in their own language.
+    required String name,
+    required String kitchenId,
+
+    /// The file name of the user's photo, or null without one.
+    String? photo,
+    RecipeCategory? category,
+    @Default(Difficulty.easy) Difficulty difficulty,
+    @Default(30) int timeMinutes,
+
+    /// How many servings [lines] make.
+    @Default(2) int servings,
+    @Default(<OwnMealLine>[]) List<OwnMealLine> lines,
+
+    /// In cooking order.
+    @Default(<OwnStep>[]) List<OwnStep> steps,
+
+    /// Deleted by the user. It stays, so the days it was eaten keep their
+    /// numbers.
+    @Default(false) bool isHidden,
+  }) = _OwnRecipe;
+
+  const new _();
+
+  /// The start of the ids that the diary, the basket and the favorites use
+  /// for own recipes.
+  static const _prefix = 'my:';
+
+  /// This recipe's id among all recipes, such as `my:k3x9`.
+  String get recipeId => '$_prefix$id';
+
+  /// The [id] behind a [recipeId], or null for one of the app's recipes.
+  static String? idIn(String recipeId) {
+    return recipeId.startsWith(_prefix)
+        ? recipeId.substring(_prefix.length)
+        : null;
+  }
+
+  /// Whether it can be cooked: it has a name, an ingredient and a step.
+  /// Until then it is a draft.
+  bool get isComplete =>
+      name.trim().isNotEmpty && lines.isNotEmpty && steps.isNotEmpty;
+
+  /// Whether there is nothing in it worth keeping.
+  bool get isEmpty =>
+      name.trim().isEmpty && lines.isEmpty && steps.isEmpty && photo == null;
+
+  /// Its ingredients as an own meal, which is added up and changed the same
+  /// way.
+  OwnMeal get asMeal =>
+      OwnMeal(id: id, name: name, servings: servings, lines: lines);
+}

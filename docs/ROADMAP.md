@@ -293,7 +293,8 @@ You learn: calling third-party APIs through a server, deep links, and handling p
 
 ### Phase 8: Community: own recipes, friends and sharing (v1.3, after the beta)
 Design first: every screen here is in DESIGN.md §8 and gets its HTML reference before it is built. Code structure and moderation rules are in ARCHITECTURE.md §13.
-- [ ] **My recipes** (private first): the structured form. Photo, name, kitchen, category, time, servings, ingredients **picked from our ingredient list** with amounts, and steps with optional timers. Calories and macros update live from `NutritionCalculator` and can never be typed. An ingredient we don't have can't be typed in: "Siyahıda yoxdur?" sends us a request, so every number stays real. Needs the bigger ingredient list from Phase 5.
+- [x] **My recipes** (private first; design `design/screens/OwnRecipe.dc.html`, approved by Anar 2026-12-22; the request for a missing ingredient is its own task below): the structured form. Photo, name, kitchen, category, time, servings, ingredients **picked from our ingredient list** with amounts, and steps with optional timers. Calories and macros update live from `NutritionCalculator` and can never be typed. An ingredient we don't have can't be typed in: "Siyahıda yoxdur?" sends us a request, so every number stays real. Needs the bigger ingredient list from Phase 5.
+- [ ] **"Siyahıda yoxdur?"**: a link in the ingredient search that sends us the name of a missing ingredient. Needs a small table of its own on the server.
 - [ ] **Food-only check** (free, three layers, ARCHITECTURE.md §13):
   1. On the phone, Google ML Kit image labeling: a photo without a food label is refused before upload, at no cost.
   2. Edge Function: the OpenAI Moderation API checks the text and the photo for offensive, sexual or violent content.

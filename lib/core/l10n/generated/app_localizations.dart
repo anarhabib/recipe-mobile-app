@@ -3390,6 +3390,342 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Menyunu qurmaq alınmadı.'**
   String get weekMenuError;
+
+  /// Row on Profile that opens the recipes the user wrote.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlərim'**
+  String get ownRecipes;
+
+  /// The light first line of the page with the user's recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənim'**
+  String get ownRecipesLight;
+
+  /// The bold second line, after ownRecipesLight.
+  ///
+  /// In az, this message translates to:
+  /// **'reseptlərim'**
+  String get ownRecipesBold;
+
+  /// Under the title of the user's recipes, next to a lock.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunları yalnız sən görürsən'**
+  String get ownRecipesPrivate;
+
+  /// On the page with the user's recipes while there are none.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ öz reseptin yoxdur. Evdə bişirdiyin bir yeməklə başla.'**
+  String get ownRecipesEmpty;
+
+  /// The + button that starts a recipe, for screen readers, and the button on the empty page.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni resept'**
+  String get ownRecipeNew;
+
+  /// On the card of a recipe that isn't finished.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama'**
+  String get ownRecipeDraft;
+
+  /// In place of the name of a draft without one.
+  ///
+  /// In az, this message translates to:
+  /// **'Adsız resept'**
+  String get ownRecipeNoName;
+
+  /// The light first line of the page where a recipe is written.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get ownRecipeNewLight;
+
+  /// The bold second line, after ownRecipeNewLight.
+  ///
+  /// In az, this message translates to:
+  /// **'resept'**
+  String get ownRecipeNewBold;
+
+  /// The light first line when a saved recipe is changed.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti'**
+  String get ownRecipeEditLight;
+
+  /// The bold second line, after ownRecipeEditLight.
+  ///
+  /// In az, this message translates to:
+  /// **'dəyiş'**
+  String get ownRecipeEditBold;
+
+  /// The pencil button on the user's own recipe, for screen readers.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti dəyiş'**
+  String get ownRecipeEdit;
+
+  /// On the empty place for the dish's photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil əlavə et'**
+  String get ownRecipePhotoAdd;
+
+  /// The pill on the dish's photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyiş'**
+  String get ownRecipePhotoChange;
+
+  /// What a screen reader says for the dish's photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkli dəyiş'**
+  String get ownRecipePhotoChangeLabel;
+
+  /// Title of the sheet that asks where the photo comes from.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməyin şəkli'**
+  String get ownRecipePhotoTitle;
+
+  /// Choice that opens the camera.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çək'**
+  String get ownRecipePhotoCamera;
+
+  /// Under ownRecipePhotoCamera.
+  ///
+  /// In az, this message translates to:
+  /// **'Kamera ilə, indi'**
+  String get ownRecipePhotoCameraMore;
+
+  /// Choice that opens the phone's photos.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalereyadan seç'**
+  String get ownRecipePhotoGallery;
+
+  /// Under ownRecipePhotoGallery.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazır şəkillərindən'**
+  String get ownRecipePhotoGalleryMore;
+
+  /// Toast title when the camera or a photo can't be opened.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil açılmadı'**
+  String get ownRecipePhotoFailed;
+
+  /// Toast text, after ownRecipePhotoFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefonun ayarlarında Nush üçün icazəni yoxla və ya başqa şəkil seç.'**
+  String get ownRecipePhotoFailedMore;
+
+  /// Label of the name field.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptin adı'**
+  String get ownRecipeName;
+
+  /// Hint in the name field.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn, nənəmin qutabı'**
+  String get ownRecipeNameHint;
+
+  /// Title over the kitchens to pick from.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətbəx'**
+  String get ownRecipeKitchen;
+
+  /// The choice when none of the kitchens fits.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa'**
+  String get ownRecipeKitchenOther;
+
+  /// Title over the kinds of dish to pick from.
+  ///
+  /// In az, this message translates to:
+  /// **'Növü'**
+  String get ownRecipeCategory;
+
+  /// Next to a title: this may be left out.
+  ///
+  /// In az, this message translates to:
+  /// **'istəyə görə'**
+  String get ownRecipeOptional;
+
+  /// A kind of dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Şorba'**
+  String get ownRecipeCategorySoup;
+
+  /// Title over easy, medium and hard.
+  ///
+  /// In az, this message translates to:
+  /// **'Çətinlik'**
+  String get ownRecipeDifficulty;
+
+  /// Next to the stepper for the minutes.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırlama vaxtı'**
+  String get ownRecipeTime;
+
+  /// The small word under a number of minutes.
+  ///
+  /// In az, this message translates to:
+  /// **'dəq'**
+  String get ownRecipeMinutes;
+
+  /// The − button, for screen readers.
+  ///
+  /// In az, this message translates to:
+  /// **'Vaxtı azalt'**
+  String get ownRecipeTimeLess;
+
+  /// The + button, for screen readers.
+  ///
+  /// In az, this message translates to:
+  /// **'Vaxtı artır'**
+  String get ownRecipeTimeMore;
+
+  /// Title over the steps of the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırlanması'**
+  String get ownRecipeSteps;
+
+  /// Button under the steps.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım əlavə et'**
+  String get ownRecipeAddStep;
+
+  /// The handle that drags a step, for screen readers.
+  ///
+  /// In az, this message translates to:
+  /// **'Addımın yerini dəyiş'**
+  String get ownRecipeMoveStep;
+
+  /// Hint in the field for a step's text.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə etmək lazımdır?'**
+  String get ownRecipeStepText;
+
+  /// Next to the stepper for a step's timer.
+  ///
+  /// In az, this message translates to:
+  /// **'Taymer'**
+  String get ownRecipeTimer;
+
+  /// Under ownRecipeTimer.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirəndə vaxtı özü sayacaq'**
+  String get ownRecipeTimerMore;
+
+  /// Under the dash when a step has no timer.
+  ///
+  /// In az, this message translates to:
+  /// **'yoxdur'**
+  String get ownRecipeTimerNone;
+
+  /// Over the save button when something is missing.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptə ad ver, ən azı bir inqrediyent və bir addım əlavə et.'**
+  String get ownRecipeProblem;
+
+  /// Toast title after leaving an unfinished recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama saxlandı'**
+  String get ownRecipeDraftSaved;
+
+  /// Toast text, after ownRecipeDraftSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlərim bölməsindən davam edə bilərsən.'**
+  String get ownRecipeDraftSavedMore;
+
+  /// Toast title when the phone couldn't save the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept saxlanmadı'**
+  String get ownRecipeSaveFailed;
+
+  /// Title of the sheet shown when leaving a changed recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişikliklər saxlanmayıb'**
+  String get ownRecipeLeaveTitle;
+
+  /// Text of that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxsan, resept əvvəlki kimi qalacaq.'**
+  String get ownRecipeLeaveText;
+
+  /// Main button of that sheet: stay on the page.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam et'**
+  String get ownRecipeStay;
+
+  /// Quiet button of that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Saxlamadan çıx'**
+  String get ownRecipeLeave;
+
+  /// Link at the end of the form, and the button that confirms it.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti sil'**
+  String get ownRecipeDelete;
+
+  /// Title of the sheet that asks before deleting.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept silinsin?'**
+  String get ownRecipeDeleteTitle;
+
+  /// Text of that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept və şəkli silinəcək. Gündəlikdəki keçmiş yeməklərin qalır.'**
+  String get ownRecipeDeleteText;
+
+  /// The number of a step.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım {step}'**
+  String ownRecipeStepNumber(int step);
+
+  /// The timer of a step, next to a clock.
+  ///
+  /// In az, this message translates to:
+  /// **'{minutes} dəq'**
+  String ownRecipeStepTimer(int minutes);
+
+  /// What a screen reader offers for a step.
+  ///
+  /// In az, this message translates to:
+  /// **'Addım {step}: sil'**
+  String ownRecipeRemoveStep(int step);
 }
 
 class _AppLocalizationsDelegate

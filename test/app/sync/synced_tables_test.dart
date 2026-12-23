@@ -32,6 +32,24 @@ const Map<String, SyncRow> _rows = {
     'is_hidden': false,
     'is_estimate': false,
   },
+  'own_recipes': {
+    'id': 'k3x9',
+    'name': 'Nənəmin qutabı',
+    'kitchen_id': 'az',
+    'photo': 'k3x9-1.jpg',
+    'category': 'hearty',
+    'difficulty': 'medium',
+    'time_minutes': 45,
+    'servings': 4,
+    'lines': [
+      {'ingredient_id': 'flour', 'amount': 300},
+    ],
+    'steps': [
+      {'text': 'Xəmiri yoğur.', 'timer_minutes': 20},
+      {'text': 'Sacda bişir.', 'timer_minutes': null},
+    ],
+    'is_hidden': false,
+  },
   'meal_logs': {
     'id': '2026-12-18/lunch/menemen/1.0/1',
     'date': '2026-12-18',

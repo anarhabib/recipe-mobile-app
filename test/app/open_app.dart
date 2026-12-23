@@ -28,6 +28,7 @@ import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
 import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
 import 'package:mise/features/profile/data/avatar_source.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
@@ -95,6 +96,7 @@ void usePhone(WidgetTester tester) {
 ///
 /// [stories] replaces how a story card leaves the app, and [takePhoto] the
 /// camera. [foodAi] replaces the AI, and [takeFoodPhoto] its camera.
+/// [pickOwnPhoto] replaces the camera and the gallery for own recipes.
 /// [feedback] replaces where feedback about recipes goes.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
@@ -119,6 +121,7 @@ Widget testApp({
   OwnPhotoTaker? takePhoto,
   FoodAiRepository? foodAi,
   FoodPhotoTaker? takeFoodPhoto,
+  OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
   Set<Feature> features = const {},
 }) {
@@ -162,6 +165,8 @@ Widget testApp({
       if (foodAi != null) foodAiRepositoryProvider.overrideWithValue(foodAi),
       if (takeFoodPhoto != null)
         foodPhotoTakerProvider.overrideWithValue(takeFoodPhoto),
+      if (pickOwnPhoto != null)
+        ownPhotoPickerProvider.overrideWithValue(pickOwnPhoto),
       if (feedback != null)
         recipeFeedbackRepositoryProvider.overrideWithValue(feedback),
       if (stories != null) storySharerProvider.overrideWithValue(stories),
@@ -205,6 +210,7 @@ Future<void> openApp(
   OwnPhotoTaker? takePhoto,
   FoodAiRepository? foodAi,
   FoodPhotoTaker? takeFoodPhoto,
+  OwnPhotoPicker? pickOwnPhoto,
   RecipeFeedbackRepository? feedback,
   Set<Feature> features = const {},
 }) async {
@@ -229,6 +235,7 @@ Future<void> openApp(
       takePhoto: takePhoto,
       foodAi: foodAi,
       takeFoodPhoto: takeFoodPhoto,
+      pickOwnPhoto: pickOwnPhoto,
       feedback: feedback,
       features: features,
     ),

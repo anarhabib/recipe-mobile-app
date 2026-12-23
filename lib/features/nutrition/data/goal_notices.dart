@@ -13,7 +13,7 @@ import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/goal_day.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'goal_notices.g.dart';
@@ -60,7 +60,7 @@ class GoalNotices extends _$GoalNotices {
 
   /// Null when the recipes or the ingredients can't be read.
   Future<double?> _eatenOn(DateTime date) async {
-    final repository = ref.watch(recipeRepositoryProvider);
+    final repository = ref.watch(recipesWithOwnProvider);
     final logs = await ref.watch(mealLogStoreProvider.future);
     final recipes = await repository.recipes();
     final List<OwnMealSummary> ownMeals;

@@ -9,19 +9,22 @@ part of 'photo_source.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Where dish photos come from: our server's storage the first time, the
-/// phone after that. Tests replace it, because they have no internet.
+/// phone after that. The user's own ones are on the phone from the start.
+/// Tests replace it, because they have no internet.
 
 @ProviderFor(photoSource)
 final photoSourceProvider = PhotoSourceProvider._();
 
 /// Where dish photos come from: our server's storage the first time, the
-/// phone after that. Tests replace it, because they have no internet.
+/// phone after that. The user's own ones are on the phone from the start.
+/// Tests replace it, because they have no internet.
 
 final class PhotoSourceProvider
     extends $FunctionalProvider<PhotoSource, PhotoSource, PhotoSource>
     with $Provider<PhotoSource> {
   /// Where dish photos come from: our server's storage the first time, the
-  /// phone after that. Tests replace it, because they have no internet.
+  /// phone after that. The user's own ones are on the phone from the start.
+  /// Tests replace it, because they have no internet.
   PhotoSourceProvider._()
     : super(
         from: null,
@@ -55,4 +58,4 @@ final class PhotoSourceProvider
   }
 }
 
-String _$photoSourceHash() => r'4568eb3a70d262a076e672211d77a9a79e541752';
+String _$photoSourceHash() => r'7edc8a0b1a3c3135d200cbcdf9c544f8e409254c';

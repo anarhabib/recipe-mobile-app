@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/cook_page.dart';
 import 'package:mise/app/router/fade_page.dart';
+import 'package:mise/app/router/own_recipe_pages.dart';
 import 'package:mise/app/router/page_above.dart';
 import 'package:mise/app/router/recipe_page.dart';
 import 'package:mise/app/router/routes.dart';
@@ -130,6 +131,7 @@ GoRouter appRouter(Ref ref) {
           ),
         ),
       ),
+      ...ownRecipePages,
       pageAbove(AppRoute.platePhoto, const PlatePhotoScreen()),
       pageAbove(AppRoute.fridgePhoto, const FridgePhotoScreen()),
       pageAbove(AppRoute.pantryIdea, const PantryIdeaScreen()),

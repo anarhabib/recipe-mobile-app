@@ -9,6 +9,7 @@ import 'package:mise/core/sync/sync_remote.dart';
 import 'package:mise/core/sync/synced_copy.dart';
 import 'package:mise/core/sync/table_sync.dart';
 import 'package:mise/core/utils/clock.dart';
+import 'package:mise/features/own_recipes/data/own_photo_sync.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -143,6 +144,9 @@ class AccountSync extends _$AccountSync {
         _log.warning('Could not send ${sync.table.name}', error, stack);
       }
     }
+
+    // After the recipes they belong to.
+    if (_isStill(userId)) await ref.read(ownPhotoSyncProvider).send(userId);
   }
 
   bool _isStill(String userId) => ref.mounted && _userId == userId;

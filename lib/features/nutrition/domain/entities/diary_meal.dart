@@ -34,9 +34,7 @@ abstract class DiaryMeal with _$DiaryMeal {
 
   /// True when the numbers are made from a similar food's, shown with ≈.
   bool get isApproximate => switch (dish) {
-    RecipeDiaryDish(:final recipe) => recipe.ingredients.any(
-      (line) => line.ingredient.isApproximate,
-    ),
+    RecipeDiaryDish(:final recipe) => recipe.isApproximate,
     OwnDiaryDish(:final summary) => summary.isApproximate,
   };
 }

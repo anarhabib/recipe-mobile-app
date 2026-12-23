@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/app.dart';
 import 'package:mise/bootstrap.dart';
 import 'package:mise/core/flags/app_version.dart';
+import 'package:mise/core/photos/own_photo_files.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
 
 Future<void> main() async {
-  final (:store, :version) = await bootstrap();
+  final (:store, :version, :photos) = await bootstrap();
 
   runApp(
     ProviderScope(
@@ -15,6 +16,7 @@ Future<void> main() async {
       retry: (_, _) => null,
       overrides: [
         localStoreProvider.overrideWithValue(store),
+        ownPhotoFilesProvider.overrideWithValue(photos),
         appVersionProvider.overrideWithValue(version),
       ],
       child: const App(),

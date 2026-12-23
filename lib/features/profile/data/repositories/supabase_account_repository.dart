@@ -4,6 +4,7 @@ import 'package:logging/logging.dart';
 import 'package:mise/core/errors/account_problem.dart';
 import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
+import 'package:mise/core/photos/own_photo_remote.dart';
 import 'package:mise/features/profile/data/sources/account_failures.dart';
 import 'package:mise/features/profile/domain/entities/account_change.dart';
 import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
@@ -15,7 +16,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Accounts with Supabase Auth, and the table `profiles`.
 class SupabaseAccountRepository implements AccountRepository {
-  const new(this._client);
+  const new(this._client, {required this._photos});
 
   /// Brings the user back from an email or the browser. The same address is
   /// in AndroidManifest.xml, in Info.plist and in Supabase's redirect URLs.
@@ -26,6 +27,7 @@ class SupabaseAccountRepository implements AccountRepository {
   static final _log = Logger('SupabaseAccountRepository');
 
   final SupabaseClient _client;
+  final OwnPhotoRemote _photos;
 
   GoTrueClient get _auth => _client.auth;
 
@@ -134,7 +136,13 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<Result<void>> deleteAccount() async {
-    final result = await _run(() => _client.rpc<void>('delete_my_account'));
+    final result = await _run(() async {
+      // Before the account: afterwards nobody may delete them.
+      final userId = _auth.currentUser?.id;
+      if (userId != null) await _photos.removeAll(userId);
+
+      await _client.rpc<void>('delete_my_account');
+    });
     if (result is Ok) await logOut();
 
     return result;

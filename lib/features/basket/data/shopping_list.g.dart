@@ -50,7 +50,7 @@ final class BasketRecipesProvider
   }
 }
 
-String _$basketRecipesHash() => r'ebc13874e478f6c61fb9c667fb307578cc97b05b';
+String _$basketRecipesHash() => r'e4422151f9c811d008faa7a9b2ee0be732a7cc2c';
 
 /// The app's one shopping list, or null until the basket and the recipes are
 /// loaded. The Basket shows it and the badges count it, so they always agree.

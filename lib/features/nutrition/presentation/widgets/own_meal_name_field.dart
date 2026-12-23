@@ -8,11 +8,15 @@ import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
 
-/// Where the user names their meal, in a white pill.
+/// Where the user names their meal or recipe, in a white pill.
 class OwnMealNameField extends StatelessWidget {
-  const new({required this.controller, super.key});
+  const new({required this.controller, this.label, this.hint, super.key});
 
   final TextEditingController controller;
+
+  /// Null for the words of an own meal.
+  final String? label;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +38,8 @@ class OwnMealNameField extends StatelessWidget {
             LengthLimitingTextInputFormatter(OwnMealEdits.maxNameLength),
           ],
           decoration: InputDecoration(
-            labelText: texts.ownMealName,
-            hintText: texts.ownMealNameHint,
+            labelText: label ?? texts.ownMealName,
+            hintText: hint ?? texts.ownMealNameHint,
             labelStyle: AppTypography.caption.copyWith(
               color: colors.onSurfaceVariant,
             ),
