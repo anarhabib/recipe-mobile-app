@@ -12,8 +12,8 @@ part of 'meal_plan_store.dart';
 /// planned meal has the same shape as a diary line: a day, a meal of the
 /// day and a dish; it just isn't eaten yet.
 ///
-/// Saved on the phone only, until the account has a table for it. It is
-/// the user's own data, so nothing here is deleted for space.
+/// Every change is saved on the phone, and `MealPlanTable` takes it to the
+/// account. It is the user's own data, so nothing here is deleted for space.
 
 @ProviderFor(MealPlanStore)
 final mealPlanStoreProvider = MealPlanStoreProvider._();
@@ -22,16 +22,16 @@ final mealPlanStoreProvider = MealPlanStoreProvider._();
 /// planned meal has the same shape as a diary line: a day, a meal of the
 /// day and a dish; it just isn't eaten yet.
 ///
-/// Saved on the phone only, until the account has a table for it. It is
-/// the user's own data, so nothing here is deleted for space.
+/// Every change is saved on the phone, and `MealPlanTable` takes it to the
+/// account. It is the user's own data, so nothing here is deleted for space.
 final class MealPlanStoreProvider
     extends $NotifierProvider<MealPlanStore, List<MealLog>> {
   /// The meals planned for coming days, in the order they were planned. A
   /// planned meal has the same shape as a diary line: a day, a meal of the
   /// day and a dish; it just isn't eaten yet.
   ///
-  /// Saved on the phone only, until the account has a table for it. It is
-  /// the user's own data, so nothing here is deleted for space.
+  /// Every change is saved on the phone, and `MealPlanTable` takes it to the
+  /// account. It is the user's own data, so nothing here is deleted for space.
   MealPlanStoreProvider._()
     : super(
         from: null,
@@ -59,14 +59,14 @@ final class MealPlanStoreProvider
   }
 }
 
-String _$mealPlanStoreHash() => r'08845772c2d722d584695cdc1ad6592acfdf44d4';
+String _$mealPlanStoreHash() => r'acd97c07a390408a6701f9784a4a7559b57208d7';
 
 /// The meals planned for coming days, in the order they were planned. A
 /// planned meal has the same shape as a diary line: a day, a meal of the
 /// day and a dish; it just isn't eaten yet.
 ///
-/// Saved on the phone only, until the account has a table for it. It is
-/// the user's own data, so nothing here is deleted for space.
+/// Every change is saved on the phone, and `MealPlanTable` takes it to the
+/// account. It is the user's own data, so nothing here is deleted for space.
 
 abstract class _$MealPlanStore extends $Notifier<List<MealLog>> {
   List<MealLog> build();
