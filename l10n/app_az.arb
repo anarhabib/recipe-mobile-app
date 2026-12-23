@@ -3471,11 +3471,11 @@
   "@ownRecipeFollowersNote": {
     "description": "Under the choice Followers."
   },
-  "ownRecipeNeedsPhoto": "İzləyicilərə açmaq üçün yeməyin şəklini əlavə et.",
+  "ownRecipeNeedsPhoto": "Paylaşmaq üçün yeməyin şəklini əlavə et.",
   "@ownRecipeNeedsPhoto": {
     "description": "Over the save button when a shared recipe has no photo."
   },
-  "ownRecipesShared": "{count, plural, other{{count} reseptini izləyicilərin görür}}",
+  "ownRecipesShared": "{count, plural, other{{count} reseptini başqaları da görür}}",
   "@ownRecipesShared": {
     "description": "Under the title of the user's recipes when some are shared.",
     "placeholders": {
@@ -3698,6 +3698,198 @@
   "cookedReportThanks": "Bu şəkli daha görməyəcəksən.",
   "@cookedReportThanks": {
     "description": "The toast after reporting a photo."
+  },
+  "family": "Ailə",
+  "@family": {
+    "description": "The row on Profile and the page of the user's family."
+  },
+  "familyDetail": "Yalnız ailə görür",
+  "@familyDetail": {
+    "description": "Next to Family on Profile."
+  },
+  "familyLight": "Ailənin",
+  "@familyLight": {
+    "description": "The thin first line of the page's title, before the user has a family. The next line is familyBold."
+  },
+  "familyBold": "reseptləri",
+  "@familyBold": {
+    "description": "The bold second line, after familyLight."
+  },
+  "familyOurs": "Ailəmiz",
+  "@familyOurs": {
+    "description": "The thin first line of the title. The family's name is under it."
+  },
+  "familyAbout": "Nənənin dolması ailədə qalsın. Ailə qur və yaxınlarını dəvət et: \"Ailə\" seçdiyin reseptləri yalnız onlar görür.",
+  "@familyAbout": {
+    "description": "What a family is for, on the page without one."
+  },
+  "familyNeedAccount": "Ailə üçün hesabın və @adın olmalıdır. Dəvət linki ilə gəlmisənsə, sonra linkə yenidən toxun.",
+  "@familyNeedAccount": {
+    "description": "On the family page without an account."
+  },
+  "familyName": "Ailənin adı",
+  "@familyName": {
+    "description": "The label of the field."
+  },
+  "familyNameHint": "Məsələn, Nənəgil",
+  "@familyNameHint": {
+    "description": "The hint in the field for the family's name."
+  },
+  "familyNameMissing": "Ailəyə ad ver.",
+  "@familyNameMissing": {
+    "description": "Over the button when the name is empty."
+  },
+  "familyCreate": "Ailə qur",
+  "@familyCreate": {
+    "description": "The button that starts a family."
+  },
+  "familyCodeTitle": "Səni dəvət ediblər?",
+  "@familyCodeTitle": {
+    "description": "The title over the field for an invite code."
+  },
+  "familyCodeLabel": "Dəvət kodu",
+  "@familyCodeLabel": {
+    "description": "The label of the field."
+  },
+  "familyCodeHint": "10 hərf və rəqəm",
+  "@familyCodeHint": {
+    "description": "The hint in the field for the code."
+  },
+  "familyCodeMissing": "Kodda 10 hərf və rəqəm olmalıdır.",
+  "@familyCodeMissing": {
+    "description": "Under the field when the text can't be a code."
+  },
+  "familyJoin": "Qoşul",
+  "@familyJoin": {
+    "description": "The button that joins a family."
+  },
+  "familyJoinTitle": "\"{name}\" ailəsinə qoşulursan?",
+  "@familyJoinTitle": {
+    "description": "Asks before the user joins.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Nənəgil"
+      }
+    }
+  },
+  "familyJoinText": "Dəvət edən: @{handle}. {count, plural, other{İndi {count} nəfərdir.}} \"Ailə\" seçdiyin reseptləri onlar görəcək.",
+  "@familyJoinText": {
+    "description": "Under familyJoinTitle.",
+    "placeholders": {
+      "handle": {
+        "type": "String",
+        "example": "leyla"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "familyNotNow": "İndi yox",
+  "@familyNotNow": {
+    "description": "Closes the question without joining."
+  },
+  "familyCodeFailed": "Bu kod işləmir.",
+  "@familyCodeFailed": {
+    "description": "A toast's first sentence."
+  },
+  "familyCodeFailedMore": "Səhvdir və ya vaxtı keçib. Ailəndən yenisini istə.",
+  "@familyCodeFailedMore": {
+    "description": "The rest of the toast."
+  },
+  "familyFull": "Bu ailədə yer yoxdur.",
+  "@familyFull": {
+    "description": "A toast's first sentence."
+  },
+  "familyFullMore": "Bir ailədə ən çoxu {count} nəfər ola bilər.",
+  "@familyFullMore": {
+    "description": "The rest of the toast.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "familyAlready": "Artıq ailən var.",
+  "@familyAlready": {
+    "description": "A toast's first sentence, after an invite link."
+  },
+  "familyAlreadyMore": "Başqasına qoşulmaq üçün əvvəl bu ailədən çıx.",
+  "@familyAlreadyMore": {
+    "description": "The rest of the toast."
+  },
+  "familyInvite": "Ailəni dəvət et",
+  "@familyInvite": {
+    "description": "The owner's button that shares the invite code."
+  },
+  "familyInviteNote": "Kod 7 gün işləyir. Onu yalnız yaxınlarına göndər.",
+  "@familyInviteNote": {
+    "description": "Under the invite button."
+  },
+  "familyInviteText": "Nush-da \"{name}\" ailəsinə qoşul, reseptlərimiz bir yerdə olsun. Tətbiqdə Profil, sonra Ailə bölməsini aç və bu kodu yaz: {code}",
+  "@familyInviteText": {
+    "description": "The message the owner sends to their family.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Nənəgil"
+      },
+      "code": {
+        "type": "String",
+        "example": "k3x9m2pq7r"
+      }
+    }
+  },
+  "familyOwner": "Qurucu",
+  "@familyOwner": {
+    "description": "Under the name of who started the family."
+  },
+  "familyMe": "Sən",
+  "@familyMe": {
+    "description": "The user themselves among the members."
+  },
+  "familyNoRecipes": "Hələ resept yoxdur. Öz reseptini açıb \"Kim görür\" bölməsində \"Ailə\" seç.",
+  "@familyNoRecipes": {
+    "description": "In place of the family's recipes."
+  },
+  "familyLeave": "Ailədən çıx",
+  "@familyLeave": {
+    "description": "The button that leaves."
+  },
+  "familyLeaveTitle": "Ailədən çıxırsan?",
+  "@familyLeaveTitle": {
+    "description": "Asks before leaving."
+  },
+  "familyLeaveText": "Ailənin reseptlərini daha görməyəcəksən. Ailəyə açdığın reseptləri də yalnız sən görəcəksən.",
+  "@familyLeaveText": {
+    "description": "Under familyLeaveTitle."
+  },
+  "familyRemove": "Ailədən çıxar",
+  "@familyRemove": {
+    "description": "The owner's choice for a member."
+  },
+  "familyRemoveText": "Ailənin reseptlərini daha görməyəcək. Köhnə dəvət kodu da işləməyəcək.",
+  "@familyRemoveText": {
+    "description": "Under familyRemove."
+  },
+  "familySeeProfile": "Profilə bax",
+  "@familySeeProfile": {
+    "description": "The owner's other choice for a member."
+  },
+  "familySeeProfileText": "Adı, sözləri və paylaşdıqları",
+  "@familySeeProfileText": {
+    "description": "Under familySeeProfile."
+  },
+  "ownRecipeFamily": "Ailə",
+  "@ownRecipeFamily": {
+    "description": "The user's family sees the recipe."
+  },
+  "ownRecipeFamilyNote": "Yalnız ailənin üzvləri görür.",
+  "@ownRecipeFamilyNote": {
+    "description": "Under the choice Family."
   },
   "remix": "Remiks et",
   "@remix": {

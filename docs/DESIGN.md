@@ -189,6 +189,7 @@ The copy in the HTML is Azerbaijani, the app's main language, and matches `l10n/
   In Flutter, compute it instead of typing it: `outerRadius = innerRadius + padding + borderWidth` (add a helper `AppRadii.concentric(inner, gap)` in `lib/core/`).
 - Radius scale otherwise: chips and pill buttons 999 (stadium), bottom sheets 36 (top corners only).
 - Touch targets are at least 44 px. Round icon buttons are 46 px, the main CTA is 56 px tall, and nav items are 48 px.
+- **Empty states** (`EmptyNote`, `core/widgets/`): where content isn't there yet (nothing saved, nothing found), a 64 px olive-tint circle with an icon of what belongs there (28 px), one centered sentence and, when there is a next step, an ink pill button. No new animation: the page brings it in with `RiseIn`.
 - Shadows are soft and tinted olive, for example `BoxShadow(color: Color(0x2428380A), blurRadius: 24, offset: Offset(0, 10))`.
 
 ## 3b. Tablets and foldables (approved by Anar 2026-12-22)
@@ -399,6 +400,8 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 **Weekly challenge:** a slim glass line on Discover under the chips, 62 px tall, radius 31: a 44 px saffron circle with a flame icon, "Bu həftə: Qutab", "23 resept" and ›. It opens a `RecipeListPage` of the entries, most cooked first.
 
 **Profile rows** (Phase 8 adds them to the middle): Reseptlərim, Ailə (members as round photos, an invite link button, the family's recipes) and "Dostunu dəvət et" (the share sheet with the invite link).
+
+**Built (family, 2026-12-23), no canvas yet:** Profile → Ailə opens a light page above the tabs. Without a family: two-weight title "Ailənin / reseptləri", one line on what it is for, a name field with the ink "Ailə qur", and "Səni dəvət ediblər?" with a code field and "Qoşul". With one: "Ailəmiz / <name>", members as 60 px round photos (the owner is marked "Qurucu"), the ink "Ailəni dəvət et" for the owner with a line that the code works 7 days, then the family's recipes as photo cards. The leave button is the round one at the top right. "Kim görür" is Yalnız mən · Ailə · İzləyicilər; picking Ailə without a family opens this page.
 
 **Recipe web page** (`nush.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
 

@@ -65,8 +65,12 @@ abstract class OwnRecipe with _$OwnRecipe {
 
   bool get isShared => audience != RecipeAudience.onlyMe;
 
-  /// Whether followers can see it now: finished, and with a photo.
+  /// Whether others can see it now: finished, and with a photo.
   bool get isPublished => isShared && isComplete && photo != null && !isHidden;
+
+  /// Whether [others] can see it now.
+  bool isPublishedFor(RecipeAudience others) =>
+      isPublished && audience == others;
 
   /// Whether there is nothing in it worth keeping.
   bool get isEmpty =>

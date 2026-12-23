@@ -2755,8 +2755,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Your followers see $count recipes',
-      one: 'Your followers see $count recipe',
+      other: 'Others see $count recipes',
+      one: 'Others see $count recipe',
     );
     return '$_temp0';
   }
@@ -2936,6 +2936,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cookedReportThanks => 'You won\'t see this photo any more.';
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String get familyDetail => 'Only family sees it';
+
+  @override
+  String get familyLight => 'Family';
+
+  @override
+  String get familyBold => 'recipes';
+
+  @override
+  String get familyOurs => 'Our family';
+
+  @override
+  String get familyAbout =>
+      'Keep grandma\'s dolma in the family. Start a family and invite your close ones: only they see the recipes you share with \"Family\".';
+
+  @override
+  String get familyNeedAccount =>
+      'A family needs an account with a @name. If you came with an invite link, tap it again afterwards.';
+
+  @override
+  String get familyName => 'Family name';
+
+  @override
+  String get familyNameHint => 'For example, Grandma\'s';
+
+  @override
+  String get familyNameMissing => 'Give the family a name.';
+
+  @override
+  String get familyCreate => 'Start a family';
+
+  @override
+  String get familyCodeTitle => 'Were you invited?';
+
+  @override
+  String get familyCodeLabel => 'Invite code';
+
+  @override
+  String get familyCodeHint => '10 letters and digits';
+
+  @override
+  String get familyCodeMissing => 'The code has 10 letters and digits.';
+
+  @override
+  String get familyJoin => 'Join';
+
+  @override
+  String familyJoinTitle(String name) {
+    return 'Join the family \"$name\"?';
+  }
+
+  @override
+  String familyJoinText(String handle, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are',
+      one: '$count person is',
+    );
+    return 'Invited by @$handle. $_temp0 in it now. They will see the recipes you share with \"Family\".';
+  }
+
+  @override
+  String get familyNotNow => 'Not now';
+
+  @override
+  String get familyCodeFailed => 'This code doesn\'t work.';
+
+  @override
+  String get familyCodeFailedMore =>
+      'It is wrong or too old. Ask your family for a new one.';
+
+  @override
+  String get familyFull => 'This family is full.';
+
+  @override
+  String familyFullMore(int count) {
+    return 'A family can have at most $count people.';
+  }
+
+  @override
+  String get familyAlready => 'You already have a family.';
+
+  @override
+  String get familyAlreadyMore => 'Leave this one before you join another.';
+
+  @override
+  String get familyInvite => 'Invite family';
+
+  @override
+  String get familyInviteNote =>
+      'The code works for 7 days. Send it only to your family.';
+
+  @override
+  String familyInviteText(String name, String code) {
+    return 'Join our family \"$name\" on Nush, so our recipes are in one place. In the app open Profile, then Family, and type this code: $code';
+  }
+
+  @override
+  String get familyOwner => 'Owner';
+
+  @override
+  String get familyMe => 'You';
+
+  @override
+  String get familyNoRecipes =>
+      'No recipes yet. Open one of yours and choose \"Family\" under \"Who sees it\".';
+
+  @override
+  String get familyLeave => 'Leave the family';
+
+  @override
+  String get familyLeaveTitle => 'Leave the family?';
+
+  @override
+  String get familyLeaveText =>
+      'You won\'t see the family\'s recipes any more, and only you will see the ones you shared with it.';
+
+  @override
+  String get familyRemove => 'Remove from the family';
+
+  @override
+  String get familyRemoveText =>
+      'They won\'t see the family\'s recipes any more. The old invite code stops working too.';
+
+  @override
+  String get familySeeProfile => 'See profile';
+
+  @override
+  String get familySeeProfileText => 'Their name, words and recipes';
+
+  @override
+  String get ownRecipeFamily => 'Family';
+
+  @override
+  String get ownRecipeFamilyNote => 'Only the members of your family see it.';
 
   @override
   String get remix => 'Remix';

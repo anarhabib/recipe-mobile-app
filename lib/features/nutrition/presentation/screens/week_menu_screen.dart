@@ -8,6 +8,7 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/app_toast.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 import 'package:mise/features/nutrition/presentation/providers/week_menu_controller.dart';
@@ -79,7 +80,10 @@ class WeekMenuScreen extends ConsumerWidget {
           if (hasDishes)
             _Menu(key: ValueKey(state.variant), state: state)
           else
-            Text(texts.weekMenuNothing, style: AppTypography.body),
+            EmptyNote(
+              icon: Icons.calendar_month_outlined,
+              text: texts.weekMenuNothing,
+            ),
         ],
         loading: () => const [DiaryLoading()],
         error: (_, _) => [

@@ -61,6 +61,7 @@ class _MyPeopleState extends ConsumerState<MyPeople> {
           key: ValueKey(_list),
           people: ref.watch(peopleProvider(_list)),
           emptyText: _emptyOf(texts, _list),
+          emptyIcon: isBlocked ? Icons.block_rounded : Icons.group_outlined,
           actionOf: (person) => isBlocked
               ? UnblockButton(person: person)
               : FollowButton(person: person),

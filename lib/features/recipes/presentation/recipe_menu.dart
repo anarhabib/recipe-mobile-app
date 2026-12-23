@@ -15,11 +15,15 @@ import 'package:mise/features/recipes/presentation/widgets/recipe_menu_sheet.dar
 abstract final class RecipeMenu {
   /// The choices for the recipe with [recipeId], whose [post] is null when it
   /// isn't a friend's. Empty for the user's own, which has a pencil instead,
-  /// and for one that its author doesn't share any more.
+  /// and for one that its author doesn't share any more. A family recipe can
+  /// only be reported.
   static List<RecipeChoice> choicesFor(String recipeId, FriendRecipe? post) {
     // Everybody can open our recipes, so only those can be shared.
     if (!UserRecipeId.isUsers(recipeId)) return const [.remix, .share];
     if (post == null || post.recipe.isHidden) return const [];
+
+    // A family recipe stays in the family, so no copy of it is made.
+    if (post.isForFamily) return const [.report];
 
     return const [.remix, .report];
   }

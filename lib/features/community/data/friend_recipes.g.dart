@@ -8,7 +8,8 @@ part of 'friend_recipes.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// What the people the user follows have shared, the newest first. Saved on
+/// What the people the user follows and the family have shared, the newest
+/// first. Saved on
 /// the phone, so a friend's dish can be cooked without internet. The server
 /// sends at most 200, and the ones the user keeps somewhere.
 ///
@@ -17,14 +18,16 @@ part of 'friend_recipes.dart';
 @ProviderFor(FriendRecipes)
 final friendRecipesProvider = FriendRecipesProvider._();
 
-/// What the people the user follows have shared, the newest first. Saved on
+/// What the people the user follows and the family have shared, the newest
+/// first. Saved on
 /// the phone, so a friend's dish can be cooked without internet. The server
 /// sends at most 200, and the ones the user keeps somewhere.
 ///
 /// `FriendSync` decides when it is loaded.
 final class FriendRecipesProvider
     extends $NotifierProvider<FriendRecipes, List<FriendRecipe>> {
-  /// What the people the user follows have shared, the newest first. Saved on
+  /// What the people the user follows and the family have shared, the newest
+  /// first. Saved on
   /// the phone, so a friend's dish can be cooked without internet. The server
   /// sends at most 200, and the ones the user keeps somewhere.
   ///
@@ -58,7 +61,8 @@ final class FriendRecipesProvider
 
 String _$friendRecipesHash() => r'2eec601fbd7f3831861f2e65ffefe2902b4546b6';
 
-/// What the people the user follows have shared, the newest first. Saved on
+/// What the people the user follows and the family have shared, the newest
+/// first. Saved on
 /// the phone, so a friend's dish can be cooked without internet. The server
 /// sends at most 200, and the ones the user keeps somewhere.
 ///

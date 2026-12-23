@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/at_home_chip.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/features/pantry/domain/services/ingredient_search.dart';
 import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 
@@ -34,9 +34,9 @@ class PantryChips extends StatelessWidget {
     if (found.isEmpty) {
       return Semantics(
         liveRegion: true,
-        child: Text(
-          AppLocalizations.of(context).pantryNotFound,
-          style: AppTypography.body,
+        child: EmptyNote(
+          icon: Icons.search_off_rounded,
+          text: AppLocalizations.of(context).pantryNotFound,
         ),
       );
     }

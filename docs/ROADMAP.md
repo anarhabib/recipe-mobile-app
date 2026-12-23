@@ -247,7 +247,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [x] Dark mode (follows the phone; `design/screens/DarkMode.dc.html`).
 - [x] **Tablets and foldables** (Anar, 2026-12-22): two columns on an open foldable, two panes and the tab bar at the left on a tablet and an open iPhone Duo, How to make on a half-folded phone, and phones that stay upright. Rules: DESIGN.md §3b.
   - Still open: try it on a real tablet and foldable, and build with the iOS 27.1 SDK (Xcode 27.1). An older SDK leaves part of the Duo's inner screen empty.
-- [ ] Empty states.
+- [x] Empty states: one look for all of them (`EmptyNote`, DESIGN.md §3).
 - [ ] Have native speakers check all Azerbaijani and Russian texts.
 - [x] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b. Done (2026-12-20, from the cloud): a card above the Basket's list, "Səbətə at" adds the plan's recipes.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).
@@ -298,11 +298,11 @@ Design first: every screen here is in DESIGN.md §8 and gets its HTML reference 
 - [ ] **Check photos on the server** (Anar, 2026-12-23: not now, if the app does well): OpenAI's free moderation finds nudity and violence, also in profile photos. It needs an OpenAI key. This, or something like it, must work **before sharing with everyone opens**. Gemini's free plan can't be used: its terms forbid apps that people under 18 are likely to use, and sending personal information.
 - [x] **"Siyahıda yoxdur?"**: a link in the ingredient search that sends us the name of a missing ingredient, into the table `ingredient_requests`. Done (2026-12-23).
 - [x] **Profile and follow** (2026-12-23): a public profile (`@name`, photo, short bio, recipes) and a follow button, finding people by name, a **Dostlardan** chip on Discover with the recipes of the people you follow, and blocking. Recipes can be for me or for my followers. How often recipes were cooked comes with "I cooked it too", badges with the challenge.
-- [ ] **Who sees it**, the rest ("for me" and "followers" are done): each recipe is for me, family, followers or everyone. A new account shares with followers only. It becomes `trusted`, and can share with everyone, after 7 days and 3 published recipes without an upheld report.
+- [ ] **Who sees it**, the rest ("for me", "family" and "followers" are done): each recipe is for me, family, followers or everyone ("everyone" is the missing one). A new account shares with followers only. It becomes `trusted`, and can share with everyone, after 7 days and 3 published recipes without an upheld report.
 - [x] **Report and auto-hide** (2026-12-23): a report sheet (not food, offensive, spam, stolen photo). Three reports from different people hide the post until Anar looks at it in the Supabase dashboard. What someone reported is hidden for them at once. With block, the food check and a contact email this covers Apple's rules for user content (guideline 1.2).
 - [x] **I cooked it too** (2026-12-23): after Done in How to make, the share sheet (3.9) also offers "Nush-da paylaş". The photo goes through the same check and shows in a strip on the recipe, with "14 nəfər bişirib". Photos are for followers only until the server checks them.
 - [x] **Remix** (2026-12-23): ⋯ on Recipe detail → "Remiks et" opens the form filled with a friend's recipe or one of ours, without the photo, as "Yalnız mən". `remix_of` keeps "Remiks: @leyla" (or "Nush reseptinin remiksi") on it.
-- [ ] **Family recipes:** a family group joined by an invite link; "Nənəmin dolması" is seen only by its members.
+- [x] **Family recipes** (2026-12-23): a family group joined by an invite code (the invite link comes with the website); "Nənəmin dolması" is seen only by its members. Free, not part of Plus.
 - [ ] **Recipe pages, story cards and invites:** every public user recipe gets its `nush.pages.dev/r/…` page (Phase 6), and the story cards from 3.9 to 3.11 show the author's `@name` next to the logo. Each user has an invite link (`nush.pages.dev/i/<code>`); a friend who joins gives the inviter a bonus (a badge now, a Plus week once Phase 9 exists).
 - [ ] **Weekly challenge and badges:** "Bu həftə: qutab" as a slim card on Discover; the most cooked entries show there. Badges on the profile, such as the first recipe or 10 cooks.
 - Not planned yet: direct messages. They are the hardest part to keep safe, so they wait until the community needs them.

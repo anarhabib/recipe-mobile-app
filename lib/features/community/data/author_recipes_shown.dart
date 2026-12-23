@@ -2,6 +2,7 @@ import 'package:mise/features/community/data/friend_cards.dart';
 import 'package:mise/features/community/data/hidden_content.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
+import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,7 +20,9 @@ Future<List<Recipe>> authorRecipesShown(
     final hidden = await ref.watch(hiddenContentProvider.future);
     final sharedIds = {
       for (final own in ref.watch(ownRecipesProvider))
-        if (own.isPublished && !hidden.containsKey(own.id)) own.recipeId,
+        if (own.isPublishedFor(RecipeAudience.followers) &&
+            !hidden.containsKey(own.id))
+          own.recipeId,
     };
     final recipes = await ref.watch(ownRecipeCardsProvider.future);
 

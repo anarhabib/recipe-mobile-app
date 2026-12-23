@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
@@ -46,9 +46,9 @@ class SearchResults extends ConsumerWidget {
               : null,
         ),
         if (found.isEmpty)
-          Text(
-            AppLocalizations.of(context).searchNothingFound,
-            style: AppTypography.body,
+          EmptyNote(
+            icon: Icons.search_off_rounded,
+            text: AppLocalizations.of(context).searchNothingFound,
           )
         else
           RecipeCardColumn(

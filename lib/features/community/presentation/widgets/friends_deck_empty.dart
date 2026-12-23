@@ -5,9 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/domain/entities/people_list.dart';
 import 'package:mise/features/community/presentation/widgets/need_account.dart';
@@ -28,21 +26,13 @@ class FriendsDeckEmpty extends ConsumerWidget {
     final texts = AppLocalizations.of(context);
     final following = ref.watch(peopleProvider(PeopleList.following)).value;
 
-    return Column(
-      crossAxisAlignment: .start,
-      spacing: AppSpacing.gap18,
-      children: [
-        Text(
-          following?.isEmpty ?? false
-              ? texts.friendsDeckNobody
-              : texts.friendsDeckEmpty,
-          style: AppTypography.body,
-        ),
-        InkPillButton(
-          label: texts.friendsFind,
-          onTap: () => unawaited(context.pushNamed(AppRoute.friends.name)),
-        ),
-      ],
+    return EmptyNote(
+      icon: Icons.group_outlined,
+      text: following?.isEmpty ?? false
+          ? texts.friendsDeckNobody
+          : texts.friendsDeckEmpty,
+      actionLabel: texts.friendsFind,
+      onAction: () => unawaited(context.pushNamed(AppRoute.friends.name)),
     );
   }
 }
