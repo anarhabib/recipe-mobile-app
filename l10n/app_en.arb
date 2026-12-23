@@ -763,5 +763,11 @@
   "familySeeProfile": "See profile",
   "familySeeProfileText": "Their name, words and recipes",
   "ownRecipeFamily": "Family",
-  "ownRecipeFamilyNote": "Only the members of your family see it."
+  "ownRecipeFamilyNote": "Only the members of your family see it.",
+  "dishOfWeek": "This week: {dish}",
+  "dishOfWeekFirst": "Be the first to cook it",
+  "badgeFirstCook": "First dish",
+  "badgeTenCooks": "10 dishes",
+  "badgeFirstRecipe": "First recipe",
+  "badgePopular": "Cooked 10 times"
 }

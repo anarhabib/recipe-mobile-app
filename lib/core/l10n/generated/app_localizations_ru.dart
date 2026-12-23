@@ -3143,4 +3143,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ownRecipeFamilyNote => 'Видят только члены твоей семьи.';
+
+  @override
+  String dishOfWeek(String dish) {
+    return 'На этой неделе: $dish';
+  }
+
+  @override
+  String get dishOfWeekFirst => 'Приготовьте первым';
+
+  @override
+  String get badgeFirstCook => 'Первое блюдо';
+
+  @override
+  String get badgeTenCooks => '10 блюд';
+
+  @override
+  String get badgeFirstRecipe => 'Первый рецепт';
+
+  @override
+  String get badgePopular => 'Готовили 10 раз';
 }
