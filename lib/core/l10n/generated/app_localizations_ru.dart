@@ -2780,10 +2780,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count рецепта видят подписчики',
-      many: '$count рецептов видят подписчики',
-      few: '$count рецепта видят подписчики',
-      one: '$count рецепт видят подписчики',
+      other: 'Другие видят $count рецепта',
+      many: 'Другие видят $count рецептов',
+      few: 'Другие видят $count рецепта',
+      one: 'Другие видят $count рецепт',
     );
     return '$_temp0';
   }
@@ -2972,6 +2972,150 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cookedReportThanks => 'Это фото вы больше не увидите.';
+
+  @override
+  String get family => 'Семья';
+
+  @override
+  String get familyDetail => 'Видит только семья';
+
+  @override
+  String get familyLight => 'Семейные';
+
+  @override
+  String get familyBold => 'рецепты';
+
+  @override
+  String get familyOurs => 'Наша семья';
+
+  @override
+  String get familyAbout =>
+      'Пусть бабушкина долма останется в семье. Создай семью и пригласи близких: рецепты с выбором «Семья» увидят только они.';
+
+  @override
+  String get familyNeedAccount =>
+      'Для семьи нужен аккаунт и @имя. Если тебя пригласили по ссылке, потом нажми на неё ещё раз.';
+
+  @override
+  String get familyName => 'Название семьи';
+
+  @override
+  String get familyNameHint => 'Например, Бабушкины';
+
+  @override
+  String get familyNameMissing => 'Дай семье название.';
+
+  @override
+  String get familyCreate => 'Создать семью';
+
+  @override
+  String get familyCodeTitle => 'Тебя пригласили?';
+
+  @override
+  String get familyCodeLabel => 'Код приглашения';
+
+  @override
+  String get familyCodeHint => '10 букв и цифр';
+
+  @override
+  String get familyCodeMissing => 'В коде 10 букв и цифр.';
+
+  @override
+  String get familyJoin => 'Присоединиться';
+
+  @override
+  String familyJoinTitle(String name) {
+    return 'Присоединиться к семье «$name»?';
+  }
+
+  @override
+  String familyJoinText(String handle, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сейчас там $count человека.',
+      many: 'Сейчас там $count человек.',
+      few: 'Сейчас там $count человека.',
+      one: 'Сейчас там $count человек.',
+    );
+    return 'Приглашает @$handle. $_temp0 Они увидят рецепты, которые ты откроешь для семьи.';
+  }
+
+  @override
+  String get familyNotNow => 'Не сейчас';
+
+  @override
+  String get familyCodeFailed => 'Этот код не работает.';
+
+  @override
+  String get familyCodeFailedMore =>
+      'Он неверный или устарел. Попроси у семьи новый.';
+
+  @override
+  String get familyFull => 'В этой семье нет места.';
+
+  @override
+  String familyFullMore(int count) {
+    return 'В семье может быть не больше $count человек.';
+  }
+
+  @override
+  String get familyAlready => 'У тебя уже есть семья.';
+
+  @override
+  String get familyAlreadyMore =>
+      'Чтобы присоединиться к другой, сначала выйди из этой.';
+
+  @override
+  String get familyInvite => 'Пригласить семью';
+
+  @override
+  String get familyInviteNote =>
+      'Код действует 7 дней. Отправляй его только близким.';
+
+  @override
+  String familyInviteText(String name, String code) {
+    return 'Присоединяйся к нашей семье «$name» в Nush, чтобы наши рецепты были в одном месте. В приложении открой Профиль, потом Семья и введи этот код: $code';
+  }
+
+  @override
+  String get familyOwner => 'Создатель';
+
+  @override
+  String get familyMe => 'Ты';
+
+  @override
+  String get familyNoRecipes =>
+      'Рецептов пока нет. Открой свой рецепт и в разделе «Кто видит» выбери «Семья».';
+
+  @override
+  String get familyLeave => 'Выйти из семьи';
+
+  @override
+  String get familyLeaveTitle => 'Выйти из семьи?';
+
+  @override
+  String get familyLeaveText =>
+      'Ты больше не увидишь рецепты семьи, а те, что ты для неё открыл(а), будешь видеть только ты.';
+
+  @override
+  String get familyRemove => 'Удалить из семьи';
+
+  @override
+  String get familyRemoveText =>
+      'Больше не увидит рецепты семьи. Старый код приглашения тоже перестанет работать.';
+
+  @override
+  String get familySeeProfile => 'Открыть профиль';
+
+  @override
+  String get familySeeProfileText => 'Имя, описание и рецепты';
+
+  @override
+  String get ownRecipeFamily => 'Семья';
+
+  @override
+  String get ownRecipeFamilyNote => 'Видят только члены твоей семьи.';
 
   @override
   String dishOfWeek(String dish) {

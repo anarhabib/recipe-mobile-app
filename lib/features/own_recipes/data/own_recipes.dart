@@ -104,6 +104,19 @@ class OwnRecipes extends _$OwnRecipes {
     }
   }
 
+  /// Makes the family's recipes private again, once the user has left it.
+  void takeFromFamily() {
+    if (!state.any((recipe) => recipe.audience == .family)) return;
+
+    _save([
+      for (final recipe in state)
+        if (recipe.audience == .family)
+          recipe.copyWith(audience: .onlyMe)
+        else
+          recipe,
+    ]);
+  }
+
   /// Takes over the list from the account.
   void replaceAll(List<OwnRecipe> recipes) => _save(recipes);
 
