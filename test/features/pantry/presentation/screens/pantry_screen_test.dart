@@ -94,6 +94,26 @@ void main() {
     expect(phone.read(StoreKey.ownItems), '[]');
   });
 
+  testWidgets('the level keeps to the right edge while it changes', (
+    tester,
+  ) async {
+    await openApp(tester, route: AppRoute.pantry, store: phoneWith('["eggs"]'));
+    // The app opens with animations off; this test is about one.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
+    await tester.pumpAndSettle();
+    final edge = tester.getTopRight(find.text('Var')).dx;
+
+    await tester.tap(find.text('Var'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Az qalıb'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+
+    expect(tester.getTopRight(find.text('Var')).dx, moreOrLessEquals(edge));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('search finds what to add', (tester) async {
     await openApp(tester, route: AppRoute.pantry);
     await openSheet(tester);
