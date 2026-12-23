@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mise/core/env/env.dart';
+import 'package:mise/core/photos/account_photo_headers.dart';
 import 'package:mise/core/photos/own_photo_files.dart';
 import 'package:mise/core/photos/own_photo_name.dart';
 import 'package:mise/core/photos/own_photo_remote.dart';
@@ -47,14 +48,9 @@ ImageProvider _ownFromAccount(String file) {
 /// A photo in the private bucket. Only its author and their followers can
 /// open it, so the request says who asks.
 ImageProvider _fromAccount(String path) {
-  final session = Supabase.instance.client.auth.currentSession;
-
   return CachedNetworkImageProvider(
     '$_storage/authenticated/${SupabaseOwnPhotoRemote.bucket}/$path',
-    headers: {
-      'apikey': Env.supabasePublishableKey,
-      if (session != null) 'Authorization': 'Bearer ${session.accessToken}',
-    },
+    headers: accountPhotoHeaders(),
     cacheManager: PhotoCache.manager,
   );
 }

@@ -6,15 +6,16 @@ import 'package:mise/core/widgets/light_sheet.dart';
 import 'package:mise/core/widgets/section_title.dart';
 import 'package:mise/core/widgets/sheet_grab.dart';
 
-/// The menu of somebody else's profile. Gives true when the user wants to
-/// block them.
-Future<bool> askToBlock(BuildContext context, String handle) async {
-  final wants = await showLightSheet<bool>(context, BlockSheet(handle: handle));
+/// What can be done about somebody.
+enum AuthorChoice { report, block }
 
-  return wants ?? false;
+/// The menu of somebody else's profile. Gives null when the user picks
+/// nothing.
+Future<AuthorChoice?> showAuthorMenu(BuildContext context, String handle) {
+  return showLightSheet(context, AuthorMenuSheet(handle: handle));
 }
 
-class BlockSheet extends StatelessWidget {
+class AuthorMenuSheet extends StatelessWidget {
   const new({required this.handle, super.key});
 
   final String handle;
@@ -39,10 +40,16 @@ class BlockSheet extends StatelessWidget {
           const SheetGrab(),
           SectionTitle('@$handle'),
           AddChoiceRow(
+            icon: Icons.flag_outlined,
+            title: texts.report,
+            text: texts.reportProfileText,
+            onTap: () => Navigator.of(context).pop(AuthorChoice.report),
+          ),
+          AddChoiceRow(
             icon: Icons.block_rounded,
             title: texts.authorBlock,
             text: texts.authorBlockText,
-            onTap: () => Navigator.of(context).pop(true),
+            onTap: () => Navigator.of(context).pop(AuthorChoice.block),
           ),
         ],
       ),

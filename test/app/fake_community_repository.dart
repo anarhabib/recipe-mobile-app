@@ -2,8 +2,10 @@ import 'package:mise/core/errors/failure.dart';
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/features/community/domain/entities/author_profile.dart';
 import 'package:mise/features/community/domain/entities/friend_recipe.dart';
+import 'package:mise/features/community/domain/entities/hidden_reason.dart';
 import 'package:mise/features/community/domain/entities/people_list.dart';
 import 'package:mise/features/community/domain/entities/person.dart';
+import 'package:mise/features/community/domain/entities/report.dart';
 import 'package:mise/features/community/domain/repositories/community_repository.dart';
 
 /// A server with some other users. Following and blocking change it, and
@@ -15,6 +17,10 @@ class FakeCommunityRepository implements CommunityRepository {
   List<FriendRecipe> posts;
   final Set<String> followed = {};
   final Set<String> blocked = {};
+  final List<Report> reports = [];
+
+  /// What others don't see of the user of the app.
+  Map<String, HiddenReason> hidden = {};
 
   /// When it is set, every request fails with it.
   Failure? failure;
@@ -78,7 +84,9 @@ class FakeCommunityRepository implements CommunityRepository {
     return _answer(
       () => [
         for (final post in posts)
-          if (followed.contains(post.authorId)) post,
+          if (followed.contains(post.authorId) &&
+              !reports.any((it) => it.recipeId == post.recipe.id))
+            post,
       ],
     );
   }
@@ -100,6 +108,19 @@ class FakeCommunityRepository implements CommunityRepository {
   @override
   Future<Result<void>> unblock(String userId) async =>
       _answer(() => blocked.remove(userId));
+
+  @override
+  Future<Result<void>> report(Report report) async => _answer(() {
+    reports.add(report);
+    if (report.recipeId != Report.wholeProfile) return;
+
+    blocked.add(report.authorId);
+    followed.remove(report.authorId);
+  });
+
+  @override
+  Future<Result<Map<String, HiddenReason>>> hiddenContent() async =>
+      _answer(() => hidden);
 
   @override
   Future<Result<void>> saveProfile({

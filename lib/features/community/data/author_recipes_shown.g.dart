@@ -72,7 +72,7 @@ final class AuthorRecipesShownProvider
 }
 
 String _$authorRecipesShownHash() =>
-    r'989198c50e0aadf53db47bd9ba59774f8a20ea1f';
+    r'2b3da67577e46793a4e61ad68fd513b86d633d5f';
 
 /// The recipes on the profile of the user with [authorId], the newest first.
 /// The user's own profile ([isMe]) shows what their followers see.

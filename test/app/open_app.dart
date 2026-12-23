@@ -32,6 +32,7 @@ import 'package:mise/features/nutrition/data/repositories/meal_log_repository_pr
 import 'package:mise/features/nutrition/domain/goal_notifier.dart';
 import 'package:mise/features/nutrition/domain/repositories/ingredient_request_repository.dart';
 import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:mise/features/own_recipes/data/food_check.dart';
 import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
 import 'package:mise/features/profile/data/avatar_maker.dart';
 import 'package:mise/features/profile/data/avatar_source.dart';
@@ -105,8 +106,8 @@ void usePhone(WidgetTester tester) {
 /// [pickOwnPhoto] replaces the camera and the gallery for own recipes.
 /// [feedback] replaces where feedback about recipes goes, and [community]
 /// the server with other users. [makeAvatar] replaces how a profile photo is
-/// made small. [ingredientRequests] replaces where missing ingredient
-/// names go.
+/// made small. [labelPhoto] replaces the phone's look at a photo of food.
+/// [ingredientRequests] replaces where missing ingredient names go.
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
@@ -134,6 +135,7 @@ Widget testApp({
   RecipeFeedbackRepository? feedback,
   CommunityRepository? community,
   AvatarMaker? makeAvatar,
+  PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
 }) {
@@ -192,6 +194,9 @@ Widget testApp({
       avatarMakerProvider.overrideWithValue(
         makeAvatar ?? (photo) async => photo,
       ),
+      photoLabelerProvider.overrideWithValue(
+        labelPhoto ?? (jpeg) async => null,
+      ),
       if (stories != null) storySharerProvider.overrideWithValue(stories),
       if (clock != null) clockProvider.overrideWithValue(clock),
       if (mealLogs != null)
@@ -237,6 +242,7 @@ Future<void> openApp(
   RecipeFeedbackRepository? feedback,
   CommunityRepository? community,
   AvatarMaker? makeAvatar,
+  PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
 }) async {
@@ -265,6 +271,7 @@ Future<void> openApp(
       feedback: feedback,
       community: community,
       makeAvatar: makeAvatar,
+      labelPhoto: labelPhoto,
       ingredientRequests: ingredientRequests,
       features: features,
     ),

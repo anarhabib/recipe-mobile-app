@@ -48,6 +48,9 @@ kotlin {
 }
 
 dependencies {
+    // Tells whether there is food in a photo. The model stays in Google Play
+    // services: 0.2 MB here instead of 5.7.
+    implementation("com.google.android.gms:play-services-mlkit-image-labeling:16.0.8")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 

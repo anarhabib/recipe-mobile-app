@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/errors/failure.dart';
+import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
@@ -33,6 +35,7 @@ class _EditProfileSheetState extends ConsumerState<EditProfileSheet> {
   late final _name = TextEditingController(text: widget.profile.displayName);
   late final _bio = TextEditingController(text: widget.profile.bio);
   var _isSaving = false;
+  var _hasBadWords = false;
 
   @override
   void dispose() {
@@ -43,19 +46,25 @@ class _EditProfileSheetState extends ConsumerState<EditProfileSheet> {
 
   Future<void> _save() async {
     setState(() => _isSaving = true);
-    final isDone = await ref
+    final result = await ref
         .read(communityActionsProvider)
         .saveProfile(displayName: _name.text.trim(), bio: _bio.text.trim());
     if (!mounted) return;
-    if (isDone) return Navigator.of(context).pop();
+    if (result is Ok) return Navigator.of(context).pop();
 
-    setState(() => _isSaving = false);
-    sayCommunityFailed(context);
+    final hasBadWords =
+        result is Err<void> && result.failure is BadWordsFailure;
+    setState(() {
+      _isSaving = false;
+      _hasBadWords = hasBadWords;
+    });
+    if (!hasBadWords) sayCommunityFailed(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
     // The sheet stays above the keyboard.
     final bottom =
         MediaQuery.paddingOf(context).bottom +
@@ -88,10 +97,13 @@ class _EditProfileSheetState extends ConsumerState<EditProfileSheet> {
             maxLength: ProfileRules.maxBioLength,
             maxLines: ProfileTextField.bioLines,
           ),
-          Text(
-            texts.profilePublicNote,
-            style: AppTypography.caption.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+          Semantics(
+            liveRegion: _hasBadWords,
+            child: Text(
+              _hasBadWords ? texts.profileBadWords : texts.profilePublicNote,
+              style: AppTypography.caption.copyWith(
+                color: _hasBadWords ? colors.error : colors.onSurfaceVariant,
+              ),
             ),
           ),
           AccountButton(

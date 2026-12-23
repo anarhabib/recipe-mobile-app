@@ -12,7 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class AvatarRemote {
   const new(this._client);
 
-  /// Long names that nobody can guess: the bucket is public.
+  /// Long names that nobody can guess.
   static const _nameLength = 24;
   static const _letters = 'abcdefghijklmnopqrstuvwxyz0123456789';
   static final _random = Random.secure();

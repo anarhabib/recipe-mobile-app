@@ -47,6 +47,14 @@ final class NotFoundFailure extends Failure {
   String toString() => 'NotFoundFailure($id)';
 }
 
+/// A text for others has a word that isn't allowed.
+final class BadWordsFailure extends Failure {
+  const new([super.cause]);
+
+  @override
+  String toString() => 'BadWordsFailure($cause)';
+}
+
 /// The server refused something about the account, such as a wrong password.
 final class AccountFailure extends Failure {
   const new(this.problem, [super.cause]);
