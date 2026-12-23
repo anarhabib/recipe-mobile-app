@@ -434,6 +434,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** 500-recipe goal, batch 1: 12 recipes with free photos, nutrition from ingredients, three languages (118 in all).
 - 2026-12-23 (cloud): website, privacy policy, recipe pages, invitation and family links. The web tests and the tests of links, stories, community and profile pass.
 - **2026-12-23:** Third line on each Welcome page and a fourth page for Nush Plus, from the cloud. Analyze clean, the Welcome tests pass. Looked at rendered pages in three languages at 390 × 844 and 360 × 640 (white text at least 4.5:1 there), not run on a phone.
 - **2026-12-23:** Empty states (Phase 6) from the cloud: `EmptyNote` replaces the bare sentences on Favorites (now with "Resept seç"), Basket, My recipes, Diary, friends lists, a profile without recipes, Search, My pantry, the week menu and the empty Discover decks. No new texts. Analyze clean, screen and app tests pass. Not run on a phone.
@@ -514,4 +515,3 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **2026-12-18:** Task 2.3 done on `feat/theme-tokens`: both fonts and all of `lib/core/theme/`, with tests. Checked on the emulator that `Hər mətbəx`, Russian text, font weights and timer digits look right. Merged into `main` and pushed to GitHub.
 - **2026-12-18:** Task 2.2 done: folders from `docs/ARCHITECTURE.md` §3, each with a short README. Anar asked not to be stopped after every step, so do a task's steps in a row and explain at the end. Committing still waits for Anar.
 - **2026-12-18:** Read all docs and designs. Added the Dart code style rules, the three-language rules and this handoff. Linked the GitHub repo. Task 2.1 done: app packages, developer tools and strict lints; analyze, test and an Android debug build pass. The first build installed Android SDK Platform 35 and CMake 3.22.1 on drive F. All work is committed, and every commit uses GitHub's private email address.
-| 2026-12-23 | 500-recipe goal, batch 1: 12 recipes with free photos, nutrition from ingredients, three languages (118 in all). |
