@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 void main() {
   Future<void> pumpPressable(

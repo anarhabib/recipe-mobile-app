@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/core/widgets/dish_mesh.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/core/widgets/dish_mesh.dart';
 
 /// A dish's real photo as a round plate with a light ring
 /// (`docs/DESIGN.md` §1d). Photos never spin.

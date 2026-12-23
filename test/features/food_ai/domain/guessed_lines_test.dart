@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:mise/features/food_ai/domain/services/guessed_lines.dart';
-import 'package:mise/features/food_ai/domain/services/portion_steps.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/services/guessed_lines.dart';
+import 'package:nush/features/food_ai/domain/services/portion_steps.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 import '../../../app/seeded_recipe_repository.dart';
 

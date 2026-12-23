@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/sync/account_sync.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/sync/sync_remote.dart';
-import 'package:mise/features/nutrition/data/body_profile_store.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/domain/entities/body_profile.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
+import 'package:nush/app/sync/account_sync.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/sync/sync_remote.dart';
+import 'package:nush/features/nutrition/data/body_profile_store.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/domain/entities/body_profile.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/profile/data/repositories/account_repository_provider.dart';
 
 import '../fake_account_repository.dart';
 import '../fake_sync_remote.dart';

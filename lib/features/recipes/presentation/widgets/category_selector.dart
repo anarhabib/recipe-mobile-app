@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/recipe_photo.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_chip.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_collage.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/recipe_photo.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_chip.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_collage.dart';
 
 /// The row of meal categories on Discover. It scrolls sideways.
 class CategorySelector extends StatelessWidget {

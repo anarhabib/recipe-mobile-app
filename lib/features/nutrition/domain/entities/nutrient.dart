@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/services/daily_values.dart';
+import 'package:nush/features/recipes/domain/services/daily_values.dart';
 
 /// What a day's goal can be set for. Calories are in kcal, the others in
 /// grams.

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ring_calories.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ring_calories.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 /// Energy, protein and fiber as three rings inside each other (animation 19)
 /// around the day's calories.

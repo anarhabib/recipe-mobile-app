@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
-import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/profile/domain/repositories/account_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
+import 'package:nush/features/profile/domain/entities/sign_in_provider.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/profile/domain/repositories/account_repository.dart';
 
 const anna = SignedInUser(id: 'anna-id', email: 'anna@example.com');
 

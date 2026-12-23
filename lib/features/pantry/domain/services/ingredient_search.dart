@@ -1,6 +1,6 @@
-import 'package:mise/core/l10n/alphabet_order.dart';
-import 'package:mise/core/l10n/search_key.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/alphabet_order.dart';
+import 'package:nush/core/l10n/search_key.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// Finds ingredients by name.
 abstract final class IngredientSearch {

@@ -1,6 +1,6 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/basket/domain/repositories/basket_repository.dart';
 
 /// A basket with 10 things to buy for two real seed recipes.
 class ExampleBasket implements BasketRepository {

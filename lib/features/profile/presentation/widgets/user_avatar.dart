@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/profile/data/avatar_source.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/profile/data/avatar_source.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// The user's round photo. Without one, or until it has loaded, the first
 /// letter of the name stands there.

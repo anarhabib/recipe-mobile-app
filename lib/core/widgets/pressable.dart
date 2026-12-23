@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
 
 /// Makes [child] a button that shrinks a little while a finger is on it
 /// and springs back softly (animation 29 in `docs/DESIGN.md`).

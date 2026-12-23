@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:mise/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_colors.dart';
 
 /// The soft mesh gradient behind every light screen (`docs/DESIGN.md` §0):
 /// three large glows that fade out on a calm off-white.

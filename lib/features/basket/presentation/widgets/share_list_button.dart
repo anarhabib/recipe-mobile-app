@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// Shares the list with any app: a glass circle as tall as the WhatsApp
 /// button next to it.

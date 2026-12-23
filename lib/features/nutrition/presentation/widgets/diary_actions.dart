@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
 
 /// What the Diary's days, meals and planned meals do, handed down from the
 /// screen.

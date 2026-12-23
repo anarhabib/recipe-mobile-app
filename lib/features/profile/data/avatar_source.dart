@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/photos/account_photo_headers.dart';
-import 'package:mise/core/photos/photo_cache.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/core/photos/account_photo_headers.dart';
+import 'package:nush/core/photos/photo_cache.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'avatar_source.g.dart';

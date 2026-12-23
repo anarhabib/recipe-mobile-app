@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/delayed_curve.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/delayed_curve.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
 
 /// One digit of a `RollingNumber`. It rolls from the old digit to the new
 /// one through the digits between them, and from 0 when it first appears.

@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
-import 'package:mise/features/basket/presentation/widgets/plan_to_basket_card.dart';
-import 'package:mise/features/nutrition/data/dtos/meal_log_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_row.dart';
+import 'package:nush/features/basket/presentation/widgets/plan_to_basket_card.dart';
+import 'package:nush/features/nutrition/data/dtos/meal_log_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
 
 import '../../../../app/open_app.dart';
 

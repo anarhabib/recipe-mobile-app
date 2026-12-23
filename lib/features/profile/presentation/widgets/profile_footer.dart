@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/links/nush_site.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/utils/link_opener.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
-import 'package:mise/features/profile/presentation/widgets/quiet_link.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/links/nush_site.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/utils/link_opener.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/profile/presentation/widgets/photo_credits_link.dart';
+import 'package:nush/features/profile/presentation/widgets/quiet_link.dart';
 
 /// The small links at the bottom of Profile: the photo credits, and once the
 /// website is online the privacy policy and the terms.

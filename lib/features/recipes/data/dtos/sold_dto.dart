@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/pack_kind.dart';
-import 'package:mise/features/recipes/domain/entities/pack_unit.dart';
-import 'package:mise/features/recipes/domain/entities/sold_as.dart';
+import 'package:nush/features/recipes/domain/entities/pack_kind.dart';
+import 'package:nush/features/recipes/domain/entities/pack_unit.dart';
+import 'package:nush/features/recipes/domain/entities/sold_as.dart';
 
 part 'sold_dto.freezed.dart';
 part 'sold_dto.g.dart';

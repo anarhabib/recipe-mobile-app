@@ -1,17 +1,17 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/domain/services/sign_in_rules.dart';
-import 'package:mise/features/profile/presentation/back_to_profile.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
-import 'package:mise/features/profile/presentation/widgets/account_header.dart';
-import 'package:mise/features/profile/presentation/widgets/account_problem_note.dart';
-import 'package:mise/features/profile/presentation/widgets/password_field.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/domain/services/sign_in_rules.dart';
+import 'package:nush/features/profile/presentation/back_to_profile.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/features/profile/presentation/widgets/account_header.dart';
+import 'package:nush/features/profile/presentation/widgets/account_problem_note.dart';
+import 'package:nush/features/profile/presentation/widgets/password_field.dart';
 
 /// Opens after the link in the "forgot password" email. Once the password
 /// is saved, the app closes the page (`accountSteps`).

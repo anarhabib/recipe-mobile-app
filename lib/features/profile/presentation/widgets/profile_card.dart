@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
 
 /// A light glass card on the mesh gradient (`docs/DESIGN.md` §0).
 class ProfileCard extends StatelessWidget {

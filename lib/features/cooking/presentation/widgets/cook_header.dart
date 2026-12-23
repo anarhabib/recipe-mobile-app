@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_progress_bar.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_progress_bar.dart';
 
 /// The top of How to make: the progress bar over the [topBar].
 class CookHeader extends StatelessWidget {

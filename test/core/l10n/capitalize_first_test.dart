@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
 
 void main() {
   test('makes the first letter a capital', () {

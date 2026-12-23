@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_layout.dart';
 
 /// Dark at the top and the bottom of a Welcome photo, clear in the middle.
 /// On a short screen the two shades lie over each other, without an edge.

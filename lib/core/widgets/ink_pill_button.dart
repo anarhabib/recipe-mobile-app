@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// A small ink button, as wide as its text, for notes such as an error on
 /// Discover or the plan on the Basket.

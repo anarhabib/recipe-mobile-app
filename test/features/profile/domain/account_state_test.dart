@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
 
 void main() {
   AccountState accountOf({String? fullName, String? handle}) {

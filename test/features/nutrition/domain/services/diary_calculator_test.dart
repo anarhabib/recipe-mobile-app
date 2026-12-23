@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 import '../../../recipes/domain/recipe_builders.dart';
 

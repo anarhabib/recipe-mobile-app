@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 part 'menu_item.freezed.dart';
 

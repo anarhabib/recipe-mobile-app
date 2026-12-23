@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_layout.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/onboarding/presentation/welcome_pages.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_layout.dart';
 
 /// The texts of one Welcome page over its photo: the headline at the top
 /// and the features at the bottom.

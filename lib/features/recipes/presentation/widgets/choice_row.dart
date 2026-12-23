@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// A second row of small choices, such as the world kitchens. It rises in
 /// when it first appears (animation 34) and scrolls sideways.

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/photos/photo_size.dart';
+import 'package:nush/core/photos/photo_size.dart';
 
 import 'fake_photo.dart';
 

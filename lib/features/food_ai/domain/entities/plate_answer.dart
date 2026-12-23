@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 part 'plate_answer.freezed.dart';
 

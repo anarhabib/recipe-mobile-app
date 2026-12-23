@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/profile/presentation/widgets/account_field.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/profile/presentation/widgets/account_field.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// A password, hidden until the eye is tapped.
 class PasswordField extends StatefulWidget {

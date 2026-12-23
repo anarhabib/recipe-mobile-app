@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/data/healthy_only.dart';
-import 'package:mise/features/recipes/domain/entities/health_warning.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/recipes/data/healthy_only.dart';
+import 'package:nush/features/recipes/domain/entities/health_warning.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// What a serving has a lot of, such as "A lot of salt: 2.5 g per serving", and
 /// for a healthy dish what to use less of. Only for someone who asked for

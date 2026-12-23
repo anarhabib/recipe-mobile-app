@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/activity_level.dart';
-import 'package:mise/features/nutrition/domain/entities/body_sex.dart';
-import 'package:mise/features/nutrition/domain/entities/weight_aim.dart';
+import 'package:nush/features/nutrition/domain/entities/activity_level.dart';
+import 'package:nush/features/nutrition/domain/entities/body_sex.dart';
+import 'package:nush/features/nutrition/domain/entities/weight_aim.dart';
 
 part 'body_profile.freezed.dart';
 

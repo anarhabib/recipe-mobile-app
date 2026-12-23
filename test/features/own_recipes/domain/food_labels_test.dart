@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/own_recipes/domain/services/food_labels.dart';
+import 'package:nush/features/own_recipes/domain/services/food_labels.dart';
 
 void main() {
   test('the names of both phones count, however they are written', () {

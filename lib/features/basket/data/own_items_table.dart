@@ -1,9 +1,9 @@
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_table.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_table.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// What the user typed into the basket, in the account.

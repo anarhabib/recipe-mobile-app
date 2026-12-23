@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// A sentence with one button, for a basket that can't be read.
 class BasketMessage extends StatelessWidget {

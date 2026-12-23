@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_language.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/sliding_pill_selector.dart';
-import 'package:mise/features/profile/presentation/widgets/language_option.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/app_language.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/sliding_pill_selector.dart';
+import 'package:nush/features/profile/presentation/widgets/language_option.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// The app's languages in a small glass capsule, with an ink pill that
 /// slides to the picked one (animation 17).

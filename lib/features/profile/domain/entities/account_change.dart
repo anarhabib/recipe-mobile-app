@@ -1,4 +1,4 @@
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
 
 /// Something that happened to the sign-in, also outside the app: a link in
 /// an email or the Google page in the browser.

@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
 
 /// The photos of dishes that users cooked. Everybody may know how many
 /// cooked a recipe, and only followers see a photo.

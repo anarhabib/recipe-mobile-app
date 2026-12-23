@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/nush_logo.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/nush_logo.dart';
 
 /// "nush." at the top right of a story card without a brand pill, in the
 /// card's own text color.

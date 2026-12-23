@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
-import 'package:mise/features/cooking/domain/step_timer.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
+import 'package:nush/features/cooking/domain/step_timer.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
 
 /// The big ring around the clock. It fills at a steady speed, second by
 /// second, and turns saffron when the time is up (animation 26).

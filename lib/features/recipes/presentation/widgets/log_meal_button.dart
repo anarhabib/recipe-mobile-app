@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_action_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_action_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// Writes one serving into the diary. Then it turns into an outlined "In
 /// your diary · View", like the basket button (animation 16).

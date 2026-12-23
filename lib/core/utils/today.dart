@@ -1,4 +1,4 @@
-import 'package:mise/core/utils/clock.dart';
+import 'package:nush/core/utils/clock.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'today.g.dart';

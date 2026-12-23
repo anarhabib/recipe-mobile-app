@@ -4,18 +4,18 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/food_ai/data/repositories/food_ai_repository_provider.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_photo_page.dart';
-import 'package:mise/features/food_ai/presentation/widgets/fridge_found.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/presentation/pantry_add_sheet.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/food_ai/data/repositories/food_ai_repository_provider.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_photo_page.dart';
+import 'package:nush/features/food_ai/presentation/widgets/fridge_found.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/presentation/pantry_add_sheet.dart';
 
 /// Fills My pantry from photos of the fridge. Every photo adds to the same
 /// list, and nothing is taken out of the pantry.

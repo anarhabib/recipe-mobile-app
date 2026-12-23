@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
 
 /// What one page of Welcome says: a headline in two weights, and the
 /// features it presents, each with an icon.

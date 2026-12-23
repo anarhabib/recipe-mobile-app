@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// What the sheet shows when the recipe can't be shown. A recipe that
 /// doesn't exist gets no retry button, because trying again won't help.

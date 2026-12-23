@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'discover_friends.g.dart';

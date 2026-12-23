@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/recipes/data/sources/saved_steps.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/recipes/data/sources/saved_steps.dart';
 
 import '../seed_fixture.dart';
 

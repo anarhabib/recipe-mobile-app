@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/community/data/community_actions.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/community_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/community/data/community_actions.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/community_layout.dart';
 
 /// Follows [person], or stops it. It changes at once and goes back when the
 /// server couldn't be reached.

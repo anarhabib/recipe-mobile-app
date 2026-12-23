@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 part 'own_meal_summary.freezed.dart';
 

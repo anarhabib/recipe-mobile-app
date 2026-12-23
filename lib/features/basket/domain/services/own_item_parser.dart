@@ -1,6 +1,6 @@
-import 'package:mise/core/l10n/search_key.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
+import 'package:nush/core/l10n/search_key.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
 
 /// Reads what the user typed, such as `2 çörək` or `süd 1 l`.
 ///

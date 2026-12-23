@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_header.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_photo.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_header.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_photo.dart';
 
 /// How to make in one column: the photo behind, then the progress bar, the
 /// top bar and the body.

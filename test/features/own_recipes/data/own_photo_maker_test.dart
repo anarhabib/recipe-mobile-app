@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as images;
-import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
+import 'package:nush/features/own_recipes/data/own_photo_maker.dart';
 
 void main() {
   testWidgets('a photo is made small, upright and without its place', (

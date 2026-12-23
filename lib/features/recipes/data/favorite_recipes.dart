@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'favorite_recipes.g.dart';

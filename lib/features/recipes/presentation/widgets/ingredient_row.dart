@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/draw_check.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/draw_check.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// One ingredient: its icon, name, amount and a tick. Tapping the row
 /// marks it as at home: it turns light olive, the name is struck through

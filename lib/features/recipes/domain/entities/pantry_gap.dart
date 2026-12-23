@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// What a recipe needs and is not at home.
 ///

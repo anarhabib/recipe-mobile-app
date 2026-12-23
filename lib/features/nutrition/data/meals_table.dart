@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_table.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/data/meal_rows.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_table.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/data/meal_rows.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// The diary in the account.

@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_active_circle.dart';
-import 'package:mise/app/router/nav_layout.dart';
-import 'package:mise/app/router/nav_tab.dart';
-import 'package:mise/app/router/nav_tabs.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/widgets/basket_target.dart';
-import 'package:mise/core/widgets/count_badge.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/features/basket/data/shopping_list.dart';
+import 'package:nush/app/router/nav_active_circle.dart';
+import 'package:nush/app/router/nav_layout.dart';
+import 'package:nush/app/router/nav_tab.dart';
+import 'package:nush/app/router/nav_tabs.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/widgets/basket_target.dart';
+import 'package:nush/core/widgets/count_badge.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/features/basket/data/shopping_list.dart';
 
 /// The light glass bar holding the 4 tab circles (`docs/DESIGN.md` §1c).
 ///

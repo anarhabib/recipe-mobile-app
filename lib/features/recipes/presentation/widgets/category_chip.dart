@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_pill.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_pill.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// One meal category: a small round photo and its name.
 class CategoryChip extends StatelessWidget {

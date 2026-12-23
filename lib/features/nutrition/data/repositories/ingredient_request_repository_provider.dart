@@ -1,5 +1,5 @@
-import 'package:mise/features/nutrition/data/repositories/supabase_ingredient_request_repository.dart';
-import 'package:mise/features/nutrition/domain/repositories/ingredient_request_repository.dart';
+import 'package:nush/features/nutrition/data/repositories/supabase_ingredient_request_repository.dart';
+import 'package:nush/features/nutrition/domain/repositories/ingredient_request_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

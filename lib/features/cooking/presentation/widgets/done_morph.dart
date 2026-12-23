@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
 
 /// Fades [child] in once while it grows a little to its real size
 /// (animation 28). The last step's button uses it.

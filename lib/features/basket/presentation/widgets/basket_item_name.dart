@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/strike_text.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/strike_text.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// The name of something to buy. Once bought, it fades a little while a line
 /// is drawn across it (animation 21).

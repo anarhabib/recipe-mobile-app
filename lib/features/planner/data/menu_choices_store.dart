@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/planner/domain/entities/menu_choices.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/planner/domain/entities/menu_choices.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'menu_choices_store.g.dart';

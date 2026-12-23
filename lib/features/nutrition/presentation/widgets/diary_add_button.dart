@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// The ink Add pill at the top of the Diary: 44 px tall in a 48 px tap area.
 /// On a coming day it says "Plan".

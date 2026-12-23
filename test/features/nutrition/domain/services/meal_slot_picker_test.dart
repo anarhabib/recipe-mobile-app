@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/services/meal_slot_picker.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/services/meal_slot_picker.dart';
 
 void main() {
   const slots = {

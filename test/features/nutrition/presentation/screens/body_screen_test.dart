@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
-import 'package:mise/features/nutrition/presentation/screens/goals_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/nutrition/presentation/screens/body_screen.dart';
+import 'package:nush/features/nutrition/presentation/screens/goals_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../../../../app/fake_goal_notifier.dart';
 import '../../../../app/open_app.dart';

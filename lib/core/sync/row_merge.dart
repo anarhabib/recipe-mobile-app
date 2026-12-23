@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:mise/core/sync/sync_row.dart';
+import 'package:nush/core/sync/sync_row.dart';
 
 /// Rows by the value of their key column, in order.
 typedef KeyedRows = Map<String, SyncRow>;

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The thin upright line between parts of a story pill.
 class StoryDivider extends StatelessWidget {

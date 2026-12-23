@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/photos/own_photo_name.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
+import 'package:nush/core/photos/own_photo_name.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
 
 part 'cooked_post.freezed.dart';
 part 'cooked_post.g.dart';

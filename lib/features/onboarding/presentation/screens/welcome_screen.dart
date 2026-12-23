@@ -2,20 +2,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/onboarding/data/welcome_seen.dart';
-import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_footer.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_page.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_photos.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_top_bar.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/onboarding/data/welcome_seen.dart';
+import 'package:nush/features/onboarding/presentation/welcome_pages.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_footer.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_page.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_photos.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_top_bar.dart';
 
 /// The first start: four pages that show what Nush does, each over a
 /// full-screen dish photo (`docs/DESIGN.md` §5).

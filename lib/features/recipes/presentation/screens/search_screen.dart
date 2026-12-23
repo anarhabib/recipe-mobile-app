@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_filters.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_results.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_error.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_loading.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_filters.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_results.dart';
 
 /// Search over the open tab: the filters and the recipes they leave. The
 /// text field is in the tab bar, which stays on screen. With the bar at the

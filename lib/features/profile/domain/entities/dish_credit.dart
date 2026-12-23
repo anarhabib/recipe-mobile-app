@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
 
 part 'dish_credit.freezed.dart';
 

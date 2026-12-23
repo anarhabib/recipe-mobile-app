@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_mesh.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_mesh.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
 
 /// The olive of the opening with soft glows in a dish's own [colors], in the
 /// place of a photo that isn't there (DESIGN.md §1d).

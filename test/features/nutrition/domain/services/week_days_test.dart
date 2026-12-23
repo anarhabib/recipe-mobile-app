@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/services/week_days.dart';
+import 'package:nush/features/nutrition/domain/services/week_days.dart';
 
 void main() {
   final monday = DateTime(2026, 12, 14);

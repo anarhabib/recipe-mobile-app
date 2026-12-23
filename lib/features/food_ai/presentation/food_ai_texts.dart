@@ -1,5 +1,5 @@
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
 
 /// What the user reads when the AI gave no answer.
 abstract final class FoodAiTexts {

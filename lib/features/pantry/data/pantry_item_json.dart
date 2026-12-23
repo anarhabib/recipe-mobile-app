@@ -1,4 +1,4 @@
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
 
 /// A [PantryItem] as saved on the phone and in the account.
 abstract final class PantryItemJson {

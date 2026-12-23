@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// A light glass button, as wide as its text, for a second choice.
 class LightPillButton extends StatelessWidget {

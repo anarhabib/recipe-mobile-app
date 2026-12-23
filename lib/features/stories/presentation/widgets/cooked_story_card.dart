@@ -1,18 +1,18 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/core/widgets/dish_mesh.dart';
-import 'package:mise/features/stories/domain/entities/cooked_story.dart';
-import 'package:mise/features/stories/presentation/widgets/story_brand_pill.dart';
-import 'package:mise/features/stories/presentation/widgets/story_card_frame.dart';
-import 'package:mise/features/stories/presentation/widgets/story_dish_name.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
-import 'package:mise/features/stories/presentation/widgets/story_shades.dart';
-import 'package:mise/features/stories/presentation/widgets/story_stats.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/core/widgets/dish_mesh.dart';
+import 'package:nush/features/stories/domain/entities/cooked_story.dart';
+import 'package:nush/features/stories/presentation/widgets/story_brand_pill.dart';
+import 'package:nush/features/stories/presentation/widgets/story_card_frame.dart';
+import 'package:nush/features/stories/presentation/widgets/story_dish_name.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/features/stories/presentation/widgets/story_shades.dart';
+import 'package:nush/features/stories/presentation/widgets/story_stats.dart';
 
 /// The "Bişirdim" story card (`design/screens/StoryCooked.dc.html`): the
 /// dish's real photo full size, the brand pill, the date, the kitchen and

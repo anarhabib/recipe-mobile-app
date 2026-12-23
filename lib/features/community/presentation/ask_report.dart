@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/features/community/data/community_actions.dart';
-import 'package:mise/features/community/domain/entities/report.dart';
-import 'package:mise/features/community/domain/entities/report_reason.dart';
-import 'package:mise/features/community/presentation/widgets/report_sheet.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/features/community/data/community_actions.dart';
+import 'package:nush/features/community/domain/entities/report.dart';
+import 'package:nush/features/community/domain/entities/report_reason.dart';
+import 'package:nush/features/community/presentation/widgets/report_sheet.dart';
 
 /// Asks what is wrong and sends it to us. Without a [recipeId] it is about
 /// the profile. Gives true when it arrived, which a toast says too: then the

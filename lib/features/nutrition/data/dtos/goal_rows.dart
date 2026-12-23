@@ -1,5 +1,5 @@
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
 
 /// Goals as JSON, one row per nutrient that isn't standard. The phone and
 /// the account keep the same rows.

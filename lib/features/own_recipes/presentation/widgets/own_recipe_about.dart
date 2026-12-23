@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_edits.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/titled_pills.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_edits.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/titled_pills.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/other_kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
 
 /// What kind of dish it is: its kitchen, kind, difficulty and time.
 class OwnRecipeAbout extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 
 void main() {
   test('fromCode finds the value written in the data', () {

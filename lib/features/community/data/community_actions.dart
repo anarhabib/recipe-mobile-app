@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/friend_sync.dart';
-import 'package:mise/features/community/data/people.dart';
-import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
-import 'package:mise/features/community/domain/entities/report.dart';
-import 'package:mise/features/community/domain/repositories/community_repository.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/friend_sync.dart';
+import 'package:nush/features/community/data/people.dart';
+import 'package:nush/features/community/data/repositories/community_repository_provider.dart';
+import 'package:nush/features/community/domain/entities/report.dart';
+import 'package:nush/features/community/domain/repositories/community_repository.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'community_actions.g.dart';

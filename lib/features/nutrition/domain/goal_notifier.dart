@@ -1,4 +1,4 @@
-import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
+import 'package:nush/features/nutrition/domain/entities/goal_notice.dart';
 
 /// Tells the user about their goal and their meals with the phone's
 /// notifications.

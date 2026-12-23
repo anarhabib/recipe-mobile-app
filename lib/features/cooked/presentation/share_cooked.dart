@@ -4,16 +4,16 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/ask_sheet.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/features/cooked/data/cooked_actions.dart';
-import 'package:mise/features/cooked/presentation/widgets/share_cooked_sheet.dart';
-import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
-import 'package:mise/features/own_recipes/presentation/ask_own_photo.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/ask_sheet.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/features/cooked/data/cooked_actions.dart';
+import 'package:nush/features/cooked/presentation/widgets/share_cooked_sheet.dart';
+import 'package:nush/features/own_recipes/data/own_photo_maker.dart';
+import 'package:nush/features/own_recipes/presentation/ask_own_photo.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 
 /// Shows the user's photo of the dish under the recipe. [taken] is one they
 /// have just taken; without it they are asked for one. Gives true once it is

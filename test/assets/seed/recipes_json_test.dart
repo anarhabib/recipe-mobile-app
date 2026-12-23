@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/data/dtos/sold_dto.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
 
 import 'believable_nutrition.dart';
 import 'seed_json.dart';

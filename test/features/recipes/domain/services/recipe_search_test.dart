@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/search_criteria.dart';
-import 'package:mise/features/recipes/domain/services/recipe_search.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/search_criteria.dart';
+import 'package:nush/features/recipes/domain/services/recipe_search.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
 import '../recipe_builders.dart';

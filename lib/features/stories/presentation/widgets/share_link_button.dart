@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/utils/text_sharer.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/stories/presentation/widgets/share_glass_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/utils/text_sharer.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/stories/presentation/widgets/share_glass_button.dart';
 
 /// Sends the link to the dish's web page with the phone's share sheet.
 class ShareLinkButton extends ConsumerWidget {

@@ -1,5 +1,5 @@
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// One list on the phone that is also kept in the user's account, and the

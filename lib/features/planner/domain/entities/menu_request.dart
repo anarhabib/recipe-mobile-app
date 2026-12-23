@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 part 'menu_request.freezed.dart';
 

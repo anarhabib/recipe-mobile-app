@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/light_theme_scope.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/light_theme_scope.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// Asks a question on an ink sheet, such as before something is deleted.
 /// Gives true for the white [mainLabel], false for the quiet [quietLabel],

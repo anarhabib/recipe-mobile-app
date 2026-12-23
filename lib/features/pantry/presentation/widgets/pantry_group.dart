@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
 
 /// A place at home with its title and rows on one glass card.
 class PantryGroup extends StatelessWidget {

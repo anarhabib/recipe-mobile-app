@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/switch_row.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/pantry/data/low_items.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/domain/entities/used_up.dart';
-import 'package:mise/features/pantry/presentation/widgets/used_up_chip.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/switch_row.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/pantry/data/low_items.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/domain/entities/used_up.dart';
+import 'package:nush/features/pantry/presentation/widgets/used_up_chip.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// After cooking: did anything run low or out? Closing it changes nothing.
 Future<void> showUsedUpSheet(

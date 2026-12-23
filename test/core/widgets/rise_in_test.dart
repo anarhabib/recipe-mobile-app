@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/widgets/rise_in.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/widgets/rise_in.dart';
 
 Future<void> _pump(WidgetTester tester, {required bool still, int order = 0}) {
   return tester.pumpWidget(

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// Up to four dish photos in a round 2 × 2 grid, for the world kitchens
 /// chip.

@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
 
 /// What a nutrient is called on the goals page.
 String nutrientName(Nutrient nutrient, AppLocalizations texts) {

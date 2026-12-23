@@ -1,12 +1,12 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/can_share_recipes.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/community/data/repositories/family_repository_provider.dart';
-import 'package:mise/features/community/domain/entities/family.dart';
-import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/can_share_recipes.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/community/data/repositories/family_repository_provider.dart';
+import 'package:nush/features/community/domain/entities/family.dart';
+import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'my_family.g.dart';

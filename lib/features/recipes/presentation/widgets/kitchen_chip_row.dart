@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/small_choice_pill.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/small_choice_pill.dart';
 
 /// The row of world kitchens under the categories, and in search.
 class KitchenChipRow extends StatelessWidget {

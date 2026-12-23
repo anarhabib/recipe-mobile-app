@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/app_layout.dart';
+import 'package:nush/core/layout/app_layout.dart';
 
 /// How much room the app has right now. Folding a phone, turning a tablet
 /// or sharing the screen with another app changes it while the app runs.

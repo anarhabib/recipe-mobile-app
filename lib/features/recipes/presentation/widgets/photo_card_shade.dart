@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// The dark shade over a card's photo, so the white texts on it stay
 /// readable.

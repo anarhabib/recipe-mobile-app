@@ -1,4 +1,4 @@
-import 'package:mise/features/community/domain/entities/report_reason.dart';
+import 'package:nush/features/community/domain/entities/report_reason.dart';
 
 /// What the user tells us about somebody's recipe or profile.
 class Report {

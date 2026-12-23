@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/data/dtos/own_meal_line_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/data/dtos/own_meal_line_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 
 part 'own_meal_dto.freezed.dart';
 part 'own_meal_dto.g.dart';

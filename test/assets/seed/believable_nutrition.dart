@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
 
 import 'seed_json.dart';
 

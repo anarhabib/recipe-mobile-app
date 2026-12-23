@@ -2,17 +2,17 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/widgets/even_grid.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/widgets/even_grid.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_title.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// Next to the deck on a wide screen: more recipes of the category, as tall
 /// together as the deck.

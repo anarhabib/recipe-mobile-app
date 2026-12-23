@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// The two-weight headline of the own meal page: "Öz / yeməyim", or for a
 /// meal from a photo "Şəkildən / tapdıqlarım".

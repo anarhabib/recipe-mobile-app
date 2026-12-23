@@ -1,6 +1,6 @@
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// The changes the user can make to an own meal, and their limits.
 abstract final class OwnMealEdits {

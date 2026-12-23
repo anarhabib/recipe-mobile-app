@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_dto.dart';
-import 'package:mise/features/recipes/domain/services/category_filter.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/recipes/data/dtos/ingredient_dto.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_dto.dart';
+import 'package:nush/features/recipes/domain/services/category_filter.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
 
 import 'seed_json.dart';
 

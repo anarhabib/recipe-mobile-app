@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/nutrition/domain/entities/body_profile.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/domain/entities/weight_aim.dart';
-import 'package:mise/features/nutrition/domain/services/goal_calculator.dart';
-import 'package:mise/features/nutrition/presentation/nutrient_names.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_card.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/nutrition/domain/entities/body_profile.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/domain/entities/weight_aim.dart';
+import 'package:nush/features/nutrition/domain/services/goal_calculator.dart';
+import 'package:nush/features/nutrition/presentation/nutrient_names.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_card.dart';
 
 /// What the answers give: the day's calories, what they are made from and
 /// the other goals. It changes live with the answers.

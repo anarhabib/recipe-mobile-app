@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/opening/opening_load.dart';
+import 'package:nush/app/opening/opening_load.dart';
 
 void main() {
   test('one or two missing photos do not stop the app', () {

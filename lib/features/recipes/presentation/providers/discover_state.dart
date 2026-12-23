@@ -1,12 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/category_filter.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
-import 'package:mise/features/recipes/domain/services/pantry_match.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/category_filter.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/recipes/domain/services/pantry_match.dart';
 
 part 'discover_state.freezed.dart';
 

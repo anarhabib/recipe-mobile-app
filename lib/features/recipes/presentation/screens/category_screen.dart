@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/community/data/discover_friends.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_list_page.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/community/data/discover_friends.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_title.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_list_page.dart';
 
 /// Every recipe of one meal category or world kitchen, from "See all" on
 /// Discover.

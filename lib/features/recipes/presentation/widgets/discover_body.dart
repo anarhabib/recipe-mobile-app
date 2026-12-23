@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_picks.dart';
-import 'package:mise/features/recipes/presentation/widgets/dish_of_week_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_selector.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_row_slot.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_picks.dart';
+import 'package:nush/features/recipes/presentation/widgets/dish_of_week_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_chip_row.dart';
 
 /// Discover below the headline: the meal categories, the world kitchens
 /// when they are picked, and the deck of recipe cards.

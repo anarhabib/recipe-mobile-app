@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_motion.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_motion.dart';
 
 /// Says what letting go will do: "Favorite" when the card is dragged right,
 /// "Skip" when it is dragged left. It grows in with the drag.

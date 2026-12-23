@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/goal_days.dart';
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
-import 'package:mise/features/nutrition/domain/services/goal_weeks.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/goal_days.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/domain/services/goal_weeks.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'goal_weeks_done.g.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/stories/domain/entities/cooked_story.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/stories/domain/entities/cooked_story.dart';
 
 import '../../recipes/domain/recipe_builders.dart';
 

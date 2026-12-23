@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
 
 /// Milliseconds: wait, buzz, pause, buzz, pause, buzz. The same as in
 /// `TimerAlarm.kt`.

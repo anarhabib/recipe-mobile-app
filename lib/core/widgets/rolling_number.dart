@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/widgets/digit_drum.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/widgets/digit_drum.dart';
 
 /// A number whose digits roll like drums when [value] changes (animation 18
 /// in `docs/DESIGN.md`). Each digit starts a little after the one on its

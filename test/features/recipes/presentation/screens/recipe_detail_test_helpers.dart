@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/app_router.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_feedback_repository.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/app/router/app_router.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_feedback_repository.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../../app/seeded_recipe_repository.dart';

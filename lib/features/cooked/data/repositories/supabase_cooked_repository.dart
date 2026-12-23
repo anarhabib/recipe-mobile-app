@@ -2,12 +2,12 @@ import 'dart:typed_data';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/core/photos/random_photo_name.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
-import 'package:mise/features/cooked/domain/repositories/cooked_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/core/photos/random_photo_name.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/cooked/domain/repositories/cooked_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Asks the database functions about cooked dishes. The app has no access to

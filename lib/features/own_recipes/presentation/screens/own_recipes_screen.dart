@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/core/widgets/glass_icon_button.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_list.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipes_seen.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/core/widgets/glass_icon_button.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_list.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipes_seen.dart';
 
 /// The recipes the user wrote, the newest first, with the unfinished ones.
 /// Design: `design/screens/OwnRecipe.dc.html`, screen 1.

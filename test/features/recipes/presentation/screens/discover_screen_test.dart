@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_error.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_loading.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_error.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_loading.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import '../../../../app/open_app.dart';
 import 'discover_test_helpers.dart';

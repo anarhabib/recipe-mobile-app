@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 
 import '../../../../app/fake_account_repository.dart';
 import '../../../../app/open_app.dart';

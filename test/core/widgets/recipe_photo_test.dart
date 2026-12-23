@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/photos/photo_source.dart';
-import 'package:mise/core/theme/app_food_colors.dart';
-import 'package:mise/core/widgets/dish_mesh.dart';
-import 'package:mise/core/widgets/recipe_photo.dart';
+import 'package:nush/core/photos/photo_source.dart';
+import 'package:nush/core/theme/app_food_colors.dart';
+import 'package:nush/core/widgets/dish_mesh.dart';
+import 'package:nush/core/widgets/recipe_photo.dart';
 
 import '../../app/fake_photo.dart';
 

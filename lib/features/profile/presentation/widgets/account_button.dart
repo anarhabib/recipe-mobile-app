@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// The wide ink button of an account page. While [isBusy], a small spinner
 /// is in the place of its [label] and taps do nothing.

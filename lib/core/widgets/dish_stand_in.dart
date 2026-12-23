@@ -1,12 +1,12 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/dish_mesh.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/main_ingredients.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/dish_mesh.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/main_ingredients.dart';
 
 /// What is in a dish's place when its photo isn't there (DESIGN.md §1d): a
 /// [DishMesh] in its own colors. When the photo [isMissing], the icons of its

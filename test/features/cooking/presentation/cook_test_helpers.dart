@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/app_router.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/cooking/data/screen_awake.dart';
-import 'package:mise/features/cooking/data/timer_alarm.dart';
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/app/router/app_router.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/cooking/data/screen_awake.dart';
+import 'package:nush/features/cooking/data/timer_alarm.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../app/open_app.dart';
 

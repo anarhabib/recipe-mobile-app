@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/app_layout.dart';
+import 'package:nush/core/layout/app_layout.dart';
 
 /// Keeps an Android phone upright, and lets a tablet or an open foldable
 /// turn. It looks again when the phone is folded or unfolded.

@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_active_circle.dart';
-import 'package:mise/app/router/nav_bar.dart';
-import 'package:mise/app/router/nav_layout.dart';
-import 'package:mise/app/router/nav_search.dart';
-import 'package:mise/app/router/nav_tab.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/app/router/nav_active_circle.dart';
+import 'package:nush/app/router/nav_bar.dart';
+import 'package:nush/app/router/nav_layout.dart';
+import 'package:nush/app/router/nav_search.dart';
+import 'package:nush/app/router/nav_tab.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../open_app.dart';
 

@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
 
 /// The kitchen of an own recipe that fits none of the app's kitchens. The
 /// server doesn't have it, because none of its recipes need it. It stands

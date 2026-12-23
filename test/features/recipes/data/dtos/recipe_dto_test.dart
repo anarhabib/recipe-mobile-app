@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_dto.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/data/dtos/ingredient_dto.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_dto.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
 
 import '../seed_fixture.dart';
 

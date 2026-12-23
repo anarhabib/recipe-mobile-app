@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/recipe_search.dart';
-import 'package:mise/features/recipes/presentation/open_recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_card_column.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_results_title.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/recipe_search.dart';
+import 'package:nush/features/recipes/presentation/open_recipe.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_search_controller.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_card_column.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_results_title.dart';
 
 /// How many recipes were found, and their cards.
 class SearchResults extends ConsumerWidget {

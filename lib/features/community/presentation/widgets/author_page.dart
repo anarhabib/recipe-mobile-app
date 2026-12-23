@@ -1,25 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/community/data/people.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/domain/entities/report.dart';
-import 'package:mise/features/community/presentation/hidden_text.dart';
-import 'package:mise/features/community/presentation/widgets/author_header.dart';
-import 'package:mise/features/community/presentation/widgets/author_recipes.dart';
-import 'package:mise/features/community/presentation/widgets/follow_button.dart';
-import 'package:mise/features/community/presentation/widgets/need_account.dart';
-import 'package:mise/features/community/presentation/widgets/person_avatar.dart';
-import 'package:mise/features/community/presentation/widgets/profile_badges.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/presentation/change_avatar.dart';
-import 'package:mise/features/profile/presentation/widgets/avatar_button.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/community/data/people.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/domain/entities/report.dart';
+import 'package:nush/features/community/presentation/hidden_text.dart';
+import 'package:nush/features/community/presentation/widgets/author_header.dart';
+import 'package:nush/features/community/presentation/widgets/author_recipes.dart';
+import 'package:nush/features/community/presentation/widgets/follow_button.dart';
+import 'package:nush/features/community/presentation/widgets/need_account.dart';
+import 'package:nush/features/community/presentation/widgets/person_avatar.dart';
+import 'package:nush/features/community/presentation/widgets/profile_badges.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/presentation/change_avatar.dart';
+import 'package:nush/features/profile/presentation/widgets/avatar_button.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// Everything on a loaded profile.
 class AuthorPage extends ConsumerWidget {

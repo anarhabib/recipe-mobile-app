@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/services/meal_slot_picker.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/repositories/meal_log_repository_provider.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/services/meal_slot_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'meal_log_store.g.dart';

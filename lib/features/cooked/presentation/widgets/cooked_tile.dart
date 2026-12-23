@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_layout.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_photo.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_layout.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_photo.dart';
 
 /// A small photo in the strip. A tap opens it on the page with all of them.
 class CookedTile extends StatelessWidget {

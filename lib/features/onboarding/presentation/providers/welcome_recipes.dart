@@ -1,6 +1,6 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'welcome_recipes.g.dart';

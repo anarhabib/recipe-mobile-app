@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_shade.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/features/onboarding/presentation/providers/welcome_recipes.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_shade.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// The full-screen dish photos behind Welcome, with a dark shade so the
 /// white text on them stays readable. Each page's photo fades in over the

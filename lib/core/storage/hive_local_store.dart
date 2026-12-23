@@ -1,6 +1,6 @@
 import 'package:hive_ce/hive_ce.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
 
 /// Saves values in a Hive *box*: a small file that works like a map.
 class HiveLocalStore implements LocalStore {

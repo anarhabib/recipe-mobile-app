@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/data/healthy_only.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
-import 'package:mise/features/recipes/domain/entities/health_facts.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/recipes/data/healthy_only.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/health_facts.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
 
 import '../../domain/recipe_builders.dart';
 

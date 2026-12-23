@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/features/recipes/data/repositories/supabase_recipe_repository.dart';
-import 'package:mise/features/recipes/data/sources/recipe_remote_source.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/features/recipes/data/repositories/supabase_recipe_repository.dart';
+import 'package:nush/features/recipes/data/sources/recipe_remote_source.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 /// Ten recipes whose names, order and numbers the tests rely on.
 const _testRecipeIds = [

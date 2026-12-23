@@ -1,11 +1,11 @@
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/own_recipes/domain/entities/remix_source.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_edits.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/own_recipes/domain/entities/remix_source.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_edits.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
 /// Turns somebody else's recipe into an own one that the user can change.
 abstract final class RemixMaker {

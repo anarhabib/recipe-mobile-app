@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// The tiny circle on a day's corner, like the Basket's count: a check when
 /// the goal was reached, a line when it wasn't. The sign says it without the

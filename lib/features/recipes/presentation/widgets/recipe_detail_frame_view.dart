@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_pull_sheet.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_pull_sheet.dart';
 
 /// Places the photo, the sheet over its bottom, and the top bar.
 class RecipeDetailFrameView extends StatelessWidget {

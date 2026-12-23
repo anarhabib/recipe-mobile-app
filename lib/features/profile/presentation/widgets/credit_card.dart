@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
-import 'package:mise/features/profile/presentation/widgets/credit_link.dart';
-import 'package:mise/features/profile/presentation/widgets/credit_photo.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_card.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/features/profile/presentation/widgets/credit_link.dart';
+import 'package:nush/features/profile/presentation/widgets/credit_photo.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_card.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// One photo with its author, and links to the original and the license.
 class CreditCard extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/cook_mode_controller.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_actions.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_body.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_step_list.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/cook_mode_controller.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_actions.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_body.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_step_list.dart';
 
 /// The loaded recipe: the current step with the buttons under it. Swiping
 /// left or right also changes the step.

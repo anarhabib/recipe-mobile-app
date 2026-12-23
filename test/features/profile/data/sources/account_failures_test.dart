@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/features/profile/data/sources/account_failures.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/features/profile/data/sources/account_failures.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {

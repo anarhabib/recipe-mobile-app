@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/dtos/own_item_dto.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/domain/services/own_item_parser.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/dtos/own_item_dto.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/domain/services/own_item_parser.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_items.g.dart';

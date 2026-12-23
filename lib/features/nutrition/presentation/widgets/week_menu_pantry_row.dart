@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/switch_row.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
-import 'package:mise/features/planner/data/menu_choices_store.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/switch_row.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
+import 'package:nush/features/planner/data/menu_choices_store.dart';
 
 /// "Use what's at home" with its switch, on the week menu's sheet. While
 /// nothing is marked as being at home, a tap opens that list first.

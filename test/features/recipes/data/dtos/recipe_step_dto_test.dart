@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_step_dto.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_step_dto.dart';
 
 import '../seed_fixture.dart';
 

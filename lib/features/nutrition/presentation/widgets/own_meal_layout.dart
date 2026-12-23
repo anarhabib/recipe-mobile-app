@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// Sizes of the own meal pieces, from `design/screens/OwnMeal.dc.html`.
 ///

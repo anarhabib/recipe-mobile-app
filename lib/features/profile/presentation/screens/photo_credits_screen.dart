@@ -1,19 +1,19 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/utils/link_opener.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/profile/presentation/providers/dish_credits.dart';
-import 'package:mise/features/profile/presentation/widgets/credit_list.dart';
-import 'package:mise/features/profile/presentation/widgets/credits_error.dart';
-import 'package:mise/features/profile/presentation/widgets/credits_header.dart';
-import 'package:mise/features/profile/presentation/widgets/credits_loading.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/utils/link_opener.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/profile/presentation/providers/dish_credits.dart';
+import 'package:nush/features/profile/presentation/widgets/credit_list.dart';
+import 'package:nush/features/profile/presentation/widgets/credits_error.dart';
+import 'package:nush/features/profile/presentation/widgets/credits_header.dart';
+import 'package:nush/features/profile/presentation/widgets/credits_loading.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// Who took each dish photo, with links to the original and the license. The
 /// CC BY-SA licenses require it.

@@ -1,7 +1,7 @@
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/features/nutrition/data/dtos/meal_log_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/features/nutrition/data/dtos/meal_log_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
 
 /// Meals as rows of the account. The diary and the meal plan have the same
 /// columns, each in its own table.

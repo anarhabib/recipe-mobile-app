@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/pantry_overview.dart';
-import 'package:mise/features/pantry/presentation/widgets/level_pill.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/pantry_overview.dart';
+import 'package:nush/features/pantry/presentation/widgets/level_pill.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// One thing at home: its name, how long it has been there and its level.
 class PantryRow extends StatelessWidget {

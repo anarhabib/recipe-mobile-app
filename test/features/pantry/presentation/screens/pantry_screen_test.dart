@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/widgets/at_home_chip.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_row.dart';
-import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/widgets/at_home_chip.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_error.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_loading.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_row.dart';
+import 'package:nush/features/profile/presentation/screens/profile_screen.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../profile/presentation/profile_test_helpers.dart';

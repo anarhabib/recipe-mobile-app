@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/repositories/meal_log_repository_provider.dart';
-import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/repositories/meal_log_repository_provider.dart';
+import 'package:nush/features/nutrition/presentation/providers/diary_controller.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
 import '../../example_week.dart';

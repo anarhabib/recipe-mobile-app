@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/community/domain/entities/report_reason.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/community/domain/entities/report_reason.dart';
 
 /// The names of the [ReportReason]s in the app's language.
 abstract final class ReportLabels {

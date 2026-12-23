@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/entities/food_family.dart';
+import 'package:nush/features/recipes/domain/entities/food_family.dart';
 
 /// What an ingredient counts as in a healthy meal. The portions are from the
 /// FDA's "healthy" rule, see `docs/HEALTHY_FOOD.md`.

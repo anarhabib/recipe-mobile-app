@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 void main() {
   const meal = OwnMeal(id: 'meal', name: 'Yulaf');

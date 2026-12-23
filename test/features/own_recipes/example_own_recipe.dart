@@ -1,7 +1,7 @@
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
 
 /// A finished recipe for two: 379 kcal of oats and two bananas.
 const ownPorridge = OwnRecipe(

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/cooking/domain/step_alarm.dart';
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/features/cooking/domain/step_alarm.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
 
 import '../../../app/fake_timer_notifier.dart';
 

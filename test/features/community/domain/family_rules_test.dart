@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/community/domain/services/family_rules.dart';
+import 'package:nush/features/community/domain/services/family_rules.dart';
 
 void main() {
   test('a code is read from what was typed or pasted', () {

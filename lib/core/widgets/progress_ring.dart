@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
 
 /// A ring that fills clockwise from the top to [value], between 0 and 1
 /// (animations 13, 19 and 26 in `docs/DESIGN.md`).

@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as images;
 import 'package:image_picker/image_picker.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_photo_maker.g.dart';

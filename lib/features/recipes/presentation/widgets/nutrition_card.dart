@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/presentation/widgets/macro_bar.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/presentation/widgets/macro_bar.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// One serving's calories in a ring and its carbs, protein and fat in bars.
 /// The ring and bars fill to the serving's share of the user's

@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
-import 'package:mise/features/nutrition/presentation/widgets/amount_sheet.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_picker_sheet.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_edits.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_step_sheet.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/features/nutrition/presentation/widgets/amount_sheet.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_picker_sheet.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_edits.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_step_sheet.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// Opens the sheets that ask for an ingredient or a step, and gives the
 /// change to [_onChanged]. Nothing changes when a sheet is closed.

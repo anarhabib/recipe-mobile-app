@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/features/community/presentation/screens/author_screen.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/features/community/presentation/screens/author_screen.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
 
 import '../features/stories/fake_story_sharer.dart';
 import '../features/stories/presentation/share_test_helpers.dart';

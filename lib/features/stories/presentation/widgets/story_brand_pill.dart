@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/nush_logo.dart';
-import 'package:mise/features/stories/presentation/widgets/story_divider.dart';
-import 'package:mise/features/stories/presentation/widgets/story_glass.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/nush_logo.dart';
+import 'package:nush/features/stories/presentation/widgets/story_divider.dart';
+import 'package:nush/features/stories/presentation/widgets/story_glass.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// "nush | Bişirdim" at the top of the card, so the story shows where it
 /// came from.

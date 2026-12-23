@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/looping_arrow.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/widgets/looping_arrow.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// The white circle with an ↗ arrow on a photo card. The arrow loops once
 /// when the card is pressed (animation 35).

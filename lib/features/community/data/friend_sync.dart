@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/community/data/friend_recipes.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/community/data/friend_recipes.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'friend_sync.g.dart';

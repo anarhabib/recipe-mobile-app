@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/community/presentation/screens/author_screen.dart';
-import 'package:mise/features/community/presentation/screens/friends_screen.dart';
-import 'package:mise/features/own_recipes/data/dtos/own_recipe_dto.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/community/presentation/screens/author_screen.dart';
+import 'package:nush/features/community/presentation/screens/friends_screen.dart';
+import 'package:nush/features/own_recipes/data/dtos/own_recipe_dto.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 
 import '../../../app/fake_account_repository.dart';
 import '../../../app/fake_community_repository.dart';

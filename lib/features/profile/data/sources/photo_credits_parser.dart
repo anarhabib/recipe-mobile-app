@@ -1,4 +1,4 @@
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
 
 /// Reads the table in `assets/images/recipes/CREDITS.md`.
 ///

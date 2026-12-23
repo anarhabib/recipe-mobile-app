@@ -3,9 +3,9 @@ import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/opening/opening_motion.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_loader.dart';
+import 'package:nush/app/opening/opening_motion.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_loader.dart';
 
 /// The olive area of the opening with the logo in its middle. It starts as
 /// the whole screen and ends exactly on [badge]. Without a badge it fades

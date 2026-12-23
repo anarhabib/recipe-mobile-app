@@ -1,9 +1,9 @@
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/main_ingredients.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/main_ingredients.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// Works out an own meal's numbers from its ingredients.
 abstract final class OwnMealCalculator {

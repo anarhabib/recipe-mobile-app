@@ -1,6 +1,6 @@
-import 'package:mise/features/basket/domain/entities/purchase.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/sold_as.dart';
+import 'package:nush/features/basket/domain/entities/purchase.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/sold_as.dart';
 
 /// Turns what the recipes need into what a market sells.
 ///

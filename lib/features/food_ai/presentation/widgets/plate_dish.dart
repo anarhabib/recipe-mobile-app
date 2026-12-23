@@ -1,18 +1,18 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
-import 'package:mise/core/widgets/numbers_card.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/food_ai/domain/services/portion_steps.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_button.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_note.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
+import 'package:nush/core/widgets/numbers_card.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/food_ai/domain/services/portion_steps.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_button.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_note.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// "Is this shah plov?": the user says how much of it they ate. The numbers
 /// are the recipe's own.

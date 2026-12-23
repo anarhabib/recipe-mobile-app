@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_palette.dart';
 
 /// The round icon at the start of a glass row, such as on Profile.
 class RowIcon extends StatelessWidget {

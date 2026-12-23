@@ -1,5 +1,5 @@
-import 'package:mise/core/flags/user_plan.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/core/flags/user_plan.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'current_plan.g.dart';

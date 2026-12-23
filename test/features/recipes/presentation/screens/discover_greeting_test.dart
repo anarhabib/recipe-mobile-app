@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
 
 import '../../../../app/fake_account_repository.dart';
 import '../../../../app/open_app.dart';

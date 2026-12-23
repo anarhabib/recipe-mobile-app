@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
+import 'package:nush/app/router/routes.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../recipes/presentation/screens/recipe_detail_test_helpers.dart';

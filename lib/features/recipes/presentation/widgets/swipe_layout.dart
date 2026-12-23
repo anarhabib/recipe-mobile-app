@@ -1,4 +1,4 @@
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 
 /// Sizes of the swipe deck on Discover (animations 39 and 40). It has no
 /// HTML design; the rules are in `docs/DESIGN.md` §5.

@@ -1,20 +1,20 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/domain/services/handle_rules.dart';
-import 'package:mise/features/profile/presentation/back_to_profile.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
-import 'package:mise/features/profile/presentation/widgets/account_field.dart';
-import 'package:mise/features/profile/presentation/widgets/account_header.dart';
-import 'package:mise/features/profile/presentation/widgets/account_problem_note.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/domain/services/handle_rules.dart';
+import 'package:nush/features/profile/presentation/back_to_profile.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/features/profile/presentation/widgets/account_field.dart';
+import 'package:nush/features/profile/presentation/widgets/account_header.dart';
+import 'package:nush/features/profile/presentation/widgets/account_problem_note.dart';
 
 /// Opens once after the first sign-in: the user picks their unique `@name`.
 class PickHandleScreen extends ConsumerStatefulWidget {

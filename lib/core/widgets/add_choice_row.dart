@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/plus_mark.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/plus_mark.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// One way to add something, such as a meal on the Diary's Add sheet: an
 /// icon on a tint, a title, a line under it and an arrow.

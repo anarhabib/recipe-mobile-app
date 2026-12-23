@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/links/nush_site.dart';
+import 'package:nush/core/links/nush_site.dart';
 
 void main() {
   test('the app and the website use the same address', () {

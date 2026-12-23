@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
-import 'package:mise/features/recipes/domain/services/swipe_judge.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/features/recipes/domain/entities/swipe_choice.dart';
+import 'package:nush/features/recipes/domain/services/swipe_judge.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// Where the top card of the deck is: under the finger, flying away,
 /// gliding back (39), or nudging to show that it can be swiped (40).

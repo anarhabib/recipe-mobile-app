@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
+import 'package:nush/features/recipes/domain/entities/swipe_choice.dart';
 
 /// Decides what a swipe means when the finger lets go of a card.
 abstract final class SwipeJudge {

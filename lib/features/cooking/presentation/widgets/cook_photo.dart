@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
 
 /// The dish's photo, dimmed, behind the top of How to make. It melts into
 /// the dark background. Decoration only: the dish's name is written over it.

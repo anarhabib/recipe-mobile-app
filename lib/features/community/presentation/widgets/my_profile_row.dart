@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/community/data/people.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/presentation/widgets/person_row.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/community/data/people.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/presentation/widgets/person_row.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 
 /// The user themselves, as others see them. A tap opens their own public
 /// profile.

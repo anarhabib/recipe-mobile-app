@@ -1,15 +1,15 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/meal_slot_names.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/plan_sheet.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/services/meal_slot_picker.dart';
-import 'package:mise/features/planner/domain/services/plan_days.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/meal_slot_names.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/plan_sheet.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/services/meal_slot_picker.dart';
+import 'package:nush/features/planner/domain/services/plan_days.dart';
 
 /// Asks when to plan [dish], named [name], on the plan sheet. It starts on
 /// [preferredDay] when that can be planned, and on the meal of the day it

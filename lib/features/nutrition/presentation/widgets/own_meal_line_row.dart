@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_layout.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// One ingredient of the meal: its icon, its name and its amount in a
 /// pill. A tap changes the amount.

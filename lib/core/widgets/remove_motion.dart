@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
 
 /// Where a row is that can be swiped away: under the finger, resting open,
 /// leaving, or showing that it can be swiped (animations 50 and 51).

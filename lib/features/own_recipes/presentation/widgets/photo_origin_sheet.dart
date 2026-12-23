@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/add_choice_row.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/add_choice_row.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/own_recipes/data/own_photo_maker.dart';
 
 /// Asks where the photo comes from. Gives null when the sheet was closed.
 Future<OwnPhotoOrigin?> showPhotoOriginSheet(BuildContext context) {

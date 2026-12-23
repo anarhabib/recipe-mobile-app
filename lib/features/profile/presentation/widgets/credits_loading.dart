@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// A quiet shape where the first card will be, while the credits load.
 class CreditsLoading extends StatelessWidget {

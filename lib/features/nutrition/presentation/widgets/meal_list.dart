@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_row.dart';
 
 /// The meals of one day, each removed with a swipe to the left. The rows
 /// rise in one after another (animation 20). Give it a new `key` for another

@@ -1,10 +1,10 @@
-import 'package:mise/core/flags/app_version.dart';
-import 'package:mise/core/flags/current_plan.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_access.dart';
-import 'package:mise/core/flags/feature_flag.dart';
-import 'package:mise/core/flags/saved_flags.dart';
-import 'package:mise/core/flags/user_plan.dart';
+import 'package:nush/core/flags/app_version.dart';
+import 'package:nush/core/flags/current_plan.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_access.dart';
+import 'package:nush/core/flags/feature_flag.dart';
+import 'package:nush/core/flags/saved_flags.dart';
+import 'package:nush/core/flags/user_plan.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'feature_flags.g.dart';

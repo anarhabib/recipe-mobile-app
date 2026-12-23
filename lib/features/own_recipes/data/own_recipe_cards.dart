@@ -1,8 +1,8 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_recipe_cards.g.dart';

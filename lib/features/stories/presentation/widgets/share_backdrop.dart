@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The cooked dish's photo, blurred and dimmed, behind the share sheet.
 class ShareBackdrop extends StatelessWidget {

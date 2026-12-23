@@ -1,13 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/core/utils/hex_color.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_ingredient_dto.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_step_dto.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/core/utils/hex_color.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_ingredient_dto.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_step_dto.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
 
 part 'recipe_dto.freezed.dart';
 part 'recipe_dto.g.dart';

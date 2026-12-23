@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/at_home_chip.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/features/pantry/domain/services/ingredient_search.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/at_home_chip.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/features/pantry/domain/services/ingredient_search.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// The ingredients that match [query] as chips, in alphabetical order. A
 /// tapped chip stays in its place, so the next one doesn't move away.

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
 
 part 'recipe_cooks.freezed.dart';
 part 'recipe_cooks.g.dart';

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_dark_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_dark_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// Builds Flutter's [ThemeData] from our tokens.
 ///

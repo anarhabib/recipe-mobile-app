@@ -1,10 +1,10 @@
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
-import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
-import 'package:mise/features/profile/domain/services/sign_in_rules.dart';
-import 'package:mise/features/profile/presentation/providers/sign_in_state.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/data/repositories/account_repository_provider.dart';
+import 'package:nush/features/profile/domain/entities/sign_in_provider.dart';
+import 'package:nush/features/profile/domain/services/sign_in_rules.dart';
+import 'package:nush/features/profile/presentation/providers/sign_in_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sign_in_controller.g.dart';

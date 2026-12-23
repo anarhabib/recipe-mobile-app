@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/layout/screen_fold.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/layout/screen_fold.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 
 /// Two columns side by side. On a foldable the gap between them lies on
 /// the crease; elsewhere the two flexes share the width.

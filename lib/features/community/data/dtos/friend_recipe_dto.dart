@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
-import 'package:mise/features/own_recipes/data/dtos/own_recipe_dto.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/own_recipes/data/dtos/own_recipe_dto.dart';
 
 part 'friend_recipe_dto.freezed.dart';
 part 'friend_recipe_dto.g.dart';

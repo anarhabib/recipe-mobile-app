@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/widgets/cover_page.dart';
+import 'package:nush/core/widgets/cover_page.dart';
 
 /// Lets a finger pull a [CoverPage] down to close it, next to its cross
 /// (animation 52 in `docs/DESIGN.md`). The page follows the finger; let go

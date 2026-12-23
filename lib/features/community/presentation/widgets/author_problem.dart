@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
-import 'package:mise/core/widgets/rise_in.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/ink_pill_button.dart';
+import 'package:nush/core/widgets/rise_in.dart';
 
 /// In place of a profile that doesn't exist or couldn't be loaded.
 class AuthorProblem extends StatelessWidget {

@@ -1,22 +1,22 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/even_grid.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/two_pane.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_strip.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/health_note.dart';
-import 'package:mise/features/recipes/presentation/widgets/log_meal_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/nutrition_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/plan_meal_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_ingredients.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/even_grid.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/two_pane.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_strip.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/health_note.dart';
+import 'package:nush/features/recipes/presentation/widgets/log_meal_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/nutrition_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/plan_meal_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_ingredients.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 
 /// The nutrition card, the log button and ingredients, which scroll under
 /// the buttons at the bottom. On an open foldable the ingredients are next

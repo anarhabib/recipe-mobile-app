@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_theme.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/toast_island.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_theme.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/toast_island.dart';
 
 Future<void> _pumpButton(WidgetTester tester, {bool still = false}) {
   return tester.pumpWidget(

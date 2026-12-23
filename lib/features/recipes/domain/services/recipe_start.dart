@@ -1,5 +1,5 @@
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// How Recipe detail opens: for how many people, what is ticked as at home,
 /// and whether the rest is in the basket.

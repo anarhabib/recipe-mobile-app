@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_feedback.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_feedback_repository.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_sheet.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/recipes/domain/entities/feedback_kind.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_feedback.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_feedback_repository.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_sheet.dart';
 
 import 'recipe_detail_test_helpers.dart';
 

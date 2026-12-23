@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/keep_at_home_button.dart';
-import 'package:mise/core/widgets/section_title.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/keep_at_home_button.dart';
+import 'package:nush/core/widgets/section_title.dart';
 
 /// The Ingredients title. Next to it is a hint to tick what is at home,
 /// which turns into an offer to keep the new ticks in the pantry.

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/looping_arrow.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/looping_arrow.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// A small white pill with an ↗ arrow that opens a web page. The arrow
 /// flies through while it is pressed (animation 35).

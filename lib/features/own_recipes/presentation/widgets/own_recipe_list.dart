@@ -2,24 +2,24 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/even_grid.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/community/presentation/hidden_text.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_maker.dart';
-import 'package:mise/features/own_recipes/presentation/open_own_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_draft_card.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/open_recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/even_grid.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/community/presentation/hidden_text.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_maker.dart';
+import 'package:nush/features/own_recipes/presentation/open_own_recipe.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_draft_card.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/open_recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 /// The cards of the user's recipes. A finished one opens like any recipe,
 /// a draft opens the form.

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// The two-weight headline of the AI pages, such as "Boşqabın / şəkli".
 class TwoLineTitle extends StatelessWidget {

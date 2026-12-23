@@ -1,10 +1,10 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/features/basket/domain/entities/purchase.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
-import 'package:mise/features/recipes/domain/entities/pack_kind.dart';
-import 'package:mise/features/recipes/domain/entities/pack_unit.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/features/basket/domain/entities/purchase.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/pack_kind.dart';
+import 'package:nush/features/recipes/domain/entities/pack_unit.dart';
 
 /// Writes the shopping list's amounts in the app's language.
 abstract final class PurchaseLabels {

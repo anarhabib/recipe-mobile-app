@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/features/nutrition/domain/entities/activity_level.dart';
-import 'package:mise/features/nutrition/domain/entities/body_profile.dart';
-import 'package:mise/features/nutrition/domain/entities/body_sex.dart';
-import 'package:mise/features/nutrition/domain/entities/weight_aim.dart';
+import 'package:nush/features/nutrition/domain/entities/activity_level.dart';
+import 'package:nush/features/nutrition/domain/entities/body_profile.dart';
+import 'package:nush/features/nutrition/domain/entities/body_sex.dart';
+import 'package:nush/features/nutrition/domain/entities/weight_aim.dart';
 
 /// What is filled in on the body page so far.
 ///

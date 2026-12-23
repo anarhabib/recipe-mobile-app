@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
 
 /// The "nush." wordmark: the word, then a dot in an accent color.
 ///

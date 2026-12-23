@@ -1,8 +1,8 @@
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// What the "Bunu sınamalısan" card shows: the dish, its kitchen, time and
 /// difficulty, the numbers of one serving and its first ingredients.

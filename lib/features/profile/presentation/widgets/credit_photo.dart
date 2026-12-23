@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// The small photo on a credit card. Screen readers skip it: the dish's name
 /// is next to it.

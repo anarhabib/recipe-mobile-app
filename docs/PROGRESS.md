@@ -118,7 +118,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 - **`softSpring`, `tapSpring` and `settle` go above 1.** Never use them for opacity, blur or a whole `TweenSequence`, which crash above 1. Use `smoothOut` there.
 - **Font licenses** are registered by `registerFontLicenses()` in `bootstrap.dart`, and a test checks that both load.
 - **Languages** are set up by `l10n.yaml` and `generate: true` in `pubspec.yaml`. `flutter pub get` and `flutter run` rebuild `lib/core/l10n/generated/` from the ARB files, so after editing an ARB file, run `flutter pub get` before `flutter analyze`. The generated files are committed.
-  - Read texts with `AppLocalizations.of(context).someKey`, from `package:mise/core/l10n/generated/app_localizations.dart`. No `!` is needed (`nullable-getter: false`).
+  - Read texts with `AppLocalizations.of(context).someKey`, from `package:nush/core/l10n/generated/app_localizations.dart`. No `!` is needed (`nullable-getter: false`).
   - Use `AppLocalizations.localizationsDelegates` and `AppLocalizations.supportedLocales`. They already use `material_ui`, so `flutter_localizations` is not needed.
   - Missing texts fall back to Azerbaijani, and Flutter's own buttons are translated too.
   - Always pass `locale:` to `MaterialApp`. Without it, Flutter follows the phone's language. `app.dart` passes `ref.watch(appLocaleProvider)`.
@@ -437,6 +437,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** The Dart package is now `nush` (`package:nush/...` everywhere). The app id, bundle id and Android namespace stay `com.mise.mise` until the final id is chosen (ROADMAP Phase 6): a new id installs as a second app, without the saved data and sign-in. A branch made before this needs `package:mise/` replaced with `package:nush/` after merging `main`. Analyze clean; the full tests run in GitHub Actions.
 - **2026-12-23:** 500-recipe goal, batches 1 to 3: 31 recipes with free photos, nutrition from ingredients, three languages (137 in all).
 - **2026-12-23:** Remix from the cloud. Analyze clean; tests of own recipes, community, cooked, stories, router and the recipe screens pass (232). Looked at rendered screens, not run on a phone.
 - 2026-12-23 (cloud): website, privacy policy, recipe pages, invitation and family links. The web tests and the tests of links, stories, community and profile pass.

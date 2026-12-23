@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_action_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_action_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// "Add to plan" next to the log button: asks for a day and a meal of the
 /// day (`design/screens/Planner.dc.html`, screen 3).

@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/choice_chip_row.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/pantry_overview.dart';
-import 'package:mise/features/pantry/presentation/place_name.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/choice_chip_row.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/pantry_overview.dart';
+import 'package:nush/features/pantry/presentation/place_name.dart';
 
 /// Where one thing is kept, and a way to say it is gone.
 Future<void> showPantryItemSheet(

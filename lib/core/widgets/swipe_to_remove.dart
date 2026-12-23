@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/widgets/remove_knob.dart';
-import 'package:mise/core/widgets/remove_learned.dart';
-import 'package:mise/core/widgets/remove_motion.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/widgets/remove_knob.dart';
+import 'package:nush/core/widgets/remove_learned.dart';
+import 'package:nush/core/widgets/remove_motion.dart';
 
 /// A row that is removed like on an iPhone (animations 50 and 51). A swipe
 /// to the left shows a small red button, and a tap on it removes the row. A

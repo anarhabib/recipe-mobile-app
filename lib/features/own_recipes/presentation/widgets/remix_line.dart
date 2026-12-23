@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/community/presentation/open_author.dart';
-import 'package:mise/features/own_recipes/data/remix_source_of.dart';
-import 'package:mise/features/own_recipes/domain/entities/remix_source.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/remix_credit.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/community/presentation/open_author.dart';
+import 'package:nush/features/own_recipes/data/remix_source_of.dart';
+import 'package:nush/features/own_recipes/domain/entities/remix_source.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/remix_credit.dart';
 
 /// On Recipe detail, whose recipe the remix with [recipeId] was made from. A
 /// tap opens the author, or the app's recipe. Nothing for other recipes.

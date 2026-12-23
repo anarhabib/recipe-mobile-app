@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/nutrition/data/body_profile_store.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/data/dtos/goal_rows.dart';
-import 'package:mise/features/nutrition/domain/entities/body_profile.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/nutrition/data/body_profile_store.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/data/dtos/goal_rows.dart';
+import 'package:nush/features/nutrition/domain/entities/body_profile.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
 
 const _body = BodyProfile(
   sex: .male,

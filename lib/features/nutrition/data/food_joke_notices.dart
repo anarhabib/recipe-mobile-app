@@ -1,13 +1,13 @@
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/food_joke_text.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/food_joke_today.dart';
-import 'package:mise/features/nutrition/data/goal_notices_on.dart';
-import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
-import 'package:mise/features/nutrition/data/today_left.dart';
-import 'package:mise/features/nutrition/domain/entities/food_joke.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/food_joke_text.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/food_joke_today.dart';
+import 'package:nush/features/nutrition/data/goal_notices_on.dart';
+import 'package:nush/features/nutrition/data/goal_notifier_provider.dart';
+import 'package:nush/features/nutrition/data/today_left.dart';
+import 'package:nush/features/nutrition/domain/entities/food_joke.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'food_joke_notices.g.dart';

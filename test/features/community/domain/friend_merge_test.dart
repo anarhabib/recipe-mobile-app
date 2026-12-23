@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/community/domain/services/friend_merge.dart';
+import 'package:nush/features/community/domain/services/friend_merge.dart';
 
 import '../example_community.dart';
 

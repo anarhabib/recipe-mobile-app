@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/ask_sheet.dart';
-import 'package:mise/features/community/data/family_actions.dart';
-import 'package:mise/features/community/data/repositories/family_repository_provider.dart';
-import 'package:mise/features/community/domain/entities/family_invite.dart';
-import 'package:mise/features/community/domain/services/family_rules.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/ask_sheet.dart';
+import 'package:nush/features/community/data/family_actions.dart';
+import 'package:nush/features/community/data/repositories/family_repository_provider.dart';
+import 'package:nush/features/community/domain/entities/family_invite.dart';
+import 'package:nush/features/community/domain/services/family_rules.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
 
 /// Looks up the family behind [code], asks, and joins it. A toast says when
 /// the code doesn't work.

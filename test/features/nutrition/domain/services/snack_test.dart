@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/features/nutrition/data/dtos/meal_log_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/nutrition/domain/services/snack_portions.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/nutrition/data/dtos/meal_log_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/nutrition/domain/services/snack_portions.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 Ingredient _food(IngredientUnit unit, double gramsPerUnit) {
   return Ingredient(

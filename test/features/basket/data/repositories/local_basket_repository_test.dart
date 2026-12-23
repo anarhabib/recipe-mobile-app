@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive_ce.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/repositories/local_basket_repository.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/repositories/local_basket_repository.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
 
 /// A phone with a full disk.
 class _FullStore implements LocalStore {

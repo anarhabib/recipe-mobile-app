@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 
 import '../../../app/fake_food_ai.dart';
 import '../../../app/open_app.dart';

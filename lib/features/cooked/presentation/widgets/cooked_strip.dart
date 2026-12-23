@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
-import 'package:mise/features/cooked/presentation/open_cooks.dart';
-import 'package:mise/features/cooked/presentation/share_cooked.dart';
-import 'package:mise/features/cooked/presentation/widgets/add_cooked_tile.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_strip_title.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_tile.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/cooked/presentation/open_cooks.dart';
+import 'package:nush/features/cooked/presentation/share_cooked.dart';
+import 'package:nush/features/cooked/presentation/widgets/add_cooked_tile.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_strip_title.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_tile.dart';
 
 /// Under the ingredients: how many people cooked the recipe, their photos,
 /// and a tile to add one's own (animation 44). Nothing until the server has

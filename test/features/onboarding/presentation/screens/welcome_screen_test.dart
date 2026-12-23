@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
-import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
-import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
-import 'package:mise/features/onboarding/presentation/welcome_pages.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/nutrition/presentation/screens/body_screen.dart';
+import 'package:nush/features/onboarding/presentation/providers/welcome_recipes.dart';
+import 'package:nush/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:nush/features/onboarding/presentation/welcome_pages.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../../app/seeded_recipe_repository.dart';

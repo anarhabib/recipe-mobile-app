@@ -1,6 +1,6 @@
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/features/cooked/data/repositories/supabase_cooked_repository.dart';
-import 'package:mise/features/cooked/domain/repositories/cooked_repository.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/features/cooked/data/repositories/supabase_cooked_repository.dart';
+import 'package:nush/features/cooked/domain/repositories/cooked_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

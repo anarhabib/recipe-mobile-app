@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/status_bar.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_frame_view.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_panes.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/status_bar.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_frame_view.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_panes.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_header_photo.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_sheet.dart';
 
 /// Recipe detail around its content: a sheet over the photo, or on a wide
 /// screen a page next to it.

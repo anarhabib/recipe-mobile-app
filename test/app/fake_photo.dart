@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/photos/photo_size.dart';
+import 'package:nush/core/photos/photo_size.dart';
 
 /// A dish photo without internet: one gray pixel, there from the first frame.
 /// Tests can look at which [file] and [size] a widget asked for.

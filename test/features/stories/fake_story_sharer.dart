@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:mise/features/stories/domain/story_sharer.dart';
+import 'package:nush/features/stories/domain/story_sharer.dart';
 
 /// Remembers which way each picture was shared, instead of leaving the app.
 class FakeStorySharer implements StorySharer {

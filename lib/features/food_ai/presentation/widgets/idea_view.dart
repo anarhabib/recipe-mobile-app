@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/numbers_card.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/food_ai/data/pantry_idea.dart';
-import 'package:mise/features/food_ai/presentation/widgets/idea_card.dart';
-import 'package:mise/features/food_ai/presentation/widgets/idea_line_row.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_button.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_note.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/numbers_card.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/food_ai/data/pantry_idea.dart';
+import 'package:nush/features/food_ai/presentation/widgets/idea_card.dart';
+import 'package:nush/features/food_ai/presentation/widgets/idea_line_row.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_button.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_note.dart';
 
 /// The AI's idea: its name, our numbers for it, what goes in and how to
 /// cook it.

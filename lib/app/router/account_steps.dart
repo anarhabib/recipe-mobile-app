@@ -1,5 +1,5 @@
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
 
 /// The pages to open above Profile after the account changed from [before]
 /// to [now]. Empty means Profile itself, null means to stay where we are.

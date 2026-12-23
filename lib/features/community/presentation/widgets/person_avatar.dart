@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
-import 'package:mise/features/profile/presentation/widgets/user_avatar.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/features/profile/presentation/widgets/user_avatar.dart';
 
 /// Another user's round photo, or the first letter of their name.
 class PersonAvatar extends StatelessWidget {

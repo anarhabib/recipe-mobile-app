@@ -1,20 +1,20 @@
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_fade.dart';
-import 'package:mise/app/router/nav_layout.dart';
-import 'package:mise/app/router/nav_search_field.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/app/router/nav_fade.dart';
+import 'package:nush/app/router/nav_layout.dart';
+import 'package:nush/app/router/nav_search_field.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// The dark glass Search circle next to the tab bar. Tapped, it
 /// stretches into a white search field (animation 33).

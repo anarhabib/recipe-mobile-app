@@ -1,6 +1,6 @@
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/planner/domain/entities/menu_request.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/planner/domain/entities/menu_request.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
 
 /// Works out which dishes a week menu needs: breakfast, lunch and dinner
 /// of every day, without the meals that are planned already.

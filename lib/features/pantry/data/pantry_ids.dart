@@ -1,4 +1,4 @@
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pantry_ids.g.dart';

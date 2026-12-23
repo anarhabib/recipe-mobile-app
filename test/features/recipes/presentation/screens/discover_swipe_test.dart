@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/presentation/widgets/like_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_heart.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layer.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/presentation/widgets/like_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_heart.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layer.dart';
 
 import '../../../../app/open_app.dart';
 import 'discover_test_helpers.dart';

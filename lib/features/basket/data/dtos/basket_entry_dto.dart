@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
 
 part 'basket_entry_dto.freezed.dart';
 part 'basket_entry_dto.g.dart';

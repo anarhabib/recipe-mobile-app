@@ -1,9 +1,9 @@
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/domain/entities/family.dart';
-import 'package:mise/features/community/domain/entities/family_member.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/domain/entities/family.dart';
+import 'package:nush/features/community/domain/entities/family_member.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
 
 import '../own_recipes/example_own_recipe.dart';
 

@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_pick_row.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_search_field.dart';
-import 'package:mise/features/nutrition/presentation/widgets/missing_ingredient_link.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
-import 'package:mise/features/pantry/domain/services/ingredient_search.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_pick_row.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_search_field.dart';
+import 'package:nush/features/nutrition/presentation/widgets/missing_ingredient_link.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_layout.dart';
+import 'package:nush/features/pantry/domain/services/ingredient_search.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// Lets the user find any of the server's ingredients by name, in any of
 /// the three languages (`design/screens/OwnMeal.dc.html`, screen 3). Gives

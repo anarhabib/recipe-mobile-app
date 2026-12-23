@@ -1,6 +1,6 @@
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/search_criteria.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/search_criteria.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'recipe_search_controller.g.dart';

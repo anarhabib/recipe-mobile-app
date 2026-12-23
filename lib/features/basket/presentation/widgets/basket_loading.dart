@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// A quiet shape where the list will be, while the basket loads.
 class BasketLoading extends StatelessWidget {

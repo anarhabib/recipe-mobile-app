@@ -1,7 +1,7 @@
-import 'package:mise/features/recipes/data/dtos/catalog_dto.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/data/dtos/catalog_dto.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// Everything the app knows about recipes, kept in memory while it runs.
 class RecipeCatalog {

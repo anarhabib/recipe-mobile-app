@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/nutrition/data/today_left.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/data/healthy_only.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/nutrition/data/today_left.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/data/healthy_only.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'discover_controller.g.dart';

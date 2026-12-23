@@ -3,17 +3,17 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/food_ai/data/food_photo.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_looking.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_photo_start.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_problem_view.dart';
-import 'package:mise/features/food_ai/presentation/widgets/user_photo.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/food_ai/data/food_photo.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_looking.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_photo_start.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_problem_view.dart';
+import 'package:nush/features/food_ai/presentation/widgets/user_photo.dart';
 
 /// A page that takes a photo, asks the AI about it and shows the answer. The
 /// plate and the fridge use it.

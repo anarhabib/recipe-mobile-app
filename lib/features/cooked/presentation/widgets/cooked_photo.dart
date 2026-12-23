@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
 
 /// Somebody's photo of the dish, filling its whole box. A quiet plate is
 /// there while it loads.

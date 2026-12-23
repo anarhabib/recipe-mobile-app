@@ -1,8 +1,8 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'low_items.g.dart';

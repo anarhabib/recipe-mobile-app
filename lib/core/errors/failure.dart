@@ -1,5 +1,5 @@
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
 
 /// Why something the app asked for didn't work.
 ///

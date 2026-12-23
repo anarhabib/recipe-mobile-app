@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/recipes/presentation/widgets/heart_pulse.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/recipes/presentation/widgets/heart_pulse.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// The round heart button under the swipe deck. When [likes] goes up, the
 /// heart grows a little and springs back softly (animation 9).

@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/community/presentation/hidden_text.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_by_row.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_layout.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_photo.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/community/presentation/hidden_text.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_by_row.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_layout.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_photo.dart';
 
 /// One photo on the page, with who cooked it and when. On the user's own it
 /// also says why others don't see it, if they don't.

@@ -1,7 +1,7 @@
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 
 /// Reads the answers of the Edge Function `food-ai`. Each gives null when
 /// the answer isn't in the shape that this app version knows.

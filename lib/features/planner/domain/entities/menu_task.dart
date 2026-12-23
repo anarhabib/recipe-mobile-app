@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
 
 part 'menu_task.freezed.dart';
 

@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/photos/photo_attempt.dart';
-import 'package:mise/core/photos/photo_size.dart';
-import 'package:mise/core/photos/photo_source.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/photos/photo_attempt.dart';
+import 'package:nush/core/photos/photo_size.dart';
+import 'package:nush/core/photos/photo_source.dart';
 
 /// Builds what is in a photo's place. `isMissing` is false while the photo
 /// loads, and true once it couldn't be loaded.

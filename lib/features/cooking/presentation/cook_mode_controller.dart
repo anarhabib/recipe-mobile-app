@@ -1,21 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/cooking/data/exact_alarm_asked.dart';
-import 'package:mise/features/cooking/data/screen_awake.dart';
-import 'package:mise/features/cooking/data/timer_alarm.dart';
-import 'package:mise/features/cooking/data/timer_notices.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/domain/step_alarm.dart';
-import 'package:mise/features/cooking/domain/step_timer.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/cooking/data/exact_alarm_asked.dart';
+import 'package:nush/features/cooking/data/screen_awake.dart';
+import 'package:nush/features/cooking/data/timer_alarm.dart';
+import 'package:nush/features/cooking/data/timer_notices.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/domain/step_alarm.dart';
+import 'package:nush/features/cooking/domain/step_timer.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'cook_mode_controller.g.dart';

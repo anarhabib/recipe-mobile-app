@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// A list's title with its count at the end, such as "Meals · 2 entries".
 class DiaryListTitle extends StatelessWidget {

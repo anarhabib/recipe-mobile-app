@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/own_recipes/domain/services/remix_maker.dart';
-import 'package:mise/features/own_recipes/presentation/say_about_recipe.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/own_recipes/domain/services/remix_maker.dart';
+import 'package:nush/features/own_recipes/presentation/say_about_recipe.dart';
 
 /// Opens the recipe form filled with the recipe with [recipeId]. Nothing is
 /// saved until the user saves it. A toast says when it can't be loaded.

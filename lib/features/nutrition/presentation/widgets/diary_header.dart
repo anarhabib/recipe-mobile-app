@@ -1,11 +1,11 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_add_button.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_add_button.dart';
 
 /// The picked day's date, the screen's title and the Add button.
 class DiaryHeader extends StatelessWidget {

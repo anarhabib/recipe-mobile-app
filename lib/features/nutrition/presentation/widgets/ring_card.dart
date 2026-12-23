@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_rings.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goal_line.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ring_share_button.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_rings.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goal_line.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ring_share_button.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 /// The dark glass card with the day's rings and what they mean.
 class RingCard extends ConsumerWidget {

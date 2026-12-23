@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/switch_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/switch_row.dart';
 
 /// "Only healthy dishes" with its switch, on Profile and after Welcome.
 class HealthyOnlyRow extends StatelessWidget {

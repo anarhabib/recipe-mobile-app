@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/community/domain/entities/family_member.dart';
+import 'package:nush/features/community/domain/entities/family_member.dart';
 
 part 'family.freezed.dart';
 

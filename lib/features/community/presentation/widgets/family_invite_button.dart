@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/links/nush_site.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/utils/text_sharer.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/community/data/repositories/family_repository_provider.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/links/nush_site.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/utils/text_sharer.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/community/data/repositories/family_repository_provider.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
 
 /// Sends the invite code with the phone's share sheet. Only for the owner.
 class FamilyInviteButton extends ConsumerStatefulWidget {

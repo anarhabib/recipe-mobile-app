@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/row_icon.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/row_icon.dart';
 
 /// Sizes and positions on Profile and Photo credits. The screens have no
 /// HTML design, so they follow the Diary and the Basket.

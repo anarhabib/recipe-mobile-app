@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_loader.dart';
-import 'package:mise/core/widgets/nush_logo.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_loader.dart';
+import 'package:nush/core/widgets/nush_logo.dart';
 
 void main() {
   Future<void> pumpLoader(WidgetTester tester, {bool isLoading = true}) async {

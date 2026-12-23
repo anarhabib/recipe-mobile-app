@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/flags/app_version.dart';
+import 'package:nush/core/flags/app_version.dart';
 
 void main() {
   bool isAtLeast(String version, String oldest) {

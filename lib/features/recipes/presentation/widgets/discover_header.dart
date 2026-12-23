@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_badge.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_greeting.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_badge.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_greeting.dart';
 
 /// The top of Discover: the greeting with the small logo, and the
 /// two-weight headline.

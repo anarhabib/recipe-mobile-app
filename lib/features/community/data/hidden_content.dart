@@ -1,7 +1,7 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/can_share_recipes.dart';
-import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
-import 'package:mise/features/community/domain/entities/hidden_reason.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/can_share_recipes.dart';
+import 'package:nush/features/community/data/repositories/community_repository_provider.dart';
+import 'package:nush/features/community/domain/entities/hidden_reason.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'hidden_content.g.dart';

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
 
 part 'health_facts.freezed.dart';
 

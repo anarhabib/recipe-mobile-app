@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/status_bar.dart';
-import 'package:mise/core/widgets/bottom_fade.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/glass_back_button.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/core/widgets/page_scroll.dart';
-import 'package:mise/core/widgets/rise_in.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/status_bar.dart';
+import 'package:nush/core/widgets/bottom_fade.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/glass_back_button.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/core/widgets/page_scroll.dart';
+import 'package:nush/core/widgets/rise_in.dart';
 
 /// A scrolling page on the shared gradient, for screens above the tabs. They
 /// don't get the tabs' background, so they bring their own.

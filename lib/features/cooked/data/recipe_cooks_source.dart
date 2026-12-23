@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/cooked/data/repositories/cooked_repository_provider.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/cooked/data/repositories/cooked_repository_provider.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'recipe_cooks_source.g.dart';

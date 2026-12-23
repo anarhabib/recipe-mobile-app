@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The dish in large bold letters. A long name gets the largest size where
 /// no word is broken in two and the name keeps to

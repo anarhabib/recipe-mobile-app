@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/profile/domain/services/handle_rules.dart';
-import 'package:mise/features/profile/domain/services/sign_in_rules.dart';
+import 'package:nush/features/profile/domain/services/handle_rules.dart';
+import 'package:nush/features/profile/domain/services/sign_in_rules.dart';
 
 void main() {
   test('a name has 3 to 20 small letters, digits or _', () {

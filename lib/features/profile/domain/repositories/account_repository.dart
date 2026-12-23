@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
-import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
+import 'package:nush/features/profile/domain/entities/sign_in_provider.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 
 /// Accounts on our server. Who is signed in is remembered on the phone.
 abstract interface class AccountRepository {

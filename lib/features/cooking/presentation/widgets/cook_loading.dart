@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_loader.dart';
-import 'package:mise/core/widgets/rise_in.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_loader.dart';
+import 'package:nush/core/widgets/rise_in.dart';
 
 /// While the steps load. The logo comes only after a moment, because the
 /// steps are usually on the phone already.

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/at_home_chip.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/at_home_chip.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// The ingredients on a photo as chips. A tap ticks or unticks one.
 class FridgeChips extends StatelessWidget {

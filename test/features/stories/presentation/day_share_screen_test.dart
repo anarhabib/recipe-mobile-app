@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as images;
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
-import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
-import 'package:mise/features/stories/presentation/screens/day_share_screen.dart';
-import 'package:mise/features/stories/presentation/widgets/day_story_card.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
+import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:nush/features/stories/presentation/screens/day_share_screen.dart';
+import 'package:nush/features/stories/presentation/widgets/day_story_card.dart';
 
 import '../../../app/open_app.dart';
 import '../../nutrition/example_week.dart';

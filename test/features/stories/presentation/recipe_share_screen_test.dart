@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as images;
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/stories/presentation/screens/recipe_share_screen.dart';
-import 'package:mise/features/stories/presentation/widgets/recipe_story_card.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/features/stories/presentation/screens/recipe_share_screen.dart';
+import 'package:nush/features/stories/presentation/widgets/recipe_story_card.dart';
 
 import '../../../app/open_app.dart';
 import '../../../app/seeded_recipe_repository.dart';

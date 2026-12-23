@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/health_limit.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/health_limit.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 part 'health_warning.freezed.dart';
 

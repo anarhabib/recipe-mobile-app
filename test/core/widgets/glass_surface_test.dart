@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_theme.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_theme.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
 
 void main() {
   Future<void> pumpGlass(

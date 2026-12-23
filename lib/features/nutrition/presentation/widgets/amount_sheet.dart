@@ -1,21 +1,21 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/unit_word.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_layout.dart';
+import 'package:nush/features/nutrition/presentation/widgets/unit_word.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// Asks how much of [ingredient] goes into the meal, starting at [amount],
 /// in the ingredient's own unit (`design/screens/OwnMeal.dc.html`, screen

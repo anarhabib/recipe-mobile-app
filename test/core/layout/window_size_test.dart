@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/layout/window_size.dart';
+import 'package:nush/core/layout/window_size.dart';
 
 void main() {
   group('WindowSize.forSize', () {

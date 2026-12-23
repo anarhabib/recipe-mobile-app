@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/errors/account_problem.dart';
+import 'package:nush/core/errors/account_problem.dart';
 
 part 'sign_in_state.freezed.dart';
 

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/links/nush_site.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/utils/text_sharer.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_link_row.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/links/nush_site.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/utils/text_sharer.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_link_row.dart';
 
 /// Sends the user's own invitation link. There only while our website is
 /// online.

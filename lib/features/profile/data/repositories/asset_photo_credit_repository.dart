@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/data/sources/photo_credits_parser.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
-import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/data/sources/photo_credits_parser.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/features/profile/domain/repositories/photo_credit_repository.dart';
 
 /// Photo credits from `CREDITS.md`, which ships next to the photos.
 class AssetPhotoCreditRepository implements PhotoCreditRepository {

@@ -1,13 +1,13 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
-import 'package:mise/features/nutrition/presentation/widgets/day_result_badge.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/presentation/widgets/day_result_badge.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// One day in the week strip: its short name over its number. The text turns
 /// light as the ink pill arrives behind it.

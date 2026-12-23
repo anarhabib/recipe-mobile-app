@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/cooking/domain/step_timer.dart';
+import 'package:nush/features/cooking/domain/step_timer.dart';
 
 void main() {
   const three = Duration(seconds: 3);

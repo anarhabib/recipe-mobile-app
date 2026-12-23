@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
 
 /// What the server last had in one table, and for which user. Saved on the
 /// phone, so changes made without internet are found later.

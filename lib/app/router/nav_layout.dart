@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// Sizes of the glass tab bar, from `design/screens/NavBar.dc.html`
 /// (`docs/DESIGN.md` §1c v3.1).

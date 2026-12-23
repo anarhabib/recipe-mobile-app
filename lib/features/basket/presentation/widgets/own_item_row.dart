@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/own_amount_label.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/draw_check.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_name.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/own_amount_label.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/draw_check.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_name.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// Something the user typed in. A tap ticks it off, and a swipe to
 /// the left removes it. A new one rises in (animation 41).

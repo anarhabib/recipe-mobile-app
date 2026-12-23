@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
-import 'package:mise/features/cooked/domain/repositories/cooked_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/cooked/domain/repositories/cooked_repository.dart';
 
 /// A server with the photos of cooked dishes. Sharing adds Anna's own.
 class FakeCookedRepository implements CookedRepository {

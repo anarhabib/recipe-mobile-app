@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_list_page.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_list_page.dart';
 
 /// The saved recipes, newest first.
 ///

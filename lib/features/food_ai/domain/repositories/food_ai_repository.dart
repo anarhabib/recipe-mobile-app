@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 
 /// Asks the AI. Every call uses one of the user's turns of the day, so the
 /// app asks only after a tap.

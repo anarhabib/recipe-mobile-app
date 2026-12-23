@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/ask_sheet.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/ask_sheet.dart';
 
 /// Asks before the changes to a finished recipe are lost. Gives true when
 /// the user leaves without them.

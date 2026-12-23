@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/recipe_photo.dart';
-import 'package:mise/features/recipes/domain/services/category_filter.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_selector.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_pill.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_collage.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/core/widgets/recipe_photo.dart';
+import 'package:nush/features/recipes/domain/services/category_filter.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_selector.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_pill.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_collage.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_title.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import 'discover_test_helpers.dart';
 

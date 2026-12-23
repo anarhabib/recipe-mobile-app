@@ -1,11 +1,11 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/photos/photo_size.dart';
-import 'package:mise/features/onboarding/data/welcome_seen.dart';
-import 'package:mise/features/onboarding/presentation/providers/welcome_recipes.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/photos/photo_size.dart';
+import 'package:nush/features/onboarding/data/welcome_seen.dart';
+import 'package:nush/features/onboarding/presentation/providers/welcome_recipes.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'opening_photos.g.dart';

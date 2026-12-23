@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
-import 'package:mise/core/photos/long_kept_files.dart';
+import 'package:nush/core/photos/long_kept_files.dart';
 
 void main() {
   test('a photo is kept for weeks, although the server says an hour', () async {

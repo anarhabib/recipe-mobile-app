@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// The dish everybody is asked to cook this week. It changes on Monday and is
 /// the same on every phone, so it needs no server.

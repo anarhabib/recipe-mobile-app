@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
 import 'package:logging/logging.dart';
-import 'package:mise/app/sync/synced_tables.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/sync/sync_remote.dart';
-import 'package:mise/core/sync/synced_copy.dart';
-import 'package:mise/core/sync/table_sync.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/own_recipes/data/own_photo_sync.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/app/sync/synced_tables.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/sync/sync_remote.dart';
+import 'package:nush/core/sync/synced_copy.dart';
+import 'package:nush/core/sync/table_sync.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/own_recipes/data/own_photo_sync.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'account_sync.g.dart';

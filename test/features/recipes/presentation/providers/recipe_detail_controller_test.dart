@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_controller.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/services/serving_scaler.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_controller.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_state.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
 

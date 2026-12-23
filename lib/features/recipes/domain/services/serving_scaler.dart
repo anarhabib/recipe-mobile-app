@@ -1,4 +1,4 @@
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// Works out ingredient amounts for a different number of servings.
 abstract final class ServingScaler {

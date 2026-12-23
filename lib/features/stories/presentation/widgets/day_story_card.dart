@@ -1,15 +1,15 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/features/stories/domain/entities/day_story.dart';
-import 'package:mise/features/stories/presentation/widgets/day_story_glows.dart';
-import 'package:mise/features/stories/presentation/widgets/day_story_meals.dart';
-import 'package:mise/features/stories/presentation/widgets/day_story_numbers.dart';
-import 'package:mise/features/stories/presentation/widgets/story_card_frame.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
-import 'package:mise/features/stories/presentation/widgets/story_wordmark.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/features/stories/domain/entities/day_story.dart';
+import 'package:nush/features/stories/presentation/widgets/day_story_glows.dart';
+import 'package:nush/features/stories/presentation/widgets/day_story_meals.dart';
+import 'package:nush/features/stories/presentation/widgets/day_story_numbers.dart';
+import 'package:nush/features/stories/presentation/widgets/story_card_frame.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/features/stories/presentation/widgets/story_wordmark.dart';
 
 /// The "Bugünkü nəticə" story card (`design/screens/StoryFitDay.dc.html`):
 /// the day's protein in large letters, its rings and its meals.

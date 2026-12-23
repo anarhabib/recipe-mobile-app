@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
-import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
-import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_row.dart';
+import 'package:nush/features/basket/presentation/widgets/own_item_field.dart';
+import 'package:nush/features/basket/presentation/widgets/own_item_row.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../../app/swipe_away.dart';

@@ -3,11 +3,11 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/cooked/presentation/open_cooks.dart';
-import 'package:mise/features/cooked/presentation/share_cooked.dart';
-import 'package:mise/features/stories/presentation/widgets/share_glass_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/cooked/presentation/open_cooks.dart';
+import 'package:nush/features/cooked/presentation/share_cooked.dart';
+import 'package:nush/features/stories/presentation/widgets/share_glass_button.dart';
 
 /// "Share on Nush" on the page after cooking. Once the photo is shared, it
 /// opens the page with everybody's photos.

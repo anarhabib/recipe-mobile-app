@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/add_line_button.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_line_row.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/add_line_button.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_line_row.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// The meal's ingredients, each removed with a swipe to the left, and the
 /// button that adds one. A note says which numbers are approximate.

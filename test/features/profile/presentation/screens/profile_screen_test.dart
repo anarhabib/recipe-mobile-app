@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_bar.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/profile/presentation/screens/photo_credits_screen.dart';
-import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
-import 'package:mise/features/profile/presentation/widgets/account_row.dart';
-import 'package:mise/features/profile/presentation/widgets/photo_credits_link.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/app/router/nav_bar.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/profile/presentation/screens/photo_credits_screen.dart';
+import 'package:nush/features/profile/presentation/screens/profile_screen.dart';
+import 'package:nush/features/profile/presentation/widgets/account_row.dart';
+import 'package:nush/features/profile/presentation/widgets/photo_credits_link.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import '../../../../app/fake_account_repository.dart';
 import '../../../../app/fake_photo.dart';

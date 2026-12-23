@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_request_field.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_send_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_request_field.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_send_button.dart';
 
 /// Asks which ingredient is missing. Pops with true once it is sent. When
 /// sending fails it stays open, so the name isn't lost.

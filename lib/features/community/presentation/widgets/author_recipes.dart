@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/features/community/data/author_recipes_shown.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/presentation/open_recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_card_column.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/features/community/data/author_recipes_shown.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/presentation/open_recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_card_column.dart';
 
 /// What somebody shares, or why there is nothing to see. Recipes are for
 /// followers, so the others are asked to follow.

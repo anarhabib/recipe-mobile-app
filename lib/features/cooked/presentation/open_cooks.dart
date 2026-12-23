@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
+import 'package:nush/app/router/routes.dart';
 
 /// Opens the photos of the people who cooked the recipe. The tapped one,
 /// [firstPostId], comes first there.

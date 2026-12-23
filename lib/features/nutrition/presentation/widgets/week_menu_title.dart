@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/nutrition/presentation/widgets/light_pill_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/nutrition/presentation/widgets/light_pill_button.dart';
 
 /// "Həftəlik menyun" in two weights, with the button for another menu.
 class WeekMenuTitle extends StatelessWidget {

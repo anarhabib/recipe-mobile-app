@@ -1,16 +1,16 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/features/stories/domain/entities/recipe_story.dart';
-import 'package:mise/features/stories/presentation/widgets/recipe_story_chips.dart';
-import 'package:mise/features/stories/presentation/widgets/story_glass.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/features/stories/domain/entities/recipe_story.dart';
+import 'package:nush/features/stories/presentation/widgets/recipe_story_chips.dart';
+import 'package:nush/features/stories/presentation/widgets/story_glass.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The white card with the dish: its photo and numbers, its kitchen, name
 /// and first ingredients.

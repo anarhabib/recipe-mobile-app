@@ -1,5 +1,5 @@
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/failure.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/failure.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Turns the errors of Supabase into ours.

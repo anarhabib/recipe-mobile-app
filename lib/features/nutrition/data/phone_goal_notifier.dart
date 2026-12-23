@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/notices/phone_notices.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
-import 'package:mise/features/nutrition/domain/goal_notifier.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/notices/phone_notices.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/features/nutrition/domain/entities/goal_notice.dart';
+import 'package:nush/features/nutrition/domain/goal_notifier.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Shows the goal's notices with the phone's own notifications.

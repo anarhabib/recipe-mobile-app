@@ -1,5 +1,5 @@
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/shelf_life.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/shelf_life.dart';
 
 /// Where the app puts an ingredient before the user moves it.
 abstract final class PantryPlaces {

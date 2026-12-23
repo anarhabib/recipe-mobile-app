@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// A story card scaled down to fit the share sheet. The picture is taken
 /// from [pictureKey] at the card's own 360 × 640 size, so the preview's

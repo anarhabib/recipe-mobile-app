@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/community/domain/entities/hidden_reason.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/community/domain/entities/hidden_reason.dart';
 
 /// Tells an author why others don't see what they shared.
 abstract final class HiddenText {
