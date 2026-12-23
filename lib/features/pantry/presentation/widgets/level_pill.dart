@@ -35,6 +35,9 @@ class LevelPill extends StatelessWidget {
         child: Center(
           widthFactor: 1,
           child: BlurSwap(
+            // The pill ends at the row's right edge. In the middle of the
+            // wider old one, "Var" would first show too far left.
+            alignment: .centerRight,
             child: Container(
               key: ValueKey(isLow),
               padding: const .symmetric(
