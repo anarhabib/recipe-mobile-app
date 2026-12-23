@@ -17,7 +17,7 @@ import 'package:mise/features/onboarding/presentation/widgets/welcome_page.dart'
 import 'package:mise/features/onboarding/presentation/widgets/welcome_photos.dart';
 import 'package:mise/features/onboarding/presentation/widgets/welcome_top_bar.dart';
 
-/// The first start: three pages that show what Nush does, each over a
+/// The first start: four pages that show what Nush does, each over a
 /// full-screen dish photo (`docs/DESIGN.md` §5).
 class WelcomeScreen extends ConsumerStatefulWidget {
   const new({super.key});

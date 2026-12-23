@@ -98,6 +98,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get welcomeBasketShare => 'Отправляйте список близким в WhatsApp.';
 
   @override
+  String get welcomePlusLight => 'Ещё больше —';
+
+  @override
+  String get welcomePlusBold => 'в Nush Plus.';
+
+  @override
+  String get welcomePlusWeekMenu =>
+      'Меню на неделю под вашу цель составится само.';
+
+  @override
+  String get welcomePlusPlate => 'Сфотографируйте тарелку и узнайте калории.';
+
+  @override
+  String get welcomePlusFridge =>
+      'Снимите холодильник, и AI подскажет, что приготовить.';
+
+  @override
   String get welcomeNext => 'Далее';
 
   @override

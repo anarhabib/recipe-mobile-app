@@ -259,6 +259,36 @@ abstract class AppLocalizations {
   /// **'Siyahını WhatsApp-da evdəkilərə göndər.'**
   String get welcomeBasketShare;
 
+  /// Welcome page 4 headline, line 1 of 2.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çoxu'**
+  String get welcomePlusLight;
+
+  /// Welcome page 4 headline, line 2 of 2, bold. Don't translate "Nush Plus".
+  ///
+  /// In az, this message translates to:
+  /// **'Nush Plus-da.'**
+  String get welcomePlusBold;
+
+  /// Welcome page 4: the automatic week menu of Nush Plus.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfinə uyğun həftəlik menyu özü qurulsun.'**
+  String get welcomePlusWeekMenu;
+
+  /// Welcome page 4: calories from a photo of a plate.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabın şəklini çək, kalorisini gör.'**
+  String get welcomePlusPlate;
+
+  /// Welcome page 4: My pantry from a photo of the fridge, and an idea from it.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducunun şəklini çək, AI yemək fikri versin.'**
+  String get welcomePlusFridge;
+
   /// Main button on Welcome. Opens its next page.
   ///
   /// In az, this message translates to:

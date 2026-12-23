@@ -114,6 +114,26 @@
   "@welcomeBasketShare": {
     "description": "Welcome page 3: sharing the shopping list."
   },
+  "welcomePlusLight": "Daha çoxu",
+  "@welcomePlusLight": {
+    "description": "Welcome page 4 headline, line 1 of 2."
+  },
+  "welcomePlusBold": "Nush Plus-da.",
+  "@welcomePlusBold": {
+    "description": "Welcome page 4 headline, line 2 of 2, bold. Don't translate \"Nush Plus\"."
+  },
+  "welcomePlusWeekMenu": "Hədəfinə uyğun həftəlik menyu özü qurulsun.",
+  "@welcomePlusWeekMenu": {
+    "description": "Welcome page 4: the automatic week menu of Nush Plus."
+  },
+  "welcomePlusPlate": "Boşqabın şəklini çək, kalorisini gör.",
+  "@welcomePlusPlate": {
+    "description": "Welcome page 4: calories from a photo of a plate."
+  },
+  "welcomePlusFridge": "Soyuducunun şəklini çək, AI yemək fikri versin.",
+  "@welcomePlusFridge": {
+    "description": "Welcome page 4: My pantry from a photo of the fridge, and an idea from it."
+  },
   "welcomeNext": "Növbəti",
   "@welcomeNext": {
     "description": "Main button on Welcome. Opens its next page."

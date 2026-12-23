@@ -99,6 +99,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBasketShare => 'Send the list to your family on WhatsApp.';
 
   @override
+  String get welcomePlusLight => 'Even more';
+
+  @override
+  String get welcomePlusBold => 'with Nush Plus.';
+
+  @override
+  String get welcomePlusWeekMenu => 'Get a week menu made for your goal.';
+
+  @override
+  String get welcomePlusPlate =>
+      'Take a photo of your plate and see its calories.';
+
+  @override
+  String get welcomePlusFridge =>
+      'Take a photo of your fridge and let AI suggest a meal.';
+
+  @override
   String get welcomeNext => 'Next';
 
   @override

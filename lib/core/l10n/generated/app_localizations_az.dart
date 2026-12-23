@@ -97,6 +97,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get welcomeBasketShare => 'Siyahını WhatsApp-da evdəkilərə göndər.';
 
   @override
+  String get welcomePlusLight => 'Daha çoxu';
+
+  @override
+  String get welcomePlusBold => 'Nush Plus-da.';
+
+  @override
+  String get welcomePlusWeekMenu =>
+      'Hədəfinə uyğun həftəlik menyu özü qurulsun.';
+
+  @override
+  String get welcomePlusPlate => 'Boşqabın şəklini çək, kalorisini gör.';
+
+  @override
+  String get welcomePlusFridge =>
+      'Soyuducunun şəklini çək, AI yemək fikri versin.';
+
+  @override
   String get welcomeNext => 'Növbəti';
 
   @override
