@@ -216,7 +216,14 @@
     { "id": "chard", "name": { "az": "Pazı", "ru": "Мангольд", "en": "Swiss chard" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 19, "protein": 1.8, "carbs": 3.74, "fat": 0.2, "fiber": 1.6, "saturates": 0.03, "sugars": 1.1, "salt": 0.53, "food_group": "vegetable", "color": "#5E8A22", "icon": "leafy-green" },
     { "id": "apple", "name": { "az": "Alma", "ru": "Яблоко", "en": "Apple" }, "unit": "piece", "grams_per_unit": 182, "calories_per_100g": 52, "protein": 0.26, "carbs": 13.81, "fat": 0.17, "fiber": 2.4, "saturates": 0.03, "sugars": 10.39, "salt": 0, "food_group": "fruit", "color": "#D9431C", "icon": "apricot" },
     { "id": "kefir", "name": { "az": "Kefir", "ru": "Кефир", "en": "Kefir" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 43, "protein": 3.79, "carbs": 4.77, "fat": 1.02, "fiber": 0, "saturates": 0.66, "sugars": 4.61, "salt": 0.1, "food_group": "dairy", "color": "#FBFCF7", "icon": "milk" },
-    { "id": "corn-flour", "name": { "az": "Qarğıdalı unu", "ru": "Кукурузная мука", "en": "Cornmeal" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 362, "protein": 8.12, "carbs": 76.89, "fat": 3.59, "fiber": 7.3, "saturates": 0.51, "sugars": 0.64, "salt": 0.09, "food_group": "whole-grain", "color": "#F7D94A", "icon": "corn" }
+    { "id": "corn-flour", "name": { "az": "Qarğıdalı unu", "ru": "Кукурузная мука", "en": "Cornmeal" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 362, "protein": 8.12, "carbs": 76.89, "fat": 3.59, "fiber": 7.3, "saturates": 0.51, "sugars": 0.64, "salt": 0.09, "food_group": "whole-grain", "color": "#F7D94A", "icon": "corn" },
+    { "id": "banana", "name": { "az": "Banan", "ru": "Банан", "en": "Banana" }, "unit": "piece", "grams_per_unit": 118, "calories_per_100g": 89, "protein": 1.09, "carbs": 22.84, "fat": 0.33, "fiber": 2.6, "saturates": 0.11, "sugars": 12.23, "salt": 0, "food_group": "fruit", "color": "#F7D94A", "icon": "pepper" },
+    { "id": "egg-white", "name": { "az": "Yumurta ağı", "ru": "Яичный белок", "en": "Egg white" }, "unit": "piece", "grams_per_unit": 33, "calories_per_100g": 52, "protein": 10.9, "carbs": 0.73, "fat": 0.17, "fiber": 0, "saturates": 0, "sugars": 0.71, "salt": 0.42, "food_group": "egg", "color": "#FBFCF7", "icon": "egg" },
+    { "id": "ground-ginger", "name": { "az": "Zəncəfil tozu", "ru": "Молотый имбирь", "en": "Ground ginger" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 335, "protein": 8.98, "carbs": 71.62, "fat": 4.24, "fiber": 14.1, "saturates": 2.6, "sugars": 3.39, "salt": 0.07, "food_group": "other", "color": "#D9B06A", "icon": "spice" },
+    { "id": "maple-syrup", "name": { "az": "Ağcaqayın siropu", "ru": "Кленовый сироп", "en": "Maple syrup" }, "unit": "tbsp", "grams_per_unit": 20, "calories_per_100g": 260, "protein": 0.04, "carbs": 67.04, "fat": 0.06, "fiber": 0, "saturates": 0.01, "sugars": 60.46, "salt": 0.03, "food_group": "added-sugar", "color": "#B8621A", "icon": "bottle" },
+    { "id": "pecans", "name": { "az": "Pekan qozu", "ru": "Пекан", "en": "Pecans" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 691, "protein": 9.17, "carbs": 13.86, "fat": 71.97, "fiber": 9.6, "saturates": 6.18, "sugars": 3.97, "salt": 0, "food_group": "nuts", "color": "#8A4B2A", "icon": "nut" },
+    { "id": "oats", "name": { "az": "Yulaf ləpəsi (quru)", "ru": "Овсяные хлопья", "en": "Rolled oats" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 379, "protein": 13.15, "carbs": 67.7, "fat": 6.52, "fiber": 10.1, "saturates": 1.11, "sugars": 0.99, "salt": 0.02, "food_group": "whole-grain", "color": "#E9D8B4", "icon": "wheat" },
+    { "id": "apple-juice", "name": { "az": "Alma şirəsi", "ru": "Яблочный сок", "en": "Apple juice" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 46, "protein": 0.1, "carbs": 11.3, "fat": 0.13, "fiber": 0.2, "saturates": 0.02, "sugars": 9.62, "salt": 0.01, "food_group": "added-sugar", "color": "#E4B84A", "icon": "bottle" }
   ],
   "recipes": [
     {
@@ -10335,6 +10342,972 @@
           },
           "timer_seconds": 1200,
           "ingredient_ids": ["butter"]
+        }
+      ]
+    },
+    {
+      "id": "rosemary-focaccia",
+      "kitchen_id": "it",
+      "categories": ["breakfast"],
+      "title": {
+        "az": "Rozmarinli fokaça",
+        "ru": "Фокачча с розмарином",
+        "en": "Rosemary focaccia"
+      },
+      "time_minutes": 75,
+      "difficulty": "medium",
+      "servings": 8,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#C98A3C", "#E3B66A", "#6E8B3D", "#F2E2B8", "#8A5A2B"],
+      "image": "rosemary-focaccia.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 470 },
+        { "ingredient_id": "dry-yeast", "amount": 5 },
+        { "ingredient_id": "sugar", "amount": 16 },
+        { "ingredient_id": "water", "amount": 230 },
+        { "ingredient_id": "milk", "amount": 115 },
+        { "ingredient_id": "olive-oil", "amount": 85 },
+        { "ingredient_id": "salt", "amount": 15 },
+        { "ingredient_id": "dried-rosemary", "amount": 2 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Xəmiri yoğurun", "ru": "Замесите тесто", "en": "Knead the dough" },
+          "text": {
+            "az": "Mayanı şəkər və unla qarışdırın, sonra su, süd və zeytun yağını əlavə edin. Xəmir bərkiyənə qədər təxminən 15 dəqiqə yoğurun, sonda duzu qatın.",
+            "ru": "Смешайте сухие дрожжи, сахар и муку, затем добавьте воду, молоко и оливковое масло. Месите около 15 минут, в конце добавьте соль.",
+            "en": "Mix the yeast, sugar and flour, then add the water, milk and olive oil. Knead for about 15 minutes until firm, and add the salt at the end."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["dry-yeast", "sugar", "flour", "water", "milk", "olive-oil", "salt"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "İlk qabartma", "ru": "Первый подъём", "en": "First rise" },
+          "title": { "az": "Xəmiri qabartmağa qoyun", "ru": "Оставьте тесто подняться", "en": "Let the dough rise" },
+          "text": {
+            "az": "Xəmiri bir neçə dəfə qatlayın, örtün və işığı yanan, söndürülmüş soba içində 2 saat qabarmağa qoyun.",
+            "ru": "Несколько раз сложите тесто, накройте и оставьте на 2 часа в выключенной духовке с включённым светом.",
+            "en": "Fold the dough a few times, cover it and leave it for 2 hours in the switched-off oven with the light on, until doubled."
+          },
+          "timer_seconds": 7200,
+          "ingredient_ids": ["flour"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qəlib", "ru": "Форма", "en": "Tray" },
+          "title": { "az": "Tavaya yayın və yenidən qoyun", "ru": "Выложите в форму и дайте подняться", "en": "Press into the tray and rise again" },
+          "text": {
+            "az": "Dördbucaqlı yağlanmış tavaya yayın, örtün və təxminən 1 saat yenidən qabarmağa qoyun.",
+            "ru": "Выложите тесто в смазанную прямоугольную форму, накройте и оставьте ещё примерно на час.",
+            "en": "Press it into a greased rectangular tray, cover it, and let it rise again for about an hour."
+          },
+          "timer_seconds": 3600,
+          "ingredient_ids": ["olive-oil"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Üst təbəqə", "ru": "Верх", "en": "Topping" },
+          "title": { "az": "Barmaqla çuxurlar açın", "ru": "Сделайте ямки пальцами", "en": "Make dimples and top" },
+          "text": {
+            "az": "Barmaqlarınızı yağa batırın, xəmirin üstündə çuxurlar açın, zeytun yağı tökün və rozmarin ilə duz səpin.",
+            "ru": "Смочите пальцы маслом, сделайте ямки в тесте, полейте маслом и посыпьте розмарином и солью.",
+            "en": "Oil your fingertips, press dimples into the dough, drizzle with olive oil and sprinkle rosemary and salt."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["olive-oil", "dried-rosemary", "salt"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirmə", "ru": "Выпечка", "en": "Bake" },
+          "title": { "az": "180 °C-də bişirin", "ru": "Выпекайте при 180 °C", "en": "Bake at 180 °C" },
+          "text": {
+            "az": "Sobanı 180 °C-yə qızdırın, tavanı ən aşağı rəfə qoyun və üstü qızarana qədər 35–40 dəqiqə bişirin.",
+            "ru": "Разогрейте духовку до 180 °C, поставьте форму на нижнюю полку и выпекайте 35–40 минут до румяной корочки.",
+            "en": "Heat the oven to 180 °C and bake on the lowest shelf for 35 to 40 minutes, until golden."
+          },
+          "timer_seconds": 2400,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "cacik",
+      "kitchen_id": "tr",
+      "categories": ["bowl"],
+      "title": {
+        "az": "Cacıq",
+        "ru": "Джаджык",
+        "en": "Cacık"
+      },
+      "time_minutes": 60,
+      "difficulty": "easy",
+      "servings": 3,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#F7F4EC", "#A8D18D", "#3E8E3E", "#E8D98A", "#D9D3C2"],
+      "image": "cacik.jpg",
+      "ingredients": [
+        { "ingredient_id": "cucumber", "amount": 300 },
+        { "ingredient_id": "garlic", "amount": 3 },
+        { "ingredient_id": "yogurt", "amount": 250 },
+        { "ingredient_id": "mint", "amount": 5 },
+        { "ingredient_id": "dill", "amount": 5 },
+        { "ingredient_id": "olive-oil", "amount": 27 },
+        { "ingredient_id": "salt", "amount": 9 },
+        { "ingredient_id": "dried-mint", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xıyar", "ru": "Огурец", "en": "Cucumber" },
+          "title": { "az": "Xıyarı hazırlayın", "ru": "Подготовьте огурец", "en": "Prepare the cucumber" },
+          "text": {
+            "az": "Xıyarın içini çıxarın və xırda kublar halında doğrayın. Bu, saxlanılanda cacığın sulanmasının qarşısını alır.",
+            "ru": "Удалите сердцевину огурца и нарежьте его мелкими кубиками. Так кацик не станет водянистым при хранении.",
+            "en": "Scoop out the inside of the cucumber and dice it small. This stops the cacık from turning watery if you store it."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["cucumber"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Göyərti", "ru": "Зелень", "en": "Herbs" },
+          "title": { "az": "Sarımsaq və göyərti doğrayın", "ru": "Измельчите чеснок и зелень", "en": "Chop the garlic and herbs" },
+          "text": {
+            "az": "Sarımsağı, təzə nanəni və şüyüdü incə doğrayın.",
+            "ru": "Мелко нарежьте чеснок, свежую мяту и укроп.",
+            "en": "Finely chop the garlic, fresh mint and dill."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["garlic", "mint", "dill"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qarışdırma", "ru": "Смешивание", "en": "Mix" },
+          "title": { "az": "Yoğurdu qarışdırın", "ru": "Смешайте с йогуртом", "en": "Mix with the yogurt" },
+          "text": {
+            "az": "Kasəyə yoğurdu qoyun, doğranmış göyərtini, quru nanəni, duzu və zeytun yağını əlavə edib qarışdırın.",
+            "ru": "В миску положите йогурт, добавьте нарезанную зелень, сушёную мяту, соль и оливковое масло и перемешайте.",
+            "en": "Put the yogurt in a bowl, add the chopped herbs, dried mint, salt and olive oil, and stir."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["yogurt", "dried-mint", "salt", "olive-oil"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Əlavə edin", "ru": "Добавьте", "en": "Add the cucumber" },
+          "title": { "az": "Xıyarı əlavə edin", "ru": "Добавьте огурец", "en": "Add the cucumber" },
+          "text": {
+            "az": "Doğranmış xıyarı qarışığa əlavə edin, yenidən qarışdırın və dərhal verin.",
+            "ru": "Добавьте нарезанный огурец, перемешайте и подавайте.",
+            "en": "Fold in the diced cucumber and serve."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["cucumber"]
+        }
+      ]
+    },
+    {
+      "id": "pappa-al-pomodoro",
+      "kitchen_id": "it",
+      "categories": ["soup"],
+      "title": {
+        "az": "Pappa al pomodoro",
+        "ru": "Паппа аль помодоро",
+        "en": "Pappa al pomodoro"
+      },
+      "time_minutes": 60,
+      "difficulty": "easy",
+      "servings": 4,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#C8432B", "#E0683B", "#F4E6C4", "#3F7D3A", "#D9B65A"],
+      "image": "pappa-al-pomodoro.jpg",
+      "ingredients": [
+        { "ingredient_id": "canned-tomatoes", "amount": 800 },
+        { "ingredient_id": "white-bread", "amount": 300 },
+        { "ingredient_id": "garlic", "amount": 1 },
+        { "ingredient_id": "basil", "amount": 10 },
+        { "ingredient_id": "olive-oil", "amount": 30 },
+        { "ingredient_id": "water", "amount": 200 },
+        { "ingredient_id": "salt", "amount": 5 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Sarımsaq", "ru": "Чеснок", "en": "Garlic" },
+          "title": { "az": "Sarımsağı qızardın", "ru": "Обжарьте чеснок", "en": "Fry the garlic" },
+          "text": {
+            "az": "Zeytun yağını qazanda orta odda qızdırın və dilimlənmiş sarımsağı qısa müddətə qızardın.",
+            "ru": "Разогрейте оливковое масло в кастрюле на среднем огне и коротко обжарьте нарезанный чеснок.",
+            "en": "Warm the olive oil in a pan over medium heat and fry the sliced garlic briefly."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["olive-oil", "garlic"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Pomidor", "ru": "Томаты", "en": "Tomatoes" },
+          "title": { "az": "Pomidoru bişirin", "ru": "Тушите томаты", "en": "Simmer the tomatoes" },
+          "text": {
+            "az": "Konservləşdirilmiş pomidoru və duzu əlavə edin, zəif odda təxminən 30 dəqiqə bişirin.",
+            "ru": "Добавьте консервированные томаты и соль и тушите на слабом огне около 30 минут.",
+            "en": "Add the canned tomatoes and salt, then simmer gently for about 30 minutes."
+          },
+          "timer_seconds": 1800,
+          "ingredient_ids": ["canned-tomatoes", "salt"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Çörək", "ru": "Хлеб", "en": "Bread" },
+          "title": { "az": "Çörəyi əlavə edin", "ru": "Добавьте хлеб", "en": "Add the bread" },
+          "text": {
+            "az": "Çörəyi dilimləyib parçalara bölün. Sousu bir az su ilə durulaşdırın, çörəyi əlavə edib basaraq islatın, örtün və 15 dəqiqə saxlayın.",
+            "ru": "Нарежьте хлеб на куски. Разбавьте соус водой, добавьте хлеб, прижмите его, чтобы он пропитался, накройте и оставьте на 15 минут.",
+            "en": "Cut the bread into pieces. Thin the sauce with water, add the bread, press it down so it soaks, cover and rest for 15 minutes."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["white-bread", "water"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Bişirmə", "ru": "Доварите", "en": "Simmer again" },
+          "title": { "az": "Qarışığı bişirin", "ru": "Доведите до готовности", "en": "Cook until smooth" },
+          "text": {
+            "az": "Qarışdırıb 5 dəqiqə daha bişirin, çörək tamamilə dağılıb pürə halına gəlsin.",
+            "ru": "Помешивайте и варите ещё 5 минут, пока хлеб полностью не распадётся в пюре.",
+            "en": "Stir and simmer for 5 more minutes, until the bread breaks down into a thick purée."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Dadma", "ru": "Приправа", "en": "Season" },
+          "title": { "az": "Duzu və yağı əlavə edin", "ru": "Приправьте маслом и базиликом", "en": "Finish with oil and basil" },
+          "text": {
+            "az": "Odu söndürün, duzu dadın, üzərinə zeytun yağı və reyhan əlavə edin. İsti və ya ilıq verin.",
+            "ru": "Выключите огонь, попробуйте и поправьте соль, добавьте оливковое масло и базилик. Подавайте горячим или тёплым.",
+            "en": "Turn off the heat, adjust the salt, and finish with olive oil and basil. Serve hot or warm."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["olive-oil", "salt", "basil"]
+        }
+      ]
+    },
+    {
+      "id": "banana-bread",
+      "kitchen_id": "us",
+      "categories": ["sweets", "breakfast"],
+      "title": {
+        "az": "Banan çörəyi",
+        "ru": "Банановый хлеб",
+        "en": "Banana bread"
+      },
+      "time_minutes": 105,
+      "difficulty": "easy",
+      "servings": 10,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#8B5A2B", "#C98B4E", "#E8C48E", "#5C3A1E", "#FFF4DC"],
+      "image": "banana-bread.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 283 },
+        { "ingredient_id": "sugar", "amount": 149 },
+        { "ingredient_id": "baking-soda", "amount": 4 },
+        { "ingredient_id": "salt", "amount": 3 },
+        { "ingredient_id": "walnuts", "amount": 125 },
+        { "ingredient_id": "banana", "amount": 3 },
+        { "ingredient_id": "yogurt", "amount": 60 },
+        { "ingredient_id": "eggs", "amount": 2 },
+        { "ingredient_id": "butter", "amount": 85 },
+        { "ingredient_id": "vanilla-extract", "amount": 4 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qızdırın", "ru": "Разогрев", "en": "Heat" },
+          "title": { "az": "Sobanı hazırlayın", "ru": "Подготовьте духовку и форму", "en": "Heat the oven and pan" },
+          "text": {
+            "az": "Sobanı 175 °C-yə qızdırın. 23 x 13 sm çörək qəlibini yağlayıb un səpin.",
+            "ru": "Разогрейте духовку до 175 °C. Смажьте форму 23 x 13 см и посыпьте мукой.",
+            "en": "Heat the oven to 175 °C. Grease a 23 x 13 cm loaf pan and dust it with flour."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Quru hissə", "ru": "Сухая часть", "en": "Dry mix" },
+          "title": { "az": "Quru tərkibləri qarışdırın", "ru": "Смешайте сухие продукты", "en": "Mix the dry ingredients" },
+          "text": {
+            "az": "Unu, şəkəri, çay sodasını, duzu və doğranmış qozu böyük kasada qarışdırın.",
+            "ru": "В большой миске смешайте муку, сахар, пищевую соду, соль и измельчённые грецкие орехи.",
+            "en": "In a big bowl, mix flour, sugar, baking soda, salt and chopped walnuts."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["flour", "sugar", "baking-soda", "salt", "walnuts"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Yaş hissə", "ru": "Влажная часть", "en": "Wet mix" },
+          "title": { "az": "Bananları əzin", "ru": "Разомните бананы", "en": "Mash the bananas" },
+          "text": {
+            "az": "Bananları çəngəllə əzin və qatıq, yumurta, əridilib soyudulmuş kərə yağı və vanil ilə qarışdırın.",
+            "ru": "Разомните бананы вилкой и смешайте с йогуртом, яйцами, растопленным и остывшим маслом и ванилью.",
+            "en": "Mash the bananas with a fork and mix with yogurt, eggs, melted and cooled butter and vanilla."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["banana", "yogurt", "eggs", "butter", "vanilla-extract"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Qarışdırın", "ru": "Соедините", "en": "Combine" },
+          "title": { "az": "Hissələri birləşdirin", "ru": "Соедините части", "en": "Combine both mixtures" },
+          "text": {
+            "az": "Yaş qarışığı quru qarışığa əlavə edin və yalnız qarışana qədər qatın. Xəmir qalın və bir az yumru qalmalıdır.",
+            "ru": "Добавьте влажную смесь к сухой и аккуратно перемешайте только до однородности. Тесто должно остаться густым, с комочками.",
+            "en": "Fold the wet mixture into the dry until just combined. The batter should stay thick and a little lumpy."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirin", "ru": "Выпекайте", "en": "Bake" },
+          "title": { "az": "Bişirin və soyudun", "ru": "Выпекайте и остудите", "en": "Bake and cool" },
+          "text": {
+            "az": "Xəmiri qəlibə tökün və çubuq təmiz çıxana qədər təxminən 55 dəqiqə bişirin. 5 dəqiqə qəlibdə soyudun, sonra tellə çıxarın.",
+            "ru": "Вылейте тесто в форму и выпекайте около 55 минут, пока деревянная шпажка не выйдет сухой. Остудите 5 минут в форме, затем переложите на решётку.",
+            "en": "Pour the batter into the pan and bake about 55 minutes, until a toothpick comes out clean. Cool 5 minutes in the pan, then move to a rack."
+          },
+          "timer_seconds": 3300,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "apple-pie",
+      "kitchen_id": "us",
+      "categories": ["sweets"],
+      "title": {
+        "az": "Alma piroqu",
+        "ru": "Яблочный пирог",
+        "en": "Apple pie"
+      },
+      "time_minutes": 150,
+      "difficulty": "hard",
+      "servings": 8,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#B5533C", "#E0A458", "#F2D28B", "#8A4B2A", "#FBF3E4"],
+      "image": "apple-pie.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 328 },
+        { "ingredient_id": "sugar", "amount": 187 },
+        { "ingredient_id": "salt", "amount": 7 },
+        { "ingredient_id": "butter", "amount": 270 },
+        { "ingredient_id": "water", "amount": 90 },
+        { "ingredient_id": "lemon", "amount": 1 },
+        { "ingredient_id": "nutmeg", "amount": 1 },
+        { "ingredient_id": "cinnamon", "amount": 1 },
+        { "ingredient_id": "allspice", "amount": 1 },
+        { "ingredient_id": "apple", "amount": 9 },
+        { "ingredient_id": "egg-white", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Xəmiri hazırlayın", "ru": "Замесите тесто", "en": "Make the dough" },
+          "text": {
+            "az": "Unu, 25 q şəkəri və duzu qarışdırın. Yağı kəsib qırıntı alın, buz suyunu tədricən əlavə edib iki disk düzəldin. 1 saat soyuducuda saxlayın.",
+            "ru": "Смешайте муку, 25 г сахара и соль. Порежьте масло до крошки, добавьте ледяную воду и сделайте два диска. Охладите 1 час.",
+            "en": "Mix the flour, 25 g sugar and salt. Cut in the butter until crumbly, add ice water and shape two discs. Chill for 1 hour."
+          },
+          "timer_seconds": 3600,
+          "ingredient_ids": ["flour", "sugar", "salt", "butter", "water"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qəlib", "ru": "Форма", "en": "Shape" },
+          "title": { "az": "Diski qəlibə yerləşdirin", "ru": "Уложите тесто в форму", "en": "Line the pie plate" },
+          "text": {
+            "az": "Bir diski 23 sm qəlibə açın, ikinci diski üst qat üçün açın və hər ikisini soyudun.",
+            "ru": "Раскатайте один диск в форму 23 см, второй раскатайте для верха и оба охладите.",
+            "en": "Roll one disc into a 23 cm pie plate, roll the second for the top, and chill both."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "İçlik", "ru": "Начинка", "en": "Filling" },
+          "title": { "az": "Alma içliyini hazırlayın", "ru": "Приготовьте яблочную начинку", "en": "Make the apple filling" },
+          "text": {
+            "az": "Dilimlənmiş almanı 150 q şəkər, 16 q un, limonun qabığı və şirəsi, muskat, darçın və ətirli istiot ilə qarışdırın.",
+            "ru": "Нарежьте яблоки и смешайте с 150 г сахара, 16 г муки, цедрой и соком лимона, мускатным орехом, корицей и душистым перцем.",
+            "en": "Toss the sliced apples with 150 g sugar, 16 g flour, the lemon zest and juice, nutmeg, cinnamon and allspice."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["apple", "sugar", "flour", "lemon", "nutmeg", "cinnamon", "allspice"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Örtük", "ru": "Верх", "en": "Top" },
+          "title": { "az": "Piroqu örtün", "ru": "Закройте пирог", "en": "Cover and glaze" },
+          "text": {
+            "az": "İçliyi qəlibə yığın, üstünü örtün, kənarları bərkidin və bir neçə yarıq açın. Yumurta ağı ilə çəkin və 12 q şəkər səpin.",
+            "ru": "Выложите начинку в форму, накройте верхним диском, защипните края и сделайте надрезы. Смажьте белком и посыпьте 12 г сахара.",
+            "en": "Fill the crust, add the top, seal the edges and cut vents. Brush with the egg white and sprinkle 12 g sugar."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["egg-white", "sugar"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirin", "ru": "Выпечка", "en": "Bake" },
+          "title": { "az": "Bişirin", "ru": "Выпекайте", "en": "Bake" },
+          "text": {
+            "az": "Sobanı 220 °C-yə qızdırın, piroqu 220 °C-də 25 dəqiqə, sonra 190 °C-də 30–35 dəqiqə bişirin, qabığı qızılı olsun.",
+            "ru": "Разогрейте духовку до 260 °C, запеките на горячем противне при 220 °C 25 минут, затем при 190 °C 30–35 минут до золотистой корочки.",
+            "en": "Heat the oven to 260 °C, bake on a hot tray at 220 °C for 25 minutes, then at 190 °C for 30 to 35 minutes until golden."
+          },
+          "timer_seconds": 1500,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-pie",
+      "kitchen_id": "us",
+      "categories": ["sweets"],
+      "title": {
+        "az": "Balqabaq piroqu",
+        "ru": "Тыквенный пирог",
+        "en": "Pumpkin pie"
+      },
+      "time_minutes": 120,
+      "difficulty": "medium",
+      "servings": 8,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#C9662B", "#E89B4A", "#F4C27A", "#7A4A24", "#FFF3DE"],
+      "image": "pumpkin-pie.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 156 },
+        { "ingredient_id": "salt", "amount": 6 },
+        { "ingredient_id": "sugar", "amount": 2 },
+        { "ingredient_id": "butter", "amount": 142 },
+        { "ingredient_id": "water", "amount": 45 },
+        { "ingredient_id": "pumpkin", "amount": 454 },
+        { "ingredient_id": "brown-sugar", "amount": 200 },
+        { "ingredient_id": "ground-ginger", "amount": 4 },
+        { "ingredient_id": "nutmeg", "amount": 2 },
+        { "ingredient_id": "cinnamon", "amount": 6 },
+        { "ingredient_id": "cloves", "amount": 1 },
+        { "ingredient_id": "heavy-cream", "amount": 160 },
+        { "ingredient_id": "milk", "amount": 160 },
+        { "ingredient_id": "eggs", "amount": 4 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Xəmiri hazırlayın", "ru": "Замесите тесто", "en": "Make the dough" },
+          "text": {
+            "az": "Unu, duzu, şəkəri və soyuq yağı qarışdırın. Buz suyunu əlavə edib xəmiri yumru halına gətirin və 30 dəqiqə soyudun.",
+            "ru": "Смешайте муку, соль, сахар и холодное масло. Добавьте ледяную воду, соберите тесто в шар и охладите 30 минут.",
+            "en": "Mix flour, salt, sugar and cold butter. Add ice water, form a dough ball and chill for 30 minutes."
+          },
+          "timer_seconds": 1800,
+          "ingredient_ids": ["flour", "salt", "sugar", "butter", "water"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qəlib", "ru": "Форма", "en": "Shape" },
+          "title": { "az": "Qabığı bişirin", "ru": "Выпеките корж", "en": "Bake the crust" },
+          "text": {
+            "az": "Xəmiri 23 sm qəlibə açın, kənarını bəzəyin, folqa ilə örtüb 200 °C-də 15 dəqiqə, sonra folqasız 8–10 dəqiqə bişirin.",
+            "ru": "Раскатайте тесто в форму 23 см, украсьте край, застелите фольгой и выпекайте 15 минут при 200 °C, затем без фольги 8–10 минут.",
+            "en": "Roll the dough into a 23 cm pie plate, crimp the edge, line with foil and bake at 200 °C for 15 minutes, then 8 to 10 minutes without foil."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "İçlik", "ru": "Начинка", "en": "Filling" },
+          "title": { "az": "Balqabaq qarışığını hazırlayın", "ru": "Приготовьте тыквенную начинку", "en": "Make the pumpkin filling" },
+          "text": {
+            "az": "Balqabağı, qəhvəyi şəkəri, ədviyyatı və duzu qalınlaşana qədər bişirin. Qaymaq və südü əlavə edib qaynamağa yaxın qızdırın.",
+            "ru": "Варите тыкву, коричневый сахар, специи и соль, пока смесь не загустеет. Добавьте сливки и молоко и доведите почти до кипения.",
+            "en": "Cook the pumpkin, brown sugar, spices and salt until thick. Add the cream and milk and bring almost to a simmer."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["pumpkin", "brown-sugar", "ground-ginger", "nutmeg", "cinnamon", "cloves", "salt", "heavy-cream", "milk"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Yumurta", "ru": "Яйца", "en": "Eggs" },
+          "title": { "az": "Yumurtanı əlavə edin", "ru": "Добавьте яйца", "en": "Add the eggs" },
+          "text": {
+            "az": "Yumurtaları döyün, isti qarışığın yarısını tədricən əlavə edin, sonra hamısını birləşdirib qabığa tökün.",
+            "ru": "Взбейте яйца, постепенно добавьте половину горячей смеси, затем всё вместе вылейте в корж.",
+            "en": "Beat the eggs, whisk in half the hot filling, then combine and pour into the crust."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["eggs"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirin", "ru": "Выпечка", "en": "Bake" },
+          "title": { "az": "Piroqu bişirin", "ru": "Выпекайте пирог", "en": "Bake the pie" },
+          "text": {
+            "az": "175 °C-də təxminən 25 dəqiqə, mərkəz bir az titrəyənə qədər bişirin, sonra ən azı 1 saat soyudun.",
+            "ru": "Выпекайте при 175 °C около 25 минут, пока центр слегка не начнёт дрожать, затем остудите не менее 1 часа.",
+            "en": "Bake at 175 °C for about 25 minutes, until the centre just wobbles, then cool at least 1 hour."
+          },
+          "timer_seconds": 1500,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "pecan-pie",
+      "kitchen_id": "us",
+      "categories": ["sweets"],
+      "title": {
+        "az": "Pekanlı piroq",
+        "ru": "Пекановый пирог",
+        "en": "Pecan pie"
+      },
+      "time_minutes": 180,
+      "difficulty": "medium",
+      "servings": 8,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#6B3A1E", "#9C5A2B", "#C98B4E", "#E8C48E", "#FFF4DC"],
+      "image": "pecan-pie.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 177 },
+        { "ingredient_id": "sugar", "amount": 12 },
+        { "ingredient_id": "salt", "amount": 6 },
+        { "ingredient_id": "butter", "amount": 176 },
+        { "ingredient_id": "water", "amount": 60 },
+        { "ingredient_id": "brown-sugar", "amount": 198 },
+        { "ingredient_id": "eggs", "amount": 3 },
+        { "ingredient_id": "maple-syrup", "amount": 12 },
+        { "ingredient_id": "vanilla-extract", "amount": 13 },
+        { "ingredient_id": "pecans", "amount": 227 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Xəmiri hazırlayın", "ru": "Замесите тесто", "en": "Make the dough" },
+          "text": {
+            "az": "Unu, şəkəri, duzu və yağı qarışdırın, buz suyunu əlavə edib xəmiri yığın və 30 dəqiqə soyudun.",
+            "ru": "Смешайте муку, сахар, соль и масло, добавьте ледяную воду, соберите тесто и охладите 30 минут.",
+            "en": "Mix the flour, sugar, salt and butter, add ice water, gather into a dough and chill 30 minutes."
+          },
+          "timer_seconds": 1800,
+          "ingredient_ids": ["flour", "sugar", "salt", "butter", "water"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Qəlib", "ru": "Форма", "en": "Shape" },
+          "title": { "az": "Əsası bişirin", "ru": "Выпеките основу", "en": "Bake the base" },
+          "text": {
+            "az": "Xəmiri 23 sm qəlibə açın, kənarını bəzəyin və 200 °C-də folqa və çəkilərlə bərkiyənə qədər bişirin. Sonra folqanı çıxarın və dibi qızarana qədər bişirin.",
+            "ru": "Раскатайте тесто в форму 23 см, украсьте край и выпекайте при 200 °C с фольгой и грузом, пока тесто не схватится. Затем уберите фольгу и допеките до золотистого дна.",
+            "en": "Roll the dough into a 23 cm pan, crimp the edge and bake at 200 °C with foil and weights until set. Remove them and bake until the base colours."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "İçlik", "ru": "Начинка", "en": "Filling" },
+          "title": { "az": "Pekan içliyini hazırlayın", "ru": "Приготовьте начинку с пеканом", "en": "Make the pecan filling" },
+          "text": {
+            "az": "Əridilmiş yağa qəhvəyi şəkər və duzu qatın, sonra yumurta, ağcaqayın siropu və vanili əlavə edib parıldayana qədər qızdırın. Doğranmış pekanı qatın.",
+            "ru": "Растопите масло, смешайте с коричневым сахаром и солью, добавьте яйца, кленовый сироп и ваниль и прогрейте до блеска. Добавьте измельчённый пекан.",
+            "en": "Melt the butter, stir in brown sugar and salt, add eggs, maple syrup and vanilla, and warm until glossy. Stir in the chopped pecans."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter", "brown-sugar", "salt", "eggs", "maple-syrup", "vanilla-extract", "pecans"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Doldurun", "ru": "Наполните", "en": "Fill" },
+          "title": { "az": "İçliyi tökün və bişirin", "ru": "Залейте начинку и выпекайте", "en": "Fill and bake" },
+          "text": {
+            "az": "İçliyi əsasa tökün və 135 °C-də mərkəz bərkiyənə, amma yumşaq qalana qədər təxminən 50–60 dəqiqə bişirin.",
+            "ru": "Залейте начинку в корж и выпекайте при 135 °C 50–60 минут, пока центр не схватится, но останется мягким.",
+            "en": "Pour the filling into the crust and bake at 135 °C for 50 to 60 minutes, until the centre is set but still soft."
+          },
+          "timer_seconds": 3300,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Soyudun", "ru": "Остудите", "en": "Cool" },
+          "title": { "az": "Tam soyudun", "ru": "Полностью остудите", "en": "Cool completely" },
+          "text": {
+            "az": "Piroqu otaq temperaturunda ən azı 4 saat soyudun, sonra verin.",
+            "ru": "Остудите пирог при комнатной температуре не менее 4 часов.",
+            "en": "Cool the pie at room temperature for at least 4 hours before serving."
+          },
+          "timer_seconds": 14400,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "apple-crisp",
+      "kitchen_id": "us",
+      "categories": ["sweets"],
+      "title": {
+        "az": "Alma krumbli",
+        "ru": "Яблочный крамбл",
+        "en": "Apple crisp"
+      },
+      "time_minutes": 50,
+      "difficulty": "easy",
+      "servings": 6,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#B5533C", "#D9893E", "#E8C27A", "#6B4226", "#F6EAD2"],
+      "image": "apple-crisp.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 106 },
+        { "ingredient_id": "pecans", "amount": 90 },
+        { "ingredient_id": "oats", "amount": 60 },
+        { "ingredient_id": "brown-sugar", "amount": 99 },
+        { "ingredient_id": "sugar", "amount": 100 },
+        { "ingredient_id": "cinnamon", "amount": 2 },
+        { "ingredient_id": "salt", "amount": 3 },
+        { "ingredient_id": "butter", "amount": 141 },
+        { "ingredient_id": "apple", "amount": 7 },
+        { "ingredient_id": "apple-juice", "amount": 240 },
+        { "ingredient_id": "lemon-juice", "amount": 10 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Üst qat", "ru": "Верхний слой", "en": "Topping" },
+          "title": { "az": "Üst qatı qarışdırın", "ru": "Приготовьте верхний слой", "en": "Make the topping" },
+          "text": {
+            "az": "Sobanı 230 °C-yə qızdırın. Unu, doğranmış pekanı, yulafı, qəhvəyi şəkəri, 50 q şəkəri, darçını və duzu qarışdırın, əridilmiş 113 q yağı əlavə edib qırıntı alın.",
+            "ru": "Разогрейте духовку до 230 °C. Смешайте муку, измельчённый пекан, овсяные хлопья, коричневый сахар, 50 г сахара, корицу и соль, добавьте растопленное масло (113 г) до крошки.",
+            "en": "Heat the oven to 230 °C. Mix flour, chopped pecans, oats, brown sugar, 50 g sugar, cinnamon and salt, then stir in 113 g melted butter until crumbly."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["flour", "pecans", "oats", "brown-sugar", "sugar", "cinnamon", "salt", "butter"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Almalar", "ru": "Яблоки", "en": "Apples" },
+          "title": { "az": "Almaları şəkərlə qarışdırın", "ru": "Смешайте яблоки с сахаром", "en": "Toss the apples with sugar" },
+          "text": {
+            "az": "Almanı dilimləyib 50 q şəkər və darçınla qarışdırın.",
+            "ru": "Нарежьте яблоки и смешайте с 50 г сахара и корицей.",
+            "en": "Slice the apples and toss them with 50 g sugar and the cinnamon."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["apple", "sugar"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Şirə", "ru": "Сок", "en": "Juice" },
+          "title": { "az": "Alma şirəsini azaldın", "ru": "Уварите яблочный сок", "en": "Reduce the apple juice" },
+          "text": {
+            "az": "Alma şirəsini yarım stəkan qalana qədər qaynadın, sonra limon şirəsini əlavə edin.",
+            "ru": "Уварите яблочный сок до полустакана, затем добавьте лимонный сок.",
+            "en": "Simmer the apple juice until reduced to half a cup, then stir in the lemon juice."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["apple-juice", "lemon-juice"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Yumşaltın", "ru": "Размягчите", "en": "Soften" },
+          "title": { "az": "Almaları yumşaldın", "ru": "Размягчите яблоки", "en": "Soften the apples" },
+          "text": {
+            "az": "Tavada 28 q yağı əridin, almanı əlavə edib yumşalana qədər, lakin tam bişmədən bişirin. Sonra azaldılmış şirəni qarışdırın.",
+            "ru": "В сковороде, которую можно ставить в духовку, растопите 28 г масла, добавьте яблоки и готовьте, пока они не станут мягкими, но не полностью. Затем вмешайте уваренный сок.",
+            "en": "In an ovensafe skillet, melt 28 g butter, add the apples and cook until soft but not fully cooked. Fold in the reduced juice."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["butter", "apple"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirin", "ru": "Выпечка", "en": "Bake" },
+          "title": { "az": "Krumbli bişirin", "ru": "Выпекайте крамбл", "en": "Bake the crisp" },
+          "text": {
+            "az": "Qırıntını almaların üstünə səpin və 230 °C-də 15–20 dəqiqə üstü qızılı olana qədər bişirin. Ən azı 15 dəqiqə soyudun.",
+            "ru": "Посыпьте верх крошкой и выпекайте при 230 °C 15–20 минут до золотистого цвета. Остудите не менее 15 минут.",
+            "en": "Spread the topping over the fruit and bake at 230 °C for 15 to 20 minutes until deep golden. Cool at least 15 minutes."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "buttermilk-biscuits",
+      "kitchen_id": "us",
+      "categories": ["breakfast"],
+      "title": {
+        "az": "Kefirli biskvit kökələri",
+        "ru": "Бисквиты на пахте",
+        "en": "Buttermilk biscuits"
+      },
+      "time_minutes": 90,
+      "difficulty": "medium",
+      "servings": 6,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#B98945", "#D9B27A", "#EFD7AE", "#7C5A34", "#FBF4E6"],
+      "image": "buttermilk-biscuits.jpg",
+      "ingredients": [
+        { "ingredient_id": "flour", "amount": 354 },
+        { "ingredient_id": "baking-powder", "amount": 12 },
+        { "ingredient_id": "baking-soda", "amount": 2 },
+        { "ingredient_id": "salt", "amount": 6 },
+        { "ingredient_id": "butter", "amount": 165 },
+        { "ingredient_id": "kefir", "amount": 300 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Qızdırın", "ru": "Разогрев", "en": "Heat" },
+          "title": { "az": "Sobanı və quru qarışığı hazırlayın", "ru": "Разогрейте духовку и смешайте сухие продукты", "en": "Heat the oven and mix the dry ingredients" },
+          "text": {
+            "az": "Sobanı 230 °C-yə qızdırın. Unu, qabartma tozunu, çay sodasını və duzu kasada qarışdırın.",
+            "ru": "Разогрейте духовку до 230 °C. В миске смешайте муку, разрыхлитель, пищевую соду и соль.",
+            "en": "Heat the oven to 230 °C. Whisk the flour, baking powder, baking soda and salt in a bowl."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["flour", "baking-powder", "baking-soda", "salt"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Yağ", "ru": "Масло", "en": "Fat" },
+          "title": { "az": "Yağı unla qarışdırın", "ru": "Вмешайте масло в муку", "en": "Work in the butter" },
+          "text": {
+            "az": "137 q soyuq kərə yağını dilimləyib unun içinə qarışdırın, noxud boyda parçalar alınana qədər. 15 dəqiqə soyudun.",
+            "ru": "Нарежьте 137 г холодного масла и вмешайте в муку, пока не появятся крупинки размером с горошину. Охладите 15 минут.",
+            "en": "Cut 137 g cold butter into slices and work it into the flour until pea-sized. Chill 15 minutes."
+          },
+          "timer_seconds": 900,
+          "ingredient_ids": ["butter"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Xəmir", "ru": "Тесто", "en": "Dough" },
+          "title": { "az": "Kefiri əlavə edin", "ru": "Добавьте кефир", "en": "Add the kefir" },
+          "text": {
+            "az": "Kefiri əlavə edib yumşaq xəmir alınana qədər qarışdırın. Açıb üç qata bükün, 90 dərəcə çevirib yenidən açın və qatlayın.",
+            "ru": "Добавьте кефир и замесите мягкое тесто. Раскатайте, сложите втрое, поверните на 90° и повторите раскатку и складывание.",
+            "en": "Add the kefir and stir into a soft dough. Roll it out, fold in thirds, turn 90 degrees and repeat the roll and fold."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["kefir"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Formalayın", "ru": "Формовка", "en": "Shape" },
+          "title": { "az": "Biskvitləri kəsin", "ru": "Вырежьте бисквиты", "en": "Cut the biscuits" },
+          "text": {
+            "az": "Xəmiri təxminən 1,3 sm qalınlığında açın, 7,5 sm dairələr kəsin, qırıntıları yenidən açıb kəsin. Yağlanmamış tavaya 2,5 sm aralıqla düzün.",
+            "ru": "Раскатайте тесто толщиной около 1,3 см и вырежьте 12 кругов диаметром 7,5 см, обрезки снова раскатайте. Выложите на противень с промежутками 2,5 см.",
+            "en": "Roll the dough to about 1.3 cm, cut 12 rounds 7.5 cm wide, re-roll the scraps, and set them on an ungreased tray 2.5 cm apart."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Bişirin", "ru": "Выпечка", "en": "Bake" },
+          "title": { "az": "Yağlayın və bişirin", "ru": "Смажьте и выпеките", "en": "Brush and bake" },
+          "text": {
+            "az": "Üstünü əridilmiş yağla (28 q) çəkin və 230 °C-də 15–17 dəqiqə qızılı olana qədər bişirin. Sonra 5–10 dəqiqə soyudun.",
+            "ru": "Смажьте верх растопленным маслом (28 г) и выпекайте при 230 °C 15–17 минут до золотистого цвета. Затем остудите 5–10 минут.",
+            "en": "Brush the tops with melted butter (28 g) and bake at 230 °C for 15 to 17 minutes until golden. Cool 5 to 10 minutes."
+          },
+          "timer_seconds": 960,
+          "ingredient_ids": ["butter"]
+        }
+      ]
+    },
+    {
+      "id": "pico-de-gallo",
+      "kitchen_id": "mx",
+      "categories": ["bowl"],
+      "title": {
+        "az": "Piko de qalyo",
+        "ru": "Пико де гальо",
+        "en": "Pico de gallo"
+      },
+      "time_minutes": 15,
+      "difficulty": "easy",
+      "servings": 4,
+      "diets": ["halal", "vegetarian", "gluten_free"],
+      "plate_colors": ["#D7261E", "#EF5B3C", "#F6A07A", "#4E8A3A", "#FFF6E6"],
+      "image": "pico-de-gallo.jpg",
+      "ingredients": [
+        { "ingredient_id": "tomato", "amount": 4 },
+        { "ingredient_id": "onion", "amount": 0.7 },
+        { "ingredient_id": "jalapeno", "amount": 1 },
+        { "ingredient_id": "coriander", "amount": 15 },
+        { "ingredient_id": "lime", "amount": 1 },
+        { "ingredient_id": "olive-oil", "amount": 27 },
+        { "ingredient_id": "salt", "amount": 5 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Pomidor", "ru": "Помидоры", "en": "Tomatoes" },
+          "title": { "az": "Pomidorları doğrayın", "ru": "Нарежьте помидоры", "en": "Chop the tomatoes" },
+          "text": {
+            "az": "Pomidorların nüvəsini çıxarın və təxminən 1 sm-lik kublar şəklində doğrayın.",
+            "ru": "Удалите сердцевину помидоров и нарежьте их кубиками примерно 1 см.",
+            "en": "Core the tomatoes and dice them into about 1 cm cubes."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["tomato"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Soğan və bibər", "ru": "Лук и перец", "en": "Onion and chile" },
+          "title": { "az": "Soğanı və bibəri doğrayın", "ru": "Мелко нарежьте лук и перец", "en": "Finely chop the onion and chile" },
+          "text": {
+            "az": "Soğanı və jalapeno bibərini incə doğrayın. Toxumu istəyə görə saxlayın və ya atın.",
+            "ru": "Мелко нарежьте лук и халапеньо. Семена оставьте или уберите по желанию.",
+            "en": "Finely chop the onion and the jalapeño. Seeds are optional."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["onion", "jalapeno"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Qarışdırın", "ru": "Смешайте", "en": "Mix" },
+          "title": { "az": "Bütün tərkibləri qarışdırın", "ru": "Смешайте все продукты", "en": "Mix everything" },
+          "text": {
+            "az": "Kinzəni, limonun şirəsini, istəyə görə zeytun yağını və duzu əlavə edib yaxşıca qarışdırın.",
+            "ru": "Добавьте кинзу, сок лайма, оливковое масло по желанию и соль, хорошо перемешайте.",
+            "en": "Add the coriander, lime juice, olive oil if you like, and salt, and toss well."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["coriander", "lime", "olive-oil", "salt"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Dincəlsin", "ru": "Отдых", "en": "Rest" },
+          "title": { "az": "5 dəqiqə dincəlsin", "ru": "Дайте постоять 5 минут", "en": "Let it rest" },
+          "text": {
+            "az": "Verməzdən ən azı 5 dəqiqə əvvəl saxlayın. Qalanı soyuducuda örtülü saxlayın.",
+            "ru": "Дайте постоять не меньше 5 минут до подачи. Остаток храните в холодильнике под крышкой.",
+            "en": "Let it sit at least 5 minutes before serving. Keep leftovers covered in the fridge."
+          },
+          "timer_seconds": 300,
+          "ingredient_ids": []
+        }
+      ]
+    },
+    {
+      "id": "yaki-onigiri",
+      "kitchen_id": "jp",
+      "categories": ["fast-food"],
+      "title": {
+        "az": "Yaki onigiri (qızardılmış düyü üçbucağı)",
+        "ru": "Яки онигири (жареные рисовые треугольники)",
+        "en": "Yaki onigiri, grilled rice balls"
+      },
+      "time_minutes": 30,
+      "difficulty": "easy",
+      "servings": 9,
+      "diets": ["halal", "vegetarian"],
+      "plate_colors": ["#F4EBD9", "#A8582B", "#5A3A22", "#2E4A2B", "#D9C7A0"],
+      "image": "yaki-onigiri.jpg",
+      "ingredients": [
+        { "ingredient_id": "sushi-rice", "amount": 420 },
+        { "ingredient_id": "water", "amount": 590 },
+        { "ingredient_id": "soy-sauce", "amount": 4 },
+        { "ingredient_id": "sugar", "amount": 13 },
+        { "ingredient_id": "sesame-oil", "amount": 18 },
+        { "ingredient_id": "salt", "amount": 1.5 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Düyü", "ru": "Рис", "en": "Rice" },
+          "title": { "az": "Düyünü yuyun və bişirin", "ru": "Промойте и сварите рис", "en": "Rinse and cook the rice" },
+          "text": {
+            "az": "Düyünü soyuq su ilə bir neçə dəfə yuyun və 20–30 dəqiqə suda saxlayın. Sonra suyu ilə birlikdə bişirin və isti saxlayın.",
+            "ru": "Промойте рис холодной водой несколько раз и замочите на 20–30 минут. Затем сварите его с водой и держите горячим.",
+            "en": "Rinse the rice in cold water several times and soak it for 20 to 30 minutes. Cook it with the water and keep it hot."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": ["sushi-rice", "water"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Ləzzət", "ru": "Заправка", "en": "Seasoning" },
+          "title": { "az": "Düyünü ləzzətləndirin", "ru": "Приправьте рис", "en": "Season the rice" },
+          "text": {
+            "az": "İsti düyüyə soya sousu, şəkər, küncüt yağı və duz əlavə edin. Dənələr əzilməsin deyə yavaş-yavaş qarışdırın.",
+            "ru": "В горячий рис добавьте соевый соус, сахар, кунжутное масло и соль. Перемешивайте осторожно, чтобы зёрна не раздавились.",
+            "en": "While the rice is hot, add the soy sauce, sugar, sesame oil and salt. Fold gently so the grains stay whole."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["sushi-rice", "soy-sauce", "sugar", "sesame-oil", "salt"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Formalaşdırın", "ru": "Формовка", "en": "Shaping" },
+          "title": { "az": "Üçbucaq formasında yığın", "ru": "Сформируйте треугольники", "en": "Shape the triangles" },
+          "text": {
+            "az": "Düyünü qəlib və ya nəm əllərlə üçbucaq şəklinə salın. Möhkəm olsun deyə sıxıb formalayın.",
+            "ru": "Формочкой или влажными руками придайте рису форму треугольников, плотно сожмите их.",
+            "en": "Press the rice into triangles with a mould or wet hands, firmly enough that they hold together."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["sushi-rice"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Qril", "ru": "Гриль", "en": "Grill" },
+          "title": { "az": "Qızardın", "ru": "Обжарьте на сковороде", "en": "Pan-grill the rice balls" },
+          "text": {
+            "az": "Pərqamentin üzərinə qoyun və orta-zəif odda bir tərəfi qıtır olana qədər qızardın. Sonra çevirib hər tərəfini qızardın.",
+            "ru": "Положите на пергамент и обжаривайте на среднем-слабом огне, пока одна сторона не станет хрустящей. Затем переверните и обжарьте все стороны.",
+            "en": "Place them on parchment over medium-low heat until one side is crisp, then turn them and brown every side."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["sushi-rice"]
+        },
+        {
+          "step_number": 5,
+          "tag": { "az": "Sous", "ru": "Глазурь", "en": "Glaze" },
+          "title": { "az": "Sousu sürtün", "ru": "Смажьте соусом", "en": "Brush with the soy glaze" },
+          "text": {
+            "az": "Soya sousunu küncüt yağı ilə qarışdırıb onigirilərin üzərinə sürtün. Parlayana və qızılı rəng alana qədər qızardın.",
+            "ru": "Смешайте соевый соус с кунжутным маслом, смажьте шарики и обжаривайте, пока они не заблестят и не станут золотистыми.",
+            "en": "Mix the soy sauce with the sesame oil, brush it on the rice balls and grill until glossy and golden."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["soy-sauce", "sesame-oil", "sushi-rice"]
+        },
+        {
+          "step_number": 6,
+          "tag": { "az": "Təqdimat", "ru": "Подача", "en": "Serving" },
+          "title": { "az": "Dərhal verin", "ru": "Подавайте сразу", "en": "Serve right away" },
+          "text": {
+            "az": "İsti halda verin. Qalanını soyudub bükərək dondurucuda saxlaya bilərsiniz.",
+            "ru": "Подавайте горячими. Остаток можно остудить, завернуть и убрать в морозилку.",
+            "en": "Serve them warm. Any left over can cool, be wrapped and frozen."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": []
         }
       ]
     }

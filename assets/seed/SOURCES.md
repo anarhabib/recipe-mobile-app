@@ -78,6 +78,22 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Buttermilk-style pancakes (`pancakes`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-buttermilk-pancakes-3363750.amp) | Buttermilk has no id: we used kefir 610 g (2 1/2 cups; cultured milk, closest to buttermilk but not identical). 3 cups flour = 375 g (125 g per cup, spec). 1/3 cup sugar = 67 g. 1 tsp baking powder = 4 g, 1/2 tsp baking soda = 3 g, 1 tsp kosher salt = 3 g. 1 stick butter = 113 g; the extra butter for brushing is not weighed and not counted. Maple syrup is not in the list. Servings: the page gives only 'about 12 pancakes'; we set 6 servings of 2 pancakes, our assumption. The page gives no nutrition. |
 | Cornbread (`cornbread`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-cornbread-24711416) | Buttermilk: kefir 360 g (cultured milk, not identical). 6 tbsp butter = 82 g. 1 1/2 cups flour = 188 g. 1 cup cornmeal = 138 g corn flour. 1/2 cup sugar = 100 g. 1 tbsp baking powder = 12 g. 3/4 tsp kosher salt = 4.5 g. Several grinds of pepper = 0.5 g (estimate). 1/4 cup + 2 tbsp vegetable oil = 82 g sunflower oil. Honey 3 tbsp kept. Serving butter not counted. Servings: the page says 6 to 8; we use 8. The page gives no nutrition. |
 
+### More recipes, batch 3 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Rosemary focaccia (`rosemary-focaccia`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Focaccia.html) | Page gives no number of servings: 8 is ours for the tray. Brewer's yeast is listed as dry-yeast, Type 0 flour as flour. Topping salt (3 g) and rosemary (2 g) are ours, as the page says to taste. Olive oil is 45 g dough plus 40 g topping, 85 g total. |
+| Cacık (`cacik`) | [yemek.com](https://yemek.com/tarif/cacik-3/) | Our weights: 1 adet salatalık 300 g, 1 kase yoğurt 250 g, 1 sap taze nane and 1 sap dereotu 5 g each, 2 yemek kaşığı zeytinyağı 27 g, 1,5 çay kaşığı tuz 9 g, 1 çay kaşığı kuru nane 1 g. The page gives no nutrition. |
+| Pappa al pomodoro (`pappa-al-pomodoro`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Pappa-al-pomodoro-Tuscan-Tomato-and-Bread-Soup.html) | Page bread is homemade: we use white bread (our choice). Water 200 g, basil 10 g, olive oil 30 g and salt 5 g are ours, as the page says to taste. The page gives no nutrition. |
+| Banana bread (`banana-bread`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/848-the-best-banana-bread) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Baking soda ¾ tsp = 4 g, salt ½ tsp = 3 g, walnuts 125 g, butter 85 g (6 tbsp), yogurt 60 g (¼ cup). Vanilla extract is alcohol-based, so the dish is not halal. The page prints no nutrition. |
+| Apple pie (`apple-pie`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/1377-classic-apple-pie) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Shortening replaced by butter (no shortening in our list): butter 270 g in total. Lemon juice and zest from 1 lemon. Apples 9 pieces (about 1.6 kg). Allspice 1 g, nutmeg and cinnamon 1 g each. Halal and vegetarian. The page prints no nutrition. |
+| Pumpkin pie (`pumpkin-pie`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/1656-the-best-pumpkin-pie) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Brandied whipped cream topping omitted (not in the photo). The page gives the shell temperature (400 °F) but the filling oven temperature was not in our fetch: we used 175 °C, please check. Pumpkin puree 454 g. Butter 142 g. Salt 6 g total. Halal and vegetarian. The page prints no nutrition. |
+| Pecan pie (`pecan-pie`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/1228-perfect-pecan-pie) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Shortening replaced by butter (crust butter 90 g). Light corn syrup replaced by maple syrup (12 tbsp, 240 g). Vanilla extract is alcohol-based, so the dish is not halal. Bake at 135 °C for the filling (275 °F on the page). The page prints no nutrition. |
+| Apple crisp (`apple-crisp`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/6146-skillet-apple-crisp) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Apple cider replaced by apple juice (240 g). Golden Delicious apples: 7 pieces. Butter 141 g in total (113 g topping, 28 g filling). Cinnamon 2 g total. Pecans in place of nothing (the page topping has pecans). The page prints no nutrition. |
+| Buttermilk biscuits (`buttermilk-biscuits`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/2809-flaky-buttermilk-biscuits) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Shortening (24 g) replaced by butter: butter 165 g in total (137 g cold + 28 g melted). Buttermilk replaced by kefir (300 g). Baking powder 1 tbsp = 12 g. Makes 12 biscuits, we list 6 servings (2 each). The page prints no nutrition. |
+| Pico de gallo (`pico-de-gallo`) | [patijinich.com](https://patijinich.com/pico-de-gallo-salsa/) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Tomatoes 4 pieces (about 480 g). Lime juice replaced by one lime. Onion ½ cup = 0.7 onion. Olive oil optional but listed. Salt 5 g. The page prints no nutrition. |
+| Yaki onigiri, grilled rice balls (`yaki-onigiri`) | [justonecookbook.com](https://www.justonecookbook.com/yaki-onigiri-grilled-rice-ball/) | Short-grain rice = sushi-rice, 2¼ cups = 420 g (ours, about 187 g per cup). Water 2½ cups = 590 g. Soy sauce 3 + 1 Tbsp = 4 tbsp. Sugar 1 Tbsp = 13 g, sesame oil 1 Tbsp + 1 tsp = 18 g, salt ¼ tsp = 1.5 g (all ours). The page's smaller-batch amounts are left out. Steps in our own words; 'pan-grill' from the page's method. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -298,6 +314,13 @@ raw unless the name says cooked. Open one at
 | Apple (`apple`) | 171688 |
 | Kefir (`kefir`) | 170904 |
 | Cornmeal (`corn-flour`) | 169697 |
+| Banana (`banana`) | 173944 |
+| Egg white (`egg-white`) | 172183 |
+| Ground ginger (`ground-ginger`) | 170926 |
+| Maple syrup (`maple-syrup`) | 169661 |
+| Pecans (`pecans`) | 170182 |
+| Rolled oats (`oats`) | 173904 |
+| Apple juice (`apple-juice`) | 173933 |
 
 ## Saturates, sugars and salt
 
@@ -492,10 +515,17 @@ portions in that file.
 | Apple (`apple`) | 171688 |  |
 | Kefir (`kefir`) | 170904 |  |
 | Cornmeal (`corn-flour`) | 169697 |  |
+| Banana (`banana`) | 173944 |  |
+| Egg white (`egg-white`) | 172183 |  |
+| Ground ginger (`ground-ginger`) | 170926 |  |
+| Maple syrup (`maple-syrup`) | 169661 |  |
+| Pecans (`pecans`) | 170182 |  |
+| Rolled oats (`oats`) | 173904 |  |
+| Apple juice (`apple-juice`) | 173933 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 234 more, for the users' own meals. Anar corrected
+`ingredients.json` has 227 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April

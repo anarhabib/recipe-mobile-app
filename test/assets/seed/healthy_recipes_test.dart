@@ -40,6 +40,7 @@ void main() {
       'choban-salad',
       'oven-fish-and-chips',
       'southwest-turkey-burger',
+      'pico-de-gallo',
     });
     // A lot of salt or saturated fat.
     expect(withNote, {
