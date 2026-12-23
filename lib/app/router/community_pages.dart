@@ -4,8 +4,9 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/stacked_page.dart';
 import 'package:mise/features/community/presentation/screens/author_screen.dart';
 import 'package:mise/features/community/presentation/screens/friends_screen.dart';
+import 'package:mise/features/cooked/presentation/screens/cooks_screen.dart';
 
-/// Finding friends, and the public profile of one user.
+/// Finding friends, the public profile of one user, and who cooked a recipe.
 final List<RouteBase> communityPages = [
   pageAbove(AppRoute.friends, const FriendsScreen()),
   GoRoute(
@@ -15,6 +16,20 @@ final List<RouteBase> communityPages = [
       context,
       state,
       AuthorScreen(handle: state.pathParameters['handle'] ?? ''),
+    ),
+  ),
+  GoRoute(
+    path: AppRoute.cooks.path,
+    name: AppRoute.cooks.name,
+    pageBuilder: (context, state) => stackedPage(
+      context,
+      state,
+      CooksScreen(
+        recipeId: state.pathParameters['id'] ?? '',
+        firstPostId: int.tryParse(
+          state.uri.queryParameters[AppRoute.firstPost] ?? '',
+        ),
+      ),
     ),
   ),
 ];

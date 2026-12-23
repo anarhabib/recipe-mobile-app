@@ -47,7 +47,7 @@ final class OwnItemsProvider
   }
 }
 
-String _$ownItemsHash() => r'7bcae785a96cafec2aec54690f695a3c049f8002';
+String _$ownItemsHash() => r'509ff295f7420b506eb4822d59eccfa4dc081e51';
 
 /// What the user typed into the basket, newest first. Saved on the phone,
 /// apart from the recipes' basket.

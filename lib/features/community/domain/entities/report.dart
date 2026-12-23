@@ -17,7 +17,8 @@ class Report {
 
   final String authorId;
 
-  /// The author's own id of the recipe, without `by:`.
+  /// The author's own id of the recipe, without `by:`, or the
+  /// `CookedPost.contentId` of a cooked photo.
   final String recipeId;
   final ReportReason reason;
   final String note;
