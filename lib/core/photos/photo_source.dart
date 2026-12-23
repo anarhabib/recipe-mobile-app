@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/env/env.dart';
-import 'package:mise/core/photos/account_photo_headers.dart';
-import 'package:mise/core/photos/own_photo_files.dart';
-import 'package:mise/core/photos/own_photo_name.dart';
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/core/photos/photo_cache.dart';
-import 'package:mise/core/photos/photo_size.dart';
+import 'package:nush/core/env/env.dart';
+import 'package:nush/core/photos/account_photo_headers.dart';
+import 'package:nush/core/photos/own_photo_files.dart';
+import 'package:nush/core/photos/own_photo_name.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/core/photos/photo_cache.dart';
+import 'package:nush/core/photos/photo_size.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

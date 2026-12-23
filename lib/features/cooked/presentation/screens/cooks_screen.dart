@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/features/community/presentation/ask_report.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/author_problem.dart';
-import 'package:mise/features/cooked/data/cooked_actions.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/cooked/presentation/share_cooked.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_menu_sheet.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooks_page.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/features/community/presentation/ask_report.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/author_problem.dart';
+import 'package:nush/features/cooked/data/cooked_actions.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/presentation/share_cooked.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_menu_sheet.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooks_page.dart';
 
 /// Everybody who cooked the recipe with [recipeId], with the photos the user
 /// may see. The one with [firstPostId] comes first. The user can change or

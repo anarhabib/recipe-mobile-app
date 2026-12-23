@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_mesh.dart';
-import 'package:mise/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_mesh.dart';
+import 'package:nush/core/theme/app_palette.dart';
 
 /// The shared mesh gradient (`docs/DESIGN.md` §0): saffron at the top
 /// right, sage in the middle left and peach at the bottom right, each

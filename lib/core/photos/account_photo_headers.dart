@@ -1,4 +1,4 @@
-import 'package:mise/core/env/env.dart';
+import 'package:nush/core/env/env.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 /// Says who asks for a photo in one of our private buckets. The server gives

@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/presentation/providers/pantry_ingredients.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_error.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_loading.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_places_list.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/presentation/providers/pantry_ingredients.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_error.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_loading.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_places_list.dart';
 
 /// Everything at home: on the Basket tab and on the page from Profile.
 class PantryContent extends ConsumerWidget {

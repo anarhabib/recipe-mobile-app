@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
-import 'package:mise/features/profile/presentation/widgets/account_glass_button.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/profile/domain/entities/sign_in_provider.dart';
+import 'package:nush/features/profile/presentation/widgets/account_glass_button.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// "Continue with Google" and "Continue with Apple", each only when its
 /// switch is on. Ask [isAnyOn] first: with both off, there is nothing to show.

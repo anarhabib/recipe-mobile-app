@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/goal_fit.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/goal_fit.dart';
 
 import '../recipe_builders.dart';
 

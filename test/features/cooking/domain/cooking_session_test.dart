@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
 import '../../recipes/domain/recipe_builders.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_step_text.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_step_text.dart';
 
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import 'cook_test_helpers.dart';

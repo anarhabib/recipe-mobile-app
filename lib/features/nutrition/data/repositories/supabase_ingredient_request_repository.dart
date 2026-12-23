@@ -1,7 +1,7 @@
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/nutrition/domain/repositories/ingredient_request_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/nutrition/domain/repositories/ingredient_request_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Writes into the table `ingredient_requests`, which only we can read.

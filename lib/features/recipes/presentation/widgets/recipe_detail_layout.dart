@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 
 /// How tall the photo is, and how much of the screen's height the sheet
 /// covers at rest and pulled up (0 to 1).

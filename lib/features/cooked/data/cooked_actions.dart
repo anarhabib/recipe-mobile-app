@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
-import 'package:mise/features/cooked/data/repositories/cooked_repository_provider.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/own_recipes/data/food_check.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/features/cooked/data/repositories/cooked_repository_provider.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/own_recipes/data/food_check.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'cooked_actions.g.dart';

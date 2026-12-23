@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/planner/data/meal_plan_store.dart';
-import 'package:mise/features/planner/domain/services/plan_days.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/planner/data/meal_plan_store.dart';
+import 'package:nush/features/planner/domain/services/plan_days.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'week_menu_offer.g.dart';

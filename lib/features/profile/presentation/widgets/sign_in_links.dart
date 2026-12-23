@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/profile/presentation/providers/sign_in_state.dart';
-import 'package:mise/features/profile/presentation/widgets/account_text_link.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/profile/presentation/providers/sign_in_state.dart';
+import 'package:nush/features/profile/presentation/widgets/account_text_link.dart';
 
 /// The ways from one form of the sign-in page to the others.
 class SignInLinks extends StatelessWidget {

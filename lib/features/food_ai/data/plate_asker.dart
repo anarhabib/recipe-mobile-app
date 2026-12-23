@@ -1,19 +1,19 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/food_ai/data/repositories/food_ai_repository_provider.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_answer.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
-import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
-import 'package:mise/features/food_ai/domain/services/guessed_lines.dart';
-import 'package:mise/features/nutrition/data/own_meals.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/food_ai/data/repositories/food_ai_repository_provider.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_answer.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
+import 'package:nush/features/food_ai/domain/services/guessed_lines.dart';
+import 'package:nush/features/nutrition/data/own_meals.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'plate_asker.g.dart';

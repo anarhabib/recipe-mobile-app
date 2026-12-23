@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The dark shades at the top and bottom of a story photo, so the white
 /// text on it stays readable on every dish.

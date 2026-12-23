@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
 
 part 'own_item.freezed.dart';
 

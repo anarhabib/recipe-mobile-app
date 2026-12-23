@@ -1,9 +1,9 @@
 import 'dart:math';
 
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// Turns the AI's grams into the amounts of an own meal.
 abstract final class GuessedLines {

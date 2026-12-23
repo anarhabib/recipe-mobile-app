@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/ink_pill_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// What Discover shows when the recipes can't be read, with a button to try
 /// again.

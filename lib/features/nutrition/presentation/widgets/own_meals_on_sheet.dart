@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/data/own_meals.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_pick_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/data/own_meals.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_add_choice.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_pick_row.dart';
 
 /// "My meals" on the Add sheet. + writes one serving down and closes the
 /// sheet, or, when [isPlanning], closes it to ask when to plan the meal. A

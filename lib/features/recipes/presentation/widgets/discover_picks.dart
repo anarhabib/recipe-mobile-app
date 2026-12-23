@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/two_pane.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/category_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_deck.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_more.dart';
-import 'package:mise/features/recipes/presentation/widgets/goals_left_note.dart';
-import 'package:mise/features/recipes/presentation/widgets/pantry_idea_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/two_pane.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/category_title.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_deck.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_more.dart';
+import 'package:nush/features/recipes/presentation/widgets/goals_left_note.dart';
+import 'package:nush/features/recipes/presentation/widgets/pantry_idea_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// The picked category's title and deck. A wide screen shows more of the
 /// category's recipes next to the deck.

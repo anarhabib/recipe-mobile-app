@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/features/recipes/presentation/widgets/small_choice_pill.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/features/recipes/presentation/widgets/small_choice_pill.dart';
 
 /// A question of the form with its answers as small pills, which wrap onto
 /// more lines when they don't fit.

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/widgets/fly_to_target.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/widgets/fly_to_target.dart';
 
 void main() {
   final target = GlobalKey();

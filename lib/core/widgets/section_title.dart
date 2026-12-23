@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// The title of a section on a screen, such as "Kitchens".
 class SectionTitle extends StatelessWidget {

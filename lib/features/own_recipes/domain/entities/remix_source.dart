@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
 
 part 'remix_source.freezed.dart';
 

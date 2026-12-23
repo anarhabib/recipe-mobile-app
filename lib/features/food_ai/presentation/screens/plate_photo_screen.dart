@@ -4,17 +4,17 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/food_ai/data/plate_asker.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_answer.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_photo_page.dart';
-import 'package:mise/features/food_ai/presentation/widgets/plate_dish.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/food_ai/data/plate_asker.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_answer.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_photo_page.dart';
+import 'package:nush/features/food_ai/presentation/widgets/plate_dish.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 
 /// Calories from a photo of a plate. One of our dishes is confirmed here;
 /// anything else opens as a filled-in own meal, to correct and log.

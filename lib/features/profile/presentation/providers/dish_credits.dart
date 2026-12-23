@@ -1,8 +1,8 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/data/repositories/photo_credit_repository_provider.dart';
-import 'package:mise/features/profile/domain/entities/dish_credit.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/data/repositories/photo_credit_repository_provider.dart';
+import 'package:nush/features/profile/domain/entities/dish_credit.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'dish_credits.g.dart';

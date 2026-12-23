@@ -1,4 +1,4 @@
-import 'package:mise/core/env/env.dart';
+import 'package:nush/core/env/env.dart';
 
 /// The address of a user's photo.
 abstract final class AvatarUrl {

@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_icon_button.dart';
-import 'package:mise/core/widgets/goal_weeks_badge.dart';
-import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/presentation/change_avatar.dart';
-import 'package:mise/features/profile/presentation/widgets/user_header.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_icon_button.dart';
+import 'package:nush/core/widgets/goal_weeks_badge.dart';
+import 'package:nush/features/nutrition/data/goal_weeks_done.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/presentation/change_avatar.dart';
+import 'package:nush/features/profile/presentation/widgets/user_header.dart';
 
 /// The top of Profile: the user's photo and name with a button to the
 /// account, or the title when nobody is signed in. The badge for full weeks

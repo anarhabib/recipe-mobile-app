@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/app/opening/opening_photos.dart';
-import 'package:mise/core/photos/photo_source.dart';
+import 'package:nush/app/opening/opening_photos.dart';
+import 'package:nush/core/photos/photo_source.dart';
 
 /// One try to load the first screen's photos, and whether that is enough to
 /// open the app.

@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/capitalize_first.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/add_choice_row.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meals_on_sheet.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/capitalize_first.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/add_choice_row.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/nutrition/data/own_meal_summaries.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_add_choice.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_layout.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meals_on_sheet.dart';
 
 /// The Diary's Add button opens this sheet: from recipes, a new own meal,
 /// or one of the saved ones (`design/screens/OwnMeal.dc.html`, screen 1).

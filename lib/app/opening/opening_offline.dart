@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/core/widgets/rise_in.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/core/widgets/rise_in.dart';
 
 /// At the bottom of the olive opening when the first photos can't be loaded:
 /// why the app waits, and a white button to try again.

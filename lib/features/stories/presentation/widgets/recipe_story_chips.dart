@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/features/stories/domain/entities/recipe_story.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/features/stories/domain/entities/recipe_story.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The recipe's first ingredients on one line, and "+6" for the rest. Long
 /// names leave room for fewer of them, so the photo above keeps its size.

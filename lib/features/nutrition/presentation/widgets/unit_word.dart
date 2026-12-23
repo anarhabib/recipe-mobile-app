@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// The short word for [unit] under a number, such as `q` or `ədəd`. It is
 /// short enough to need no plural in any of the languages.

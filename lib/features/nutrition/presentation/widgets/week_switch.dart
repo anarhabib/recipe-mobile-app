@@ -1,9 +1,9 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/step_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/step_button.dart';
 
 /// ‹ The shown week's dates › above the week strip. The dates change with
 /// a short blur.

@@ -1,5 +1,5 @@
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'local_store_provider.g.dart';

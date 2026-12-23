@@ -2,23 +2,23 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/opening/opening_splash.dart';
-import 'package:mise/app/router/account_steps.dart';
-import 'package:mise/app/router/app_router.dart';
-import 'package:mise/app/router/link_follower.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/app/sync/account_sync.dart';
-import 'package:mise/app/upright_phone.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_theme.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/community/data/friend_sync.dart';
-import 'package:mise/features/nutrition/data/food_joke_notices.dart';
-import 'package:mise/features/nutrition/data/goal_notices.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
+import 'package:nush/app/opening/opening_splash.dart';
+import 'package:nush/app/router/account_steps.dart';
+import 'package:nush/app/router/app_router.dart';
+import 'package:nush/app/router/link_follower.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/app/sync/account_sync.dart';
+import 'package:nush/app/upright_phone.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_theme.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/community/data/friend_sync.dart';
+import 'package:nush/features/nutrition/data/food_joke_notices.dart';
+import 'package:nush/features/nutrition/data/goal_notices.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
 
 /// The root widget: theme, language and the router.
 ///

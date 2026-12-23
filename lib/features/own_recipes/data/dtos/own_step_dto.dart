@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
 
 part 'own_step_dto.freezed.dart';
 part 'own_step_dto.g.dart';

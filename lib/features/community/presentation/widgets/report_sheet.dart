@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/community/domain/entities/report.dart';
-import 'package:mise/features/community/domain/entities/report_reason.dart';
-import 'package:mise/features/community/presentation/report_labels.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/profile_text_field.dart';
-import 'package:mise/features/community/presentation/widgets/report_reason_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_send_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/community/domain/entities/report.dart';
+import 'package:nush/features/community/domain/entities/report_reason.dart';
+import 'package:nush/features/community/presentation/report_labels.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/profile_text_field.dart';
+import 'package:nush/features/community/presentation/widgets/report_reason_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_send_button.dart';
 
 /// Asks what is wrong: one of the [reasons] and, if the user wants, a few
 /// words. Pops with true once it is sent. When sending fails it stays open,

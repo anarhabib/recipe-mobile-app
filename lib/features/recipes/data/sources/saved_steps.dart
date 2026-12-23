@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_step_dto.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_step_dto.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
 /// Keeps the cooking steps of opened recipes on the phone, so they can be
 /// cooked without internet. The recipe saved longest ago goes first.

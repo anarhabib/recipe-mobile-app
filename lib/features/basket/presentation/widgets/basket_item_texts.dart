@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// Up to two lines of one item: [first], and something smaller under it.
 class BasketItemTexts extends StatelessWidget {

@@ -2,17 +2,17 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive_ce.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/storage/hive_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/repositories/local_basket_repository.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/storage/hive_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/repositories/local_basket_repository.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
 
 void main() {
   late Directory folder;
 
   setUp(() async {
-    folder = await Directory.systemTemp.createTemp('mise_hive_test');
+    folder = await Directory.systemTemp.createTemp('nush_hive_test');
     Hive.init(folder.path);
   });
 

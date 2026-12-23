@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/community/data/family_actions.dart';
-import 'package:mise/features/community/domain/services/family_rules.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/field_problem.dart';
-import 'package:mise/features/community/presentation/widgets/profile_text_field.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/community/data/family_actions.dart';
+import 'package:nush/features/community/domain/services/family_rules.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/field_problem.dart';
+import 'package:nush/features/community/presentation/widgets/profile_text_field.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
 
 /// Gives a new family its name and starts it.
 class FamilyNameForm extends ConsumerStatefulWidget {

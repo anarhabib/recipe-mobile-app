@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/basket/domain/entities/purchase.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/basket/domain/entities/purchase.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 part 'shopping_item.freezed.dart';
 

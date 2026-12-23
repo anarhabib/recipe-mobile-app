@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/flags/user_plan.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/core/flags/user_plan.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
 
 part 'account_state.freezed.dart';
 

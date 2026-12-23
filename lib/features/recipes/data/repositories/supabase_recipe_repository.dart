@@ -3,18 +3,18 @@ import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/recipes/data/recipe_catalog.dart';
-import 'package:mise/features/recipes/data/sources/recipe_remote_source.dart';
-import 'package:mise/features/recipes/data/sources/saved_steps.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/recipes/data/recipe_catalog.dart';
+import 'package:nush/features/recipes/data/sources/recipe_remote_source.dart';
+import 'package:nush/features/recipes/data/sources/saved_steps.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Recipes from Supabase, with the last loaded ones saved on the phone.

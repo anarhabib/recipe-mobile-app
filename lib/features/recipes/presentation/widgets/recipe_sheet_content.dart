@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/community/presentation/widgets/author_line.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/remix_line.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet_list.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_title_row.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/community/presentation/widgets/author_line.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/remix_line.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_actions.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_sheet_list.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_title_row.dart';
 
 /// Everything in the sheet once the recipe is loaded: the title row, the
 /// nutrition card and ingredients that scroll, and the buttons that stay at

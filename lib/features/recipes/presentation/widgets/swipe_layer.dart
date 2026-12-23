@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_motion.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_stamp.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_motion.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_stamp.dart';
 
 /// Places one card of the deck. The top card ([depth] 0) follows the finger
 /// and tilts; the ones behind grow into its place as it leaves.

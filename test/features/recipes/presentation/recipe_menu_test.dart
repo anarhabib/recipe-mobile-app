@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/recipes/presentation/recipe_menu.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_menu_sheet.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/recipes/presentation/recipe_menu.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_menu_sheet.dart';
 
 import '../../community/example_community.dart';
 

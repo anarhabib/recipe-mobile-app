@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/app/router/app_router.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/app/router/app_router.dart';
 
 /// Opens the page at [path], such as `/recipe/shah-plov/share`.
 Future<void> goToPath(WidgetTester tester, String path) async {

@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/add_choice_row.dart';
-import 'package:mise/core/widgets/glass_search_field.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_add_chips.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/add_choice_row.dart';
+import 'package:nush/core/widgets/glass_search_field.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_add_chips.dart';
 
 /// Picks ingredients to add. Gives the picked ids, or null when closed.
 /// With [offersPhoto] the fridge photo is offered too.

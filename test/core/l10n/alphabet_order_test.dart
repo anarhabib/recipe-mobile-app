@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/alphabet_order.dart';
+import 'package:nush/core/l10n/alphabet_order.dart';
 
 void main() {
   List<String> sorted(List<String> words, String languageCode) {

@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/search_criteria.dart';
-import 'package:mise/features/recipes/domain/entities/search_facet.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/kitchen_chip_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/small_choice_pill.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/search_criteria.dart';
+import 'package:nush/features/recipes/domain/entities/search_facet.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_search_controller.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/small_choice_pill.dart';
 
 /// The row of choices in one search filter. A picked one is ink, and tapping
 /// it again removes it.

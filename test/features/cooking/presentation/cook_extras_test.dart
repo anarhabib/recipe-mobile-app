@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
 
 import '../../../app/fake_timer_notifier.dart';
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';

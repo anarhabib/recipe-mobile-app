@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/presentation/widgets/author_numbers.dart';
-import 'package:mise/features/community/presentation/widgets/community_layout.dart';
-import 'package:mise/features/community/presentation/widgets/person_avatar.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/presentation/widgets/author_numbers.dart';
+import 'package:nush/features/community/presentation/widgets/community_layout.dart';
+import 'package:nush/features/community/presentation/widgets/person_avatar.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// Who the profile is about: the photo, the name, a few words and three
 /// numbers. [avatar] takes the place of the photo, such as a button on the

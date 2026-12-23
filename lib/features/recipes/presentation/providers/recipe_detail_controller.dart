@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/domain/services/recipe_start.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/domain/services/recipe_start.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'recipe_detail_controller.g.dart';

@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/shopping_list_text.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/utils/link_opener.dart';
-import 'package:mise/core/utils/text_sharer.dart';
-import 'package:mise/core/utils/whatsapp_link.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/basket/presentation/widgets/share_list_button.dart';
-import 'package:mise/features/basket/presentation/widgets/whatsapp_button.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/shopping_list_text.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/utils/link_opener.dart';
+import 'package:nush/core/utils/text_sharer.dart';
+import 'package:nush/core/utils/whatsapp_link.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/basket/presentation/providers/basket_state.dart';
+import 'package:nush/features/basket/presentation/widgets/share_list_button.dart';
+import 'package:nush/features/basket/presentation/widgets/whatsapp_button.dart';
 
 /// Sends what is still to buy: to WhatsApp with the wide button, and to any
 /// other app with the round one.

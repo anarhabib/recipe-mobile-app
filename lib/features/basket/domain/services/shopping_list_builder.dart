@@ -1,9 +1,9 @@
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/basket/domain/services/purchase_planner.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/domain/services/purchase_planner.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/serving_scaler.dart';
 
 /// Turns what the basket stores into one shopping list for all recipes.
 abstract final class ShoppingListBuilder {

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
-import 'package:mise/features/recipes/domain/entities/health_facts.dart';
-import 'package:mise/features/recipes/domain/entities/health_limit.dart';
-import 'package:mise/features/recipes/domain/entities/health_problem.dart';
-import 'package:mise/features/recipes/domain/entities/health_warning.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/health_facts.dart';
+import 'package:nush/features/recipes/domain/entities/health_limit.dart';
+import 'package:nush/features/recipes/domain/entities/health_problem.dart';
+import 'package:nush/features/recipes/domain/entities/health_warning.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
 
 import '../recipe_builders.dart';
 

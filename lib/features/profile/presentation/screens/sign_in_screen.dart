@@ -1,18 +1,18 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/presentation/back_to_profile.dart';
-import 'package:mise/features/profile/presentation/providers/sign_in_controller.dart';
-import 'package:mise/features/profile/presentation/providers/sign_in_state.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
-import 'package:mise/features/profile/presentation/widgets/account_header.dart';
-import 'package:mise/features/profile/presentation/widgets/sign_in_form_view.dart';
-import 'package:mise/features/profile/presentation/widgets/sign_in_links.dart';
-import 'package:mise/features/profile/presentation/widgets/sign_in_providers.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/presentation/back_to_profile.dart';
+import 'package:nush/features/profile/presentation/providers/sign_in_controller.dart';
+import 'package:nush/features/profile/presentation/providers/sign_in_state.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/features/profile/presentation/widgets/account_header.dart';
+import 'package:nush/features/profile/presentation/widgets/sign_in_form_view.dart';
+import 'package:nush/features/profile/presentation/widgets/sign_in_links.dart';
+import 'package:nush/features/profile/presentation/widgets/sign_in_providers.dart';
 
 /// Logging in, signing up and asking for a new password, on one page.
 class SignInScreen extends ConsumerWidget {

@@ -1,6 +1,6 @@
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/pantry_places.dart';
-import 'package:mise/features/pantry/domain/services/shelf_life.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/pantry_places.dart';
+import 'package:nush/features/pantry/domain/services/shelf_life.dart';
 
 /// What My pantry shows about the items at home.
 abstract final class PantryOverview {

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// A row of equal slots with a pill behind the picked one. The pill slides
 /// to the slot that is tapped (animations 6, 17 and 21 in `docs/DESIGN.md`).

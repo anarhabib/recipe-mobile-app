@@ -1,9 +1,9 @@
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'author_recipes_shown.g.dart';

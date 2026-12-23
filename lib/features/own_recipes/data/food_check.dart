@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/photos/own_photo_files.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/services/food_labels.dart';
+import 'package:nush/core/photos/own_photo_files.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/services/food_labels.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'food_check.g.dart';

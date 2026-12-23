@@ -1,5 +1,5 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
 
 /// Where the basket's recipes come from, and where changes are saved.
 abstract interface class BasketRepository {

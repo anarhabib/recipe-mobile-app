@@ -1,22 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/food_ai/data/pantry_idea.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_looking.dart';
-import 'package:mise/features/food_ai/presentation/widgets/ai_problem_view.dart';
-import 'package:mise/features/food_ai/presentation/widgets/idea_view.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/nutrition/data/own_meals.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/food_ai/data/pantry_idea.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_looking.dart';
+import 'package:nush/features/food_ai/presentation/widgets/ai_problem_view.dart';
+import 'package:nush/features/food_ai/presentation/widgets/idea_view.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/nutrition/data/own_meals.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
 
 /// A meal the AI thinks up from what is at home. Saving puts it into the
 /// user's own meals.

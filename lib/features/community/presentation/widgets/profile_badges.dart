@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/domain/entities/profile_badge.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/domain/entities/profile_badge.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
 
 /// The badges somebody earned, as round icons with their names. Takes no
 /// room while there are none (`docs/DESIGN.md` §8).

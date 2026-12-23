@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/core/widgets/section_title.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/core/widgets/section_title.dart';
 
 /// "14 people cooked it ›" over the strip. Without [onTap] there is nothing
 /// to open, and no arrow.

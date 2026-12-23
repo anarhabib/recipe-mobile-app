@@ -1,9 +1,9 @@
-import 'package:mise/features/recipes/domain/entities/health_limit.dart';
-import 'package:mise/features/recipes/domain/entities/health_problem.dart';
-import 'package:mise/features/recipes/domain/entities/health_warning.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/serving_health.dart';
+import 'package:nush/features/recipes/domain/entities/health_limit.dart';
+import 'package:nush/features/recipes/domain/entities/health_problem.dart';
+import 'package:nush/features/recipes/domain/entities/health_warning.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/serving_health.dart';
 
 /// Whether a dish is healthy. Calories don't count: a big plate of beans is
 /// healthy, and a small piece of fatty meat is not.

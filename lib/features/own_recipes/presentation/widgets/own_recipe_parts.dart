@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/numbers_card.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_lines.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_servings.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_edits.dart';
-import 'package:mise/features/own_recipes/presentation/ask_recipe_parts.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_about.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_steps.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/numbers_card.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_lines.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_servings.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_edits.dart';
+import 'package:nush/features/own_recipes/presentation/ask_recipe_parts.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_about.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_steps.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
 
 /// The form below the name: what kind of dish it is, its ingredients, its
 /// numbers and its steps. Every change gives a new recipe to [onChanged].

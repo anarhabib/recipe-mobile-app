@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_icon.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
 
 void main() {
   test('fromCode finds known codes only', () {

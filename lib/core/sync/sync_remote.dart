@@ -1,6 +1,6 @@
-import 'package:mise/core/sync/supabase_sync_remote.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_table.dart';
+import 'package:nush/core/sync/supabase_sync_remote.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_table.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

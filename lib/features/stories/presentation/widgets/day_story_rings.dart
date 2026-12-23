@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
-import 'package:mise/features/stories/domain/entities/day_story.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
+import 'package:nush/features/stories/domain/entities/day_story.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// Calories around protein. Without calories, protein takes the big ring.
 class DayStoryRings extends StatelessWidget {

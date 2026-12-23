@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/even_grid.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/cooked/domain/entities/cooked_post.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_card.dart';
-import 'package:mise/features/cooked/presentation/widgets/cooked_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/even_grid.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/cooked/domain/entities/cooked_post.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_card.dart';
+import 'package:nush/features/cooked/presentation/widgets/cooked_layout.dart';
 
 /// How many people cooked the recipe, and the photos under each other: two
 /// side by side on a wide screen.

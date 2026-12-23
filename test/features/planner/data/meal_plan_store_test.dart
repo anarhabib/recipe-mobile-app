@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/planner/data/meal_plan_store.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/planner/data/meal_plan_store.dart';
 
 void main() {
   final kuku = MealLog(

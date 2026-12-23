@@ -65,7 +65,7 @@ Generated files (`*.g.dart`, `*.freezed.dart`, `lib/core/l10n/generated/`) are e
 
 **Checked by tools** (`dart format .` and `flutter analyze` with `very_good_analysis`):
 - One blank line between functions, classes and methods; 80-column lines; trailing commas; single quotes.
-- Imports at the top, sorted, always `package:mise/...` for our own files, then one blank line.
+- Imports at the top, sorted, always `package:nush/...` for our own files, then one blank line.
 - Strict types. Avoid `dynamic`; use a real type, a generic, or `Object?`.
 - File names in `snake_case.dart`, named by what they hold (`serving_scaler.dart`).
 

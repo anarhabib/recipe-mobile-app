@@ -1,4 +1,4 @@
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
 
 /// Brings the server's answer together with the friends' recipes that are
 /// on the phone.

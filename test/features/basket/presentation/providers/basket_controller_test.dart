@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/basket/presentation/providers/basket_controller.dart';
-import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/basket/data/repositories/basket_repository_provider.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/basket/presentation/providers/basket_controller.dart';
+import 'package:nush/features/basket/presentation/providers/basket_state.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
 import '../../example_basket.dart';

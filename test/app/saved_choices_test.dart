@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_language.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/nutrition/presentation/screens/body_screen.dart';
-import 'package:mise/features/onboarding/presentation/screens/welcome_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/core/l10n/app_language.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/nutrition/presentation/screens/body_screen.dart';
+import 'package:nush/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
 
 import 'open_app.dart';
 

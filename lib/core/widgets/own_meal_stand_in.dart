@@ -1,8 +1,8 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/widgets/dish_mesh.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/widgets/dish_mesh.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
 
 /// What is in the place of an own meal's photo, which it never has: the
 /// olive glow in its ingredients' colors with its heaviest ingredient's

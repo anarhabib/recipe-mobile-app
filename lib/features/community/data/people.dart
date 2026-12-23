@@ -1,9 +1,9 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/repositories/community_repository_provider.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/domain/entities/people_list.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/domain/services/profile_rules.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/repositories/community_repository_provider.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/domain/entities/people_list.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/domain/services/profile_rules.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'people.g.dart';

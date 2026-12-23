@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_dark_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_theme.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_dark_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_theme.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 void main() {
   test('light theme uses our colors', () {

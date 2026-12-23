@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/app/router/app_router.dart';
-import 'package:mise/core/links/incoming_links.dart';
-import 'package:mise/core/links/link_path.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
+import 'package:nush/app/router/app_router.dart';
+import 'package:nush/core/links/incoming_links.dart';
+import 'package:nush/core/links/link_path.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'link_follower.g.dart';

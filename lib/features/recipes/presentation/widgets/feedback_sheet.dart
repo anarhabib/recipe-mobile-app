@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/choice_chip_row.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_note_field.dart';
-import 'package:mise/features/recipes/presentation/widgets/feedback_send_button.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/choice_chip_row.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/recipes/domain/entities/feedback_kind.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_note_field.dart';
+import 'package:nush/features/recipes/presentation/widgets/feedback_send_button.dart';
 
 /// Asks what the user thinks of [dish]: one of the [FeedbackKind]s and, if
 /// they want, a few words. Pops with true once it is sent. When sending

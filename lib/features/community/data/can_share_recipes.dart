@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'can_share_recipes.g.dart';

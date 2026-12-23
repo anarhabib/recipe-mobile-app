@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
 
 import '../../../../app/open_app.dart';
 import 'discover_test_helpers.dart';

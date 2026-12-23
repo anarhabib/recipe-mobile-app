@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 
 /// "Salam, **Anar!**" for a signed-in user, and "Salam!" for everyone else.
 ///

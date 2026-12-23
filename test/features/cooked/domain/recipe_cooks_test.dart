@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/cooked/domain/entities/recipe_cooks.dart';
+import 'package:nush/features/cooked/domain/entities/recipe_cooks.dart';
 
 void main() {
   test('reads what the server answers', () {

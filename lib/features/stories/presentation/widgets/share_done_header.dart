@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// "Done · 6 steps" and "Enjoy your meal!" over the dish's photo.
 class ShareDoneHeader extends StatelessWidget {

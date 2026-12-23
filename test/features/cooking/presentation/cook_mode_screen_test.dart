@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/cooking/presentation/cook_mode_screen.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_body.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_timer.dart';
-import 'package:mise/features/cooking/presentation/widgets/done_morph.dart';
-import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_repository.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/stories/presentation/screens/cooked_share_screen.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/cooking/presentation/cook_mode_screen.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_body.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_timer.dart';
+import 'package:nush/features/cooking/presentation/widgets/done_morph.dart';
+import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/features/stories/presentation/screens/cooked_share_screen.dart';
 
 import '../../../app/open_app.dart';
 import '../../../app/seeded_recipe_repository.dart';

@@ -1,7 +1,7 @@
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
-import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/features/profile/domain/repositories/photo_credit_repository.dart';
 
 /// A credit for the photo at [image].
 PhotoCredit creditFor(String image) {

@@ -1,6 +1,6 @@
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// What people eat between meals, and how much of it at once. The calories
 /// still come from the ingredient; this only suggests an amount.

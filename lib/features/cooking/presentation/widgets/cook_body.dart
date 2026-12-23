@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_step_text.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_timer.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_step_text.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_timer.dart';
 
 /// The timer and the step's text, between the top bar and the buttons. It
 /// scrolls when a long step doesn't fit a short phone.

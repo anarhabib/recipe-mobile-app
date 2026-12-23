@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
 
 part 'basket_state.freezed.dart';
 

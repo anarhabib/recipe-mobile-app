@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/search_key.dart';
+import 'package:nush/core/l10n/search_key.dart';
 
 void main() {
   test('finds words without capitals or special letters', () {

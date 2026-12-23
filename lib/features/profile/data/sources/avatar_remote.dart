@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:mise/core/photos/random_photo_name.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/core/photos/random_photo_name.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The photos users picked for their profile. Each user has a folder with

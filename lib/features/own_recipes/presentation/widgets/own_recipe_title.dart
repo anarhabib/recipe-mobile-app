@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/own_recipes/domain/entities/remix_source.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/remix_credit.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/own_recipes/domain/entities/remix_source.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/remix_credit.dart';
 
 /// The title of the recipe form: a new recipe, a new remix, or a recipe that
 /// is changed. Under it, whose recipe a remix was made from.

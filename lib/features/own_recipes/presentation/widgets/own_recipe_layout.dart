@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// Sizes of the pages for own recipes, from
 /// `design/screens/OwnRecipe.dc.html`.

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/switch_row.dart';
-import 'package:mise/features/nutrition/data/goal_notices_on.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/switch_row.dart';
+import 'package:nush/features/nutrition/data/goal_notices_on.dart';
 
 /// The switch for notifications about the calorie goal.
 class GoalNoticesRow extends ConsumerWidget {

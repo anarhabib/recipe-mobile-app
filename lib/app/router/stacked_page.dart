@@ -1,9 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mise/app/router/fade_page.dart';
-import 'package:mise/app/router/list_heroes.dart';
-import 'package:mise/core/motion/page_arrival.dart';
+import 'package:nush/app/router/fade_page.dart';
+import 'package:nush/app/router/list_heroes.dart';
+import 'package:nush/core/motion/page_arrival.dart';
 
 /// A page above the tabs. On an iPhone it slides in from the right and goes
 /// back with a swipe from the left edge ([slidePage]). On Android it fades

@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/cooking/presentation/cook_mode_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/category_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_header_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
-import 'package:mise/features/stories/presentation/screens/recipe_share_screen.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/cooking/presentation/cook_mode_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/category_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/features/recipes/presentation/widgets/flying_photo.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_header_photo.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/stories/presentation/screens/recipe_share_screen.dart';
 
 import '../../features/recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import '../fake_photo.dart';

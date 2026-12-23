@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/notices/phone_notices.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/cooking/data/timer_notice_details.dart';
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/notices/phone_notices.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/cooking/data/timer_notice_details.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Shows the timer with the phone's own notifications.

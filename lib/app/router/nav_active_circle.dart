@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_layout.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_shadows.dart';
+import 'package:nush/app/router/nav_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_shadows.dart';
 
 /// The solid white circle behind the open tab's icon (animation 30). It
 /// slides to the tapped tab.

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_main_button.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_main_button.dart';
 
 /// Shown when the recipe can't be cooked. A recipe that doesn't exist gets
 /// no retry button, because trying again won't help.

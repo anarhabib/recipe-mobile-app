@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_chip.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_chip.dart';
 
 /// What to do in this step: its label, title, text and ingredients.
 class CookStepText extends StatelessWidget {

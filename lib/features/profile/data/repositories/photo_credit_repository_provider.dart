@@ -1,5 +1,5 @@
-import 'package:mise/features/profile/data/repositories/asset_photo_credit_repository.dart';
-import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
+import 'package:nush/features/profile/data/repositories/asset_photo_credit_repository.dart';
+import 'package:nush/features/profile/domain/repositories/photo_credit_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'photo_credit_repository_provider.g.dart';

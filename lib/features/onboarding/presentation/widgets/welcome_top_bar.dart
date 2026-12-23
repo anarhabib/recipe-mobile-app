@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_badge.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/onboarding/presentation/widgets/language_switch.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_badge.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/onboarding/presentation/widgets/language_switch.dart';
 
 /// The top of Welcome, white over the photo: the logo, the language switch
 /// and Skip.

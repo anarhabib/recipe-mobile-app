@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/flags/app_version.dart';
-import 'package:mise/core/flags/feature_access.dart';
-import 'package:mise/core/flags/user_plan.dart';
+import 'package:nush/core/flags/app_version.dart';
+import 'package:nush/core/flags/feature_access.dart';
+import 'package:nush/core/flags/user_plan.dart';
 
 part 'feature_flag.freezed.dart';
 part 'feature_flag.g.dart';

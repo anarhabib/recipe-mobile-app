@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/data/repositories/ingredient_request_repository_provider.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_request_sheet.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/nutrition/data/repositories/ingredient_request_repository_provider.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_request_sheet.dart';
 
 /// "Not in the list?" under the ingredient search. Asks for the name and
 /// sends it to us.

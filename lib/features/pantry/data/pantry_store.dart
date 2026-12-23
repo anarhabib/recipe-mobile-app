@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/pantry/data/pantry_item_json.dart';
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/pantry/data/pantry_item_json.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pantry_store.g.dart';

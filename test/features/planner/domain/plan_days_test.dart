@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/planner/domain/services/plan_days.dart';
+import 'package:nush/features/planner/domain/services/plan_days.dart';
 
 void main() {
   // A Friday.

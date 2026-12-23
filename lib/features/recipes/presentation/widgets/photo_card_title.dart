@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// The dish's name and a small line under it, such as its kitchen, in white
 /// over a card's photo.

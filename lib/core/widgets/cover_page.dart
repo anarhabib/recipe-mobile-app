@@ -1,8 +1,8 @@
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// A page with a cross that covers the one below, such as How to make. It
 /// slides up, and a `PullDownToClose` on it lets a finger pull it away.

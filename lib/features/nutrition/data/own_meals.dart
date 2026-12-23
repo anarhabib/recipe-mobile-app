@@ -4,11 +4,11 @@ import 'dart:math';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/nutrition/data/dtos/own_meal_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/nutrition/data/dtos/own_meal_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_meals.g.dart';

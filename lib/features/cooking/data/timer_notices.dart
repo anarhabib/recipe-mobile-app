@@ -1,8 +1,8 @@
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/cooking/data/phone_timer_notifier.dart';
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/cooking/data/phone_timer_notifier.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'timer_notices.g.dart';

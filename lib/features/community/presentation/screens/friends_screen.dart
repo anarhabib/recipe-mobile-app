@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/glass_search_field.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/domain/services/profile_rules.dart';
-import 'package:mise/features/community/presentation/widgets/found_people.dart';
-import 'package:mise/features/community/presentation/widgets/invite_row.dart';
-import 'package:mise/features/community/presentation/widgets/my_people.dart';
-import 'package:mise/features/community/presentation/widgets/my_profile_row.dart';
-import 'package:mise/features/community/presentation/widgets/need_account.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/glass_search_field.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/domain/services/profile_rules.dart';
+import 'package:nush/features/community/presentation/widgets/found_people.dart';
+import 'package:nush/features/community/presentation/widgets/invite_row.dart';
+import 'package:nush/features/community/presentation/widgets/my_people.dart';
+import 'package:nush/features/community/presentation/widgets/my_profile_row.dart';
+import 'package:nush/features/community/presentation/widgets/need_account.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 
 /// Finding friends by name, and the people the user follows. The row at the
 /// top opens the user's own public profile.

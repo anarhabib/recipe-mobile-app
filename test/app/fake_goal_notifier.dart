@@ -1,5 +1,5 @@
-import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
-import 'package:mise/features/nutrition/domain/goal_notifier.dart';
+import 'package:nush/features/nutrition/domain/entities/goal_notice.dart';
+import 'package:nush/features/nutrition/domain/goal_notifier.dart';
 
 /// Remembers what the phone would show. [isAllowed] is the user's answer.
 class FakeGoalNotifier implements GoalNotifier {

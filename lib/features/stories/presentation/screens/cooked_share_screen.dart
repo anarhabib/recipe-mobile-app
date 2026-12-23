@@ -4,22 +4,22 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/cooked/data/recipe_cooks_source.dart';
-import 'package:mise/features/cooked/presentation/widgets/share_cooked_button.dart';
-import 'package:mise/features/stories/data/own_photo.dart';
-import 'package:mise/features/stories/domain/entities/cooked_story.dart';
-import 'package:mise/features/stories/presentation/providers/cooked_story_provider.dart';
-import 'package:mise/features/stories/presentation/providers/recipe_link.dart';
-import 'package:mise/features/stories/presentation/widgets/cooked_story_card.dart';
-import 'package:mise/features/stories/presentation/widgets/own_photo_story_card.dart';
-import 'package:mise/features/stories/presentation/widgets/share_done_header.dart';
-import 'package:mise/features/stories/presentation/widgets/share_photo_row.dart';
-import 'package:mise/features/stories/presentation/widgets/story_share_page.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/cooked/data/recipe_cooks_source.dart';
+import 'package:nush/features/cooked/presentation/widgets/share_cooked_button.dart';
+import 'package:nush/features/stories/data/own_photo.dart';
+import 'package:nush/features/stories/domain/entities/cooked_story.dart';
+import 'package:nush/features/stories/presentation/providers/cooked_story_provider.dart';
+import 'package:nush/features/stories/presentation/providers/recipe_link.dart';
+import 'package:nush/features/stories/presentation/widgets/cooked_story_card.dart';
+import 'package:nush/features/stories/presentation/widgets/own_photo_story_card.dart';
+import 'package:nush/features/stories/presentation/widgets/share_done_header.dart';
+import 'package:nush/features/stories/presentation/widgets/share_photo_row.dart';
+import 'package:nush/features/stories/presentation/widgets/story_share_page.dart';
 
 /// After the last step of How to make: "Enjoy your meal!" over the dish,
 /// and the "Bişirdim" card to share (roadmap 3.9, `docs/DESIGN.md` §7).

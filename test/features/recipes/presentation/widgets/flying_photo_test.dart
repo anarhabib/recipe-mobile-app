@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/features/recipes/presentation/widgets/flying_photo.dart';
 
 const _size = Size(390, 420);
 const _covered = 36.0;

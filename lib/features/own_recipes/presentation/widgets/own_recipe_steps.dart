@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/add_line_button.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/own_recipes/domain/services/own_recipe_edits.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_step_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/add_line_button.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/own_recipes/domain/services/own_recipe_edits.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_step_row.dart';
 
 /// The recipe's steps in cooking order, each removed with a swipe to the
 /// left, and the button that adds one.

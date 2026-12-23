@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
 
 /// What must still be added to a recipe before it can be saved as finished.
 abstract final class OwnRecipeProblem {

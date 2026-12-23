@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/screen_fold.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/layout/screen_fold.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// Recipe detail on a wide screen: the photo at the left over the whole
 /// height with the round buttons on it, and the page at the right

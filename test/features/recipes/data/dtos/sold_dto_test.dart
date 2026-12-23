@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/data/dtos/sold_dto.dart';
-import 'package:mise/features/recipes/domain/entities/pack_kind.dart';
-import 'package:mise/features/recipes/domain/entities/pack_unit.dart';
-import 'package:mise/features/recipes/domain/entities/sold_as.dart';
+import 'package:nush/features/recipes/data/dtos/sold_dto.dart';
+import 'package:nush/features/recipes/domain/entities/pack_kind.dart';
+import 'package:nush/features/recipes/domain/entities/pack_unit.dart';
+import 'package:nush/features/recipes/domain/entities/sold_as.dart';
 
 void main() {
   test('reads a bottle in millilitres', () {

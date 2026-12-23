@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/community/data/family_actions.dart';
-import 'package:mise/features/community/domain/entities/family_member.dart';
-import 'package:mise/features/community/presentation/open_author.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/family_member_sheet.dart';
-import 'package:mise/features/community/presentation/widgets/family_member_tile.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/community/data/family_actions.dart';
+import 'package:nush/features/community/domain/entities/family_member.dart';
+import 'package:nush/features/community/presentation/open_author.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/family_member_sheet.dart';
+import 'package:nush/features/community/presentation/widgets/family_member_tile.dart';
 
 /// The members as round photos. A tap opens the profile; the owner can also
 /// remove somebody.

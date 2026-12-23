@@ -1,6 +1,6 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/domain/entities/family.dart';
-import 'package:mise/features/community/domain/entities/family_invite.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/domain/entities/family.dart';
+import 'package:nush/features/community/domain/entities/family_invite.dart';
 
 /// The user's family. Everything needs an account with a picked `@name`.
 abstract interface class FamilyRepository {

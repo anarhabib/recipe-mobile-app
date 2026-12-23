@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/entities/activity_level.dart';
-import 'package:mise/features/nutrition/domain/entities/body_profile.dart';
-import 'package:mise/features/nutrition/domain/entities/body_sex.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/domain/entities/weight_aim.dart';
-import 'package:mise/features/nutrition/domain/services/goal_calculator.dart';
+import 'package:nush/features/nutrition/domain/entities/activity_level.dart';
+import 'package:nush/features/nutrition/domain/entities/body_profile.dart';
+import 'package:nush/features/nutrition/domain/entities/body_sex.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/domain/entities/weight_aim.dart';
+import 'package:nush/features/nutrition/domain/services/goal_calculator.dart';
 
 const _woman = BodyProfile(
   sex: .female,

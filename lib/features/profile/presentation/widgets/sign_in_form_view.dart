@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/presentation/providers/sign_in_controller.dart';
-import 'package:mise/features/profile/presentation/widgets/account_button.dart';
-import 'package:mise/features/profile/presentation/widgets/account_field.dart';
-import 'package:mise/features/profile/presentation/widgets/account_problem_note.dart';
-import 'package:mise/features/profile/presentation/widgets/password_field.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/presentation/providers/sign_in_controller.dart';
+import 'package:nush/features/profile/presentation/widgets/account_button.dart';
+import 'package:nush/features/profile/presentation/widgets/account_field.dart';
+import 'package:nush/features/profile/presentation/widgets/account_problem_note.dart';
+import 'package:nush/features/profile/presentation/widgets/password_field.dart';
 
 /// The email and password fields with their button. The typed text stays
 /// when the user goes from logging in to signing up.

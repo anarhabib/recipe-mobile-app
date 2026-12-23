@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// A dot in the ring's color with its name, over the amount and its goal.
 class DayStoryLine extends StatelessWidget {

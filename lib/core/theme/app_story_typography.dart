@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// Text on the Instagram story cards (`docs/DESIGN.md` §7). A card is drawn
 /// at 360 × 640 and saved three times larger, so these are card sizes.

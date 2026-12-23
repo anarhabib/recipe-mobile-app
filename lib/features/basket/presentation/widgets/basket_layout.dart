@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/keep_at_home_button.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/keep_at_home_button.dart';
 
 /// Sizes and positions on the Basket, from `design/screens/Basket.dc.html`.
 ///

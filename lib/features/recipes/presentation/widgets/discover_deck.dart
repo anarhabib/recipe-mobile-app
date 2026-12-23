@@ -3,20 +3,20 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/features/community/presentation/widgets/friends_deck_empty.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
-import 'package:mise/features/recipes/data/swipe_learned.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/goals_deck_empty.dart';
-import 'package:mise/features/recipes/presentation/widgets/pantry_deck_empty.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_deck.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/features/community/presentation/widgets/friends_deck_empty.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/features/recipes/data/swipe_learned.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/swipe_choice.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/goals_deck_empty.dart';
+import 'package:nush/features/recipes/presentation/widgets/pantry_deck_empty.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_deck.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
 
 /// The picked category's recipes as a deck to swipe, or a short note when it
 /// has none. Swiping to the right saves the recipe.

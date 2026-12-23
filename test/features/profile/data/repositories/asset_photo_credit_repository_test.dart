@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/profile/data/repositories/asset_photo_credit_repository.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/profile/data/repositories/asset_photo_credit_repository.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
 
 class _FakeBundle extends CachingAssetBundle {
   new(this.text);

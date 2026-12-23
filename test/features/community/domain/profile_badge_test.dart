@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/community/domain/entities/profile_badge.dart';
+import 'package:nush/features/community/domain/entities/profile_badge.dart';
 
 void main() {
   test('nothing is earned with nothing done or known', () {

@@ -1,11 +1,11 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
-import 'package:mise/features/recipes/domain/entities/difficulty.dart';
-import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
-import 'package:mise/features/recipes/domain/entities/search_facet.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
+import 'package:nush/features/recipes/domain/entities/difficulty.dart';
+import 'package:nush/features/recipes/domain/entities/feedback_kind.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/domain/entities/search_facet.dart';
 
 /// Turns recipe codes into words in the app's language.
 ///

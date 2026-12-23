@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/account_steps.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/app/router/account_steps.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 
 import '../fake_account_repository.dart';
 

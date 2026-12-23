@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
 
 void main() {
   const bread = OwnItem(name: 'Çörək');

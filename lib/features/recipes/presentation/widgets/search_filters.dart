@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/search_criteria.dart';
-import 'package:mise/features/recipes/domain/entities/search_facet.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_row_slot.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_facet_pill.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_filter_choices.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/search_criteria.dart';
+import 'package:nush/features/recipes/domain/entities/search_facet.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_search_controller.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_row_slot.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_facet_pill.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_filter_choices.dart';
 
 /// The filters in search: a row of pills, and under it the choices of the
 /// one that is open.

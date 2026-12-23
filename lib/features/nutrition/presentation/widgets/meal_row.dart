@@ -1,18 +1,18 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/meal_slot_names.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_servings_text.dart';
-import 'package:mise/features/nutrition/presentation/widgets/unit_word.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/meal_slot_names.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_photo.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_servings_text.dart';
+import 'package:nush/features/nutrition/presentation/widgets/unit_word.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
 /// its calories. A tap opens the recipe or the own meal.

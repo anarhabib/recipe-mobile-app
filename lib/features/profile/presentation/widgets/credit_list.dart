@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/profile/domain/entities/dish_credit.dart';
-import 'package:mise/features/profile/presentation/widgets/credit_card.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/profile/domain/entities/dish_credit.dart';
+import 'package:nush/features/profile/presentation/widgets/credit_card.dart';
 
 /// Every photo's card, rising in one after another.
 class CreditList extends StatelessWidget {

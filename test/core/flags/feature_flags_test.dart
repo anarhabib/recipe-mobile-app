@@ -2,15 +2,15 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/flags/current_plan.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_access.dart';
-import 'package:mise/core/flags/feature_flags.dart';
-import 'package:mise/core/flags/flag_source.dart';
-import 'package:mise/core/flags/user_plan.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/flags/current_plan.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_access.dart';
+import 'package:nush/core/flags/feature_flags.dart';
+import 'package:nush/core/flags/flag_source.dart';
+import 'package:nush/core/flags/user_plan.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
 
 Map<String, Object?> _row({
   String key = 'ordering',

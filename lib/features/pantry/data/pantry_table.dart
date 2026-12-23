@@ -1,8 +1,8 @@
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_table.dart';
-import 'package:mise/features/pantry/data/pantry_item_json.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_table.dart';
+import 'package:nush/features/pantry/data/pantry_item_json.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// The ingredients at home in the account.

@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/planner/domain/services/plan_days.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/planner/domain/services/plan_days.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 part 'diary_state.freezed.dart';
 

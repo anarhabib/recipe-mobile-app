@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/presentation/widgets/fridge_chips.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_button.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_note.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/presentation/widgets/fridge_chips.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_button.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_note.dart';
+import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
 
 /// What the AI saw, ticked, and what it isn't sure of, unticked. The user
 /// corrects the list, takes more photos and puts it into My pantry.

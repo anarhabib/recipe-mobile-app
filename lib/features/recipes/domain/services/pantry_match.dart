@@ -1,6 +1,6 @@
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// Finds what can be cooked with the ingredients at home. The pantry knows
 /// no amounts, so neither does this.

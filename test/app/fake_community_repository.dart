@@ -1,12 +1,12 @@
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/domain/entities/author_profile.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
-import 'package:mise/features/community/domain/entities/hidden_reason.dart';
-import 'package:mise/features/community/domain/entities/people_list.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/domain/entities/report.dart';
-import 'package:mise/features/community/domain/repositories/community_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/domain/entities/author_profile.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/community/domain/entities/hidden_reason.dart';
+import 'package:nush/features/community/domain/entities/people_list.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/domain/entities/report.dart';
+import 'package:nush/features/community/domain/repositories/community_repository.dart';
 
 /// A server with some other users. Following and blocking change it, and
 /// only recipes of followed people are given.

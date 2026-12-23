@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_language.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/profile/presentation/widgets/language_switcher.dart';
+import 'package:nush/core/l10n/app_language.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/profile/presentation/widgets/language_switcher.dart';
 
 /// One line: the word "Language" and the small AZ / RU / EN switch.
 class LanguageRow extends StatelessWidget {

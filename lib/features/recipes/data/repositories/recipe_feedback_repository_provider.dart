@@ -1,5 +1,5 @@
-import 'package:mise/features/recipes/data/repositories/supabase_recipe_feedback_repository.dart';
-import 'package:mise/features/recipes/domain/repositories/recipe_feedback_repository.dart';
+import 'package:nush/features/recipes/data/repositories/supabase_recipe_feedback_repository.dart';
+import 'package:nush/features/recipes/domain/repositories/recipe_feedback_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

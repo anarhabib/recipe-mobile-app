@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/photos/photo_size.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
-import 'package:mise/core/widgets/dish_stand_in.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/photos/photo_size.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
+import 'package:nush/core/widgets/dish_stand_in.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// A dish's photo filling its whole box, or a [DishStandIn] while the
 /// photo loads or when there is none.

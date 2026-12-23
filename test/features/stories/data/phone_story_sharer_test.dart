@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/env/meta_app.dart';
-import 'package:mise/features/stories/data/phone_story_sharer.dart';
+import 'package:nush/core/env/meta_app.dart';
+import 'package:nush/features/stories/data/phone_story_sharer.dart';
 
 const _channel = MethodChannel('nush/story_share');
 final _picture = Uint8List.fromList([1, 2, 3]);

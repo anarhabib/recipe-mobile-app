@@ -1,13 +1,13 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/presentation/nutrient_names.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/presentation/nutrient_names.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_layout.dart';
 
 /// One goal on a glass row: the nutrient's name and − goal +.
 class GoalRow extends StatefulWidget {

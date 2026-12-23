@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/app_language.dart';
-import 'package:mise/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/app_language.dart';
+import 'package:nush/core/l10n/app_locale.dart';
 
 void main() {
   test('the app language starts as Azerbaijani', () {

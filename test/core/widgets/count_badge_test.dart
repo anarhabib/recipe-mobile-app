@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/count_badge.dart';
+import 'package:nush/core/widgets/count_badge.dart';
 
 Future<void> _pump(WidgetTester tester, int count) {
   return tester.pumpWidget(

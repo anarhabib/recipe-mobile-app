@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/widgets/goal_weeks_badge.dart';
-import 'package:mise/features/nutrition/data/dtos/goal_rows.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_day.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/widgets/goal_weeks_badge.dart';
+import 'package:nush/features/nutrition/data/dtos/goal_rows.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_day.dart';
 
 import '../../../../app/open_app.dart';
 import '../../example_week.dart';

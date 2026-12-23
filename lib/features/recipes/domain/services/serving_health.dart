@@ -1,9 +1,9 @@
-import 'package:mise/features/recipes/domain/entities/food_family.dart';
-import 'package:mise/features/recipes/domain/entities/food_group.dart';
-import 'package:mise/features/recipes/domain/entities/health_facts.dart';
-import 'package:mise/features/recipes/domain/entities/health_limit.dart';
-import 'package:mise/features/recipes/domain/entities/health_warning.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/food_family.dart';
+import 'package:nush/features/recipes/domain/entities/food_group.dart';
+import 'package:nush/features/recipes/domain/entities/health_facts.dart';
+import 'package:nush/features/recipes/domain/entities/health_limit.dart';
+import 'package:nush/features/recipes/domain/entities/health_warning.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 typedef _Part = ({Ingredient ingredient, double grams, double brings});
 

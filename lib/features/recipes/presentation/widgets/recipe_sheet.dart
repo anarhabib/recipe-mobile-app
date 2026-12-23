@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The sheet over the bottom of the photo, on the shared mesh gradient. It
 /// slides up into place when the screen opens (animation 11).

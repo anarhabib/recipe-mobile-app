@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/app_layout.dart';
+import 'package:nush/core/layout/app_layout.dart';
 
 /// Keeps a column at a comfortable width in the middle of a wide screen.
 /// On a phone it changes nothing.

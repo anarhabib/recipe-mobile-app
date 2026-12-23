@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// The title of the goals or body page and a line about it.
 class GoalsHeader extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient_unit.dart';
-import 'package:mise/features/recipes/domain/services/serving_scaler.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/services/serving_scaler.dart';
 
 void main() {
   group('ServingScaler.scale', () {

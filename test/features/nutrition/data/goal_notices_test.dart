@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/data/goal_notices.dart';
-import 'package:mise/features/nutrition/data/goal_notices_on.dart';
-import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/data/goal_notices.dart';
+import 'package:nush/features/nutrition/data/goal_notices_on.dart';
+import 'package:nush/features/nutrition/data/goal_notifier_provider.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 
 import '../../../app/fake_goal_notifier.dart';
 import '../../../app/seeded_recipe_repository.dart';

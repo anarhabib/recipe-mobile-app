@@ -1,8 +1,8 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/own_amount_label.dart';
-import 'package:mise/core/l10n/purchase_labels.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/own_amount_label.dart';
+import 'package:nush/core/l10n/purchase_labels.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
 
 /// Writes the shopping list as a tidy text, to send or to keep in a notes
 /// app.

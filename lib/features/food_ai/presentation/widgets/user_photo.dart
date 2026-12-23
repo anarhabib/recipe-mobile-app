@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// The photo the user just took, as wide as the page.
 class UserPhoto extends StatelessWidget {

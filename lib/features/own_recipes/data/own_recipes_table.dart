@@ -1,10 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_table.dart';
-import 'package:mise/features/own_recipes/data/dtos/own_recipe_dto.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_table.dart';
+import 'package:nush/features/own_recipes/data/dtos/own_recipe_dto.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// The user's own recipes in the account. The ingredients and the steps are

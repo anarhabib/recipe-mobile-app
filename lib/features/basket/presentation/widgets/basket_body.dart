@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/bottom_fade.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/bottom_fade.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// Places the shopping list, and under it the share bar, which stays
 /// above the tab bar while the list scrolls.

@@ -2,14 +2,14 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/nav_search.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/discover_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/recipe_detail_screen.dart';
-import 'package:mise/features/recipes/presentation/screens/search_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
-import 'package:mise/features/recipes/presentation/widgets/search_facet_pill.dart';
+import 'package:nush/app/router/nav_search.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/search_screen.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/search_facet_pill.dart';
 
 import '../../../../app/open_app.dart';
 import 'discover_test_helpers.dart';

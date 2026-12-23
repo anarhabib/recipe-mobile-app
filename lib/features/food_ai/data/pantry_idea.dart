@@ -1,14 +1,14 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/features/food_ai/data/repositories/food_ai_repository_provider.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/services/guessed_lines.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/nutrition/data/own_meals.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/features/food_ai/data/repositories/food_ai_repository_provider.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/services/guessed_lines.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/nutrition/data/own_meals.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pantry_idea.g.dart';

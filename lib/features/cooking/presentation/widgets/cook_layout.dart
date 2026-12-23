@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_radii.dart';
 
 /// Sizes of How to make, from `design/screens/Cook.dc.html`.
 abstract final class CookLayout {

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/bootstrap.dart';
-import 'package:mise/core/flags/app_version.dart';
-import 'package:mise/core/photos/own_photo_files.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/bootstrap.dart';
+import 'package:nush/core/flags/app_version.dart';
+import 'package:nush/core/photos/own_photo_files.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
 
 Future<void> main() async {
   final (:store, :version, :photos) = await bootstrap();

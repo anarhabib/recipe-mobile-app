@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
 
 /// "1,5 porsiya": how many servings of a dish, as the user reads it.
 String mealServingsText(

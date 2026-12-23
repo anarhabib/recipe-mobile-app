@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/photos/photo_source.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/photos/photo_source.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// Opens Recipe detail for [recipe].
 ///

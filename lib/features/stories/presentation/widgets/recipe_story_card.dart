@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/features/stories/domain/entities/recipe_story.dart';
-import 'package:mise/features/stories/presentation/widgets/recipe_story_panel.dart';
-import 'package:mise/features/stories/presentation/widgets/story_card_frame.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
-import 'package:mise/features/stories/presentation/widgets/story_wordmark.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/features/stories/domain/entities/recipe_story.dart';
+import 'package:nush/features/stories/presentation/widgets/recipe_story_panel.dart';
+import 'package:nush/features/stories/presentation/widgets/story_card_frame.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/features/stories/presentation/widgets/story_wordmark.dart';
 
 /// The "Bunu sınamalısan" story card
 /// (`design/screens/StoryRecipeLink.dc.html`): the recipe on a white card

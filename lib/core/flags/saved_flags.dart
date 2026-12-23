@@ -3,11 +3,11 @@ import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/flags/feature.dart';
-import 'package:mise/core/flags/feature_flag.dart';
-import 'package:mise/core/flags/flag_source.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/flags/feature_flag.dart';
+import 'package:nush/core/flags/flag_source.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'saved_flags.g.dart';

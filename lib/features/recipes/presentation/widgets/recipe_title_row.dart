@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_detail_state.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/servings_stepper.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/recipes/domain/entities/other_kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_detail_state.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/servings_stepper.dart';
 
 /// The top of the sheet: kitchen, time and difficulty over the dish name,
 /// with the servings stepper on the right.

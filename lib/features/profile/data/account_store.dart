@@ -3,15 +3,15 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/sync/synced_copy.dart';
-import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/sync/synced_copy.dart';
+import 'package:nush/features/profile/data/repositories/account_repository_provider.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'account_store.g.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/knob_button.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_link.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/knob_button.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_link.dart';
 
 /// Plans the week menu with or without the shopping.
 class WeekMenuFooter extends StatelessWidget {

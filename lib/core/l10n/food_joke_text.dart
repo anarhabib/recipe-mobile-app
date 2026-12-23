@@ -1,6 +1,6 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/nutrition/domain/entities/food_joke.dart';
-import 'package:mise/features/nutrition/domain/entities/goal_notice.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/nutrition/domain/entities/food_joke.dart';
+import 'package:nush/features/nutrition/domain/entities/goal_notice.dart';
 
 /// The joke in the user's language, another one every day. It sounds like a
 /// friend, and is never about the person's body or willpower.

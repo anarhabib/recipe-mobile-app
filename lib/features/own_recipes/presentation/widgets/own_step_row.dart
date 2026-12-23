@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_layout.dart';
 
 /// One step of the recipe: its number, text and timer. A tap changes it,
 /// and the handle at the end drags it to another place.

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/pantry/domain/services/ingredient_search.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/pantry/domain/services/ingredient_search.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
 

@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/photo_origin_sheet.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/own_recipes/data/own_photo_maker.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/photo_origin_sheet.dart';
 
 /// Asks for a photo from the camera or the gallery. Gives null when the
 /// user changed their mind, or when it couldn't be opened, which a toast

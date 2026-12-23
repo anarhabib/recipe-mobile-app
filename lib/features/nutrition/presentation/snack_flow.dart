@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/services/snack_portions.dart';
-import 'package:mise/features/nutrition/presentation/widgets/amount_sheet.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_picker_sheet.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/services/snack_portions.dart';
+import 'package:nush/features/nutrition/presentation/widgets/amount_sheet.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_picker_sheet.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 
 /// Asks which food and how much of it, and writes it down as a snack.
 Future<void> addSnack(BuildContext context, WidgetRef ref) async {

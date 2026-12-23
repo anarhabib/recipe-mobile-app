@@ -3,10 +3,10 @@ import 'dart:convert';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/nutrition/data/dtos/meal_log_dto.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/nutrition/data/dtos/meal_log_dto.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'meal_plan_store.g.dart';

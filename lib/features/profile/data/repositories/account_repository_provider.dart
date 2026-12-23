@@ -1,7 +1,7 @@
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/features/profile/data/repositories/supabase_account_repository.dart';
-import 'package:mise/features/profile/data/sources/avatar_remote.dart';
-import 'package:mise/features/profile/domain/repositories/account_repository.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/features/profile/data/repositories/supabase_account_repository.dart';
+import 'package:nush/features/profile/data/sources/avatar_remote.dart';
+import 'package:nush/features/profile/domain/repositories/account_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

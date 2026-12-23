@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/utils/clock_text.dart';
+import 'package:nush/core/utils/clock_text.dart';
 
 void main() {
   test('clockText shows minutes and seconds with two digits', () {

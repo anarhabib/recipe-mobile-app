@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/pressable.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/pressable.dart';
 
 /// The small red button behind a row that is swiped to the left. It grows
 /// with the room the row leaves.

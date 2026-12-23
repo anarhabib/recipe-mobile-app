@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as images;
-import 'package:mise/features/profile/data/avatar_maker.dart';
+import 'package:nush/features/profile/data/avatar_maker.dart';
 
 void main() {
   test('a wide photo becomes a small square', () {

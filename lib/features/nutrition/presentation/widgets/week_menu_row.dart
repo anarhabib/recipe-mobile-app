@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/meal_slot_names.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/nutrition/presentation/providers/week_menu_state.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_servings_text.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/meal_slot_names.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/nutrition/presentation/providers/week_menu_state.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_photo.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_servings_text.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// One meal of the week menu. A tap opens the recipe, and the button at
 /// the end swaps the dish. What the user had planned has no such button.

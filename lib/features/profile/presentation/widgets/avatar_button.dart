@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/profile/presentation/widgets/profile_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/profile/presentation/widgets/profile_layout.dart';
 
 /// The user's own round photo as a button, with a small camera on its edge.
 /// While [onTap] works, a spinner is in the camera's place.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
 
 Future<List<String>> _pump(
   WidgetTester tester, {

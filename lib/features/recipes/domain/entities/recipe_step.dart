@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/l10n/localized_text.dart';
+import 'package:nush/core/l10n/localized_text.dart';
 
 part 'recipe_step.freezed.dart';
 

@@ -1,4 +1,4 @@
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
 
 /// How a day stands against the calorie goal, and when the user hears about
 /// it. Amounts are in kcal.

@@ -1,7 +1,7 @@
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:http/http.dart';
 import 'package:http/retry.dart';
-import 'package:mise/core/photos/long_kept_files.dart';
+import 'package:nush/core/photos/long_kept_files.dart';
 
 /// The dish photos saved on the phone, so they show without internet.
 ///

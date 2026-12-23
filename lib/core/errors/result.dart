@@ -1,4 +1,4 @@
-import 'package:mise/core/errors/failure.dart';
+import 'package:nush/core/errors/failure.dart';
 
 /// The answer to a request that can fail: either [Ok] with a value, or [Err]
 /// with a [Failure]. Repositories return it, so exceptions never reach a

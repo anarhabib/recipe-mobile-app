@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 
 /// Sizes on the daily goals and body pages. They have no HTML design, so
 /// they follow Profile's rows.

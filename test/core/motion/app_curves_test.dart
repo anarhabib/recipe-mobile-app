@@ -1,6 +1,6 @@
 import 'package:flutter/animation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_curves.dart';
 
 /// The highest value a curve reaches on its way from 0 to 1.
 double peakOf(Curve curve) {

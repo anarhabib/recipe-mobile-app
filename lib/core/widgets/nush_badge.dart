@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/entrance_gate.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/nush_logo.dart';
+import 'package:nush/core/motion/entrance_gate.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/nush_logo.dart';
 
 /// The small logo at the side of Welcome and Discover: the white wordmark
 /// on an olive pill (`docs/DESIGN.md` §1f).

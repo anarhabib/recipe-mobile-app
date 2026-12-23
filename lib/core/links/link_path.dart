@@ -1,4 +1,4 @@
-import 'package:mise/core/links/nush_site.dart';
+import 'package:nush/core/links/nush_site.dart';
 
 /// Turns a link to the app into a path of the router.
 abstract final class LinkPath {

@@ -2,16 +2,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/glass_tab_bar.dart';
-import 'package:mise/app/router/glass_tab_rail.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/status_bar.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/presentation/providers/recipe_search_controller.dart';
+import 'package:nush/app/router/glass_tab_bar.dart';
+import 'package:nush/app/router/glass_tab_rail.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/status_bar.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/presentation/providers/recipe_search_controller.dart';
 
 /// The frame around the 4 tabs: the shared mesh gradient behind them
 /// (`docs/DESIGN.md` §0) and the floating glass tab bar, at the bottom or at

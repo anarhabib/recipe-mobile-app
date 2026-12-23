@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/draw_check.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_name.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_texts.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/draw_check.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_name.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_texts.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// One thing to buy. A tap ticks it off: the tick draws itself and a line
 /// crosses the name out (animations 15 and 21).

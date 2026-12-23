@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/community/data/can_share_recipes.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_audience.dart';
-import 'package:mise/features/profile/presentation/widgets/account_text_link.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/community/data/can_share_recipes.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_audience.dart';
+import 'package:nush/features/profile/presentation/widgets/account_text_link.dart';
 
 /// The end of the form: who sees the recipe, what is missing, the save
 /// button, and deleting.

@@ -1,10 +1,10 @@
-import 'package:mise/features/planner/domain/entities/menu_request.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_category.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/planner/domain/entities/menu_request.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// A recipe with one serving's nutrition, worked out once.
 typedef MenuDish = ({Recipe recipe, Nutrition perServing});

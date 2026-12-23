@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/delayed_curve.dart';
-import 'package:mise/core/motion/entrance_gate.dart';
-import 'package:mise/core/motion/page_arrival.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/delayed_curve.dart';
+import 'package:nush/core/motion/entrance_gate.dart';
+import 'package:nush/core/motion/page_arrival.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
 
 /// Brings [child] in once: it fades in while it rises a little. Every
 /// screen uses it, so content enters the same calm way everywhere

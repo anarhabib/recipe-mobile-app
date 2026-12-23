@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/arrow_knob.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_pill.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_shade.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_title.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/arrow_knob.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_pill.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_shade.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_title.dart';
 
 /// Everything on a photo card: the photo, its shade, the name, the arrow
 /// and the numbers.

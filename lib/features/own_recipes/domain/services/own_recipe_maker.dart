@@ -1,11 +1,11 @@
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/core/photos/own_photo_name.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_step.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_step.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/core/photos/own_photo_name.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_step.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
 /// Turns an own recipe into a [Recipe], so every screen that shows, cooks or
 /// counts recipes works for it unchanged.

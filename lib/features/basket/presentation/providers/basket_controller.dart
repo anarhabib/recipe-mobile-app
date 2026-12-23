@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/basket/data/shopping_list.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/pantry/data/low_items.dart';
-import 'package:mise/features/pantry/data/pantry_ids.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/basket/data/shopping_list.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/presentation/providers/basket_state.dart';
+import 'package:nush/features/pantry/data/low_items.dart';
+import 'package:nush/features/pantry/data/pantry_ids.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'basket_controller.g.dart';

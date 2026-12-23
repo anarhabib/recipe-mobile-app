@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
 
 /// Decides who rings when a step's time is up: the app or the phone.
 ///

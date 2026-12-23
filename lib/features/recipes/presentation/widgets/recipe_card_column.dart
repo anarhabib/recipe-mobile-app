@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/widgets/even_grid.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/core/widgets/even_grid.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 /// Every recipe of a list, such as a category, as photo cards: one under
 /// the other on a phone, and two or three side by side on a wide screen.

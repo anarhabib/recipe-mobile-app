@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/core/widgets/mesh_background.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/presentation/widgets/flying_photo.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/core/widgets/mesh_background.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/flying_photo.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The dish's photo across the whole top of Recipe detail
 /// (`docs/DESIGN.md` §1d), with a soft dark shade at the top so the round

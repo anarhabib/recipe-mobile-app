@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_radii.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/core/theme/app_radii.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The dish photo on its way between a card and Recipe detail (animation 11).
 ///

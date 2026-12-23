@@ -1,10 +1,10 @@
-import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/food_joke.dart';
-import 'package:mise/features/nutrition/domain/services/snack_portions.dart';
-import 'package:mise/features/recipes/domain/entities/health_problem.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/services/healthy_check.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/food_joke.dart';
+import 'package:nush/features/nutrition/domain/services/snack_portions.dart';
+import 'package:nush/features/recipes/domain/entities/health_problem.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/services/healthy_check.dart';
 
 /// Finds the day's joke. There is one a day, about the first meal that
 /// isn't healthy, so a second one doesn't turn the joke into nagging.

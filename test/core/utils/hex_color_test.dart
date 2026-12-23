@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/utils/hex_color.dart';
+import 'package:nush/core/utils/hex_color.dart';
 
 void main() {
   test('parseHexColor turns #RRGGBB into an opaque ARGB number', () {

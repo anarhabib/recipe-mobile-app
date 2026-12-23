@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
 
 /// How many servings the meal makes, with − and +, and what they all have
 /// together.

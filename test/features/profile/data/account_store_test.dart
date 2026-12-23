@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/flags/current_plan.dart';
-import 'package:mise/core/flags/user_plan.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
-import 'package:mise/features/profile/domain/entities/account_state.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/flags/current_plan.dart';
+import 'package:nush/core/flags/user_plan.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/data/repositories/account_repository_provider.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
+import 'package:nush/features/profile/domain/entities/account_state.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
 
 import '../../../app/fake_account_repository.dart';
 

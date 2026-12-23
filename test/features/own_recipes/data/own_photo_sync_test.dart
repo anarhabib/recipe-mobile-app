@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/photos/own_photo_files.dart';
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/core/storage/memory_local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/own_recipes/data/own_photo_sync.dart';
+import 'package:nush/core/photos/own_photo_files.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/core/storage/memory_local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/own_recipes/data/own_photo_sync.dart';
 
 class _FakeRemote implements OwnPhotoRemote {
   final Map<String, Uint8List> saved = {};

@@ -5,14 +5,14 @@ import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/photos/own_photo_files.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/features/own_recipes/data/dtos/own_recipe_dto.dart';
-import 'package:mise/features/own_recipes/data/own_photo_sync.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/recipes/data/favorite_recipes.dart';
+import 'package:nush/core/photos/own_photo_files.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/features/own_recipes/data/dtos/own_recipe_dto.dart';
+import 'package:nush/features/own_recipes/data/own_photo_sync.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/recipes/data/favorite_recipes.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_recipes.g.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goals_layout.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goals_layout.dart';
 
 /// A number the user types about their body: its name, the field and the
 /// unit on a glass row.

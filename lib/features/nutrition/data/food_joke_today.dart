@@ -1,13 +1,13 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
-import 'package:mise/features/nutrition/domain/entities/food_joke.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/nutrition/domain/services/food_joke_picker.dart';
-import 'package:mise/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/data/own_meal_summaries.dart';
+import 'package:nush/features/nutrition/domain/entities/food_joke.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/nutrition/domain/services/food_joke_picker.dart';
+import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'food_joke_today.g.dart';

@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/features/own_recipes/data/own_photo_maker.dart';
-import 'package:mise/features/profile/data/account_store.dart';
-import 'package:mise/features/profile/data/avatar_maker.dart';
-import 'package:mise/features/profile/presentation/widgets/avatar_sheet.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/features/own_recipes/data/own_photo_maker.dart';
+import 'package:nush/features/profile/data/account_store.dart';
+import 'package:nush/features/profile/data/avatar_maker.dart';
+import 'package:nush/features/profile/presentation/widgets/avatar_sheet.dart';
 
 /// Lets the user pick, change or remove their profile photo. A toast says
 /// when it couldn't be opened or saved.

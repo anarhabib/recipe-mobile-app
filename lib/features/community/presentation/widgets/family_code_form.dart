@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/features/community/domain/services/family_rules.dart';
-import 'package:mise/features/community/presentation/ask_about_family.dart';
-import 'package:mise/features/community/presentation/widgets/field_problem.dart';
-import 'package:mise/features/community/presentation/widgets/profile_text_field.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/ink_pill_button.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/features/community/domain/services/family_rules.dart';
+import 'package:nush/features/community/presentation/ask_about_family.dart';
+import 'package:nush/features/community/presentation/widgets/field_problem.dart';
+import 'package:nush/features/community/presentation/widgets/profile_text_field.dart';
 
 /// Joins a family with the code its owner sent. A whole invite link works
 /// too.

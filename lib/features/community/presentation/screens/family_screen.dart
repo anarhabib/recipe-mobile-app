@@ -3,22 +3,22 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/glass_icon_button.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/data/my_family.dart';
-import 'package:mise/features/community/domain/entities/family.dart';
-import 'package:mise/features/community/presentation/ask_about_family.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/community/presentation/widgets/author_problem.dart';
-import 'package:mise/features/community/presentation/widgets/family_page.dart';
-import 'package:mise/features/community/presentation/widgets/family_start.dart';
-import 'package:mise/features/community/presentation/widgets/need_account.dart';
-import 'package:mise/features/profile/data/account_store.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/glass_icon_button.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/data/my_family.dart';
+import 'package:nush/features/community/domain/entities/family.dart';
+import 'package:nush/features/community/presentation/ask_about_family.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/community/presentation/widgets/author_problem.dart';
+import 'package:nush/features/community/presentation/widgets/family_page.dart';
+import 'package:nush/features/community/presentation/widgets/family_start.dart';
+import 'package:nush/features/community/presentation/widgets/need_account.dart';
+import 'package:nush/features/profile/data/account_store.dart';
 
 /// The user's family and the recipes only its members see. Without a family
 /// it starts one, or joins one with a code. An invite link opens it with its

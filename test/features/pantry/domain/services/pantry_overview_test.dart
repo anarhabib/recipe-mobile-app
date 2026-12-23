@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/pantry_overview.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/pantry_overview.dart';
 
 void main() {
   final now = DateTime(2026, 12, 23, 9);

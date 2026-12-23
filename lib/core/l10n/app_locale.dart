@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:mise/core/l10n/app_language.dart';
-import 'package:mise/core/storage/local_store_provider.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/l10n/app_language.dart';
+import 'package:nush/core/storage/local_store_provider.dart';
+import 'package:nush/core/storage/store_key.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_locale.g.dart';

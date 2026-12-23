@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/empty_note.dart';
-import 'package:mise/core/widgets/ink_pill_button.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/presentation/widgets/person_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/empty_note.dart';
+import 'package:nush/core/widgets/ink_pill_button.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/presentation/widgets/person_row.dart';
 
 /// People under each other, or a note while there are none.
 class PeopleColumn extends StatelessWidget {

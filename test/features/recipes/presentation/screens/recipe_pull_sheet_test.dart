@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/features/recipes/presentation/widgets/ingredient_row.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_actions.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_sheet.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_top_bar.dart';
+import 'package:nush/features/recipes/presentation/widgets/ingredient_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_actions.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_sheet.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_top_bar.dart';
 
 import 'discover_test_repositories.dart';
 import 'recipe_detail_test_helpers.dart';

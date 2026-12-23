@@ -1,15 +1,15 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/meal_slot_names.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_story_typography.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/core/widgets/own_meal_stand_in.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/meal_slot_names.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_story_typography.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/core/widgets/own_meal_stand_in.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
 
 /// The day's meals as round photos, each with its name, its meal of the
 /// day and its protein.

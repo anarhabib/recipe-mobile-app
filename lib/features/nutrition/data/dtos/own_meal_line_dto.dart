@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_line.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
 
 part 'own_meal_line_dto.freezed.dart';
 part 'own_meal_line_dto.g.dart';

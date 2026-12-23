@@ -1,7 +1,7 @@
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// What the "Bişirdim" card shows: the dish, its kitchen, its time and the
 /// real calories and protein of one serving, on the day it was cooked.

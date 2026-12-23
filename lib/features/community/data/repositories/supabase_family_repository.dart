@@ -1,11 +1,11 @@
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/sources/community_server.dart';
-import 'package:mise/features/community/domain/entities/family.dart';
-import 'package:mise/features/community/domain/entities/family_invite.dart';
-import 'package:mise/features/community/domain/entities/family_member.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/community/domain/repositories/family_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/sources/community_server.dart';
+import 'package:nush/features/community/domain/entities/family.dart';
+import 'package:nush/features/community/domain/entities/family_invite.dart';
+import 'package:nush/features/community/domain/entities/family_member.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/community/domain/repositories/family_repository.dart';
 
 /// Asks the database functions for families. The app has no access to the
 /// tables behind them (`supabase/README.md`, Families).

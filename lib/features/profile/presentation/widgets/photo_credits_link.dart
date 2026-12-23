@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/profile/presentation/widgets/quiet_link.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/profile/presentation/widgets/quiet_link.dart';
 
 /// The quiet line at the bottom of Profile that opens the photo credits.
 /// The licenses require the credits, but few people look for them.

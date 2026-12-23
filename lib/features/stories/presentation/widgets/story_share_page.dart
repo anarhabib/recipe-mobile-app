@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/utils/widget_picture.dart';
-import 'package:mise/core/widgets/app_toast.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/pull_down_to_close.dart';
-import 'package:mise/features/stories/data/story_sharer_provider.dart';
-import 'package:mise/features/stories/presentation/widgets/share_backdrop.dart';
-import 'package:mise/features/stories/presentation/widgets/share_sheet_panel.dart';
-import 'package:mise/features/stories/presentation/widgets/share_top_bar.dart';
-import 'package:mise/features/stories/presentation/widgets/story_layout.dart';
-import 'package:mise/features/stories/presentation/widgets/story_preview.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/utils/widget_picture.dart';
+import 'package:nush/core/widgets/app_toast.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/pull_down_to_close.dart';
+import 'package:nush/features/stories/data/story_sharer_provider.dart';
+import 'package:nush/features/stories/presentation/widgets/share_backdrop.dart';
+import 'package:nush/features/stories/presentation/widgets/share_sheet_panel.dart';
+import 'package:nush/features/stories/presentation/widgets/share_top_bar.dart';
+import 'package:nush/features/stories/presentation/widgets/story_layout.dart';
+import 'package:nush/features/stories/presentation/widgets/story_preview.dart';
 
 /// The page every story card is shared from: a blurred dish photo, the
 /// close button and the sheet, which sends the [card] to Instagram Stories,

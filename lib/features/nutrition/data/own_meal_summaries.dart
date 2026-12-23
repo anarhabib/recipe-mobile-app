@@ -1,7 +1,7 @@
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/nutrition/data/own_meals.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/domain/services/own_meal_calculator.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/nutrition/data/own_meals.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'own_meal_summaries.g.dart';

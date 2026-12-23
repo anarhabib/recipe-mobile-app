@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
-import 'package:mise/features/basket/data/dtos/basket_entry_dto.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/basket/domain/repositories/basket_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
+import 'package:nush/features/basket/data/dtos/basket_entry_dto.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/basket/domain/repositories/basket_repository.dart';
 
 /// The basket saved on the phone as one JSON list.
 class LocalBasketRepository implements BasketRepository {

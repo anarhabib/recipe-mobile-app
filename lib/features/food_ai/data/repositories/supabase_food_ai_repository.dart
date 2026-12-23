@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/utils/jpeg_metadata.dart';
-import 'package:mise/features/food_ai/data/food_answers.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
-import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/utils/jpeg_metadata.dart';
+import 'package:nush/features/food_ai/data/food_answers.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Asks the AI through our Edge Function, which has the key and the limits.

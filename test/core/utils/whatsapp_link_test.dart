@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/utils/whatsapp_link.dart';
+import 'package:nush/core/utils/whatsapp_link.dart';
 
 void main() {
   test('keeps spaces, lines, signs and our letters', () {

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/amount_stepper.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/amount_stepper.dart';
 
 /// − servings + next to the recipe's title.
 class ServingsStepper extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/data/dtos/ingredient_dto.dart';
-import 'package:mise/features/recipes/data/dtos/kitchen_dto.dart';
-import 'package:mise/features/recipes/data/dtos/recipe_dto.dart';
+import 'package:nush/features/recipes/data/dtos/ingredient_dto.dart';
+import 'package:nush/features/recipes/data/dtos/kitchen_dto.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_dto.dart';
 
 part 'catalog_dto.freezed.dart';
 part 'catalog_dto.g.dart';

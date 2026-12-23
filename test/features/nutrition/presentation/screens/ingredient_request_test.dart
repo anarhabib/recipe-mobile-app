@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/nutrition/domain/repositories/ingredient_request_repository.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ingredient_request_sheet.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/nutrition/domain/repositories/ingredient_request_repository.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ingredient_request_sheet.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../recipes/presentation/screens/recipe_detail_test_helpers.dart';

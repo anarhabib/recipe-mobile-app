@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as images;
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/food_ai/data/food_photo.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/domain/entities/meal_idea.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
-import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/food_ai/data/food_photo.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
 
 /// An AI that gives the answers a test puts in, and counts the questions.
 class FakeFoodAi implements FoodAiRepository {

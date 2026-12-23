@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import '../../../nutrition/example_week.dart';
 import 'discover_test_helpers.dart';

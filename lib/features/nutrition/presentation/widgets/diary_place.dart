@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/window_size.dart';
-import 'package:mise/core/widgets/two_pane.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
+import 'package:nush/core/layout/window_size.dart';
+import 'package:nush/core/widgets/two_pane.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 
 /// Places the week with its card, and the day's lists: one under the other
 /// on a phone, side by side on a wide screen.

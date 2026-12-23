@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 
 /// The scrolling column of a `LightPage`: [children] from the top and
 /// [lowChildren] at the bottom of the screen.

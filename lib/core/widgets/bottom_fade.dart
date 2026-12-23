@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_colors.dart';
 
 /// Fades a list out just above a bar that stays at the bottom, instead of
 /// cutting it.

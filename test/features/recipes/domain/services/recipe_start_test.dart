@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/sold_as.dart';
-import 'package:mise/features/recipes/domain/services/recipe_start.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/sold_as.dart';
+import 'package:nush/features/recipes/domain/services/recipe_start.dart';
 
 import '../../presentation/screens/recipe_detail_test_helpers.dart';
 import '../recipe_builders.dart';

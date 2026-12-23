@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/recipes/presentation/widgets/choice_pill.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/recipes/presentation/widgets/choice_pill.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// A small pill with only a name, for the choices in a `ChoiceRow`.
 class SmallChoicePill extends StatelessWidget {

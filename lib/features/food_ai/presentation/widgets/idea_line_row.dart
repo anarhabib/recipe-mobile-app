@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/recipe_labels.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/ingredient_tile.dart';
-import 'package:mise/features/food_ai/presentation/widgets/quiet_note.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/ingredient_tile.dart';
+import 'package:nush/features/food_ai/presentation/widgets/quiet_note.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// One ingredient of an idea and its amount. One that isn't at home says so.
 class IdeaLineRow extends StatelessWidget {

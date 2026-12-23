@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/widgets/dish_photo.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/widgets/dish_photo.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// A few dishes as round photos that overlap a little.
 class DishCircles extends StatelessWidget {

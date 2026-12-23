@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/sync/row_merge.dart';
-import 'package:mise/core/sync/sync_remote.dart';
-import 'package:mise/core/sync/sync_row.dart';
-import 'package:mise/core/sync/synced_copy.dart';
-import 'package:mise/core/sync/synced_table.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/sync/row_merge.dart';
+import 'package:nush/core/sync/sync_remote.dart';
+import 'package:nush/core/sync/sync_row.dart';
+import 'package:nush/core/sync/synced_copy.dart';
+import 'package:nush/core/sync/synced_table.dart';
 
 /// Keeps one list on the phone and its table on the server the same.
 class TableSync {

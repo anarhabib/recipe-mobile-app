@@ -2,17 +2,17 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
-import 'package:mise/features/recipes/domain/services/swipe_judge.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_buttons.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layer.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/swipe_motion.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/swipe_choice.dart';
+import 'package:nush/features/recipes/domain/services/swipe_judge.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_buttons.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layer.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/swipe_motion.dart';
 
 /// One recipe at a time, on a stack of cards. A swipe to the right saves the
 /// recipe, one to the left skips it, and the two buttons do the same. After

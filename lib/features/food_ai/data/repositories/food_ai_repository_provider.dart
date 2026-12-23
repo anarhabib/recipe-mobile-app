@@ -1,5 +1,5 @@
-import 'package:mise/features/food_ai/data/repositories/supabase_food_ai_repository.dart';
-import 'package:mise/features/food_ai/domain/repositories/food_ai_repository.dart';
+import 'package:nush/features/food_ai/data/repositories/supabase_food_ai_repository.dart';
+import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 

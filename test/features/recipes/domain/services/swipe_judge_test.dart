@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/recipes/domain/entities/swipe_choice.dart';
-import 'package:mise/features/recipes/domain/services/swipe_judge.dart';
+import 'package:nush/features/recipes/domain/entities/swipe_choice.dart';
+import 'package:nush/features/recipes/domain/services/swipe_judge.dart';
 
 void main() {
   SwipeChoice? judge(double distance, {double speed = 0}) {

@@ -1,10 +1,10 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/data/basket_store.dart';
-import 'package:mise/features/basket/data/own_items.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/basket/domain/services/shopping_list_builder.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/data/basket_store.dart';
+import 'package:nush/features/basket/data/own_items.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/domain/services/shopping_list_builder.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_list.g.dart';

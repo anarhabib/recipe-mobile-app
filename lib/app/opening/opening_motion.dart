@@ -1,6 +1,6 @@
 import 'package:flutter/animation.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
 
 /// The timing of the opening (animation 1): everything holds still for a
 /// moment, then the olive shrinks, rises and sits down.

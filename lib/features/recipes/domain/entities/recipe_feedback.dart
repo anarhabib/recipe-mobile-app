@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/recipes/domain/entities/feedback_kind.dart';
+import 'package:nush/features/recipes/domain/entities/feedback_kind.dart';
 
 part 'recipe_feedback.freezed.dart';
 

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/profile/data/repositories/asset_photo_credit_repository.dart';
-import 'package:mise/features/profile/data/sources/photo_credits_parser.dart';
+import 'package:nush/features/profile/data/repositories/asset_photo_credit_repository.dart';
+import 'package:nush/features/profile/data/sources/photo_credits_parser.dart';
 
 import '../../../../assets/seed/seed_json.dart';
 

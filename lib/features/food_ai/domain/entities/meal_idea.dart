@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
 
 part 'meal_idea.freezed.dart';
 

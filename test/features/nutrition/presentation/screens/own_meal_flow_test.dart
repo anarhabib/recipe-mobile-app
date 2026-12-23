@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/nutrition/presentation/screens/diary_screen.dart';
-import 'package:mise/features/nutrition/presentation/screens/own_meal_screen.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_row.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
+import 'package:nush/features/nutrition/presentation/screens/own_meal_screen.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_row.dart';
 
 import '../../../../app/open_app.dart';
 import '../../../recipes/presentation/screens/recipe_detail_test_helpers.dart';

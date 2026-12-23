@@ -1,12 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/planner/domain/entities/menu_item.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/domain/services/pantry_match.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/planner/domain/entities/menu_item.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/domain/services/pantry_match.dart';
 
 part 'week_menu_state.freezed.dart';
 

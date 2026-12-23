@@ -1,6 +1,6 @@
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/stories/domain/entities/recipe_story.dart';
-import 'package:mise/features/stories/presentation/providers/recipe_with_kitchen.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/stories/domain/entities/recipe_story.dart';
+import 'package:nush/features/stories/presentation/providers/recipe_with_kitchen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'recipe_story_provider.g.dart';

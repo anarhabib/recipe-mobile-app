@@ -1,20 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/core/widgets/pressable.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/community/presentation/shared_line.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/other_kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/pantry_gap.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_face.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_frame.dart';
-import 'package:mise/features/recipes/presentation/widgets/photo_card_heart.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/core/widgets/pressable.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/community/presentation/shared_line.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/other_kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_face.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_frame.dart';
+import 'package:nush/features/recipes/presentation/widgets/photo_card_heart.dart';
 
 /// A large photo card for one dish on Discover. The whole card is a button
 /// that opens the recipe. Its numbers are per serving and worked out from

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/numbers_card.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_lines.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_servings.dart';
-import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/numbers_card.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_lines.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_servings.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 
 /// Everything on the own meal page below the name: the numbers, the
 /// servings, the ingredients and the button. Each block rises in after the

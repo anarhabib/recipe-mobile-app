@@ -1,24 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/app_locale.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/core/widgets/choice_chip_row.dart';
-import 'package:mise/core/widgets/healthy_only_row.dart';
-import 'package:mise/core/widgets/knob_button.dart';
-import 'package:mise/core/widgets/light_sheet.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/core/widgets/switch_row.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_menu_heading.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_menu_pantry_row.dart';
-import 'package:mise/features/planner/data/menu_choices_store.dart';
-import 'package:mise/features/planner/domain/services/plan_days.dart';
-import 'package:mise/features/recipes/data/healthy_only.dart';
-import 'package:mise/features/recipes/domain/entities/diet.dart';
+import 'package:nush/core/l10n/app_locale.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/core/widgets/choice_chip_row.dart';
+import 'package:nush/core/widgets/healthy_only_row.dart';
+import 'package:nush/core/widgets/knob_button.dart';
+import 'package:nush/core/widgets/light_sheet.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/core/widgets/switch_row.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_menu_heading.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_menu_pantry_row.dart';
+import 'package:nush/features/planner/data/menu_choices_store.dart';
+import 'package:nush/features/planner/domain/services/plan_days.dart';
+import 'package:nush/features/recipes/data/healthy_only.dart';
+import 'package:nush/features/recipes/domain/entities/diet.dart';
 
 /// Asks what the week menu should be like. True when the user wants it
 /// made, false when the sheet was closed.

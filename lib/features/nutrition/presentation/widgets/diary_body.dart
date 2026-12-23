@@ -1,22 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/goal_weeks_badge.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/data/goal_weeks_done.dart';
-import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
-import 'package:mise/features/nutrition/presentation/widgets/day_result_note.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_meals.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_place.dart';
-import 'package:mise/features/nutrition/presentation/widgets/food_joke_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/plan_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/plan_section.dart';
-import 'package:mise/features/nutrition/presentation/widgets/ring_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_menu_card.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_strip.dart';
-import 'package:mise/features/nutrition/presentation/widgets/week_switch.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/goal_weeks_badge.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/data/goal_weeks_done.dart';
+import 'package:nush/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:nush/features/nutrition/presentation/widgets/day_result_note.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_actions.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_meals.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_place.dart';
+import 'package:nush/features/nutrition/presentation/widgets/food_joke_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/plan_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/plan_section.dart';
+import 'package:nush/features/nutrition/presentation/widgets/ring_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_menu_card.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_strip.dart';
+import 'package:nush/features/nutrition/presentation/widgets/week_switch.dart';
 
 /// The Diary under its header: the week, the rings and the picked day's
 /// meals. A coming day shows its plan instead (`Planner.dc.html`).

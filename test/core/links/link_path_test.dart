@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/links/link_path.dart';
-import 'package:mise/core/links/nush_site.dart';
+import 'package:nush/core/links/link_path.dart';
+import 'package:nush/core/links/nush_site.dart';
 
 void main() {
   String? path(String link) => LinkPath.of(Uri.parse(link));

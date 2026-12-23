@@ -2,18 +2,18 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
-import 'package:mise/core/errors/account_problem.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/photos/own_photo_remote.dart';
-import 'package:mise/features/profile/data/sources/account_failures.dart';
-import 'package:mise/features/profile/data/sources/avatar_remote.dart';
-import 'package:mise/features/profile/domain/entities/account_change.dart';
-import 'package:mise/features/profile/domain/entities/sign_in_provider.dart';
-import 'package:mise/features/profile/domain/entities/signed_in_user.dart';
-import 'package:mise/features/profile/domain/entities/user_profile.dart';
-import 'package:mise/features/profile/domain/repositories/account_repository.dart';
-import 'package:mise/features/profile/domain/services/avatar_url.dart';
+import 'package:nush/core/errors/account_problem.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/photos/own_photo_remote.dart';
+import 'package:nush/features/profile/data/sources/account_failures.dart';
+import 'package:nush/features/profile/data/sources/avatar_remote.dart';
+import 'package:nush/features/profile/domain/entities/account_change.dart';
+import 'package:nush/features/profile/domain/entities/sign_in_provider.dart';
+import 'package:nush/features/profile/domain/entities/signed_in_user.dart';
+import 'package:nush/features/profile/domain/entities/user_profile.dart';
+import 'package:nush/features/profile/domain/repositories/account_repository.dart';
+import 'package:nush/features/profile/domain/services/avatar_url.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Accounts with Supabase Auth, and the table `profiles`.

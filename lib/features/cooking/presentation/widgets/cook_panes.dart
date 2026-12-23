@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/screen_fold.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/features/cooking/domain/cooking_session.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_header.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_photo.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_timer.dart';
+import 'package:nush/core/layout/screen_fold.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/features/cooking/domain/cooking_session.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_header.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_photo.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_timer.dart';
 
 /// How to make in two parts (`docs/DESIGN.md` §3b): the photo with the timer,
 /// and the step with its buttons. They are side by side on a wide screen.

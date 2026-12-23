@@ -1,10 +1,10 @@
-import 'package:mise/core/l10n/localized_text.dart';
-import 'package:mise/core/l10n/search_key.dart';
-import 'package:mise/features/recipes/domain/entities/kitchen.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/entities/search_criteria.dart';
-import 'package:mise/features/recipes/domain/services/category_filter.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/core/l10n/search_key.dart';
+import 'package:nush/features/recipes/domain/entities/kitchen.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/search_criteria.dart';
+import 'package:nush/features/recipes/domain/services/category_filter.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// Finds recipes by dish, ingredient or kitchen, narrowed by filters.
 abstract final class RecipeSearch {

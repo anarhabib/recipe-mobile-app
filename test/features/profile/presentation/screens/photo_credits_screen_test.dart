@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/core/widgets/toast_island.dart';
-import 'package:mise/features/profile/domain/entities/photo_credit.dart';
-import 'package:mise/features/profile/domain/repositories/photo_credit_repository.dart';
-import 'package:mise/features/profile/presentation/screens/profile_screen.dart';
-import 'package:mise/features/profile/presentation/widgets/credit_card.dart';
-import 'package:mise/features/profile/presentation/widgets/credits_loading.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/core/widgets/toast_island.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
+import 'package:nush/features/profile/domain/repositories/photo_credit_repository.dart';
+import 'package:nush/features/profile/presentation/screens/profile_screen.dart';
+import 'package:nush/features/profile/presentation/widgets/credit_card.dart';
+import 'package:nush/features/profile/presentation/widgets/credits_loading.dart';
 
 import '../../../../app/open_app.dart';
 import '../../photo_credit_fakes.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/features/recipes/presentation/widgets/discover_layout.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 
 /// The round corners, shadow and height of a photo card.
 class PhotoCardFrame extends StatelessWidget {

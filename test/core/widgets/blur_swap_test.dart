@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
 
 void main() {
   Future<void> pumpNumber(

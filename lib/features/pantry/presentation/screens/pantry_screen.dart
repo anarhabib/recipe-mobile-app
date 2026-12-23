@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/pantry/presentation/pantry_add_sheet.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_content.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_header.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/pantry/presentation/pantry_add_sheet.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_content.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_header.dart';
 
 /// My pantry: what is at home, what runs low and what to use soon. Opened
 /// from Profile; the Basket tab shows the same list.

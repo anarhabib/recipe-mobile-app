@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/purchase_labels.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_item_row.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/purchase_labels.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_item_row.dart';
 
 /// One ingredient of the recipes: turns it into words. A tap ticks it off,
 /// and a swipe to the left removes it.

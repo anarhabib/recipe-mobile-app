@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/nutrition/presentation/providers/diary_state.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
-import 'package:mise/features/nutrition/presentation/widgets/diary_list_title.dart';
-import 'package:mise/features/nutrition/presentation/widgets/meal_list.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/nutrition/presentation/providers/diary_state.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_actions.dart';
+import 'package:nush/features/nutrition/presentation/widgets/diary_list_title.dart';
+import 'package:nush/features/nutrition/presentation/widgets/meal_list.dart';
 
 /// The picked day's meals under their title.
 class DiaryMeals extends StatelessWidget {

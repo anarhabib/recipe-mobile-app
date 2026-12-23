@@ -1,12 +1,12 @@
-import 'package:mise/core/utils/today.dart';
-import 'package:mise/features/nutrition/data/all_ingredients.dart';
-import 'package:mise/features/nutrition/data/daily_goals_store.dart';
-import 'package:mise/features/nutrition/data/meal_log_store.dart';
-import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
-import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
-import 'package:mise/features/stories/domain/entities/day_story.dart';
-import 'package:mise/features/stories/presentation/providers/recipe_with_kitchen.dart';
+import 'package:nush/core/utils/today.dart';
+import 'package:nush/features/nutrition/data/all_ingredients.dart';
+import 'package:nush/features/nutrition/data/daily_goals_store.dart';
+import 'package:nush/features/nutrition/data/meal_log_store.dart';
+import 'package:nush/features/nutrition/data/own_meal_summaries.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/own_recipes/data/recipes_with_own.dart';
+import 'package:nush/features/stories/domain/entities/day_story.dart';
+import 'package:nush/features/stories/presentation/providers/recipe_with_kitchen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'day_story_provider.g.dart';

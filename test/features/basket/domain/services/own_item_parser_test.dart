@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
-import 'package:mise/features/basket/domain/services/own_item_parser.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/features/basket/domain/services/own_item_parser.dart';
 
 void main() {
   const read = {

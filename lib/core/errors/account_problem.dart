@@ -1,4 +1,4 @@
-import 'package:mise/core/errors/failure.dart';
+import 'package:nush/core/errors/failure.dart';
 
 /// What can go wrong with an account, as far as the user can do something
 /// about it. Screens turn each one into a text.

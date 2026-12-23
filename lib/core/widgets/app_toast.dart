@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/layout/app_layout.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/content_width.dart';
-import 'package:mise/core/widgets/toast_island.dart';
+import 'package:nush/core/layout/app_layout.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/content_width.dart';
+import 'package:nush/core/widgets/toast_island.dart';
 
 /// A short message that drops in from the top, stays about 3 seconds and
 /// leaves by itself (animation 24 in `docs/DESIGN.md`).

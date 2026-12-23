@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_dark_colors.dart';
-import 'package:mise/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_dark_colors.dart';
+import 'package:nush/core/theme/app_glass.dart';
 
 /// Our colors that Material's `ColorScheme` has no place for, in a light
 /// and a dark set.

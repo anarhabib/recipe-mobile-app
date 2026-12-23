@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/basket/data/repositories/basket_repository_provider.dart';
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/basket/data/repositories/basket_repository_provider.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'basket_store.g.dart';

@@ -1,7 +1,7 @@
-import 'package:mise/features/nutrition/domain/entities/daily_goals.dart';
-import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
-import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
-import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
+import 'package:nush/features/nutrition/domain/entities/daily_goals.dart';
+import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/nutrient.dart';
+import 'package:nush/features/nutrition/domain/services/diary_calculator.dart';
 
 /// What the "Bugünkü nəticə" card shows: one day's protein and calories
 /// next to the goals, and up to [mostMeals] of its meals.

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mise/core/widgets/cover_page.dart';
-import 'package:mise/core/widgets/light_theme_scope.dart';
-import 'package:mise/features/cooking/presentation/cook_mode_screen.dart';
+import 'package:nush/core/widgets/cover_page.dart';
+import 'package:nush/core/widgets/light_theme_scope.dart';
+import 'package:nush/features/cooking/presentation/cook_mode_screen.dart';
 
 /// The page for `/recipe/:id/cook`. How to make slides up over the recipe.
 Page<void> cookPage(BuildContext context, GoRouterState state) {

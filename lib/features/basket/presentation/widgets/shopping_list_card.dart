@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/l10n/purchase_labels.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/glass_surface.dart';
-import 'package:mise/features/basket/domain/entities/own_item.dart';
-import 'package:mise/features/basket/domain/entities/shopping_item.dart';
-import 'package:mise/features/basket/presentation/providers/basket_state.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
-import 'package:mise/features/basket/presentation/widgets/own_item_field.dart';
-import 'package:mise/features/basket/presentation/widgets/own_item_row.dart';
-import 'package:mise/features/basket/presentation/widgets/shopping_item_row.dart';
-import 'package:mise/features/basket/presentation/widgets/shopping_list_title.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/l10n/purchase_labels.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/glass_surface.dart';
+import 'package:nush/features/basket/domain/entities/own_item.dart';
+import 'package:nush/features/basket/domain/entities/shopping_item.dart';
+import 'package:nush/features/basket/presentation/providers/basket_state.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/features/basket/presentation/widgets/own_item_field.dart';
+import 'package:nush/features/basket/presentation/widgets/own_item_row.dart';
+import 'package:nush/features/basket/presentation/widgets/shopping_item_row.dart';
+import 'package:nush/features/basket/presentation/widgets/shopping_list_title.dart';
 
 /// The glass card with everything to buy: first what the user typed in, then
 /// every ingredient once.

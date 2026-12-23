@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/core/widgets/section_title.dart';
-import 'package:mise/core/widgets/sheet_grab.dart';
-import 'package:mise/core/widgets/wide_button.dart';
-import 'package:mise/features/cooked/data/cooked_actions.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/core/widgets/section_title.dart';
+import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/core/widgets/wide_button.dart';
+import 'package:nush/features/cooked/data/cooked_actions.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
 
 /// The user's photo before others see it: who will see it, and the button
 /// that shares it. Pops with true once it is shared. When that fails it

@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
-import 'package:mise/app/router/page_above.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/app/router/stacked_page.dart';
-import 'package:mise/features/community/presentation/screens/author_screen.dart';
-import 'package:mise/features/community/presentation/screens/family_screen.dart';
-import 'package:mise/features/community/presentation/screens/friends_screen.dart';
-import 'package:mise/features/cooked/presentation/screens/cooks_screen.dart';
+import 'package:nush/app/router/page_above.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/app/router/stacked_page.dart';
+import 'package:nush/features/community/presentation/screens/author_screen.dart';
+import 'package:nush/features/community/presentation/screens/family_screen.dart';
+import 'package:nush/features/community/presentation/screens/friends_screen.dart';
+import 'package:nush/features/cooked/presentation/screens/cooks_screen.dart';
 
 /// Finding friends, the user's family, the public profile of one user, and
 /// who cooked a recipe.

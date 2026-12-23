@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/features/community/data/hidden_content.dart';
-import 'package:mise/features/community/data/my_family.dart';
-import 'package:mise/features/community/presentation/hidden_text.dart';
-import 'package:mise/features/community/presentation/say_community_failed.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/titled_pills.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/features/community/data/hidden_content.dart';
+import 'package:nush/features/community/data/my_family.dart';
+import 'package:nush/features/community/presentation/hidden_text.dart';
+import 'package:nush/features/community/presentation/say_community_failed.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/titled_pills.dart';
 
 /// Who sees the [recipe]: only the user, their family, or their followers.
 /// When it is hidden from them, it says why.

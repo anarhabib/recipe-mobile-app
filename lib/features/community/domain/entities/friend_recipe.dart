@@ -1,9 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mise/core/photos/own_photo_name.dart';
-import 'package:mise/features/community/domain/entities/person.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/domain/entities/recipe_audience.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/core/photos/own_photo_name.dart';
+import 'package:nush/features/community/domain/entities/person.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/domain/entities/recipe_audience.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
 
 part 'friend_recipe.freezed.dart';
 

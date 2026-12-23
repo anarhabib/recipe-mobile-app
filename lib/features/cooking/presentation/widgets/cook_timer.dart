@@ -1,18 +1,18 @@
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/utils/clock_text.dart';
-import 'package:mise/features/cooking/domain/step_timer.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/timer_button.dart';
-import 'package:mise/features/cooking/presentation/widgets/timer_pulse_dot.dart';
-import 'package:mise/features/cooking/presentation/widgets/timer_ring.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/utils/clock_text.dart';
+import 'package:nush/features/cooking/domain/step_timer.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/timer_button.dart';
+import 'package:nush/features/cooking/presentation/widgets/timer_pulse_dot.dart';
+import 'package:nush/features/cooking/presentation/widgets/timer_ring.dart';
 
 /// The step's timer: the ring with the clock and its button inside.
 class CookTimer extends StatelessWidget {

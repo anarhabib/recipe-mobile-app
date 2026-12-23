@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
-import 'package:mise/core/env/meta_app.dart';
-import 'package:mise/features/stories/domain/story_sharer.dart';
+import 'package:nush/core/env/meta_app.dart';
+import 'package:nush/features/stories/domain/story_sharer.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Shares story pictures through the phone.

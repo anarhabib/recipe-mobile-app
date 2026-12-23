@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:nush/core/theme/app_typography.dart';
 
 /// What is wrong with the field above it. A screen reader says it at once.
 class FieldProblem extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
 
 /// Guesses which meal of the day is eaten at a certain time.
 abstract final class MealSlotPicker {

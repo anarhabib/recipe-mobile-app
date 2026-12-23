@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/l10n/localized_text.dart';
+import 'package:nush/core/l10n/localized_text.dart';
 
 void main() {
   const plov = LocalizedText(az: 'Şah plov', ru: 'Шах-плов', en: 'Shah plov');

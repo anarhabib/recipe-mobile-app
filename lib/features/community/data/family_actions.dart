@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/community/data/friend_sync.dart';
-import 'package:mise/features/community/data/my_family.dart';
-import 'package:mise/features/community/data/repositories/family_repository_provider.dart';
-import 'package:mise/features/community/domain/repositories/family_repository.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/community/data/friend_sync.dart';
+import 'package:nush/features/community/data/my_family.dart';
+import 'package:nush/features/community/data/repositories/family_repository_provider.dart';
+import 'package:nush/features/community/domain/repositories/family_repository.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'family_actions.g.dart';

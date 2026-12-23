@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/basket/domain/entities/own_amount.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/basket/domain/entities/own_amount.dart';
 
 /// Writes the amount of the user's own item in the app's language, such as
 /// `2 ədəd`, whatever language it was typed in.

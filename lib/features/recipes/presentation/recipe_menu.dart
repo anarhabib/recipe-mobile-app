@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/community/data/friend_cards.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
-import 'package:mise/features/community/presentation/report_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/open_remix.dart';
-import 'package:mise/features/recipes/domain/entities/user_recipe_id.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_menu_sheet.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/community/data/friend_cards.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/community/presentation/report_recipe.dart';
+import 'package:nush/features/own_recipes/presentation/open_remix.dart';
+import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_menu_sheet.dart';
 
 /// What ⋯ on Recipe detail offers, and doing it.
 abstract final class RecipeMenu {

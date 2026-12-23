@@ -1,4 +1,4 @@
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/storage/store_key.dart';
 
 /// Saves texts on the phone. Lists and objects are saved as JSON text.
 ///

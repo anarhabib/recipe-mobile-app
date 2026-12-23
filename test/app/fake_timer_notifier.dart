@@ -1,4 +1,4 @@
-import 'package:mise/features/cooking/domain/timer_notifier.dart';
+import 'package:nush/features/cooking/domain/timer_notifier.dart';
 
 /// Remembers what the phone would show. [access] is what the user allows.
 class FakeTimerNotifier implements TimerNotifier {

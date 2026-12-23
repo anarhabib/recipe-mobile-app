@@ -1,9 +1,9 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/nutrition/domain/repositories/meal_log_repository.dart';
-import 'package:mise/features/nutrition/domain/services/week_days.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/nutrition/domain/repositories/meal_log_repository.dart';
+import 'package:nush/features/nutrition/domain/services/week_days.dart';
 
 /// Three meals a day from Monday to [today], of real seed recipes.
 class ExampleWeek implements MealLogRepository {

@@ -1,7 +1,7 @@
-import 'package:mise/features/basket/domain/entities/basket_entry.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/basket/domain/entities/basket_entry.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// Turns the planned recipes into basket entries: what to buy for them,
 /// minus what is at home.

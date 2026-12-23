@@ -1,5 +1,5 @@
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
 
 /// Who shared a recipe and when, such as "@leyla · 2 hours ago".
 abstract final class SharedLine {

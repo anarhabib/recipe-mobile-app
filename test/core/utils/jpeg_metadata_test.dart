@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/utils/jpeg_metadata.dart';
+import 'package:nush/core/utils/jpeg_metadata.dart';
 
 void main() {
   const start = [0xFF, 0xD8];

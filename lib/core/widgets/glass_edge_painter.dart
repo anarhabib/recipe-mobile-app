@@ -1,6 +1,6 @@
 import 'package:flutter/rendering.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/theme/app_glass.dart';
 
 /// Draws the edges of a `GlassSurface`: a thin light border, a bright line
 /// along the top inside edge and, on tinted glass, a faint dark line along

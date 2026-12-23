@@ -1,5 +1,5 @@
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_log.dart';
 
 /// Where the diary's meals come from, and where changes are saved.
 abstract interface class MealLogRepository {

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/section_title.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/section_title.dart';
 
 /// A question on the body page and its answers, one under the other.
 class GoalQuestion extends StatelessWidget {

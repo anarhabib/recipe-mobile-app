@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/theme/app_colors.dart';
-import 'package:mise/core/widgets/progress_ring.dart';
+import 'package:nush/core/theme/app_colors.dart';
+import 'package:nush/core/widgets/progress_ring.dart';
 
 void main() {
   Future<void> pumpRing(

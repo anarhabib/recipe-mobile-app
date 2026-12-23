@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/features/community/domain/entities/friend_recipe.dart';
-import 'package:mise/features/community/presentation/ask_report.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/features/community/domain/entities/friend_recipe.dart';
+import 'package:nush/features/community/presentation/ask_report.dart';
 
 /// Reports a friend's recipe from its page. Once it is sent, the page
 /// closes: the user doesn't see that recipe any more.

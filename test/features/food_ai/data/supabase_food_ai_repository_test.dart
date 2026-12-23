@@ -4,13 +4,13 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
-import 'package:mise/core/errors/failure.dart';
-import 'package:mise/core/errors/food_ai_problem.dart';
-import 'package:mise/core/errors/result.dart';
-import 'package:mise/features/food_ai/data/repositories/supabase_food_ai_repository.dart';
-import 'package:mise/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:mise/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:mise/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
+import 'package:nush/core/errors/result.dart';
+import 'package:nush/features/food_ai/data/repositories/supabase_food_ai_repository.dart';
+import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show FunctionsClient;
 
 void main() {

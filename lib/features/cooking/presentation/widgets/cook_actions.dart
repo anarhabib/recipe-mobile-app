@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_main_button.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_round_button.dart';
-import 'package:mise/features/cooking/presentation/widgets/done_morph.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_main_button.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_round_button.dart';
+import 'package:nush/features/cooking/presentation/widgets/done_morph.dart';
 
 /// The buttons at the bottom: the previous step, and the next one. On the
 /// last step Next becomes Done (animation 28).

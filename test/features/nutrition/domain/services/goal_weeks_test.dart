@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/features/nutrition/domain/entities/day_result.dart';
-import 'package:mise/features/nutrition/domain/services/goal_day.dart';
-import 'package:mise/features/nutrition/domain/services/goal_weeks.dart';
+import 'package:nush/features/nutrition/domain/entities/day_result.dart';
+import 'package:nush/features/nutrition/domain/services/goal_day.dart';
+import 'package:nush/features/nutrition/domain/services/goal_weeks.dart';
 
 /// [count] days in a row from [from].
 List<DateTime> _days(DateTime from, int count) {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/motion/release_curve.dart';
+import 'package:nush/core/motion/release_curve.dart';
 
 void main() {
   group('ReleaseCurve', () {

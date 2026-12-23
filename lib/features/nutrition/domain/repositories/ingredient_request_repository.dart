@@ -1,4 +1,4 @@
-import 'package:mise/core/errors/result.dart';
+import 'package:nush/core/errors/result.dart';
 
 /// Takes the names of ingredients that aren't in our list. The app can only
 /// send them, never read them back.

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/motion/app_curves.dart';
-import 'package:mise/core/motion/app_durations.dart';
-import 'package:mise/core/motion/reduced_motion.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/features/cooking/presentation/widgets/cook_layout.dart';
+import 'package:nush/core/motion/app_curves.dart';
+import 'package:nush/core/motion/app_durations.dart';
+import 'package:nush/core/motion/reduced_motion.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/features/cooking/presentation/widgets/cook_layout.dart';
 
 /// A saffron dot next to the label: the timer runs now.
 /// A soft ring keeps spreading out from it. With animations off it is still.

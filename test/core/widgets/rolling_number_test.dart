@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_typography.dart';
-import 'package:mise/core/widgets/digit_drum.dart';
-import 'package:mise/core/widgets/rolling_number.dart';
+import 'package:nush/core/theme/app_typography.dart';
+import 'package:nush/core/widgets/digit_drum.dart';
+import 'package:nush/core/widgets/rolling_number.dart';
 
 void main() {
   Future<void> pumpNumber(

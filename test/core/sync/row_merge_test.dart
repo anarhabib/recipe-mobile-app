@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/sync/row_merge.dart';
+import 'package:nush/core/sync/row_merge.dart';
 
 /// Rows written as `{'a': 1}`: the key and something that can change.
 KeyedRows rows(Map<String, int> values) {

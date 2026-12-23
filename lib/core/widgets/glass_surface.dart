@@ -1,11 +1,11 @@
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/theme/app_glass.dart';
-import 'package:mise/core/theme/app_palette.dart';
-import 'package:mise/core/theme/app_shadows.dart';
-import 'package:mise/core/widgets/glass_edge_painter.dart';
-import 'package:mise/core/widgets/outer_shadow_painter.dart';
+import 'package:nush/core/theme/app_glass.dart';
+import 'package:nush/core/theme/app_palette.dart';
+import 'package:nush/core/theme/app_shadows.dart';
+import 'package:nush/core/widgets/glass_edge_painter.dart';
+import 'package:nush/core/widgets/outer_shadow_painter.dart';
 
 /// Frosted glass (`docs/DESIGN.md` §1b). Wrap any floating card, chip,
 /// button or bar in it.

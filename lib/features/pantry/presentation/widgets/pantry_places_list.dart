@@ -1,23 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/router/routes.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/utils/clock.dart';
-import 'package:mise/core/widgets/swipe_to_remove.dart';
-import 'package:mise/features/pantry/data/low_items.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/domain/entities/pantry_item.dart';
-import 'package:mise/features/pantry/domain/services/pantry_overview.dart';
-import 'package:mise/features/pantry/presentation/pantry_item_sheet.dart';
-import 'package:mise/features/pantry/presentation/place_name.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_group.dart';
-import 'package:mise/features/pantry/presentation/widgets/pantry_row.dart';
-import 'package:mise/features/pantry/presentation/widgets/use_soon_card.dart';
-import 'package:mise/features/recipes/domain/entities/ingredient.dart';
-import 'package:mise/features/recipes/domain/entities/meal_category.dart';
-import 'package:mise/features/recipes/presentation/providers/discover_controller.dart';
+import 'package:nush/app/router/routes.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/utils/clock.dart';
+import 'package:nush/core/widgets/swipe_to_remove.dart';
+import 'package:nush/features/pantry/data/low_items.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/domain/entities/pantry_item.dart';
+import 'package:nush/features/pantry/domain/services/pantry_overview.dart';
+import 'package:nush/features/pantry/presentation/pantry_item_sheet.dart';
+import 'package:nush/features/pantry/presentation/place_name.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_group.dart';
+import 'package:nush/features/pantry/presentation/widgets/pantry_row.dart';
+import 'package:nush/features/pantry/presentation/widgets/use_soon_card.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/meal_category.dart';
+import 'package:nush/features/recipes/presentation/providers/discover_controller.dart';
 
 /// What should be used soon, then the things by where they are kept.
 class PantryPlacesList extends ConsumerWidget {

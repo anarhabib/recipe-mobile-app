@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/community/data/people.dart';
-import 'package:mise/features/community/domain/entities/people_list.dart';
-import 'package:mise/features/community/presentation/widgets/follow_button.dart';
-import 'package:mise/features/community/presentation/widgets/people_column.dart';
-import 'package:mise/features/community/presentation/widgets/unblock_button.dart';
-import 'package:mise/features/recipes/presentation/widgets/small_choice_pill.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/community/data/people.dart';
+import 'package:nush/features/community/domain/entities/people_list.dart';
+import 'package:nush/features/community/presentation/widgets/follow_button.dart';
+import 'package:nush/features/community/presentation/widgets/people_column.dart';
+import 'package:nush/features/community/presentation/widgets/unblock_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/small_choice_pill.dart';
 
 /// Whom the user follows, who follows them, and whom they blocked: one of
 /// the three at a time.

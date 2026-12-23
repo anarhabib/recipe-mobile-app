@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/widgets/blur_swap.dart';
-import 'package:mise/features/basket/presentation/widgets/basket_layout.dart';
+import 'package:nush/core/widgets/blur_swap.dart';
+import 'package:nush/features/basket/presentation/widgets/basket_layout.dart';
 
 /// A count followed by its words, such as "10 items to buy". When the count
 /// changes, only the number swaps, up or down (animation 37).

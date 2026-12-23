@@ -1,16 +1,16 @@
 import 'dart:math';
 
-import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
-import 'package:mise/features/planner/domain/entities/menu_item.dart';
-import 'package:mise/features/planner/domain/entities/menu_request.dart';
-import 'package:mise/features/planner/domain/entities/menu_task.dart';
-import 'package:mise/features/planner/domain/services/menu_cost.dart';
-import 'package:mise/features/planner/domain/services/menu_pool.dart';
-import 'package:mise/features/planner/domain/services/menu_tasks.dart';
-import 'package:mise/features/recipes/domain/entities/nutrition.dart';
-import 'package:mise/features/recipes/domain/entities/recipe.dart';
-import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
-import 'package:mise/features/recipes/domain/services/pantry_match.dart';
+import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
+import 'package:nush/features/planner/domain/entities/menu_item.dart';
+import 'package:nush/features/planner/domain/entities/menu_request.dart';
+import 'package:nush/features/planner/domain/entities/menu_task.dart';
+import 'package:nush/features/planner/domain/services/menu_cost.dart';
+import 'package:nush/features/planner/domain/services/menu_pool.dart';
+import 'package:nush/features/planner/domain/services/menu_tasks.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/domain/services/pantry_match.dart';
 
 /// Puts a week's menu together from our recipes, for the user's goals.
 ///

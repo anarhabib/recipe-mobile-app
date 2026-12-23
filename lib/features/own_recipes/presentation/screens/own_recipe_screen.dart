@@ -4,22 +4,22 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/widgets/light_page.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/presentation/widgets/own_meal_name_field.dart';
-import 'package:mise/features/own_recipes/data/food_check.dart';
-import 'package:mise/features/own_recipes/data/own_recipes.dart';
-import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/ask_before_losing.dart';
-import 'package:mise/features/own_recipes/presentation/ask_own_photo.dart';
-import 'package:mise/features/own_recipes/presentation/open_own_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/own_recipe_problem.dart';
-import 'package:mise/features/own_recipes/presentation/say_about_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_ending.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_form.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_title.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/widgets/light_page.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/presentation/widgets/own_meal_name_field.dart';
+import 'package:nush/features/own_recipes/data/food_check.dart';
+import 'package:nush/features/own_recipes/data/own_recipes.dart';
+import 'package:nush/features/own_recipes/domain/entities/own_recipe.dart';
+import 'package:nush/features/own_recipes/presentation/ask_before_losing.dart';
+import 'package:nush/features/own_recipes/presentation/ask_own_photo.dart';
+import 'package:nush/features/own_recipes/presentation/open_own_recipe.dart';
+import 'package:nush/features/own_recipes/presentation/own_recipe_problem.dart';
+import 'package:nush/features/own_recipes/presentation/say_about_recipe.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_ending.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_form.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
+import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_title.dart';
 
 /// Where the user writes a recipe, changes the one with [recipeId], or makes
 /// a [remix]. Its numbers come from the ingredients at once.

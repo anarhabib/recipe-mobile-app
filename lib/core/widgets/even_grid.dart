@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/layout/app_layout.dart';
+import 'package:nush/core/layout/app_layout.dart';
 
 /// Puts [children] in [columns] of the same width, row by row. With one
 /// column it is a plain list.

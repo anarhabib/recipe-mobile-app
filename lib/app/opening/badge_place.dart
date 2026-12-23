@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/widgets/nush_badge.dart';
+import 'package:nush/core/widgets/nush_badge.dart';
 
 /// The place of the first [NushBadge] below [context] on the screen, or
 /// null when the screen has none.

@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mise/core/photos/photo_attempt.dart';
-import 'package:mise/core/photos/photo_source.dart';
-import 'package:mise/core/widgets/catalog_photo.dart';
+import 'package:nush/core/photos/photo_attempt.dart';
+import 'package:nush/core/photos/photo_source.dart';
+import 'package:nush/core/widgets/catalog_photo.dart';
 
 import '../../app/failing_photos.dart';
 

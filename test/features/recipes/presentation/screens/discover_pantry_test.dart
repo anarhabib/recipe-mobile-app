@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mise/app/app.dart';
-import 'package:mise/core/widgets/at_home_chip.dart';
-import 'package:mise/features/pantry/data/pantry_store.dart';
-import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
-import 'package:mise/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/app/app.dart';
+import 'package:nush/core/widgets/at_home_chip.dart';
+import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/pantry/presentation/screens/pantry_screen.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
 
 import 'discover_test_helpers.dart';
 

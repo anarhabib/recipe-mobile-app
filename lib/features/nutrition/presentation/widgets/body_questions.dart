@@ -1,15 +1,15 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/nutrition/domain/entities/activity_level.dart';
-import 'package:mise/features/nutrition/domain/entities/body_sex.dart';
-import 'package:mise/features/nutrition/domain/entities/weight_aim.dart';
-import 'package:mise/features/nutrition/domain/services/goal_calculator.dart';
-import 'package:mise/features/nutrition/presentation/body_answers.dart';
-import 'package:mise/features/nutrition/presentation/widgets/body_number_row.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goal_choice.dart';
-import 'package:mise/features/nutrition/presentation/widgets/goal_question.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/core/widgets/rise_in.dart';
+import 'package:nush/features/nutrition/domain/entities/activity_level.dart';
+import 'package:nush/features/nutrition/domain/entities/body_sex.dart';
+import 'package:nush/features/nutrition/domain/entities/weight_aim.dart';
+import 'package:nush/features/nutrition/domain/services/goal_calculator.dart';
+import 'package:nush/features/nutrition/presentation/body_answers.dart';
+import 'package:nush/features/nutrition/presentation/widgets/body_number_row.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goal_choice.dart';
+import 'package:nush/features/nutrition/presentation/widgets/goal_question.dart';
 
 /// Everything the body page asks.
 class BodyQuestions extends StatelessWidget {

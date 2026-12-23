@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_button.dart';
-import 'package:mise/features/onboarding/presentation/widgets/welcome_dots.dart';
+import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_button.dart';
+import 'package:nush/features/onboarding/presentation/widgets/welcome_dots.dart';
 
 /// The bottom of Welcome, which stays while the pages change: the page dots
 /// and the main button.

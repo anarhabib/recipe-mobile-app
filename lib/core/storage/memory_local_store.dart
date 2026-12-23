@@ -1,5 +1,5 @@
-import 'package:mise/core/storage/local_store.dart';
-import 'package:mise/core/storage/store_key.dart';
+import 'package:nush/core/storage/local_store.dart';
+import 'package:nush/core/storage/store_key.dart';
 
 /// Keeps values only until the app closes.
 class MemoryLocalStore implements LocalStore {
