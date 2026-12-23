@@ -525,7 +525,7 @@ portions in that file.
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 227 more, for the users' own meals. Anar corrected
+`ingredients.json` has 257 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April
