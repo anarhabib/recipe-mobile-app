@@ -1,6 +1,6 @@
-import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:mise/core/photos/random_photo_name.dart';
 import 'package:mise/features/profile/domain/services/avatar_url.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -12,11 +12,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class AvatarRemote {
   const new(this._client);
 
-  /// Long names that nobody can guess.
-  static const _nameLength = 24;
-  static const _letters = 'abcdefghijklmnopqrstuvwxyz0123456789';
-  static final _random = Random.secure();
-
   final SupabaseClient _client;
 
   StorageFileApi get _files => _client.storage.from(AvatarUrl.bucket);
@@ -26,7 +21,7 @@ class AvatarRemote {
   /// points to one that isn't there.
   Future<void> replace(String userId, Uint8List? jpeg) async {
     final old = await _namesOf(userId);
-    final name = jpeg == null ? null : _newName();
+    final name = jpeg == null ? null : randomPhotoName();
     if (jpeg != null) {
       await _files.uploadBinary(
         '$userId/$name',
@@ -51,14 +46,5 @@ class AvatarRemote {
     if (names.isEmpty) return;
 
     await _files.remove([for (final name in names) '$userId/$name']);
-  }
-
-  static String _newName() {
-    final letters = [
-      for (var index = 0; index < _nameLength; index++)
-        _letters[_random.nextInt(_letters.length)],
-    ];
-
-    return '${letters.join()}.jpg';
   }
 }

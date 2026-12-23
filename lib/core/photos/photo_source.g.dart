@@ -58,4 +58,4 @@ final class PhotoSourceProvider
   }
 }
 
-String _$photoSourceHash() => r'3a17aa9982abc73e97c14cc89d86d64c17e63c31';
+String _$photoSourceHash() => r'7dff901bdf268eb3578a348c356b3a5a78738c88';

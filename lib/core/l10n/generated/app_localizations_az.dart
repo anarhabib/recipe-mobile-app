@@ -2547,9 +2547,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get authorFollowers => 'İzləyici';
 
   @override
-  String get authorFollowing => 'İzləyir';
-
-  @override
   String get authorRecipesTitle => 'Reseptlər';
 
   @override
@@ -2752,4 +2749,76 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get ownRecipeNoFood =>
       'Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.';
+
+  @override
+  String get authorCooked => 'Bişirilib';
+
+  @override
+  String get cookedTitle => 'Bunu bişirmisən?';
+
+  @override
+  String cookedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nəfər bişirib',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookedMe => 'Mən də bişirdim';
+
+  @override
+  String get cookedPhotoMine => 'Sənin şəklin';
+
+  @override
+  String cookedPhotoBy(String handle) {
+    return '@$handle bişirib';
+  }
+
+  @override
+  String get cookedOnlyFriends =>
+      'Yalnız izlədiyin insanların şəkillərini görürsən.';
+
+  @override
+  String get cookedShare => 'Nush-da paylaş';
+
+  @override
+  String get cookedShared => 'Nush-da paylaşıldı';
+
+  @override
+  String get cookedSharedMore => 'Şəklin reseptin altında görünür.';
+
+  @override
+  String get cookedWhoSees =>
+      'Şəkli yalnız səni izləyənlər görür. Neçə nəfərin bişirdiyini hamı görür.';
+
+  @override
+  String get cookedSending => 'Paylaşılır…';
+
+  @override
+  String get cookedNoFood => 'Şəkildə yemək görünmür. Başqa şəkil seç.';
+
+  @override
+  String get cookedNeedAccountTitle => 'Hesabın lazımdır';
+
+  @override
+  String get cookedNeedAccount =>
+      'Şəklini paylaşmaq üçün hesabın və @adın olmalıdır.';
+
+  @override
+  String get cookedNotNow => 'İndi yox';
+
+  @override
+  String get cookedRemove => 'Şəkli sil';
+
+  @override
+  String get cookedRemoveMore => 'Şəkil reseptin altından silinir';
+
+  @override
+  String get cookedChangeMore => 'Köhnə şəklin yerinə yenisi görünür';
+
+  @override
+  String get cookedReportThanks => 'Bu şəkli daha görməyəcəksən.';
 }

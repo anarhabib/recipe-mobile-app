@@ -95,7 +95,10 @@ only their own rows, and deleting the account deletes them.
 rows. The app calls functions that give only what a user may see:
 `public_profile`, `find_people`, `my_people`, `friend_recipes`, `follow`,
 `unfollow`, `block`, `unblock`, `save_public_profile` and
-`set_profile_photo`. The security advisor warns that signed-in users can call
+`set_profile_photo`. `cooked_posts` (the photos of "I cooked it too", bucket
+`cooked-photos`) works the same way, with `recipe_cooks`, `share_cooked`,
+`remove_cooked` and `cooked_total`; `recipe_cooks` also answers without an
+account, with the number only. The security advisor warns that signed-in users can call
 them: that is on purpose. The bucket `avatars` opens only for signed-in
 users, and only its owner can write into a folder. To switch everything off:
 `update public.feature_flags set enabled = false where key = 'community';`
@@ -108,6 +111,7 @@ answer. In the SQL editor:
 
 ```sql
 -- what waits; the photo is in Storage under the address in `photo`
+-- (a cooked photo has the recipe id `cooked:<number>`)
 select * from public.open_reports;
 -- it is fine: show it again (an empty recipe id is the whole profile)
 select public.close_reports('<author_id>', '<recipe_id>', true);

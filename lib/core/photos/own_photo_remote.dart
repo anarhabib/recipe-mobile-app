@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'own_photo_remote.g.dart';
 
-/// The user's recipe photos in their account. Every method throws an
+/// The user's photos of one kind in their account. Every method throws an
 /// [Exception] when the server refuses or can't be reached.
 abstract interface class OwnPhotoRemote {
   /// Does nothing when the photo is there already.
@@ -19,15 +19,17 @@ abstract interface class OwnPhotoRemote {
 
 /// Keeps each user's photos in a private bucket, in a folder with their id.
 class SupabaseOwnPhotoRemote implements OwnPhotoRemote {
-  const new(this._client);
+  const new(this._client, {required this._bucket});
 
-  static const bucket = 'recipe-photos';
+  static const recipePhotos = 'recipe-photos';
+  static const cookedPhotos = 'cooked-photos';
   static const _timeout = Duration(seconds: 60);
   static const _alreadyThere = '409';
 
   final SupabaseClient _client;
+  final String _bucket;
 
-  StorageFileApi get _photos => _client.storage.from(bucket);
+  StorageFileApi get _photos => _client.storage.from(_bucket);
 
   @override
   Future<void> upload(String userId, String name, Uint8List bytes) async {
@@ -65,7 +67,20 @@ class SupabaseOwnPhotoRemote implements OwnPhotoRemote {
   }
 }
 
+/// The photos of the user's own recipes.
 @Riverpod(keepAlive: true)
 OwnPhotoRemote ownPhotoRemote(Ref ref) {
-  return SupabaseOwnPhotoRemote(Supabase.instance.client);
+  return SupabaseOwnPhotoRemote(
+    Supabase.instance.client,
+    bucket: SupabaseOwnPhotoRemote.recipePhotos,
+  );
+}
+
+/// The photos of dishes the user cooked from others' recipes.
+@Riverpod(keepAlive: true)
+OwnPhotoRemote cookedPhotoRemote(Ref ref) {
+  return SupabaseOwnPhotoRemote(
+    Supabase.instance.client,
+    bucket: SupabaseOwnPhotoRemote.cookedPhotos,
+  );
 }

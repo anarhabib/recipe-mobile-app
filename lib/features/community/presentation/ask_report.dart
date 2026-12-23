@@ -10,12 +10,14 @@ import 'package:mise/features/community/presentation/widgets/report_sheet.dart';
 
 /// Asks what is wrong and sends it to us. Without a [recipeId] it is about
 /// the profile. Gives true when it arrived, which a toast says too: then the
-/// user doesn't see it any more.
+/// user doesn't see it any more. [thanks] says so in other words than for a
+/// recipe.
 Future<bool> askReport(
   BuildContext context,
   WidgetRef ref, {
   required String authorId,
   String recipeId = Report.wholeProfile,
+  String? thanks,
 }) async {
   final isProfile = recipeId == Report.wholeProfile;
   final actions = ref.read(communityActionsProvider);
@@ -40,7 +42,11 @@ Future<bool> askReport(
   AppToast.show(
     context,
     title: texts.reportThanks,
-    message: isProfile ? texts.reportProfileThanksMore : texts.reportThanksMore,
+    message: switch (thanks) {
+      final thanks? => thanks,
+      null when isProfile => texts.reportProfileThanksMore,
+      null => texts.reportThanksMore,
+    },
   );
 
   return true;
