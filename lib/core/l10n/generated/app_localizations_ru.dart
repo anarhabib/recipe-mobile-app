@@ -2301,6 +2301,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Ужин станет обедом на завтра';
 
   @override
+  String get weekMenuPantry => 'Из того, что есть дома';
+
+  @override
+  String weekMenuPantryMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сначала блюда из $count продуктов, которые есть дома',
+      one: 'Сначала блюда из $count продукта, который есть дома',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuPantryEmpty => 'Сначала отметьте, что есть дома';
+
+  @override
   String get weekMenuKeeps =>
       'То, что вы уже запланировали, останется: заполним только пустые места.';
 

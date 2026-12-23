@@ -2162,6 +2162,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Şam yeməyi sabahın naharı olur';
 
   @override
+  String get weekMenuPantry => 'Evdəkilərdən qur';
+
+  @override
+  String weekMenuPantryMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Evdəki $count məhsulla bişənlər önə keçir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuPantryEmpty => 'Əvvəlcə evdə olanları seç';
+
+  @override
   String get weekMenuKeeps =>
       'Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.';
 

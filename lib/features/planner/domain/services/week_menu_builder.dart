@@ -10,6 +10,7 @@ import 'package:mise/features/planner/domain/services/menu_tasks.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 /// Puts a week's menu together from our recipes, for the user's goals.
 ///
@@ -20,7 +21,8 @@ class WeekMenuBuilder {
   new(List<Recipe> recipes, this._request)
     : _pool = MenuPool(recipes, _request),
       _cost = MenuCost(_request.goals),
-      _taste = _tasteOf(recipes, _request.variant);
+      _taste = _tasteOf(recipes, _request.variant),
+      _missing = _missingOf(recipes, _request.pantryIds);
 
   final MenuRequest _request;
   final MenuPool _pool;
@@ -28,6 +30,10 @@ class WeekMenuBuilder {
 
   /// A small random cost for each recipe, so variants differ.
   final Map<String, double> _taste;
+
+  /// How many ingredients of each recipe aren't at home. Empty when that
+  /// doesn't matter.
+  final Map<String, int> _missing;
 
   static const _tasteWeight = 1.2;
   static const _mostRounds = 4;
@@ -39,6 +45,18 @@ class WeekMenuBuilder {
     return {
       for (final recipe in recipes)
         recipe.id: random.nextDouble() * _tasteWeight,
+    };
+  }
+
+  static Map<String, int> _missingOf(
+    List<Recipe> recipes,
+    Set<String>? pantryIds,
+  ) {
+    if (pantryIds == null) return const {};
+
+    return {
+      for (final recipe in recipes)
+        recipe.id: PantryMatch.missingCount(recipe, pantryIds),
     };
   }
 
@@ -124,6 +142,7 @@ class WeekMenuBuilder {
           item.task,
           servings: item.servings,
           timesElsewhere: timesElsewhere,
+          missingCount: _missing[id] ?? 0,
         );
   }
 

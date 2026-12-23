@@ -6,6 +6,7 @@ import 'package:mise/features/planner/domain/entities/menu_item.dart';
 import 'package:mise/features/planner/domain/entities/menu_task.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:mise/features/recipes/domain/services/pantry_match.dart';
 
 part 'week_menu_state.freezed.dart';
 
@@ -18,6 +19,10 @@ typedef MenuRow = ({
 
   /// Whether it was cooked for the dinner before.
   bool isReady,
+
+  /// How many ingredients are to buy. Null when the menu wasn't made from
+  /// what is at home, and for a meal that needs no shopping of its own.
+  int? missingCount,
 });
 
 /// The week menu as it is shown, before it is planned.
@@ -32,6 +37,9 @@ abstract class WeekMenuState with _$WeekMenuState {
 
     /// Counts the menus made, so a new one plays its entrance.
     @Default(0) int variant,
+
+    /// What is at home, when the menu was made from it.
+    Set<String>? pantryIds,
   }) = _WeekMenuState;
 
   const new _();
@@ -40,7 +48,8 @@ abstract class WeekMenuState with _$WeekMenuState {
   List<MenuRow> rowsOn(DateTime day) {
     return [
       for (final meal in kept)
-        if (meal.log.date == day) (meal: meal, task: null, isReady: false),
+        if (meal.log.date == day)
+          (meal: meal, task: null, isReady: false, missingCount: null),
       for (final item in items)
         for (final plan in item.plans)
           if (plan.date == day)
@@ -55,11 +64,21 @@ abstract class WeekMenuState with _$WeekMenuState {
               ),
               task: item.task,
               isReady: day != item.task.cookingDay,
+              missingCount: day == item.task.cookingDay
+                  ? _missingOf(item)
+                  : null,
             ),
     ]..sort(
       (first, second) =>
           first.meal.log.slot.index.compareTo(second.meal.log.slot.index),
     );
+  }
+
+  int? _missingOf(MenuItem item) {
+    final pantryIds = this.pantryIds;
+    if (pantryIds == null) return null;
+
+    return PantryMatch.missingCount(item.recipe, pantryIds);
   }
 
   Nutrition totalOn(DateTime day) {

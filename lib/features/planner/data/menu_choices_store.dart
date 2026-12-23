@@ -16,6 +16,7 @@ part 'menu_choices_store.g.dart';
 class MenuChoicesStore extends _$MenuChoicesStore {
   static const _diet = 'diet';
   static const _cooksAhead = 'cooks_ahead';
+  static const _usesPantry = 'uses_pantry';
 
   @override
   MenuChoices build() {
@@ -37,9 +38,17 @@ class MenuChoicesStore extends _$MenuChoicesStore {
     _save(state.copyWith(cooksAhead: !state.cooksAhead));
   }
 
+  void setUsesPantry({required bool isOn}) {
+    _save(state.copyWith(usesPantry: isOn));
+  }
+
   void _save(MenuChoices choices) {
     state = choices;
-    final json = {_diet: choices.diet?.code, _cooksAhead: choices.cooksAhead};
+    final json = {
+      _diet: choices.diet?.code,
+      _cooksAhead: choices.cooksAhead,
+      _usesPantry: choices.usesPantry,
+    };
 
     unawaited(
       ref
@@ -56,6 +65,7 @@ class MenuChoicesStore extends _$MenuChoicesStore {
     return MenuChoices(
       diet: diet is String ? Diet.fromCode(diet) : null,
       cooksAhead: json[_cooksAhead] != false,
+      usesPantry: json[_usesPantry] == true,
     );
   }
 }

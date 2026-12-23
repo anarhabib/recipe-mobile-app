@@ -3277,6 +3277,24 @@ abstract class AppLocalizations {
   /// **'Şam yeməyi sabahın naharı olur'**
   String get weekMenuCookAheadMore;
 
+  /// Switch: the week menu prefers dishes made with what is at home.
+  ///
+  /// In az, this message translates to:
+  /// **'Evdəkilərdən qur'**
+  String get weekMenuPantry;
+
+  /// Under the switch "Use what's at home": how many ingredients are at home.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Evdəki {count} məhsulla bişənlər önə keçir}}'**
+  String weekMenuPantryMore(int count);
+
+  /// Under the same switch while nothing is marked as being at home. A tap opens that list.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlcə evdə olanları seç'**
+  String get weekMenuPantryEmpty;
+
   /// Under the choices of the week menu.
   ///
   /// In az, this message translates to:
