@@ -34,7 +34,7 @@ void main() {
         await openApp(tester, language: language, route: route);
 
         expect(tester.takeException(), isNull);
-        expect(find.byType(CreditCard), findsNWidgets(137));
+        expect(find.byType(CreditCard), findsNWidgets(157));
       });
     }
   }

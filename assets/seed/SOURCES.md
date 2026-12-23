@@ -94,6 +94,31 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Pico de gallo (`pico-de-gallo`) | [patijinich.com](https://patijinich.com/pico-de-gallo-salsa/) | Ingredient lines are from our fetched copy of the page (a summary, not checked word for word). Tomatoes 4 pieces (about 480 g). Lime juice replaced by one lime. Onion ½ cup = 0.7 onion. Olive oil optional but listed. Salt 5 g. The page prints no nutrition. |
 | Yaki onigiri, grilled rice balls (`yaki-onigiri`) | [justonecookbook.com](https://www.justonecookbook.com/yaki-onigiri-grilled-rice-ball/) | Short-grain rice = sushi-rice, 2¼ cups = 420 g (ours, about 187 g per cup). Water 2½ cups = 590 g. Soy sauce 3 + 1 Tbsp = 4 tbsp. Sugar 1 Tbsp = 13 g, sesame oil 1 Tbsp + 1 tsp = 18 g, salt ¼ tsp = 1.5 g (all ours). The page's smaller-batch amounts are left out. Steps in our own words; 'pan-grill' from the page's method. |
 
+### More recipes, batch 4 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Spaghetti al pomodoro (`spaghetti-al-pomodoro`) | [ricette.giallozafferano.it](https://ricette.giallozafferano.it/Spaghetti-al-pomodoro.html) | Spaghetti is dry pasta; basil 10 g and salt 5 g are ours for 'q.b.'; the page's nutrition is an estimate. |
+| Sicilian caponata (`caponata`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/vegetable-caponata.html) | Piece weights are ours: eggplant 300 g each, zucchini 200 g each, celery 40 g per rib, pepper, onion and tomato as pieces; sugar 2 spoonfuls = 25 g; salt 3 g, black pepper 1 g and basil 5 g are ours for 'to taste'; the page's pine nuts line is taken as 30 g. |
+| Vitello tonnato (`vitello-tonnato`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/Vitello-tonnato.html) | White wine 250 g replaced by water (no alcohol); 4 cups water taken as 946 g; cloves, bay leaf and anchovy fillets weighed by us (1 g, 1 g, 12 g); olive oil 3 tbsp = 41 g; pepper ½ tsp and salt 2 pinches = 1 g each; caper berries for decoration not listed. |
+| Carrot revani with syrup (`carrot-revani`) | [lezzet.com.tr](https://www.lezzet.com.tr/yemek-tarifleri/tatli-tarifleri/serbetli-tatlilar/havuclu-revani) | Cups: kahve fincanı 70 ml, su bardağı 200 ml; sugar 58 g and yogurt 72 g, semolina 48 g, flour 36 g, oil 64 g per cup (ours); carrot piece 60 g; vanilla packet = 4 g vanilla extract (so not halal); baking powder packet 10 g; half lemon juice 15 g. Sugar total 675 g covers cake and syrup. |
+| Kazandibi, caramel milk pudding (`kazandibi`) | [yemek.com](https://yemek.com/tarif/kazandibi/) | Cups: su bardağı 200 ml, çay bardağı 100 ml; milk 1400 g; sugar 250 g; wheat starch replaced by cornstarch 50 g (closest id); rice flour 50 g; vanilla packet = 4 g vanilla extract (so not halal); butter 14 g; powdered sugar 4 tbsp = 30 g. Our kcal is about 24% above the page's 489 because the cups were converted with a 100 ml tea glass and 50 g each of starch and rice flour; the page's own measures are not given, so we kept our weights. |
+| Ezogelin soup (`ezogelin-soup`) | [yemek.com](https://yemek.com/tarif/geleneksel-ezogelin-corbasi/) | Biber salçası 1 tsp replaced by paprika 5 g (closest id); lentils 1 cup = 200 g; rice and bulgur 1 tbsp = 12 g and 10 g; water 5.5 cups = 1100 g; spices weighed by us (mint 2 g, thyme 2 g, basil 2 g, pul biber 2 g, chili powder 2 g, cumin 3 g); heaped tsp salt = 5 g; onion piece 110 g; lemon piece 1 (page: a lemon slice). |
+| Turkish beef and white bean stew (`etli-kuru-fasulye`) | [yemek.com](https://yemek.com/tarif/etli-kuru-fasulye-yemegi/) | Beef as lean-beef (closest id; cut not stated on page); 2 cups dry beans = 360 g (white beans assumed); 5 cups water = 1000 g; biber salçası 1 tsp replaced by paprika 5 g; dried hot pepper = cayenne 1 g (closest); olive oil 4 tbsp = 54 g; salt 1 tsp = 6 g; sugar cube 5 g. |
+| Turkish şakşuka with eggplant and pepper (`saksuka`) | [yemek.com](https://yemek.com/tarif/klasik-saksuka/) | Kabak 1 = zucchini 200 g; patlıcan 1 = eggplant 300 g; çarliston and red peppers and tomatoes as pieces; sugar cube 5 g; salt 2 tsp = 12 g; pepper 2 tsp = 4 g; vinegar 1 tsp = 5 g; 1 cup frying oil = 184 g sunflower oil (part stays in the pan, listed in full); olive oil 2 tbsp = 27 g. The page's frying oil is 1 cup, listed in full although less is eaten; the per-serving kcal is therefore high and should be checked. Of the frying oil on the page only the 60 g we estimate is eaten are counted. |
+| American pot roast (`pot-roast`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/154-simple-pot-roast) | Chuck-eye roast 1588 g replaced by beef-steak (closest id; the cut is fatty like chuck); dry red wine 60 g replaced by water (no alcohol); fresh thyme sprig = dried thyme 1 g; vegetable oil = sunflower oil 27 g; 1 cup broth 240 g each; servings 6 (page says 6 to 8); time 300 min (our total). |
+| Corn chowder (`corn-chowder`) | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/6602-corn-chowder) | Bacon (4 slices, pork) removed, so the dish is pork-free; 8 ears = 800 g sweet corn (ours); half-and-half 240 g replaced by light cream 240 g (closest id); fresh thyme 2 tsp = dried thyme 2 g; corn pulp juice from the cobs not listed; butter 42 g; flour 30 g; potatoes 340 g; water 5 cups = 1180 g; sugar 6 g and salt 12 g are ours; basil 9 g. |
+| Buttermilk waffles (`buttermilk-waffles`) | [saveur.com](https://www.saveur.com/article/Recipes/Buttermilk-Waffles/) | Eggs separated into 3 yolks (17 g each) and 3 whites (33 g each); flour 125 g; sugar 12 g; baking powder 4 g; baking soda 5 g; salt 3 g; buttermilk 240 g; butter 28 g; total time 25 min is ours; served without the butter and maple syrup of the page. |
+| Miso soup with tofu and wakame (`miso-soup`) | [justonecookbook.com](https://www.justonecookbook.com/homemade-miso-soup/) | Dashi (4 cups water + kombu + katsuobushi) replaced by 960 g fish stock, as the owner asked (fish stock as dashi). Kombu and bonito not used. Silken tofu replaced by firm tofu (200 g), because we have no silken tofu id; this makes our calories higher than the page. Wakame 1 Tbsp = 3 g and green onion 1 = 15 g (our weights, the page gives none). Miso 4 Tbsp = 4 tbsp at 17 g (ours). |
+| Chilled tofu (hiyayakko) (`hiyayakko`) | [justonecookbook.com](https://www.justonecookbook.com/japanese-tofu-cold-tofu-hiyayakko/) | Firm tofu 400 g used instead of silken tofu (no silken tofu id). Bonito flakes and shiso left out (no bonito id; shiso optional), so the dish is vegetarian. Soy sauce has no amount on the page: 2 Tbsp (32 g) is ours. Ginger 1 inch = 10 g and green onion 1 = 15 g (ours). |
+| Zaru soba (cold buckwheat noodles) (`zaru-soba`) | [justonecookbook.com](https://www.justonecookbook.com/zaru-soba-cold-soba-noodles/) | Sake (¼ cup) and mirin (½ cup + 1 Tbsp) removed, so no alcohol. Kombu and bonito replaced by 240 g fish stock (dashi). The sauce is therefore less sweet than the page. Mentsuyu not used (it contains mirin). Wasabi left out (no id). Cook time is from the pack (about 4 minutes, ours). Soy 8 Tbsp = ½ cup, 16 g per tbsp (ours). Iced water 1⅛ cups = 270 g (ours). |
+| Chilled somen noodles (hiyashi somen) (`somen-cold`) | [justonecookbook.com](https://www.justonecookbook.com/somen/) | Mentsuyu replaced by 2 Tbsp soy sauce and 60 g fish stock, because bottled and homemade mentsuyu both contain mirin; no alcohol here. Iced water 180 g = ¾ cup (ours, within the page's range). Shiitake topping (contains mirin) left out; shiso, myoga, daikon and sesame left out (no ids, optional). 4 bundles = 200 g somen (ours). Cook time 2.5 minutes is ours, the page gives only the total. |
+| Salted onigiri (plain rice balls) (`onigiri-shio`) | [justonecookbook.com](https://www.justonecookbook.com/onigiri-rice-balls/) | Only the plain salted onigiri is made (no fillings), which is what the photo shows. Salt amount is not on the page for the rice and the hands: 6 g (1 tsp) is ours. Rice 2¼ cups = 450 g and nori 3 sheets = 9 g (ours). Water 2½ cups = 600 g. The page gives 9 onigiri, we count 4 servings of 2. The page's nutrition (174 kcal) seems to be for one onigiri, and is not stated per serving, so we set it to null. |
+| Chawanmushi (Japanese steamed egg custard) (`chawanmushi`) | [justonecookbook.com](https://www.justonecookbook.com/chawanmushi-savory-steamed-egg-custard/) | Sake (marinade) and mirin removed, so no alcohol. Kamaboko fish cake and ginkgo nuts left out (no id; ginkgo optional). Mitsuba replaced by parsley (no mitsuba id; the photo shows a leaf garnish, so parsley is in the recipe). Shimeji = mushrooms (ours, 51 g). Chicken tenders = chicken breast 90 g (ours). Dashi 1¾ cups = 415 g fish stock. Soy 1 tsp = 0.3 Tbsp (5 g, ours). Salt ½ tsp = 2 g (ours). Steam time 20 minutes is ours; the page gives only the total. |
+| Nikujaga (beef and potato stew) (`nikujaga`) | [justonecookbook.com](https://www.justonecookbook.com/nikujaga/) | Note: the ingredient lines above are the fetch tool's paraphrase of the page, not a character-exact copy. Sake (2 Tbsp) and mirin (4 Tbsp) removed, so no alcohol; the sugar is raised to 3 Tbsp (38 g, ours) to keep the sweetness. Dashi = 480 g fish stock. Shirataki noodles left out (no id). Snow peas = green beans 40 g (ours). Beef ½ lb = 227 g beef steak (ribeye). Carrot 127 g = 2 pieces (ours). Time: the page total (30 min) does not match its parts, so we list 60 min. |
+| Green chilaquiles (chilaquiles verdes) (`chilaquiles-verdes`) | [patijinich.com](https://patijinich.com/es/chilaquiles-verdes/) | Amounts are the fetch tool's paraphrase with 'about' values, not character-exact: 18 tortillas, about 1 kg tomatillos, 2 cups broth, 3 Tbsp oil plus oil for brushing (we use 40 g oil in total). Jalapeño 2 pieces (14 g each) stands for the serrano or jalapeño (ours). Chicken broth = chicken stock 480 g. Corn tortilla 26 g each (our id). Queso fresco 80 g and sour cream 60 g are ours (the page says 'queso fresco or cotija' and 'Mexican crema' with no weights). Coriander 5 g (2 to 3 sprigs, ours). No salt is listed on the page, so none is added. Lard and pork are not used. |
+| Red chicken pozole (`chicken-pozole-rojo`) | [foodhero.org](https://foodhero.org/recipes/pozole-chicken) | Pork not used: chicken only. Red chile sauce is not an id, so we used the page's option with tomato sauce 227 g (8 oz can) and 2 Tbsp chili powder = 16 g (ours). Low-sodium broth is not an id: chicken stock 710 g (3 cups). Onion 1 cup chopped = 1.5 pieces (ours). Oil 1 tsp = 5 g. Cumin 1 tsp = 2 g and oregano 1 tsp = 2 g (ours). Hominy 1 can drained = 280 g and 2 cups cooked chicken = 280 g (ours). The page makes 6 cups without a serving count; we count 4 servings of 1½ cups. Avocado and lettuce omitted. No nutrition on the page. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -321,6 +346,26 @@ raw unless the name says cooked. Open one at
 | Pecans (`pecans`) | 170182 |
 | Rolled oats (`oats`) | 173904 |
 | Apple juice (`apple-juice`) | 173933 |
+| Veal (`veal`) | 173817 |
+| Canned tuna in oil (`tuna-in-oil`) | 173708 |
+| Capers (`capers`) | 172238 |
+| Rice flour (`rice-flour`) | 169714 |
+| Dried basil (`dried-basil`) | 171317 |
+| Chili powder (`chili-powder`) | 171319 |
+| Cayenne pepper (`cayenne`) | 170932 |
+| Beef ribeye steak (`beef-steak`) | 168612 |
+| Light cream (20%) (`light-cream`) | 170857 |
+| Buttermilk (`buttermilk`) | 170874 |
+| Fish stock (`fish-stock`) | 172885 |
+| Miso (`miso`) | 172442 |
+| Wakame seaweed (`wakame`) | 170496 |
+| Soba noodles (`soba-noodles`) | 168906 |
+| Nori (`nori`) | 168458 |
+| Somen noodles (`somen-noodles`) | 168908 |
+| Tomatillo (`tomatillo`) | 168566 |
+| Queso fresco (`queso-fresco`) | 172223 |
+| Tomato sauce (`tomato-sauce`) | 170054 |
+| Canned hominy (`hominy`) | 169701 |
 
 ## Saturates, sugars and salt
 
@@ -522,10 +567,30 @@ portions in that file.
 | Pecans (`pecans`) | 170182 |  |
 | Rolled oats (`oats`) | 173904 |  |
 | Apple juice (`apple-juice`) | 173933 |  |
+| Veal (`veal`) | 173817 |  |
+| Canned tuna in oil (`tuna-in-oil`) | 173708 |  |
+| Capers (`capers`) | 172238 |  |
+| Rice flour (`rice-flour`) | 169714 |  |
+| Dried basil (`dried-basil`) | 171317 |  |
+| Chili powder (`chili-powder`) | 171319 |  |
+| Cayenne pepper (`cayenne`) | 170932 |  |
+| Beef ribeye steak (`beef-steak`) | 168612 |  |
+| Light cream (20%) (`light-cream`) | 170857 |  |
+| Buttermilk (`buttermilk`) | 170874 |  |
+| Fish stock (`fish-stock`) | 172885 |  |
+| Miso (`miso`) | 172442 |  |
+| Wakame seaweed (`wakame`) | 170496 |  |
+| Soba noodles (`soba-noodles`) | 168906 | no fiber, sugars in USDA: worst case counted |
+| Nori (`nori`) | 168458 |  |
+| Somen noodles (`somen-noodles`) | 168908 | no sugars in USDA: worst case counted |
+| Tomatillo (`tomatillo`) | 168566 |  |
+| Queso fresco (`queso-fresco`) | 172223 |  |
+| Tomato sauce (`tomato-sauce`) | 170054 |  |
+| Canned hominy (`hominy`) | 169701 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 257 more, for the users' own meals. Anar corrected
+`ingredients.json` has 237 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April
