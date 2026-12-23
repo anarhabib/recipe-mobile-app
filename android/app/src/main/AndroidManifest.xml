@@ -46,6 +46,17 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="nush" android:host="account"/>
             </intent-filter>
+            <!-- "Open in the app" on our website: a recipe, an invitation
+                 from a friend, and one to a family (lib/core/links/). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="nush"/>
+                <data android:host="r"/>
+                <data android:host="i"/>
+                <data android:host="f"/>
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

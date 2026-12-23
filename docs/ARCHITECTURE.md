@@ -36,7 +36,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
-| App links (Phase 6) | `app_links` | `nush.pages.dev/r/…` opens the recipe, handled by go_router |
+| App links (Phase 6) | `app_links` | `nush-app.pages.dev/r/…` opens the recipe, handled by go_router |
 | Photos (Phase 8) | `image_picker` | Camera and gallery for user recipes and cooked photos; resize and strip EXIF before upload (§13) |
 | Food check on the phone (Phase 8) | `google_mlkit_image_labeling` | Free, offline, iOS and Android |
 | Subscriptions (Phase 9) | `purchases_flutter` | RevenueCat |
@@ -141,7 +141,7 @@ recipe_app/
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges
 │       └── subscription/         ← Phase 9: plan, paywall, RevenueCat
 ├── supabase/                     ← Phase 4: migrations/ (tables, RLS) and functions/ (Edge Functions, §13)
-├── web/                          ← Phase 6: the nush.pages.dev site on Cloudflare Pages
+├── web/                          ← Phase 6: the nush-app.pages.dev site on Cloudflare Pages
 └── test/                         ← mirrors lib/ exactly
     ├── features/recipes/domain/nutrition_calculator_test.dart
     ├── features/basket/domain/shopping_list_builder_test.dart
@@ -267,10 +267,44 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
 - A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
 
-
 **Families (built 2026-12-23, `features/community/`)**
 - Tables `families` and `family_members` without policies; database functions only, like following. A user is in one family at most, of 20 (`FamilyRules`).
 - `own_recipes.visibility = 'family'` is given only to members (view `family_recipes`), through the same `friend_recipes` list as followers' recipes, so cooking, plan and basket work unchanged. `FriendRecipe.isForFamily` keeps them off Discover's Dostlardan; they are on the Family page.
 - Without a family a `family` recipe is saved as private. Leaving (also by removal or account deletion) makes the member's family recipes private, hands the family to the longest member, and cancels the invite code.
-- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's links will open it (not connected yet).
+- The owner invites with a 10-character code, valid 7 days, sent with the share sheet. `/family/join/:code` asks to join; the website's `/f/<code>` link opens it.
 - Who may see a recipe of another person: `is_shared_with` (follower or family, minus blocks). Reports, photos and "I cooked it too" go through it. Cooked photos are still seen only by followers.
+
+**Dish of the week and badges (built 2026-12-23)**
+- `DishOfWeek` (`recipes/domain/`) picks one of our recipes from the Monday of the week, the same on every phone, so there is no table for it. It shows while `community` is on. With "only healthy dishes" it picks among those.
+- `ProfileBadge.earned` (`community/domain/`) makes the badges from three numbers: shared recipes, `cooks_by` (dishes the person cooked and shared) and `cooked_total`. Nothing about badges is stored.
+
+**Who may see what (Phase 8)**
+- RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
+
+**Checks, reports and hiding (built 2026-12-23)**
+- **Photo, on the phone:** `FoodCheck` (`own_recipes/data/`) asks the channel `nush/photo_labels` what is in the photo when a recipe is saved for others: `PhotoLabels.kt` (ML Kit, its model is in Google Play services) and `PhotoLabels.swift` (Vision). `FoodLabels` decides. Private photos are never looked at. A phone that can't tell lets the photo pass.
+- **Words, on the server:** the table `blocked_words`. A shared recipe with one is hidden, not refused, because a refused row would stop the sync. `save_public_profile` and a new `@name` are refused (`BadWordsFailure`).
+- **Reports:** the function `report` writes into `reports`. The reporter doesn't see the recipe any more, and a reported person is also blocked. Three open reports from different people hide it from everyone.
+- **`hidden_content`** has everything others don't see, with the reason (`words`, `reports`, `removed`). Every function that gives something of others checks it. The author sees why (`hiddenContentProvider`, `HiddenText`). How Anar answers reports: `supabase/README.md`.
+- Nothing finds nudity or violence by itself yet. Sharing with everyone must wait for that (ROADMAP Phase 8).
+
+**AI calls and limits (Phases 8 and 10)**
+- Every AI call goes through an Edge Function. Keys are Supabase secrets, never in the app and never in `env/dev.json`.
+- Each function counts in `usage_counters` and refuses above a per-user daily cap and a global daily cap set under the provider's free quota. It answers `limit_reached`, which becomes `Failure.limitReached`, and every screen that uses AI has a designed state for it.
+- Billing stays off on every provider account, so nothing can charge past a free plan.
+- AI returns names and grams only. Calories always come from our ingredient table through `NutritionCalculator` (`PortionEstimate` → `Nutrition`, unit tested), and photo estimates are flagged as estimates in `MealLog`.
+
+**Photos (Phase 8)**
+- Resized on the phone to 1080 px on the long side, JPEG, with EXIF (and GPS) removed, before upload. At about 200 KB a photo, Supabase's free 1 GB holds about 5 000 photos; when the bucket is 90% full, uploads say to try later and Anar decides what comes next.
+- Photos of our own recipes are in the public bucket `catalog-photos`, made by `tool/make_photos.dart`. The app keeps them without asking again; a photo uploaded under the same name raises `recipes.photo_version` (a trigger on `storage.objects`), which changes its address to `…jpg?v=2`.
+- **Own recipes (built 2026-12-22, `features/own_recipes/`)** are in the table `own_recipes`, not in `recipes`: every phone downloads that one whole. Ingredients and steps are JSON columns, and only their author can read a row. Screens that open, cook or count a dish use `recipesWithOwnProvider` (ours and the user's finished ones, as `my:` + id). Screens that suggest dishes keep `recipeRepositoryProvider`, which has only ours. A recipe is a draft while its name, ingredients or steps are missing; nothing else marks it.
+- The photo of an own recipe is a file on the phone (`OwnPhotoFiles`), and `OwnPhotoSync` copies it to the private bucket `recipe-photos` at `<user id>/<file>` after the rows are sent. Each new photo gets a new name. Deleting the account removes the photos first.
+- Buckets for users: `recipe-photos`, `cooked-photos`, `avatars`. Deleting an account deletes its rows and photos.
+
+**Subscriptions (Phase 9)**
+- `subscription/data/`: RevenueCat through `purchases_flutter`; prices shown come from the store, never from code.
+- Edge Function `revenuecat-webhook` checks RevenueCat's signature header and writes `plan` and `plan_until`.
+
+**Website (Phase 6)**
+- `web/` is plain HTML on Cloudflare Pages, made by `web/build.mjs` (Node, no packages): the landing page, privacy policy, terms, the invitation pages (`/i/<name>`, `/f/<code>`) and the recipe pages (`/r/<id>`). The recipe pages have **only our own recipes**, from the seed: users' recipes are for followers, so none has a public page. The invitation pages ask no server.
+- **Links:** `core/links/` makes them (`NushSite`) and reads them (`LinkPath`); `LinkFollower` (`app/router/`) opens the page above the open one, and after sign-up opens an invitation again. They use `nush://` for now; `.well-known` files for `https://` links wait for the signing keys. Links show in the app only while the switch `web_links` is on.

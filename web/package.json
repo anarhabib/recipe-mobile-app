@@ -1,0 +1,11 @@
+{
+  "name": "nush-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node --test && node build.mjs",
+    "draft": "node build.mjs --draft",
+    "test": "node --test"
+  }
+}
