@@ -780,5 +780,16 @@
   "linkCopiedText": "Paste it into Instagram's Link sticker.",
   "linkFailedTitle": "The link didn't open",
   "privacyPolicy": "Privacy",
-  "termsOfUse": "Terms"
+  "termsOfUse": "Terms",
+  "remix": "Remix",
+  "remixText": "Change the recipe your way and keep it as yours",
+  "remixNewLight": "Your",
+  "remixNewBold": "remix",
+  "remixOfPerson": "Remix of @{handle}",
+  "remixOfNush": "Remix of a Nush recipe",
+  "remixOfOther": "Remix of another recipe",
+  "remixSaved": "Remix saved.",
+  "remixSavedMore": "You will find it in My recipes.",
+  "shareRecipeText": "A card for a story or a message",
+  "reportRecipeText": "You tell us and don't see the recipe any more. We never say who reported."
 }

@@ -10,7 +10,7 @@ import 'package:mise/core/widgets/pressable.dart';
 import 'package:mise/features/recipes/presentation/widgets/recipe_detail_layout.dart';
 
 /// The round buttons over the photo: Back on the left, and on the right
-/// sharing (or changing an own recipe), the favorite heart and the basket,
+/// ⋯ (or a pencil on an own recipe), the favorite heart and the basket,
 /// which the added dot flies to.
 class RecipeTopBar extends StatelessWidget {
   const new({
@@ -20,7 +20,7 @@ class RecipeTopBar extends StatelessWidget {
     required this.onBack,
     required this.onFavorite,
     required this.onBasket,
-    required this.onShare,
+    required this.onMore,
     this.onEdit,
     super.key,
   });
@@ -35,8 +35,8 @@ class RecipeTopBar extends StatelessWidget {
   final VoidCallback onFavorite;
   final VoidCallback onBasket;
 
-  /// Null while the recipe loads: there is nothing to share yet.
-  final VoidCallback? onShare;
+  /// Opens the menu. Null while the recipe loads, and for one without a menu.
+  final VoidCallback? onMore;
 
   /// Changes the recipe, for the user's own ones.
   final VoidCallback? onEdit;
@@ -44,7 +44,7 @@ class RecipeTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final onShare = this.onShare;
+    final onMore = this.onMore;
     final onEdit = this.onEdit;
 
     return Row(
@@ -63,11 +63,11 @@ class RecipeTopBar extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.gap8),
         ],
-        if (onShare != null) ...[
+        if (onMore != null) ...[
           _RoundButton(
-            icon: Icons.share_outlined,
-            label: texts.shareRecipe,
-            onTap: onShare,
+            icon: Icons.more_horiz_rounded,
+            label: texts.authorMore,
+            onTap: onMore,
           ),
           const SizedBox(width: AppSpacing.gap8),
         ],

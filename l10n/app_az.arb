@@ -4011,5 +4011,54 @@
   "termsOfUse": "Qaydalar",
   "@termsOfUse": {
     "description": "Small link at the bottom of Profile to the terms of use."
+  },
+  "remix": "Remiks et",
+  "@remix": {
+    "description": "In the menu of a recipe: make an own version of it."
+  },
+  "remixText": "Resepti istədiyin kimi dəyiş və özünə saxla",
+  "@remixText": {
+    "description": "Under remix."
+  },
+  "remixNewLight": "Sənin",
+  "@remixNewLight": {
+    "description": "The light first line over the form of a new remix."
+  },
+  "remixNewBold": "remiksin",
+  "@remixNewBold": {
+    "description": "The bold second line, after remixNewLight."
+  },
+  "remixOfPerson": "Remiks: @{handle}",
+  "@remixOfPerson": {
+    "description": "Whose recipe a remix was made from.",
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "remixOfNush": "Nush reseptinin remiksi",
+  "@remixOfNush": {
+    "description": "Under the title of a remix of one of the app's recipes."
+  },
+  "remixOfOther": "Başqa reseptin remiksi",
+  "@remixOfOther": {
+    "description": "Under the title of a remix whose author can't be named any more."
+  },
+  "remixSaved": "Remiks saxlandı.",
+  "@remixSaved": {
+    "description": "A toast's first sentence."
+  },
+  "remixSavedMore": "Reseptlərim bölməsində tapa bilərsən.",
+  "@remixSavedMore": {
+    "description": "A toast's second sentence, after remixSaved."
+  },
+  "shareRecipeText": "Story və ya mesaj üçün hazır kart",
+  "@shareRecipeText": {
+    "description": "Under shareRecipe in the menu of a recipe."
+  },
+  "reportRecipeText": "Bizə yazırsan və resepti daha görmürsən. Kimin şikayət etdiyini demirik.",
+  "@reportRecipeText": {
+    "description": "Under report in the menu of a friend's recipe."
   }
 }
