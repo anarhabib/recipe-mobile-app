@@ -32,6 +32,17 @@ class MainActivity : FlutterActivity() {
                 }
             }
 
+        // The same name as in lib/features/own_recipes/data/food_check.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nush/photo_labels")
+            .setMethodCallHandler { call, result ->
+                val photo = call.arguments as? ByteArray
+                if (call.method == "label" && photo != null) {
+                    PhotoLabels.of(photo, result::success)
+                } else {
+                    result.notImplemented()
+                }
+            }
+
         val stories = StoryShare(this)
         // The same name as in lib/features/stories/data/phone_story_sharer.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nush/story_share")

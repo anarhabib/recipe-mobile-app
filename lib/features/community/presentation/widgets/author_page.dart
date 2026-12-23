@@ -1,10 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
+import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/rise_in.dart';
+import 'package:mise/features/community/data/hidden_content.dart';
 import 'package:mise/features/community/data/people.dart';
 import 'package:mise/features/community/domain/entities/author_profile.dart';
+import 'package:mise/features/community/domain/entities/report.dart';
+import 'package:mise/features/community/presentation/hidden_text.dart';
 import 'package:mise/features/community/presentation/widgets/author_header.dart';
 import 'package:mise/features/community/presentation/widgets/author_recipes.dart';
 import 'package:mise/features/community/presentation/widgets/follow_button.dart';
@@ -35,6 +40,10 @@ class AuthorPage extends ConsumerWidget {
       accountStoreProvider.select((account) => account.handle != null),
     );
 
+    // Empty on somebody else's profile: one that is hidden can't be opened.
+    final mine = isMe ? ref.watch(hiddenContentProvider).value : null;
+    final hidden = mine?[Report.wholeProfile];
+
     return Column(
       crossAxisAlignment: .stretch,
       spacing: AppSpacing.gap18,
@@ -56,6 +65,17 @@ class AuthorPage extends ConsumerWidget {
             ),
           ),
         ),
+        if (hidden != null)
+          RiseIn(
+            order: 1,
+            child: Text(
+              HiddenText.long(AppLocalizations.of(context), hidden),
+              textAlign: .center,
+              style: AppTypography.labelStrong.copyWith(
+                color: Theme.of(context).colorScheme.error,
+              ),
+            ),
+          ),
         if (!isMe)
           ContentWidth(
             child: RiseIn(

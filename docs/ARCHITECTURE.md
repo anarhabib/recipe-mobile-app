@@ -259,19 +259,18 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - The app never reads another user's rows. Everything about others comes from database functions (`public_profile`, `find_people`, `my_people`, `friend_recipes`), which give only public fields and check blocks. The policies of `profiles` and `own_recipes` stayed "only my own rows". `follows` and `blocks` have no policies at all.
 - `own_recipes.visibility` is `private` or `followers`. A recipe is given to followers only when it is finished and has a photo (the view `shared_recipes`, `OwnRecipe.isPublished`).
 - Friends' recipes are kept on the phone (`FriendRecipes`), and `recipesWithOwnProvider` has them as `by:<author>:<id>`. One that is no longer shared disappears, or stays hidden while the diary, plan or basket count it (`FriendMerge`). `UserRecipeId` tells ours, own and friends' recipes apart.
-- Anyone who knows the `@name` can follow; there is no approval, and the texts say so. Photos and texts aren't checked yet, so sharing with everyone waits for the food check and reports. The switch for all of it is `community`.
-- Profile photos: a 320 px square JPEG in the public bucket `avatars`, at `<user id>/<random name>.jpg`. Google's name and photo are never given to others.
+- Anyone who knows the `@name` can follow; there is no approval, and the texts say so. The switch for all of it is `community`.
+- Profile photos: a 320 px square JPEG in the bucket `avatars`, at `<user id>/<random name>.jpg`. It is private since 2026-12-23: signed-in users open the photos with their key (`accountPhotoHeaders`), except those of blocked or hidden people. Google's name and photo are never given to others.
 
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
-- The app inserts a post with status `checking`. Only the moderation Edge Function moves it to `published` or `rejected`, and only auto-hide or Anar moves it to `hidden`.
 
-**Food-only check (Phase 8)**
-1. `community/data/`: ML Kit image labeling on the phone. No food label above the threshold → the photo is refused before upload.
-2. Edge Function `moderate-content`: the OpenAI Moderation API (`omni-moderation-latest`, free, text and images).
-3. The same function asks Gemini Flash whether the photo is food and fits the title and ingredients.
-- Every step writes a `moderation_log` row. If a service fails or its quota is out, the post stays `checking` (visible to the author and followers) and a daily job tries again. Never publish to everyone without all three passing.
-- Domain rules are plain Dart with unit tests: `TrustRules` (when an account becomes trusted), `ReportRules` (three reports from different people hide a post).
+**Checks, reports and hiding (built 2026-12-23)**
+- **Photo, on the phone:** `FoodCheck` (`own_recipes/data/`) asks the channel `nush/photo_labels` what is in the photo when a recipe is saved for others: `PhotoLabels.kt` (ML Kit, its model is in Google Play services) and `PhotoLabels.swift` (Vision). `FoodLabels` decides. Private photos are never looked at. A phone that can't tell lets the photo pass.
+- **Words, on the server:** the table `blocked_words`. A shared recipe with one is hidden, not refused, because a refused row would stop the sync. `save_public_profile` and a new `@name` are refused (`BadWordsFailure`).
+- **Reports:** the function `report` writes into `reports`. The reporter doesn't see the recipe any more, and a reported person is also blocked. Three open reports from different people hide it from everyone.
+- **`hidden_content`** has everything others don't see, with the reason (`words`, `reports`, `removed`). Every function that gives something of others checks it. The author sees why (`hiddenContentProvider`, `HiddenText`). How Anar answers reports: `supabase/README.md`.
+- Nothing finds nudity or violence by itself yet. Sharing with everyone must wait for that (ROADMAP Phase 8).
 
 **AI calls and limits (Phases 8 and 10)**
 - Every AI call goes through an Edge Function. Keys are Supabase secrets, never in the app and never in `env/dev.json`.

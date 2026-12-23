@@ -15,6 +15,7 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerTimerAlarm(engineBridge.applicationRegistrar.messenger())
     StoryShare.register(engineBridge.applicationRegistrar.messenger())
+    PhotoLabels.register(engineBridge.applicationRegistrar.messenger())
   }
 
   /// The same name as in lib/features/cooking/data/timer_alarm.dart.

@@ -1,4 +1,5 @@
 import 'package:mise/features/community/data/friend_cards.dart';
+import 'package:mise/features/community/data/hidden_content.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
@@ -15,9 +16,10 @@ Future<List<Recipe>> authorRecipesShown(
   required bool isMe,
 }) async {
   if (isMe) {
+    final hidden = await ref.watch(hiddenContentProvider.future);
     final sharedIds = {
       for (final own in ref.watch(ownRecipesProvider))
-        if (own.isPublished) own.recipeId,
+        if (own.isPublished && !hidden.containsKey(own.id)) own.recipeId,
     };
     final recipes = await ref.watch(ownRecipeCardsProvider.future);
 
