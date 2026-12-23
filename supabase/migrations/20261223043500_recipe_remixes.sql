@@ -71,43 +71,27 @@ revoke all on function
   public.remix_credit(uuid, text), public.forget_remix_author()
 from public, anon, authenticated;
 
--- The same as before, and what a remix was made from.
-create or replace function public.friend_recipes(p_keep text[] default '{}')
-returns table (
-  author_id uuid,
-  handle text,
-  display_name text,
-  author_photo text,
-  shared_at timestamptz,
-  recipe jsonb
-)
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  with visible as (
-    select
-      p.id as author_id, p.handle, p.display_name,
-      p.photo as author_photo, r.shared_at,
-      'by:' || r.user_id || ':' || r.id as recipe_id,
-      row_number() over (order by r.shared_at desc, r.id) as place,
-      jsonb_build_object(
-        'id', r.id, 'name', r.name, 'photo', r.photo,
-        'kitchen_id', r.kitchen_id, 'category', r.category,
-        'difficulty', r.difficulty, 'time_minutes', r.time_minutes,
-        'servings', r.servings, 'lines', r.lines, 'steps', r.steps,
-        'is_hidden', false, 'visibility', r.visibility
-      ) || public.remix_credit(r.user_id, r.id) as recipe
-    from public.follows f
-    join public.profiles p on p.id = f.followee_id
-    join public.shared_recipes r on r.user_id = f.followee_id
-    where f.follower_id = (select auth.uid())
-      and not public.is_blocked_pair(f.follower_id, f.followee_id)
-      and not public.is_reported_by(f.follower_id, r.user_id, r.id)
-  )
-  select author_id, handle, display_name, author_photo, shared_at, recipe
-  from visible
-  where place <= 200 or recipe_id = any (p_keep[1:1000])
-  order by place;
-$$;
+-- What friends see of a remix. Only the recipe's JSON in `friend_recipes`
+-- grows. The function is changed where it stands, because family recipes
+-- change it too and neither may undo the other.
+do $migration$
+declare
+  before constant text :=
+    pg_get_functiondef('public.friend_recipes(text[])'::regprocedure);
+  after constant text := regexp_replace(
+    before,
+    '(''visibility'',\s*r\.visibility\s*\))(\s+as recipe)',
+    '\1 || public.remix_credit(r.user_id, r.id)\2'
+  );
+begin
+  if position('public.remix_credit' in before) > 0 then
+    return;
+  end if;
+
+  if after = before then
+    raise exception 'friend_recipes has changed: add remix_credit by hand';
+  end if;
+
+  execute after;
+end;
+$migration$;

@@ -87,10 +87,12 @@ abstract final class StoryLayout {
   static const double previewMinHeight = 160;
 
   /// Everything on the page but the preview: the close button, the sheet's
-  /// title and its buttons. A header and an option come on top of it.
+  /// title and its buttons. A header, an option and an
+  /// extra button come on top of it.
   static const double pageWithoutPreview = 360;
   static const double headerRoom = 78;
   static const double optionRoom = 82;
+  static const double extraRoom = 62;
   static const double backdropBlur = 6;
   static const double backdropDim = 0.45;
   static const double mainButton = 58;

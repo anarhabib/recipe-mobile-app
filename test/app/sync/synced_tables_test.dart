@@ -58,6 +58,13 @@ const Map<String, SyncRow> _rows = {
     'recipe_id': 'menemen',
     'servings': 1.0,
   },
+  'meal_plans': {
+    'id': '2026-12-24/dinner/own:oats/1.5/1',
+    'date': '2026-12-24',
+    'meal': 'dinner',
+    'recipe_id': 'own:oats',
+    'servings': 1.5,
+  },
   'daily_goals': {'nutrient': 'calories', 'amount': 1800},
 };
 

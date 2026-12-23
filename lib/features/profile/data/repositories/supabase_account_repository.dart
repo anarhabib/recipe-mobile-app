@@ -18,7 +18,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Accounts with Supabase Auth, and the table `profiles`.
 class SupabaseAccountRepository implements AccountRepository {
-  const new(this._client, {required this._photos, required this._avatars});
+  const new(
+    this._client, {
+    required this._photos,
+    required this._cookedPhotos,
+    required this._avatars,
+  });
 
   /// Brings the user back from an email or the browser. The same address is
   /// in AndroidManifest.xml, in Info.plist and in Supabase's redirect URLs.
@@ -30,6 +35,7 @@ class SupabaseAccountRepository implements AccountRepository {
 
   final SupabaseClient _client;
   final OwnPhotoRemote _photos;
+  final OwnPhotoRemote _cookedPhotos;
   final AvatarRemote _avatars;
 
   GoTrueClient get _auth => _client.auth;
@@ -154,6 +160,7 @@ class SupabaseAccountRepository implements AccountRepository {
       final userId = _auth.currentUser?.id;
       if (userId != null) {
         await _photos.removeAll(userId);
+        await _cookedPhotos.removeAll(userId);
         await _avatars.removeAll(userId);
       }
 

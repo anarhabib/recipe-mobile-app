@@ -262,6 +262,11 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Anyone who knows the `@name` can follow; there is no approval, and the texts say so. The switch for all of it is `community`.
 - Profile photos: a 320 px square JPEG in the bucket `avatars`, at `<user id>/<random name>.jpg`. It is private since 2026-12-23: signed-in users open the photos with their key (`accountPhotoHeaders`), except those of blocked or hidden people. Google's name and photo are never given to others.
 
+**"I cooked it too" (built 2026-12-23, `features/cooked/`)**
+- One row per person and recipe in `cooked_posts`, so the count counts people. A new photo replaces the old one. The count is for everyone, also without an account; a photo only for the people who follow whoever took it, because nothing finds nudity yet.
+- Nothing reads the table itself: `recipe_cooks`, `share_cooked`, `remove_cooked` and `cooked_total`. Photos are in the private bucket `cooked-photos` at `<user id>/<random name>.jpg`, resized on the phone like own recipes' photos, and checked for food with `FoodCheck`.
+- A photo is reported or hidden as `cooked:<id>`; `is_reportable` says what may be reported. Removing a reported photo keeps the row without it, so sharing again doesn't undo a hiding. Deleting the account removes the photos first.
+
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 

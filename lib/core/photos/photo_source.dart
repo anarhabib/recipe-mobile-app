@@ -31,6 +31,14 @@ PhotoSource photoSource(Ref ref) {
     final friendPath = OwnPhotoName.friendPathOf(file);
     if (friendPath != null) return _fromAccount(friendPath);
 
+    final cookedPath = OwnPhotoName.cookedPathOf(file);
+    if (cookedPath != null) {
+      return _fromAccount(
+        cookedPath,
+        bucket: SupabaseOwnPhotoRemote.cookedPhotos,
+      );
+    }
+
     return CachedNetworkImageProvider(
       '$_storage/public/catalog-photos/${size.name}/$file',
       cacheManager: PhotoCache.manager,
@@ -45,11 +53,14 @@ ImageProvider _ownFromAccount(String file) {
   return _fromAccount('$userId/$file');
 }
 
-/// A photo in the private bucket. Only its author and their followers can
+/// A photo in a private bucket. Only its author and their followers can
 /// open it, so the request says who asks.
-ImageProvider _fromAccount(String path) {
+ImageProvider _fromAccount(
+  String path, {
+  String bucket = SupabaseOwnPhotoRemote.recipePhotos,
+}) {
   return CachedNetworkImageProvider(
-    '$_storage/authenticated/${SupabaseOwnPhotoRemote.bucket}/$path',
+    '$_storage/authenticated/$bucket/$path',
     headers: accountPhotoHeaders(),
     cacheManager: PhotoCache.manager,
   );

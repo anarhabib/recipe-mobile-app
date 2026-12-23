@@ -19,6 +19,7 @@ class ShareSheetPanel extends StatelessWidget {
     required this.onOtherApp,
     required this.onSave,
     this.option,
+    this.extraButton,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class ShareSheetPanel extends StatelessWidget {
 
   /// What can be changed on the card, such as the photo on it.
   final Widget? option;
+
+  /// Another way to share, under the main button.
+  final Widget? extraButton;
   final VoidCallback onInstagram;
   final VoidCallback onOtherApp;
   final VoidCallback onSave;
@@ -34,6 +38,7 @@ class ShareSheetPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final option = this.option;
+    final extraButton = this.extraButton;
     final bottom = MediaQuery.paddingOf(context).bottom + AppSpacing.gap16;
 
     return ClipRRect(
@@ -62,8 +67,9 @@ class ShareSheetPanel extends StatelessWidget {
                   onTap: onInstagram,
                 ),
               ),
+              if (extraButton != null) RiseIn(order: 4, child: extraButton),
               RiseIn(
-                order: 4,
+                order: 5,
                 child: Row(
                   spacing: AppSpacing.gap10,
                   children: [

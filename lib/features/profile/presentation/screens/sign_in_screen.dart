@@ -38,13 +38,10 @@ class SignInScreen extends ConsumerWidget {
 
     return LightPage(
       onBack: () => backToProfile(context),
-      children: sentTo != null
-          ? _sent(context, sentTo, onLogIn: () => controller.show(.logIn))
+      // The title stays at the top; everything to tap is low on the screen.
+      lowChildren: sentTo != null
+          ? [_BackToLogIn(onTap: () => controller.show(.logIn))]
           : [
-              RiseIn(
-                key: ValueKey(state.form),
-                child: _Title(form: state.form),
-              ),
               if (hasProviders && state.form != .forgot)
                 RiseIn(
                   key: const ValueKey('providers'),
@@ -62,31 +59,54 @@ class SignInScreen extends ConsumerWidget {
                 child: SignInLinks(form: state.form, onShow: controller.show),
               ),
             ],
+      children: [
+        if (sentTo != null)
+          _Sent(email: sentTo)
+        else
+          RiseIn(
+            key: ValueKey(state.form),
+            child: _Title(form: state.form),
+          ),
+      ],
     );
   }
+}
 
-  /// Tells where the email went, with a way back to logging in.
-  static List<Widget> _sent(
-    BuildContext context,
-    String email, {
-    required VoidCallback onLogIn,
-  }) {
+/// Tells where the email went.
+class _Sent extends StatelessWidget {
+  const new({required this.email});
+
+  final String email;
+
+  @override
+  Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
 
-    return [
-      RiseIn(
-        key: const ValueKey('sent'),
-        child: AccountHeader(
-          title: texts.emailSentTitle,
-          text: texts.emailSentText(email),
-        ),
+    return RiseIn(
+      key: const ValueKey('sent'),
+      child: AccountHeader(
+        title: texts.emailSentTitle,
+        text: texts.emailSentText(email),
       ),
-      RiseIn(
-        key: const ValueKey('sent button'),
-        order: 1,
-        child: AccountButton(label: texts.accountLogIn, onTap: onLogIn),
+    );
+  }
+}
+
+class _BackToLogIn extends StatelessWidget {
+  const new({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return RiseIn(
+      key: const ValueKey('sent button'),
+      order: 1,
+      child: AccountButton(
+        label: AppLocalizations.of(context).accountLogIn,
+        onTap: onTap,
       ),
-    ];
+    );
   }
 }
 
