@@ -114,6 +114,29 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('adding with the keyboard open keeps the Basket switch', (
+    tester,
+  ) async {
+    setScreen(tester, const Size(390, 844));
+    await openApp(tester, route: AppRoute.basket);
+    await tester.tap(find.text('Evdə'));
+    await tester.pumpAndSettle();
+    await openSheet(tester);
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+    await tester.pumpAndSettle();
+    await tester.tap(chip('Yumurta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1 məhsul əlavə et'));
+    await tester.pumpAndSettle();
+    tester.view.resetViewInsets();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Alınacaqlar'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PantryRow), findsNothing);
+  });
+
   testWidgets('search finds what to add', (tester) async {
     await openApp(tester, route: AppRoute.pantry);
     await openSheet(tester);

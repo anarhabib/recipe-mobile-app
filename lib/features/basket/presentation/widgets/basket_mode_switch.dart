@@ -9,7 +9,9 @@ import 'package:nush/core/widgets/rise_in.dart';
 import 'package:nush/core/widgets/sliding_pill_selector.dart';
 
 /// "To buy" and "At home" on one glass capsule with a sliding ink pill.
-class BasketModeSwitch extends StatelessWidget {
+///
+/// It is left out while the keyboard is open, so the list has the room.
+class BasketModeSwitch extends StatefulWidget {
   const new({
     required this.toBuyCount,
     required this.showsHome,
@@ -17,25 +19,47 @@ class BasketModeSwitch extends StatelessWidget {
     super.key,
   });
 
-  static const _inset = 4.0;
-
   final int toBuyCount;
   final bool showsHome;
   final ValueChanged<bool> onChanged;
+
+  @override
+  State<BasketModeSwitch> createState() => _BasketModeSwitchState();
+}
+
+// `View.of` doesn't rebuild when the keyboard moves. Without the observer, a
+// rebuild while the add sheet's keyboard is open leaves the switch hidden.
+class _BasketModeSwitchState extends State<BasketModeSwitch>
+    with WidgetsBindingObserver {
+  static const _inset = 4.0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeMetrics() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final labels = [
-      if (toBuyCount == 0)
+      if (widget.toBuyCount == 0)
         texts.pantryTabToBuy
       else
-        '${texts.pantryTabToBuy} · $toBuyCount',
+        '${texts.pantryTabToBuy} · $widget.toBuyCount',
       texts.pantryTabHome,
     ];
 
-    // With the keyboard open, the list needs the room.
     final keyboard = MediaQueryData.fromView(View.of(context)).viewInsets;
     if (keyboard.bottom > 0) return const SizedBox.shrink();
 
@@ -56,8 +80,8 @@ class BasketModeSwitch extends StatelessWidget {
             height: AppSpacing.tapTarget,
             child: SlidingPillSelector(
               itemCount: labels.length,
-              selectedIndex: showsHome ? 1 : 0,
-              onSelected: (index) => onChanged(index == 1),
+              selectedIndex: widget.showsHome ? 1 : 0,
+              onSelected: (index) => widget.onChanged(index == 1),
               pillColor: colors.inverseSurface,
               pillRadius: AppRadii.pill,
               pillMargin: const .all(_inset),
