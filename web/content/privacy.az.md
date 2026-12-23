@@ -21,6 +21,7 @@ Nush hesabsız da işləyir. Onda sevimlilər, səbət, gündəlik, həftəlik p
 - **Profilin:** @adın, istəsən görünən adın, özün haqqında qısa mətn və profil şəklin.
 - **Siyahıların:** sevimlilər, evdəki ərzaqlar, səbət, gündəlik, həftəlik plan, gündəlik hədəflər, öz yeməklərin və yazdığın reseptlər şəkilləri ilə. Bunlar telefonların arasında eyni qalsın deyə saxlanır. Reseptə qoyduğun şəkildən çəkildiyi yer və vaxt silinir.
 - **Əlaqələrin:** kimi izlədiyin və kimi blokladığın.
+- **Ailən:** ailə qursan və ya ailəyə qoşulsan, ailənin adı, üzvləri və dəvət kodu.
 - **Şikayətlərin:** kimdən və ya nədən, hansı səbəblə şikayət etdiyin və yazdığın qeyd. Onları yalnız biz görürük.
 
 ## Başqaları nə görür
@@ -29,6 +30,7 @@ Nush hesabsız da işləyir. Onda sevimlilər, səbət, gündəlik, həftəlik p
 - Yazdığın resept əvvəlcə yalnız sənə görünür. "İzləyicilər" seçsən, səni izləyən hər kəs onu görür. Səni hesabı olan istənilən adam izləyə bilər. Bunu istədiyin vaxt geri götürə bilərsən.
 - Bir reseptin altına "Mən də bişirdim" şəkli əlavə etsən, onu səni izləyənlər görür. Reseptin neçə adam tərəfindən bişirildiyini isə hamı görə bilər, adlar göstərilmədən.
 - Gündəliyini, planını, hədəflərini, səbətini və ərzaqlarını heç kim görmür.
+- Ailə üzvləri bir-birinin adını və profil şəklini, həmçinin "Ailə" seçilmiş reseptləri görür. Ailədən kənarda bunları heç kim görmür.
 - Saytda yalnız Nush-un öz reseptləri var. İstifadəçilərin yazdığı reseptlər saytda dərc olunmur.
 
 ## Yoxlama

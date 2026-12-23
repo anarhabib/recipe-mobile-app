@@ -8,19 +8,22 @@ part of 'discover_friends.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The recipes behind "From friends" on Discover, the newest first. Null
+/// The recipes behind "From friends" on Discover, the newest first. What
+/// the family shares is on its own page. Null
 /// while the community is off, and then there is no such category.
 
 @ProviderFor(discoverFriends)
 final discoverFriendsProvider = DiscoverFriendsProvider._();
 
-/// The recipes behind "From friends" on Discover, the newest first. Null
+/// The recipes behind "From friends" on Discover, the newest first. What
+/// the family shares is on its own page. Null
 /// while the community is off, and then there is no such category.
 
 final class DiscoverFriendsProvider
     extends $FunctionalProvider<List<Recipe>?, List<Recipe>?, List<Recipe>?>
     with $Provider<List<Recipe>?> {
-  /// The recipes behind "From friends" on Discover, the newest first. Null
+  /// The recipes behind "From friends" on Discover, the newest first. What
+  /// the family shares is on its own page. Null
   /// while the community is off, and then there is no such category.
   DiscoverFriendsProvider._()
     : super(
@@ -55,4 +58,4 @@ final class DiscoverFriendsProvider
   }
 }
 
-String _$discoverFriendsHash() => r'139ace6f5413f3c4af633c32f0fd26fe0761c11b';
+String _$discoverFriendsHash() => r'f9f9d755146f0d75886aeafae102f45a55bfd7ac';

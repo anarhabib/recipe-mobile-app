@@ -21,7 +21,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'friend_recipes.g.dart';
 
-/// What the people the user follows have shared, the newest first. Saved on
+/// What the people the user follows and the family have shared, the newest
+/// first. Saved on
 /// the phone, so a friend's dish can be cooked without internet. The server
 /// sends at most 200, and the ones the user keeps somewhere.
 ///

@@ -6,11 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/theme/app_spacing.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/core/widgets/glass_icon_button.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/core/widgets/wide_button.dart';
 import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_list.dart';
@@ -53,16 +52,17 @@ class OwnRecipesScreen extends ConsumerWidget {
             ],
           ),
         ),
-        if (isEmpty) ...[
+        if (isEmpty)
           RiseIn(
             order: 1,
-            child: Text(texts.ownRecipesEmpty, style: AppTypography.body),
-          ),
-          RiseIn(
-            order: 2,
-            child: WideButton(label: texts.ownRecipeNew, onTap: startNew),
-          ),
-        ] else
+            child: EmptyNote(
+              icon: Icons.menu_book_rounded,
+              text: texts.ownRecipesEmpty,
+              actionLabel: texts.ownRecipeNew,
+              onAction: startNew,
+            ),
+          )
+        else
           const OwnRecipeList(),
       ],
     );

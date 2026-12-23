@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
@@ -44,6 +45,9 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
         return [for (final id in _ids) ?byId[id]];
       },
       emptyText: texts.favoritesEmpty,
+      emptyIcon: Icons.favorite_border_rounded,
+      emptyActionLabel: texts.basketFindRecipe,
+      onEmptyAction: () => context.goNamed(AppRoute.discover.name),
       backTo: AppRoute.profile,
     );
   }

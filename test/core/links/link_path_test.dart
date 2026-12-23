@@ -10,6 +10,11 @@ void main() {
     expect(path('nush://i/anar_h'), '/u/anar_h');
     expect(LinkPath.of(NushSite.recipe('shah-plov')), '/recipe/shah-plov');
     expect(LinkPath.of(NushSite.invite('anar_h')), '/u/anar_h');
+    expect(path('nush://f/abcde23456'), '/family/join/abcde23456');
+    expect(
+      LinkPath.of(NushSite.family('abcde23456')),
+      '/family/join/abcde23456',
+    );
   });
 
   test('the website may add a language to the address', () {
@@ -24,6 +29,7 @@ void main() {
       'nush://r/..',
       'nush://r/Shah%2Fplov',
       'nush://i/a',
+      'nush://f/short',
       'nush://x/shah-plov',
       'https://example.com/r/shah-plov',
       'http://${NushSite.host}/r/shah-plov',

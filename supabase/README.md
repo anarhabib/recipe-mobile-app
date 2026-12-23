@@ -108,6 +108,16 @@ them: that is on purpose. The bucket `avatars` opens only for signed-in
 users, and only its owner can write into a folder. To switch everything off:
 `update public.feature_flags set enabled = false where key = 'community';`
 
+## Families
+
+`families` and `family_members` can't be read directly either. The app calls
+`my_family`, `create_family`, `family_code`, `family_by_code`, `join_family`,
+`leave_family` and `remove_family_member`. A user is in one family at most,
+of 20 people at most. The invite code works for 7 days, and stops working
+when somebody leaves or is removed. Recipes with `visibility = 'family'` are
+given only to members, and become private again for somebody who leaves.
+They are part of the switch `community`.
+
 ### Reports
 
 Three reports from different people hide a recipe or a profile until we look.

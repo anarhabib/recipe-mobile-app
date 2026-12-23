@@ -50,7 +50,7 @@ final class OwnRecipesProvider
   }
 }
 
-String _$ownRecipesHash() => r'54aba9203702281d1ecb25da6368612226528474';
+String _$ownRecipesHash() => r'19c12afb18031d5b273689397376b1bf44127283';
 
 /// The recipes the user wrote, the newest first, with drafts and deleted
 /// ones. Saved on the phone and in the account. They are the user's own

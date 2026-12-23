@@ -21,6 +21,7 @@ Nush works without an account. Then your favorites, basket, diary, weekly plan, 
 - **Your profile:** your @name and, if you want, a display name, a few words about yourself and a profile photo.
 - **Your lists:** favorites, foods at home, basket, diary, weekly plan, daily goals, own meals, and the recipes you write with their photos. They are stored so that your phones show the same. The place and time of a recipe photo are removed from it.
 - **Your connections:** who you follow and who you have blocked.
+- **Your family:** if you start or join a family, the family's name, who is in it and the invite code.
 - **Your reports:** who or what you reported, why, and your note. Only we see them.
 
 ## What others see
@@ -29,6 +30,7 @@ Nush works without an account. Then your favorites, basket, diary, weekly plan, 
 - A recipe you write is at first only for you. If you choose "Followers", everyone who follows you sees it. Anyone with an account can follow you. You can take a recipe back at any time.
 - If you add an "I cooked it too" photo under a recipe, the people who follow you see it. Everyone can see how many people cooked a recipe, without names.
 - Nobody sees your diary, plan, goals, basket or foods at home.
+- Members of your family see each other's names and profile photos, and the recipes marked "Family". Nobody outside the family sees those.
 - This website has only Nush's own recipes. Recipes that users write are not published here.
 
 ## Checks

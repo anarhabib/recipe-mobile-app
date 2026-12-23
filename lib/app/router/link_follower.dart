@@ -19,7 +19,7 @@ part 'link_follower.g.dart';
 @Riverpod(keepAlive: true)
 class LinkFollower extends _$LinkFollower {
   /// The start of the paths that are of use only with an account.
-  static const _forAccounts = ['/u/'];
+  static const _forAccounts = ['/u/', '/family/join/'];
 
   String? _waiting;
 

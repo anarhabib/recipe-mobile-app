@@ -8,6 +8,7 @@ abstract final class LinkPath {
   static final Map<String, ({RegExp form, String page})> _pages = {
     'r': (form: RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$'), page: '/recipe'),
     'i': (form: RegExp(r'^[a-z][a-z0-9_]{2,19}$'), page: '/u'),
+    'f': (form: RegExp(r'^[a-z0-9]{10}$'), page: '/family/join'),
   };
 
   /// The path for `nush://r/shah-plov` or the same page on our website.
