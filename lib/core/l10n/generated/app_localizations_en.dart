@@ -609,6 +609,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get basketClear => 'Clear basket';
+
+  @override
+  String get basketClearTitle => 'Clear the basket?';
+
+  @override
+  String get basketClearText =>
+      'Everything on the list will be removed, also what you typed in. What you have at home stays.';
+
+  @override
   String get basketToBuy => 'To buy';
 
   @override

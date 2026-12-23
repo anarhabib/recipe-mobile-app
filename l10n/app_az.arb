@@ -723,6 +723,18 @@
       }
     }
   },
+  "basketClear": "Səbəti təmizlə",
+  "@basketClear": {
+    "description": "The bin next to the Basket title, and the button that confirms emptying the basket."
+  },
+  "basketClearTitle": "Səbət təmizlənsin?",
+  "@basketClearTitle": {
+    "description": "Title of the sheet that asks before the whole basket is emptied."
+  },
+  "basketClearText": "Siyahıdakı bütün məhsullar silinəcək, özün yazdıqların da. Evdə olanlar qalacaq.",
+  "@basketClearText": {
+    "description": "What emptying the basket removes."
+  },
   "basketToBuy": "Alınacaqlar",
   "@basketToBuy": {
     "description": "Title of the shopping list on the Basket."
@@ -1114,7 +1126,7 @@
   },
   "ownItemRemove": "{item}: siyahıdan sil",
   "@ownItemRemove": {
-    "description": "Screen reader text of the cross on something the user typed into the shopping list.",
+    "description": "Screen reader action that removes a row of the shopping list.",
     "placeholders": {
       "item": {
         "type": "String",

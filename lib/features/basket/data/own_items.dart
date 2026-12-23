@@ -68,6 +68,8 @@ class OwnItems extends _$OwnItems {
     ]);
   }
 
+  void clear() => _save(const []);
+
   /// Takes over the list from the account.
   void replaceAll(List<OwnItem> items) => _save(items);
 
