@@ -1888,6 +1888,8 @@
   "@diaryAddRecipesText": {
     "description": "Line under diaryAddRecipes."
   },
+  "diaryAddSnack": "Qəlyanaltı",
+  "diaryAddSnackText": "Qoz, meyvə, quru meyvə və başqa ərzaq",
   "diaryAddOwn": "Öz yeməyim",
   "@diaryAddOwn": {
     "description": "Choice on the Add sheet: put a meal together from ingredients."
@@ -4012,60 +4014,180 @@
   "@termsOfUse": {
     "description": "Small link at the bottom of Profile to the terms of use."
   },
+  "remix": "Remiks et",
+  "@remix": {
+    "description": "In the menu of a recipe: make an own version of it."
+  },
+  "remixText": "Resepti istədiyin kimi dəyiş və özünə saxla",
+  "@remixText": {
+    "description": "Under remix."
+  },
+  "remixNewLight": "Sənin",
+  "@remixNewLight": {
+    "description": "The light first line over the form of a new remix."
+  },
+  "remixNewBold": "remiksin",
+  "@remixNewBold": {
+    "description": "The bold second line, after remixNewLight."
+  },
+  "remixOfPerson": "Remiks: @{handle}",
+  "@remixOfPerson": {
+    "description": "Whose recipe a remix was made from.",
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "remixOfNush": "Nush reseptinin remiksi",
+  "@remixOfNush": {
+    "description": "Under the title of a remix of one of the app's recipes."
+  },
+  "remixOfOther": "Başqa reseptin remiksi",
+  "@remixOfOther": {
+    "description": "Under the title of a remix whose author can't be named any more."
+  },
+  "remixSaved": "Remiks saxlandı.",
+  "@remixSaved": {
+    "description": "A toast's first sentence."
+  },
+  "remixSavedMore": "Reseptlərim bölməsində tapa bilərsən.",
+  "@remixSavedMore": {
+    "description": "A toast's second sentence, after remixSaved."
+  },
+  "shareRecipeText": "Story və ya mesaj üçün hazır kart",
+  "@shareRecipeText": {
+    "description": "Under shareRecipe in the menu of a recipe."
+  },
+  "reportRecipeText": "Bizə yazırsan və resepti daha görmürsən. Kimin şikayət etdiyini demirik.",
+  "@reportRecipeText": {
+    "description": "Under report in the menu of a friend's recipe."
+  },
   "pantryTabToBuy": "Alınacaqlar",
-  "@pantryTabToBuy": {"description": "At home (pantry): To buy"},
+  "@pantryTabToBuy": {
+    "description": "At home (pantry): To buy"
+  },
   "pantryTabHome": "Evdə",
-  "@pantryTabHome": {"description": "At home (pantry): At home"},
+  "@pantryTabHome": {
+    "description": "At home (pantry): At home"
+  },
   "placeFridge": "Soyuducu",
-  "@placeFridge": {"description": "At home (pantry): Fridge"},
+  "@placeFridge": {
+    "description": "At home (pantry): Fridge"
+  },
   "placeFreezer": "Dondurucu",
-  "@placeFreezer": {"description": "At home (pantry): Freezer"},
+  "@placeFreezer": {
+    "description": "At home (pantry): Freezer"
+  },
   "placeShelf": "Rəf",
-  "@placeShelf": {"description": "At home (pantry): Shelf"},
+  "@placeShelf": {
+    "description": "At home (pantry): Shelf"
+  },
   "levelHave": "Var",
-  "@levelHave": {"description": "At home (pantry): Have"},
+  "@levelHave": {
+    "description": "At home (pantry): Have"
+  },
   "levelLow": "Az qalıb",
-  "@levelLow": {"description": "At home (pantry): Low"},
+  "@levelLow": {
+    "description": "At home (pantry): Low"
+  },
   "levelOut": "Bitdi",
-  "@levelOut": {"description": "At home (pantry): Used up"},
+  "@levelOut": {
+    "description": "At home (pantry): Used up"
+  },
   "pantryUseSoon": "Tez işlət",
-  "@pantryUseSoon": {"description": "At home (pantry): Use soon"},
+  "@pantryUseSoon": {
+    "description": "At home (pantry): Use soon"
+  },
   "pantryWhatCook": "Nə bişirim?",
-  "@pantryWhatCook": {"description": "At home (pantry): What to cook?"},
+  "@pantryWhatCook": {
+    "description": "At home (pantry): What to cook?"
+  },
   "pantryAdd": "Əlavə et",
-  "@pantryAdd": {"description": "At home (pantry): Add"},
+  "@pantryAdd": {
+    "description": "At home (pantry): Add"
+  },
   "pantryAddTitle": "Evdə nə var?",
-  "@pantryAddTitle": {"description": "At home (pantry): What is at home?"},
+  "@pantryAddTitle": {
+    "description": "At home (pantry): What is at home?"
+  },
   "pantryCommon": "Tez-tez evdə olanlar",
-  "@pantryCommon": {"description": "At home (pantry): Often at home"},
+  "@pantryCommon": {
+    "description": "At home (pantry): Often at home"
+  },
   "pantryAddCount": "{count} məhsul əlavə et",
-  "@pantryAddCount": {"description": "At home (pantry): {count, plural, one{Add {count} item} other{Add {count} items}}", "placeholders": {"count": {"type": "int"}}},
+  "@pantryAddCount": {
+    "description": "At home (pantry): {count, plural, one{Add {count} item} other{Add {count} items}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pantryEmpty": "Hələ heç nə yoxdur. Evdə olanları əlavə et: reseptlər onları bilsin.",
-  "@pantryEmpty": {"description": "At home (pantry): Nothing here yet. Add what you have, so recipes know about it."},
+  "@pantryEmpty": {
+    "description": "At home (pantry): Nothing here yet. Add what you have, so recipes know about it."
+  },
   "pantryDaysAgo": "{days, plural, =0{bu gün} =1{dünən} other{{days} gün əvvəl}}",
-  "@pantryDaysAgo": {"description": "At home (pantry): {days, plural, =0{today} =1{yesterday} other{{days} days ago}}", "placeholders": {"days": {"type": "int"}}},
+  "@pantryDaysAgo": {
+    "description": "At home (pantry): {days, plural, =0{today} =1{yesterday} other{{days} days ago}}",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "pantrySoonDays": "{days} gündür · tez işlət",
-  "@pantrySoonDays": {"description": "At home (pantry): {days, plural, one{{days} day} other{{days} days}} · use soon", "placeholders": {"days": {"type": "int"}}},
+  "@pantrySoonDays": {
+    "description": "At home (pantry): {days, plural, one{{days} day} other{{days} days}} · use soon",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "pantryWhere": "Harada saxlanır?",
-  "@pantryWhere": {"description": "At home (pantry): Where is it kept?"},
+  "@pantryWhere": {
+    "description": "At home (pantry): Where is it kept?"
+  },
   "pantryRemove": "Evdə yoxdur",
-  "@pantryRemove": {"description": "At home (pantry): Not at home"},
+  "@pantryRemove": {
+    "description": "At home (pantry): Not at home"
+  },
   "usedUpTitle": "Nəsə qurtardı?",
-  "@usedUpTitle": {"description": "At home (pantry): Did anything run out?"},
+  "@usedUpTitle": {
+    "description": "At home (pantry): Did anything run out?"
+  },
   "usedUpHint": "Bir toxunuş: az qalıb. İki toxunuş: bitdi.",
-  "@usedUpHint": {"description": "At home (pantry): One tap: running low. Two: used up."},
+  "@usedUpHint": {
+    "description": "At home (pantry): One tap: running low. Two: used up."
+  },
   "usedUpToBasket": "Səbətə əlavə et",
-  "@usedUpToBasket": {"description": "At home (pantry): Add to basket"},
+  "@usedUpToBasket": {
+    "description": "At home (pantry): Add to basket"
+  },
   "usedUpToBasketDetail": "Az qalan və bitənlər",
-  "@usedUpToBasketDetail": {"description": "At home (pantry): What is low or used up"},
+  "@usedUpToBasketDetail": {
+    "description": "At home (pantry): What is low or used up"
+  },
   "fridgeAnotherPhoto": "Daha bir şəkil",
-  "@fridgeAnotherPhoto": {"description": "At home (pantry): Another photo"},
+  "@fridgeAnotherPhoto": {
+    "description": "At home (pantry): Another photo"
+  },
   "fridgeAddByHand": "Əllə əlavə et",
-  "@fridgeAddByHand": {"description": "At home (pantry): Add by hand"},
+  "@fridgeAddByHand": {
+    "description": "At home (pantry): Add by hand"
+  },
   "fridgeUnsure": "Bunlara əmin deyiləm. Evdə varsa, toxun.",
-  "@fridgeUnsure": {"description": "At home (pantry): Not sure about these. Tap what you have."},
+  "@fridgeUnsure": {
+    "description": "At home (pantry): Not sure about these. Tap what you have."
+  },
   "fridgeNothingMoreTitle": "Yeni heç nə tapılmadı",
-  "@fridgeNothingMoreTitle": {"description": "At home (pantry): Nothing new"},
+  "@fridgeNothingMoreTitle": {
+    "description": "At home (pantry): Nothing new"
+  },
   "fridgeNothingMoreText": "Əvvəlki siyahı qalır",
-  "@fridgeNothingMoreText": {"description": "At home (pantry): Your list is still here"}
+  "@fridgeNothingMoreText": {
+    "description": "At home (pantry): Your list is still here"
+  }
 }

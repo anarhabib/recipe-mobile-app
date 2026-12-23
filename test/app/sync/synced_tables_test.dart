@@ -54,6 +54,8 @@ const Map<String, SyncRow> _rows = {
       {'text': 'Sacda bişir.', 'timer_minutes': null},
     ],
     'visibility': 'followers',
+    'remix_of': 'shah-plov',
+    'remix_handle': null,
     'is_hidden': false,
   },
   'meal_logs': {

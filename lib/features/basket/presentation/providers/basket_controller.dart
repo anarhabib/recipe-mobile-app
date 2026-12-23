@@ -33,11 +33,12 @@ class BasketController extends _$BasketController {
 
         state = AsyncData(current.withItems(ownItems: ownItems));
       })
-      ..listen(pantryIdsProvider, (_, pantryIds) {
+      // The store, not pantryIds, as in `DiscoverController`.
+      ..listen(pantryStoreProvider, (_, items) {
         final current = state.value;
         if (current == null) return;
 
-        state = AsyncData(current.copyWith(pantryIds: pantryIds));
+        state = AsyncData(current.copyWith(pantryIds: items.keys.toSet()));
       });
 
     await ref.watch(basketRecipesProvider.future);

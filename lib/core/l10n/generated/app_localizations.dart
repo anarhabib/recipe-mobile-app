@@ -2263,6 +2263,18 @@ abstract class AppLocalizations {
   /// **'Kəşf et bölməsindən yemək seç'**
   String get diaryAddRecipesText;
 
+  /// No description provided for @diaryAddSnack.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəlyanaltı'**
+  String get diaryAddSnack;
+
+  /// No description provided for @diaryAddSnackText.
+  ///
+  /// In az, this message translates to:
+  /// **'Qoz, meyvə, quru meyvə və başqa ərzaq'**
+  String get diaryAddSnackText;
+
   /// Choice on the Add sheet: put a meal together from ingredients.
   ///
   /// In az, this message translates to:
@@ -4782,6 +4794,72 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Qaydalar'**
   String get termsOfUse;
+
+  /// In the menu of a recipe: make an own version of it.
+  ///
+  /// In az, this message translates to:
+  /// **'Remiks et'**
+  String get remix;
+
+  /// Under remix.
+  ///
+  /// In az, this message translates to:
+  /// **'Resepti istədiyin kimi dəyiş və özünə saxla'**
+  String get remixText;
+
+  /// The light first line over the form of a new remix.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənin'**
+  String get remixNewLight;
+
+  /// The bold second line, after remixNewLight.
+  ///
+  /// In az, this message translates to:
+  /// **'remiksin'**
+  String get remixNewBold;
+
+  /// Whose recipe a remix was made from.
+  ///
+  /// In az, this message translates to:
+  /// **'Remiks: @{handle}'**
+  String remixOfPerson(String handle);
+
+  /// Under the title of a remix of one of the app's recipes.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush reseptinin remiksi'**
+  String get remixOfNush;
+
+  /// Under the title of a remix whose author can't be named any more.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa reseptin remiksi'**
+  String get remixOfOther;
+
+  /// A toast's first sentence.
+  ///
+  /// In az, this message translates to:
+  /// **'Remiks saxlandı.'**
+  String get remixSaved;
+
+  /// A toast's second sentence, after remixSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlərim bölməsində tapa bilərsən.'**
+  String get remixSavedMore;
+
+  /// Under shareRecipe in the menu of a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Story və ya mesaj üçün hazır kart'**
+  String get shareRecipeText;
+
+  /// Under report in the menu of a friend's recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Bizə yazırsan və resepti daha görmürsən. Kimin şikayət etdiyini demirik.'**
+  String get reportRecipeText;
 
   /// At home (pantry): To buy
   ///

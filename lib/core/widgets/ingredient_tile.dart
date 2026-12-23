@@ -13,6 +13,7 @@ class IngredientTile extends StatelessWidget {
     required this.icon,
     required this.color,
     this.isRound = false,
+    this.dimension = size,
     super.key,
   });
 
@@ -24,11 +25,14 @@ class IngredientTile extends StatelessWidget {
   final Color color;
   final bool isRound;
 
+  /// The tile's side. The icon grows with it.
+  final double dimension;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: size,
-      height: size,
+      width: dimension,
+      height: dimension,
       alignment: .center,
       decoration: BoxDecoration(
         color: color.withValues(alpha: _tint),
@@ -36,8 +40,8 @@ class IngredientTile extends StatelessWidget {
       ),
       child: SvgPicture.asset(
         icon.asset,
-        width: _iconSize,
-        height: _iconSize,
+        width: _iconSize * dimension / size,
+        height: _iconSize * dimension / size,
         excludeFromSemantics: true,
         colorFilter: .mode(Theme.of(context).colorScheme.onSurface, .srcIn),
       ),

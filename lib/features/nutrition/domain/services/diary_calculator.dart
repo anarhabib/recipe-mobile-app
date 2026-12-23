@@ -4,28 +4,32 @@ import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/entities/recipe.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/services/nutrition_calculator.dart';
 
 /// Works out what the logged meals add up to.
 abstract final class DiaryCalculator {
   /// Puts each log together with its dish, in the day's order. A log whose
-  /// recipe or own meal no longer exists is left out.
+  /// recipe, own meal or food no longer exists is left out.
   static List<DiaryMeal> meals(
     List<MealLog> logs,
     List<Recipe> recipes, {
     List<OwnMealSummary> ownMeals = const [],
+    List<Ingredient> foods = const [],
   }) {
     final recipesById = {for (final recipe in recipes) recipe.id: recipe};
     final ownById = {for (final own in ownMeals) own.meal.id: own};
+    final foodsById = {for (final food in foods) food.id: food};
 
     // One slot after another, because Dart's sort may mix up the meals of
     // the same slot.
     return [
       for (final slot in MealSlot.values)
         for (final log in logs.where((log) => log.slot == slot))
-          ?_mealOf(log, recipesById, ownById),
+          ?_mealOf(log, recipesById, ownById, foodsById),
     ];
   }
 
@@ -53,10 +57,18 @@ abstract final class DiaryCalculator {
     return sum;
   }
 
+  /// One gram, piece or spoon of [food], so the logged amount scales it.
+  static Nutrition _perUnit(Ingredient food) {
+    return NutritionCalculator.perServingOf([
+      RecipeIngredient(ingredient: food, amount: 1),
+    ], servings: 1);
+  }
+
   static DiaryMeal? _mealOf(
     MealLog log,
     Map<String, Recipe> recipesById,
     Map<String, OwnMealSummary> ownById,
+    Map<String, Ingredient> foodsById,
   ) {
     final (dish, perServing) = switch (log.dish) {
       RecipeDish(:final id) => switch (recipesById[id]) {
@@ -68,6 +80,10 @@ abstract final class DiaryCalculator {
       },
       OwnDish(:final id) => switch (ownById[id]) {
         final own? => (DiaryDish.own(own), own.perServing),
+        null => (null, null),
+      },
+      FoodDish(:final id) => switch (foodsById[id]) {
+        final food? => (DiaryDish.food(food), _perUnit(food)),
         null => (null, null),
       },
     };

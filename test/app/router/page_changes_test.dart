@@ -263,7 +263,9 @@ void main() {
       await _openDiscover(tester);
       await _tapTopCard(tester);
       await _wait(tester);
-      await tester.tap(buttonNamed('Resepti paylaş'));
+      await tester.tap(buttonNamed('Daha çox'));
+      await _wait(tester);
+      await tester.tap(find.text('Resepti paylaş'));
       await _wait(tester);
     }
 

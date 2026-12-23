@@ -1569,6 +1569,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get diaryAddRecipesText => 'Выбери блюдо в разделе «Открыть»';
 
   @override
+  String get diaryAddSnack => 'Перекус';
+
+  @override
+  String get diaryAddSnackText => 'Орехи, фрукты, сухофрукты и другое';
+
+  @override
   String get diaryAddOwn => 'Своё блюдо';
 
   @override
@@ -3201,6 +3207,42 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Условия';
+
+  @override
+  String get remix => 'Сделать ремикс';
+
+  @override
+  String get remixText => 'Измените рецепт по-своему и сохраните себе';
+
+  @override
+  String get remixNewLight => 'Ваш';
+
+  @override
+  String get remixNewBold => 'ремикс';
+
+  @override
+  String remixOfPerson(String handle) {
+    return 'Ремикс: @$handle';
+  }
+
+  @override
+  String get remixOfNush => 'Ремикс рецепта Nush';
+
+  @override
+  String get remixOfOther => 'Ремикс другого рецепта';
+
+  @override
+  String get remixSaved => 'Ремикс сохранён.';
+
+  @override
+  String get remixSavedMore => 'Он в разделе «Мои рецепты».';
+
+  @override
+  String get shareRecipeText => 'Готовая карточка для истории или сообщения';
+
+  @override
+  String get reportRecipeText =>
+      'Вы сообщите нам и больше не увидите рецепт. Мы не говорим, кто пожаловался.';
 
   @override
   String get pantryTabToBuy => 'Купить';

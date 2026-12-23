@@ -361,6 +361,8 @@
   "diaryAddTitle": "What shall we add?",
   "diaryAddRecipes": "From recipes",
   "diaryAddRecipesText": "Pick a dish on Discover",
+  "diaryAddSnack": "Snack",
+  "diaryAddSnackText": "Nuts, fruit, dried fruit and more",
   "diaryAddOwn": "My own meal",
   "diaryAddOwnText": "Put it together from ingredients",
   "ownMealsTitle": "My meals",
@@ -781,60 +783,142 @@
   "linkFailedTitle": "The link didn't open",
   "privacyPolicy": "Privacy",
   "termsOfUse": "Terms",
+  "remix": "Remix",
+  "remixText": "Change the recipe your way and keep it as yours",
+  "remixNewLight": "Your",
+  "remixNewBold": "remix",
+  "remixOfPerson": "Remix of @{handle}",
+  "remixOfNush": "Remix of a Nush recipe",
+  "remixOfOther": "Remix of another recipe",
+  "remixSaved": "Remix saved.",
+  "remixSavedMore": "You will find it in My recipes.",
+  "shareRecipeText": "A card for a story or a message",
+  "reportRecipeText": "You tell us and don't see the recipe any more. We never say who reported.",
   "pantryTabToBuy": "To buy",
-  "@pantryTabToBuy": {"description": "At home (pantry): To buy"},
+  "@pantryTabToBuy": {
+    "description": "At home (pantry): To buy"
+  },
   "pantryTabHome": "At home",
-  "@pantryTabHome": {"description": "At home (pantry): At home"},
+  "@pantryTabHome": {
+    "description": "At home (pantry): At home"
+  },
   "placeFridge": "Fridge",
-  "@placeFridge": {"description": "At home (pantry): Fridge"},
+  "@placeFridge": {
+    "description": "At home (pantry): Fridge"
+  },
   "placeFreezer": "Freezer",
-  "@placeFreezer": {"description": "At home (pantry): Freezer"},
+  "@placeFreezer": {
+    "description": "At home (pantry): Freezer"
+  },
   "placeShelf": "Shelf",
-  "@placeShelf": {"description": "At home (pantry): Shelf"},
+  "@placeShelf": {
+    "description": "At home (pantry): Shelf"
+  },
   "levelHave": "Have",
-  "@levelHave": {"description": "At home (pantry): Have"},
+  "@levelHave": {
+    "description": "At home (pantry): Have"
+  },
   "levelLow": "Low",
-  "@levelLow": {"description": "At home (pantry): Low"},
+  "@levelLow": {
+    "description": "At home (pantry): Low"
+  },
   "levelOut": "Used up",
-  "@levelOut": {"description": "At home (pantry): Used up"},
+  "@levelOut": {
+    "description": "At home (pantry): Used up"
+  },
   "pantryUseSoon": "Use soon",
-  "@pantryUseSoon": {"description": "At home (pantry): Use soon"},
+  "@pantryUseSoon": {
+    "description": "At home (pantry): Use soon"
+  },
   "pantryWhatCook": "What to cook?",
-  "@pantryWhatCook": {"description": "At home (pantry): What to cook?"},
+  "@pantryWhatCook": {
+    "description": "At home (pantry): What to cook?"
+  },
   "pantryAdd": "Add",
-  "@pantryAdd": {"description": "At home (pantry): Add"},
+  "@pantryAdd": {
+    "description": "At home (pantry): Add"
+  },
   "pantryAddTitle": "What is at home?",
-  "@pantryAddTitle": {"description": "At home (pantry): What is at home?"},
+  "@pantryAddTitle": {
+    "description": "At home (pantry): What is at home?"
+  },
   "pantryCommon": "Often at home",
-  "@pantryCommon": {"description": "At home (pantry): Often at home"},
+  "@pantryCommon": {
+    "description": "At home (pantry): Often at home"
+  },
   "pantryAddCount": "{count, plural, one{Add {count} item} other{Add {count} items}}",
-  "@pantryAddCount": {"description": "At home (pantry): {count, plural, one{Add {count} item} other{Add {count} items}}", "placeholders": {"count": {"type": "int"}}},
+  "@pantryAddCount": {
+    "description": "At home (pantry): {count, plural, one{Add {count} item} other{Add {count} items}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pantryEmpty": "Nothing here yet. Add what you have, so recipes know about it.",
-  "@pantryEmpty": {"description": "At home (pantry): Nothing here yet. Add what you have, so recipes know about it."},
+  "@pantryEmpty": {
+    "description": "At home (pantry): Nothing here yet. Add what you have, so recipes know about it."
+  },
   "pantryDaysAgo": "{days, plural, =0{today} =1{yesterday} other{{days} days ago}}",
-  "@pantryDaysAgo": {"description": "At home (pantry): {days, plural, =0{today} =1{yesterday} other{{days} days ago}}", "placeholders": {"days": {"type": "int"}}},
+  "@pantryDaysAgo": {
+    "description": "At home (pantry): {days, plural, =0{today} =1{yesterday} other{{days} days ago}}",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "pantrySoonDays": "{days, plural, one{{days} day} other{{days} days}} · use soon",
-  "@pantrySoonDays": {"description": "At home (pantry): {days, plural, one{{days} day} other{{days} days}} · use soon", "placeholders": {"days": {"type": "int"}}},
+  "@pantrySoonDays": {
+    "description": "At home (pantry): {days, plural, one{{days} day} other{{days} days}} · use soon",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "pantryWhere": "Where is it kept?",
-  "@pantryWhere": {"description": "At home (pantry): Where is it kept?"},
+  "@pantryWhere": {
+    "description": "At home (pantry): Where is it kept?"
+  },
   "pantryRemove": "Not at home",
-  "@pantryRemove": {"description": "At home (pantry): Not at home"},
+  "@pantryRemove": {
+    "description": "At home (pantry): Not at home"
+  },
   "usedUpTitle": "Did anything run out?",
-  "@usedUpTitle": {"description": "At home (pantry): Did anything run out?"},
+  "@usedUpTitle": {
+    "description": "At home (pantry): Did anything run out?"
+  },
   "usedUpHint": "One tap: running low. Two: used up.",
-  "@usedUpHint": {"description": "At home (pantry): One tap: running low. Two: used up."},
+  "@usedUpHint": {
+    "description": "At home (pantry): One tap: running low. Two: used up."
+  },
   "usedUpToBasket": "Add to basket",
-  "@usedUpToBasket": {"description": "At home (pantry): Add to basket"},
+  "@usedUpToBasket": {
+    "description": "At home (pantry): Add to basket"
+  },
   "usedUpToBasketDetail": "What is low or used up",
-  "@usedUpToBasketDetail": {"description": "At home (pantry): What is low or used up"},
+  "@usedUpToBasketDetail": {
+    "description": "At home (pantry): What is low or used up"
+  },
   "fridgeAnotherPhoto": "Another photo",
-  "@fridgeAnotherPhoto": {"description": "At home (pantry): Another photo"},
+  "@fridgeAnotherPhoto": {
+    "description": "At home (pantry): Another photo"
+  },
   "fridgeAddByHand": "Add by hand",
-  "@fridgeAddByHand": {"description": "At home (pantry): Add by hand"},
+  "@fridgeAddByHand": {
+    "description": "At home (pantry): Add by hand"
+  },
   "fridgeUnsure": "Not sure about these. Tap what you have.",
-  "@fridgeUnsure": {"description": "At home (pantry): Not sure about these. Tap what you have."},
+  "@fridgeUnsure": {
+    "description": "At home (pantry): Not sure about these. Tap what you have."
+  },
   "fridgeNothingMoreTitle": "Nothing new",
-  "@fridgeNothingMoreTitle": {"description": "At home (pantry): Nothing new"},
+  "@fridgeNothingMoreTitle": {
+    "description": "At home (pantry): Nothing new"
+  },
   "fridgeNothingMoreText": "Your list is still here",
-  "@fridgeNothingMoreText": {"description": "At home (pantry): Your list is still here"}
+  "@fridgeNothingMoreText": {
+    "description": "At home (pantry): Your list is still here"
+  }
 }

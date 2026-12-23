@@ -16,6 +16,7 @@ import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
 import 'package:mise/features/nutrition/presentation/providers/diary_controller.dart';
+import 'package:mise/features/nutrition/presentation/snack_flow.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_actions.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_add_choice.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_add_sheet.dart';
@@ -32,7 +33,7 @@ class DiaryScreen extends ConsumerWidget {
   const new({super.key});
 
   /// The photo doesn't fly: the same dish can be in the list twice.
-  static void _openMeal(BuildContext context, DiaryMeal meal) {
+  static void _openMeal(BuildContext context, WidgetRef ref, DiaryMeal meal) {
     final opening = switch (meal.dish) {
       RecipeDiaryDish(:final recipe) => context.pushNamed(
         AppRoute.recipe.name,
@@ -40,6 +41,12 @@ class DiaryScreen extends ConsumerWidget {
         extra: recipe,
       ),
       OwnDiaryDish(:final summary) => _openOwn(context, id: summary.meal.id),
+      FoodDiaryDish(:final ingredient) => changeSnack(
+        context,
+        ref,
+        meal: meal,
+        food: ingredient,
+      ),
     };
     unawaited(opening);
   }
@@ -88,6 +95,8 @@ class DiaryScreen extends ConsumerWidget {
         // Dishes are picked on Discover, and planned from their page.
         ref.read(planDayProvider.notifier).set(planDay);
         context.goNamed(AppRoute.discover.name);
+      case AddSnack():
+        await addSnack(context, ref);
       case AddNewOwnMeal():
         unawaited(_openOwn(context, planDay: planDay));
       case AddFromPhoto():
@@ -160,7 +169,7 @@ class DiaryScreen extends ConsumerWidget {
                 actions: DiaryActions(
                   selectDay: controller.selectDay,
                   moveWeek: controller.moveWeek,
-                  openMeal: (meal) => _openMeal(context, meal),
+                  openMeal: (meal) => _openMeal(context, ref, meal),
                   removeMeal: controller.removeMeal,
                   removePlan: controller.removePlan,
                   eatPlanned: (plan) => unawaited(controller.eatPlanned(plan)),

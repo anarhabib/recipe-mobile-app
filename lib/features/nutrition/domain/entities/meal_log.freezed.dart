@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$MealLog {
 
 /// The day, at midnight.
- DateTime get date; MealSlot get slot; MealDish get dish; double get servings;
+ DateTime get date; MealSlot get slot; MealDish get dish;/// For a food ([FoodDish]) it is the amount eaten, in the ingredient's
+/// own unit: 30 g of walnuts, 2 apricots.
+ double get servings;
 /// Create a copy of MealLog
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -232,6 +234,8 @@ class _MealLog implements MealLog {
 @override final  DateTime date;
 @override final  MealSlot slot;
 @override final  MealDish dish;
+/// For a food ([FoodDish]) it is the amount eaten, in the ingredient's
+/// own unit: 30 g of walnuts, 2 apricots.
 @override@JsonKey() final  double servings;
 
 /// Create a copy of MealLog

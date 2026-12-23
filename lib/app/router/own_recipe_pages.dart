@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mise/app/router/page_above.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/app/router/stacked_page.dart';
+import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/screens/own_recipe_screen.dart';
 import 'package:mise/features/own_recipes/presentation/screens/own_recipes_screen.dart';
 
@@ -16,6 +17,10 @@ final List<RouteBase> ownRecipePages = [
       state,
       OwnRecipeScreen(
         recipeId: state.uri.queryParameters[AppRoute.ownRecipeId],
+        remix: switch (state.extra) {
+          final OwnRecipe remix => remix,
+          _ => null,
+        },
       ),
     ),
   ),
