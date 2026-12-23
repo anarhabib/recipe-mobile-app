@@ -193,6 +193,12 @@ abstract class AppLocalizations {
   /// **'Addım-addım bişir, taymer vaxtı özü saysın.'**
   String get welcomeRecipesCook;
 
+  /// Welcome page 1: own recipes, which followers can see.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz reseptini yaz, dostlarınla paylaş.'**
+  String get welcomeRecipesOwn;
+
   /// Welcome page 2 headline, line 1 of 2.
   ///
   /// In az, this message translates to:
@@ -217,6 +223,12 @@ abstract class AppLocalizations {
   /// **'Yediyini bir toxunuşla gündəliyə yaz.'**
   String get welcomeDiaryLog;
 
+  /// Welcome page 2: the weekly planner.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftənin yeməklərini əvvəlcədən planla.'**
+  String get welcomeDiaryPlan;
+
   /// Welcome page 3 headline, line 1 of 2.
   ///
   /// In az, this message translates to:
@@ -240,6 +252,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Evdə olanları seç, onlarla nə bişəcəyini gör.'**
   String get welcomeBasketPantry;
+
+  /// Welcome page 3: sharing the shopping list.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahını WhatsApp-da evdəkilərə göndər.'**
+  String get welcomeBasketShare;
+
+  /// Welcome page 4 headline, line 1 of 2.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çoxu'**
+  String get welcomePlusLight;
+
+  /// Welcome page 4 headline, line 2 of 2, bold. Don't translate "Nush Plus".
+  ///
+  /// In az, this message translates to:
+  /// **'Nush Plus-da.'**
+  String get welcomePlusBold;
+
+  /// Welcome page 4: the automatic week menu of Nush Plus.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfinə uyğun həftəlik menyu özü qurulsun.'**
+  String get welcomePlusWeekMenu;
+
+  /// Welcome page 4: calories from a photo of a plate.
+  ///
+  /// In az, this message translates to:
+  /// **'Boşqabın şəklini çək, kalorisini gör.'**
+  String get welcomePlusPlate;
+
+  /// Welcome page 4: My pantry from a photo of the fridge, and an idea from it.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyuducunun şəklini çək, AI yemək fikri versin.'**
+  String get welcomePlusFridge;
 
   /// Main button on Welcome. Opens its next page.
   ///

@@ -80,14 +80,14 @@ void main() {
       tester,
     ) async {
       final bowl = await _seedRecipe(welcomeRecipeIds.first);
-      final menemen = await _seedRecipe(welcomeRecipeIds.last);
+      final kebab = await _seedRecipe(welcomeRecipeIds.last);
 
       await openApp(tester);
 
       final bowlName = find.bySemanticsLabel(bowl.title.resolve('az'));
-      final menemenName = find.bySemanticsLabel(menemen.title.resolve('az'));
+      final kebabName = find.bySemanticsLabel(kebab.title.resolve('az'));
       expect(bowlName, findsOneWidget);
-      expect(menemenName, findsNothing);
+      expect(kebabName, findsNothing);
     });
 
     testWidgets('the button on the last page asks for the body', (
@@ -95,10 +95,10 @@ void main() {
     ) async {
       await openApp(tester);
 
-      await tester.tap(find.text('Növbəti'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Növbəti'));
-      await tester.pumpAndSettle();
+      for (var page = 1; page < welcomeRecipeIds.length; page++) {
+        await tester.tap(find.text('Növbəti'));
+        await tester.pumpAndSettle();
+      }
       await tester.tap(find.text('Başla'));
       await tester.pumpAndSettle();
 
@@ -112,7 +112,7 @@ void main() {
       await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
       await tester.pumpAndSettle();
 
-      expect(find.bySemanticsLabel('Səhifə 2 / 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Səhifə 2 / 4'), findsOneWidget);
     });
 
     testWidgets('Skip asks for the body, and that can be skipped too', (

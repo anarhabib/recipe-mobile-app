@@ -7,7 +7,12 @@ part 'welcome_recipes.g.dart';
 
 /// The dishes behind the pages of Welcome, in their order. Their photos and
 /// names, which screen readers read, come from the seed.
-const welcomeRecipeIds = ['salmon-poke-bowl', 'shrimp-edamame-bowl', 'menemen'];
+const welcomeRecipeIds = [
+  'salmon-poke-bowl',
+  'shrimp-edamame-bowl',
+  'menemen',
+  'lula-kebab',
+];
 
 /// Loads the Welcome dishes. One that can't be loaded is null, and its page
 /// then shows the dark background without a photo.

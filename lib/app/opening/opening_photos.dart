@@ -13,7 +13,7 @@ part 'opening_photos.g.dart';
 /// A dish photo's file name and the size it is shown in.
 typedef PhotoRequest = ({String file, PhotoSize size});
 
-/// The photos the first screen shows: Welcome's three pages, or Discover's
+/// The photos the first screen shows: Welcome's four pages, or Discover's
 /// top cards and category chips. The opening stays until enough of them
 /// are loaded.
 ///

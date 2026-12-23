@@ -62,6 +62,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cook step by step while the timer counts for you.';
 
   @override
+  String get welcomeRecipesOwn =>
+      'Write your own recipes and share them with friends.';
+
+  @override
   String get welcomeDiaryLight => 'See what you eat';
 
   @override
@@ -73,6 +77,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeDiaryLog => 'Add a meal to your diary with one tap.';
+
+  @override
+  String get welcomeDiaryPlan => 'Plan your meals for the week ahead.';
 
   @override
   String get welcomeBasketLight => 'All you need';
@@ -87,6 +94,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get welcomeBasketPantry =>
       'Pick what you have at home and see what you can cook.';
+
+  @override
+  String get welcomeBasketShare => 'Send the list to your family on WhatsApp.';
+
+  @override
+  String get welcomePlusLight => 'Even more';
+
+  @override
+  String get welcomePlusBold => 'with Nush Plus.';
+
+  @override
+  String get welcomePlusWeekMenu => 'Get a week menu made for your goal.';
+
+  @override
+  String get welcomePlusPlate =>
+      'Take a photo of your plate and see its calories.';
+
+  @override
+  String get welcomePlusFridge =>
+      'Take a photo of your fridge and let AI suggest a meal.';
 
   @override
   String get welcomeNext => 'Next';
