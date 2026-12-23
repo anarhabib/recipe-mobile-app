@@ -427,6 +427,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-23:** Empty states (Phase 6) from the cloud: `EmptyNote` replaces the bare sentences on Favorites (now with "Resept seç"), Basket, My recipes, Diary, friends lists, a profile without recipes, Search, My pantry, the week menu and the empty Discover decks. No new texts. Analyze clean, screen and app tests pass. Not run on a phone.
 - 2026-12-23 (cloud): food check on the phone, blocked words, reports with auto-hide, and private profile photos. The tests of community, own recipes and profile pass.
 - **2026-12-23:** "Siyahıda yoxdur?" from the cloud. Analyze clean; tests of nutrition and own recipes pass. The table was checked on `nush-dev` (the app can add, not read). Not run on a phone.
 - **2026-12-23:** Profile and follow from the cloud, with the profile photo. Analyze clean; tests of community, own recipes, profile, pantry, the app and the recipe screens pass. The migration was checked on a local Postgres with made-up users. Looked at rendered screens, not run on a phone.
