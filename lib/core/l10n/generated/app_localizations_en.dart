@@ -2831,4 +2831,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String friendCardLine(String handle, String when) {
     return '@$handle · $when';
   }
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get reportTitle => 'What is wrong?';
+
+  @override
+  String get reportNotFood => 'It isn\'t food';
+
+  @override
+  String get reportOffensive => 'Offensive or indecent';
+
+  @override
+  String get reportSpam => 'Spam or an ad';
+
+  @override
+  String get reportStolenPhoto => 'Stolen photo';
+
+  @override
+  String get reportNoteHint => 'Tell us more if you like';
+
+  @override
+  String get reportThanks => 'Thank you, we will look at it.';
+
+  @override
+  String get reportThanksMore => 'You won\'t see this recipe any more.';
+
+  @override
+  String get reportProfileThanksMore => 'We also blocked them for you.';
+
+  @override
+  String get reportProfileText =>
+      'You tell us and block them. We never say who reported.';
+
+  @override
+  String get hiddenWords => 'Hidden: it has a word that isn\'t allowed';
+
+  @override
+  String get hiddenReports => 'Hidden: we are looking at reports';
+
+  @override
+  String get hiddenRemoved => 'Hidden: it breaks the rules';
+
+  @override
+  String get hiddenWordsMore =>
+      'Others don\'t see this because it has a word that isn\'t allowed. Change it and it shows again.';
+
+  @override
+  String get hiddenReportsMore =>
+      'Several people reported this. Others don\'t see it until we have looked.';
+
+  @override
+  String get hiddenRemovedMore =>
+      'We looked: this breaks the rules, so others don\'t see it.';
+
+  @override
+  String get profileBadWords =>
+      'There is a word here that isn\'t allowed. Change it.';
+
+  @override
+  String get ownRecipeNoFood =>
+      'There is no food in the photo. Pick another one, or choose \"Only me\".';
 }

@@ -25,7 +25,10 @@ enum AccountProblem {
     return switch (failure) {
       AccountFailure(:final problem) => problem,
       NetworkFailure() => offline,
-      DataFailure() || NotFoundFailure() || FoodAiFailure() => unknown,
+      DataFailure() ||
+      NotFoundFailure() ||
+      FoodAiFailure() ||
+      BadWordsFailure() => unknown,
     };
   }
 }

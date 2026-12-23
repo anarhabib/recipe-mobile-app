@@ -55,4 +55,4 @@ final class AvatarSourceProvider
   }
 }
 
-String _$avatarSourceHash() => r'ef18e5457fe7e7ca1d37fc21c02f29930a54072f';
+String _$avatarSourceHash() => r'491a987b1bdef0e8716c78fb07e1b96e7c9429da';

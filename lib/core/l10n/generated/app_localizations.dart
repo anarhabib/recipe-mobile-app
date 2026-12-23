@@ -4212,6 +4212,120 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'@{handle} · {when}'**
   String friendCardLine(String handle, String when);
+
+  /// The button that reports a friend's recipe or a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Şikayət et'**
+  String get report;
+
+  /// Title of the report sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə problemdir?'**
+  String get reportTitle;
+
+  /// A reason to report a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Yemək deyil'**
+  String get reportNotFood;
+
+  /// A reason to report something.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhqiredici və ya ədəbsiz'**
+  String get reportOffensive;
+
+  /// A reason to report something.
+  ///
+  /// In az, this message translates to:
+  /// **'Spam və ya reklam'**
+  String get reportSpam;
+
+  /// A reason to report something.
+  ///
+  /// In az, this message translates to:
+  /// **'Oğurlanmış şəkil'**
+  String get reportStolenPhoto;
+
+  /// Hint in the optional note of a report.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəsən, bir az izah et'**
+  String get reportNoteHint;
+
+  /// Toast after a report was sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşəkkürlər, baxacağıq.'**
+  String get reportThanks;
+
+  /// Under the thanks for reporting a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu resepti daha görməyəcəksən.'**
+  String get reportThanksMore;
+
+  /// Under the thanks for reporting a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Onu həm də blokladıq.'**
+  String get reportProfileThanksMore;
+
+  /// Under Report in the menu of a profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Bizə yazırsan və onu bloklayırsan. Kimin şikayət etdiyini demirik.'**
+  String get reportProfileText;
+
+  /// On the card of the user's own recipe that others don't see.
+  ///
+  /// In az, this message translates to:
+  /// **'Gizlədilib: uyğunsuz söz var'**
+  String get hiddenWords;
+
+  /// On the card of the user's own recipe that others don't see.
+  ///
+  /// In az, this message translates to:
+  /// **'Gizlədilib: şikayətlərə baxırıq'**
+  String get hiddenReports;
+
+  /// On the card of the user's own recipe that others don't see.
+  ///
+  /// In az, this message translates to:
+  /// **'Gizlədilib: qaydalara uyğun deyil'**
+  String get hiddenRemoved;
+
+  /// Tells an author why others don't see something.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunu başqaları görmür, çünki uyğunsuz söz var. Sözü dəyişsən, yenə görünəcək.'**
+  String get hiddenWordsMore;
+
+  /// Tells an author why others don't see something.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir neçə nəfər şikayət edib. Biz baxana qədər bunu başqaları görmür.'**
+  String get hiddenReportsMore;
+
+  /// Tells an author why others don't see something.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxdıq: bu, qaydalara uyğun deyil və başqalarına görünmür.'**
+  String get hiddenRemovedMore;
+
+  /// When the public name or bio has a blocked word.
+  ///
+  /// In az, this message translates to:
+  /// **'Burada uyğunsuz söz var. Onu dəyiş.'**
+  String get profileBadWords;
+
+  /// Over the save button when the phone sees no food in the photo of a shared recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.'**
+  String get ownRecipeNoFood;
 }
 
 class _AppLocalizationsDelegate

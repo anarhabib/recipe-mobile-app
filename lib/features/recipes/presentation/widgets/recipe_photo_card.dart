@@ -30,6 +30,7 @@ class RecipePhotoCard extends ConsumerStatefulWidget {
     required this.index,
     required this.onTap,
     this.missing,
+    this.note,
     this.isFavorite = false,
     this.onFavorite,
     super.key,
@@ -47,6 +48,10 @@ class RecipePhotoCard extends ConsumerStatefulWidget {
   /// What is not at home. When it is set, the card says
   /// this in place of the kitchen.
   final PantryGap? missing;
+
+  /// Something more important to say in the kitchen's place, such as why
+  /// others can't see the recipe.
+  final String? note;
 
   final bool isFavorite;
 
@@ -112,6 +117,8 @@ class _RecipePhotoCardState extends ConsumerState<RecipePhotoCard> {
 
   String? _subtitle(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    if (widget.note case final note?) return note;
+
     final missing = widget.missing;
     if (missing != null) return _missingLine(texts, missing);
 

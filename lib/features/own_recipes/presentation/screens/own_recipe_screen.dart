@@ -9,19 +9,18 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/widgets/light_page.dart';
 import 'package:mise/core/widgets/rise_in.dart';
-import 'package:mise/features/community/data/can_share_recipes.dart';
-import 'package:mise/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:mise/features/nutrition/presentation/widgets/own_meal_name_field.dart';
+import 'package:mise/features/own_recipes/data/food_check.dart';
 import 'package:mise/features/own_recipes/data/own_recipes.dart';
 import 'package:mise/features/own_recipes/domain/entities/own_recipe.dart';
 import 'package:mise/features/own_recipes/presentation/ask_before_losing.dart';
 import 'package:mise/features/own_recipes/presentation/ask_own_photo.dart';
 import 'package:mise/features/own_recipes/presentation/own_recipe_problem.dart';
 import 'package:mise/features/own_recipes/presentation/say_about_recipe.dart';
-import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_audience.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_ending.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_form.dart';
 import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
+import 'package:mise/features/own_recipes/presentation/widgets/own_recipe_title.dart';
 
 /// Where the user writes a recipe, or changes the one with [recipeId]. Its
 /// numbers come from the ingredients at once.
@@ -53,6 +52,9 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
   var _showsProblem = false;
   var _isLeaving = false;
 
+  /// The photo that the phone saw no food in.
+  Object? _noFoodIn;
+
   OwnRecipes get _recipes => ref.read(ownRecipesProvider.notifier);
 
   /// Whether leaving now would lose something.
@@ -77,10 +79,13 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
     super.dispose();
   }
 
+  Object? get _photo => _newPhoto ?? _recipe.photo;
+
   String? get _problem => OwnRecipeProblem.textOf(
     AppLocalizations.of(context),
     _recipe,
     hasNewPhoto: _newPhoto != null,
+    hasFood: _photo == null || _photo != _noFoodIn,
   );
 
   void _change(OwnRecipe Function(OwnRecipe recipe) change) {
@@ -121,6 +126,11 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
   }
 
   Future<void> _save() async {
+    final check = ref.read(foodCheckProvider);
+    if (_problem == null && !await check.passes(_recipe, _saved, _newPhoto)) {
+      _noFoodIn = _photo;
+    }
+    if (!mounted) return;
     if (_problem != null) return setState(() => _showsProblem = true);
 
     await _keep();
@@ -153,12 +163,7 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
       child: LightPage(
         onBack: () => unawaited(_leave()),
         children: [
-          RiseIn(
-            child: TwoLineTitle(
-              light: isNew ? texts.ownRecipeNewLight : texts.ownRecipeEditLight,
-              bold: isNew ? texts.ownRecipeNewBold : texts.ownRecipeEditBold,
-            ),
-          ),
+          OwnRecipeTitle(isNew: isNew),
           RiseIn(
             order: 1,
             child: OwnRecipePhotoField(
@@ -176,19 +181,12 @@ class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
             ),
           ),
           OwnRecipeForm(recipe: _recipe, onChanged: _change),
-          // One that is shared can always be taken back.
-          if (_recipe.isShared || ref.watch(canShareRecipesProvider))
-            RiseIn(
-              order: 8,
-              child: OwnRecipeAudience(
-                audience: _recipe.audience,
-                onChanged: (audience) =>
-                    _change((recipe) => recipe.copyWith(audience: audience)),
-              ),
-            ),
           RiseIn(
             order: 8,
             child: OwnRecipeEnding(
+              recipe: _recipe,
+              onAudience: (audience) =>
+                  _change((recipe) => recipe.copyWith(audience: audience)),
               problem: _showsProblem ? _problem : null,
               onSave: () => unawaited(_save()),
               onDelete: isNew ? null : () => unawaited(_delete()),

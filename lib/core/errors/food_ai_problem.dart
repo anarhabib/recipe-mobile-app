@@ -32,7 +32,10 @@ enum FoodAiProblem {
     return switch (failure) {
       FoodAiFailure(:final problem) => problem,
       NetworkFailure() => offline,
-      DataFailure() || NotFoundFailure() || AccountFailure() => busy,
+      DataFailure() ||
+      NotFoundFailure() ||
+      AccountFailure() ||
+      BadWordsFailure() => busy,
     };
   }
 }
