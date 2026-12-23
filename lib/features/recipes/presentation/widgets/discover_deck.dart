@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/features/community/presentation/widgets/friends_deck_empty.dart';
 import 'package:mise/features/recipes/data/favorite_recipes.dart';
 import 'package:mise/features/recipes/data/swipe_learned.dart';
@@ -53,9 +53,9 @@ class DiscoverDeck extends ConsumerWidget {
       return GoalsDeckEmpty(left: state.left);
     }
     if (recipes.isEmpty) {
-      return Text(
-        AppLocalizations.of(context).discoverNoRecipes,
-        style: AppTypography.body,
+      return EmptyNote(
+        icon: Icons.restaurant_rounded,
+        text: AppLocalizations.of(context).discoverNoRecipes,
       );
     }
 

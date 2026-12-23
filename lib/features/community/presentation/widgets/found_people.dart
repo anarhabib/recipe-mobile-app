@@ -46,6 +46,7 @@ class _FoundPeopleState extends ConsumerState<FoundPeople> {
     return PeopleColumn(
       people: ref.watch(provider),
       emptyText: AppLocalizations.of(context).friendsNobodyFound,
+      emptyIcon: Icons.search_off_rounded,
       actionOf: (person) => FollowButton(person: person),
       onRetry: () => ref.invalidate(provider),
     );

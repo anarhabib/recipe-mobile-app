@@ -247,7 +247,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [x] Dark mode (follows the phone; `design/screens/DarkMode.dc.html`).
 - [x] **Tablets and foldables** (Anar, 2026-12-22): two columns on an open foldable, two panes and the tab bar at the left on a tablet and an open iPhone Duo, How to make on a half-folded phone, and phones that stay upright. Rules: DESIGN.md §3b.
   - Still open: try it on a real tablet and foldable, and build with the iOS 27.1 SDK (Xcode 27.1). An older SDK leaves part of the Duo's inner screen empty.
-- [ ] Empty states.
+- [x] Empty states: one look for all of them (`EmptyNote`, DESIGN.md §3).
 - [ ] Have native speakers check all Azerbaijani and Russian texts.
 - [x] Merged shopping list from planned meals, minus the pantry. It feeds the combined list from 3.5b. Done (2026-12-20, from the cloud): a card above the Basket's list, "Səbətə at" adds the plan's recipes.
 - [ ] Audit every animation for the reduced-motion setting and 60 fps (Design Motion Principles skill).

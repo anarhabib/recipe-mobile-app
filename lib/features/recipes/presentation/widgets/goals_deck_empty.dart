@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
-import 'package:mise/core/theme/app_typography.dart';
+import 'package:mise/core/widgets/empty_note.dart';
 import 'package:mise/features/recipes/domain/entities/nutrition.dart';
 import 'package:mise/features/recipes/domain/services/goal_fit.dart';
 
@@ -22,6 +22,6 @@ class GoalsDeckEmpty extends StatelessWidget {
       _ => texts.goalsNoneFit(left.calories.round()),
     };
 
-    return Text(text, style: AppTypography.body);
+    return EmptyNote(icon: Icons.track_changes_rounded, text: text);
   }
 }
