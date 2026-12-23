@@ -165,6 +165,33 @@ void main() {
     expect(caloriesOn(day, plans) + plov.calories, closeTo(2000, 240));
   });
 
+  test('with a pantry there is less to buy, and the goal still holds', () {
+    final pantryIds = {
+      for (final id in ['menemen', 'piti', 'karniyarik', 'chicken-shish'])
+        for (final line in recipes.singleWhere((it) => it.id == id).ingredients)
+          line.ingredient.id,
+    };
+
+    int toBuy(List<MenuItem> menu) => {
+      for (final item in menu)
+        for (final line in item.recipe.ingredients)
+          if (line.ingredient.isShoppable) line.ingredient.id,
+    }.difference(pantryIds).length;
+
+    final request = MenuRequest(days: _days, goals: _goals(2000));
+    final usual = WeekMenuBuilder(recipes, request).build();
+    final fromHome = WeekMenuBuilder(
+      recipes,
+      request.copyWith(pantryIds: pantryIds),
+    ).build();
+
+    printOnFailure('${toBuy(usual)} to ${toBuy(fromHome)}');
+    expect(toBuy(fromHome), lessThan(toBuy(usual) * 0.8));
+    for (final day in _days) {
+      expect(caloriesOn(day, plansOf(fromHome)), closeTo(2000, 300));
+    }
+  });
+
   test('the same variant gives the same menu, another one another', () {
     List<MealLog> menuOf(int variant) {
       final request = MenuRequest(

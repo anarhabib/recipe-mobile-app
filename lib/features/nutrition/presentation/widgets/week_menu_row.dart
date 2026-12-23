@@ -80,6 +80,7 @@ class _Content extends StatelessWidget {
     final kcal = meal.isApproximate
         ? texts.diaryKcalApprox(calories)
         : texts.diaryKcal(calories);
+    final missingCount = row.missingCount;
     final small = AppTypography.captionSmall.copyWith(
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
@@ -103,6 +104,11 @@ class _Content extends StatelessWidget {
                   style: AppTypography.labelStrong,
                 ),
                 Text('$servings · $kcal', style: small),
+                if (missingCount != null)
+                  Text(
+                    texts.pantryMissing(missingCount),
+                    style: AppTypography.captionSmallStrong,
+                  ),
               ],
             ),
           ),

@@ -20,7 +20,9 @@ mixin _$MenuRequest {
  Nutrition get goals;/// Already planned on [days]. They stay, and the menu fits around them.
  List<DiaryMeal> get kept;/// Only dishes for this diet. Null means every dish.
  Diet? get diet; bool get isHealthyOnly;/// Whether a dinner is also the next day's lunch.
- bool get cooksAhead;/// Another number gives another menu; the same one the same menu.
+ bool get cooksAhead;/// What is at home, when dishes made with it should come first. Null
+/// when that doesn't matter.
+ Set<String>? get pantryIds;/// Another number gives another menu; the same one the same menu.
  int get variant;
 /// Create a copy of MenuRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -33,20 +35,20 @@ $MenuRequestCopyWith<MenuRequest> get copyWith => _$MenuRequestCopyWithImpl<Menu
 @override
 bool operator ==(Object other) {
   final _this = this as MenuRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MenuRequest&&const DeepCollectionEquality().equals(other.days, _this.days)&&(identical(other.goals, _this.goals) || other.goals == _this.goals)&&const DeepCollectionEquality().equals(other.kept, _this.kept)&&(identical(other.diet, _this.diet) || other.diet == _this.diet)&&(identical(other.isHealthyOnly, _this.isHealthyOnly) || other.isHealthyOnly == _this.isHealthyOnly)&&(identical(other.cooksAhead, _this.cooksAhead) || other.cooksAhead == _this.cooksAhead)&&(identical(other.variant, _this.variant) || other.variant == _this.variant));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MenuRequest&&const DeepCollectionEquality().equals(other.days, _this.days)&&(identical(other.goals, _this.goals) || other.goals == _this.goals)&&const DeepCollectionEquality().equals(other.kept, _this.kept)&&(identical(other.diet, _this.diet) || other.diet == _this.diet)&&(identical(other.isHealthyOnly, _this.isHealthyOnly) || other.isHealthyOnly == _this.isHealthyOnly)&&(identical(other.cooksAhead, _this.cooksAhead) || other.cooksAhead == _this.cooksAhead)&&const DeepCollectionEquality().equals(other.pantryIds, _this.pantryIds)&&(identical(other.variant, _this.variant) || other.variant == _this.variant));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MenuRequest;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.days),_this.goals,const DeepCollectionEquality().hash(_this.kept),_this.diet,_this.isHealthyOnly,_this.cooksAhead,_this.variant);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.days),_this.goals,const DeepCollectionEquality().hash(_this.kept),_this.diet,_this.isHealthyOnly,_this.cooksAhead,const DeepCollectionEquality().hash(_this.pantryIds),_this.variant);
 }
 
 @override
 String toString() {
   final _this = this as MenuRequest;
-  return 'MenuRequest(days: ${_this.days}, goals: ${_this.goals}, kept: ${_this.kept}, diet: ${_this.diet}, isHealthyOnly: ${_this.isHealthyOnly}, cooksAhead: ${_this.cooksAhead}, variant: ${_this.variant})';
+  return 'MenuRequest(days: ${_this.days}, goals: ${_this.goals}, kept: ${_this.kept}, diet: ${_this.diet}, isHealthyOnly: ${_this.isHealthyOnly}, cooksAhead: ${_this.cooksAhead}, pantryIds: ${_this.pantryIds}, variant: ${_this.variant})';
 }
 
 
@@ -57,7 +59,7 @@ abstract mixin class $MenuRequestCopyWith<$Res>  {
   factory $MenuRequestCopyWith(MenuRequest value, $Res Function(MenuRequest) _then) = _$MenuRequestCopyWithImpl;
 @useResult
 $Res call({
- List<DateTime> days, Nutrition goals, List<DiaryMeal> kept, Diet? diet, bool isHealthyOnly, bool cooksAhead, int variant
+ List<DateTime> days, Nutrition goals, List<DiaryMeal> kept, Diet? diet, bool isHealthyOnly, bool cooksAhead, Set<String>? pantryIds, int variant
 });
 
 
@@ -74,7 +76,7 @@ class _$MenuRequestCopyWithImpl<$Res>
 
 /// Create a copy of MenuRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? goals = null,Object? kept = null,Object? diet = freezed,Object? isHealthyOnly = null,Object? cooksAhead = null,Object? variant = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? goals = null,Object? kept = null,Object? diet = freezed,Object? isHealthyOnly = null,Object? cooksAhead = null,Object? pantryIds = freezed,Object? variant = null,}) {
   return _then(MenuRequest(
 days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,goals: null == goals ? _self.goals : goals // ignore: cast_nullable_to_non_nullable
@@ -82,7 +84,8 @@ as Nutrition,kept: null == kept ? _self.kept : kept // ignore: cast_nullable_to_
 as List<DiaryMeal>,diet: freezed == diet ? _self.diet : diet // ignore: cast_nullable_to_non_nullable
 as Diet?,isHealthyOnly: null == isHealthyOnly ? _self.isHealthyOnly : isHealthyOnly // ignore: cast_nullable_to_non_nullable
 as bool,cooksAhead: null == cooksAhead ? _self.cooksAhead : cooksAhead // ignore: cast_nullable_to_non_nullable
-as bool,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
+as bool,pantryIds: freezed == pantryIds ? _self.pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
+as Set<String>?,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -177,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  int variant)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  Set<String>? pantryIds,  int variant)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MenuRequest() when $default != null:
-return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.variant);case _:
+return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.pantryIds,_that.variant);case _:
   return orElse();
 
 }
@@ -198,10 +201,10 @@ return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  int variant)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  Set<String>? pantryIds,  int variant)  $default,) {final _that = this;
 switch (_that) {
 case _MenuRequest():
-return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.variant);case _:
+return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.pantryIds,_that.variant);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +221,10 @@ return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  int variant)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DateTime> days,  Nutrition goals,  List<DiaryMeal> kept,  Diet? diet,  bool isHealthyOnly,  bool cooksAhead,  Set<String>? pantryIds,  int variant)?  $default,) {final _that = this;
 switch (_that) {
 case _MenuRequest() when $default != null:
-return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.variant);case _:
+return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly,_that.cooksAhead,_that.pantryIds,_that.variant);case _:
   return null;
 
 }
@@ -233,7 +236,7 @@ return $default(_that.days,_that.goals,_that.kept,_that.diet,_that.isHealthyOnly
 
 
 class _MenuRequest implements MenuRequest {
-  const _MenuRequest({required  List<DateTime> days, required this.goals,  List<DiaryMeal> kept = const <DiaryMeal>[], this.diet, this.isHealthyOnly = false, this.cooksAhead = true, this.variant = 0}): _days = days,_kept = kept;
+  const _MenuRequest({required  List<DateTime> days, required this.goals,  List<DiaryMeal> kept = const <DiaryMeal>[], this.diet, this.isHealthyOnly = false, this.cooksAhead = true,  Set<String>? pantryIds, this.variant = 0}): _days = days,_kept = kept,_pantryIds = pantryIds;
   
 
 /// The days to fill, in order, at midnight.
@@ -261,6 +264,19 @@ class _MenuRequest implements MenuRequest {
 @override@JsonKey() final  bool isHealthyOnly;
 /// Whether a dinner is also the next day's lunch.
 @override@JsonKey() final  bool cooksAhead;
+/// What is at home, when dishes made with it should come first. Null
+/// when that doesn't matter.
+ final  Set<String>? _pantryIds;
+/// What is at home, when dishes made with it should come first. Null
+/// when that doesn't matter.
+@override Set<String>? get pantryIds {
+  final value = _pantryIds;
+  if (value == null) return null;
+  if (_pantryIds is EqualUnmodifiableSetView) return _pantryIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(value);
+}
+
 /// Another number gives another menu; the same one the same menu.
 @override@JsonKey() final  int variant;
 
@@ -274,18 +290,18 @@ _$MenuRequestCopyWith<_MenuRequest> get copyWith => __$MenuRequestCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MenuRequest&&const DeepCollectionEquality().equals(other.days, _days)&&(identical(other.goals, goals) || other.goals == goals)&&const DeepCollectionEquality().equals(other.kept, _kept)&&(identical(other.diet, diet) || other.diet == diet)&&(identical(other.isHealthyOnly, isHealthyOnly) || other.isHealthyOnly == isHealthyOnly)&&(identical(other.cooksAhead, cooksAhead) || other.cooksAhead == cooksAhead)&&(identical(other.variant, variant) || other.variant == variant));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MenuRequest&&const DeepCollectionEquality().equals(other.days, _days)&&(identical(other.goals, goals) || other.goals == goals)&&const DeepCollectionEquality().equals(other.kept, _kept)&&(identical(other.diet, diet) || other.diet == diet)&&(identical(other.isHealthyOnly, isHealthyOnly) || other.isHealthyOnly == isHealthyOnly)&&(identical(other.cooksAhead, cooksAhead) || other.cooksAhead == cooksAhead)&&const DeepCollectionEquality().equals(other.pantryIds, _pantryIds)&&(identical(other.variant, variant) || other.variant == variant));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_days),goals,const DeepCollectionEquality().hash(_kept),diet,isHealthyOnly,cooksAhead,variant);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_days),goals,const DeepCollectionEquality().hash(_kept),diet,isHealthyOnly,cooksAhead,const DeepCollectionEquality().hash(_pantryIds),variant);
 }
 
 @override
 String toString() {
-    return 'MenuRequest(days: $days, goals: $goals, kept: $kept, diet: $diet, isHealthyOnly: $isHealthyOnly, cooksAhead: $cooksAhead, variant: $variant)';
+    return 'MenuRequest(days: $days, goals: $goals, kept: $kept, diet: $diet, isHealthyOnly: $isHealthyOnly, cooksAhead: $cooksAhead, pantryIds: $pantryIds, variant: $variant)';
 }
 
 
@@ -296,7 +312,7 @@ abstract mixin class _$MenuRequestCopyWith<$Res> implements $MenuRequestCopyWith
   factory _$MenuRequestCopyWith(_MenuRequest value, $Res Function(_MenuRequest) _then) = __$MenuRequestCopyWithImpl;
 @override @useResult
 $Res call({
- List<DateTime> days, Nutrition goals, List<DiaryMeal> kept, Diet? diet, bool isHealthyOnly, bool cooksAhead, int variant
+ List<DateTime> days, Nutrition goals, List<DiaryMeal> kept, Diet? diet, bool isHealthyOnly, bool cooksAhead, Set<String>? pantryIds, int variant
 });
 
 
@@ -313,7 +329,7 @@ class __$MenuRequestCopyWithImpl<$Res>
 
 /// Create a copy of MenuRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? days = null,Object? goals = null,Object? kept = null,Object? diet = freezed,Object? isHealthyOnly = null,Object? cooksAhead = null,Object? variant = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? days = null,Object? goals = null,Object? kept = null,Object? diet = freezed,Object? isHealthyOnly = null,Object? cooksAhead = null,Object? pantryIds = freezed,Object? variant = null,}) {
   return _then(_MenuRequest(
 days: null == days ? _self._days : days // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,goals: null == goals ? _self.goals : goals // ignore: cast_nullable_to_non_nullable
@@ -321,7 +337,8 @@ as Nutrition,kept: null == kept ? _self._kept : kept // ignore: cast_nullable_to
 as List<DiaryMeal>,diet: freezed == diet ? _self.diet : diet // ignore: cast_nullable_to_non_nullable
 as Diet?,isHealthyOnly: null == isHealthyOnly ? _self.isHealthyOnly : isHealthyOnly // ignore: cast_nullable_to_non_nullable
 as bool,cooksAhead: null == cooksAhead ? _self.cooksAhead : cooksAhead // ignore: cast_nullable_to_non_nullable
-as bool,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
+as bool,pantryIds: freezed == pantryIds ? _self._pantryIds : pantryIds // ignore: cast_nullable_to_non_nullable
+as Set<String>?,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

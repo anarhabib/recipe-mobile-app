@@ -14,6 +14,7 @@ import 'package:mise/core/widgets/sheet_grab.dart';
 import 'package:mise/core/widgets/switch_row.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_menu_heading.dart';
+import 'package:mise/features/nutrition/presentation/widgets/week_menu_pantry_row.dart';
 import 'package:mise/features/planner/data/menu_choices_store.dart';
 import 'package:mise/features/planner/domain/services/plan_days.dart';
 import 'package:mise/features/recipes/data/healthy_only.dart';
@@ -62,6 +63,7 @@ class WeekMenuSheet extends ConsumerWidget {
             isOn: choices.cooksAhead,
             onTap: store.toggleCooksAhead,
           ),
+          const WeekMenuPantryRow(),
           HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),
             onTap: ref.read(healthyOnlyProvider.notifier).toggle,

@@ -13,5 +13,8 @@ abstract class MenuChoices with _$MenuChoices {
 
     /// Whether a dinner is also the next day's lunch.
     @Default(true) bool cooksAhead,
+
+    /// Whether dishes made with what is at home come first.
+    @Default(false) bool usesPantry,
   }) = _MenuChoices;
 }

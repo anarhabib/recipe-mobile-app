@@ -17,7 +17,8 @@ mixin _$MenuChoices {
 
 /// Null means every dish.
  Diet? get diet;/// Whether a dinner is also the next day's lunch.
- bool get cooksAhead;
+ bool get cooksAhead;/// Whether dishes made with what is at home come first.
+ bool get usesPantry;
 /// Create a copy of MenuChoices
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,20 +30,20 @@ $MenuChoicesCopyWith<MenuChoices> get copyWith => _$MenuChoicesCopyWithImpl<Menu
 @override
 bool operator ==(Object other) {
   final _this = this as MenuChoices;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MenuChoices&&(identical(other.diet, _this.diet) || other.diet == _this.diet)&&(identical(other.cooksAhead, _this.cooksAhead) || other.cooksAhead == _this.cooksAhead));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MenuChoices&&(identical(other.diet, _this.diet) || other.diet == _this.diet)&&(identical(other.cooksAhead, _this.cooksAhead) || other.cooksAhead == _this.cooksAhead)&&(identical(other.usesPantry, _this.usesPantry) || other.usesPantry == _this.usesPantry));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MenuChoices;
-  return Object.hash(runtimeType,_this.diet,_this.cooksAhead);
+  return Object.hash(runtimeType,_this.diet,_this.cooksAhead,_this.usesPantry);
 }
 
 @override
 String toString() {
   final _this = this as MenuChoices;
-  return 'MenuChoices(diet: ${_this.diet}, cooksAhead: ${_this.cooksAhead})';
+  return 'MenuChoices(diet: ${_this.diet}, cooksAhead: ${_this.cooksAhead}, usesPantry: ${_this.usesPantry})';
 }
 
 
@@ -53,7 +54,7 @@ abstract mixin class $MenuChoicesCopyWith<$Res>  {
   factory $MenuChoicesCopyWith(MenuChoices value, $Res Function(MenuChoices) _then) = _$MenuChoicesCopyWithImpl;
 @useResult
 $Res call({
- Diet? diet, bool cooksAhead
+ Diet? diet, bool cooksAhead, bool usesPantry
 });
 
 
@@ -70,10 +71,11 @@ class _$MenuChoicesCopyWithImpl<$Res>
 
 /// Create a copy of MenuChoices
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? diet = freezed,Object? cooksAhead = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? diet = freezed,Object? cooksAhead = null,Object? usesPantry = null,}) {
   return _then(MenuChoices(
 diet: freezed == diet ? _self.diet : diet // ignore: cast_nullable_to_non_nullable
 as Diet?,cooksAhead: null == cooksAhead ? _self.cooksAhead : cooksAhead // ignore: cast_nullable_to_non_nullable
+as bool,usesPantry: null == usesPantry ? _self.usesPantry : usesPantry // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Diet? diet,  bool cooksAhead)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Diet? diet,  bool cooksAhead,  bool usesPantry)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MenuChoices() when $default != null:
-return $default(_that.diet,_that.cooksAhead);case _:
+return $default(_that.diet,_that.cooksAhead,_that.usesPantry);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.diet,_that.cooksAhead);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Diet? diet,  bool cooksAhead)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Diet? diet,  bool cooksAhead,  bool usesPantry)  $default,) {final _that = this;
 switch (_that) {
 case _MenuChoices():
-return $default(_that.diet,_that.cooksAhead);case _:
+return $default(_that.diet,_that.cooksAhead,_that.usesPantry);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.diet,_that.cooksAhead);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Diet? diet,  bool cooksAhead)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Diet? diet,  bool cooksAhead,  bool usesPantry)?  $default,) {final _that = this;
 switch (_that) {
 case _MenuChoices() when $default != null:
-return $default(_that.diet,_that.cooksAhead);case _:
+return $default(_that.diet,_that.cooksAhead,_that.usesPantry);case _:
   return null;
 
 }
@@ -215,13 +217,15 @@ return $default(_that.diet,_that.cooksAhead);case _:
 
 
 class _MenuChoices implements MenuChoices {
-  const _MenuChoices({this.diet, this.cooksAhead = true});
+  const _MenuChoices({this.diet, this.cooksAhead = true, this.usesPantry = false});
   
 
 /// Null means every dish.
 @override final  Diet? diet;
 /// Whether a dinner is also the next day's lunch.
 @override@JsonKey() final  bool cooksAhead;
+/// Whether dishes made with what is at home come first.
+@override@JsonKey() final  bool usesPantry;
 
 /// Create a copy of MenuChoices
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +237,18 @@ _$MenuChoicesCopyWith<_MenuChoices> get copyWith => __$MenuChoicesCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MenuChoices&&(identical(other.diet, diet) || other.diet == diet)&&(identical(other.cooksAhead, cooksAhead) || other.cooksAhead == cooksAhead));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MenuChoices&&(identical(other.diet, diet) || other.diet == diet)&&(identical(other.cooksAhead, cooksAhead) || other.cooksAhead == cooksAhead)&&(identical(other.usesPantry, usesPantry) || other.usesPantry == usesPantry));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,diet,cooksAhead);
+    return Object.hash(runtimeType,diet,cooksAhead,usesPantry);
 }
 
 @override
 String toString() {
-    return 'MenuChoices(diet: $diet, cooksAhead: $cooksAhead)';
+    return 'MenuChoices(diet: $diet, cooksAhead: $cooksAhead, usesPantry: $usesPantry)';
 }
 
 
@@ -255,7 +259,7 @@ abstract mixin class _$MenuChoicesCopyWith<$Res> implements $MenuChoicesCopyWith
   factory _$MenuChoicesCopyWith(_MenuChoices value, $Res Function(_MenuChoices) _then) = __$MenuChoicesCopyWithImpl;
 @override @useResult
 $Res call({
- Diet? diet, bool cooksAhead
+ Diet? diet, bool cooksAhead, bool usesPantry
 });
 
 
@@ -272,10 +276,11 @@ class __$MenuChoicesCopyWithImpl<$Res>
 
 /// Create a copy of MenuChoices
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? diet = freezed,Object? cooksAhead = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? diet = freezed,Object? cooksAhead = null,Object? usesPantry = null,}) {
   return _then(_MenuChoices(
 diet: freezed == diet ? _self.diet : diet // ignore: cast_nullable_to_non_nullable
 as Diet?,cooksAhead: null == cooksAhead ? _self.cooksAhead : cooksAhead // ignore: cast_nullable_to_non_nullable
+as bool,usesPantry: null == usesPantry ? _self.usesPantry : usesPantry // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

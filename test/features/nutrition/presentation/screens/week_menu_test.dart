@@ -13,6 +13,7 @@ import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
 import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_menu_day.dart';
 import 'package:mise/features/nutrition/presentation/widgets/week_menu_row.dart';
+import 'package:mise/features/pantry/presentation/screens/pantry_screen.dart';
 
 import '../../../../app/open_app.dart';
 
@@ -139,6 +140,30 @@ void main() {
     expect(jsonDecode(phone.read(StoreKey.menuChoices) ?? ''), {
       'diet': 'vegetarian',
       'cooks_ahead': false,
+      'uses_pantry': false,
     });
+  });
+
+  testWidgets('a menu from what is at home says what is missing', (
+    tester,
+  ) async {
+    final phone = MemoryLocalStore({StoreKey.pantry: '["egg","onion"]'});
+    await _openDiary(tester, phone: phone);
+    await _tap(tester, find.text('Menyu qur'));
+    await _tap(tester, find.text('Evdəkilərdən qur'));
+    await _tap(tester, find.text('Menyunu qur'));
+
+    // 7 breakfasts, 1 lunch and 7 dinners are cooked; 6 lunches are ready.
+    expect(find.textContaining('məhsul çatmır'), findsNWidgets(15));
+  });
+
+  testWidgets('with nothing at home the switch opens that list', (
+    tester,
+  ) async {
+    await _openDiary(tester);
+    await _tap(tester, find.text('Menyu qur'));
+    await _tap(tester, find.text('Evdəkilərdən qur'));
+
+    expect(find.byType(PantryScreen), findsOneWidget);
   });
 }

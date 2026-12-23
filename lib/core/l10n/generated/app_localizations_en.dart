@@ -2270,6 +2270,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Dinner is also tomorrow\'s lunch';
 
   @override
+  String get weekMenuPantry => 'Use what\'s at home';
+
+  @override
+  String weekMenuPantryMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dishes with the $count things at home come first',
+      one: 'Dishes with the 1 thing at home come first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuPantryEmpty => 'First pick what you have at home';
+
+  @override
   String get weekMenuKeeps =>
       'What you have planned stays. Only the empty places are filled.';
 

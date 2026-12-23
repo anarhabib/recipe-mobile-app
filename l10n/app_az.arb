@@ -2847,6 +2847,24 @@
   "@weekMenuCookAheadMore": {
     "description": "Explains the switch \"Cook once, eat twice\"."
   },
+  "weekMenuPantry": "Evdəkilərdən qur",
+  "@weekMenuPantry": {
+    "description": "Switch: the week menu prefers dishes made with what is at home."
+  },
+  "weekMenuPantryMore": "{count, plural, other{Evdəki {count} məhsulla bişənlər önə keçir}}",
+  "@weekMenuPantryMore": {
+    "description": "Under the switch \"Use what's at home\": how many ingredients are at home.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "weekMenuPantryEmpty": "Əvvəlcə evdə olanları seç",
+  "@weekMenuPantryEmpty": {
+    "description": "Under the same switch while nothing is marked as being at home. A tap opens that list."
+  },
   "weekMenuKeeps": "Artıq planladığın yeməklər yerində qalır, yalnız boş yerlər dolur.",
   "@weekMenuKeeps": {
     "description": "Under the choices of the week menu."

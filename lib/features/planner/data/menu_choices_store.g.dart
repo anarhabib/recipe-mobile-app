@@ -47,7 +47,7 @@ final class MenuChoicesStoreProvider
   }
 }
 
-String _$menuChoicesStoreHash() => r'f149b9a63dad410334c6e446423baa289303d702';
+String _$menuChoicesStoreHash() => r'5fa59572554d9b93f976f13641a6233f577a45d5';
 
 /// The user's choices for the week menu, saved on the phone for the next
 /// one.

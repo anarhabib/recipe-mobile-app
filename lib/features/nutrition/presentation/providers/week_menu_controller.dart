@@ -45,6 +45,7 @@ class WeekMenuController extends _$WeekMenuController {
 
     final days = PlanDays.menuDays(ref.read(todayProvider));
     final choices = ref.read(menuChoicesStoreProvider);
+    final pantryIds = ref.read(pantryStoreProvider);
     _request = MenuRequest(
       days: days,
       goals: ref.read(dailyGoalsStoreProvider).asNutrition,
@@ -52,6 +53,7 @@ class WeekMenuController extends _$WeekMenuController {
       diet: choices.diet,
       isHealthyOnly: ref.read(healthyOnlyProvider),
       cooksAhead: choices.cooksAhead,
+      pantryIds: choices.usesPantry && pantryIds.isNotEmpty ? pantryIds : null,
       // Next week starts with another menu than this week.
       variant: days.first.millisecondsSinceEpoch ~/ _dayLength,
     );
@@ -83,6 +85,7 @@ class WeekMenuController extends _$WeekMenuController {
       kept: request.kept,
       items: _builder.build(),
       variant: request.variant,
+      pantryIds: request.pantryIds,
     );
   }
 

@@ -25,6 +25,10 @@ abstract class MenuRequest with _$MenuRequest {
     /// Whether a dinner is also the next day's lunch.
     @Default(true) bool cooksAhead,
 
+    /// What is at home, when dishes made with it should come first. Null
+    /// when that doesn't matter.
+    Set<String>? pantryIds,
+
     /// Another number gives another menu; the same one the same menu.
     @Default(0) int variant,
   }) = _MenuRequest;

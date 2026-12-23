@@ -33,6 +33,9 @@ class MenuCost {
   static const _halfHourTooLong = 1.5;
   static const _perExtraServing = 0.6;
 
+  /// Six more things to buy weigh less than eating the same dinner again.
+  static const _toBuy = 1;
+
   /// Longest cooking times that cost nothing, in minutes.
   static const _workdayBreakfast = 30;
   static const _workdayMain = 60;
@@ -73,19 +76,22 @@ class MenuCost {
   }
 
   /// The cost of eating [recipe] for [task], whatever else the day has.
-  /// [timesElsewhere] is how often the rest of the menu has it already.
+  /// [timesElsewhere] is how often the rest of the menu has it already, and
+  /// [missingCount] how many of its ingredients should have been at home.
   double ofDish(
     Recipe recipe,
     MenuTask task, {
     required double servings,
     required int timesElsewhere,
+    int missingCount = 0,
   }) {
     final again = task.isBreakfast ? _breakfastAgain : _mainAgain;
     final minutesOver = max(0, recipe.timeMinutes - _minutesFor(task));
 
     return again * timesElsewhere +
         _halfHourTooLong * minutesOver / 30 +
-        _perExtraServing * (servings - 1);
+        _perExtraServing * (servings - 1) +
+        _toBuy * missingCount;
   }
 
   static int _minutesFor(MenuTask task) {
