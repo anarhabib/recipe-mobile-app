@@ -160,6 +160,41 @@ stays fit (at most 500 kcal and at least 15 g of protein).
 | Tres leches cake (`tres-leches-cake`) | [patijinich.com](https://patijinich.com/tres_leches_cake/) | Ingredient lines are restated from the page text we read, not copied word for word. Weights: 9 eggs = 9 pieces (50 g each); 1 cup sugar = 200 g; 2 cups flour = 250 g; 14 oz condensed milk = 397 g; 12 oz evaporated milk = 354 g; 1 cup milk = 240 g; 2 cups cream = 476 g; 1/4 cup confectioners sugar = 30 g. The two tablespoons of vanilla (cake and sauce) = 25.2 g in one entry. Vanilla extract has alcohol, so no halal tag. The butter for the pan is not listed (not eaten). We make 12 pieces, the top of the page's 10 to 12. The page shows no nutrition. |
 | Flan napolitano (`flan-napolitano`) | [patijinich.com](https://patijinich.com/flan-napolitano/) | Ingredient lines are restated from the page text we read, not copied word for word. Weights: 1 1/4 cups sugar = 250 g; 14 oz condensed milk = 397 g; 12 oz evaporated milk = 354 g; 4 eggs = 4 pieces; 1 tbsp vanilla = 12.6 g (alcohol, so no halal tag); 4 oz cream cheese = 113 g. We use 170 ml ramekins for the page's 6-ounce ones. We set the bake timer to 45 minutes, the low end of the page's 45 to 50. The page shows no nutrition. |
 
+### More recipes, batch 7 (2026-12-23)
+
+| Recipe | Source | What we changed |
+|---|---|---|
+| Pumpkin risotto (`pumpkin-risotto`) | [giallozafferano.com](https://www.giallozafferano.com/recipes/pumpkin-risotto.html) | White wine (60 g) removed (no alcohol). Carnaroli replaced by medium-grain rice (true equivalent). Onion 1 piece (110 g) for 100 g. Olive oil 1 tbsp estimated (14 g). Ingredient lines as read from the page summary. |
+| Strawberry panna cotta (`panna-cotta-strawberry`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/strawberry-panna-cotta) | Vanilla pod omitted (no vanilla pod in our list). Double cream = heavy cream. Gelatine 3 leaves = 9 g (estimate). Cornflour = cornstarch. Sugar total 150 g. Ingredient lines as read from the page summary. |
+| Eggplant rollatini (`eggplant-rollatini`) | [loveandlemons.com](https://loveandlemons.com/eggplant-rollatini) | Marinara sauce replaced by canned tomatoes (no marinara id). Lemon zest omitted. Red pepper flakes = cayenne 1 g. Eggplant 600 g for 2 large. Ingredient lines as read from the page summary. |
+| Lemon courgette risotto (`lemon-risotto`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/courgette-lemon-risotto) | Stock cube + 1 litre water = 1000 g vegetable broth. Lemon thyme sprigs replaced by dried thyme 1 g. Creme fraiche replaced by sour cream (closest). Ingredient lines as read from the page summary. |
+| Gnocchi alla sorrentina (`gnocchi-sorrentina`) | [sbs.com.au](https://www.sbs.com.au/food/recipes/gnocchi-sorrentina) | Flour 130 g (mid of 110-150 g). Shallot 30 g. Basil handful = 10 g (estimate). Gnocchi made from scratch (not the potato-gnocchi product). Ingredient lines as read from the page. |
+| Almond biscotti (`almond-biscotti`) | [sbs.com.au](https://www.sbs.com.au/food/recipes/almond-biscotti) | Cups converted: caster sugar 1/2 cup = 100 g, egg 1 piece = 50 g, vanilla 2 tsp = 10 g, flour 3/4 cup = 94 g, baking powder 1/2 tsp = 3 g, almonds 1/2 cup = 60 g. Vanilla extract contains alcohol, so the dish is not tagged halal. Ingredient lines as read from the page. |
+| Polenta with mushrooms (`mushroom-polenta`) | [patient.info](https://patient.info/recipes/vegetarian-recipes/polenta-with-mushrooms) | Red wine removed (no alcohol). Dried porcini omitted (no id). Garlic 1 tbsp = 3 cloves (9 g). Water 1200 g in total. Oil 60 ml = 54 g. Servings 4 is ours. Ingredient lines as read from the page. |
+| Zucchini frittata with basil (`zucchini-frittata-basil`) | [sydneymarkets.com.au](https://www.sydneymarkets.com.au/recipes-and-produce/recipes/zucchini-basil-and-parmesan-frittata.html) | Photo shows a frittata with mint; mint is not in this recipe. Cream 1/2 cup = 120 g. Parmesan 1/2 cup = 50 g (estimate). Basil 1/4 cup chopped plus extra = 15 g. Ingredient lines verbatim as on the page. |
+| Classic creamy coleslaw (`classic-coleslaw`) | [loveandlemons.com](https://www.loveandlemons.com/coleslaw-recipe/) | Celery seeds have no id and are left out. Dijon mustard is our mustard. Carrots are 2 pieces. Mayonnaise 0.75 cup is about 13 tbsp. Red onion is our onion. Chilling time added to time_minutes. |
+| Waldorf salad (`waldorf-salad`) | [loveandlemons.com](https://www.loveandlemons.com/waldorf-salad/) | Servings set to 4 to match the page nutrition. Honey 1 tsp is 0.35 tbsp. Walnuts used (pecans not listed). Celery leaves garnish left out. Greek yogurt is strained-yogurt. Black pepper amount is ours. |
+| Snickerdoodle cookies (`snickerdoodles`) | [loveandlemons.com](https://www.loveandlemons.com/snickerdoodle-recipe) | Vanilla extract removed (halal: it contains alcohol). Cream of tartar has no id: baking powder 6 g used as the closest equivalent. Sugar 1¼ cups + 3 tbsp = 288 g. Flour 2¾ cups = 344 g. |
+| Crispy onion rings (`onion-rings`) | [bbcgoodfoodme.com](https://bbcgoodfoodme.com/recipes/onion-rings) | Groundnut oil replaced by sunflower oil; we list only the oil eaten, about 40 g (estimate). Self-raising flour = flour 150 g + baking powder 6 g. Sparkling water = water. Salt 2 g is ours ("season generously"). Calories: with the 40 g oil estimate ours is about 473 kcal per serving (about 290 without the oil); the page 348 kcal probably does not count the frying oil, so the gap is from our oil estimate. |
+| Strawberry shortcake (`strawberry-shortcake`) | [loveandlemons.com](https://www.loveandlemons.com/strawberry-shortcake/?lctg=xo6v4wzw) | Vanilla extract (¼ tsp in the cream) removed for halal. Cane sugar = sugar. Sugar 50 g + 37 g = 88 g. Milk is counted once, brushing included. |
+| Zucchini bread (`zucchini-bread`) | [loveandlemons.com](https://www.loveandlemons.com/zucchini-bread-recipe/) | Vanilla extract (1 tbsp) removed for halal. Vegetable oil = sunflower oil. Walnuts 1 cup + topping = 150 g. Cane sugar = sugar. |
+| Jalapeño hush puppies (`hush-puppies`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/jalapeno-hushpuppies-recipe-1921071) | Peanut oil replaced by sunflower oil; 40 g of oil eaten is our estimate. Self-rising cornmeal and flour = cornmeal + flour + baking powder 8 g. Creamed corn = canned corn (closest id). Fresh jalapeños, 7 pieces (about 3/4 cup). Chili sauce dip left out (optional). |
+| Chocolate layer cake (`chocolate-layer-cake`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/chocolate-layer-cake-with-swiss-buttercream-and-ganache-13154605) | Vanilla extract (2 tsp in the cake, 2 tsp in the frosting) removed for halal. Servings set to 12. Pan butter and flour not counted. Semisweet chocolate = dark chocolate. Cake amounts: 12 tbsp butter = 170 g. |
+| Cherry lattice pie (`cherry-lattice-pie`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/lattice-top-cherry-pie-8854144.amp) | Almond extract removed (no id, alcohol-based flavouring). Lemon zest has no id: lemon juice 15 g only. Fresh cherries = sweet cherries 1021 g (2 1/4 lb pitted). Sugar 25 g + 150 g + coarse sugar 10 g = 185 g. Shortening 1/4 cup = 50 g. Servings set to 8. |
+| Biscuits and turkey gravy (`biscuits-and-gravy`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/trisha-yearwood/black-pepper-biscuits-and-sausage-gravy-2816062) | Breakfast sausage with sage replaced by minced turkey 454 g (no pork); sage has no id and is left out. Sunflower oil 10 g added to brown the lean turkey (ours). Milk 1 1/2 cups = 360 g. Flour 281 g + 24 g = 305 g. Salt in biscuits and gravy = 8 g total (ours). Heavy cream 3 tbsp used for brushing. Servings set to 12. |
+| Grilled cheese sandwich (`grilled-cheese`) | [deliciousmagazine.co.uk](https://deliciousmagazine.co.uk/recipes/grilled-cheese-sandwich) | Sourdough = white bread 60 g (closest id). Cheese 125 g = cheddar 75 g + edam 50 g. Butter 20 g is our estimate. English mustard (to serve) and the beer suggestion left out (halal, and optional). |
+| Chicken pot pie (`chicken-pot-pie`) | [deliciousmagazine.co.uk](https://www.deliciousmagazine.co.uk/recipes/chicken-and-vegetable-pot-pie/) | Whole 1.75 kg chicken replaced by 600 g boneless chicken thigh (meat yield, ours). Lard = vegetable shortening 90 g (no lard id). Fresh thyme sprig = dried thyme 1 g. White pepper = black pepper. Water 1500 ml for poaching (about 400 ml kept), plus 50 ml pastry water. Pie funnel omitted. Baby carrots + 1 large carrot = 5 carrots. |
+| Philly cheesesteak (`philly-cheesesteak`) | [foodnetwork.com](https://www.foodnetwork.com/recipes/philly-cheese-steak-2119016.amp) | Vegetable oil 6 tbsp: we list 40 g eaten (estimate), not the whole 82 g. Rib eye = beef steak 720 g. Crusty Italian rolls = white bread 260 g (closest id). White American cheese = processed cheese 120 g. Steak seasoning left out (optional). |
+| Yayla soup (`yayla-corbasi`) | [yemek.com](https://yemek.com/tarif/yayla-corbasi-6/) | Wheat (buğday) has no id: cooked-bulgur used as the closest wheat product. Amounts converted: 4 cups water = 950 g; 1 tbsp heaped flour = 10 g; 1 tbsp butter = 14 g; 3 tbsp oil = 41 g; 1.5 cups strained yogurt = 365 g; 1 cup cooked grain about 180 g so 1/2 cup = 90 g; 1/2 cup chickpeas = 82 g. The page says nane without saying fresh or dried; fresh mint, 3 tbsp chopped = 9 g. Salt is from the page. The red flakes on the photo are not in the recipe and were not added. Ingredient lines above are the page text as returned by the fetch, not a raw copy. |
+| Barbunya pilaki (`barbunya-pilaki`) | [yemek.com](https://yemek.com/tarif/tam-olculu-barbunya-pilaki/) | Barbunya beans have no id: dry-kidney-beans used as the closest red-speckled dry bean; the soaking water is not counted. Amounts: 1.5 tsp tomato paste = 0.5 tbsp (8 g); 1 to 1.5 tsp salt = 7.5 g (middle); 1 tsp sugar = 4 g; olive oil 50 ml + 1.5 tbsp for serving = 66 g; 2 to 3 lemon slices = half a lemon; a pinch of dill = 5 g (estimate). The page's optional parsley is not added. Ingredient lines above are the page text as returned by the fetch, not a raw copy. |
+| Arroz con leche (Mexican rice pudding) (`arroz-con-leche`) | [patijinich.com](https://patijinich.com/pati_2020/wprm_print/recipe/21975) | Servings 6 (page says 6 to 8). White rice = long-grain rice (closest id). Cinnamon stick 3 g in total, with ground cinnamon for topping (page option). Vanilla extract is in the recipe, so no halal tag. Raisins and other toppings omitted. Time 50 min is ours (cook 35-40 min plus 5 min simmer). Salt and sugar as on the page. |
+| Mitarashi dango (rice dumplings with sweet soy glaze) (`mitarashi-dango`) | [justonecookbook.com](https://www.justonecookbook.com/mitarashi-dango/) | Joshinko and shiratamako both become rice-flour (no separate ids), about 100 g and 110 g. Mirin removed (no id, and it is alcohol); sweetness comes from sugar. Potato starch = cornstarch. Glaze water 2/3 cup = 160 g and dough water 160 g. Servings 5 skewers as on the page. Soy sauce in tablespoons. |
+| Japanese cotton cheesecake (`japanese-cheesecake`) | [justonecookbook.com](https://www.justonecookbook.com/souffle-japanese-cheesecake/) | Cut into 8 slices (our serving). Apricot glaze omitted (no jam id). Butter for greasing included in the 70 g. Whole lemon 58 g instead of half a large lemon. Milk option not used (cream as on page). Sugar in grams: 4 1/2 Tbsp = 56 g plus 100 g for the egg whites. Cake flour = flour. |
+| Sunomono with cucumber and wakame (`sunomono-cucumber-wakame`) | [justonecookbook.com](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/) | Rice vinegar = wine vinegar 60 g (no rice vinegar id). Salt in grams (table salt weight, about half of the Diamond Crystal volume, as the page allows), total 4 g. Soy sauce 1/2 tsp = 0.2 Tbsp. Sesame 5 g. Optional crab, octopus and shirasu omitted. Time as on the page. |
+| Elote (Mexican street corn) (`elote-mexican-street-corn`) | [loveandlemons.com](https://www.loveandlemons.com/elote-recipe/) | Cotija = queso fresco (no cotija id; closest soft fresh cheese). Corn 360 g of kernels for 4 ears (estimate). Mayonnaise 1/3 cup = 5 Tbsp. Lime juice and zest from 1 lime (65 g). Salt to taste = 1 g (ours). Chili powder 1/2 tsp = 2 g. Time 30 min as on the page. Our total is about 40 % above the page's 162 kcal per ear (ours 231 per serving). The page does not say what it counted, so we keep our own conversion (360 g corn, 5 Tbsp mayonnaise). |
+| Chicken enchiladas verdes (green tomatillo sauce) (`chicken-enchiladas-verdes`) | [patijinich.com](https://patijinich.com/enchiladas_in_a_green_tomatillo_sauce/) | Servings 6 (page 6 to 8). Serrano = jalapeño (closest id, 2 pieces). Water for simmering and blending not given on the page: 500 g (ours). Tomatillos 2 lb = 907 g. Mexican cream = heavy cream (page allows). Cilantro 1 cup = 16 g, white onion 1/4 + 1/3 cup = 0.9 onion. Frying oil: 30 g estimated as eaten, plus 14 g sauce oil = 44 g. Cooked chicken = cooked chicken breast. Salt 1 tsp kosher = 5 g. Page says cook 50 min, our time 70 min includes prep. |
+| Kakiage (shrimp and vegetable fritters) (`kakiage-shrimp-vegetable`) | [justonecookbook.com](https://justonecookbook.com/kakiage-don-recipe) | The page is for kakiage-don (served on rice). We serve the fritters alone, as the photo shows, so no rice is counted: the calories will be lower than the page. Gobo omitted (no id). Mitsuba = parsley (closest). Sake omitted (alcohol). Toasted sesame oil omitted. Frying oil: 40 g estimated as eaten (the rest stays in the pan). Shrimp 100 g for 10 small. Water 100 g = iced water. Salt 0.5 g. |
+
 ### National dishes from azerbaijan.az
 
 Added on 2026-12-23. The state portal gives a norm for one portion, so four
@@ -425,6 +460,19 @@ raw unless the name says cooked. Open one at
 | Molasses (`molasses`) | 168820 |
 | Sweetened condensed milk (`condensed-milk`) | 171275 |
 | Evaporated milk (`evaporated-milk`) | 171276 |
+| Gelatin (`gelatin`) | 169599 |
+| Strawberries (`strawberries`) | 167762 |
+| Ricotta (`ricotta`) | 170851 |
+| Grapes (`grapes`) | 174683 |
+| Canned sweet corn (`canned-corn`) | 169214 |
+| Cocoa powder (`cocoa`) | 169593 |
+| Vegetable shortening (`shortening`) | 173584 |
+| Sweet cherries (`sweet-cherries`) | 171719 |
+| Edam (`edam`) | 173419 |
+| Leek (`leek`) | 169246 |
+| Processed cheese (`processed-cheese`) | 171290 |
+| Cooked bulgur (`cooked-bulgur`) | 170287 |
+| Orange (`orange`) | 169097 |
 
 ## Saturates, sugars and salt
 
@@ -664,10 +712,23 @@ portions in that file.
 | Molasses (`molasses`) | 168820 |  |
 | Sweetened condensed milk (`condensed-milk`) | 171275 |  |
 | Evaporated milk (`evaporated-milk`) | 171276 |  |
+| Gelatin (`gelatin`) | 169599 |  |
+| Strawberries (`strawberries`) | 167762 |  |
+| Ricotta (`ricotta`) | 170851 |  |
+| Grapes (`grapes`) | 174683 |  |
+| Canned sweet corn (`canned-corn`) | 169214 |  |
+| Cocoa powder (`cocoa`) | 169593 |  |
+| Vegetable shortening (`shortening`) | 173584 |  |
+| Sweet cherries (`sweet-cherries`) | 171719 |  |
+| Edam (`edam`) | 173419 |  |
+| Leek (`leek`) | 169246 |  |
+| Processed cheese (`processed-cheese`) | 171290 |  |
+| Cooked bulgur (`cooked-bulgur`) | 170287 |  |
+| Orange (`orange`) | 169097 |  |
 
 ## Ingredients that no recipe uses
 
-`ingredients.json` has 219 more, for the users' own meals. Anar corrected
+`ingredients.json` has 206 more, for the users' own meals. Anar corrected
 some of the names and accepted the rest (2026-12-20).
 
 - **Numbers:** `tool/usda_values.dart` takes them from USDA SR Legacy (April

@@ -192,6 +192,36 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | gingerbread-cookies.jpg | [Gingerbread](https://www.flickr.com/photos/84395561@N00/332558903) | James | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | tres-leches-cake.jpg | [Tres Leches Cake (2)](https://www.flickr.com/photos/47854142@N04/5183215671) | Hungry Dudes | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | flan-napolitano.jpg | [Flan Napolitano “traditional flan made with grandparents’ recipe”, Restaurante Kinich, Izamal, Yucatan, Mexico](https://www.flickr.com/photos/41980486@N07/51099735846) | Sharon Hahn Darlin | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| pumpkin-risotto.jpg | [pumpkin risotto](https://www.flickr.com/photos/89882948@N05/50715514932) | Oliver Tacke | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| panna-cotta-strawberry.jpg | [Panna Cotta](https://www.flickr.com/photos/58862846@N00/353420626) | Sebastian Mary | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| eggplant-rollatini.jpg | [Eggplant rollatini](https://www.flickr.com/photos/96626920@N08/43178430021) | Joey Doll | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| lemon-risotto.jpg | [Lemon Risotto](https://www.flickr.com/photos/68737200@N00/4689021695) | Shoshanah | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| gnocchi-sorrentina.jpg | [Gnocchi Napoli oven-baked with Mozzarella - Solarino AUD18.90](https://www.flickr.com/photos/10559879@N00/3241991271) | Alpha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| almond-biscotti.jpg | [cantuccini casa mia](https://www.flickr.com/photos/94212497@N00/52236124506) | Rosmarie Voegtli | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| mushroom-polenta.jpg | [Mushroom Polenta @ Strada](https://www.flickr.com/photos/24756124@N02/5815533829) | AJ LEON | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| zucchini-frittata-basil.jpg | [Light Zucchini Frittata with Basil and Mint](https://www.flickr.com/photos/8830972@N08/3680593484) | Maggie Hoffman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| classic-coleslaw.jpg | [coleslaw](https://www.flickr.com/photos/15511507@N00/5950941452) | erik forsberg | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| waldorf-salad.jpg | [Waldorf Salad](https://www.flickr.com/photos/10413717@N08/7569733514) | Smabs Sputzer (1956-2017) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| snickerdoodles.jpg | [My signature cookie](https://www.flickr.com/photos/66787975@N00/2151218938) | Jessica Rossi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| onion-rings.jpg | [onion rings](https://www.flickr.com/photos/60944931@N00/9327340095) | waferboard | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| strawberry-shortcake.jpg | [Strawberry Shortcake](https://www.flickr.com/photos/76835148@N00/4675130330) | Lowell Heddings | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| zucchini-bread.jpg | [Homemade zucchini bread for the next morning. #food #foodie #baking #zucchini](https://www.flickr.com/photos/89575217@N00/35580710424) | Sean Hackbarth | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| hush-puppies.jpg | [Jalapeño Hush Puppies.](https://www.flickr.com/photos/76835148@N00/4675594241) | Lowell Heddings | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| chocolate-layer-cake.jpg | [0793](https://www.flickr.com/photos/22179048@N05/4340971781) | Bob Peters | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| cherry-lattice-pie.jpg | [birthday cherry pie](https://www.flickr.com/photos/10343926@N02/5403365089) | timlewisnm | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| biscuits-and-gravy.jpg | [Homemade Biscuits & Gravy](https://www.flickr.com/photos/83886716@N00/3944092303) | Larry Hoffman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| grilled-cheese.jpg | [Tomato Soup Grilled Cheese](https://www.flickr.com/photos/8830972@N08/3407778423) | Maggie Hoffman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| chicken-pot-pie.jpg | [chicken pot pie](https://www.flickr.com/photos/35034346243@N01/6848890395) | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| philly-cheesesteak.jpg | [cheesesteak heaven](https://www.flickr.com/photos/37475039@N04/7184043871) | Phil Denton | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| yayla-corbasi.jpg | [Turkish_soup_Yayla.jpg](https://commons.wikimedia.org/wiki/File:Turkish_soup_Yayla.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| barbunya-pilaki.jpg | [Barbunya_pilakisi.jpg](https://commons.wikimedia.org/wiki/File:Barbunya_pilakisi.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| arroz-con-leche.jpg | [Arroz_con_leche_espolvoreado_con_canela_molida.jpg](https://commons.wikimedia.org/wiki/File:Arroz_con_leche_espolvoreado_con_canela_molida.jpg) | Juan Emilio Prades Bel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| mitarashi-dango.jpg | [Mitarashi dango](https://www.flickr.com/photos/33254058@N08/4190358585) | isaac'licious | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| japanese-cheesecake.jpg | [Japanese Cheesecake](https://www.flickr.com/photos/76526847@N00/2045633327) | Taiwai Yun | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| sunomono-cucumber-wakame.jpg | [Sunomono](https://www.flickr.com/photos/18295242@N00/766282284) | Laurel F | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| elote-mexican-street-corn.jpg | [Mexican Street Corn (Elotes)](https://www.flickr.com/photos/90155432@N02/9714751744) | Scott Veg | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| chicken-enchiladas-verdes.jpg | [Mmm... chicken enchiladas with green salsa and white cheese sauce](https://www.flickr.com/photos/7927684@N03/6036926146) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| kakiage-shrimp-vegetable.jpg | [Kakiage (mixed vegetable and seafood tempura)](https://www.flickr.com/photos/85936780@N00/22925391864) | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 
 The app reads this table for the Photo credits screen in Profile, so keep its four columns, and write the original and the license as links. Tests check every row.
 

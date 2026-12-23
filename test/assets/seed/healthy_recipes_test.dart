@@ -43,6 +43,8 @@ void main() {
       'pico-de-gallo',
       'caponata',
       'meatloaf-roasted-vegetables',
+      'waldorf-salad',
+      'hush-puppies',
     });
     // A lot of salt or saturated fat.
     expect(withNote, {
@@ -89,6 +91,11 @@ void main() {
       'vegetable-pizza',
       'eggplant-parmigiana',
       'japanese-chicken-curry',
+      'pumpkin-risotto',
+      'eggplant-rollatini',
+      'gnocchi-sorrentina',
+      'mushroom-polenta',
+      'chicken-enchiladas-verdes',
     });
     // Healthy isn't the same as low in calories: the bowl has 708 kcal.
     final bowl = healthy.singleWhere((it) => it.id == 'black-bean-bowl');
