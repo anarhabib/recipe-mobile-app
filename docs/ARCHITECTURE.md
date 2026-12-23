@@ -270,6 +270,10 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 **Who may see what (Phase 8)**
 - RLS on `recipes`, `cooked_posts` and their photos follows `visibility` and `status`: the author always; family members for `family`; followers for `followers`; everyone for `public`, and only when `published`. Blocked users see nothing of each other.
 
+**Remixes (built 2026-12-23)**
+- ⋯ on Recipe detail (`RecipeMenu`) → `openRemix` → `RemixMaker` fills the form. Nothing is saved until the user saves. The photo is never copied, and the remix starts as "Yalnız mən".
+- `OwnRecipe.remixOf` (`RemixSource`: the recipe id and the author's `@name`) is in the columns `remix_of` and `remix_handle`. Others get the name from `remix_credit` on the server, never from the column: a blocked, hidden or deleted author is not named.
+
 **Checks, reports and hiding (built 2026-12-23)**
 - **Photo, on the phone:** `FoodCheck` (`own_recipes/data/`) asks the channel `nush/photo_labels` what is in the photo when a recipe is saved for others: `PhotoLabels.kt` (ML Kit, its model is in Google Play services) and `PhotoLabels.swift` (Vision). `FoodLabels` decides. Private photos are never looked at. A phone that can't tell lets the photo pass.
 - **Words, on the server:** the table `blocked_words`. A shared recipe with one is hidden, not refused, because a refused row would stop the sync. `save_public_profile` and a new `@name` are refused (`BadWordsFailure`).
