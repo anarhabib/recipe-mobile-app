@@ -4,6 +4,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Where we are
 
+- **Sign-in page (Anar, 2026-12-23, `claude/project-thread-k4yu96`):** the title stays at the top; the sign-in buttons, fields and links sit at the bottom, in thumb's reach (`LightPage.lowChildren`, laid out by `PageScroll`). With the keyboard open or large text the page scrolls. **To try on a phone.**
 - **Phase:** 5 (nutrition, goals and planner). Its tasks are now numbered in the roadmap: 5.1 to 5.3 are done. Phase 4 ended with the full suite passing.
 - **Basket: remove and clear (Anar, 2026-12-23, `claude/project-thread-iodo9j`):** ingredient rows are `SwipeToRemove` too (`ShoppingItemRow`; `BasketStore.removeIngredient` takes it off every recipe), and a bin in `BasketHeader` empties the list after an ink sheet (`askToClearBasket`); the pantry stays. A planned recipe's removed ingredient is offered again by `PlanToBasketCard`. **To try on a phone;** Anar to read `basketClear`, `basketClearTitle`, `basketClearText`.
 - **Current task:** none. 5.5 Weekly planner (PR #41) and 5.6 Recipes for my goals are done on `claude/project-thread-jnuygi` (made from the cloud like 5.4; Anar tries it on an iPhone since 2026-12-22). 5.4 My own meals was merged (PR #40). The table `own_meals` is in `nush-dev` since 2026-12-22 (`supabase/migrations/20261222201120_own_meals.sql`). Still to test on the emulator or an iPhone: Diary → ‹ › weeks, pick Saturday → Plana; Recipe detail → Plana əlavə et; today's plan → Yedim.
