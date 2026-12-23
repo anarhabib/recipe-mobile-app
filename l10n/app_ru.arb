@@ -696,5 +696,16 @@
   "hiddenReportsMore": "Несколько человек пожаловались. Пока мы не проверим, другие этого не видят.",
   "hiddenRemovedMore": "Мы проверили: это нарушает правила, и другие этого не видят.",
   "profileBadWords": "Здесь есть недопустимое слово. Измените его.",
-  "ownRecipeNoFood": "На фото не видно еды. Выберите другое фото или «Только я»."
+  "ownRecipeNoFood": "На фото не видно еды. Выберите другое фото или «Только я».",
+  "authorFollowThem": "Подпишитесь:",
+  "inviteFriend": "Пригласить друга",
+  "inviteFriendDetail": "Отправьте свою ссылку",
+  "inviteText": "Подпишитесь на меня в Nush, чтобы видеть мои рецепты: {link}",
+  "linkShare": "Отправить ссылку",
+  "linkShareText": "{dish}: {link}",
+  "linkCopiedTitle": "Ссылка скопирована",
+  "linkCopiedText": "Вставьте её в стикер «Ссылка» в Instagram.",
+  "linkFailedTitle": "Ссылка не открылась",
+  "privacyPolicy": "Конфиденциальность",
+  "termsOfUse": "Условия"
 }

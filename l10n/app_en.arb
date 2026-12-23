@@ -696,5 +696,16 @@
   "hiddenReportsMore": "Several people reported this. Others don't see it until we have looked.",
   "hiddenRemovedMore": "We looked: this breaks the rules, so others don't see it.",
   "profileBadWords": "There is a word here that isn't allowed. Change it.",
-  "ownRecipeNoFood": "There is no food in the photo. Pick another one, or choose \"Only me\"."
+  "ownRecipeNoFood": "There is no food in the photo. Pick another one, or choose \"Only me\".",
+  "authorFollowThem": "Follow",
+  "inviteFriend": "Invite a friend",
+  "inviteFriendDetail": "Send your link",
+  "inviteText": "Follow me on Nush to see my recipes: {link}",
+  "linkShare": "Send the link",
+  "linkShareText": "{dish}: {link}",
+  "linkCopiedTitle": "Link copied",
+  "linkCopiedText": "Paste it into Instagram's Link sticker.",
+  "linkFailedTitle": "The link didn't open",
+  "privacyPolicy": "Privacy",
+  "termsOfUse": "Terms"
 }

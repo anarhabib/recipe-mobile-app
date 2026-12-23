@@ -26,7 +26,11 @@ enum Feature {
   pantryIdea('pantry_idea'),
 
   /// Public profiles, following, and recipes for followers (Phase 8).
-  community('community');
+  community('community'),
+
+  /// Links to our website: recipes, invitations, privacy and terms. Off
+  /// until the site is online.
+  webLinks('web_links');
 
   new(this.code);
 

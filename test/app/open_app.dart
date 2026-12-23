@@ -8,6 +8,7 @@ import 'package:mise/app/router/routes.dart';
 import 'package:mise/core/flags/feature.dart';
 import 'package:mise/core/flags/flag_source.dart';
 import 'package:mise/core/l10n/app_locale.dart';
+import 'package:mise/core/links/incoming_links.dart';
 import 'package:mise/core/photos/photo_source.dart';
 import 'package:mise/core/storage/local_store.dart';
 import 'package:mise/core/storage/local_store_provider.dart';
@@ -111,6 +112,8 @@ void usePhone(WidgetTester tester) {
 ///
 /// [accounts] is the server's side of signing in. Null has nobody signed in.
 /// [features] are the switched-on ones; all others are off.
+///
+/// [links] replaces the links that open the app. Null gives none.
 Widget testApp({
   String? language,
   RecipeRepository? recipes,
@@ -138,6 +141,7 @@ Widget testApp({
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
+  IncomingLinks? links,
 }) {
   return ProviderScope(
     retry: (retryCount, error) => null,
@@ -156,6 +160,7 @@ Widget testApp({
         recipes ?? seededRecipeRepository(),
       ),
       photoSourceProvider.overrideWithValue(photos ?? FakePhoto.new),
+      incomingLinksProvider.overrideWithValue(links ?? Stream<Uri>.empty),
       avatarSourceProvider.overrideWithValue((url) => FakePhoto(url, .card)),
       if (photos == null) openingPhotosProvider.overrideWith((ref) => const {}),
       if (language != null)
@@ -245,6 +250,7 @@ Future<void> openApp(
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
   Set<Feature> features = const {},
+  IncomingLinks? links,
 }) async {
   turnOffAnimations(tester);
   await tester.pumpWidget(
@@ -274,6 +280,7 @@ Future<void> openApp(
       labelPhoto: labelPhoto,
       ingredientRequests: ingredientRequests,
       features: features,
+      links: links,
     ),
   );
 

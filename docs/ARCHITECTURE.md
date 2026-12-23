@@ -36,7 +36,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
-| App links (Phase 6) | `app_links` | `nush.pages.dev/r/…` opens the recipe, handled by go_router |
+| App links (Phase 6) | `app_links` | `nush-app.pages.dev/r/…` opens the recipe, handled by go_router |
 | Photos (Phase 8) | `image_picker` | Camera and gallery for user recipes and cooked photos; resize and strip EXIF before upload (§13) |
 | Food check on the phone (Phase 8) | `google_mlkit_image_labeling` | Free, offline, iOS and Android |
 | Subscriptions (Phase 9) | `purchases_flutter` | RevenueCat |
@@ -141,7 +141,7 @@ recipe_app/
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges
 │       └── subscription/         ← Phase 9: plan, paywall, RevenueCat
 ├── supabase/                     ← Phase 4: migrations/ (tables, RLS) and functions/ (Edge Functions, §13)
-├── web/                          ← Phase 6: the nush.pages.dev site on Cloudflare Pages
+├── web/                          ← Phase 6: the nush-app.pages.dev site on Cloudflare Pages
 └── test/                         ← mirrors lib/ exactly
     ├── features/recipes/domain/nutrition_calculator_test.dart
     ├── features/basket/domain/shopping_list_builder_test.dart
@@ -290,4 +290,5 @@ These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): fr
 - Edge Function `revenuecat-webhook` checks RevenueCat's signature header and writes `plan` and `plan_until`.
 
 **Website (Phase 6)**
-- `web/` is plain HTML on Cloudflare Pages: the landing page, privacy policy, terms, `.well-known/apple-app-site-association` and `assetlinks.json`, and the recipe pages (`/r/…`), which read only published public recipes through Supabase's public API.
+- `web/` is plain HTML on Cloudflare Pages, made by `web/build.mjs` (Node, no packages): the landing page, privacy policy, terms, the invitation pages (`/i/<name>`, `/f/<code>`) and the recipe pages (`/r/<id>`). The recipe pages have **only our own recipes**, from the seed: users' recipes are for followers, so none has a public page. The invitation pages ask no server.
+- **Links:** `core/links/` makes them (`NushSite`) and reads them (`LinkPath`); `LinkFollower` (`app/router/`) opens the page above the open one, and after sign-up opens an invitation again. They use `nush://` for now; `.well-known` files for `https://` links wait for the signing keys. Links show in the app only while the switch `web_links` is on.

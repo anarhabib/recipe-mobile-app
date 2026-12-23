@@ -396,7 +396,7 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 
 **Profile rows** (Phase 8 adds them to the middle): Reseptlərim, Ailə (members as round photos, an invite link button, the family's recipes) and "Dostunu dəvət et" (the share sheet with the invite link).
 
-**Recipe web page** (`nush.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
+**Recipe web page** (`nush-app.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
 
 ## 9. Nush Plus (Phase 9)
 

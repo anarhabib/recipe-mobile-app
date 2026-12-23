@@ -2867,4 +2867,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ownRecipeNoFood =>
       'There is no food in the photo. Pick another one, or choose \"Only me\".';
+
+  @override
+  String get authorFollowThem => 'Follow';
+
+  @override
+  String get inviteFriend => 'Invite a friend';
+
+  @override
+  String get inviteFriendDetail => 'Send your link';
+
+  @override
+  String inviteText(String link) {
+    return 'Follow me on Nush to see my recipes: $link';
+  }
+
+  @override
+  String get linkShare => 'Send the link';
+
+  @override
+  String linkShareText(String dish, String link) {
+    return '$dish: $link';
+  }
+
+  @override
+  String get linkCopiedTitle => 'Link copied';
+
+  @override
+  String get linkCopiedText => 'Paste it into Instagram\'s Link sticker.';
+
+  @override
+  String get linkFailedTitle => 'The link didn\'t open';
+
+  @override
+  String get privacyPolicy => 'Privacy';
+
+  @override
+  String get termsOfUse => 'Terms';
 }

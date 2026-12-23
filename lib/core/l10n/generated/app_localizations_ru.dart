@@ -2900,4 +2900,41 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ownRecipeNoFood =>
       'На фото не видно еды. Выберите другое фото или «Только я».';
+
+  @override
+  String get authorFollowThem => 'Подпишитесь:';
+
+  @override
+  String get inviteFriend => 'Пригласить друга';
+
+  @override
+  String get inviteFriendDetail => 'Отправьте свою ссылку';
+
+  @override
+  String inviteText(String link) {
+    return 'Подпишитесь на меня в Nush, чтобы видеть мои рецепты: $link';
+  }
+
+  @override
+  String get linkShare => 'Отправить ссылку';
+
+  @override
+  String linkShareText(String dish, String link) {
+    return '$dish: $link';
+  }
+
+  @override
+  String get linkCopiedTitle => 'Ссылка скопирована';
+
+  @override
+  String get linkCopiedText => 'Вставьте её в стикер «Ссылка» в Instagram.';
+
+  @override
+  String get linkFailedTitle => 'Ссылка не открылась';
+
+  @override
+  String get privacyPolicy => 'Конфиденциальность';
+
+  @override
+  String get termsOfUse => 'Условия';
 }
