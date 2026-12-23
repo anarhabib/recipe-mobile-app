@@ -79,30 +79,26 @@ class _BlurIn extends StatelessWidget {
       animation: animation,
       child: child,
       builder: (context, child) {
-        final time = animation.value;
-        final smooth = AppCurves.smoothOut.transform(time);
-        // The old child, or the new one before it starts: invisible, so it
-        // needs no blur or movement.
-        if (smooth <= 0) return Opacity(opacity: 0, child: child);
-
+        final smooth = AppCurves.smoothOut.transform(animation.value);
         final left = 1 - smooth;
-        final scale = lerpDouble(scaleFrom, 1, smooth);
         final sigma = blur * left;
 
-        final moved = Transform.translate(
-          offset: slideFrom * left,
-          child: Transform.scale(scale: scale ?? 1, child: child),
-        );
-
+        // The same widgets on every frame: adding or removing one would
+        // build the child anew, and its own animations would start again.
         return Opacity(
           opacity: smooth,
-          // A blur of 0 still costs a layer, so it is left out when sharp.
-          child: sigma <= 0
-              ? moved
-              : ImageFiltered(
-                  imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
-                  child: moved,
-                ),
+          child: ImageFiltered(
+            // A blur of 0 still costs a layer, so it is off when sharp.
+            enabled: sigma > 0,
+            imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+            child: Transform.translate(
+              offset: slideFrom * left,
+              child: Transform.scale(
+                scale: lerpDouble(scaleFrom, 1, smooth),
+                child: child,
+              ),
+            ),
+          ),
         );
       },
     );
