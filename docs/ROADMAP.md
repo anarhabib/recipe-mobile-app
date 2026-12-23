@@ -4,7 +4,7 @@ A copy of the roadmap doc (https://claude.ai/artifact/JCWgRKaTQe6Y91vS3m2NYL), u
 
 ## Overview
 
-A Flutter app, iOS first and Android later from the same code, where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
+A Flutter app for iOS and Android from the same code, released on both in parallel, where people browse recipes from many world kitchens, cook them step by step, track their nutrition, and later order the ingredients from Wolt Market. Anar is learning Flutter while building it, so every phase pairs a product goal with a Flutter skill, and every piece of code is explained line by line.
 
 - **Who it is for:** home cooks who want ideas from different cuisines and care about what they eat.
 - **Languages:** Azerbaijani (main), Russian and English, from the first version.
@@ -17,7 +17,7 @@ A Flutter app, iOS first and Android later from the same code, where people brow
 
 These hold for every phase. Check the free limits again when a phase that uses them starts, because they change.
 
-- **iOS first.** Anar works on Windows, so iOS builds and TestFlight uploads run on **Codemagic**'s free personal plan (250 macOS minutes a month, checked 2026-12-19). Android follows from the same code when Anar decides to pay Google Play's one-time 25 $.
+- **iOS and Android in parallel, but not yet** (Anar, 2026-12-23; before this it was iOS first). No release work for now. Anar works on Windows, so iOS builds and TestFlight uploads run on **Codemagic**'s free personal plan (250 macOS minutes a month, checked 2026-12-19). Android comes from the same code, and Google Play needs a one-time 25 $.
 - **Nothing costs money except Apple's 99 $ a year.** Every service starts on its free plan:
   - **Supabase** (accounts, database, photos, Edge Functions): 500 MB database, 1 GB files, 50 000 monthly users, 500 000 Edge Function calls (checked 2026-12-19). A free project pauses after a week without use, which stops mattering once the beta runs.
   - **Cloudflare Pages**: the website, privacy policy, recipe pages and app links at `nush-app.pages.dev`. An own domain (about 10 $ a year) is optional, later.
@@ -39,6 +39,7 @@ These hold for every phase. Check the free limits again when a phase that uses t
 | How to make (cooking mode) | One step per screen with large text, swipe or tap to the next step, a timer per step, the screen kept on while cooking | MVP |
 | Nutrition per recipe | Calories, protein, carbs and fat per serving | MVP |
 | Nutrition diary | Log meals and see daily rings against a goal | MVP |
+| Snacks | Log a single food between meals (a handful of walnuts, two apricots) from the Diary's Add button | v1.1 |
 | My own meals | Add a meal that isn't in the app: name it, pick its ingredients and amounts, and the app calculates calories, protein, carbs and fat. Log it in the diary and use it again | v1.1 |
 | Favorites | Save recipes; works offline | MVP |
 | My pantry | Add ingredients you have at home; they are left out of what to buy | MVP |
@@ -265,7 +266,7 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
 - [ ] **Cooking timer on the iPhone's lock screen** (Anar, 2026-12-20; needs the first iOS build): a Live Activity, a small SwiftUI widget extension that counts down by itself with `Text(timerInterval:)`, also in the Dynamic Island. It starts and stops behind `TimerNotifier`, like the Android card. The first iOS build also has to check `nush/timer_alarm` in `AppDelegate.swift` and the planned alarm from 3.8, which were written without a Mac.
 - [ ] **Sign in with Apple** (moved from 4.6; needs the paid Apple account): its keys, a test on an iPhone, switching on `apple_sign_in`, and taking the app's permission back from Apple when an account is deleted (Apple requires it). Apple requires its own sign-in when an app offers Google, so this comes before the App Store.
 - [ ] **Publish the Google project**, which is in *Testing*: until then only listed test users can sign in (`supabase/README.md`). Anar wants sign-in open to everyone, but left it for last, just before production (2026-12-23).
-- [ ] Beta release through **TestFlight**, built and uploaded by Codemagic (free personal plan, billing off). Google Play internal testing comes later.
+- [ ] Beta release through **TestFlight**, built and uploaded by Codemagic (free personal plan, billing off). Google Play internal testing runs in parallel (Anar, 2026-12-23).
 - **Instagram story cards**, moved here from Phase 3 (Anar, 2026-12-20): the iPhone side can only be tried with an iOS build, and a card is worth little before recipe links exist. They keep their numbers.
 - [ ] **3.9 Share "I cooked it" to Instagram Stories** (Anar's idea, 2026-12-18; design: DESIGN.md §7). After Done in How to make, a share sheet offers the story cards. This task builds the shared parts and the first card:
   - `StoryCard` widgets are drawn at 360 × 640 and saved as a 1080 × 1920 PNG (`RepaintBoundary` → `toImage(pixelRatio: 3)`), off screen, so the picture never depends on the phone's size. Nothing important in the top 80 px or the bottom 110 px: Instagram puts its own buttons there.

@@ -1468,6 +1468,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get diaryAddRecipesText => 'Kəşf et bölməsindən yemək seç';
 
   @override
+  String get diaryAddSnack => 'Qəlyanaltı';
+
+  @override
+  String get diaryAddSnackText => 'Qoz, meyvə, quru meyvə və başqa ərzaq';
+
+  @override
   String get diaryAddOwn => 'Öz yeməyim';
 
   @override

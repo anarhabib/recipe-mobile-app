@@ -1,5 +1,6 @@
 import 'package:mise/core/errors/result.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
 import 'package:mise/features/nutrition/data/own_meal_summaries.dart';
@@ -22,6 +23,7 @@ Future<FoodJoke?> foodJokeToday(Ref ref) async {
   final repository = ref.watch(recipeRepositoryProvider);
   final logs = await ref.watch(mealLogStoreProvider.future);
   final ownMeals = await ref.watch(ownMealSummariesProvider.future);
+  final foods = await ref.watch(allIngredientsProvider.future);
   final recipes = switch (await repository.recipes()) {
     Ok(:final value) => value,
     Err(:final failure) => throw failure,
@@ -31,7 +33,12 @@ Future<FoodJoke?> foodJokeToday(Ref ref) async {
   final meals = [
     for (final log in logs)
       if (log.date == today)
-        ...DiaryCalculator.meals([log], recipes, ownMeals: ownMeals),
+        ...DiaryCalculator.meals(
+          [log],
+          recipes,
+          ownMeals: ownMeals,
+          foods: foods,
+        ),
   ];
 
   return FoodJokePicker.jokeOf(meals, day: today);

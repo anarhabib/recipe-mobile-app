@@ -1569,6 +1569,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get diaryAddRecipesText => 'Выбери блюдо в разделе «Открыть»';
 
   @override
+  String get diaryAddSnack => 'Перекус';
+
+  @override
+  String get diaryAddSnackText => 'Орехи, фрукты, сухофрукты и другое';
+
+  @override
   String get diaryAddOwn => 'Своё блюдо';
 
   @override

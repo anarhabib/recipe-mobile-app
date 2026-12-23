@@ -2263,6 +2263,18 @@ abstract class AppLocalizations {
   /// **'Kəşf et bölməsindən yemək seç'**
   String get diaryAddRecipesText;
 
+  /// No description provided for @diaryAddSnack.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəlyanaltı'**
+  String get diaryAddSnack;
+
+  /// No description provided for @diaryAddSnackText.
+  ///
+  /// In az, this message translates to:
+  /// **'Qoz, meyvə, quru meyvə və başqa ərzaq'**
+  String get diaryAddSnackText;
+
   /// Choice on the Add sheet: put a meal together from ingredients.
   ///
   /// In az, this message translates to:

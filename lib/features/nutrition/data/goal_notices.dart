@@ -4,6 +4,7 @@ import 'package:mise/core/l10n/app_locale.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/utils/clock.dart';
 import 'package:mise/core/utils/today.dart';
+import 'package:mise/features/nutrition/data/all_ingredients.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/goal_notices_on.dart';
 import 'package:mise/features/nutrition/data/goal_notifier_provider.dart';
@@ -14,6 +15,7 @@ import 'package:mise/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:mise/features/nutrition/domain/services/diary_calculator.dart';
 import 'package:mise/features/nutrition/domain/services/goal_day.dart';
 import 'package:mise/features/own_recipes/data/recipes_with_own.dart';
+import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'goal_notices.g.dart';
@@ -64,8 +66,10 @@ class GoalNotices extends _$GoalNotices {
     final logs = await ref.watch(mealLogStoreProvider.future);
     final recipes = await repository.recipes();
     final List<OwnMealSummary> ownMeals;
+    final List<Ingredient> foods;
     try {
       ownMeals = await ref.watch(ownMealSummariesProvider.future);
+      foods = await ref.watch(allIngredientsProvider.future);
     } on Failure {
       return null;
     }
@@ -76,6 +80,7 @@ class GoalNotices extends _$GoalNotices {
           logs.where((log) => log.date == date).toList(),
           value,
           ownMeals: ownMeals,
+          foods: foods,
         ),
       ).calories,
       Err() => null,

@@ -86,7 +86,7 @@ class DiaryAddSheet extends ConsumerWidget {
               child: Text(_title(texts, languageCode), style: AppTypography.h2),
             ),
             const SizedBox(height: AppSpacing.gap6),
-            _Choices(canPhoto: planDay == null && canPhoto),
+            _Choices(isToday: planDay == null, canPhoto: canPhoto),
             if (visible.isNotEmpty)
               OwnMealsOnSheet(
                 meals: visible,
@@ -100,11 +100,12 @@ class DiaryAddSheet extends ConsumerWidget {
   }
 }
 
-/// The ways to add: from recipes, a new own meal, or a photo.
+/// The ways to add: from recipes, a snack, a new own meal, or a photo.
 class _Choices extends StatelessWidget {
-  const new({required this.canPhoto});
+  const new({required this.isToday, required this.canPhoto});
 
-  /// Nobody eats a coming day's plate yet, so planning has no photo.
+  /// Snacks and photos are of what was eaten, so planning has neither.
+  final bool isToday;
   final bool canPhoto;
 
   @override
@@ -124,8 +125,18 @@ class _Choices extends StatelessWidget {
             onTap: () => navigator.pop(const AddFromRecipes()),
           ),
         ),
+        if (isToday)
+          RiseIn(
+            order: 1,
+            child: AddChoiceRow(
+              icon: Icons.eco_outlined,
+              title: texts.diaryAddSnack,
+              text: texts.diaryAddSnackText,
+              onTap: () => navigator.pop(const AddSnack()),
+            ),
+          ),
         RiseIn(
-          order: 1,
+          order: 2,
           child: AddChoiceRow(
             icon: Icons.restaurant_outlined,
             title: texts.diaryAddOwn,
@@ -133,9 +144,9 @@ class _Choices extends StatelessWidget {
             onTap: () => navigator.pop(const AddNewOwnMeal()),
           ),
         ),
-        if (canPhoto)
+        if (isToday && canPhoto)
           RiseIn(
-            order: 2,
+            order: 3,
             child: AddChoiceRow(
               icon: Icons.photo_camera_outlined,
               title: texts.diaryAddPhoto,

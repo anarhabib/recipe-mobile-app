@@ -16,13 +16,22 @@ import 'package:mise/features/recipes/domain/entities/ingredient.dart';
 
 /// Lets the user find any of the server's ingredients by name, in any of
 /// the three languages (`design/screens/OwnMeal.dc.html`, screen 3). Gives
-/// the one tapped, or null.
-Future<Ingredient?> showIngredientPicker(BuildContext context) {
-  return showLightSheet<Ingredient>(context, const IngredientPickerSheet());
+/// the one tapped, or null. Those with an id in [first] lead the list, in
+/// that order.
+Future<Ingredient?> showIngredientPicker(
+  BuildContext context, {
+  List<String> first = const [],
+}) {
+  return showLightSheet<Ingredient>(
+    context,
+    IngredientPickerSheet(first: first),
+  );
 }
 
 class IngredientPickerSheet extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({this.first = const [], super.key});
+
+  final List<String> first;
 
   @override
   ConsumerState<IngredientPickerSheet> createState() =>
@@ -64,7 +73,8 @@ class _IngredientPickerSheetState extends ConsumerState<IngredientPickerSheet> {
                 // Rebuilds only the list while the user types.
                 child: ValueListenableBuilder(
                   valueListenable: _query,
-                  builder: (context, value, _) => _Results(query: value.text),
+                  builder: (context, value, _) =>
+                      _Results(query: value.text, first: widget.first),
                 ),
               ),
             ],
@@ -77,9 +87,10 @@ class _IngredientPickerSheetState extends ConsumerState<IngredientPickerSheet> {
 
 /// The ingredients whose name starts like [query], in the alphabet's order.
 class _Results extends ConsumerWidget {
-  const new({required this.query});
+  const new({required this.query, required this.first});
 
   final String query;
+  final List<String> first;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -89,6 +100,7 @@ class _Results extends ConsumerWidget {
       all,
       query: query,
       languageCode: languageCode,
+      first: first,
     );
     final bottom = MediaQuery.paddingOf(context).bottom;
 

@@ -1547,6 +1547,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryAddRecipesText => 'Pick a dish on Discover';
 
   @override
+  String get diaryAddSnack => 'Snack';
+
+  @override
+  String get diaryAddSnackText => 'Nuts, fruit, dried fruit and more';
+
+  @override
   String get diaryAddOwn => 'My own meal';
 
   @override

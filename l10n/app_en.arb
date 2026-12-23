@@ -361,6 +361,8 @@
   "diaryAddTitle": "What shall we add?",
   "diaryAddRecipes": "From recipes",
   "diaryAddRecipesText": "Pick a dish on Discover",
+  "diaryAddSnack": "Snack",
+  "diaryAddSnackText": "Nuts, fruit, dried fruit and more",
   "diaryAddOwn": "My own meal",
   "diaryAddOwnText": "Put it together from ingredients",
   "ownMealsTitle": "My meals",

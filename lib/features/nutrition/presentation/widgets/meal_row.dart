@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mise/core/l10n/generated/app_localizations.dart';
 import 'package:mise/core/l10n/meal_slot_names.dart';
@@ -6,10 +7,12 @@ import 'package:mise/core/theme/app_spacing.dart';
 import 'package:mise/core/theme/app_typography.dart';
 import 'package:mise/core/widgets/glass_surface.dart';
 import 'package:mise/core/widgets/pressable.dart';
+import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_photo.dart';
 import 'package:mise/features/nutrition/presentation/widgets/meal_servings_text.dart';
+import 'package:mise/features/nutrition/presentation/widgets/unit_word.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
 /// its calories. A tap opens the recipe or the own meal.
@@ -129,7 +132,7 @@ class _Names extends StatelessWidget {
     final texts = AppLocalizations.of(context);
     final slotName = mealSlotName(texts, meal.log.slot);
     final servings = meal.log.servings;
-    final when = switch ((isPlanned, meal.recipe == null)) {
+    final when = switch ((isPlanned, meal.dish is OwnDiaryDish)) {
       (true, _) => texts.diaryPlanSlot(slotName),
       (false, true) => texts.diaryOwnSlot(slotName),
       (false, false) => slotName,
@@ -139,10 +142,15 @@ class _Names extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         Text(
-          // One serving is the usual, so only another amount is named.
-          servings == 1
-              ? when
-              : '$when · ${mealServingsText(texts, servings, languageCode)}',
+          switch (meal.dish) {
+            // A food always says how much of it.
+            FoodDiaryDish(:final ingredient) =>
+              '$when · ${NumberFormat('0.#', languageCode).format(servings)} '
+                  '${unitWord(texts, ingredient.unit)}',
+            // One serving is the usual, so only another amount is named.
+            _ when servings == 1 => when,
+            _ => '$when · ${mealServingsText(texts, servings, languageCode)}',
+          },
           style: AppTypography.micro.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),

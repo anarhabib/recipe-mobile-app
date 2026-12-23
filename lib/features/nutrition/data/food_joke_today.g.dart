@@ -55,4 +55,4 @@ final class FoodJokeTodayProvider
   }
 }
 
-String _$foodJokeTodayHash() => r'17352321e23eafb26dd1b2c164dd6cec0a864133';
+String _$foodJokeTodayHash() => r'0b059a44ad8bd3f076aeac63002a0c3882b28224';

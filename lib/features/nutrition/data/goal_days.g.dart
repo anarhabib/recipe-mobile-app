@@ -61,4 +61,4 @@ final class GoalDaysProvider
   }
 }
 
-String _$goalDaysHash() => r'36ad77a0fea3f9fef98a008d40e2f30d86684f13';
+String _$goalDaysHash() => r'6d76bbd0941de778c33ba45d0cf419d17659ddf9';

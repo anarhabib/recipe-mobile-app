@@ -1,7 +1,9 @@
 import 'package:mise/features/nutrition/domain/entities/diary_dish.dart';
 import 'package:mise/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:mise/features/nutrition/domain/entities/food_joke.dart';
+import 'package:mise/features/nutrition/domain/services/snack_portions.dart';
 import 'package:mise/features/recipes/domain/entities/health_problem.dart';
+import 'package:mise/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:mise/features/recipes/domain/services/healthy_check.dart';
 
 /// Finds the day's joke. There is one a day, about the first meal that
@@ -27,6 +29,13 @@ abstract final class FoodJokePicker {
         summary.lines,
         servings: summary.meal.servings,
       ),
+      // A food's usual portion, so a few squares of chocolate count.
+      FoodDiaryDish(:final ingredient) => HealthyCheck.excessOf([
+        RecipeIngredient(
+          ingredient: ingredient,
+          amount: SnackPortions.defaultAmount(ingredient),
+        ),
+      ], servings: 1),
     };
   }
 

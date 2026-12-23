@@ -19,10 +19,10 @@ abstract class DiaryMeal with _$DiaryMeal {
 
   const new _();
 
-  /// The recipe, or null for an own meal.
+  /// The recipe, or null for an own meal or a food.
   Recipe? get recipe => switch (dish) {
     RecipeDiaryDish(:final recipe) => recipe,
-    OwnDiaryDish() => null,
+    OwnDiaryDish() || FoodDiaryDish() => null,
   };
 
   /// The dish's name as the user reads it. An own meal has only the name
@@ -30,11 +30,13 @@ abstract class DiaryMeal with _$DiaryMeal {
   String nameIn(String languageCode) => switch (dish) {
     RecipeDiaryDish(:final recipe) => recipe.title.resolve(languageCode),
     OwnDiaryDish(:final summary) => summary.meal.name,
+    FoodDiaryDish(:final ingredient) => ingredient.name.resolve(languageCode),
   };
 
   /// True when the numbers are made from a similar food's, shown with ≈.
   bool get isApproximate => switch (dish) {
     RecipeDiaryDish(:final recipe) => recipe.isApproximate,
     OwnDiaryDish(:final summary) => summary.isApproximate,
+    FoodDiaryDish(:final ingredient) => ingredient.isApproximate,
   };
 }
