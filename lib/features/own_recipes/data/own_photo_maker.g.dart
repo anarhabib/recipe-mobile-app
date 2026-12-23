@@ -53,3 +53,54 @@ final class OwnPhotoPickerProvider
 }
 
 String _$ownPhotoPickerHash() => r'0c258c00e7dd625e2f2b98123a4a825cf58f6cff';
+
+/// A provider, because tests have no second thread to do it on.
+
+@ProviderFor(ownPhotoShrinker)
+final ownPhotoShrinkerProvider = OwnPhotoShrinkerProvider._();
+
+/// A provider, because tests have no second thread to do it on.
+
+final class OwnPhotoShrinkerProvider
+    extends
+        $FunctionalProvider<
+          OwnPhotoShrinker,
+          OwnPhotoShrinker,
+          OwnPhotoShrinker
+        >
+    with $Provider<OwnPhotoShrinker> {
+  /// A provider, because tests have no second thread to do it on.
+  OwnPhotoShrinkerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ownPhotoShrinkerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ownPhotoShrinkerHash();
+
+  @$internal
+  @override
+  $ProviderElement<OwnPhotoShrinker> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  OwnPhotoShrinker create(Ref ref) {
+    return ownPhotoShrinker(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OwnPhotoShrinker value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OwnPhotoShrinker>(value),
+    );
+  }
+}
+
+String _$ownPhotoShrinkerHash() => r'ef2e1f3f8e823e73ce403b0b90826143f8cb3c23';

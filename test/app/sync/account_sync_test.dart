@@ -12,8 +12,12 @@ import 'package:mise/features/basket/data/own_items.dart';
 import 'package:mise/features/basket/domain/entities/basket_entry.dart';
 import 'package:mise/features/nutrition/data/daily_goals_store.dart';
 import 'package:mise/features/nutrition/data/meal_log_store.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_dish.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_log.dart';
+import 'package:mise/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:mise/features/nutrition/domain/entities/nutrient.dart';
 import 'package:mise/features/pantry/data/pantry_store.dart';
+import 'package:mise/features/planner/data/meal_plan_store.dart';
 import 'package:mise/features/profile/data/account_store.dart';
 import 'package:mise/features/profile/data/repositories/account_repository_provider.dart';
 import 'package:mise/features/profile/domain/entities/account_change.dart';
@@ -25,6 +29,18 @@ import '../fake_sync_remote.dart';
 
 const _annaId = 'anna-id';
 final SignedInUser _ben = anna.copyWith(id: 'ben-id');
+
+final _plov = MealLog(
+  date: DateTime(2026, 12, 24),
+  slot: MealSlot.dinner,
+  dish: const MealDish.recipe('plov'),
+);
+final _oats = MealLog(
+  date: DateTime(2026, 12, 25),
+  slot: MealSlot.breakfast,
+  dish: const MealDish.own('oats'),
+  servings: 1.5,
+);
 
 /// One container is one start of the app, and a store is one phone.
 void main() {
@@ -126,6 +142,26 @@ void main() {
       app.read(mealLogStoreProvider).value,
     );
     expect(other.read(mealLogStoreProvider).value, hasLength(2));
+  });
+
+  test('the plan made before the first login arrives on another phone, '
+      'and a meal taken off it goes there too', () async {
+    final tablet = MemoryLocalStore();
+    final app = start();
+    app.read(mealPlanStoreProvider.notifier).addAll([_plov, _oats, _plov]);
+    accounts.happen(const UserSignedIn(anna));
+    await pumpEventQueue();
+
+    final other = startAsAnna(tablet);
+    await pumpEventQueue();
+    expect(other.read(mealPlanStoreProvider), [_plov, _oats, _plov]);
+    expect(other.read(mealLogStoreProvider).value, isEmpty);
+
+    app.read(mealPlanStoreProvider.notifier).remove(_oats);
+    await send(app);
+    final later = startAsAnna(tablet);
+    await pumpEventQueue();
+    expect(later.read(mealPlanStoreProvider), [_plov, _plov]);
   });
 
   test('what was removed on one phone goes on the other', () async {

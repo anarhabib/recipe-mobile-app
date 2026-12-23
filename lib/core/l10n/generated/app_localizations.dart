@@ -3997,12 +3997,6 @@ abstract class AppLocalizations {
   /// **'İzləyici'**
   String get authorFollowers;
 
-  /// Under the number of people somebody follows.
-  ///
-  /// In az, this message translates to:
-  /// **'İzləyir'**
-  String get authorFollowing;
-
   /// Above the recipes on a profile.
   ///
   /// In az, this message translates to:
@@ -4326,6 +4320,126 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Şəkildə yemək görünmür. Başqa şəkil seç və ya \"Yalnız mən\" seç.'**
   String get ownRecipeNoFood;
+
+  /// Under how often others cooked somebody's recipes, on their profile.
+  ///
+  /// In az, this message translates to:
+  /// **'Bişirilib'**
+  String get authorCooked;
+
+  /// Over the strip on a recipe that nobody has cooked yet.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunu bişirmisən?'**
+  String get cookedTitle;
+
+  /// How many people cooked a recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} nəfər bişirib}}'**
+  String cookedCount(int count);
+
+  /// The first tile of the strip: adds the user's photo of the dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Mən də bişirdim'**
+  String get cookedMe;
+
+  /// The user's own photo of a cooked dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənin şəklin'**
+  String get cookedPhotoMine;
+
+  /// For screen readers: a photo in the strip.
+  ///
+  /// In az, this message translates to:
+  /// **'@{handle} bişirib'**
+  String cookedPhotoBy(String handle);
+
+  /// On the page with all photos, when more people cooked it than the user sees.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız izlədiyin insanların şəkillərini görürsən.'**
+  String get cookedOnlyFriends;
+
+  /// Button and title: shows the user's photo under the recipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush-da paylaş'**
+  String get cookedShare;
+
+  /// The same button once it is done, and the title of the toast.
+  ///
+  /// In az, this message translates to:
+  /// **'Nush-da paylaşıldı'**
+  String get cookedShared;
+
+  /// The toast after sharing.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəklin reseptin altında görünür.'**
+  String get cookedSharedMore;
+
+  /// Under the photo before it is shared.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkli yalnız səni izləyənlər görür. Neçə nəfərin bişirdiyini hamı görür.'**
+  String get cookedWhoSees;
+
+  /// The share button while the photo is checked and sent.
+  ///
+  /// In az, this message translates to:
+  /// **'Paylaşılır…'**
+  String get cookedSending;
+
+  /// When the phone sees no food in the photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkildə yemək görünmür. Başqa şəkil seç.'**
+  String get cookedNoFood;
+
+  /// Asked before sharing a photo without an account or a @name.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabın lazımdır'**
+  String get cookedNeedAccountTitle;
+
+  /// Under cookedNeedAccountTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəklini paylaşmaq üçün hesabın və @adın olmalıdır.'**
+  String get cookedNeedAccount;
+
+  /// Closes the question about an account.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi yox'**
+  String get cookedNotNow;
+
+  /// In the menu of the user's own photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkli sil'**
+  String get cookedRemove;
+
+  /// Under cookedRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil reseptin altından silinir'**
+  String get cookedRemoveMore;
+
+  /// Under 'change the photo' in the menu of the user's own photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Köhnə şəklin yerinə yenisi görünür'**
+  String get cookedChangeMore;
+
+  /// The toast after reporting a photo.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu şəkli daha görməyəcəksən.'**
+  String get cookedReportThanks;
 }
 
 class _AppLocalizationsDelegate

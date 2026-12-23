@@ -7,6 +7,7 @@ import 'package:mise/core/widgets/bottom_fade.dart';
 import 'package:mise/core/widgets/content_width.dart';
 import 'package:mise/core/widgets/glass_back_button.dart';
 import 'package:mise/core/widgets/mesh_background.dart';
+import 'package:mise/core/widgets/page_scroll.dart';
 import 'package:mise/core/widgets/rise_in.dart';
 
 /// A scrolling page on the shared gradient, for screens above the tabs. They
@@ -17,6 +18,7 @@ import 'package:mise/core/widgets/rise_in.dart';
 class LightPage extends StatelessWidget {
   const new({
     required this.children,
+    this.lowChildren = const [],
     this.onBack,
     this.trailing,
     this.footer,
@@ -26,6 +28,10 @@ class LightPage extends StatelessWidget {
   });
 
   final List<Widget> children;
+
+  /// Content that sits at the bottom of the screen, within reach of a thumb.
+  /// When there isn't room, it follows [children] and the page scrolls.
+  final List<Widget> lowChildren;
 
   /// Null for a page that has another way out, such as Search.
   final VoidCallback? onBack;
@@ -109,15 +115,10 @@ class LightPage extends StatelessWidget {
         ? AppSpacing.screenTop
         : AppSpacing.screenTop + AppSpacing.tapTarget + AppSpacing.gap10;
 
-    return SingleChildScrollView(
-      // Scrolling puts the keyboard of a search field away.
-      keyboardDismissBehavior: .onDrag,
+    return PageScroll(
       padding: .fromLTRB(side, top, side, bottom),
-      child: Column(
-        crossAxisAlignment: .stretch,
-        spacing: AppSpacing.gap18,
-        children: children,
-      ),
+      lowChildren: lowChildren,
+      children: children,
     );
   }
 }

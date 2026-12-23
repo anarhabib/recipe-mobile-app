@@ -3,6 +3,7 @@
 abstract final class OwnPhotoName {
   static const _folder = 'my/';
   static const _friendsFolder = 'by/';
+  static const _cookedFolder = 'cooked/';
 
   /// What a recipe has as its image for the photo saved as [file].
   static String imageOf(String file) => '$_folder$file';
@@ -10,6 +11,19 @@ abstract final class OwnPhotoName {
   /// The same for the photo of somebody the user follows.
   static String imageBy(String authorId, String file) {
     return '$_friendsFolder$authorId/$file';
+  }
+
+  /// The same for a photo of a dish that somebody cooked.
+  static String cookedImageBy(String userId, String file) {
+    return '$_cookedFolder$userId/$file';
+  }
+
+  /// Where the photo behind [image] is in the bucket of cooked photos, or
+  /// null for every other photo.
+  static String? cookedPathOf(String image) {
+    return image.startsWith(_cookedFolder)
+        ? image.substring(_cookedFolder.length)
+        : null;
   }
 
   /// Where the photo behind [image] is in the bucket of recipe photos, or
