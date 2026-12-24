@@ -1,0 +1,19 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nush/features/profile/presentation/widgets/food_preferences_row.dart';
+import 'package:nush/features/recipes/presentation/screens/food_preferences_screen.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_sheet.dart';
+
+import 'discover_test_helpers.dart';
+
+void main() {
+  testWidgets('the sheet of Discover opens the food choices', (tester) async {
+    await openDiscover(tester);
+    await openSections(tester);
+
+    await tester.tap(find.byType(FoodPreferencesRow));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(FoodPreferencesScreen), findsOneWidget);
+    expect(find.byType(SectionSheet), findsNothing);
+  });
+}
