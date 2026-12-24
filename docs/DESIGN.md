@@ -405,7 +405,7 @@ Anar's idea: people share their own recipes, follow friends and show what they c
 
 **Built (family, 2026-12-23), no canvas yet:** Profile → Ailə opens a light page above the tabs. Without a family: two-weight title "Ailənin / reseptləri", one line on what it is for, a name field with the ink "Ailə qur", and "Səni dəvət ediblər?" with a code field and "Qoşul". With one: "Ailəmiz / <name>", members as 60 px round photos (the owner is marked "Qurucu"), the ink "Ailəni dəvət et" for the owner with a line that the code works 7 days, then the family's recipes as photo cards. The leave button is the round one at the top right. "Kim görür" is Yalnız mən · Ailə · İzləyicilər; picking Ailə without a family opens this page.
 
-**Recipe web page** (`nush-app.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
+**Recipe web page** (`nush-app-cag.pages.dev/r/…`, plain HTML on Cloudflare Pages): the same look in a browser: mesh background, the photo card, title, author, the kcal pill, ingredients and steps, and a sticky ink "Tətbiqdə aç" button with the App Store badge. The photo is the link preview image (Open Graph). The language follows the browser, Azerbaijani by default.
 
 ## 9. Nush Plus (Phase 9)
 
