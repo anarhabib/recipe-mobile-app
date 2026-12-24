@@ -33,7 +33,7 @@ Future<List<Recipe>> weekMenuOffer(Ref ref) async {
   final preferences = ref.watch(foodPreferencesStoreProvider);
   final byKitchen = <String, Recipe>{};
   if (result case Ok(:final value)) {
-    final suitable = FoodSafety.offered(value, preferences);
+    final suitable = FoodSafety.offered(value, preferences, canLeaveOut: false);
     for (final recipe in suitable.where((it) => it.image != null)) {
       byKitchen.putIfAbsent(recipe.kitchenId, () => recipe);
     }

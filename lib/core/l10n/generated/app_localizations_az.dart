@@ -3269,4 +3269,14 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get allergyUnchecked => 'Mətni özün yoxla: bu resept yoxlanmayıb';
+
+  @override
+  String allergyCookWithout(String name) {
+    return 'Bunsuz hazırla: $name';
+  }
+
+  @override
+  String allergyCookWithoutMore(String name) {
+    return 'Bunsuz hazırlasan olar: $name. Qalan ərzaqların etiketini yoxla və təmiz qabda hazırla.';
+  }
 }

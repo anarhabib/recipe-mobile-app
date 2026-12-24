@@ -3,6 +3,7 @@ import 'package:nush/features/recipes/domain/entities/food_preferences.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/entities/user_recipe_id.dart';
+import 'package:nush/features/recipes/domain/services/optional_ingredients.dart';
 
 /// Decides from the ingredients alone whether a dish suits the user. The
 /// diet tags written by hand are never trusted for it.
@@ -45,9 +46,43 @@ abstract final class FoodSafety {
     );
   }
 
-  /// Whether the dish may be offered to the user.
-  static bool isOffered(Recipe recipe, FoodPreferences preferences) {
-    final result = check(recipe, preferences);
+  /// The ingredient to cook without, when that alone takes away everything
+  /// sure that the user doesn't want. Null when nothing needs leaving out or
+  /// it wouldn't be enough.
+  static Ingredient? leaveOut(Recipe recipe, FoodPreferences preferences) {
+    final id = optionalIngredients[recipe.id];
+    if (id == null || !check(recipe, preferences).isExcluded) return null;
+
+    Ingredient? optional;
+    final others = <Ingredient>[];
+    for (final line in recipe.ingredients) {
+      if (line.ingredient.id == id) {
+        optional = line.ingredient;
+      } else {
+        others.add(line.ingredient);
+      }
+    }
+    if (checkIngredients(others, preferences).isExcluded) return null;
+
+    return optional;
+  }
+
+  /// Whether the dish may be offered to the user. With [canLeaveOut], also
+  /// one that suits them without an optional ingredient: only where the
+  /// screen says so.
+  static bool isOffered(
+    Recipe recipe,
+    FoodPreferences preferences, {
+    bool canLeaveOut = true,
+  }) {
+    var result = check(recipe, preferences);
+    final left = canLeaveOut ? leaveOut(recipe, preferences) : null;
+    if (left != null) {
+      result = checkIngredients([
+        for (final line in recipe.ingredients)
+          if (line.ingredient != left) line.ingredient,
+      ], preferences);
+    }
     if (result.isExcluded) return false;
 
     return !preferences.hidesUncertain || !result.isUncertain;
@@ -55,13 +90,14 @@ abstract final class FoodSafety {
 
   static List<Recipe> offered(
     List<Recipe> recipes,
-    FoodPreferences preferences,
-  ) {
+    FoodPreferences preferences, {
+    bool canLeaveOut = true,
+  }) {
     if (preferences.isEmpty) return recipes;
 
     return [
       for (final recipe in recipes)
-        if (isOffered(recipe, preferences)) recipe,
+        if (isOffered(recipe, preferences, canLeaveOut: canLeaveOut)) recipe,
     ];
   }
 }

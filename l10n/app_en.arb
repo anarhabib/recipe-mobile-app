@@ -946,5 +946,7 @@
   "allergyContains": "Contains: {names}",
   "allergyMay": "Check the label, may have: {names}",
   "allergyUnknown": "Allergen data is incomplete",
-  "allergyUnchecked": "Read the text yourself: this recipe is not checked"
+  "allergyUnchecked": "Read the text yourself: this recipe is not checked",
+  "allergyCookWithout": "Cook without: {name}",
+  "allergyCookWithoutMore": "You can cook it without: {name}. Check the labels of the rest and use clean pots."
 }

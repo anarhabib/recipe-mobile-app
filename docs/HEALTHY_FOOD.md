@@ -36,6 +36,8 @@ Whether a dish is healthy is never typed in: the app works it out, and the note 
 4. If the source lists salt, list it as an ingredient too, so that it is counted.
 5. Run `flutter test test/assets/seed/healthy_recipes_test.dart`. If the dish passes, the test fails and names it: add it to the right list (with or without a note) and correct the numbers under "Now".
 6. If the result looks wrong, check the amounts and the `food_group` first. If the rule itself seems wrong, ask Anar; don't change a limit for one dish.
+7. Allergens: give each new ingredient `allergens` and `may_contain` (`assets/seed/README.md`). When unsure, put it in `may_contain` and ask Anar.
+8. “Cook without” (Anar, 2026-12-24): if an ingredient is only sprinkled on, served beside or added at the end, propose it for `optionalIngredients`, and add it only after Anar approves. Never one that is cooked into the dish.
 
 ## Sources
 

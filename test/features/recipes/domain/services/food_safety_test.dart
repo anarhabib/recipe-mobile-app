@@ -4,6 +4,7 @@ import 'package:nush/features/recipes/domain/entities/allergen.dart';
 import 'package:nush/features/recipes/domain/entities/food_preferences.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/services/food_safety.dart';
+import 'package:nush/features/recipes/domain/services/optional_ingredients.dart';
 
 import '../../../../assets/seed/seed_json.dart';
 
@@ -62,5 +63,36 @@ void main() {
 
     expect(FoodSafety.check(own, gluten).isUncertain, isTrue);
     expect(FoodSafety.isOffered(own, gluten), isFalse);
+  });
+
+  test('a lavash next to a kebab can be left out', () async {
+    final recipe = await seedRecipe('lula-kebab');
+
+    expect(FoodSafety.leaveOut(recipe, gluten)?.id, 'thin-lavash');
+    expect(FoodSafety.isOffered(recipe, gluten), isTrue);
+    expect(FoodSafety.isOffered(recipe, gluten, canLeaveOut: false), isFalse);
+  });
+
+  test('leaving out is not offered when it is not enough', () async {
+    final recipe = await seedRecipe('lula-kebab');
+    const both = FoodPreferences(
+      allergens: {Allergen.gluten},
+      ingredientIds: {'onion'},
+    );
+
+    expect(FoodSafety.leaveOut(recipe, both), isNull);
+    expect(FoodSafety.isOffered(recipe, both), isFalse);
+  });
+
+  test('every optional ingredient is in its recipe', () async {
+    for (final MapEntry(:key, :value) in optionalIngredients.entries) {
+      final recipe = await seedRecipe(key);
+
+      expect(
+        recipe.ingredients.map((line) => line.ingredient.id),
+        contains(value),
+        reason: key,
+      );
+    }
   });
 }
