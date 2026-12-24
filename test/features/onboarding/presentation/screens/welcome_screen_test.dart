@@ -19,16 +19,6 @@ void _setScreen(WidgetTester tester, Size size) {
   addTearDown(tester.view.reset);
 }
 
-// A tappable language in the switch, found by its screen reader name.
-Finder _language(String nativeName) {
-  return find.byWidgetPredicate(
-    (widget) =>
-        widget is Semantics &&
-        widget.properties.button == true &&
-        widget.properties.label == nativeName,
-  );
-}
-
 Future<Recipe> _seedRecipe(String id) async {
   final result = await seededRecipeRepository().recipeById(id);
 
@@ -132,21 +122,14 @@ void main() {
       expect(find.byType(DiscoverScreen), findsOneWidget);
     });
 
-    testWidgets('the switch changes the language at once', (tester) async {
-      await openApp(tester);
-
-      await tester.tap(_language('Русский'));
-      await tester.pumpAndSettle();
+    testWidgets('opens in the language of the phone, with no switch', (
+      tester,
+    ) async {
+      await openApp(tester, phone: const [Locale('ru', 'RU')]);
 
       expect(find.text('Далее'), findsOneWidget);
-      expect(
-        tester.getSemantics(_language('Русский')),
-        isSemantics(isButton: true, isSelected: true, hasTapAction: true),
-      );
-      expect(
-        tester.getSemantics(_language('Azərbaycanca')),
-        isSemantics(isButton: true, isSelected: false, hasTapAction: true),
-      );
+      expect(find.text('RU'), findsNothing);
+      expect(find.text('AZ'), findsNothing);
     });
 
     testWidgets('every button is big enough and labeled', (tester) async {

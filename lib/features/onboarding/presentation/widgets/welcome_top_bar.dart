@@ -4,10 +4,8 @@ import 'package:nush/core/theme/app_spacing.dart';
 import 'package:nush/core/theme/app_typography.dart';
 import 'package:nush/core/widgets/nush_badge.dart';
 import 'package:nush/core/widgets/pressable.dart';
-import 'package:nush/features/onboarding/presentation/widgets/language_switch.dart';
 
-/// The top of Welcome, white over the photo: the logo, the language switch
-/// and Skip.
+/// The top of Welcome, white over the photo: the logo and Skip.
 class WelcomeTopBar extends StatelessWidget {
   const new({required this.onSkip, super.key});
 
@@ -23,8 +21,6 @@ class WelcomeTopBar extends StatelessWidget {
         children: [
           const NushBadge(),
           const Spacer(),
-          const LanguageSwitch(),
-          const SizedBox(width: AppSpacing.gap8),
           Pressable(
             onTap: onSkip,
             child: Container(
