@@ -1,6 +1,6 @@
 # Recipe photo credits
 
-Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, resized to 960 px. Some are cropped to the dish. Every license allows use in a commercial app. CC BY and CC BY-SA photos need the author, the license and a link shown in the app (an "Image credits" screen in Profile is enough). CC BY-SA also means an edited version of the photo must keep the same license.
+Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, resized to 960 px. Some are cropped to the dish. Every license allows use in a commercial app. CC BY and CC BY-SA photos need the author, the license and a link shown in the app (an "Image credits" screen in Profile is enough). CC BY-SA also means an edited version of the photo must keep the same license. Photos marked "(AI edit)" are the real photo with its background, plate and light cleaned up by AI; the food itself is unchanged and the license stays the same.
 
 | File | Original | Author | License |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | lamb-dolma.jpg | [Azerbaijani Yarpaq dolması 2.JPG](https://commons.wikimedia.org/wiki/File:Azerbaijani_Yarpaq_dolmas%C4%B1_2.JPG) | Urek Meniashvili | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | shah-plov.jpg | [Shah-plow azerbaijani.JPG](https://commons.wikimedia.org/wiki/File:Shah-plow_azerbaijani.JPG) | Tubus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | kuku-herbs.jpg | [Kookoo-sabzi-3.JPG](https://commons.wikimedia.org/wiki/File:Kookoo-sabzi-3.JPG) | Aron (عارون) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| qutab-greens.jpg | [Göy qutabı.jpg](https://commons.wikimedia.org/wiki/File:G%C3%B6y_qutab%C4%B1.jpg) | Tərxan Paşazadə | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| qutab-greens.jpg | [Göy qutabı.jpg](https://commons.wikimedia.org/wiki/File:G%C3%B6y_qutab%C4%B1.jpg) | Tərxan Paşazadə (AI edit) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | choban-salad.jpg | [Amanida turca.jpg](https://commons.wikimedia.org/wiki/File:Amanida_turca.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | pesto-gnocchi.jpg | [Gnocchi al pesto - homemade.jpg](https://commons.wikimedia.org/wiki/File:Gnocchi_al_pesto_-_homemade.jpg) | Fuerteadventours | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | red-lentil-soup.jpg | [Mercimek soup Istanbul.jpg](https://commons.wikimedia.org/wiki/File:Mercimek_soup_Istanbul.jpg) | Stolbovsky | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
@@ -69,13 +69,13 @@ Real photos from Wikimedia Commons, Flickr and the WordPress Photo Directory, re
 | boz-govurma.jpg | [Kavurma from goat meat.jpg](https://commons.wikimedia.org/wiki/File:Kavurma_from_goat_meat.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | rizo-kufta.jpg | [Liat Portal for Foodie Disorder - Meatballs in tomato sauce.jpg](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Meatballs_in_tomato_sauce.jpg) | HaJunkiyada | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | dushbara.jpg | [Azerbaijani dusbere with nane.JPG](https://commons.wikimedia.org/wiki/File:Azerbaijani_dusbere_with_nane.JPG) | Shahrux | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| kufta-bozbash.jpg | [Azerbaijani kufta-bozbash.jpg](https://commons.wikimedia.org/wiki/File:Azerbaijani_kufta-bozbash.jpg) | Interfase | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| kufta-bozbash.jpg | [Azerbaijani kufta-bozbash.jpg](https://commons.wikimedia.org/wiki/File:Azerbaijani_kufta-bozbash.jpg) | Interfase (AI edit) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | parcha-bozbash.jpg | [Bozbash from Iranian (Azeri) cuisine.jpg](https://commons.wikimedia.org/wiki/File:Bozbash_from_Iranian_%28Azeri%29_cuisine.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | beetroot-fisinjan.jpg | [Beetroot fkhali with nuts.jpg](https://commons.wikimedia.org/wiki/File:Beetroot_fkhali_with_nuts.jpg) | Georgian Recipes at Georgia About | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | bean-fisinjan.jpg | [Lobio with summer savory and ajika.jpg](https://commons.wikimedia.org/wiki/File:Lobio_with_summer_savory_and_ajika.jpg) | Georgian Recipes at Georgia About | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | guymag.jpg | [Quymaq2.jpg](https://commons.wikimedia.org/wiki/File:Quymaq2.jpg) | Abutalub | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | firni.jpg | [FOOD Firni.jpg](https://commons.wikimedia.org/wiki/File:FOOD_Firni.jpg) | Grueslayer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| shekerbura.jpg | [Shakarbura. Azerbaijan. عيد نوروز.jpg](https://commons.wikimedia.org/wiki/File:Shakarbura._Azerbaijan._%D8%B9%D9%8A%D8%AF_%D9%86%D9%88%D8%B1%D9%88%D8%B2.jpg) | لاله171 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| shekerbura.jpg | [Shakarbura. Azerbaijan. عيد نوروز.jpg](https://commons.wikimedia.org/wiki/File:Shakarbura._Azerbaijan._%D8%B9%D9%8A%D8%AF_%D9%86%D9%88%D8%B1%D9%88%D8%B2.jpg) | لاله171 (AI edit) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | baku-pakhlava.jpg | [Baklava. Azerbaijan.jpg](https://commons.wikimedia.org/wiki/File:Baklava._Azerbaijan.jpg) | Valentina Dyptan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | ganja-pakhlava.jpg | [Gəncə paxlavası 1.JPG](https://commons.wikimedia.org/wiki/File:G%C9%99nc%C9%99_paxlavas%C4%B1_1.JPG) | Urek Meniashvili | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | badambura.jpg | [Badambura 1.JPG](https://commons.wikimedia.org/wiki/File:Badambura_1.JPG) | Urek Meniashvili | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
