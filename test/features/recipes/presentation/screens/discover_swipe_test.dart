@@ -120,7 +120,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the card nudges until the first swipe ever', (tester) async {
+  testWidgets('the card nudges until three swipes of the finger', (
+    tester,
+  ) async {
     usePhone(tester);
     final phone = MemoryLocalStore();
     await phone.write(StoreKey.welcomeSeen, 'true');
@@ -138,10 +140,11 @@ void main() {
 
     expect(await furthest(), greaterThan(20));
 
-    await tester.fling(topCard, const Offset(-200, 0), 1000);
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(seconds: 2));
-    expect(deckDishes(tester).first, 'black-bean-bowl');
+    for (var swipe = 0; swipe < 3; swipe++) {
+      await tester.fling(topCard, const Offset(-200, 0), 1000);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 2));
+    }
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox());

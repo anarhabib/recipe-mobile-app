@@ -24,6 +24,7 @@ class SwipeDeck extends StatefulWidget {
     required this.isFavorite,
     required this.showNudge,
     required this.onSwiped,
+    required this.onDragged,
     required this.onUnfavorite,
     super.key,
   });
@@ -39,6 +40,9 @@ class SwipeDeck extends StatefulWidget {
   final bool showNudge;
   final void Function(Recipe recipe, SwipeChoice choice) onSwiped;
   final ValueChanged<Recipe> onUnfavorite;
+
+  /// A card was swiped away with the finger, not with a button.
+  final VoidCallback onDragged;
 
   @override
   State<SwipeDeck> createState() => _SwipeDeckState();
@@ -62,7 +66,8 @@ class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_hasStarted) return;
+    // A deck built where nobody can see it waits.
+    if (_hasStarted || !TickerMode.valuesOf(context).enabled) return;
 
     _hasStarted = true;
     if (widget.showNudge && !ReducedMotion.isOn(context)) _motion.nudge();
@@ -88,6 +93,7 @@ class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
       );
     }
 
+    widget.onDragged();
     unawaited(_swipe(choice, width));
   }
 

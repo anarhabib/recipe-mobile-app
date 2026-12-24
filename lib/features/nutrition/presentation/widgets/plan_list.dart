@@ -57,6 +57,7 @@ class PlanList extends StatelessWidget {
             child: SwipeToRemove(
               semanticLabel: texts.diaryRemovePlan(plan.nameIn(languageCode)),
               onRemove: () => onRemove(plan),
+              showsHint: index == 0,
               gapBelow: AppSpacing.gap8,
               child: MealRow(
                 meal: plan,

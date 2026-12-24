@@ -43,6 +43,8 @@ class PantryPlacesList extends ConsumerWidget {
           ingredient.name.resolve(languageCode),
     ];
 
+    final first = PantryPlace.values.expand(_at).firstOrNull;
+
     return Column(
       crossAxisAlignment: .stretch,
       spacing: AppSpacing.gap14,
@@ -55,7 +57,13 @@ class PantryPlacesList extends ConsumerWidget {
               title: placeName(texts, place),
               rows: [
                 for (final ingredient in there)
-                  _row(context, ref, ingredient, now),
+                  _row(
+                    context,
+                    ref,
+                    ingredient,
+                    now,
+                    showsHint: ingredient == first,
+                  ),
               ],
             ),
       ],
@@ -73,8 +81,9 @@ class PantryPlacesList extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     Ingredient ingredient,
-    DateTime now,
-  ) {
+    DateTime now, {
+    required bool showsHint,
+  }) {
     // Every ingredient in the list is in [items].
     final item = items[ingredient.id]!;
     final name = ingredient.name.resolve(languageCode);
@@ -84,6 +93,7 @@ class PantryPlacesList extends ConsumerWidget {
       key: ValueKey(ingredient.id),
       semanticLabel: '${AppLocalizations.of(context).pantryRemove}: $name',
       isClipped: true,
+      showsHint: showsHint,
       onRemove: () =>
           ref.read(pantryStoreProvider.notifier).remove(ingredient.id),
       child: PantryRow(

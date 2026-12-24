@@ -34,7 +34,7 @@ class SwipeToRemove extends ConsumerStatefulWidget {
   final VoidCallback onRemove;
   final Widget child;
 
-  /// Whether this row shows once how it works, until the user has done it.
+  /// Whether this row shows how it works, until the user knows.
   final bool showsHint;
 
   /// Keeps the moving row inside its own space, for rows in a card.
@@ -61,6 +61,9 @@ class _SwipeToRemoveState extends ConsumerState<SwipeToRemove>
     super.didChangeDependencies();
     if (_hasHinted || !widget.showsHint || ReducedMotion.isOn(context)) return;
 
+    // A row built where nobody can see it, such as behind another page, waits.
+    if (!TickerMode.valuesOf(context).enabled) return;
+
     _hasHinted = true;
     if (!ref.read(removeLearnedProvider)) _motion.hint();
   }
@@ -75,8 +78,6 @@ class _SwipeToRemoveState extends ConsumerState<SwipeToRemove>
   }
 
   void _settle({required bool isOpen}) {
-    if (isOpen) ref.read(removeLearnedProvider.notifier).markLearned();
-
     setState(() => _isOpen = isOpen);
     _motion.settle(
       ReducedMotion.duration(context, AppDurations.removeSettle),
@@ -94,6 +95,11 @@ class _SwipeToRemoveState extends ConsumerState<SwipeToRemove>
       velocity: details.primaryVelocity ?? 0,
     );
 
+    // One swipe counts once: not again while the row is already open.
+    if (step != .close && !_isOpen) {
+      ref.read(removeLearnedProvider.notifier).countSwipe();
+    }
+
     switch (step) {
       case .remove:
         unawaited(_remove());
@@ -107,7 +113,6 @@ class _SwipeToRemoveState extends ConsumerState<SwipeToRemove>
   Future<void> _remove() async {
     if (_pendingRemove != null) return;
 
-    ref.read(removeLearnedProvider.notifier).markLearned();
     setState(() => _pendingRemove = widget.onRemove);
     await _motion.leave(
       width: context.size?.width ?? 0,
