@@ -31,12 +31,13 @@ class App extends ConsumerStatefulWidget {
   ConsumerState<App> createState() => _AppState();
 }
 
-class _AppState extends ConsumerState<App> {
+class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
   late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Asks the server for the feature switches once, while the opening plays.
     ref.read(featureFlagsProvider);
     // Listening keeps them at work while the app is open.
@@ -60,7 +61,13 @@ class _AppState extends ConsumerState<App> {
   }
 
   @override
+  void didChangeLocales(List<Locale>? locales) {
+    ref.invalidate(deviceLocalesProvider);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _lifecycle.dispose();
     super.dispose();
   }

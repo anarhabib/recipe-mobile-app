@@ -20,6 +20,18 @@ enum AppLanguage {
 
   Locale get locale => Locale(name);
 
+  /// The language for a phone set to [phone], its languages in the user's
+  /// order. The first one wins when the app speaks it. Otherwise Azerbaijani
+  /// for a phone whose region is Azerbaijan, and English for any other.
+  static AppLanguage forDevice(List<Locale> phone) {
+    final own = values.asNameMap()[phone.firstOrNull?.languageCode];
+    if (own != null) return own;
+
+    final isInAzerbaijan = phone.any((locale) => locale.countryCode == 'AZ');
+
+    return isInAzerbaijan ? az : en;
+  }
+
   /// The language with this [code], such as `ru`. Azerbaijani when the code
   /// is missing or unknown.
   static AppLanguage fromCode(String? code) {
