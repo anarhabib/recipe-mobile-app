@@ -5184,6 +5184,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Mətni özün yoxla: bu resept yoxlanmayıb'**
   String get allergyUnchecked;
+
+  /// On a recipe card
+  ///
+  /// In az, this message translates to:
+  /// **'Bunsuz hazırla: {name}'**
+  String allergyCookWithout(String name);
+
+  /// On Recipe detail, under the warning
+  ///
+  /// In az, this message translates to:
+  /// **'Bunsuz hazırlasan olar: {name}. Qalan ərzaqların etiketini yoxla və təmiz qabda hazırla.'**
+  String allergyCookWithoutMore(String name);
 }
 
 class _AppLocalizationsDelegate

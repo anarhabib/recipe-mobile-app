@@ -18,13 +18,17 @@ class RecipeFoodNote extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final preferences = ref.watch(foodPreferencesStoreProvider);
 
+    final texts = AppLocalizations.of(context);
+    final left = FoodSafety.leaveOut(recipe, preferences);
+
     return FoodNote(
-      warnings: FoodTexts.warnings(
-        AppLocalizations.of(context),
-        FoodSafety.check(recipe, preferences),
-        [for (final line in recipe.ingredients) line.ingredient],
-        languageCode,
-      ),
+      warnings: [
+        ...FoodTexts.warnings(texts, FoodSafety.check(recipe, preferences), [
+          for (final line in recipe.ingredients) line.ingredient,
+        ], languageCode),
+        if (left != null)
+          texts.allergyCookWithoutMore(left.name.resolve(languageCode)),
+      ],
     );
   }
 }

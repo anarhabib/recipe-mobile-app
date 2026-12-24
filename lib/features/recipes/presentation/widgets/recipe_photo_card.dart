@@ -123,9 +123,14 @@ class _RecipePhotoCardState extends ConsumerState<RecipePhotoCard> {
     if (widget.note case final note?) return note;
 
     // A warning matters more than anything else the line could say.
+    final preferences = ref.watch(foodPreferencesStoreProvider);
+    if (FoodSafety.leaveOut(widget.recipe, preferences) case final left?) {
+      return texts.allergyCookWithout(left.name.resolve(widget.languageCode));
+    }
+
     final warnings = FoodTexts.warnings(
       texts,
-      FoodSafety.check(widget.recipe, ref.watch(foodPreferencesStoreProvider)),
+      FoodSafety.check(widget.recipe, preferences),
       [for (final line in widget.recipe.ingredients) line.ingredient],
       widget.languageCode,
     );

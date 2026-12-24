@@ -4305,5 +4305,25 @@
   "allergyUnchecked": "Mətni özün yoxla: bu resept yoxlanmayıb",
   "@allergyUnchecked": {
     "description": "Warning on a user or AI recipe"
+  },
+  "allergyCookWithout": "Bunsuz hazırla: {name}",
+  "@allergyCookWithout": {
+    "description": "On a recipe card",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Xama"
+      }
+    }
+  },
+  "allergyCookWithoutMore": "Bunsuz hazırlasan olar: {name}. Qalan ərzaqların etiketini yoxla və təmiz qabda hazırla.",
+  "@allergyCookWithoutMore": {
+    "description": "On Recipe detail, under the warning",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Xama"
+      }
+    }
   }
 }

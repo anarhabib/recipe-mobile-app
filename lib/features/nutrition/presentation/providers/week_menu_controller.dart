@@ -85,6 +85,7 @@ class WeekMenuController extends _$WeekMenuController {
     final suitable = FoodSafety.offered(
       _recipes,
       ref.read(foodPreferencesStoreProvider),
+      canLeaveOut: false,
     );
     _builder = WeekMenuBuilder(suitable, request);
 

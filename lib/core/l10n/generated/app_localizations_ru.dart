@@ -3441,4 +3441,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get allergyUnchecked =>
       'Проверьте текст сами: этот рецепт не проверен';
+
+  @override
+  String allergyCookWithout(String name) {
+    return 'Готовьте без: $name';
+  }
+
+  @override
+  String allergyCookWithoutMore(String name) {
+    return 'Можно приготовить без: $name. Проверьте этикетки остальных продуктов и готовьте в чистой посуде.';
+  }
 }

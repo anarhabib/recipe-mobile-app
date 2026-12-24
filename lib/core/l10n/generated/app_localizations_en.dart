@@ -3399,4 +3399,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get allergyUnchecked =>
       'Read the text yourself: this recipe is not checked';
+
+  @override
+  String allergyCookWithout(String name) {
+    return 'Cook without: $name';
+  }
+
+  @override
+  String allergyCookWithoutMore(String name) {
+    return 'You can cook it without: $name. Check the labels of the rest and use clean pots.';
+  }
 }
