@@ -19,6 +19,7 @@ export const texts = {
     ru: 'Nush показывает рецепты шаг за шагом, считает калории и собирает недостающие продукты в корзину.',
     en: 'Nush shows recipes step by step, counts the calories and puts what is missing into your basket.',
   },
+  darkMode: { az: 'Tünd rejim', ru: 'Тёмная тема', en: 'Dark mode' },
   soon: { az: 'Tezliklə', ru: 'Скоро', en: 'Coming soon' },
   getIt: { az: 'Yüklə', ru: 'Скачать', en: 'Download' },
   openInApp: { az: 'Tətbiqdə aç', ru: 'Открыть в приложении', en: 'Open in the app' },

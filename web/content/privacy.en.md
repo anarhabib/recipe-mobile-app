@@ -51,7 +51,7 @@ What you write in "Give feedback" and "Not in the list?" isn't linked to your ac
 ## Where the data is
 
 - **Supabase:** accounts, lists and photos. The servers are in Frankfurt, Germany.
-- **Cloudflare:** shows this website. The website uses no cookies.
+- **Cloudflare:** shows this website. The website uses no cookies. If you choose light or dark mode, the choice is kept only in your browser.
 - **Google:** only when you sign in with Google, and for the AI features above.
 
 As with every request on the internet, these services may keep your IP address and the time of the request for a short while, for security.
