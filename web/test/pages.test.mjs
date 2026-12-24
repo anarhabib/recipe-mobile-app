@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { readCatalog } from '../src/catalog.mjs';
@@ -70,4 +71,11 @@ test('Markdown escapes HTML and only links to safe addresses', () => {
 
   assert.doesNotMatch(html, /<b>x|href="javascript/);
   assert.match(html, /<a href="\/terms">b<\/a>/);
+});
+
+test('the app and the site use the same address', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const host = /host = '([^']+)'/.exec(read('../../lib/core/links/nush_site.dart'))[1];
+
+  assert.equal(JSON.parse(read('../site.json')).url, `https://${host}`);
 });

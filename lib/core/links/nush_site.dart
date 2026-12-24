@@ -3,8 +3,9 @@
 /// Show a link only while `Feature.webLinks` is on: before that, the site
 /// isn't online.
 abstract final class NushSite {
-  /// The same address is in `web/site.json`.
-  static const host = 'nush-app.pages.dev';
+  /// The same address is in `web/site.json`, and nowhere else in code. A
+  /// test in `web/` fails when the two differ.
+  static const host = 'nush-app-cag.pages.dev';
 
   static final Uri privacy = Uri.https(host, '/privacy');
   static final Uri terms = Uri.https(host, '/terms');
