@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 import { photoFolder, readCatalog } from './src/catalog.mjs';
+import { adminPage } from './src/pages/admin.mjs';
 import { creditsPage } from './src/pages/credits.mjs';
 import { deleteAccountPage } from './src/pages/delete-account.mjs';
 import { homePage } from './src/pages/home.mjs';
@@ -24,6 +25,7 @@ function build() {
 
   const recipes = readCatalog();
   const pages = {
+    admin: adminPage(site),
     index: homePage(site, recipes),
     privacy: legalPage(site, 'privacy'),
     terms: legalPage(site, 'terms'),
