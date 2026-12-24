@@ -15,9 +15,11 @@ import 'package:nush/features/planner/domain/entities/menu_task.dart';
 import 'package:nush/features/planner/domain/services/plan_days.dart';
 import 'package:nush/features/planner/domain/services/plan_shopping.dart';
 import 'package:nush/features/planner/domain/services/week_menu_builder.dart';
+import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/data/healthy_only.dart';
 import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'week_menu_controller.g.dart';
@@ -80,7 +82,11 @@ class WeekMenuController extends _$WeekMenuController {
 
   WeekMenuState _menuOf(MenuRequest request) {
     _rejected.clear();
-    _builder = WeekMenuBuilder(_recipes, request);
+    final suitable = FoodSafety.offered(
+      _recipes,
+      ref.read(foodPreferencesStoreProvider),
+    );
+    _builder = WeekMenuBuilder(suitable, request);
 
     return WeekMenuState(
       days: request.days,

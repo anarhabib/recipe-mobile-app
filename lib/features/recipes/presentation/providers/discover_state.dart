@@ -1,10 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:nush/features/recipes/domain/entities/food_preferences.dart';
 import 'package:nush/features/recipes/domain/entities/kitchen.dart';
 import 'package:nush/features/recipes/domain/entities/meal_category.dart';
 import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/services/category_filter.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:nush/features/recipes/domain/services/healthy_check.dart';
 import 'package:nush/features/recipes/domain/services/pantry_match.dart';
 
@@ -26,6 +28,9 @@ abstract class DiscoverState with _$DiscoverState {
     /// Whether only healthy dishes are offered.
     @Default(false) bool healthyOnly,
 
+    /// What the user doesn't want to eat.
+    @Default(FoodPreferences()) FoodPreferences preferences,
+
     /// What the people the user follows share, or null while the community is
     /// off.
     List<Recipe>? friends,
@@ -39,9 +44,11 @@ abstract class DiscoverState with _$DiscoverState {
   /// The recipes to choose from. [recipes] also has the ones the user doesn't
   /// want to be offered, because a favorite stays a favorite.
   List<Recipe> get offered {
+    final suitable = FoodSafety.offered(recipes, preferences);
+
     return healthyOnly
-        ? recipes.where(HealthyCheck.isHealthy).toList()
-        : recipes;
+        ? suitable.where(HealthyCheck.isHealthy).toList()
+        : suitable;
   }
 
   /// The categories to choose from. Fast food and sweets are left out while
@@ -62,7 +69,7 @@ abstract class DiscoverState with _$DiscoverState {
   /// The kitchens to choose from: with [healthyOnly], the ones that have a
   /// healthy dish.
   List<Kitchen> get offeredKitchens {
-    if (!healthyOnly) return kitchens;
+    if (!healthyOnly && preferences.isEmpty) return kitchens;
 
     final ids = {for (final recipe in offered) recipe.kitchenId};
 
@@ -92,7 +99,9 @@ abstract class DiscoverState with _$DiscoverState {
 
   /// The recipe cards under the category row.
   List<Recipe> get shown {
-    if (category == MealCategory.friends) return friends ?? const [];
+    if (category == MealCategory.friends) {
+      return FoodSafety.offered(friends ?? const [], preferences);
+    }
 
     return CategoryFilter.recipesFor(
       offered,

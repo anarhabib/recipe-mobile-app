@@ -12,6 +12,7 @@ import 'package:nush/core/widgets/rise_in.dart';
 import 'package:nush/features/food_ai/data/pantry_idea.dart';
 import 'package:nush/features/food_ai/presentation/widgets/ai_looking.dart';
 import 'package:nush/features/food_ai/presentation/widgets/ai_problem_view.dart';
+import 'package:nush/features/food_ai/presentation/widgets/idea_food_check.dart';
 import 'package:nush/features/food_ai/presentation/widgets/idea_view.dart';
 import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:nush/features/nutrition/data/own_meals.dart';
@@ -57,12 +58,17 @@ class PantryIdeaScreen extends ConsumerWidget {
           ...switch (idea) {
             AsyncData(:final value) => [
               _title(texts),
-              IdeaView(
+              IdeaFoodCheck(
                 idea: value,
-                atHomeIds: ref.watch(pantryIdsProvider),
                 languageCode: ref.watch(appLocaleProvider).languageCode,
-                onSave: () => _save(context, ref, value.summary.meal),
                 onAnother: askAgain,
+                child: IdeaView(
+                  idea: value,
+                  atHomeIds: ref.watch(pantryIdsProvider),
+                  languageCode: ref.watch(appLocaleProvider).languageCode,
+                  onSave: () => _save(context, ref, value.summary.meal),
+                  onAnother: askAgain,
+                ),
               ),
             ],
             AsyncError(:final error) => [

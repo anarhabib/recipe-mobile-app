@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:nush/core/l10n/localized_text.dart';
 import 'package:nush/core/utils/hex_color.dart';
 import 'package:nush/features/recipes/data/dtos/sold_dto.dart';
+import 'package:nush/features/recipes/domain/entities/allergen.dart';
 import 'package:nush/features/recipes/domain/entities/food_group.dart';
 import 'package:nush/features/recipes/domain/entities/health_facts.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient.dart';
@@ -34,6 +35,8 @@ abstract class IngredientDto with _$IngredientDto {
     String? foodGroup,
     SoldDto? sold,
     @Default(false) bool isApproximate,
+    List<String>? allergens,
+    List<String>? mayContain,
   }) = _IngredientDto;
 
   const new _();
@@ -60,6 +63,16 @@ abstract class IngredientDto with _$IngredientDto {
     return null;
   }
 
+  // A code this app doesn't know means that the data can't be read, so the
+  // ingredient counts as not looked at.
+  static Set<Allergen>? _allergens(List<String>? codes) {
+    if (codes == null) return null;
+
+    final known = {for (final code in codes) ?Allergen.fromCode(code)};
+
+    return known.length == codes.toSet().length ? known : null;
+  }
+
   /// Throws a [FormatException] for an unknown unit, icon or way of
   /// selling, or a bad color.
   Ingredient toEntity() {
@@ -72,6 +85,9 @@ abstract class IngredientDto with _$IngredientDto {
     if (knownIcon == null) {
       throw FormatException('Unknown icon in ingredient $id', icon);
     }
+
+    final sure = _allergens(allergens);
+    final maybe = _allergens(mayContain ?? const []);
 
     return Ingredient(
       id: id,
@@ -90,6 +106,8 @@ abstract class IngredientDto with _$IngredientDto {
       icon: knownIcon,
       sold: sold?.toEntity(),
       isApproximate: isApproximate,
+      allergens: maybe == null ? null : sure,
+      mayContain: maybe ?? const {},
     );
   }
 }

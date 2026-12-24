@@ -15,6 +15,7 @@ import 'package:nush/features/recipes/presentation/widgets/log_meal_button.dart'
 import 'package:nush/features/recipes/presentation/widgets/nutrition_card.dart';
 import 'package:nush/features/recipes/presentation/widgets/plan_meal_button.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_food_note.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_ingredients.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
 
@@ -111,6 +112,14 @@ class _Facts extends StatelessWidget {
     return Column(
       crossAxisAlignment: .stretch,
       children: [
+        // Above everything else: a warning must be seen first.
+        RiseIn(
+          delay: AppDurations.nutritionCardDelay,
+          child: RecipeFoodNote(
+            recipe: state.recipe,
+            languageCode: languageCode,
+          ),
+        ),
         RiseIn(
           delay: AppDurations.nutritionCardDelay,
           child: NutritionCard(

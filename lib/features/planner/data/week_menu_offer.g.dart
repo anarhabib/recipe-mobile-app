@@ -65,7 +65,7 @@ final class WeekMenuOfferProvider
   }
 }
 
-String _$weekMenuOfferHash() => r'c088b24a3333df8a4dfcf37bfce3c664a6ea55c9';
+String _$weekMenuOfferHash() => r'2aa06b67f9785705da5cbdab8a32733dbf2bea66';
 
 /// Whether a breakfast, lunch or dinner of the coming week isn't planned.
 

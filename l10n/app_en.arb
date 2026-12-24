@@ -920,5 +920,31 @@
   "fridgeNothingMoreText": "Your list is still here",
   "@fridgeNothingMoreText": {
     "description": "At home (pantry): Your list is still here"
-  }
+  },
+  "allergyTitle": "My food choices",
+  "allergyNone": "Nothing picked",
+  "allergyIntro": "Recipes with what you pick are not offered. This goes by the ingredient list. Always check the label of ready-made products.",
+  "allergyHideUncertain": "Hide uncertain recipes",
+  "allergyHideUncertainMore": "Products where only some brands have the allergen, and recipes users wrote",
+  "allergyAllergens": "Allergens",
+  "allergyOthers": "Foods I leave out",
+  "allergyAdd": "Add a food",
+  "allergyGluten": "Gluten",
+  "allergyMilk": "Milk",
+  "allergyEggs": "Eggs",
+  "allergyFish": "Fish",
+  "allergyCrustaceans": "Crustaceans",
+  "allergyMolluscs": "Molluscs",
+  "allergyPeanuts": "Peanuts",
+  "allergyTreeNuts": "Tree nuts",
+  "allergySoy": "Soy",
+  "allergySesame": "Sesame",
+  "allergyCelery": "Celery",
+  "allergyMustard": "Mustard",
+  "allergySulphites": "Sulphites",
+  "allergyLupin": "Lupin",
+  "allergyContains": "Contains: {names}",
+  "allergyMay": "Check the label, may have: {names}",
+  "allergyUnknown": "Allergen data is incomplete",
+  "allergyUnchecked": "Read the text yourself: this recipe is not checked"
 }

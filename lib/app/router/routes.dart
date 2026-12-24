@@ -21,6 +21,10 @@ enum AppRoute {
   /// The ingredients at home. Open it with `pushNamed` from Profile.
   pantry('/profile/pantry'),
 
+  /// What the user doesn't want to eat. Open it with `pushNamed` from
+  /// Profile.
+  foodPreferences('/profile/food'),
+
   /// The goals for a day. Open it with `pushNamed` from Profile.
   goals('/profile/goals'),
 

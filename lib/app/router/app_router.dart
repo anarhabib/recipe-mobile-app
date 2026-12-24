@@ -34,6 +34,7 @@ import 'package:nush/features/profile/presentation/screens/sign_in_screen.dart';
 import 'package:nush/features/recipes/presentation/screens/category_screen.dart';
 import 'package:nush/features/recipes/presentation/screens/discover_screen.dart';
 import 'package:nush/features/recipes/presentation/screens/favorites_screen.dart';
+import 'package:nush/features/recipes/presentation/screens/food_preferences_screen.dart';
 import 'package:nush/features/recipes/presentation/screens/search_screen.dart';
 import 'package:nush/features/stories/presentation/screens/cooked_share_screen.dart';
 import 'package:nush/features/stories/presentation/screens/day_share_screen.dart';
@@ -100,6 +101,7 @@ GoRouter appRouter(Ref ref) {
       pageAbove(AppRoute.photoCredits, const PhotoCreditsScreen()),
       pageAbove(AppRoute.favorites, const FavoritesScreen()),
       pageAbove(AppRoute.pantry, const PantryScreen()),
+      pageAbove(AppRoute.foodPreferences, const FoodPreferencesScreen()),
       pageAbove(AppRoute.goals, const GoalsScreen()),
       GoRoute(
         path: AppRoute.body.path,

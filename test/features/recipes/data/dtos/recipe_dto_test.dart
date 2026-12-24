@@ -26,6 +26,36 @@ void main() {
     expect(recipe.steps.single.timer, const Duration(seconds: 90));
   });
 
+  test('gluten-free comes from the ingredients, not from the tag', () {
+    Set<Diet> diets(Map<String, Object?> change) {
+      final used = IngredientDto.fromJson({...ingredientJson(), ...change});
+
+      return RecipeDto.fromJson(recipeJson())
+          .toEntity({used.id: used.toEntity()})
+          .diets;
+    }
+
+    expect(
+      diets({
+        'allergens': <String>['gluten'],
+      }),
+      isEmpty,
+    );
+    expect(
+      diets({
+        'may_contain': <String>['gluten'],
+      }),
+      isEmpty,
+    );
+    expect(diets({'allergens': null}), isEmpty);
+    expect(
+      diets({
+        'allergens': <String>['something new'],
+      }),
+      isEmpty,
+    );
+  });
+
   test('the photo name carries its version', () {
     Recipe read(Json photo) =>
         RecipeDto.fromJson({...recipeJson(), ...photo})

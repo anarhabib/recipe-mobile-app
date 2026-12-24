@@ -8,6 +8,7 @@ import 'package:nush/core/widgets/empty_note.dart';
 import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:nush/features/recipes/data/favorite_recipes.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:nush/features/recipes/domain/services/recipe_search.dart';
 import 'package:nush/features/recipes/presentation/open_recipe.dart';
 import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
@@ -30,7 +31,7 @@ class SearchResults extends ConsumerWidget {
     // doesn't hide them: it is about what the app offers.
     final own = ref.watch(ownRecipeCardsProvider).value ?? const [];
     final found = RecipeSearch.find(
-      [...own, ...state.offered],
+      [...FoodSafety.offered(own, state.preferences), ...state.offered],
       criteria,
       kitchens: state.kitchens,
     );

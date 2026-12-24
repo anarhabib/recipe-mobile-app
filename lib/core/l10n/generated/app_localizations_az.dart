@@ -3185,4 +3185,88 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get fridgeNothingMoreText => 'Əvvəlki siyahı qalır';
+
+  @override
+  String get allergyTitle => 'Qida seçimlərim';
+
+  @override
+  String get allergyNone => 'Seçilməyib';
+
+  @override
+  String get allergyIntro =>
+      'Seçdiyin ərzaq olan reseptlər təklif edilmir. Hesablama reseptin ərzaq siyahısına görədir. Hazır məhsulun etiketini həmişə yoxla.';
+
+  @override
+  String get allergyHideUncertain => 'Şübhəli reseptləri gizlət';
+
+  @override
+  String get allergyHideUncertainMore =>
+      'Allergen bəzi markalarda olan məhsullar və istifadəçilərin yazdığı reseptlər';
+
+  @override
+  String get allergyAllergens => 'Allergenlər';
+
+  @override
+  String get allergyOthers => 'İstəmədiyim ərzaqlar';
+
+  @override
+  String get allergyAdd => 'Ərzaq əlavə et';
+
+  @override
+  String get allergyGluten => 'Qlüten';
+
+  @override
+  String get allergyMilk => 'Süd məhsulları';
+
+  @override
+  String get allergyEggs => 'Yumurta';
+
+  @override
+  String get allergyFish => 'Balıq';
+
+  @override
+  String get allergyCrustaceans => 'Xərçəngkimilər';
+
+  @override
+  String get allergyMolluscs => 'Molyusklar';
+
+  @override
+  String get allergyPeanuts => 'Yerfıstığı';
+
+  @override
+  String get allergyTreeNuts => 'Qoz-fındıq';
+
+  @override
+  String get allergySoy => 'Soya';
+
+  @override
+  String get allergySesame => 'Küncüt';
+
+  @override
+  String get allergyCelery => 'Kərəviz';
+
+  @override
+  String get allergyMustard => 'Xardal';
+
+  @override
+  String get allergySulphites => 'Sulfitlər';
+
+  @override
+  String get allergyLupin => 'Lüpin';
+
+  @override
+  String allergyContains(String names) {
+    return 'Tərkibində var: $names';
+  }
+
+  @override
+  String allergyMay(String names) {
+    return 'Etiketi yoxla, ola bilər: $names';
+  }
+
+  @override
+  String get allergyUnknown => 'Allergen məlumatı tam deyil';
+
+  @override
+  String get allergyUnchecked => 'Mətni özün yoxla: bu resept yoxlanmayıb';
 }

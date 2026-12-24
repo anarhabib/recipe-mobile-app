@@ -3356,4 +3356,89 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fridgeNothingMoreText => 'Прежний список на месте';
+
+  @override
+  String get allergyTitle => 'Мои предпочтения в еде';
+
+  @override
+  String get allergyNone => 'Не выбрано';
+
+  @override
+  String get allergyIntro =>
+      'Рецепты с выбранными продуктами не предлагаются. Расчёт идёт по списку ингредиентов. Всегда проверяйте этикетку готовых продуктов.';
+
+  @override
+  String get allergyHideUncertain => 'Скрывать сомнительные рецепты';
+
+  @override
+  String get allergyHideUncertainMore =>
+      'Продукты, где аллерген есть не у всех марок, и рецепты пользователей';
+
+  @override
+  String get allergyAllergens => 'Аллергены';
+
+  @override
+  String get allergyOthers => 'Продукты, которые я не ем';
+
+  @override
+  String get allergyAdd => 'Добавить продукт';
+
+  @override
+  String get allergyGluten => 'Глютен';
+
+  @override
+  String get allergyMilk => 'Молоко';
+
+  @override
+  String get allergyEggs => 'Яйца';
+
+  @override
+  String get allergyFish => 'Рыба';
+
+  @override
+  String get allergyCrustaceans => 'Ракообразные';
+
+  @override
+  String get allergyMolluscs => 'Моллюски';
+
+  @override
+  String get allergyPeanuts => 'Арахис';
+
+  @override
+  String get allergyTreeNuts => 'Орехи';
+
+  @override
+  String get allergySoy => 'Соя';
+
+  @override
+  String get allergySesame => 'Кунжут';
+
+  @override
+  String get allergyCelery => 'Сельдерей';
+
+  @override
+  String get allergyMustard => 'Горчица';
+
+  @override
+  String get allergySulphites => 'Сульфиты';
+
+  @override
+  String get allergyLupin => 'Люпин';
+
+  @override
+  String allergyContains(String names) {
+    return 'Содержит: $names';
+  }
+
+  @override
+  String allergyMay(String names) {
+    return 'Проверьте этикетку, может быть: $names';
+  }
+
+  @override
+  String get allergyUnknown => 'Данные об аллергенах неполные';
+
+  @override
+  String get allergyUnchecked =>
+      'Проверьте текст сами: этот рецепт не проверен';
 }

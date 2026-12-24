@@ -20,7 +20,7 @@ class RecipeRemoteSource {
   static const _ingredientColumns =
       'id, name, unit, grams_per_unit, calories_per_100g, protein, carbs, '
       'fat, fiber, saturates, sugars, salt, food_group, color, '
-      'icon, sold, is_approximate';
+      'icon, sold, is_approximate, allergens, may_contain';
 
   /// A recipe brings its ingredient lines along, under the name the DTO
   /// expects (`name:table(columns)`). Its steps are most of its size, so

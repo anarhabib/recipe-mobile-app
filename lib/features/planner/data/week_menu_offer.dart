@@ -6,8 +6,10 @@ import 'package:nush/core/utils/today.dart';
 import 'package:nush/features/nutrition/domain/entities/meal_slot.dart';
 import 'package:nush/features/planner/data/meal_plan_store.dart';
 import 'package:nush/features/planner/domain/services/plan_days.dart';
+import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'week_menu_offer.g.dart';
@@ -28,9 +30,11 @@ Future<List<Recipe>> weekMenuOffer(Ref ref) async {
   if (!isOn || !ref.watch(_hasFreeMealsProvider)) return const [];
 
   final result = await ref.watch(recipeRepositoryProvider).recipes();
+  final preferences = ref.watch(foodPreferencesStoreProvider);
   final byKitchen = <String, Recipe>{};
   if (result case Ok(:final value)) {
-    for (final recipe in value.where((it) => it.image != null)) {
+    final suitable = FoodSafety.offered(value, preferences);
+    for (final recipe in suitable.where((it) => it.image != null)) {
       byKitchen.putIfAbsent(recipe.kitchenId, () => recipe);
     }
   }

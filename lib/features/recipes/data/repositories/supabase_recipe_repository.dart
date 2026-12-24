@@ -115,7 +115,10 @@ class SupabaseRecipeRepository implements RecipeRepository {
     final saved = _readSaved();
     if (saved == null) return await _download();
 
-    unawaited(_refresh(saved.version));
+    // Recipes saved before allergens came have none, and the server's number
+    // may not have moved since. Without internet the saved ones stay.
+    final isOld = saved.allIngredients.any((it) => it.allergens == null);
+    unawaited(_refresh(isOld ? null : saved.version));
 
     return saved;
   }

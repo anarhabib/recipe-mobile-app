@@ -126,6 +126,8 @@ void main() {
   testWidgets('the photo credits open, and Back returns', (tester) async {
     await openApp(tester, route: AppRoute.profile);
 
+    await tester.ensureVisible(find.text('Foto müəllifləri'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Foto müəllifləri'));
     await tester.pumpAndSettle();
     expect(find.byType(PhotoCreditsScreen), findsOneWidget);

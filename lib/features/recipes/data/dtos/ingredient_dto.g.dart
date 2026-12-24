@@ -48,6 +48,14 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
             'is_approximate',
             (v) => v as bool? ?? false,
           ),
+          allergens: $checkedConvert(
+            'allergens',
+            (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+          ),
+          mayContain: $checkedConvert(
+            'may_contain',
+            (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+          ),
         );
         return val;
       },
@@ -56,6 +64,7 @@ _IngredientDto _$IngredientDtoFromJson(Map<String, dynamic> json) =>
         'caloriesPer100g': 'calories_per_100g',
         'foodGroup': 'food_group',
         'isApproximate': 'is_approximate',
+        'mayContain': 'may_contain',
       },
     );
 
@@ -78,4 +87,6 @@ Map<String, dynamic> _$IngredientDtoToJson(_IngredientDto instance) =>
       'food_group': instance.foodGroup,
       'sold': instance.sold,
       'is_approximate': instance.isApproximate,
+      'allergens': instance.allergens,
+      'may_contain': instance.mayContain,
     };
