@@ -5,6 +5,7 @@ import 'package:nush/core/theme/app_typography.dart';
 import 'package:nush/core/widgets/light_sheet.dart';
 import 'package:nush/core/widgets/rise_in.dart';
 import 'package:nush/core/widgets/sheet_grab.dart';
+import 'package:nush/features/profile/presentation/widgets/food_preferences_row.dart';
 import 'package:nush/features/recipes/domain/entities/meal_category.dart';
 import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
 import 'package:nush/features/recipes/presentation/widgets/kitchen_section_group.dart';
@@ -60,6 +61,7 @@ class SectionSheet extends StatelessWidget {
         children: [
           const SheetGrab(),
           Text(texts.sectionsTitle, style: AppTypography.h2),
+          const RiseIn(child: FoodPreferencesRow(closesSheet: true)),
           RiseIn(
             child: MealSectionGroup(
               title: texts.sectionsForYou,

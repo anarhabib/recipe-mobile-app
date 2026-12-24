@@ -9,9 +9,21 @@ import 'package:nush/features/profile/presentation/widgets/profile_link_row.dart
 import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/presentation/food_texts.dart';
 
-/// The Profile row that opens "My food choices", saying what is picked.
+/// The row that opens "My food choices", saying what is picked: on Profile
+/// and in the sheet of Discover.
 class FoodPreferencesRow extends ConsumerWidget {
-  const new({super.key});
+  const new({this.closesSheet = false, super.key});
+
+  /// Closes the sheet the row is in before the page opens.
+  final bool closesSheet;
+
+  void _open(BuildContext context) {
+    // Read first: the row is gone once the sheet is closed.
+    final router = GoRouter.of(context);
+    if (closesSheet) Navigator.of(context).pop();
+
+    unawaited(router.pushNamed(AppRoute.foodPreferences.name));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,7 +44,7 @@ class FoodPreferencesRow extends ConsumerWidget {
         ),
         _ => '$count',
       },
-      onTap: () => unawaited(context.pushNamed(AppRoute.foodPreferences.name)),
+      onTap: () => _open(context),
     );
   }
 }
