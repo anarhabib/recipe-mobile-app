@@ -127,7 +127,7 @@ Shared component: `design/screens/NavBar.dc.html`. It is used on Discover and Di
 
 ## 1d. Real photos (no drawn or mock food pictures)
 
-Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and stock or AI images are not used for dishes.
+Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and stock or AI-generated images are not used for dishes. AI may only clean up the background, plate and light of a real photo (see CLAUDE.md, "Real food only").
 
 - **Files:** the originals are `assets/images/recipes/<recipe-id>.jpg` (for example `shah-plov.jpg`), 960 px on the long side. The app loads them from our server in two sizes: 720 px for cards and smaller, 960 px for photos as wide as the screen. Credits and licenses are in `assets/images/recipes/CREDITS.md`. A new photo is added only with its credits row, and only with a license that allows commercial use (CC0, CC BY, CC BY-SA).
 - **Shape:** a circle with `BoxFit.cover` and a 6 px `AppColors.paper` (#FBFCF7) ring (8 px on Welcome), with the plate's soft olive shadow. Small thumbnails (Diary meals, kitchen selector, Basket groups) are 34–44 px: circles, or 14 px rounded squares in the Diary.
