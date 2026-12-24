@@ -1,10 +1,13 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 import { photoFolder, readCatalog } from './src/catalog.mjs';
+import { creditsPage } from './src/pages/credits.mjs';
+import { deleteAccountPage } from './src/pages/delete-account.mjs';
 import { homePage } from './src/pages/home.mjs';
 import { legalPage } from './src/pages/legal.mjs';
 import { familyPage, invitePage, notFoundPage } from './src/pages/links.mjs';
 import { recipePage } from './src/pages/recipe.mjs';
+import { supportPage } from './src/pages/support.mjs';
 
 /** Writes the whole site into `dist/`. `--draft` allows a missing email. */
 function build() {
@@ -27,6 +30,9 @@ function build() {
     invite: invitePage(site),
     family: familyPage(site),
     404: notFoundPage(site),
+    support: supportPage(site),
+    'delete-account': deleteAccountPage(site),
+    credits: creditsPage(site, recipes),
   };
   for (const recipe of recipes) {
     pages[`r/${recipe.id}`] = recipePage(site, recipe);

@@ -1,0 +1,40 @@
+/*
+ * Dark mode follows the device's setting, with the app's colors
+ * (docs/DESIGN.md §1). Photos don't change.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eef1e6;
+    --muted: #a7b096;
+    --soft: #c6ceb5;
+    --olive: #c9d77a;
+    --background: #12160d;
+    --paper: #18200c;
+    --surface: #2a3022;
+    --line: rgb(238 241 230 / 0.12);
+    --on-button-soft: #5c6650;
+  }
+
+  /* The same three glows, at 16%. */
+  body {
+    background:
+      radial-gradient(70% 900px at 100% 0, rgb(243 190 94 / 0.16), rgb(243 190 94 / 0) 72%),
+      radial-gradient(60% 1100px at 0 38%, rgb(191 208 106 / 0.16), rgb(191 208 106 / 0) 74%),
+      radial-gradient(70% 1100px at 100% 82%, rgb(240 154 124 / 0.16), rgb(240 154 124 / 0) 72%);
+  }
+
+  .glass,
+  .button.light {
+    background: rgb(42 48 34 / 0.6);
+    border-color: rgb(255 255 255 / 0.12);
+    box-shadow: none;
+  }
+
+  .legal {
+    background: rgb(42 48 34 / 0.72);
+  }
+
+  .loader {
+    background: rgb(18 22 13 / 0.55);
+  }
+}

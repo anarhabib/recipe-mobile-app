@@ -1,8 +1,8 @@
 # The website
 
 Plain HTML, made by `build.mjs` with Node 22 and no packages: the first page,
-the privacy policy and the terms, a page for each of our recipes, and the
-pages behind invitation links.
+support, account deletion, photo credits, the privacy policy and the terms, a
+page for each of our recipes, and the pages behind invitation links.
 
 ```sh
 cd web
@@ -17,8 +17,8 @@ To look at it, serve `dist/` with any static server. `/r/shah-plov` is
 - `content/`: the privacy policy and the terms, one file per language.
   **When the app starts to store something new, say so there** and set
   `legalUpdated` in `site.json`.
-- `site.json`: the address, the contact email, the App Store link (null until
-  there is one). The address is also in `lib/core/links/nush_site.dart`.
+- `site.json`: the address, the contact email, the App Store and Google
+  Play links (null until there is one, the button then says "soon"). The address is also in `lib/core/links/nush_site.dart`.
 - `src/`: the page builders. The recipes and their numbers come from
   `assets/seed/recipes.json`, the photos and credits from
   `assets/images/recipes/`. Recipes that users write are never published.
@@ -41,7 +41,7 @@ A push to `main` then publishes the site again.
 
 ## Before the App Store
 
-- Put the App Store link into `site.json`.
+- Put the store links into `site.json`.
 - Use an email address made for Nush in place of the personal one.
 - Make links open the app directly (Universal Links and Android App Links).
   They need `.well-known/apple-app-site-association` with the Apple team id,
