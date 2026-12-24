@@ -3,5 +3,7 @@
   "contactEmail": "anarhabibullayev3@gmail.com",
   "appStoreUrl": null,
   "playStoreUrl": null,
-  "legalUpdated": "2026-12-25"
+  "legalUpdated": "2026-12-25",
+  "supabaseUrl": "https://fppumxfikohudnzwkgge.supabase.co",
+  "supabaseKey": "sb_publishable_0q4mOQ7foAgVbc1tqGGI7g_HIzZQGHB"
 }

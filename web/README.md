@@ -2,7 +2,8 @@
 
 Plain HTML, made by `build.mjs` with Node 22 and no packages: the first page,
 support, account deletion, photo credits, the privacy policy and the terms, a
-page for each of our recipes, and the pages behind invitation links.
+page for each of our recipes, the pages behind invitation links, and the admin
+panel at `/admin` (`public/panel/`, `supabase/README.md`).
 
 ```sh
 cd web
