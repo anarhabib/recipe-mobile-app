@@ -1,0 +1,98 @@
+/** The support page, the account deletion page and the photo credits. */
+export const helpTexts = {
+  support: { az: 'Dəstək', ru: 'Поддержка', en: 'Support' },
+  deleteAccount: { az: 'Hesabı silmək', ru: 'Удаление аккаунта', en: 'Delete account' },
+  photoAuthors: { az: 'Şəkil müəllifləri', ru: 'Авторы фото', en: 'Photo credits' },
+  supportLight: { az: 'Necə kömək', ru: 'Чем', en: 'How can we' },
+  supportBold: { az: 'edək?', ru: 'помочь?', en: 'help?' },
+  supportText: {
+    az: 'Sualını və ya gördüyün səhvi bizə yaz. Telefonun modelini və nə baş verdiyini də qeyd et.',
+    ru: 'Напишите нам вопрос или об ошибке. Укажите модель телефона и что произошло.',
+    en: 'Write to us with your question or a mistake you found. Tell us your phone model and what happened.',
+  },
+  supportQuestions: { az: 'Tez-tez verilən suallar', ru: 'Частые вопросы', en: 'Frequently asked questions' },
+  writeEmail: { az: 'E-poçt yaz', ru: 'Написать письмо', en: 'Send an email' },
+  wrongQuestion: {
+    az: 'Resept və ya rəqəmdə səhv gördüm',
+    ru: 'Ошибка в рецепте или цифрах',
+    en: 'A recipe or number is wrong',
+  },
+  wrongAnswer: {
+    az: 'Reseptin səhifəsində "Rəy bildir" düyməsinə toxun və nəyin səhv olduğunu yaz.',
+    ru: 'На странице рецепта нажмите кнопку отзыва и напишите, что не так.',
+    en: "Tap the feedback button on the recipe's page and tell us what is wrong.",
+  },
+  missingQuestion: {
+    az: 'Lazım olan ərzaq siyahıda yoxdur',
+    ru: 'Нужного продукта нет в списке',
+    en: 'An ingredient is missing from the list',
+  },
+  missingAnswer: {
+    az: 'Ərzaq axtarışında "Siyahıda yoxdur?" yazısına toxun.',
+    ru: 'В поиске продуктов нажмите «Нет в списке?».',
+    en: 'In the ingredient search, tap "Not in the list?".',
+  },
+  reportQuestion: {
+    az: 'Uyğunsuz resept və ya profil gördüm',
+    ru: 'Неприемлемый рецепт или профиль',
+    en: 'An inappropriate recipe or profile',
+  },
+  reportAnswer: {
+    az: 'Onu tətbiqin içindən şikayət et. İstəsən, istifadəçini bloklaya bilərsən.',
+    ru: 'Отправьте жалобу из приложения. Пользователя можно заблокировать.',
+    en: 'Report it inside the app. You can also block the user.',
+  },
+  cancelQuestion: {
+    az: 'Plus abunəliyini necə ləğv edim?',
+    ru: 'Как отменить подписку Plus?',
+    en: 'How do I cancel Plus?',
+  },
+  cancelAnswer: {
+    az: 'Abunəlik mağaza ayarlarından ləğv olunur. Plus hələ satışda deyil.',
+    ru: 'Подписка отменяется в настройках магазина. Plus пока не продаётся.',
+    en: "The subscription is cancelled in the store settings. Plus isn't on sale yet.",
+  },
+  howDeleteQuestion: { az: 'Hesabımı necə silim?', ru: 'Как удалить аккаунт?', en: 'How do I delete my account?' },
+  deleteLight: { az: 'Nush hesabını', ru: 'Удалить аккаунт', en: 'Delete your' },
+  deleteBold: { az: 'silmək', ru: 'Nush', en: 'Nush account' },
+  deleteText: {
+    az: 'Hesabını istədiyin vaxt özün silə bilərsən.',
+    ru: 'Вы можете удалить аккаунт сами в любой момент.',
+    en: 'You can delete your account yourself at any time.',
+  },
+  fromApp: { az: 'Tətbiqdən', ru: 'В приложении', en: 'In the app' },
+  stepProfile: {
+    az: 'Nush-u aç və Profil bölməsinə keç',
+    ru: 'Откройте Nush и перейдите в «Профиль»',
+    en: 'Open Nush and go to Profile',
+  },
+  stepAccount: { az: 'Hesab sətrinə toxun', ru: 'Нажмите «Аккаунт»', en: 'Tap Account' },
+  stepDelete: { az: 'Hesabı sil seç', ru: 'Выберите «Удалить аккаунт»', en: 'Choose Delete account' },
+  noAccessTitle: { az: 'Tətbiqi aça bilmirsənsə', ru: 'Если приложение не открывается', en: "If you can't open the app" },
+  noAccessText: {
+    az: 'Hesabının e-poçtundan bizə yaz, biz silək.',
+    ru: 'Напишите нам с почты аккаунта, и мы удалим его.',
+    en: "Write to us from your account's email and we will delete it.",
+  },
+  writeDelete: { az: 'Silmək üçün yaz', ru: 'Написать об удалении', en: 'Write to delete' },
+  whatGoes: { az: 'Nə silinir', ru: 'Что удаляется', en: 'What gets deleted' },
+  goesProfile: { az: 'Hesabın və profilin', ru: 'Аккаунт и профиль', en: 'Your account and profile' },
+  goesLists: {
+    az: 'Siyahıların: sevimlilər, səbət, gündəlik, plan, evdəki ərzaqlar',
+    ru: 'Списки: избранное, корзина, дневник, план, продукты дома',
+    en: 'Your lists: favorites, basket, diary, plan, pantry',
+  },
+  goesRecipes: { az: 'Reseptlərin və şəkillərin', ru: 'Ваши рецепты и фото', en: 'Your recipes and photos' },
+  goesNote: {
+    az: 'Bunlar serverdən həmişəlik silinir. Telefondakı siyahıları silmək üçün tətbiqi telefondan sil.',
+    ru: 'С сервера это удаляется навсегда. Чтобы удалить списки в телефоне, удалите приложение.',
+    en: 'This is removed from the server for good. To remove the lists on your phone, delete the app.',
+  },
+  creditsLight: { az: 'Şəkillərin', ru: 'Авторы', en: 'Who took' },
+  creditsBold: { az: 'müəllifləri', ru: 'фотографий', en: 'the photos' },
+  creditsText: {
+    az: 'Yemək şəkilləri sərbəst lisenziyalı real fotolardır. Ölçüləri dəyişdirilib.',
+    ru: 'Фото блюд настоящие, со свободными лицензиями. Их размер изменён.',
+    en: 'The dish photos are real photos with free licences. They have been resized.',
+  },
+};

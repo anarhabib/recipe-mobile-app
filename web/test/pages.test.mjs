@@ -3,8 +3,12 @@ import { test } from 'node:test';
 
 import { readCatalog } from '../src/catalog.mjs';
 import { markdownToHtml } from '../src/markdown.mjs';
+import { creditsPage } from '../src/pages/credits.mjs';
+import { deleteAccountPage } from '../src/pages/delete-account.mjs';
+import { homePage } from '../src/pages/home.mjs';
 import { legalPage } from '../src/pages/legal.mjs';
 import { recipePage } from '../src/pages/recipe.mjs';
+import { supportPage } from '../src/pages/support.mjs';
 import { texts } from '../src/texts.mjs';
 
 const site = {
@@ -41,6 +45,24 @@ test('the privacy policy has the date and the address filled in', () => {
     assert.equal(html.match(/mailto:hello@example\.com">hello/g).length, 3);
     assert.match(html, /23 dekabr 2026/);
   }
+});
+
+test('the new pages have every part and nothing inline', () => {
+  const recipes = readCatalog();
+  const pages = [
+    homePage(site, recipes),
+    supportPage(site),
+    deleteAccountPage(site),
+    creditsPage(site, recipes),
+  ];
+
+  for (const html of pages) {
+    assert.doesNotMatch(html, /undefined| style=|<style/);
+    assert.match(html, /href="\/delete-account"/);
+  }
+  assert.match(pages[0], /id="suallar"/);
+  assert.match(pages[0], /Google Play/);
+  assert.equal(pages[3].match(/<li>/g).length, recipes.length);
 });
 
 test('Markdown escapes HTML and only links to safe addresses', () => {
