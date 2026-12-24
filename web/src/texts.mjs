@@ -1,5 +1,12 @@
+import { helpTexts } from './texts-help.mjs';
+import { homeTexts } from './texts-home.mjs';
+import { plusTexts } from './texts-plus.mjs';
+
 /** What the pages say, in every language. Longer texts are in `content/`. */
 export const texts = {
+  ...homeTexts,
+  ...plusTexts,
+  ...helpTexts,
   tagline: {
     az: 'Resept, gündəlik və alış siyahısı bir yerdə',
     ru: 'Рецепты, дневник питания и список покупок в одном месте',
@@ -12,35 +19,8 @@ export const texts = {
     ru: 'Nush показывает рецепты шаг за шагом, считает калории и собирает недостающие продукты в корзину.',
     en: 'Nush shows recipes step by step, counts the calories and puts what is missing into your basket.',
   },
-  storeSoon: {
-    az: 'Tezliklə App Store-da',
-    ru: 'Скоро в App Store',
-    en: 'Coming soon to the App Store',
-  },
-  store: {
-    az: 'App Store-dan yüklə',
-    ru: 'Скачать в App Store',
-    en: 'Get it on the App Store',
-  },
-  someRecipes: { az: 'Nush-dan reseptlər', ru: 'Рецепты из Nush', en: 'Recipes from Nush' },
-  cookTitle: { az: 'Rahat bişir', ru: 'Готовьте спокойно', en: 'Cook calmly' },
-  cookText: {
-    az: 'Hər ekranda bir addım, iri yazı və taymer.',
-    ru: 'Один шаг на экране, крупный текст и таймер.',
-    en: 'One step per screen, large text and a timer.',
-  },
-  countTitle: { az: 'Nə yediyini bil', ru: 'Знайте, что едите', en: 'Know what you eat' },
-  countText: {
-    az: 'Kalori, zülal, karbohidrat və yağ hər porsiya üçün hesablanır.',
-    ru: 'Калории, белки, углеводы и жиры на каждую порцию.',
-    en: 'Calories, protein, carbs and fat for every serving.',
-  },
-  shopTitle: { az: 'Yalnız lazım olanı al', ru: 'Покупайте только нужное', en: 'Buy only what you need' },
-  shopText: {
-    az: 'Evdə olanlar siyahıdan çıxır, qalanını bir toxunuşla paylaş.',
-    ru: 'То, что есть дома, в список не попадает. Остальным можно поделиться в одно касание.',
-    en: 'What you have at home is left out. Share the rest with one tap.',
-  },
+  soon: { az: 'Tezliklə', ru: 'Скоро', en: 'Coming soon' },
+  getIt: { az: 'Yüklə', ru: 'Скачать', en: 'Download' },
   openInApp: { az: 'Tətbiqdə aç', ru: 'Открыть в приложении', en: 'Open in the app' },
   noApp: {
     az: 'Açılmadı? Nush bu cihazda yoxdur.',

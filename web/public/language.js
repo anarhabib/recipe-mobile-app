@@ -31,6 +31,7 @@
         const code = button.dataset.pick;
         show(code);
         carry(code);
+        button.closest('details')?.removeAttribute('open');
         const address = new URL(location.href);
         address.searchParams.set('l', code);
         history.replaceState(null, '', address);
