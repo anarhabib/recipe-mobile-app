@@ -20,6 +20,7 @@ Json ingredientJson({String id = 'thin-lavash', String unit = 'sheet'}) {
     'fiber': 2.2,
     'color': '#E8C89A',
     'icon': 'bread',
+    'allergens': <String>[],
   };
 }
 

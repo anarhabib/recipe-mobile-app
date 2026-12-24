@@ -20,6 +20,7 @@ import 'package:nush/features/own_recipes/data/own_recipe_cards.dart';
 import 'package:nush/features/pantry/data/pantry_ids.dart';
 import 'package:nush/features/profile/data/account_store.dart';
 import 'package:nush/features/profile/presentation/widgets/account_row.dart';
+import 'package:nush/features/profile/presentation/widgets/food_preferences_row.dart';
 import 'package:nush/features/profile/presentation/widgets/language_row.dart';
 import 'package:nush/features/profile/presentation/widgets/profile_footer.dart';
 import 'package:nush/features/profile/presentation/widgets/profile_link_row.dart';
@@ -166,8 +167,10 @@ class _Content extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.gap10),
+        const RiseIn(order: 9, child: FoodPreferencesRow()),
+        const SizedBox(height: AppSpacing.gap10),
         RiseIn(
-          order: 9,
+          order: 10,
           child: HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),
             onTap: ref.read(healthyOnlyProvider.notifier).toggle,

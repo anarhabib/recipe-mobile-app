@@ -4189,5 +4189,121 @@
   "fridgeNothingMoreText": "Əvvəlki siyahı qalır",
   "@fridgeNothingMoreText": {
     "description": "At home (pantry): Your list is still here"
+  },
+  "allergyTitle": "Qida seçimlərim",
+  "@allergyTitle": {
+    "description": "Profile row and page title"
+  },
+  "allergyNone": "Seçilməyib",
+  "@allergyNone": {
+    "description": "Profile row detail"
+  },
+  "allergyIntro": "Seçdiyin ərzaq olan reseptlər təklif edilmir. Hesablama reseptin ərzaq siyahısına görədir. Hazır məhsulun etiketini həmişə yoxla.",
+  "@allergyIntro": {
+    "description": "Top of the page"
+  },
+  "allergyHideUncertain": "Şübhəli reseptləri gizlət",
+  "@allergyHideUncertain": {
+    "description": "Switch"
+  },
+  "allergyHideUncertainMore": "Allergen bəzi markalarda olan məhsullar və istifadəçilərin yazdığı reseptlər",
+  "@allergyHideUncertainMore": {
+    "description": "Under the switch"
+  },
+  "allergyAllergens": "Allergenlər",
+  "@allergyAllergens": {
+    "description": "Section title"
+  },
+  "allergyOthers": "İstəmədiyim ərzaqlar",
+  "@allergyOthers": {
+    "description": "Section title"
+  },
+  "allergyAdd": "Ərzaq əlavə et",
+  "@allergyAdd": {
+    "description": "Button"
+  },
+  "allergyGluten": "Qlüten",
+  "@allergyGluten": {
+    "description": "Allergen"
+  },
+  "allergyMilk": "Süd məhsulları",
+  "@allergyMilk": {
+    "description": "Allergen"
+  },
+  "allergyEggs": "Yumurta",
+  "@allergyEggs": {
+    "description": "Allergen"
+  },
+  "allergyFish": "Balıq",
+  "@allergyFish": {
+    "description": "Allergen"
+  },
+  "allergyCrustaceans": "Xərçəngkimilər",
+  "@allergyCrustaceans": {
+    "description": "Allergen"
+  },
+  "allergyMolluscs": "Molyusklar",
+  "@allergyMolluscs": {
+    "description": "Allergen"
+  },
+  "allergyPeanuts": "Yerfıstığı",
+  "@allergyPeanuts": {
+    "description": "Allergen"
+  },
+  "allergyTreeNuts": "Qoz-fındıq",
+  "@allergyTreeNuts": {
+    "description": "Allergen"
+  },
+  "allergySoy": "Soya",
+  "@allergySoy": {
+    "description": "Allergen"
+  },
+  "allergySesame": "Küncüt",
+  "@allergySesame": {
+    "description": "Allergen"
+  },
+  "allergyCelery": "Kərəviz",
+  "@allergyCelery": {
+    "description": "Allergen"
+  },
+  "allergyMustard": "Xardal",
+  "@allergyMustard": {
+    "description": "Allergen"
+  },
+  "allergySulphites": "Sulfitlər",
+  "@allergySulphites": {
+    "description": "Allergen"
+  },
+  "allergyLupin": "Lüpin",
+  "@allergyLupin": {
+    "description": "Allergen"
+  },
+  "allergyContains": "Tərkibində var: {names}",
+  "@allergyContains": {
+    "description": "Warning on a recipe",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Qlüten"
+      }
+    }
+  },
+  "allergyMay": "Etiketi yoxla, ola bilər: {names}",
+  "@allergyMay": {
+    "description": "Warning on a recipe",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Qlüten"
+      }
+    }
+  },
+  "allergyUnknown": "Allergen məlumatı tam deyil",
+  "@allergyUnknown": {
+    "description": "Warning on a recipe"
+  },
+  "allergyUnchecked": "Mətni özün yoxla: bu resept yoxlanmayıb",
+  "@allergyUnchecked": {
+    "description": "Warning on a user or AI recipe"
   }
 }

@@ -23,7 +23,10 @@ mixin _$Ingredient {
  HealthFacts? get healthPer100g;/// How a market sells it. Null when no real pack size is known yet.
  SoldAs? get sold;/// True when USDA doesn't have it and its numbers are a similar food's,
 /// so every number made from it is shown with ≈.
- bool get isApproximate;
+ bool get isApproximate;/// The allergens it always has. Null when nobody has looked, which is
+/// never the same as none.
+ Set<Allergen>? get allergens;/// The allergens that only some brands of it have.
+ Set<Allergen> get mayContain;
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,20 +38,20 @@ $IngredientCopyWith<Ingredient> get copyWith => _$IngredientCopyWithImpl<Ingredi
 @override
 bool operator ==(Object other) {
   final _this = this as Ingredient;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Ingredient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.nutritionPer100g, _this.nutritionPer100g) || other.nutritionPer100g == _this.nutritionPer100g)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.healthPer100g, _this.healthPer100g) || other.healthPer100g == _this.healthPer100g)&&(identical(other.sold, _this.sold) || other.sold == _this.sold)&&(identical(other.isApproximate, _this.isApproximate) || other.isApproximate == _this.isApproximate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Ingredient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.gramsPerUnit, _this.gramsPerUnit) || other.gramsPerUnit == _this.gramsPerUnit)&&(identical(other.nutritionPer100g, _this.nutritionPer100g) || other.nutritionPer100g == _this.nutritionPer100g)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.healthPer100g, _this.healthPer100g) || other.healthPer100g == _this.healthPer100g)&&(identical(other.sold, _this.sold) || other.sold == _this.sold)&&(identical(other.isApproximate, _this.isApproximate) || other.isApproximate == _this.isApproximate)&&const DeepCollectionEquality().equals(other.allergens, _this.allergens)&&const DeepCollectionEquality().equals(other.mayContain, _this.mayContain));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Ingredient;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.nutritionPer100g,_this.color,_this.icon,_this.healthPer100g,_this.sold,_this.isApproximate);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.unit,_this.gramsPerUnit,_this.nutritionPer100g,_this.color,_this.icon,_this.healthPer100g,_this.sold,_this.isApproximate,const DeepCollectionEquality().hash(_this.allergens),const DeepCollectionEquality().hash(_this.mayContain));
 }
 
 @override
 String toString() {
   final _this = this as Ingredient;
-  return 'Ingredient(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, nutritionPer100g: ${_this.nutritionPer100g}, color: ${_this.color}, icon: ${_this.icon}, healthPer100g: ${_this.healthPer100g}, sold: ${_this.sold}, isApproximate: ${_this.isApproximate})';
+  return 'Ingredient(id: ${_this.id}, name: ${_this.name}, unit: ${_this.unit}, gramsPerUnit: ${_this.gramsPerUnit}, nutritionPer100g: ${_this.nutritionPer100g}, color: ${_this.color}, icon: ${_this.icon}, healthPer100g: ${_this.healthPer100g}, sold: ${_this.sold}, isApproximate: ${_this.isApproximate}, allergens: ${_this.allergens}, mayContain: ${_this.mayContain})';
 }
 
 
@@ -59,7 +62,7 @@ abstract mixin class $IngredientCopyWith<$Res>  {
   factory $IngredientCopyWith(Ingredient value, $Res Function(Ingredient) _then) = _$IngredientCopyWithImpl;
 @useResult
 $Res call({
- String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold, bool isApproximate
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold, bool isApproximate, Set<Allergen>? allergens, Set<Allergen> mayContain
 });
 
 
@@ -76,7 +79,7 @@ class _$IngredientCopyWithImpl<$Res>
 
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,Object? isApproximate = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,Object? isApproximate = null,Object? allergens = freezed,Object? mayContain = null,}) {
   return _then(Ingredient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -88,7 +91,9 @@ as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nu
 as IngredientIcon,healthPer100g: freezed == healthPer100g ? _self.healthPer100g : healthPer100g // ignore: cast_nullable_to_non_nullable
 as HealthFacts?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
 as SoldAs?,isApproximate: null == isApproximate ? _self.isApproximate : isApproximate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,allergens: freezed == allergens ? _self.allergens : allergens // ignore: cast_nullable_to_non_nullable
+as Set<Allergen>?,mayContain: null == mayContain ? _self.mayContain : mayContain // ignore: cast_nullable_to_non_nullable
+as Set<Allergen>,
   ));
 }
 /// Create a copy of Ingredient
@@ -215,10 +220,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate,  Set<Allergen>? allergens,  Set<Allergen> mayContain)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Ingredient() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate,_that.allergens,_that.mayContain);case _:
   return orElse();
 
 }
@@ -236,10 +241,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate,  Set<Allergen>? allergens,  Set<Allergen> mayContain)  $default,) {final _that = this;
 switch (_that) {
 case _Ingredient():
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate,_that.allergens,_that.mayContain);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -256,10 +261,10 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  LocalizedText name,  IngredientUnit unit,  double gramsPerUnit,  Nutrition nutritionPer100g,  int color,  IngredientIcon icon,  HealthFacts? healthPer100g,  SoldAs? sold,  bool isApproximate,  Set<Allergen>? allergens,  Set<Allergen> mayContain)?  $default,) {final _that = this;
 switch (_that) {
 case _Ingredient() when $default != null:
-return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate);case _:
+return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritionPer100g,_that.color,_that.icon,_that.healthPer100g,_that.sold,_that.isApproximate,_that.allergens,_that.mayContain);case _:
   return null;
 
 }
@@ -271,7 +276,7 @@ return $default(_that.id,_that.name,_that.unit,_that.gramsPerUnit,_that.nutritio
 
 
 class _Ingredient extends Ingredient {
-  const _Ingredient({required this.id, required this.name, required this.unit, required this.gramsPerUnit, required this.nutritionPer100g, required this.color, required this.icon, this.healthPer100g, this.sold, this.isApproximate = false}): super._();
+  const _Ingredient({required this.id, required this.name, required this.unit, required this.gramsPerUnit, required this.nutritionPer100g, required this.color, required this.icon, this.healthPer100g, this.sold, this.isApproximate = false,  Set<Allergen>? allergens,  Set<Allergen> mayContain = const <Allergen>{}}): _allergens = allergens,_mayContain = mayContain,super._();
   
 
 @override final  String id;
@@ -292,6 +297,28 @@ class _Ingredient extends Ingredient {
 /// True when USDA doesn't have it and its numbers are a similar food's,
 /// so every number made from it is shown with ≈.
 @override@JsonKey() final  bool isApproximate;
+/// The allergens it always has. Null when nobody has looked, which is
+/// never the same as none.
+ final  Set<Allergen>? _allergens;
+/// The allergens it always has. Null when nobody has looked, which is
+/// never the same as none.
+@override Set<Allergen>? get allergens {
+  final value = _allergens;
+  if (value == null) return null;
+  if (_allergens is EqualUnmodifiableSetView) return _allergens;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(value);
+}
+
+/// The allergens that only some brands of it have.
+ final  Set<Allergen> _mayContain;
+/// The allergens that only some brands of it have.
+@override@JsonKey() Set<Allergen> get mayContain {
+  if (_mayContain is EqualUnmodifiableSetView) return _mayContain;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_mayContain);
+}
+
 
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
@@ -303,18 +330,18 @@ _$IngredientCopyWith<_Ingredient> get copyWith => __$IngredientCopyWithImpl<_Ing
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ingredient&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.nutritionPer100g, nutritionPer100g) || other.nutritionPer100g == nutritionPer100g)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.healthPer100g, healthPer100g) || other.healthPer100g == healthPer100g)&&(identical(other.sold, sold) || other.sold == sold)&&(identical(other.isApproximate, isApproximate) || other.isApproximate == isApproximate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ingredient&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.gramsPerUnit, gramsPerUnit) || other.gramsPerUnit == gramsPerUnit)&&(identical(other.nutritionPer100g, nutritionPer100g) || other.nutritionPer100g == nutritionPer100g)&&(identical(other.color, color) || other.color == color)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.healthPer100g, healthPer100g) || other.healthPer100g == healthPer100g)&&(identical(other.sold, sold) || other.sold == sold)&&(identical(other.isApproximate, isApproximate) || other.isApproximate == isApproximate)&&const DeepCollectionEquality().equals(other.allergens, _allergens)&&const DeepCollectionEquality().equals(other.mayContain, _mayContain));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,nutritionPer100g,color,icon,healthPer100g,sold,isApproximate);
+    return Object.hash(runtimeType,id,name,unit,gramsPerUnit,nutritionPer100g,color,icon,healthPer100g,sold,isApproximate,const DeepCollectionEquality().hash(_allergens),const DeepCollectionEquality().hash(_mayContain));
 }
 
 @override
 String toString() {
-    return 'Ingredient(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, nutritionPer100g: $nutritionPer100g, color: $color, icon: $icon, healthPer100g: $healthPer100g, sold: $sold, isApproximate: $isApproximate)';
+    return 'Ingredient(id: $id, name: $name, unit: $unit, gramsPerUnit: $gramsPerUnit, nutritionPer100g: $nutritionPer100g, color: $color, icon: $icon, healthPer100g: $healthPer100g, sold: $sold, isApproximate: $isApproximate, allergens: $allergens, mayContain: $mayContain)';
 }
 
 
@@ -325,7 +352,7 @@ abstract mixin class _$IngredientCopyWith<$Res> implements $IngredientCopyWith<$
   factory _$IngredientCopyWith(_Ingredient value, $Res Function(_Ingredient) _then) = __$IngredientCopyWithImpl;
 @override @useResult
 $Res call({
- String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold, bool isApproximate
+ String id, LocalizedText name, IngredientUnit unit, double gramsPerUnit, Nutrition nutritionPer100g, int color, IngredientIcon icon, HealthFacts? healthPer100g, SoldAs? sold, bool isApproximate, Set<Allergen>? allergens, Set<Allergen> mayContain
 });
 
 
@@ -342,7 +369,7 @@ class __$IngredientCopyWithImpl<$Res>
 
 /// Create a copy of Ingredient
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,Object? isApproximate = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? unit = null,Object? gramsPerUnit = null,Object? nutritionPer100g = null,Object? color = null,Object? icon = null,Object? healthPer100g = freezed,Object? sold = freezed,Object? isApproximate = null,Object? allergens = freezed,Object? mayContain = null,}) {
   return _then(_Ingredient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -354,7 +381,9 @@ as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nu
 as IngredientIcon,healthPer100g: freezed == healthPer100g ? _self.healthPer100g : healthPer100g // ignore: cast_nullable_to_non_nullable
 as HealthFacts?,sold: freezed == sold ? _self.sold : sold // ignore: cast_nullable_to_non_nullable
 as SoldAs?,isApproximate: null == isApproximate ? _self.isApproximate : isApproximate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,allergens: freezed == allergens ? _self._allergens : allergens // ignore: cast_nullable_to_non_nullable
+as Set<Allergen>?,mayContain: null == mayContain ? _self._mayContain : mayContain // ignore: cast_nullable_to_non_nullable
+as Set<Allergen>,
   ));
 }
 

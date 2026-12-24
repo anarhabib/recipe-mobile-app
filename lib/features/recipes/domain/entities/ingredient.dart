@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:nush/core/l10n/localized_text.dart';
+import 'package:nush/features/recipes/domain/entities/allergen.dart';
 import 'package:nush/features/recipes/domain/entities/health_facts.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
@@ -36,6 +37,13 @@ abstract class Ingredient with _$Ingredient {
     /// True when USDA doesn't have it and its numbers are a similar food's,
     /// so every number made from it is shown with ≈.
     @Default(false) bool isApproximate,
+
+    /// The allergens it always has. Null when nobody has looked, which is
+    /// never the same as none.
+    Set<Allergen>? allergens,
+
+    /// The allergens that only some brands of it have.
+    @Default(<Allergen>{}) Set<Allergen> mayContain,
   }) = _Ingredient;
 
   const new _();

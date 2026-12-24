@@ -58,7 +58,7 @@ on conflict (id) do update set
 insert into public.ingredients (
   id, position, name, unit, grams_per_unit, calories_per_100g,
   protein, carbs, fat, fiber, saturates, sugars, salt, food_group,
-  color, icon, sold, is_approximate
+  color, icon, sold, is_approximate, allergens, may_contain
 )
 select
   i ->> 'id', n, i -> 'name', i ->> 'unit',
@@ -68,7 +68,10 @@ select
   (i ->> 'saturates')::numeric, (i ->> 'sugars')::numeric,
   (i ->> 'salt')::numeric, i ->> 'food_group',
   i ->> 'color', i ->> 'icon', i -> 'sold',
-  coalesce((i ->> 'approximate')::boolean, false)
+  coalesce((i ->> 'approximate')::boolean, false),
+  array(select jsonb_array_elements_text(i -> 'allergens')),
+  array(select jsonb_array_elements_text(
+    coalesce(i -> 'may_contain', '[]'::jsonb)))
 from seed,
   jsonb_array_elements(data -> 'ingredients') with ordinality as t (i, n)
 on conflict (id) do update set
@@ -88,7 +91,9 @@ on conflict (id) do update set
   color = excluded.color,
   icon = excluded.icon,
   sold = excluded.sold,
-  is_approximate = excluded.is_approximate;
+  is_approximate = excluded.is_approximate,
+  allergens = excluded.allergens,
+  may_contain = excluded.may_contain;
 
 insert into public.recipes (
   id, position, kitchen_id, categories, title, time_minutes, difficulty,

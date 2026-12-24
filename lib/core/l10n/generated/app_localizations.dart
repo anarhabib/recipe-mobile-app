@@ -5028,6 +5028,162 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Əvvəlki siyahı qalır'**
   String get fridgeNothingMoreText;
+
+  /// Profile row and page title
+  ///
+  /// In az, this message translates to:
+  /// **'Qida seçimlərim'**
+  String get allergyTitle;
+
+  /// Profile row detail
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilməyib'**
+  String get allergyNone;
+
+  /// Top of the page
+  ///
+  /// In az, this message translates to:
+  /// **'Seçdiyin ərzaq olan reseptlər təklif edilmir. Hesablama reseptin ərzaq siyahısına görədir. Hazır məhsulun etiketini həmişə yoxla.'**
+  String get allergyIntro;
+
+  /// Switch
+  ///
+  /// In az, this message translates to:
+  /// **'Şübhəli reseptləri gizlət'**
+  String get allergyHideUncertain;
+
+  /// Under the switch
+  ///
+  /// In az, this message translates to:
+  /// **'Allergen bəzi markalarda olan məhsullar və istifadəçilərin yazdığı reseptlər'**
+  String get allergyHideUncertainMore;
+
+  /// Section title
+  ///
+  /// In az, this message translates to:
+  /// **'Allergenlər'**
+  String get allergyAllergens;
+
+  /// Section title
+  ///
+  /// In az, this message translates to:
+  /// **'İstəmədiyim ərzaqlar'**
+  String get allergyOthers;
+
+  /// Button
+  ///
+  /// In az, this message translates to:
+  /// **'Ərzaq əlavə et'**
+  String get allergyAdd;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Qlüten'**
+  String get allergyGluten;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Süd məhsulları'**
+  String get allergyMilk;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Yumurta'**
+  String get allergyEggs;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Balıq'**
+  String get allergyFish;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Xərçəngkimilər'**
+  String get allergyCrustaceans;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Molyusklar'**
+  String get allergyMolluscs;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Yerfıstığı'**
+  String get allergyPeanuts;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Qoz-fındıq'**
+  String get allergyTreeNuts;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Soya'**
+  String get allergySoy;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Küncüt'**
+  String get allergySesame;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Kərəviz'**
+  String get allergyCelery;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Xardal'**
+  String get allergyMustard;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Sulfitlər'**
+  String get allergySulphites;
+
+  /// Allergen
+  ///
+  /// In az, this message translates to:
+  /// **'Lüpin'**
+  String get allergyLupin;
+
+  /// Warning on a recipe
+  ///
+  /// In az, this message translates to:
+  /// **'Tərkibində var: {names}'**
+  String allergyContains(String names);
+
+  /// Warning on a recipe
+  ///
+  /// In az, this message translates to:
+  /// **'Etiketi yoxla, ola bilər: {names}'**
+  String allergyMay(String names);
+
+  /// Warning on a recipe
+  ///
+  /// In az, this message translates to:
+  /// **'Allergen məlumatı tam deyil'**
+  String get allergyUnknown;
+
+  /// Warning on a user or AI recipe
+  ///
+  /// In az, this message translates to:
+  /// **'Mətni özün yoxla: bu resept yoxlanmayıb'**
+  String get allergyUnchecked;
 }
 
 class _AppLocalizationsDelegate

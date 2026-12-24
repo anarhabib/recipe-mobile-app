@@ -5,8 +5,10 @@ import 'package:nush/core/errors/result.dart';
 import 'package:nush/features/nutrition/data/today_left.dart';
 import 'package:nush/features/pantry/data/pantry_ids.dart';
 import 'package:nush/features/pantry/data/pantry_store.dart';
+import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/data/healthy_only.dart';
 import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
+import 'package:nush/features/recipes/domain/entities/food_preferences.dart';
 import 'package:nush/features/recipes/domain/entities/meal_category.dart';
 import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
@@ -29,6 +31,9 @@ class DiscoverController extends _$DiscoverController {
         _usePantry(items.keys.toSet());
       })
       ..listen(healthyOnlyProvider, (_, isOn) => _useHealthyOnly(isOn: isOn))
+      ..listen(foodPreferencesStoreProvider, (_, preferences) {
+        _usePreferences(preferences);
+      })
       // Coming back to Discover brings the news while the screen is being
       // built, and nothing may change then. So it waits until after that.
       ..listen(
@@ -50,6 +55,7 @@ class DiscoverController extends _$DiscoverController {
       selectedKitchenId: kitchens.first.id,
       pantryIds: ref.read(pantryIdsProvider),
       healthyOnly: ref.read(healthyOnlyProvider),
+      preferences: ref.read(foodPreferencesStoreProvider),
       left: ref.read(todayLeftProvider).value,
     );
   }
@@ -65,7 +71,18 @@ class DiscoverController extends _$DiscoverController {
     final current = state.value;
     if (current == null) return;
 
-    final next = current.copyWith(healthyOnly: isOn);
+    _narrow(current.copyWith(healthyOnly: isOn));
+  }
+
+  void _usePreferences(FoodPreferences preferences) {
+    final current = state.value;
+    if (current == null) return;
+
+    _narrow(current.copyWith(preferences: preferences));
+  }
+
+  // Closes the picked category when nothing in it is offered any more.
+  void _narrow(DiscoverState next) {
     // Sweets, for example, have no healthy dish and leave the row.
     // Friends aren't in this state: the screen adds them.
     final isOffered =

@@ -3,6 +3,7 @@ import 'package:nush/core/l10n/localized_text.dart';
 import 'package:nush/core/utils/hex_color.dart';
 import 'package:nush/features/recipes/data/dtos/recipe_ingredient_dto.dart';
 import 'package:nush/features/recipes/data/dtos/recipe_step_dto.dart';
+import 'package:nush/features/recipes/domain/entities/allergen.dart';
 import 'package:nush/features/recipes/domain/entities/diet.dart';
 import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient.dart';
@@ -46,7 +47,7 @@ abstract class RecipeDto with _$RecipeDto {
       timeMinutes: timeMinutes,
       difficulty: _difficulty(),
       servings: servings,
-      diets: {for (final code in diets) _diet(code)},
+      diets: _checkedDiets(ingredientsById),
       plateColors: [for (final hex in plateColors) parseHexColor(hex)],
       ingredients: [
         for (final line in ingredients) line.toEntity(ingredientsById),
@@ -54,6 +55,26 @@ abstract class RecipeDto with _$RecipeDto {
       steps: [for (final step in steps) step.toEntity()],
       image: _image(),
     );
+  }
+
+  // Gluten-free is worked out from the ingredients, never taken from the tag
+  // written by hand: one that only may have gluten is enough to lose it.
+  Set<Diet> _checkedDiets(Map<String, Ingredient> ingredientsById) {
+    final used = [
+      for (final line in ingredients) ingredientsById[line.ingredientId],
+    ];
+    final hasNoGluten = used.every(
+      (it) =>
+          it?.allergens != null &&
+          !it!.allergens!.contains(Allergen.gluten) &&
+          !it.mayContain.contains(Allergen.gluten),
+    );
+
+    return {
+      for (final code in diets)
+        if (_diet(code) != Diet.glutenFree) _diet(code),
+      if (hasNoGluten) Diet.glutenFree,
+    };
   }
 
   String? _image() {

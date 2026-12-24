@@ -24,6 +24,10 @@ enum StoreKey {
   /// Whether only healthy dishes are offered.
   healthyOnly,
 
+  /// The allergens and ingredients the user doesn't want, as JSON. Never
+  /// leaves the phone.
+  foodPreferences,
+
   /// Every meal in the diary, oldest first, as JSON.
   mealLogs,
 

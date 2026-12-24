@@ -3314,4 +3314,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fridgeNothingMoreText => 'Your list is still here';
+
+  @override
+  String get allergyTitle => 'My food choices';
+
+  @override
+  String get allergyNone => 'Nothing picked';
+
+  @override
+  String get allergyIntro =>
+      'Recipes with what you pick are not offered. This goes by the ingredient list. Always check the label of ready-made products.';
+
+  @override
+  String get allergyHideUncertain => 'Hide uncertain recipes';
+
+  @override
+  String get allergyHideUncertainMore =>
+      'Products where only some brands have the allergen, and recipes users wrote';
+
+  @override
+  String get allergyAllergens => 'Allergens';
+
+  @override
+  String get allergyOthers => 'Foods I leave out';
+
+  @override
+  String get allergyAdd => 'Add a food';
+
+  @override
+  String get allergyGluten => 'Gluten';
+
+  @override
+  String get allergyMilk => 'Milk';
+
+  @override
+  String get allergyEggs => 'Eggs';
+
+  @override
+  String get allergyFish => 'Fish';
+
+  @override
+  String get allergyCrustaceans => 'Crustaceans';
+
+  @override
+  String get allergyMolluscs => 'Molluscs';
+
+  @override
+  String get allergyPeanuts => 'Peanuts';
+
+  @override
+  String get allergyTreeNuts => 'Tree nuts';
+
+  @override
+  String get allergySoy => 'Soy';
+
+  @override
+  String get allergySesame => 'Sesame';
+
+  @override
+  String get allergyCelery => 'Celery';
+
+  @override
+  String get allergyMustard => 'Mustard';
+
+  @override
+  String get allergySulphites => 'Sulphites';
+
+  @override
+  String get allergyLupin => 'Lupin';
+
+  @override
+  String allergyContains(String names) {
+    return 'Contains: $names';
+  }
+
+  @override
+  String allergyMay(String names) {
+    return 'Check the label, may have: $names';
+  }
+
+  @override
+  String get allergyUnknown => 'Allergen data is incomplete';
+
+  @override
+  String get allergyUnchecked =>
+      'Read the text yourself: this recipe is not checked';
 }

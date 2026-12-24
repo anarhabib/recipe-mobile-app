@@ -17,6 +17,18 @@ loads only the ones that recipes use. They have no `sold`. Instead of it:
 When a recipe starts to use one of them, move it to `recipes.json` and give it
 a `sold`. An id is in only one of the two files.
 
+## Allergens
+
+Every ingredient in both files has them. An ingredient without `allergens` is
+unknown, so the app must never call it safe.
+
+- `allergens`: what the food always has, from the 14 that EU food labels name
+  (`test/assets/seed/allergens_json_test.dart`). `[]` means none of them.
+- `may_contain`: what only some brands or recipes of it have, such as gluten
+  in ready stock. Left out when there is none.
+
+Traces from a shared factory are not recorded.
+
 ## Shape
 
 The file copies the Supabase tables in `docs/ROADMAP.md` (Data model), with

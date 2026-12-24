@@ -6,11 +6,14 @@ import 'package:nush/core/widgets/pressable.dart';
 import 'package:nush/core/widgets/rise_in.dart';
 import 'package:nush/features/community/data/friend_cards.dart';
 import 'package:nush/features/community/presentation/shared_line.dart';
+import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/domain/entities/kitchen.dart';
 import 'package:nush/features/recipes/domain/entities/other_kitchen.dart';
 import 'package:nush/features/recipes/domain/entities/pantry_gap.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:nush/features/recipes/domain/services/nutrition_calculator.dart';
+import 'package:nush/features/recipes/presentation/food_texts.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
 import 'package:nush/features/recipes/presentation/widgets/photo_card_face.dart';
 import 'package:nush/features/recipes/presentation/widgets/photo_card_frame.dart';
@@ -118,6 +121,15 @@ class _RecipePhotoCardState extends ConsumerState<RecipePhotoCard> {
   String? _subtitle(BuildContext context) {
     final texts = AppLocalizations.of(context);
     if (widget.note case final note?) return note;
+
+    // A warning matters more than anything else the line could say.
+    final warnings = FoodTexts.warnings(
+      texts,
+      FoodSafety.check(widget.recipe, ref.watch(foodPreferencesStoreProvider)),
+      [for (final line in widget.recipe.ingredients) line.ingredient],
+      widget.languageCode,
+    );
+    if (warnings.isNotEmpty) return '⚠ ${warnings.first}';
 
     final missing = widget.missing;
     if (missing != null) return _missingLine(texts, missing);
