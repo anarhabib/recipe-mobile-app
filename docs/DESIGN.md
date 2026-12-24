@@ -150,7 +150,7 @@ The app is called **Nush**, from *nuş olsun*. The logo is the lowercase word `n
 
 - Colors: ink or white word, saffron `#F0A830` dot. On olive `#4E6A0F` the word is paper `#FBFCF7`. In one-color print the dot takes the word's color.
 - **Logo badge** (`NushBadge`, 2026-12-20): the white wordmark at 15 px on a small olive pill, 28 px tall. It is the opening animation's landing place (1), so it stands quietly at one side: top left on Welcome, top right on Discover next to the greeting. Never bigger than this.
-- App icon: an olive square with a paper `n` and the saffron dot. Android uses an adaptive icon (olive background, the mark as foreground and monochrome); iOS uses the full square.
+- App icon: an olive square with the whole paper `nush.` wordmark and the saffron dot (Anar, 2026-12-24; before it was only `n.`). Android uses an adaptive icon (olive background, the mark as foreground and monochrome); iOS uses the full square. The status bar icon stays `n.`, because the word can't be read at 24 dp.
 - Files (the word outlined from Onest 800): `design/brand/` holds `nush-logo.svg`, `nush-logo-white.svg`, `nush-logo-on-olive.svg`, `nush-logo-mono.svg`, `nush-app-icon.svg` and a 1024 px PNG. Design canvas: https://claude.ai/artifact/553vBMPthYhV42XgJKbVNq
 
 ## 2. Typography
