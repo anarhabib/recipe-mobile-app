@@ -22,6 +22,8 @@ class DiscoverPicks extends StatelessWidget {
     required this.languageCode,
     required this.onOpen,
     required this.onSeeAll,
+    required this.section,
+    this.above = 0,
     super.key,
   });
 
@@ -30,16 +32,23 @@ class DiscoverPicks extends StatelessWidget {
   final ValueChanged<Recipe> onOpen;
   final VoidCallback onSeeAll;
 
+  /// The button that opens the sections, under the deck.
+  final Widget section;
+
+  /// The height of what stands over the title, besides the headline.
+  final double above;
+
   @override
   Widget build(BuildContext context) {
     final isEmpty = state.shown.isEmpty && state.almostReady.isEmpty;
     final onSeeAll = isEmpty ? null : this.onSeeAll;
     final size = WindowSize.of(context);
+    final room = _pageHeight(context) - above;
     if (size.isCompact) {
-      return _deck(context, SwipeLayout.cardHeight, onSeeAll);
+      return _deck(context, SwipeLayout.phoneCardHeight(room), onSeeAll);
     }
 
-    final height = SwipeLayout.wideCardHeight(_pageHeight(context));
+    final height = SwipeLayout.wideCardHeight(room);
     // One recipe alone is already in the deck.
     if (state.shown.length < 2) {
       return ContentWidth(
@@ -94,6 +103,7 @@ class DiscoverPicks extends StatelessWidget {
           languageCode: languageCode,
           height: height,
           onOpen: onOpen,
+          section: section,
         ),
         if (state.category == .pantry && state.pantryIds.isNotEmpty)
           const PantryIdeaRow(),

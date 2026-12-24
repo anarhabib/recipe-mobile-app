@@ -9,6 +9,8 @@ import 'package:nush/core/utils/clock.dart';
 import 'package:nush/features/nutrition/domain/repositories/meal_log_repository.dart';
 import 'package:nush/features/recipes/presentation/widgets/choice_pill.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_tile.dart';
 
 import '../../../../app/open_app.dart';
 
@@ -52,19 +54,47 @@ Future<void> openDiscover(
   );
 }
 
-/// A category or kitchen chip, found by its screen reader name.
+/// A filter pill in Search, found by its screen reader name.
 Finder chip(String label) {
   return find.byWidgetPredicate(
     (widget) => widget is ChoicePill && widget.label == label,
   );
 }
 
-/// Scrolls the chip into view, taps it and waits.
+/// A section or kitchen in the open sheet of Discover.
+Finder sectionTile(String label) {
+  return find.byWidgetPredicate(
+    (widget) => widget is SectionTile && widget.label == label,
+  );
+}
+
+/// Opens the sheet of sections with the button under Discover's deck.
+Future<void> openSections(WidgetTester tester) async {
+  await tester.ensureVisible(find.byType(SectionButton));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byType(SectionButton));
+  await tester.pumpAndSettle();
+}
+
+/// Taps [finder] after scrolling it into view, and waits.
+Future<void> _show(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Picks a filter pill in Search, or a section of Discover.
 Future<void> pickChip(WidgetTester tester, String label) async {
-  await tester.ensureVisible(chip(label));
-  await tester.pumpAndSettle();
-  await tester.tap(chip(label));
-  await tester.pumpAndSettle();
+  if (find.byType(SectionButton).evaluate().isEmpty ||
+      chip(label).evaluate().isNotEmpty) {
+    await _show(tester, chip(label));
+
+    return;
+  }
+
+  await openSections(tester);
+  await _show(tester, sectionTile(label));
 }
 
 /// The ids of the dishes in the deck: the top card, then the ones that peek

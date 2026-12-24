@@ -129,9 +129,9 @@ abstract class DiscoverState with _$DiscoverState {
     return PantryMatch.gapOf(recipe, pantryIds);
   }
 
-  /// The recipe whose photo stands for [choice] in the category row, or
-  /// null when it has none. Mətbəxlər shows [collage] instead, and the
-  /// pantry, friends and goals an icon.
+  /// The recipe whose photo stands for [choice] in the sheet of sections, or
+  /// null when it has none. The pantry, friends and goals have an icon, and
+  /// each kitchen has its own [kitchenCoverOf].
   ///
   /// A bowl can also be fit, so a category skips the covers of the ones
   /// before it and no photo is shown twice.
@@ -146,19 +146,20 @@ abstract class DiscoverState with _$DiscoverState {
         matching.firstOrNull;
   }
 
-  /// Four dishes for the Mətbəxlər chip: the first recipe of each of the
-  /// first four kitchens that have one.
-  List<Recipe> get collage {
-    final firsts = [
-      for (final kitchen in kitchens)
-        ?CategoryFilter.recipesFor(
-          offered,
-          MealCategory.kitchens,
-          kitchenId: kitchen.id,
-        ).firstOrNull,
-    ];
+  /// The recipe whose photo stands for a world kitchen. It skips the covers
+  /// of the categories, which stand in the same sheet.
+  Recipe? kitchenCoverOf(String kitchenId) {
+    final taken = {
+      for (final category in MealCategory.values) ?coverOf(category)?.id,
+    };
+    final matching = CategoryFilter.recipesFor(
+      offered,
+      MealCategory.kitchens,
+      kitchenId: kitchenId,
+    );
 
-    return firsts.take(4).toList();
+    return matching.where((it) => !taken.contains(it.id)).firstOrNull ??
+        matching.firstOrNull;
   }
 
   /// The kitchen picked under Mətbəxlər.

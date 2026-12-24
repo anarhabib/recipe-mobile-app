@@ -789,13 +789,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkOpenErrorMore => 'Check that your phone has a browser.';
 
   @override
+  String get sectionsTitle => 'What shall we cook?';
+
+  @override
+  String get sectionsForYou => 'For you';
+
+  @override
+  String get sectionsTypes => 'Type';
+
+  @override
+  String get sectionsKitchens => 'Cuisine';
+
+  @override
   String get seeAll => 'See all';
 
   @override
   String get discoverMore => 'From this category';
-
-  @override
-  String get swipeHint => 'Swipe';
 
   @override
   String get swipeSave => 'Favorite';

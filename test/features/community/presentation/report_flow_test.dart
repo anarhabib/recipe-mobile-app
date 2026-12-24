@@ -27,6 +27,8 @@ import '../../../app/fake_account_repository.dart';
 import '../../../app/fake_community_repository.dart';
 import '../../../app/open_app.dart';
 import '../../own_recipes/example_own_recipe.dart';
+import '../../recipes/presentation/screens/discover_test_helpers.dart'
+    show pickChip;
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import '../example_community.dart';
 
@@ -83,7 +85,7 @@ void main() {
   testWidgets('a reported recipe disappears for the user', (tester) async {
     server.followed.add('leyla-id');
     await open(tester, AppRoute.discover);
-    await tapText(tester, 'Dostlardan');
+    await pickChip(tester, 'Dostlardan');
     await tapText(tester, 'Leylanın yulafı');
     await tester.tap(find.bySemanticsLabel('Daha çox').last);
     await tester.pumpAndSettle();

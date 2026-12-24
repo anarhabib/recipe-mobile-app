@@ -5,16 +5,28 @@ import 'package:nush/core/theme/app_spacing.dart';
 abstract final class SwipeLayout {
   static const cardHeight = 330.0;
 
+  /// The shortest card on a phone: on a small one the card gives way, so the
+  /// section button stays in sight.
+  static const phoneCardMin = 240.0;
+
+  /// The tallest card on a phone, where the page has room to spare.
+  static const phoneCardMax = 400.0;
+
   /// On a wide screen the cards are as tall as the page allows, between
   /// these two. The rest of Discover, above and below them, needs
   /// [aroundCard].
   static const wideCardMin = 260.0;
   static const wideCardMax = 560.0;
-  static const aroundCard = 372.0;
+  static const aroundCard = 312.0;
 
   /// [pageHeight] is the screen without the status bar and the tab bar.
   static double wideCardHeight(double pageHeight) {
     return (pageHeight - aroundCard).clamp(wideCardMin, wideCardMax);
+  }
+
+  /// On a smaller phone than [phoneCardMin] allows, the page scrolls.
+  static double phoneCardHeight(double pageHeight) {
+    return (pageHeight - aroundCard).clamp(phoneCardMin, phoneCardMax);
   }
 
   /// The deck with its peeking cards and the buttons.

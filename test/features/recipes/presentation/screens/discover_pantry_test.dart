@@ -120,6 +120,7 @@ void main() {
         language: language,
         size: const Size(360, 640),
       );
+      await openSections(tester);
       await tester.tap(find.byIcon(Icons.kitchen_outlined));
       await tester.pumpAndSettle();
 

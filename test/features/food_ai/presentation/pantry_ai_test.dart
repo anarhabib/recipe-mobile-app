@@ -9,6 +9,8 @@ import 'package:nush/features/pantry/presentation/screens/pantry_screen.dart';
 
 import '../../../app/fake_food_ai.dart';
 import '../../../app/open_app.dart';
+import '../../recipes/presentation/screens/discover_test_helpers.dart'
+    show pickChip;
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import 'food_ai_test_helpers.dart';
 
@@ -52,7 +54,7 @@ void main() {
     final ai = FakeFoodAi(ideaAnswer: const Ok(idea));
     setScreen(tester, const Size(390, 844));
     await openWithAi(tester, AppRoute.discover, ai, store: phone);
-    await tapText(tester, 'Evdəkilərdən');
+    await pickChip(tester, 'Evdəkilərdən');
     await tapText(tester, 'AI ideyası');
 
     expect(find.text('Tavada toyuq'), findsOneWidget);

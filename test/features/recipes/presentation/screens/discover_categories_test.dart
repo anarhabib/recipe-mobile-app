@@ -1,14 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nush/core/widgets/empty_note.dart';
 import 'package:nush/core/widgets/recipe_photo.dart';
 import 'package:nush/features/recipes/domain/services/category_filter.dart';
-import 'package:nush/features/recipes/presentation/widgets/category_selector.dart';
-import 'package:nush/features/recipes/presentation/widgets/choice_pill.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_layout.dart';
-import 'package:nush/features/recipes/presentation/widgets/kitchen_chip_row.dart';
-import 'package:nush/features/recipes/presentation/widgets/kitchen_collage.dart';
 import 'package:nush/features/recipes/presentation/widgets/photo_card_title.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_tile.dart';
 
 import 'discover_test_helpers.dart';
 
@@ -51,60 +50,60 @@ void main() {
       expect(cards.every((card) => CategoryFilter.isFit(card.recipe)), isTrue);
     });
 
-    testWidgets('the picked chip says it is selected', (tester) async {
+    testWidgets('the open section is marked in the sheet', (tester) async {
       await openDiscover(tester);
       await pickChip(tester, 'Fit');
+      await openSections(tester);
 
       expect(
-        tester.getSemantics(chip('Fit')),
+        tester.getSemantics(sectionTile('Fit')),
         isSemantics(isButton: true, isSelected: true, hasTapAction: true),
       );
       expect(
-        tester.getSemantics(chip('Kasalar')),
+        tester.getSemantics(sectionTile('Kasalar')),
         isSemantics(isButton: true, isSelected: false, hasTapAction: true),
       );
     });
 
-    testWidgets("chips show their first dish's photo", (tester) async {
+    testWidgets("sections show their first dish's photo", (tester) async {
       await openDiscover(tester);
+      await openSections(tester);
 
-      final photos = tester.widgetList<RecipePhoto>(
-        find.descendant(
-          of: find.byType(CategorySelector),
-          matching: find.byType(RecipePhoto),
-        ),
-      );
+      final photos = [
+        for (final label in ['Kasalar', 'Fit', 'Səhər', 'Doyumlu'])
+          tester.widget<RecipePhoto>(
+            find.descendant(
+              of: sectionTile(label),
+              matching: find.byType(RecipePhoto),
+            ),
+          ),
+      ];
       expect(photos.map((photo) => photo.image), [
         'salmon-poke-bowl.jpg',
         'red-lentil-soup.jpg',
         'qutab-greens.jpg',
         'shah-plov.jpg',
       ]);
-      final collage = tester.widget<KitchenCollage>(
-        find.byType(KitchenCollage),
-      );
-      expect(collage.recipes, hasLength(4));
     });
 
-    testWidgets('the kitchens row opens, switches and closes', (tester) async {
+    testWidgets('a world kitchen is picked in the sheet', (tester) async {
       await openDiscover(tester);
-      expect(find.byType(KitchenChipRow), findsNothing);
-
-      await pickChip(tester, 'Mətbəxlər');
-      expect(find.byType(KitchenChipRow), findsOneWidget);
-      expect(deckDishes(tester).first, 'shah-plov');
 
       await pickChip(tester, 'Türkiyə');
       expect(deckDishes(tester), ['red-lentil-soup', 'menemen']);
       expect(find.text('Türk mətbəxi'), findsNWidgets(3));
-
-      await pickChip(tester, 'Kasalar');
-      expect(find.byType(KitchenChipRow), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(SectionButton),
+          matching: find.text('Türkiyə'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('every button is big enough and labeled', (tester) async {
       await openDiscover(tester);
-      await pickChip(tester, 'Mətbəxlər');
+      await openSections(tester);
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -121,16 +120,24 @@ void main() {
             pantry: menemenPantry,
           );
 
-          // Six categories; the last one adds five kitchens.
-          for (var index = 0; index < 11; index++) {
-            final pill = find.byType(ChoicePill).at(index);
-            await tester.ensureVisible(pill);
+          await openSections(tester);
+          final count = find.byType(SectionTile).evaluate().length;
+          await tester.tapAt(const Offset(10, 10));
+          await tester.pumpAndSettle();
+
+          for (var index = 0; index < count; index++) {
+            await openSections(tester);
+            final tile = find.byType(SectionTile).at(index);
+            await tester.ensureVisible(tile);
             await tester.pumpAndSettle();
-            await tester.tap(pill);
+            await tester.tap(tile);
             await tester.pumpAndSettle();
 
             expect(tester.takeException(), isNull);
-            expect(find.byType(RecipePhotoCard), findsWidgets);
+            // The test data has no dish from the American kitchen.
+            final dishes = find.byType(RecipePhotoCard).evaluate();
+            final note = find.byType(EmptyNote).evaluate();
+            expect(dishes.isNotEmpty || note.isNotEmpty, isTrue);
             _expectTitlesInShade(tester);
           }
         });

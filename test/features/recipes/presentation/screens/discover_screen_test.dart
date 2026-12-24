@@ -9,6 +9,7 @@ import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.
 import 'package:nush/features/recipes/presentation/widgets/discover_error.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_loading.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_photo_card.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_button.dart';
 
 import '../../../../app/open_app.dart';
 import 'discover_test_helpers.dart';
@@ -119,10 +120,15 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      await tester.ensureVisible(chip('Fit'));
+      await tester.ensureVisible(find.byType(SectionButton));
       await tester.pump();
-      await tester.tap(chip('Fit'));
+      await tester.tap(find.byType(SectionButton));
+      for (var frame = 0; frame < 10; frame++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.tap(sectionTile('Fit'));
       await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(milliseconds: 100));
 
       // The old cards are gone at once, so no dish is on screen twice.

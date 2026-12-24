@@ -132,7 +132,7 @@ void main() {
       expect(state?.shown.map((recipe) => recipe.id), ['gnocchi']);
     });
 
-    test('each chip has a cover photo, and kitchens a collage', () async {
+    test('each section and kitchen has a cover photo', () async {
       final container = _containerWith(
         _StubRepository(
           kitchenList: [
@@ -149,8 +149,9 @@ void main() {
       expect(state.coverOf(MealCategory.fit), isNull);
       expect(state.coverOf(MealCategory.kitchens), isNull);
       expect(state.coverOf(MealCategory.pantry), isNull);
-      // The Mexican kitchen has no recipe, so it is skipped.
-      expect(state.collage.map((recipe) => recipe.id), ['plov', 'poke']);
+      expect(state.kitchenCoverOf('jp')?.id, 'poke');
+      // The Mexican kitchen has no recipe.
+      expect(state.kitchenCoverOf('mx'), isNull);
       expect(state.kitchenOf(state.shown.first)?.id, 'jp');
     });
 

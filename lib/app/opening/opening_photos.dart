@@ -13,8 +13,11 @@ part 'opening_photos.g.dart';
 /// A dish photo's file name and the size it is shown in.
 typedef PhotoRequest = ({String file, PhotoSize size});
 
+/// The kitchens in the sheet's first row.
+const _kitchens = 4;
+
 /// The photos the first screen shows: Welcome's four pages, or Discover's
-/// top cards and category chips. The opening stays until enough of them
+/// top cards and sections. The opening stays until enough of them
 /// are loaded.
 ///
 /// Fails when the recipes themselves can't be loaded.
@@ -23,10 +26,12 @@ Future<Set<PhotoRequest>> openingPhotos(Ref ref) async {
   if (!ref.read(welcomeSeenProvider)) return await _welcomePhotos(ref);
 
   final discover = await ref.watch(discoverControllerProvider.future);
+  // The section pictures are loaded too, so the sheet opens with them.
   final recipes = [
     ...discover.shown.take(SwipeLayout.shownCards),
     for (final category in MealCategory.values) ?discover.coverOf(category),
-    ...discover.collage,
+    for (final kitchen in discover.offeredKitchens.take(_kitchens))
+      ?discover.kitchenCoverOf(kitchen.id),
   ];
 
   return {

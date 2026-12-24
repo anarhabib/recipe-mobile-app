@@ -4,14 +4,13 @@ import 'package:nush/core/widgets/rise_in.dart';
 import 'package:nush/features/recipes/domain/entities/meal_category.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/presentation/providers/discover_state.dart';
-import 'package:nush/features/recipes/presentation/widgets/category_selector.dart';
-import 'package:nush/features/recipes/presentation/widgets/choice_row_slot.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_picks.dart';
 import 'package:nush/features/recipes/presentation/widgets/dish_of_week_card.dart';
-import 'package:nush/features/recipes/presentation/widgets/kitchen_chip_row.dart';
+import 'package:nush/features/recipes/presentation/widgets/open_sections_button.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_sheet.dart';
 
-/// Discover below the headline: the meal categories, the world kitchens
-/// when they are picked, and the deck of recipe cards.
+/// Discover below the headline: the deck of the open section's cards, with
+/// the button that opens the other sections under it.
 class DiscoverBody extends StatelessWidget {
   const new({
     required this.state,
@@ -30,32 +29,17 @@ class DiscoverBody extends StatelessWidget {
   final ValueChanged<Recipe> onOpen;
   final VoidCallback onSeeAll;
 
+  void _select(SectionChoice choice) {
+    onCategorySelected(choice.category);
+    final kitchenId = choice.kitchenId;
+    if (kitchenId != null) onKitchenSelected(kitchenId);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: .stretch,
       children: [
-        const SizedBox(height: AppSpacing.gap16),
-        RiseIn(
-          order: 1,
-          child: CategorySelector(
-            categories: state.offeredCategories,
-            selected: state.category,
-            coverOf: state.coverOf,
-            collage: state.collage,
-            onSelected: onCategorySelected,
-          ),
-        ),
-        ChoiceRowSlot(
-          row: state.category == .kitchens
-              ? KitchenChipRow(
-                  kitchens: state.offeredKitchens,
-                  selectedId: state.openKitchenId,
-                  languageCode: languageCode,
-                  onSelected: onKitchenSelected,
-                )
-              : null,
-        ),
         // Part of the community, which is on while there are friends.
         if (state.friends != null)
           Padding(
@@ -82,6 +66,12 @@ class DiscoverBody extends StatelessWidget {
             languageCode: languageCode,
             onOpen: onOpen,
             onSeeAll: onSeeAll,
+            above: state.friends == null ? 0 : DishOfWeekCard.slot,
+            section: OpenSectionsButton(
+              state: state,
+              languageCode: languageCode,
+              onSelected: _select,
+            ),
           ),
         ),
       ],
