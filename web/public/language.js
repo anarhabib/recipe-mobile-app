@@ -1,5 +1,5 @@
 // Shows the page in the visitor's language. It runs before the page is drawn,
-// and nothing is saved: a picked language goes along in the links (?l=ru).
+// and the language isn't saved: a picked language goes along in the links (?l=ru).
 (() => {
   const known = ['az', 'ru', 'en'];
   const root = document.documentElement;

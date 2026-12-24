@@ -3984,7 +3984,7 @@
     "placeholders": {
       "link": {
         "type": "String",
-        "example": "https://nush-app.pages.dev/r/shah-plov"
+        "example": "https://example.com/r/shah-plov"
       }
     }
   },
@@ -4002,7 +4002,7 @@
       },
       "link": {
         "type": "String",
-        "example": "https://nush-app.pages.dev/r/shah-plov"
+        "example": "https://example.com/r/shah-plov"
       }
     }
   },

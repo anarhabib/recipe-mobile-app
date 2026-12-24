@@ -2,7 +2,8 @@
 
 Plain HTML, made by `build.mjs` with Node 22 and no packages: the first page,
 support, account deletion, photo credits, the privacy policy and the terms, a
-page for each of our recipes, and the pages behind invitation links.
+page for each of our recipes, the pages behind invitation links, and the admin
+panel at `/admin` (`public/panel/`, `supabase/README.md`).
 
 ```sh
 cd web
@@ -29,11 +30,12 @@ To look at it, serve `dist/` with any static server. `/r/shah-plov` is
 
 1. Cloudflare dashboard → *Workers & Pages* → *Create* → *Pages* → connect
    this GitHub repository.
-2. Project name `nush-app`. Production branch `main`.
+2. Project name `nush-app`. Production branch `main`. The project is online at
+   `nush-app-cag.pages.dev`: `nush-app.pages.dev` was not free.
 3. Root directory `web`, build command `npm run build`, output `dist`.
 4. Add the variable `NODE_VERSION` = `22`.
-5. If Cloudflare gave another address than `nush-app.pages.dev`, change it in
-   `site.json` and `nush_site.dart`.
+5. A new address, such as an own domain, goes into `site.json` and
+   `lib/core/links/nush_site.dart`. `npm test` fails when they differ.
 6. When the pages open, switch the links in the app on:
    `update public.feature_flags set enabled = true where key = 'web_links';`
 
