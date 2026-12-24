@@ -49,6 +49,20 @@ select created_at, name, language_code from public.ingredient_requests
 order by created_at desc;
 ```
 
+## Admin panel
+
+The website's `/admin` page (`web/`). Only the accounts in `admins` can use
+it: every `admin_*` function checks that. To add one, in the SQL editor:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'you@example.com';
+```
+
+Google must be allowed to send the sign-in back to the page: in the dashboard,
+*Authentication → URL Configuration → Redirect URLs*, add
+`https://<site address>/admin`.
+
 ## Website links
 
 The switch `web_links` shows the links to our website in the app. Switch it on

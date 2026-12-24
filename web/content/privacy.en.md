@@ -31,6 +31,7 @@ Nush works without an account. Then your favorites, basket, diary, weekly plan, 
 - If you add an "I cooked it too" photo under a recipe, the people who follow you see it. Everyone can see how many people cooked a recipe, without names.
 - Nobody sees your diary, plan, goals, basket or foods at home.
 - Members of your family see each other's names and profile photos, and the recipes marked "Family". Nobody outside the family sees those.
+- Whoever runs Nush can see your account's email address, your @name, your plan and how many times you used the AI features.
 - This website has only Nush's own recipes. Recipes that users write are not published here.
 
 ## Checks

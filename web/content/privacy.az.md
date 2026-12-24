@@ -31,6 +31,7 @@ Nush hesabsız da işləyir. Onda sevimlilər, səbət, gündəlik, həftəlik p
 - Bir reseptin altına "Mən də bişirdim" şəkli əlavə etsən, onu səni izləyənlər görür. Reseptin neçə adam tərəfindən bişirildiyini isə hamı görə bilər, adlar göstərilmədən.
 - Gündəliyini, planını, hədəflərini, səbətini və ərzaqlarını heç kim görmür.
 - Ailə üzvləri bir-birinin adını və profil şəklini, həmçinin "Ailə" seçilmiş reseptləri görür. Ailədən kənarda bunları heç kim görmür.
+- Nush-u idarə edən hesabının e-poçtunu, @adını, planını və AI funksiyalarından neçə dəfə istifadə etdiyini görə bilər.
 - Saytda yalnız Nush-un öz reseptləri var. İstifadəçilərin yazdığı reseptlər saytda dərc olunmur.
 
 ## Yoxlama
