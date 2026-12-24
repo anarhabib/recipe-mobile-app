@@ -439,6 +439,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-24:** Anar wants only professional-looking food photos. Replaced 5 weak photos with better free ones, and tested AI cleanup of background and light on 3 (qutab-greens, kufta-bozbash, shekerbura; Higgsfield free credits, 3 used, 7 left); Anar approved and they are live. About 28 weak photos stay for now, and burger, ribollita and pecan pie have unapproved replacements. No new recipes or photo edits until Anar asks.
 - **2026-12-23:** How to make: ingredient chips no longer rise in twice on a new step. `BlurSwap` now keeps the same widgets on every frame, so its child is not built anew. Tests of `BlurSwap`, `RollingNumber` and cooking pass. Not run on a phone.
 - **2026-12-23:** Full-width buttons for either thumb. Analyze clean; tests of cooked, community and the recipe screens pass (176). Not run on a phone.
 - **2026-12-23:** The Dart package is now `nush` (`package:nush/...` everywhere). The app id, bundle id and Android namespace stay `com.mise.mise` until the final id is chosen (ROADMAP Phase 6): a new id installs as a second app, without the saved data and sign-in. A branch made before this needs `package:mise/` replaced with `package:nush/` after merging `main`. Analyze clean; the full tests run in GitHub Actions.
