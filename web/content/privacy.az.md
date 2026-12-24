@@ -50,7 +50,7 @@ Google göndərilənləri öz xidmətlərini yaxşılaşdırmaq üçün istifad�
 ## Məlumat harada saxlanır
 
 - **Supabase:** hesablar, siyahılar və şəkillər. Serverlər Almaniyada, Frankfurtdadır.
-- **Cloudflare:** bu saytı göstərir. Sayt kuki işlətmir.
+- **Cloudflare:** bu saytı göstərir. Sayt kuki işlətmir. Açıq və ya tünd rejim seçsən, seçim yalnız brauzerində saxlanır.
 - **Google:** yalnız Google ilə girəndə və yuxarıdakı AI funksiyalarında.
 
 İnternetdə hər sorğu kimi, bu xidmətlər də IP ünvanını və sorğunun vaxtını təhlükəsizlik üçün qısa müddət saxlaya bilər.

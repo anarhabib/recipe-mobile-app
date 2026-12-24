@@ -36,7 +36,7 @@ Add packages with `flutter pub add <name>` so pub.dev gives the current version.
 | Logging | `logging` | No `print` in committed code |
 | Lints | `very_good_analysis` (dev) | Strict lints, so mistakes surface early |
 | Testing | `flutter_test` (SDK), `mocktail` (dev), `integration_test` (SDK) | |
-| App links (Phase 6) | `app_links` | `nush-app.pages.dev/r/…` opens the recipe, handled by go_router |
+| App links (Phase 6) | `app_links` | `nush-app-cag.pages.dev/r/…` opens the recipe, handled by go_router |
 | Photos (Phase 8) | `image_picker` | Camera and gallery for user recipes and cooked photos; resize and strip EXIF before upload (§13) |
 | Food check on the phone (Phase 8) | `google_mlkit_image_labeling` | Free, offline, iOS and Android |
 | Subscriptions (Phase 9) | `purchases_flutter` | RevenueCat |
@@ -141,7 +141,7 @@ recipe_app/
 │       ├── community/            ← Phase 8: own recipes, profiles, follows, cooked posts, reports, families, challenges
 │       └── subscription/         ← Phase 9: plan, paywall, RevenueCat
 ├── supabase/                     ← Phase 4: migrations/ (tables, RLS) and functions/ (Edge Functions, §13)
-├── web/                          ← Phase 6: the nush-app.pages.dev site on Cloudflare Pages
+├── web/                          ← Phase 6: the nush-app-cag.pages.dev site on Cloudflare Pages
 └── test/                         ← mirrors lib/ exactly
     ├── features/recipes/domain/nutrition_calculator_test.dart
     ├── features/basket/domain/shopping_list_builder_test.dart
@@ -223,7 +223,7 @@ Rule: no domain logic is merged without a unit test.
 
 The app is in Azerbaijani (main), Russian and English.
 
-- **First open:** always Azerbaijani, whatever language the phone uses. The AZ / RU / EN switch on Welcome and the setting in Profile change it, and the choice is saved in Hive.
+- **Which language** (Anar, 2026-12-24): the phone's first language, when the app speaks it. Otherwise Azerbaijani when one of the phone's languages has the region Azerbaijan, and English elsewhere (`AppLanguage.forDevice`). The app follows the phone until the user picks a language in Profile; that choice is saved in Hive and wins. Welcome has no language switch.
 - **Interface text** lives in `l10n/app_az.arb`, `app_ru.arb` and `app_en.arb`. `app_az.arb` is the *template*, the file the other two are checked against. A text missing in Russian or English falls back to Azerbaijani.
 - **Recipe text** (names, titles, step tags and texts) is data, not interface. It is stored as `LocalizedText`, a plain Dart class where `az` is required and `ru` and `en` fall back to it. In JSON it is `{"az": "…", "ru": "…", "en": "…"}`, and in Supabase it is a `jsonb` column with the same shape.
 - **Units, difficulty and diets** are stored as fixed codes (`sheet`, `medium`, `halal`), not as text. Their labels live in the ARB files, because units need plurals: Russian says 1 лист, 2 листа, 5 листов, which a `{az, ru, en}` map can't hold.

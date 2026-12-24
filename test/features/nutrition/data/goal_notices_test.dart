@@ -1,5 +1,8 @@
+import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nush/core/l10n/app_locale.dart';
 import 'package:nush/core/storage/local_store_provider.dart';
 import 'package:nush/core/storage/memory_local_store.dart';
 import 'package:nush/core/utils/clock.dart';
@@ -29,6 +32,7 @@ void main() {
       retry: (_, _) => null,
       overrides: [
         localStoreProvider.overrideWithValue(MemoryLocalStore()),
+        deviceLocalesProvider.overrideWithValue(const [Locale('az', 'AZ')]),
         phoneGoalNoticesProvider.overrideWithValue(phone),
         recipeRepositoryProvider.overrideWithValue(seededRecipeRepository()),
         clockProvider.overrideWithValue(() => now),

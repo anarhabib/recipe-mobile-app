@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nush/app/router/routes.dart';
 import 'package:nush/core/flags/feature.dart';
+import 'package:nush/core/links/nush_site.dart';
 import 'package:nush/features/community/presentation/screens/author_screen.dart';
 import 'package:nush/features/profile/domain/entities/user_profile.dart';
 import 'package:nush/features/recipes/presentation/screens/recipe_detail_screen.dart';
@@ -74,7 +75,7 @@ void main() {
 
     await tapAndShare(tester, 'Instagram Story');
 
-    expect(copied.single, {'text': 'https://nush-app.pages.dev/r/shah-plov'});
+    expect(copied.single, {'text': 'https://${NushSite.host}/r/shah-plov'});
   });
 
   testWidgets('the link can be sent on its own', (tester) async {
@@ -97,7 +98,7 @@ void main() {
     await tester.tap(find.text('Linki göndər'));
     await tester.pumpAndSettle();
 
-    expect(shared.single, 'Şah plov: https://nush-app.pages.dev/r/shah-plov');
+    expect(shared.single, 'Şah plov: https://${NushSite.host}/r/shah-plov');
   });
 
   testWidgets('without the website there is no link', (tester) async {
@@ -135,7 +136,7 @@ void main() {
     await tester.tap(find.text('Dostunu dəvət et'));
     await tester.pumpAndSettle();
 
-    expect(shared.single, contains('https://nush-app.pages.dev/i/anna'));
+    expect(shared.single, contains('https://${NushSite.host}/i/anna'));
   });
 
   testWidgets('Profile opens the privacy policy in its language', (
@@ -160,6 +161,6 @@ void main() {
     await tester.tap(find.text('Конфиденциальность'));
     await tester.pumpAndSettle();
 
-    expect(opened.single.toString(), 'https://nush-app.pages.dev/privacy?l=ru');
+    expect(opened.single.toString(), 'https://${NushSite.host}/privacy?l=ru');
   });
 }
