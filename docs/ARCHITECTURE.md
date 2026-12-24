@@ -223,7 +223,7 @@ Rule: no domain logic is merged without a unit test.
 
 The app is in Azerbaijani (main), Russian and English.
 
-- **First open:** always Azerbaijani, whatever language the phone uses. The AZ / RU / EN switch on Welcome and the setting in Profile change it, and the choice is saved in Hive.
+- **Which language** (Anar, 2026-12-24): the phone's first language, when the app speaks it. Otherwise Azerbaijani when one of the phone's languages has the region Azerbaijan, and English elsewhere (`AppLanguage.forDevice`). The app follows the phone until the user picks a language in Profile; that choice is saved in Hive and wins. Welcome has no language switch.
 - **Interface text** lives in `l10n/app_az.arb`, `app_ru.arb` and `app_en.arb`. `app_az.arb` is the *template*, the file the other two are checked against. A text missing in Russian or English falls back to Azerbaijani.
 - **Recipe text** (names, titles, step tags and texts) is data, not interface. It is stored as `LocalizedText`, a plain Dart class where `az` is required and `ru` and `en` fall back to it. In JSON it is `{"az": "…", "ru": "…", "en": "…"}`, and in Supabase it is a `jsonb` column with the same shape.
 - **Units, difficulty and diets** are stored as fixed codes (`sheet`, `medium`, `halal`), not as text. Their labels live in the ARB files, because units need plurals: Russian says 1 лист, 2 листа, 5 листов, which a `{az, ru, en}` map can't hold.

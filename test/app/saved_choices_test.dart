@@ -23,7 +23,10 @@ void main() {
 
   ProviderContainer startApp() {
     return ProviderContainer.test(
-      overrides: [localStoreProvider.overrideWithValue(phone)],
+      overrides: [
+        localStoreProvider.overrideWithValue(phone),
+        deviceLocalesProvider.overrideWithValue(const [Locale('en', 'US')]),
+      ],
     );
   }
 
@@ -33,10 +36,10 @@ void main() {
     expect(startApp().read(appLocaleProvider).languageCode, 'ru');
   });
 
-  test('an unknown saved language falls back to Azerbaijani', () async {
+  test('an unknown saved language follows the phone', () async {
     await phone.write(StoreKey.language, 'xx');
 
-    expect(startApp().read(appLocaleProvider).languageCode, 'az');
+    expect(startApp().read(appLocaleProvider).languageCode, 'en');
   });
 
   test('the basket and its ticks are remembered', () async {

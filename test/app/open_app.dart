@@ -85,6 +85,9 @@ void usePhone(WidgetTester tester) {
 
 /// The whole app with the real seed recipes, optionally in [language].
 ///
+/// [phone] is the phone's languages. It is an Azerbaijani phone unless said
+/// otherwise.
+///
 /// [recipes] replaces the seed recipes, such as with a repository that
 /// fails. Riverpod doesn't retry failed providers here, so no timers are
 /// left.
@@ -124,6 +127,7 @@ void usePhone(WidgetTester tester) {
 /// [links] replaces the links that open the app. Null gives none.
 Widget testApp({
   String? language,
+  List<Locale> phone = const [Locale('az', 'AZ')],
   RecipeRepository? recipes,
   Clock? clock,
   MealLogRepository? mealLogs,
@@ -173,6 +177,7 @@ Widget testApp({
       incomingLinksProvider.overrideWithValue(links ?? Stream<Uri>.empty),
       avatarSourceProvider.overrideWithValue((url) => FakePhoto(url, .card)),
       if (photos == null) openingPhotosProvider.overrideWith((ref) => const {}),
+      deviceLocalesProvider.overrideWithValue(phone),
       if (language != null)
         appLocaleProvider.overrideWithValue(Locale(language)),
       if (basket != null) basketRepositoryProvider.overrideWithValue(basket),
@@ -242,6 +247,7 @@ void goTo(WidgetTester tester, AppRoute route) {
 Future<void> openApp(
   WidgetTester tester, {
   String? language,
+  List<Locale> phone = const [Locale('az', 'AZ')],
   AppRoute route = AppRoute.welcome,
   RecipeRepository? recipes,
   Clock? clock,
@@ -275,6 +281,7 @@ Future<void> openApp(
   await tester.pumpWidget(
     testApp(
       language: language,
+      phone: phone,
       recipes: recipes,
       clock: clock,
       mealLogs: mealLogs,

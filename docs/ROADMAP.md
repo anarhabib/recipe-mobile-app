@@ -69,7 +69,7 @@ The basket is the bridge to ordering. Once it exists, ordering is just "send thi
 
 The bottom nav is a frosted glass pill with 4 icon-only tabs (**Discover**, **Diary**, **Basket** and **Profile**), plus a separate round **Search** button that turns into a search field. Every screen uses the frosted glass look (DESIGN.md §1b–1c). The planner becomes part of Diary in v1.1.
 
-1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen with an AZ / RU / EN switch; later, diet and calorie goal questions.
+1. **Welcome / onboarding** (`design/screens/Main.dc.html`): splash, then the welcome screen in the phone's language (ARCHITECTURE.md §12); later, diet and calorie goal questions.
 2. **Discover** (`Home.dc.html`, changed in DESIGN.md §5): greeting, meal category selector (the last choice, Mətbəxlər, opens a row of world kitchens), the category's recipes as a deck to swipe (right saves, left skips), and *See all*.
 3. **Recipe detail** (`Recipe.dc.html`): plate, servings stepper, macros, ingredients checklist, *How to make*, *Add to basket*.
 4. **How to make** (`Cook.dc.html`): step-by-step cooking mode with timers.
@@ -281,6 +281,8 @@ You learn: calculations in Dart, dates, forms and validation, and charts.
   - Built (2026-12-23): the pages, sharing the link (and copying it for Instagram), and `nush://` links that open the app. **Left:** Universal Links and Android App Links, which need the Apple team id and the Android signing key.
 
 You learn: performance profiling, testing, and signing release builds.
+
+- [ ] **Turkish and German** (Anar, 2026-12-24: later, not now). The app gets `tr` and `de` next to AZ, RU and EN, and a phone set to them opens in them. Needs: `app_tr.arb` and `app_de.arb`; `tr` and `de` in `LocalizedText`, the seed (recipes, steps, ingredients) and the `jsonb` columns; dates, numbers and plurals; Turkish capital letters (`i` / `İ`) in `lib/core/l10n/`; the AI questions, notifications, the website's privacy and terms; the Profile switch, which has room for three. A speaker checks the texts.
 
 ### Phase 7: Ingredient ordering with Wolt Market (after a partner deal)
 
