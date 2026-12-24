@@ -8,18 +8,18 @@ part of 'remove_learned.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Whether the user has swiped a row to the left once. Until then, the first
-/// row of a list shows how (`SwipeToRemove`). Saved on the phone.
+/// Whether the user has swiped rows to the left often enough. Until then, the
+/// first row of a list shows how (`SwipeToRemove`). Saved on the phone.
 
 @ProviderFor(RemoveLearned)
 final removeLearnedProvider = RemoveLearnedProvider._();
 
-/// Whether the user has swiped a row to the left once. Until then, the first
-/// row of a list shows how (`SwipeToRemove`). Saved on the phone.
+/// Whether the user has swiped rows to the left often enough. Until then, the
+/// first row of a list shows how (`SwipeToRemove`). Saved on the phone.
 final class RemoveLearnedProvider
     extends $NotifierProvider<RemoveLearned, bool> {
-  /// Whether the user has swiped a row to the left once. Until then, the first
-  /// row of a list shows how (`SwipeToRemove`). Saved on the phone.
+  /// Whether the user has swiped rows to the left often enough. Until then, the
+  /// first row of a list shows how (`SwipeToRemove`). Saved on the phone.
   RemoveLearnedProvider._()
     : super(
         from: null,
@@ -47,10 +47,10 @@ final class RemoveLearnedProvider
   }
 }
 
-String _$removeLearnedHash() => r'197405fdce3011027b13d1cd198988e37eb374e9';
+String _$removeLearnedHash() => r'6c32118d9a8a5bf0cdd272f6aab8150936ea85e7';
 
-/// Whether the user has swiped a row to the left once. Until then, the first
-/// row of a list shows how (`SwipeToRemove`). Saved on the phone.
+/// Whether the user has swiped rows to the left often enough. Until then, the
+/// first row of a list shows how (`SwipeToRemove`). Saved on the phone.
 
 abstract class _$RemoveLearned extends $Notifier<bool> {
   bool build();

@@ -67,13 +67,16 @@ void main() {
     removed = [];
   });
 
-  Future<void> open(WidgetTester tester) {
+  Future<void> open(WidgetTester tester, {bool isVisible = true}) {
     return tester.pumpWidget(
       ProviderScope(
         overrides: [localStoreProvider.overrideWithValue(phone)],
         child: MaterialApp(
           home: Material(
-            child: _Rows(tapped: tapped, removed: removed),
+            child: TickerMode(
+              enabled: isVisible,
+              child: _Rows(tapped: tapped, removed: removed),
+            ),
           ),
         ),
       ),
@@ -100,7 +103,7 @@ void main() {
     expect(removed, ['b']);
     expect(row('b'), findsNothing);
     expect(tester.getTopLeft(row('c')).dy, 60);
-    expect(phone.read(StoreKey.removeLearned), 'true');
+    expect(phone.read(StoreKey.removeLearned), '1');
   });
 
   testWidgets('a tap anywhere else closes an open row', (tester) async {
@@ -179,10 +182,24 @@ void main() {
     expect(leftOf(tester, 'a'), start);
 
     await tester.pumpWidget(const SizedBox());
-    await phone.write(StoreKey.removeLearned, 'true');
+    await phone.write(StoreKey.removeLearned, '3');
     await open(tester);
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pump(const Duration(milliseconds: 700));
     expect(leftOf(tester, 'a'), start);
+  });
+
+  testWidgets('the hint waits while the rows cannot be seen', (tester) async {
+    await open(tester, isVisible: false);
+    final start = leftOf(tester, 'a');
+    await tester.pump(const Duration(seconds: 5));
+
+    await open(tester);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(const Duration(milliseconds: 700));
+
+    expect(leftOf(tester, 'a'), closeTo(start - 60, 1));
+    await tester.pumpAndSettle();
   });
 }

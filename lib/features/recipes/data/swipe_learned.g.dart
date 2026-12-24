@@ -8,16 +8,16 @@ part of 'swipe_learned.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Whether the user has swiped a recipe card once. Until then, the card
+/// Whether the user has swiped recipe cards often enough. Until then, the card
 /// nudges to show that it can be swiped. Saved on the phone.
 
 @ProviderFor(SwipeLearned)
 final swipeLearnedProvider = SwipeLearnedProvider._();
 
-/// Whether the user has swiped a recipe card once. Until then, the card
+/// Whether the user has swiped recipe cards often enough. Until then, the card
 /// nudges to show that it can be swiped. Saved on the phone.
 final class SwipeLearnedProvider extends $NotifierProvider<SwipeLearned, bool> {
-  /// Whether the user has swiped a recipe card once. Until then, the card
+  /// Whether the user has swiped recipe cards often enough. Until then, the card
   /// nudges to show that it can be swiped. Saved on the phone.
   SwipeLearnedProvider._()
     : super(
@@ -46,9 +46,9 @@ final class SwipeLearnedProvider extends $NotifierProvider<SwipeLearned, bool> {
   }
 }
 
-String _$swipeLearnedHash() => r'876b3f0f5c919591f81c875aeda8bb2e2430f946';
+String _$swipeLearnedHash() => r'1b82cfb2bd087c88d9d16a9d25101443aedbbf70';
 
-/// Whether the user has swiped a recipe card once. Until then, the card
+/// Whether the user has swiped recipe cards often enough. Until then, the card
 /// nudges to show that it can be swiped. Saved on the phone.
 
 abstract class _$SwipeLearned extends $Notifier<bool> {

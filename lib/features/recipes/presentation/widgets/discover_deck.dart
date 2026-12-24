@@ -76,9 +76,9 @@ class DiscoverDeck extends ConsumerWidget {
       isFavorite: (recipe) => favoriteIds.contains(recipe.id),
       showNudge: !ref.read(swipeLearnedProvider),
       onSwiped: (recipe, choice) {
-        ref.read(swipeLearnedProvider.notifier).markLearned();
         if (choice == SwipeChoice.favorite) favorites.add(recipe.id);
       },
+      onDragged: () => ref.read(swipeLearnedProvider.notifier).countSwipe(),
       onUnfavorite: (recipe) => favorites.toggle(recipe.id),
       cardBuilder: (recipe, depth) => RecipePhotoCard(
         recipe: recipe,
