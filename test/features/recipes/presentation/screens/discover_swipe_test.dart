@@ -109,7 +109,6 @@ void main() {
     tester,
   ) async {
     await openDiscover(tester);
-    await pickChip(tester, 'Mətbəxlər');
     await pickChip(tester, 'İtaliya');
     expect(deckDishes(tester), ['pesto-gnocchi']);
 
@@ -188,7 +187,6 @@ void main() {
 
   testWidgets('See all lists the picked kitchen', (tester) async {
     await openDiscover(tester);
-    await pickChip(tester, 'Mətbəxlər');
     await pickChip(tester, 'Türkiyə');
 
     await tester.ensureVisible(find.text('Hamısına bax'));

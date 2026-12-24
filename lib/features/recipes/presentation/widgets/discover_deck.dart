@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nush/app/router/routes.dart';
 import 'package:nush/core/l10n/generated/app_localizations.dart';
+import 'package:nush/core/theme/app_spacing.dart';
 import 'package:nush/core/widgets/empty_note.dart';
 import 'package:nush/features/community/presentation/widgets/friends_deck_empty.dart';
 import 'package:nush/features/recipes/data/favorite_recipes.dart';
@@ -25,6 +26,7 @@ class DiscoverDeck extends ConsumerWidget {
     required this.state,
     required this.languageCode,
     required this.onOpen,
+    required this.section,
     this.height = SwipeLayout.cardHeight,
     super.key,
   });
@@ -33,29 +35,39 @@ class DiscoverDeck extends ConsumerWidget {
   final String languageCode;
   final ValueChanged<Recipe> onOpen;
 
+  /// The button that opens the sections. It stays without a deck too.
+  final Widget section;
+
   /// How tall a card is.
   final double height;
+
+  Widget _emptyNote(BuildContext context) {
+    return switch (state.category) {
+      .pantry => PantryDeckEmpty(
+        hasPantry: state.pantryIds.isNotEmpty,
+        hasAlmostReady: state.almostReady.isNotEmpty,
+        onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
+      ),
+      .friends => const FriendsDeckEmpty(),
+      .goals => GoalsDeckEmpty(left: state.left),
+      _ => EmptyNote(
+        icon: Icons.restaurant_rounded,
+        text: AppLocalizations.of(context).discoverNoRecipes,
+      ),
+    };
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final recipes = state.shown;
-    if (recipes.isEmpty && state.category == .pantry) {
-      return PantryDeckEmpty(
-        hasPantry: state.pantryIds.isNotEmpty,
-        hasAlmostReady: state.almostReady.isNotEmpty,
-        onChoose: () => unawaited(context.pushNamed(AppRoute.pantry.name)),
-      );
-    }
-    if (recipes.isEmpty && state.category == .friends) {
-      return const FriendsDeckEmpty();
-    }
-    if (recipes.isEmpty && state.category == .goals) {
-      return GoalsDeckEmpty(left: state.left);
-    }
     if (recipes.isEmpty) {
-      return EmptyNote(
-        icon: Icons.restaurant_rounded,
-        text: AppLocalizations.of(context).discoverNoRecipes,
+      return Column(
+        crossAxisAlignment: .stretch,
+        spacing: AppSpacing.gap16,
+        children: [
+          _emptyNote(context),
+          Center(child: section),
+        ],
       );
     }
 
@@ -73,6 +85,7 @@ class DiscoverDeck extends ConsumerWidget {
         recipes.map((recipe) => recipe.id).join(' '),
       )),
       recipes: recipes,
+      middle: section,
       isFavorite: (recipe) => favoriteIds.contains(recipe.id),
       showNudge: !ref.read(swipeLearnedProvider),
       onSwiped: (recipe, choice) {

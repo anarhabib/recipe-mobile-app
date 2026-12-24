@@ -735,13 +735,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get linkOpenErrorMore => 'Telefonda brauzer olduğunu yoxla.';
 
   @override
+  String get sectionsTitle => 'Nə bişirək?';
+
+  @override
+  String get sectionsForYou => 'Sənin üçün';
+
+  @override
+  String get sectionsTypes => 'Növ';
+
+  @override
+  String get sectionsKitchens => 'Mətbəx';
+
+  @override
   String get seeAll => 'Hamısına bax';
 
   @override
   String get discoverMore => 'Bu bölmədən';
-
-  @override
-  String get swipeHint => 'Sürüşdür';
 
   @override
   String get swipeSave => 'Sevimli';

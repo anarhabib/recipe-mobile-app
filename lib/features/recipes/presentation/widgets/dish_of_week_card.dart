@@ -23,6 +23,9 @@ class DishOfWeekCard extends ConsumerWidget {
   });
 
   static const _height = 62.0;
+
+  /// The room the card takes on Discover, with the gap over it.
+  static const double slot = _height + AppSpacing.gap12;
   static const _circle = 44.0;
 
   /// The same gap around the circle on three sides.

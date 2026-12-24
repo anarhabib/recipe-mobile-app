@@ -172,7 +172,7 @@
   },
   "discoverCategories": "Nə istəyirsən?",
   "@discoverCategories": {
-    "description": "Screen reader name of the meal category row."
+    "description": "Screen reader name of the button that opens every section."
   },
   "categoryPantry": "Evdəkilərdən",
   "@categoryPantry": {
@@ -962,6 +962,22 @@
   "@linkOpenErrorMore": {
     "description": "Second sentence of the message when a web link can't be opened."
   },
+  "sectionsTitle": "Nə bişirək?",
+  "@sectionsTitle": {
+    "description": "Title of the sheet with every section of Discover."
+  },
+  "sectionsForYou": "Sənin üçün",
+  "@sectionsForYou": {
+    "description": "Group of the sections about the user, in that sheet."
+  },
+  "sectionsTypes": "Növ",
+  "@sectionsTypes": {
+    "description": "Group of the kinds of dish, in that sheet."
+  },
+  "sectionsKitchens": "Mətbəx",
+  "@sectionsKitchens": {
+    "description": "Group of the world kitchens, in that sheet."
+  },
   "seeAll": "Hamısına bax",
   "@seeAll": {
     "description": "Button next to a category's name on Discover. Opens all its recipes."
@@ -969,10 +985,6 @@
   "discoverMore": "Bu bölmədən",
   "@discoverMore": {
     "description": "Title over more recipes of the picked category, next to the deck on a tablet or an open foldable."
-  },
-  "swipeHint": "Sürüşdür",
-  "@swipeHint": {
-    "description": "Hint between the skip and favorite buttons under the recipe card. An arrow is on each side."
   },
   "swipeSave": "Sevimli",
   "@swipeSave": {

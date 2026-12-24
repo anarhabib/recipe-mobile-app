@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// **'dadlı reseptlər'**
   String get discoverHeadlineBold;
 
-  /// Screen reader name of the meal category row.
+  /// Screen reader name of the button that opens every section.
   ///
   /// In az, this message translates to:
   /// **'Nə istəyirsən?'**
@@ -1141,6 +1141,30 @@ abstract class AppLocalizations {
   /// **'Telefonda brauzer olduğunu yoxla.'**
   String get linkOpenErrorMore;
 
+  /// Title of the sheet with every section of Discover.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə bişirək?'**
+  String get sectionsTitle;
+
+  /// Group of the sections about the user, in that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənin üçün'**
+  String get sectionsForYou;
+
+  /// Group of the kinds of dish, in that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Növ'**
+  String get sectionsTypes;
+
+  /// Group of the world kitchens, in that sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətbəx'**
+  String get sectionsKitchens;
+
   /// Button next to a category's name on Discover. Opens all its recipes.
   ///
   /// In az, this message translates to:
@@ -1152,12 +1176,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu bölmədən'**
   String get discoverMore;
-
-  /// Hint between the skip and favorite buttons under the recipe card. An arrow is on each side.
-  ///
-  /// In az, this message translates to:
-  /// **'Sürüşdür'**
-  String get swipeHint;
 
   /// Stamp on the card while it is dragged to the right. Letting go adds it to the favorites.
   ///

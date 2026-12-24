@@ -7,15 +7,10 @@ import 'package:nush/core/theme/app_spacing.dart';
 /// They place this screen's pieces and are not part of the shared spacing
 /// scale in `AppSpacing`.
 abstract final class DiscoverLayout {
-  // Category chips. The photo sits 5 px from the chip's edge: 4 px of
-  // padding plus the 1 px border.
+  // The filter pills in Search.
   static const chipHeight = 44.0;
-  static const chipPhoto = 34.0;
-  static const chipIcon = 18.0;
-  static const chipStart = 4.0;
   static const chipEnd = 14.0;
   static const chipBorderAlpha = 0.75;
-  static const collageGap = 1.0;
 
   // World kitchen chips.
   static const kitchenChipHeight = 34.0;

@@ -26,6 +26,7 @@ class SwipeDeck extends StatefulWidget {
     required this.onSwiped,
     required this.onDragged,
     required this.onUnfavorite,
+    required this.middle,
     super.key,
   });
 
@@ -40,6 +41,9 @@ class SwipeDeck extends StatefulWidget {
   final bool showNudge;
   final void Function(Recipe recipe, SwipeChoice choice) onSwiped;
   final ValueChanged<Recipe> onUnfavorite;
+
+  /// What stands between the skip and favorite buttons.
+  final Widget middle;
 
   /// A card was swiped away with the finger, not with a button.
   final VoidCallback onDragged;
@@ -148,6 +152,7 @@ class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
               child: SwipeButtons(
                 isFavorite: isFavorite,
                 likes: _likes,
+                middle: widget.middle,
                 onSkip: () => unawaited(_swipe(.skip, width)),
                 onFavorite: () => isFavorite && !_isLeaving
                     ? widget.onUnfavorite(_top)

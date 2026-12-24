@@ -803,13 +803,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkOpenErrorMore => 'Проверьте, есть ли на телефоне браузер.';
 
   @override
+  String get sectionsTitle => 'Что приготовим?';
+
+  @override
+  String get sectionsForYou => 'Для тебя';
+
+  @override
+  String get sectionsTypes => 'Вид';
+
+  @override
+  String get sectionsKitchens => 'Кухня';
+
+  @override
   String get seeAll => 'Смотреть все';
 
   @override
   String get discoverMore => 'Из этого раздела';
-
-  @override
-  String get swipeHint => 'Листайте';
 
   @override
   String get swipeSave => 'В избранное';

@@ -129,7 +129,8 @@ void main() {
     }
 
     testWidgets('one missing photo does not stop the app', (tester) async {
-      await start(tester, FailingPhotos({covers.first}));
+      // The first card's dish, which Discover opens on.
+      await start(tester, FailingPhotos({'salmon-poke-bowl.jpg'}));
 
       expect(cover, findsNothing);
       expect(find.byType(DishStandIn), findsWidgets);
