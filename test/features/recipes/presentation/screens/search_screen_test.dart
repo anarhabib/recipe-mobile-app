@@ -57,7 +57,8 @@ void main() {
     await pickChip(tester, 'Pəhriz');
     await pickChip(tester, 'Vegetarian');
     await pickChip(tester, 'Qlütensiz');
-    expect(find.text('4 resept'), findsOneWidget);
+    // Lentils may have wheat in them, so the lentil soup isn't gluten-free.
+    expect(find.text('3 resept'), findsOneWidget);
     // The filter says what is picked in it.
     expect(find.text('Vegetarian, Qlütensiz'), findsOneWidget);
 
@@ -65,10 +66,10 @@ void main() {
     await pickChip(tester, 'Mətbəx');
     expect(chip('Vegetarian'), findsNothing);
     await pickChip(tester, 'Türkiyə');
-    expect(listedDishes(tester), ['red-lentil-soup', 'menemen']);
+    expect(listedDishes(tester), ['menemen']);
 
     await pickChip(tester, 'Türkiyə');
-    expect(find.text('4 resept'), findsOneWidget);
+    expect(find.text('3 resept'), findsOneWidget);
 
     await tester.tap(find.text('Filtrləri sil'));
     await tester.pumpAndSettle();
