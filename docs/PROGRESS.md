@@ -441,6 +441,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-25:** Nush is shown as a world-cuisine app (`claude/project-thread-60jq5k`): the website's recipe text and its six sample dishes (one per kitchen), a new own recipe starts in the kitchen "Başqa", and a line in CLAUDE.md.
 - **2026-12-25:** Admin panel, first part, at `/admin` on the website (`web/public/panel/`): Google sign-in, home numbers, users, reports, feedback and ingredient requests, feature switches. The database checks the admin (`admins`, `admin_*` functions, migrations applied). Privacy text says what we can see of an account. Next part: recipes and ingredients, which first moves their main source to the database (Anar agreed).
 - **2026-12-24:** The app opens in the phone's language; the switch left Welcome; Turkish and German are in the roadmap. Analyze clean, 199 tests of l10n, app, onboarding and profile pass. Not run on a phone.
 - **2026-12-24:** Anar wants only professional-looking food photos. Replaced 5 weak photos with better free ones, and tested AI cleanup of background and light on 3 (qutab-greens, kufta-bozbash, shekerbura; Higgsfield free credits, 3 used, 7 left); Anar approved and they are live. About 28 weak photos stay for now, and burger, ribollita and pecan pie have unapproved replacements. No new recipes or photo edits until Anar asks.

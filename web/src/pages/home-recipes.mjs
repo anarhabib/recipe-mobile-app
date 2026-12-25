@@ -2,14 +2,14 @@ import { escapeHtml, said } from '../html.mjs';
 import { twoLine } from '../parts.mjs';
 import { texts } from '../texts.mjs';
 
-/** Dishes on the first page: ours first, then a few from elsewhere. */
+/** Dishes on the first page: one from each kitchen. */
 const shownIds = [
-  'shah-plov',
-  'lamb-dolma',
-  'qutab-greens',
-  'menemen',
-  'salmon-poke-bowl',
   'pesto-gnocchi',
+  'salmon-poke-bowl',
+  'fish-tacos',
+  'menemen',
+  'shah-plov',
+  'beef-cheeseburger',
 ];
 
 const featureNames = ['recipes', 'cook', 'diary', 'basket', 'pantry', 'friends'];

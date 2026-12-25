@@ -20,6 +20,7 @@ import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_ending
 import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_form.dart';
 import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_photo_field.dart';
 import 'package:nush/features/own_recipes/presentation/widgets/own_recipe_title.dart';
+import 'package:nush/features/recipes/domain/entities/other_kitchen.dart';
 
 /// Where the user writes a recipe, changes the one with [recipeId], or makes
 /// a [remix]. Its numbers come from the ingredients at once.
@@ -40,14 +41,13 @@ class OwnRecipeScreen extends ConsumerStatefulWidget {
 }
 
 class _OwnRecipeScreenState extends ConsumerState<OwnRecipeScreen> {
-  static const _firstKitchenId = 'az';
-
   /// The recipe as it is saved, or null for a new one.
   late final OwnRecipe? _saved = _recipes.byId(widget.recipeId);
 
   /// What the form was filled with, or null when it began empty.
   late final OwnRecipe? _first = _saved ?? widget.remix;
-  late OwnRecipe _recipe = _first ?? _recipes.start(kitchenId: _firstKitchenId);
+  late OwnRecipe _recipe =
+      _first ?? _recipes.start(kitchenId: OtherKitchen.kitchen.id);
   late final _name = TextEditingController(text: _recipe.name);
 
   /// Kept here until the recipe is saved, so leaving changes nothing.
