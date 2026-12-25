@@ -13,9 +13,9 @@ export const homeTexts = {
   featuresBold: { az: 'hər şey bir yerdə', ru: 'в одном месте', en: 'in one place' },
   recipesTitle: { az: 'Reseptlər', ru: 'Рецепты', en: 'Recipes' },
   recipesText: {
-    az: 'Azərbaycan və dünya mətbəxindən 200-dən çox resept, real şəkillərlə.',
-    ru: 'Более 200 рецептов азербайджанской и мировой кухни с настоящими фото.',
-    en: 'Over 200 recipes from Azerbaijani and world kitchens, with real photos.',
+    az: 'Dünya mətbəxlərindən 200-dən çox resept, real şəkillərlə.',
+    ru: 'Более 200 рецептов кухонь мира с настоящими фото.',
+    en: 'Over 200 recipes from world kitchens, with real photos.',
   },
   cookTitle: { az: 'Addım-addım bişirmə', ru: 'Готовка по шагам', en: 'Step-by-step cooking' },
   cookText: {
