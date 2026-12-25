@@ -56,7 +56,7 @@ class _BasketModeSwitchState extends State<BasketModeSwitch>
       if (widget.toBuyCount == 0)
         texts.pantryTabToBuy
       else
-        '${texts.pantryTabToBuy} · $widget.toBuyCount',
+        '${texts.pantryTabToBuy} · ${widget.toBuyCount}',
       texts.pantryTabHome,
     ];
 
