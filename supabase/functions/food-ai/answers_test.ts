@@ -1,7 +1,7 @@
 import { assertEquals, assertThrows } from '@std/assert';
 
 import { checkedAnswer } from './answers.ts';
-import type { Catalog } from './catalog.ts';
+import { type Catalog, without } from './catalog.ts';
 import { Problem } from './problem.ts';
 import { questionFor } from './questions.ts';
 import { readRequest } from './request.ts';
@@ -103,6 +103,43 @@ Deno.test('the idea is asked with what is at home first', () => {
   assertEquals(text.includes('AT HOME\neggs: Eggs\n'), true);
   assertEquals(text.includes('OTHERS\ntomato: Tomato\n'), true);
   assertEquals(text.includes('in Russian'), true);
+});
+
+Deno.test('what the user avoids is never offered to the AI', () => {
+  const allowed = without(catalog, ['eggs']);
+  const { text } = questionFor('pantry_idea', allowed, 'az', ['eggs']);
+
+  assertEquals(text.includes('eggs:'), false);
+});
+
+Deno.test('an idea with food that was not offered is refused', () => {
+  const idea = {
+    name: 'Pomidorlu yumurta',
+    servings: 1,
+    lines: [
+      { ingredient_id: 'tomato', grams: 200 },
+      { ingredient_id: 'eggs', grams: 100 },
+    ],
+    steps: ['Bişir.'],
+  };
+
+  assertThrows(
+    () => checkedAnswer('pantry_idea', idea, without(catalog, ['eggs'])),
+    Problem,
+  );
+});
+
+Deno.test('the ids to avoid are read', async () => {
+  const body = JSON.stringify({
+    ingredient_ids: ['eggs'],
+    avoid_ids: ['tomato', 7],
+  });
+  const asked = await readRequest(
+    'pantry_idea',
+    new Request('https://nush.test', { method: 'POST', body }),
+  );
+
+  assertEquals(asked.avoidIds, ['tomato']);
 });
 
 Deno.test('only a JPEG is read as a photo', async () => {

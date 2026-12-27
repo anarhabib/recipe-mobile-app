@@ -72,6 +72,23 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('an idea with an allergen of the user is held back', (
+    tester,
+  ) async {
+    final phone = MemoryLocalStore({
+      StoreKey.pantry: '["eggs"]',
+      StoreKey.foodPreferences: '{"allergens":["milk"]}',
+    });
+    final ai = FakeFoodAi(ideaAnswer: const Ok(idea));
+    setScreen(tester, const Size(390, 844));
+    await openWithAi(tester, AppRoute.pantryIdea, ai, store: phone);
+
+    expect(ai.avoided, contains('butter'));
+    expect(ai.avoided, isNot(contains('eggs')));
+    expect(find.text('Tavada toyuq'), findsNothing);
+    expect(find.text('Başqa ideya'), findsOneWidget);
+  });
+
   for (final language in ['az', 'ru', 'en']) {
     testWidgets('the pages fit small phones in $language with large text', (
       tester,

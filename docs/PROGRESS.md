@@ -441,6 +441,7 @@ Each task is done in a new Claude Code session, and a new session remembers noth
 
 ## Session log (newest first)
 
+- **2026-12-27:** The AI idea from the pantry now stays without the user's allergens and unwanted food: the app sends `avoid_ids`, `food-ai` never offers them and refuses an idea with other food. Not tried with the real AI.
 - **2026-12-25:** Nush is shown as a world-cuisine app (`claude/project-thread-60jq5k`): the website's recipe text and its six sample dishes (one per kitchen), a new own recipe starts in the kitchen "Başqa", and a line in CLAUDE.md.
 - **2026-12-25:** Admin panel, first part, at `/admin` on the website (`web/public/panel/`): Google sign-in, home numbers, users, reports, feedback and ingredient requests, feature switches. The database checks the admin (`admins`, `admin_*` functions, migrations applied). Privacy text says what we can see of an account. Next part: recipes and ingredients, which first moves their main source to the database (Anar agreed).
 - **2026-12-24:** The app opens in the phone's language; the switch left Welcome; Turkish and German are in the roadmap. Analyze clean, 199 tests of l10n, app, onboarding and profile pass. Not run on a phone.

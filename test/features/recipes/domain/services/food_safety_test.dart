@@ -65,6 +65,27 @@ void main() {
     expect(FoodSafety.isOffered(own, gluten), isFalse);
   });
 
+  test('an AI idea stays without everything that may harm', () async {
+    final recipe = await seedRecipe('pot-roast');
+    final ingredients = [
+      for (final line in recipe.ingredients) line.ingredient,
+    ];
+    final doubtful = FoodSafety.avoidedIds(ingredients, gluten);
+
+    expect(doubtful, isNotEmpty);
+    expect(
+      FoodSafety.avoidedIds(
+        ingredients,
+        gluten.copyWith(hidesUncertain: false),
+      ),
+      isEmpty,
+    );
+    expect(
+      FoodSafety.avoidedIds(ingredients, const FoodPreferences()),
+      isEmpty,
+    );
+  });
+
   test('a lavash next to a kebab can be left out', () async {
     final recipe = await seedRecipe('lula-kebab');
 

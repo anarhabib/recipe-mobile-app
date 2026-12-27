@@ -1,3 +1,5 @@
+import 'package:nush/core/errors/failure.dart';
+import 'package:nush/core/errors/food_ai_problem.dart';
 import 'package:nush/core/errors/result.dart';
 import 'package:nush/core/l10n/app_locale.dart';
 import 'package:nush/features/food_ai/data/repositories/food_ai_repository_provider.dart';
@@ -9,6 +11,8 @@ import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal_summary.dart';
 import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
 import 'package:nush/features/pantry/data/pantry_ids.dart';
+import 'package:nush/features/recipes/data/food_preferences_store.dart';
+import 'package:nush/features/recipes/domain/services/food_safety.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'pantry_idea.g.dart';
@@ -25,9 +29,15 @@ Future<IdeaMeal> pantryIdea(Ref ref) async {
   // Read, not watched: a change must not use up another turn.
   final atHomeIds = ref.read(pantryIdsProvider);
   final languageCode = ref.read(appLocaleProvider).languageCode;
+  final preferences = ref.read(foodPreferencesStoreProvider);
   final ingredients = await ref.watch(allIngredientsProvider.future);
 
-  final idea = switch (await ai.idea(atHomeIds, languageCode: languageCode)) {
+  final answer = await ai.idea(
+    atHomeIds,
+    languageCode: languageCode,
+    avoidIds: FoodSafety.avoidedIds(ingredients, preferences),
+  );
+  final idea = switch (answer) {
     Ok<MealIdea>(:final value) => value,
     Err<MealIdea>(:final failure) => throw failure,
   };
@@ -40,6 +50,10 @@ Future<IdeaMeal> pantryIdea(Ref ref) async {
     servings: idea.servings,
     lines: GuessedLines.toOwnMeal(idea.lines, byId),
   );
+  // A line this phone doesn't know can't be checked for allergens.
+  if (meal.lines.length != idea.lines.length) {
+    throw const FoodAiFailure(FoodAiProblem.busy);
+  }
 
   return (summary: OwnMealCalculator.summarize(meal, byId), steps: idea.steps);
 }

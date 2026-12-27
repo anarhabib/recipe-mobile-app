@@ -85,6 +85,10 @@ of the feature and, while `plan_required` is `plus`, a Plus profile.
   Switzerland and the UK.
 - Photos are passed on and never saved or logged. When there is no answer, the
   function's log has the reason.
+- **Allergies:** the app sends the ids of the ingredients that the user must
+  not get (`avoid_ids`), and the AI is never offered them. An idea that names
+  other food is refused, and the app checks the answer again. Which allergies
+  the user has stays on the phone.
 - **Tests:** `deno test` in `functions/food-ai`. **Deploy:**
   `supabase functions deploy food-ai`.
 

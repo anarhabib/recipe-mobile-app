@@ -32,9 +32,10 @@ class IdeaFoodCheck extends ConsumerWidget {
     final ingredients = [
       for (final line in idea.summary.lines) line.ingredient,
     ];
+    final preferences = ref.watch(foodPreferencesStoreProvider);
     final check = FoodSafety.checkIngredients(
       ingredients,
-      ref.watch(foodPreferencesStoreProvider),
+      preferences,
       isUnchecked: true,
     );
 
@@ -53,7 +54,7 @@ class IdeaFoodCheck extends ConsumerWidget {
             ),
           ),
         ),
-        if (check.isExcluded)
+        if (FoodSafety.holdsBack(check, preferences))
           QuietButton(label: texts.ideaAnother, onTap: onAnother)
         else
           child,

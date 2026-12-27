@@ -48,10 +48,14 @@ class SupabaseFoodAiRepository implements FoodAiRepository {
   Future<Result<MealIdea>> idea(
     Set<String> atHomeIds, {
     required String languageCode,
+    Set<String> avoidIds = const {},
   }) {
     return _ask(
       'pantry_idea',
-      {'ingredient_ids': atHomeIds.toList()},
+      {
+        'ingredient_ids': atHomeIds.toList(),
+        if (avoidIds.isNotEmpty) 'avoid_ids': avoidIds.toList(),
+      },
       FoodAnswers.idea,
       languageCode: languageCode,
     );
