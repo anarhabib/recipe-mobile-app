@@ -1,6 +1,6 @@
 # seed
 
-`recipes.json`: 6 kitchens, 106 recipes and 165 ingredients in three languages.
+`recipes.json`: 7 kitchens, 219 recipes and their ingredients in three languages.
 It is the source of `supabase/seed.sql` and isn't in the app.
 `test/assets/seed/` checks it.
 
@@ -35,7 +35,7 @@ The file copies the Supabase tables in `docs/ROADMAP.md` (Data model), with
 the same snake_case names, so one set of DTOs can read both.
 
 - `version`: the format of this file. Raise it if the shape ever changes.
-- `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`, `us`), `name` (the cuisine,
+- `kitchens`: `id` (`az`, `it`, `jp`, `mx`, `tr`, `us`, `ru`), `name` (the cuisine,
   as in "Azerbaijani · 75 min") and `short_name` (the label under a kitchen
   in the Discover selector, about 72 px wide).
 - `ingredients`: `id`, `name`, `unit`, `grams_per_unit`, `color`, `icon`, and

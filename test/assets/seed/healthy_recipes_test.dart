@@ -72,6 +72,7 @@ void main() {
       'beef-tacos',
       'beetroot-fisinjan',
       'caesar-salad',
+      'olivier-salad',
       'pasta-e-fagioli',
       'chilaquiles-verdes',
       'chicken-pozole-rojo',

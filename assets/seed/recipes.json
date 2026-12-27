@@ -30,6 +30,11 @@
       "id": "us",
       "name": { "az": "Amerika", "ru": "Американская", "en": "American" },
       "short_name": { "az": "Amerika", "ru": "Америка", "en": "American" }
+    },
+    {
+      "id": "ru",
+      "name": { "az": "Rus", "ru": "Русская", "en": "Russian" },
+      "short_name": { "az": "Rusiya", "ru": "Россия", "en": "Russian" }
     }
   ],
   "ingredients": [
@@ -274,7 +279,8 @@
     { "id": "leek", "name": { "az": "Porey soğanı", "ru": "Лук-порей", "en": "Leek" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 61, "protein": 1.5, "carbs": 14.15, "fat": 0.3, "fiber": 1.8, "saturates": 0.04, "sugars": 3.9, "salt": 0.05, "food_group": "vegetable", "allergens": [], "color": "#B5CF7A", "icon": "sprout" },
     { "id": "processed-cheese", "name": { "az": "Əridilmiş pendir", "ru": "Плавленый сыр", "en": "Processed cheese" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 371, "protein": 18.13, "carbs": 3.7, "fat": 31.79, "fiber": 0, "saturates": 18.06, "sugars": 2.26, "salt": 4.18, "food_group": "cheese", "allergens": ["milk"], "may_contain": ["gluten"], "color": "#F7C85A", "icon": "cheese" },
     { "id": "cooked-bulgur", "name": { "az": "Bişmiş bulqur", "ru": "Варёный булгур", "en": "Cooked bulgur" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 83, "protein": 3.08, "carbs": 18.58, "fat": 0.24, "fiber": 4.5, "saturates": 0.04, "sugars": 0.1, "salt": 0.01, "food_group": "other", "allergens": ["gluten"], "color": "#E4C98A", "icon": "bowl" },
-    { "id": "orange", "name": { "az": "Portağal", "ru": "Апельсин", "en": "Orange" }, "unit": "piece", "grams_per_unit": 131, "calories_per_100g": 47, "protein": 0.94, "carbs": 11.75, "fat": 0.12, "fiber": 2.4, "saturates": 0.02, "sugars": 9.35, "salt": 0, "food_group": "fruit", "allergens": [], "color": "#F29A38", "icon": "citrus" }
+    { "id": "orange", "name": { "az": "Portağal", "ru": "Апельсин", "en": "Orange" }, "unit": "piece", "grams_per_unit": 131, "calories_per_100g": 47, "protein": 0.94, "carbs": 11.75, "fat": 0.12, "fiber": 2.4, "saturates": 0.02, "sugars": 9.35, "salt": 0, "food_group": "fruit", "allergens": [], "color": "#F29A38", "icon": "citrus" },
+    { "id": "canned-peas", "name": { "az": "Konserv yaşıl noxud", "ru": "Консервированный горошек", "en": "Canned green peas" }, "unit": "g", "grams_per_unit": 1, "calories_per_100g": 68, "protein": 4.47, "carbs": 11.36, "fat": 0.8, "fiber": 4.9, "saturates": 0.14, "sugars": 2.99, "salt": 0.68, "food_group": "vegetable", "allergens": [], "color": "#9DB33E", "icon": "bean" }
   ],
   "recipes": [
     {
@@ -18518,6 +18524,81 @@
           },
           "timer_seconds": null,
           "ingredient_ids": ["sunflower-oil"]
+        }
+      ]
+    },
+    {
+      "id": "olivier-salad",
+      "kitchen_id": "ru",
+      "categories": ["bowl"],
+      "title": { "az": "Paytaxt salatı", "ru": "Салат «Столичный»", "en": "Olivier salad" },
+      "time_minutes": 80,
+      "difficulty": "easy",
+      "servings": 4,
+      "diets": ["halal", "gluten_free"],
+      "plate_colors": ["#F6F1DC", "#E9D27A", "#7FA84A", "#F29A38", "#FBFCF7"],
+      "image": "olivier-salad.jpg",
+      "ingredients": [
+        { "ingredient_id": "chicken-breast", "amount": 300 },
+        { "ingredient_id": "potato", "amount": 300 },
+        { "ingredient_id": "carrot", "amount": 1 },
+        { "ingredient_id": "boiled-egg", "amount": 3 },
+        { "ingredient_id": "pickled-cucumber", "amount": 200 },
+        { "ingredient_id": "canned-peas", "amount": 200 },
+        { "ingredient_id": "mayonnaise", "amount": 3.6 },
+        { "ingredient_id": "onion", "amount": 0.15 },
+        { "ingredient_id": "dill", "amount": 5 },
+        { "ingredient_id": "salt", "amount": 3 },
+        { "ingredient_id": "black-pepper", "amount": 1 }
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "tag": { "az": "Bişirmə", "ru": "Варка", "en": "Boil" },
+          "title": { "az": "Tərəvəz və yumurtanı bişirin", "ru": "Отварите овощи и яйца", "en": "Boil the vegetables and eggs" },
+          "text": {
+            "az": "Kartofu və kökü qabıqlı halda duzlu suda yumşalana qədər, təxminən 20 dəqiqə bişirin. Yumurtanı ayrıca 10 dəqiqə qaynadın. Soyudub soyun.",
+            "ru": "Отварите картофель и морковь в кожуре в подсоленной воде до мягкости, около 20 минут. Яйца отдельно варите 10 минут. Остудите и очистите.",
+            "en": "Boil the potatoes and carrot in their skins in salted water until tender, about 20 minutes. Boil the eggs separately for 10 minutes. Cool and peel."
+          },
+          "timer_seconds": 1200,
+          "ingredient_ids": ["potato", "carrot", "boiled-egg", "salt"]
+        },
+        {
+          "step_number": 2,
+          "tag": { "az": "Toyuq", "ru": "Курица", "en": "Chicken" },
+          "title": { "az": "Toyuğu bişirin", "ru": "Отварите курицу", "en": "Cook the chicken" },
+          "text": {
+            "az": "Toyuq filesini duzlu suda qaynayandan sonra 20–25 dəqiqə, içi tam ağarana qədər bişirin. Bulyonda soyumağa qoyun.",
+            "ru": "Варите куриное филе в подсоленной воде 20–25 минут после закипания, пока внутри не станет полностью белым. Остудите в бульоне.",
+            "en": "Simmer the chicken breast in salted water for 20–25 minutes, until it is white all the way through. Let it cool in the broth."
+          },
+          "timer_seconds": 1500,
+          "ingredient_ids": ["chicken-breast", "salt"]
+        },
+        {
+          "step_number": 3,
+          "tag": { "az": "Doğrama", "ru": "Нарезка", "en": "Chop" },
+          "title": { "az": "Kiçik kublar doğrayın", "ru": "Нарежьте мелкими кубиками", "en": "Dice everything small" },
+          "text": {
+            "az": "Toyuğu, kartofu, kökü, yumurtanı və duzlu xiyarı təxminən 0,5 sm kublara doğrayın. Soğanı və şüyüdü xırda doğrayın.",
+            "ru": "Нарежьте курицу, картофель, морковь, яйца и солёные огурцы кубиками примерно 0,5 см. Мелко порубите лук и укроп.",
+            "en": "Cut the chicken, potatoes, carrot, eggs and pickles into cubes of about 0.5 cm. Finely chop the onion and dill."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["chicken-breast", "potato", "carrot", "boiled-egg", "pickled-cucumber", "onion", "dill"]
+        },
+        {
+          "step_number": 4,
+          "tag": { "az": "Süfrə", "ru": "Подача", "en": "Serve" },
+          "title": { "az": "Qarışdırıb soyudun", "ru": "Смешайте и охладите", "en": "Mix and chill" },
+          "text": {
+            "az": "Noxudu süzün və hamısını böyük kasada mayonez, duz və istiotla qarışdırın. İstəsəniz, süfrəyə qoymazdan əvvəl 30–60 dəqiqə soyuducuda saxlayın.",
+            "ru": "Слейте жидкость с горошка и смешайте всё в большой миске с майонезом, солью и перцем. По желанию охладите 30–60 минут перед подачей.",
+            "en": "Drain the peas and mix everything in a large bowl with the mayonnaise, salt and pepper. If you like, chill for 30–60 minutes before serving."
+          },
+          "timer_seconds": null,
+          "ingredient_ids": ["canned-peas", "mayonnaise", "salt", "black-pepper"]
         }
       ]
     }

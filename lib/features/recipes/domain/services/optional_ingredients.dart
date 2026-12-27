@@ -1,6 +1,6 @@
 /// The dishes that are still themselves without one ingredient: recipe id to
 /// ingredient id. Each pair was read in the steps and approved by Anar
-/// (2026-12-24). Never add one by guessing: a lavash under a plov is the
+/// (2026-12-24, later ones too). Never add one by guessing: a lavash under a plov is the
 /// dish, a lavash next to a kebab is not.
 const optionalIngredients = <String, String>{
   'chicken-burrito-bowl': 'sour-cream',
@@ -16,4 +16,5 @@ const optionalIngredients = <String, String>{
   'chicken-okonomiyaki': 'sesame-seeds',
   'nasu-dengaku': 'sesame-seeds',
   'sunomono-cucumber-wakame': 'sesame-seeds',
+  'olivier-salad': 'dill',
 };
