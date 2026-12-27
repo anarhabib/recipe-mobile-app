@@ -5,7 +5,7 @@ import { withSupabase } from '@supabase/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { checkedAnswer } from './answers.ts';
-import { loadCatalog } from './catalog.ts';
+import { loadCatalog, without } from './catalog.ts';
 import { askGemini } from './gemini.ts';
 import { type Kind, kindOf, languageOf } from './kinds.ts';
 import { Problem, type ProblemCode } from './problem.ts';
@@ -44,8 +44,8 @@ async function answer(
     throw new Problem('bad_request');
   }
 
-  const { photo, atHomeIds } = await readRequest(kind, request);
-  const catalog = await loadCatalog(admin);
+  const { photo, atHomeIds, avoidIds } = await readRequest(kind, request);
+  const catalog = without(await loadCatalog(admin), avoidIds);
   // Last, so a broken request doesn't use up one of the user's turns.
   await takeTurn(admin, userId, kind);
 

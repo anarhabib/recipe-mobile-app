@@ -132,6 +132,7 @@ function idea(
 - steps: from 3 to 6 short steps in ${languages[language]}, one or two
   sentences each, without numbers in front. Say nothing about calories or
   health.
+- The name and the steps mention no food that is not in lines, except water.
 
 AT HOME
 ${listed(known.filter(({ id }) => atHome.has(id)))}

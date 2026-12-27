@@ -18,6 +18,9 @@ class FakeFoodAi implements FoodAiRepository {
 
   int asked = 0;
 
+  /// What the last idea was asked to stay without.
+  Set<String> avoided = const {};
+
   @override
   Future<Result<PlateGuess>> plate(
     Uint8List photo, {
@@ -39,8 +42,10 @@ class FakeFoodAi implements FoodAiRepository {
   Future<Result<MealIdea>> idea(
     Set<String> atHomeIds, {
     required String languageCode,
+    Set<String> avoidIds = const {},
   }) async {
     asked++;
+    avoided = avoidIds;
 
     return ideaAnswer!;
   }

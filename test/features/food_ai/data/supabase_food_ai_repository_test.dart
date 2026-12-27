@@ -83,6 +83,13 @@ void main() {
     expect(jsonDecode(sent.body), {
       'ingredient_ids': ['eggs'],
     });
+
+    await server.idea({'eggs'}, languageCode: 'az', avoidIds: {'butter'});
+
+    expect(jsonDecode(sent.body), {
+      'ingredient_ids': ['eggs'],
+      'avoid_ids': ['butter'],
+    });
   });
 
   test("the server's codes become problems", () async {

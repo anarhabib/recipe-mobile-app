@@ -14,6 +14,17 @@ export interface Catalog {
   pantryIds: Set<string>;
 }
 
+/** The catalog without what this user must not get. */
+export function without(catalog: Catalog, avoidIds: string[]): Catalog {
+  const avoid = new Set(avoidIds);
+
+  return {
+    recipes: catalog.recipes,
+    ingredients: catalog.ingredients.filter(({ id }) => !avoid.has(id)),
+    pantryIds: new Set([...catalog.pantryIds].filter((id) => !avoid.has(id))),
+  };
+}
+
 const pageSize = 1000;
 const keepFor = 10 * 60 * 1000;
 

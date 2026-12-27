@@ -71,6 +71,10 @@ function pantryIdsOf(found: unknown, catalog: Catalog): string[] {
 }
 
 function idea(fields: Record<string, unknown>, catalog: Catalog) {
+  // A line we would drop may still be named in the steps, so no part of
+  // such an idea can be trusted.
+  if (hasOtherFood(fields.lines, catalog.pantryIds)) throw new Problem('busy');
+
   const name = textOf(fields.name, maxNameLength);
   const lines = linesOf(fields.lines, catalog.pantryIds);
   const steps = (Array.isArray(fields.steps) ? fields.steps : [])
@@ -92,6 +96,12 @@ function idea(fields: Record<string, unknown>, catalog: Catalog) {
 
 function idsOf(catalog: Catalog): Set<string> {
   return new Set(catalog.ingredients.map(({ id }) => id));
+}
+
+function hasOtherFood(value: unknown, known: Set<string>): boolean {
+  const list = Array.isArray(value) ? value : [];
+
+  return list.some((item) => !known.has(item?.ingredient_id));
 }
 
 /** Known ingredients, each once, with grams that can be true. */

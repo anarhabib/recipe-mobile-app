@@ -46,6 +46,25 @@ abstract final class FoodSafety {
     );
   }
 
+  /// Whether an AI idea with [check] is held back. Every idea is unchecked,
+  /// so here only a "may contain" counts as doubt.
+  static bool holdsBack(FoodCheck check, FoodPreferences preferences) {
+    if (check.isExcluded) return true;
+
+    return preferences.hidesUncertain && check.mayContain.isNotEmpty;
+  }
+
+  /// The ids of the [ingredients] that no AI idea may use.
+  static Set<String> avoidedIds(
+    Iterable<Ingredient> ingredients,
+    FoodPreferences preferences,
+  ) {
+    return {
+      for (final it in ingredients)
+        if (holdsBack(checkIngredients([it], preferences), preferences)) it.id,
+    };
+  }
+
   /// The ingredient to cook without, when that alone takes away everything
   /// sure that the user doesn't want. Null when nothing needs leaving out or
   /// it wouldn't be enough.
