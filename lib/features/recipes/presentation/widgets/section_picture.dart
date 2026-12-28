@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nush/core/theme/app_palette.dart';
 import 'package:nush/core/widgets/recipe_photo.dart';
 import 'package:nush/features/recipes/domain/entities/meal_category.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/presentation/widgets/section_icon.dart';
 
 /// The round picture of a section of Discover: the photo of one of its
 /// dishes, or an icon for the sections that are about the user.
@@ -13,8 +13,6 @@ class SectionPicture extends StatelessWidget {
     required this.size,
     super.key,
   });
-
-  static const _iconShare = 0.45;
 
   final MealCategory category;
 
@@ -43,18 +41,6 @@ class SectionPicture extends StatelessWidget {
       );
     }
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: AppPalette.of(context).oliveTint,
-        shape: .circle,
-      ),
-      child: Icon(
-        icon,
-        size: size * _iconShare,
-        color: Theme.of(context).colorScheme.primary,
-      ),
-    );
+    return SectionIcon(icon: icon, size: size);
   }
 }

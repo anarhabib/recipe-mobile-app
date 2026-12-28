@@ -1165,6 +1165,18 @@ abstract class AppLocalizations {
   /// **'Mətbəx'**
   String get sectionsKitchens;
 
+  /// The last circle of the world kitchens in that sheet, which opens the list of all of them.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get sectionsAllKitchens;
+
+  /// Title of the list of all world kitchens.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün mətbəxlər'**
+  String get sectionsAllKitchensTitle;
+
   /// Button next to a category's name on Discover. Opens all its recipes.
   ///
   /// In az, this message translates to:
