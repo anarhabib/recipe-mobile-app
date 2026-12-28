@@ -51,6 +51,12 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
         'photo_version',
         (v) => (v as num?)?.toInt(),
       ),
+      credit: $checkedConvert(
+        'credit',
+        (v) => v == null
+            ? null
+            : RecipeCreditDto.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -77,4 +83,5 @@ Map<String, dynamic> _$RecipeDtoToJson(_RecipeDto instance) =>
       'steps': instance.steps,
       'image': instance.image,
       'photo_version': instance.photoVersion,
+      'credit': instance.credit,
     };

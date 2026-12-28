@@ -183,7 +183,17 @@ Keys never go here. They live in `env/dev.json`, which git ignores.
 
 New recipes wait in `recipe_queue` until the admin approves the recipe and then
 its photo in the panel. The app can't read this table, so nothing in it is ever
-shown to a user. Publishing approved recipes into the catalog isn't built yet.
+shown to a user.
+
+Approved recipes collect in the panel until the admin presses "Dərc et". The
+panel then makes the `card` and `full` photos, uploads them and calls
+`admin_publish` for each recipe. The photo's credit goes into `photo_credits`,
+which the app reads with the recipe, so no recipe is published without a photo,
+its author and a Creative Commons license. App versions from before this don't
+show those credits. `optional_ingredients` of a payload are not published:
+they need approval and belong in `optional_ingredients.dart`.
+
+A photo from the admin's computer is uploaded to `catalog-photos/queue/`.
 
 Add a recipe with SQL. `id` is the recipe's id, and `payload` holds:
 

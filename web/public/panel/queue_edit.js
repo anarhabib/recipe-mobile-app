@@ -2,6 +2,7 @@
 import { button, el } from './dom.js';
 import { choice, field, localized, ticks } from './queue_fields.js';
 import * as food from './queue_food.js';
+import { photoUpload } from './queue_photo_upload.js';
 
 const card = (title, ...children) =>
   el('section', { className: 'card fields' }, el('h2', {}, title), ...children);
@@ -109,7 +110,7 @@ function steps(recipe, redraw) {
   return [...cards, button('Addım əlavə et', add)];
 }
 
-function credits(payload) {
+function credits(payload, redraw) {
   payload.source ??= {};
   payload.photo ??= {};
 
@@ -122,6 +123,7 @@ function credits(payload) {
     ),
     card(
       'Şəkil',
+      photoUpload(payload, redraw),
       field('Şəklin ünvanı (https)', payload.photo, 'url'),
       field('Müəllif', payload.photo, 'author'),
       field('Şəkildə nə dəyişdirilib', payload.photo, 'changes'),
@@ -139,7 +141,7 @@ export function editView(payload, { byId, kitchens }) {
       ingredients(payload.recipe, byId, redraw),
       ...newIngredients(payload),
       ...steps(payload.recipe, redraw),
-      ...credits(payload),
+      ...credits(payload, redraw),
     );
   redraw();
 

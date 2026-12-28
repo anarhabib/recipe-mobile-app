@@ -9,10 +9,10 @@ abstract class PhotoCredit with _$PhotoCredit {
     /// The photo's file name, the same as its recipe's `photoFile`.
     required String image,
 
-    /// The photo's name on Wikimedia Commons.
+    /// The photo's name where it was found.
     required String originalTitle,
 
-    /// The photo's page on Wikimedia Commons.
+    /// The page the photo was taken from.
     required Uri originalLink,
     required String author,
 

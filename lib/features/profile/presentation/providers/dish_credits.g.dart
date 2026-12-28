@@ -50,4 +50,4 @@ final class DishCreditsProvider
   }
 }
 
-String _$dishCreditsHash() => r'ffbce2470d8ab0e8ef6918f7ff5916deea430cb4';
+String _$dishCreditsHash() => r'3b1d2b0c4d05cba82659de447d0e2f9132f0b6fc';

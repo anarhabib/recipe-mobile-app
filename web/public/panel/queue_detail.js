@@ -72,7 +72,8 @@ function languageTabs(reload) {
   return el('div', { className: 'actions start' }, ...tabs);
 }
 
-export async function detail(id, { reload, isEditing, setEditing }) {
+export async function detail(id, options) {
+  const { reload, isEditing, setEditing, isPublished } = options;
   const item = await call('admin_queue_item', { p_id: id });
   if (!item) return [];
   const byId = await food.foodOf(item.payload);
@@ -88,7 +89,14 @@ export async function detail(id, { reload, isEditing, setEditing }) {
     return [head(item, part, kitchens), ...editor(item, lookups, reload, edit(false))];
   }
 
-  const problem = food.problems[item[`${part}_problem`]];
+  // What is in the app is only read here.
+  const problem = isPublished ? null : food.problems[item[`${part}_problem`]];
+  const change = isPublished
+    ? null
+    : el('div', { className: 'actions start' }, button('Redaktə et', edit(true)));
+  const bar = isPublished
+    ? null
+    : el('div', { className: 'actions bar' }, ...decisions(item, part, reload));
   const views =
     part === 'photo'
       ? [...photoView(item.payload), ...recipeView(item.payload, byId, language)]
@@ -98,9 +106,9 @@ export async function detail(id, { reload, isEditing, setEditing }) {
     head(item, part, kitchens),
     item.note ? el('p', { className: 'card' }, `Qeydin: ${item.note}`) : null,
     problem ? el('p', { className: 'card warnbox' }, problem) : null,
-    el('div', { className: 'actions start' }, button('Redaktə et', edit(true))),
+    change,
     languageTabs(reload),
     ...views,
-    el('div', { className: 'actions bar' }, ...decisions(item, part, reload)),
+    bar,
   ].filter(Boolean);
 }
