@@ -26,6 +26,8 @@ class FoodPreferencesStore extends _$FoodPreferencesStore {
           ?Allergen.fromCode(code),
       },
       ingredientIds: _strings(json['ingredient_ids']).toSet(),
+      kitchenIds: _strings(json['kitchen_ids']).toSet(),
+      onlyKitchens: json['only_kitchens'] == true,
       hidesUncertain: json['hides_uncertain'] != false,
     );
   }
@@ -40,6 +42,15 @@ class FoodPreferencesStore extends _$FoodPreferencesStore {
 
   void toggleIngredient(String id) {
     _save(state.copyWith(ingredientIds: _toggled(state.ingredientIds, id)));
+  }
+
+  void toggleKitchen(String id) {
+    _save(state.copyWith(kitchenIds: _toggled(state.kitchenIds, id)));
+  }
+
+  /// The picked kitchens stay, and now mean the other thing.
+  void setOnlyKitchens({required bool only}) {
+    _save(state.copyWith(onlyKitchens: only));
   }
 
   void toggleHidesUncertain() {
@@ -62,6 +73,8 @@ class FoodPreferencesStore extends _$FoodPreferencesStore {
             jsonEncode({
               'allergens': [for (final it in preferences.allergens) it.code],
               'ingredient_ids': preferences.ingredientIds.toList(),
+              'kitchen_ids': preferences.kitchenIds.toList(),
+              'only_kitchens': preferences.onlyKitchens,
               'hides_uncertain': preferences.hidesUncertain,
             }),
           ),

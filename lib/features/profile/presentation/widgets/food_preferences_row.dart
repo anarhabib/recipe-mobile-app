@@ -30,7 +30,9 @@ class FoodPreferencesRow extends ConsumerWidget {
     final texts = AppLocalizations.of(context);
     final preferences = ref.watch(foodPreferencesStoreProvider);
     final count =
-        preferences.allergens.length + preferences.ingredientIds.length;
+        preferences.allergens.length +
+        preferences.ingredientIds.length +
+        preferences.kitchenIds.length;
 
     return ProfileLinkRow(
       icon: Icons.no_food_outlined,

@@ -781,6 +781,15 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sectionsAllKitchensTitle => 'Bütün mətbəxlər';
 
   @override
+  String get kitchensOnly => 'Yalnız bunlar';
+
+  @override
+  String get kitchensWithout => 'Bunlar olmasın';
+
+  @override
+  String get kitchensNoneHint => 'Heç nə seçməsən, bütün mətbəxlər göstərilir.';
+
+  @override
   String get seeAll => 'Hamısına bax';
 
   @override

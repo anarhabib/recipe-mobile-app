@@ -75,6 +75,8 @@ abstract final class FoodSafety {
     FoodPreferences preferences, {
     bool canLeaveOut = true,
   }) {
+    if (!preferences.allowsKitchen(recipe.kitchenId)) return false;
+
     var result = check(recipe, preferences);
     final left = canLeaveOut ? leaveOut(recipe, preferences) : null;
     if (left != null) {

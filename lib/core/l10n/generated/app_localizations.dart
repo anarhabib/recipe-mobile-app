@@ -1213,6 +1213,24 @@ abstract class AppLocalizations {
   /// **'Bütün mətbəxlər'**
   String get sectionsAllKitchensTitle;
 
+  /// Mode of the kitchen choices: show only the picked ones.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız bunlar'**
+  String get kitchensOnly;
+
+  /// Mode of the kitchen choices: leave the picked ones out.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunlar olmasın'**
+  String get kitchensWithout;
+
+  /// Note under the kitchen choices.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç nə seçməsən, bütün mətbəxlər göstərilir.'**
+  String get kitchensNoneHint;
+
   /// Button next to a category's name on Discover. Opens all its recipes.
   ///
   /// In az, this message translates to:

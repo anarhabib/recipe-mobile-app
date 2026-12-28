@@ -16,7 +16,10 @@ T _$identity<T>(T value) => value;
 mixin _$FoodPreferences {
 
  Set<Allergen> get allergens;/// Single ingredients to leave out, by id.
- Set<String> get ingredientIds;/// Whether a dish that only may have a picked allergen is hidden. When
+ Set<String> get ingredientIds;/// World kitchens the user picked, by id.
+ Set<String> get kitchenIds;/// Whether only the picked kitchens are wanted. When false the picked
+/// ones are left out.
+ bool get onlyKitchens;/// Whether a dish that only may have a picked allergen is hidden. When
 /// false it is shown with a warning.
  bool get hidesUncertain;
 /// Create a copy of FoodPreferences
@@ -30,20 +33,20 @@ $FoodPreferencesCopyWith<FoodPreferences> get copyWith => _$FoodPreferencesCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as FoodPreferences;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FoodPreferences&&const DeepCollectionEquality().equals(other.allergens, _this.allergens)&&const DeepCollectionEquality().equals(other.ingredientIds, _this.ingredientIds)&&(identical(other.hidesUncertain, _this.hidesUncertain) || other.hidesUncertain == _this.hidesUncertain));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FoodPreferences&&const DeepCollectionEquality().equals(other.allergens, _this.allergens)&&const DeepCollectionEquality().equals(other.ingredientIds, _this.ingredientIds)&&const DeepCollectionEquality().equals(other.kitchenIds, _this.kitchenIds)&&(identical(other.onlyKitchens, _this.onlyKitchens) || other.onlyKitchens == _this.onlyKitchens)&&(identical(other.hidesUncertain, _this.hidesUncertain) || other.hidesUncertain == _this.hidesUncertain));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FoodPreferences;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.allergens),const DeepCollectionEquality().hash(_this.ingredientIds),_this.hidesUncertain);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.allergens),const DeepCollectionEquality().hash(_this.ingredientIds),const DeepCollectionEquality().hash(_this.kitchenIds),_this.onlyKitchens,_this.hidesUncertain);
 }
 
 @override
 String toString() {
   final _this = this as FoodPreferences;
-  return 'FoodPreferences(allergens: ${_this.allergens}, ingredientIds: ${_this.ingredientIds}, hidesUncertain: ${_this.hidesUncertain})';
+  return 'FoodPreferences(allergens: ${_this.allergens}, ingredientIds: ${_this.ingredientIds}, kitchenIds: ${_this.kitchenIds}, onlyKitchens: ${_this.onlyKitchens}, hidesUncertain: ${_this.hidesUncertain})';
 }
 
 
@@ -54,7 +57,7 @@ abstract mixin class $FoodPreferencesCopyWith<$Res>  {
   factory $FoodPreferencesCopyWith(FoodPreferences value, $Res Function(FoodPreferences) _then) = _$FoodPreferencesCopyWithImpl;
 @useResult
 $Res call({
- Set<Allergen> allergens, Set<String> ingredientIds, bool hidesUncertain
+ Set<Allergen> allergens, Set<String> ingredientIds, Set<String> kitchenIds, bool onlyKitchens, bool hidesUncertain
 });
 
 
@@ -71,11 +74,13 @@ class _$FoodPreferencesCopyWithImpl<$Res>
 
 /// Create a copy of FoodPreferences
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? allergens = null,Object? ingredientIds = null,Object? hidesUncertain = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? allergens = null,Object? ingredientIds = null,Object? kitchenIds = null,Object? onlyKitchens = null,Object? hidesUncertain = null,}) {
   return _then(FoodPreferences(
 allergens: null == allergens ? _self.allergens : allergens // ignore: cast_nullable_to_non_nullable
 as Set<Allergen>,ingredientIds: null == ingredientIds ? _self.ingredientIds : ingredientIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,hidesUncertain: null == hidesUncertain ? _self.hidesUncertain : hidesUncertain // ignore: cast_nullable_to_non_nullable
+as Set<String>,kitchenIds: null == kitchenIds ? _self.kitchenIds : kitchenIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,onlyKitchens: null == onlyKitchens ? _self.onlyKitchens : onlyKitchens // ignore: cast_nullable_to_non_nullable
+as bool,hidesUncertain: null == hidesUncertain ? _self.hidesUncertain : hidesUncertain // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -161,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Set<Allergen> allergens,  Set<String> ingredientIds,  bool hidesUncertain)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Set<Allergen> allergens,  Set<String> ingredientIds,  Set<String> kitchenIds,  bool onlyKitchens,  bool hidesUncertain)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FoodPreferences() when $default != null:
-return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _:
+return $default(_that.allergens,_that.ingredientIds,_that.kitchenIds,_that.onlyKitchens,_that.hidesUncertain);case _:
   return orElse();
 
 }
@@ -182,10 +187,10 @@ return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Set<Allergen> allergens,  Set<String> ingredientIds,  bool hidesUncertain)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Set<Allergen> allergens,  Set<String> ingredientIds,  Set<String> kitchenIds,  bool onlyKitchens,  bool hidesUncertain)  $default,) {final _that = this;
 switch (_that) {
 case _FoodPreferences():
-return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _:
+return $default(_that.allergens,_that.ingredientIds,_that.kitchenIds,_that.onlyKitchens,_that.hidesUncertain);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +207,10 @@ return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Set<Allergen> allergens,  Set<String> ingredientIds,  bool hidesUncertain)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Set<Allergen> allergens,  Set<String> ingredientIds,  Set<String> kitchenIds,  bool onlyKitchens,  bool hidesUncertain)?  $default,) {final _that = this;
 switch (_that) {
 case _FoodPreferences() when $default != null:
-return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _:
+return $default(_that.allergens,_that.ingredientIds,_that.kitchenIds,_that.onlyKitchens,_that.hidesUncertain);case _:
   return null;
 
 }
@@ -217,7 +222,7 @@ return $default(_that.allergens,_that.ingredientIds,_that.hidesUncertain);case _
 
 
 class _FoodPreferences extends FoodPreferences {
-  const _FoodPreferences({ Set<Allergen> allergens = const <Allergen>{},  Set<String> ingredientIds = const <String>{}, this.hidesUncertain = true}): _allergens = allergens,_ingredientIds = ingredientIds,super._();
+  const _FoodPreferences({ Set<Allergen> allergens = const <Allergen>{},  Set<String> ingredientIds = const <String>{},  Set<String> kitchenIds = const <String>{}, this.onlyKitchens = false, this.hidesUncertain = true}): _allergens = allergens,_ingredientIds = ingredientIds,_kitchenIds = kitchenIds,super._();
   
 
  final  Set<Allergen> _allergens;
@@ -236,6 +241,18 @@ class _FoodPreferences extends FoodPreferences {
   return EqualUnmodifiableSetView(_ingredientIds);
 }
 
+/// World kitchens the user picked, by id.
+ final  Set<String> _kitchenIds;
+/// World kitchens the user picked, by id.
+@override@JsonKey() Set<String> get kitchenIds {
+  if (_kitchenIds is EqualUnmodifiableSetView) return _kitchenIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_kitchenIds);
+}
+
+/// Whether only the picked kitchens are wanted. When false the picked
+/// ones are left out.
+@override@JsonKey() final  bool onlyKitchens;
 /// Whether a dish that only may have a picked allergen is hidden. When
 /// false it is shown with a warning.
 @override@JsonKey() final  bool hidesUncertain;
@@ -250,18 +267,18 @@ _$FoodPreferencesCopyWith<_FoodPreferences> get copyWith => __$FoodPreferencesCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FoodPreferences&&const DeepCollectionEquality().equals(other.allergens, _allergens)&&const DeepCollectionEquality().equals(other.ingredientIds, _ingredientIds)&&(identical(other.hidesUncertain, hidesUncertain) || other.hidesUncertain == hidesUncertain));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FoodPreferences&&const DeepCollectionEquality().equals(other.allergens, _allergens)&&const DeepCollectionEquality().equals(other.ingredientIds, _ingredientIds)&&const DeepCollectionEquality().equals(other.kitchenIds, _kitchenIds)&&(identical(other.onlyKitchens, onlyKitchens) || other.onlyKitchens == onlyKitchens)&&(identical(other.hidesUncertain, hidesUncertain) || other.hidesUncertain == hidesUncertain));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_allergens),const DeepCollectionEquality().hash(_ingredientIds),hidesUncertain);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_allergens),const DeepCollectionEquality().hash(_ingredientIds),const DeepCollectionEquality().hash(_kitchenIds),onlyKitchens,hidesUncertain);
 }
 
 @override
 String toString() {
-    return 'FoodPreferences(allergens: $allergens, ingredientIds: $ingredientIds, hidesUncertain: $hidesUncertain)';
+    return 'FoodPreferences(allergens: $allergens, ingredientIds: $ingredientIds, kitchenIds: $kitchenIds, onlyKitchens: $onlyKitchens, hidesUncertain: $hidesUncertain)';
 }
 
 
@@ -272,7 +289,7 @@ abstract mixin class _$FoodPreferencesCopyWith<$Res> implements $FoodPreferences
   factory _$FoodPreferencesCopyWith(_FoodPreferences value, $Res Function(_FoodPreferences) _then) = __$FoodPreferencesCopyWithImpl;
 @override @useResult
 $Res call({
- Set<Allergen> allergens, Set<String> ingredientIds, bool hidesUncertain
+ Set<Allergen> allergens, Set<String> ingredientIds, Set<String> kitchenIds, bool onlyKitchens, bool hidesUncertain
 });
 
 
@@ -289,11 +306,13 @@ class __$FoodPreferencesCopyWithImpl<$Res>
 
 /// Create a copy of FoodPreferences
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? allergens = null,Object? ingredientIds = null,Object? hidesUncertain = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? allergens = null,Object? ingredientIds = null,Object? kitchenIds = null,Object? onlyKitchens = null,Object? hidesUncertain = null,}) {
   return _then(_FoodPreferences(
 allergens: null == allergens ? _self._allergens : allergens // ignore: cast_nullable_to_non_nullable
 as Set<Allergen>,ingredientIds: null == ingredientIds ? _self._ingredientIds : ingredientIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,hidesUncertain: null == hidesUncertain ? _self.hidesUncertain : hidesUncertain // ignore: cast_nullable_to_non_nullable
+as Set<String>,kitchenIds: null == kitchenIds ? _self._kitchenIds : kitchenIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,onlyKitchens: null == onlyKitchens ? _self.onlyKitchens : onlyKitchens // ignore: cast_nullable_to_non_nullable
+as bool,hidesUncertain: null == hidesUncertain ? _self.hidesUncertain : hidesUncertain // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
