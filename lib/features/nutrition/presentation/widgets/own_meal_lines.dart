@@ -18,6 +18,7 @@ class OwnMealLines extends StatelessWidget {
     required this.onAdd,
     required this.onChange,
     required this.onRemove,
+    this.onSwap,
     super.key,
   });
 
@@ -25,6 +26,7 @@ class OwnMealLines extends StatelessWidget {
   final String languageCode;
   final VoidCallback onAdd;
   final ValueChanged<RecipeIngredient> onChange;
+  final ValueChanged<RecipeIngredient>? onSwap;
   final ValueChanged<RecipeIngredient> onRemove;
 
   @override
@@ -56,6 +58,7 @@ class OwnMealLines extends StatelessWidget {
               line: line,
               languageCode: languageCode,
               onTap: () => onChange(line),
+              onSwap: onSwap == null ? null : () => onSwap?.call(line),
             ),
           ),
         AddLineButton(label: texts.ownMealAddIngredient, onTap: onAdd),

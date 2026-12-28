@@ -336,6 +336,7 @@ Screens in DESIGN.md §10. **Built 2026-12-22, to be tried with the real AI on a
 - [ ] **What can I cook, with AI:** suggestions from the pantry and what's missing, our recipes first.
 - [ ] **Ingredients from a fridge photo** fill the pantry after the user confirms them.
 - Ideas for later: translating user recipes into the other two languages, brand recipes marked as sponsored, recipe packs from cooks with a revenue share, market partnerships (Phase 7).
+- Later idea (Anar, 2026-12-28, not important now): a lock screen panel like Welmi's Live Activity with calories left, eaten, burned, macros and quick buttons to add a meal.
 
 You learn: calling AI models safely through a server, quotas, and showing uncertain results honestly.
 

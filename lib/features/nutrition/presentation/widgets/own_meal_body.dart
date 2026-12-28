@@ -23,6 +23,7 @@ class OwnMealBody extends StatelessWidget {
     required this.onServings,
     required this.onAdd,
     required this.onChange,
+    required this.onSwap,
     required this.onRemove,
     required this.onSave,
     super.key,
@@ -38,6 +39,7 @@ class OwnMealBody extends StatelessWidget {
   final ValueChanged<int> onServings;
   final VoidCallback onAdd;
   final ValueChanged<RecipeIngredient> onChange;
+  final ValueChanged<RecipeIngredient> onSwap;
   final ValueChanged<RecipeIngredient> onRemove;
   final VoidCallback onSave;
 
@@ -59,16 +61,6 @@ class OwnMealBody extends StatelessWidget {
             languageCode: languageCode,
           ),
         ),
-        if (summary.meal.isEstimate)
-          RiseIn(
-            order: 2,
-            child: Text(
-              texts.platePhotoNote,
-              style: AppTypography.caption.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
         RiseIn(
           order: 3,
           child: OwnMealServings(
@@ -84,6 +76,7 @@ class OwnMealBody extends StatelessWidget {
             languageCode: languageCode,
             onAdd: onAdd,
             onChange: onChange,
+            onSwap: onSwap,
             onRemove: onRemove,
           ),
         ),

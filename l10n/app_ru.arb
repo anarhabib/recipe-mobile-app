@@ -500,15 +500,16 @@
   "platePhotoManual": "Добавить вручную",
   "platePhotoFoundLight": "Нашлось",
   "platePhotoFoundBold": "на фото",
-  "platePhotoNote": "Граммы оценены по фото и могут отличаться на 20–40%. Проверьте и исправьте.",
-  "plateDishLight": "Это",
-  "plateDishBold": "{dish}?",
-  "plateDishKcal": "ккал · порций: {servings}",
+  "ourPortion": "Наша 1 порция",
+  "fixResult": "Исправить результат",
+  "fixResultTitle": "Что не так?",
+  "fixResultHint": "Например: соуса нет, есть йогурт.",
+  "fixResultSend": "Отправить",
+  "fixResultLooking": "Исправляю…",
   "platePortion": "Сколько вы съели",
   "platePortionNote": "Порция оценена по фото",
   "platePortionLess": "На полпорции меньше",
   "platePortionMore": "На полпорции больше",
-  "plateDishOther": "Это другое блюдо",
   "plateMissingTitle": "Этого нет в нашем списке",
   "@plateMissingTitle": {
     "description": "Heading over foods on a photographed plate that the app has no data for."
@@ -913,5 +914,21 @@
   "allergyUnknown": "Данные об аллергенах неполные",
   "allergyUnchecked": "Проверьте текст сами: этот рецепт не проверен",
   "allergyCookWithout": "Готовьте без: {name}",
-  "allergyCookWithoutMore": "Можно приготовить без: {name}. Проверьте этикетки остальных продуктов и готовьте в чистой посуде."
+  "allergyCookWithoutMore": "Можно приготовить без: {name}. Проверьте этикетки остальных продуктов и готовьте в чистой посуде.",
+  "draftTotalGrams": "≈{grams} г",
+  "@draftTotalGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealSwapIngredient": "{name}: заменить",
+  "@ownMealSwapIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

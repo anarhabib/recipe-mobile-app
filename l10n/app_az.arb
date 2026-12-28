@@ -2675,34 +2675,12 @@
   "@platePhotoFoundBold": {
     "description": "Second, bold line of the own meal page for a meal from a photo."
   },
-  "platePhotoNote": "Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.",
-  "@platePhotoNote": {
-    "description": "Under the numbers of a meal from a photo."
-  },
-  "plateDishLight": "Bu yemək",
-  "@plateDishLight": {
-    "description": "First, light line when the photo looks like one of our dishes: Is this / Shah plov?"
-  },
-  "plateDishBold": "{dish}?",
-  "@plateDishBold": {
-    "description": "Second, bold line with the dish.",
-    "placeholders": {
-      "dish": {
-        "type": "String",
-        "example": "Şah plov"
-      }
-    }
-  },
-  "plateDishKcal": "kkal · {servings} porsiya",
-  "@plateDishKcal": {
-    "description": "Under the calories. servings is already written in the language, such as 1,5.",
-    "placeholders": {
-      "servings": {
-        "type": "String",
-        "example": "1,5"
-      }
-    }
-  },
+  "ourPortion": "Bizim 1 porsiya",
+  "fixResult": "Nəticəni düzəlt",
+  "fixResultTitle": "Nə səhvdir?",
+  "fixResultHint": "Məsələn: sous yoxdur, qatıq var.",
+  "fixResultSend": "Göndər",
+  "fixResultLooking": "Düzəldirəm…",
   "platePortion": "Nə qədər yedin",
   "@platePortion": {
     "description": "Next to the portion stepper."
@@ -2718,10 +2696,6 @@
   "platePortionMore": "Yarım porsiya çox",
   "@platePortionMore": {
     "description": "Screen reader text of the plus button."
-  },
-  "plateDishOther": "Başqa yeməkdir",
-  "@plateDishOther": {
-    "description": "Under the main button. Opens the ingredients the AI saw."
   },
   "plateMissingTitle": "Bunlar siyahımızda yoxdur",
   "@plateMissingTitle": {
@@ -4351,6 +4325,22 @@
       "name": {
         "type": "String",
         "example": "Xama"
+      }
+    }
+  },
+  "draftTotalGrams": "≈{grams} q",
+  "@draftTotalGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealSwapIngredient": "{name}: əvəz et",
+  "@ownMealSwapIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
     }
   }

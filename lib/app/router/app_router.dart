@@ -16,6 +16,7 @@ import 'package:nush/features/basket/presentation/screens/basket_screen.dart';
 import 'package:nush/features/food_ai/presentation/screens/fridge_photo_screen.dart';
 import 'package:nush/features/food_ai/presentation/screens/plate_photo_screen.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/photo_draft.dart';
 import 'package:nush/features/nutrition/presentation/screens/body_screen.dart';
 import 'package:nush/features/nutrition/presentation/screens/diary_screen.dart';
 import 'package:nush/features/nutrition/presentation/screens/goals_screen.dart';
@@ -126,6 +127,10 @@ GoRouter appRouter(Ref ref) {
             mealId: state.uri.queryParameters[AppRoute.ownMealId],
             draft: switch (state.extra) {
               final OwnMeal draft => draft,
+              _ => null,
+            },
+            photoDraft: switch (state.extra) {
+              final PhotoDraft draft => draft,
               _ => null,
             },
             planDay: DateTime.tryParse(

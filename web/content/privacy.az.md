@@ -40,7 +40,7 @@ Resepti izləyicilərinlə paylaşanda telefonun özü şəkildə yemək olub-ol
 
 ## AI ilə işləyən funksiyalar
 
-Boşqabın və ya soyuducunun şəklini AI ilə tanıtsan, həmin şəkil Google-un Gemini xidmətinə göndərilir. Adın, e-poçtun və yerin göndərilmir, şəkli biz saxlamırıq. Yalnız gündə neçə dəfə istifadə etdiyini sayırıq və bu sayları təxminən 30 gün saxlayırıq.
+Boşqabın və ya soyuducunun şəklini AI ilə tanıtsan, həmin şəkil Google-un Gemini xidmətinə göndərilir. Nəticəni düzəltmək üçün yazdığın mətn də şəkillə birlikdə ora gedir. Adın, e-poçtun və yerin göndərilmir, şəkli biz saxlamırıq. Yalnız gündə neçə dəfə istifadə etdiyini sayırıq və bu sayları təxminən 30 gün saxlayırıq.
 
 Google göndərilənləri öz xidmətlərini yaxşılaşdırmaq üçün istifadə edə bilər və onlara insan da baxa bilər. Ona görə şəkildə adam, sənəd və başqa şəxsi şey olmasın. Bu funksiyalar yalnız 18 yaşı tamam olanlar üçündür. Onlardan istifadə etməsən, Google-a heç nə getmir.
 

@@ -1,8 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nush/core/l10n/localized_text.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal_line.dart';
 import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/ingredient_icon.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
+import 'package:nush/features/recipes/domain/entities/nutrition.dart';
 
 void main() {
   const meal = OwnMeal(id: 'meal', name: 'Yulaf');
@@ -60,4 +64,59 @@ void main() {
     expect(OwnMealEdits.clampAmount(IngredientUnit.piece, 0), 1);
     expect(OwnMealEdits.clampAmount(IngredientUnit.gram, 9000), 5000);
   });
+
+  test('a swapped ingredient keeps the weight and joins its twin', () {
+    Ingredient inGrams(String id) => Ingredient(
+      id: id,
+      name: const LocalizedText(az: 'a'),
+      unit: IngredientUnit.gram,
+      gramsPerUnit: 1,
+      nutritionPer100g: const Nutrition(
+        calories: 100,
+        protein: 1,
+        carbs: 1,
+        fat: 1,
+        fiber: 1,
+      ),
+      color: 0,
+      icon: IngredientIcon.values.first,
+    );
+    final both = OwnMealEdits.withLine(
+      OwnMealEdits.withLine(meal, 'sour-cream', 40),
+      'mayo',
+      10,
+    );
+
+    final swapped = OwnMealEdits.swapped(
+      both,
+      inGrams('sour-cream'),
+      inGrams('mayo'),
+    );
+
+    expect(swapped.lines, const [
+      OwnMealLine(ingredientId: 'mayo', amount: 50),
+    ]);
+  });
+
+  test(
+    'takes amounts from another list, adds what it lacks, keeps the rest',
+    () {
+      final plate = OwnMealEdits.withLine(
+        OwnMealEdits.withLine(meal, 'rice', 40),
+        'yogurt',
+        30,
+      );
+
+      final ours = OwnMealEdits.withAmountsOf(plate, const [
+        OwnMealLine(ingredientId: 'rice', amount: 60),
+        OwnMealLine(ingredientId: 'lamb', amount: 100),
+      ]);
+
+      expect(ours.lines, const [
+        OwnMealLine(ingredientId: 'rice', amount: 60),
+        OwnMealLine(ingredientId: 'yogurt', amount: 30),
+        OwnMealLine(ingredientId: 'lamb', amount: 100),
+      ]);
+    },
+  );
 }

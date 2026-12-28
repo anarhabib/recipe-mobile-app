@@ -2147,21 +2147,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get platePhotoFoundBold => 'the photo';
 
   @override
-  String get platePhotoNote =>
-      'The grams are guessed from the photo and can be 20–40% off. Check and correct them.';
+  String get ourPortion => 'Our 1 serving';
 
   @override
-  String get plateDishLight => 'Is this';
+  String get fixResult => 'Fix result';
 
   @override
-  String plateDishBold(String dish) {
-    return '$dish?';
-  }
+  String get fixResultTitle => 'What is wrong?';
 
   @override
-  String plateDishKcal(String servings) {
-    return 'kcal · servings: $servings';
-  }
+  String get fixResultHint =>
+      'For example: there is no sauce, there is yogurt.';
+
+  @override
+  String get fixResultSend => 'Send';
+
+  @override
+  String get fixResultLooking => 'Fixing it…';
 
   @override
   String get platePortion => 'How much you ate';
@@ -2174,9 +2176,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get platePortionMore => 'Half a serving more';
-
-  @override
-  String get plateDishOther => 'It\'s another dish';
 
   @override
   String get plateMissingTitle => 'These aren\'t in our list';
@@ -3431,5 +3430,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String allergyCookWithoutMore(String name) {
     return 'You can cook it without: $name. Check the labels of the rest and use clean pots.';
+  }
+
+  @override
+  String draftTotalGrams(int grams) {
+    return '≈$grams g';
+  }
+
+  @override
+  String ownMealSwapIngredient(String name) {
+    return '$name: swap';
   }
 }

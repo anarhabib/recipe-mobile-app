@@ -2172,21 +2172,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get platePhotoFoundBold => 'на фото';
 
   @override
-  String get platePhotoNote =>
-      'Граммы оценены по фото и могут отличаться на 20–40%. Проверьте и исправьте.';
+  String get ourPortion => 'Наша 1 порция';
 
   @override
-  String get plateDishLight => 'Это';
+  String get fixResult => 'Исправить результат';
 
   @override
-  String plateDishBold(String dish) {
-    return '$dish?';
-  }
+  String get fixResultTitle => 'Что не так?';
 
   @override
-  String plateDishKcal(String servings) {
-    return 'ккал · порций: $servings';
-  }
+  String get fixResultHint => 'Например: соуса нет, есть йогурт.';
+
+  @override
+  String get fixResultSend => 'Отправить';
+
+  @override
+  String get fixResultLooking => 'Исправляю…';
 
   @override
   String get platePortion => 'Сколько вы съели';
@@ -2199,9 +2200,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get platePortionMore => 'На полпорции больше';
-
-  @override
-  String get plateDishOther => 'Это другое блюдо';
 
   @override
   String get plateMissingTitle => 'Этого нет в нашем списке';
@@ -3470,5 +3468,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String allergyCookWithoutMore(String name) {
     return 'Можно приготовить без: $name. Проверьте этикетки остальных продуктов и готовьте в чистой посуде.';
+  }
+
+  @override
+  String draftTotalGrams(int grams) {
+    return '≈$grams г';
+  }
+
+  @override
+  String ownMealSwapIngredient(String name) {
+    return '$name: заменить';
   }
 }
