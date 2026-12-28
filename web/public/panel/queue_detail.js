@@ -1,6 +1,7 @@
 // One waiting recipe: first the recipe, then its photo.
 import { call } from './api.js';
 import { button, el } from './dom.js';
+import { addPhoto } from './queue_add_photo.js';
 import { decisions } from './queue_actions.js';
 import { editView } from './queue_edit.js';
 import * as food from './queue_food.js';
@@ -89,8 +90,13 @@ export async function detail(id, options) {
     return [head(item, part, kitchens), ...editor(item, lookups, reload, edit(false))];
   }
 
-  // What is in the app is only read here.
-  const problem = isPublished ? null : food.problems[item[`${part}_problem`]];
+  // What is in the app is only read here, except a photo that it lacks.
+  const hasNoPhoto = !item.payload.photo?.url;
+  const later = isPublished && hasNoPhoto ? addPhoto(item, reload) : null;
+  // A missing photo has its own button, so it isn't shown as a problem.
+  const issue = item[`${part}_problem`];
+  const isNoted = isPublished || issue === 'photo';
+  const problem = isNoted ? null : food.problems[issue];
   const change = isPublished
     ? null
     : el('div', { className: 'actions start' }, button('Redaktə et', edit(true)));
@@ -107,6 +113,7 @@ export async function detail(id, options) {
     item.note ? el('p', { className: 'card' }, `Qeydin: ${item.note}`) : null,
     problem ? el('p', { className: 'card warnbox' }, problem) : null,
     change,
+    later,
     languageTabs(reload),
     ...views,
     bar,

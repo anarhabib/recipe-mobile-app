@@ -116,9 +116,17 @@ export function recipeView(payload, byId, language) {
 }
 
 export function photoView({ photo = {} }) {
+  if (!photo.url) {
+    const text = photo.without
+      ? 'Şəkilsizdir: tətbiqdə illüstrasiya görünür.'
+      : 'Şəkil yoxdur.';
+
+    return [el('section', { className: 'card' }, el('p', {}, text))];
+  }
+
   const image = photo.url?.startsWith('https://')
     ? el('img', { className: 'photo', src: photo.url, alt: '' })
-    : el('p', {}, 'Şəkil yoxdur.');
+    : el('p', {}, 'Şəklin ünvanı https ilə başlamalıdır.');
   const fact = (label, value) =>
     el('p', {}, el('b', {}, `${label}: `), value || 'yazılmayıb');
 
@@ -128,7 +136,7 @@ export function photoView({ photo = {} }) {
       { className: 'card' },
       image,
       el('p', {}, 'Tətbiqdə görünəcək şəkil budur.'),
-      fact('Müəllif', photo.author),
+      fact('Müəllif', photo.own ? 'özümüz' : photo.author),
       fact('Lisenziya', photo.license),
       fact('Dəyişiklik', photo.changes || 'qeyd yoxdur'),
       fact('AI redaktəsi', photo.ai_edited ? 'var' : 'yoxdur'),

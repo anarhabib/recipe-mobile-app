@@ -38,6 +38,10 @@ abstract class Recipe with _$Recipe {
     /// when the photo is replaced, so the app loads the new one at once.
     String? image,
 
+    /// True for a recipe that was published without a photo, which gets our
+    /// own drawing. Not for a user's own recipe.
+    @Default(false) bool hasNoPhoto,
+
     /// Null for the recipes that came with the app.
     RecipeCredit? credit,
   }) = _Recipe;

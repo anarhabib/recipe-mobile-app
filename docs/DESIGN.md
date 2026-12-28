@@ -137,6 +137,7 @@ Since 2026-12-18 every dish is shown with a **real photo**. Drawn plates and sto
 - **Loading:** `CatalogPhoto`, with `decodeWidth` set to the shown size × device pixel ratio for small photos. The photo fades in (47). While loading, `DishMesh` stands in: the opening's olive with soft glows in the dish's own lively `plateColors`.
 - **Missing photo:** nothing looks broken. On the same `DishMesh`, the white line icons of the dish's three heaviest ingredients rise in on light round glass (`DishStandIn`, 48). Boxes under 120 px show only the mesh. The app tries again after 5, 15, 30 and then every 60 s, and when the user comes back (`PhotoAttempt`).
 - **At the start** the olive logo screen stays until the first screen's photos are there. One or two missing ones don't hold it back (`OpeningLoad`). Someone who used the app before sees what is saved on the phone, also without internet; only with no photo at all does the olive stay (Anar, 2026-12-20).
+- **No photo yet (Anar, 2026-12-28):** a recipe published without a photo shows `NoPhotoArt`: our own drawing of an empty plate with a crossed-out camera on a light background, with no text. It is never a picture of food. A real photo is looked for first, and replaces it from the admin panel.
 - **Credits:** CC BY and CC BY-SA need the author and license in the app. Profile has a Photo credits screen (§5) that reads `CREDITS.md`.
 - In the HTML screens the photos load from the design tool's `/_blob/...` addresses. In Flutter use the files above.
 
