@@ -2,6 +2,7 @@
 import { call } from './api.js';
 import { button, el, empty, heading, tag } from './dom.js';
 import { detail } from './queue_detail.js';
+import { upload } from './queue_upload.js';
 
 const lists = {
   waiting: 'Gözləyən',
@@ -69,6 +70,7 @@ export async function queuePage(reload) {
   }
   const top = [
     heading('Təsdiq növbəsi', 'Sən təsdiqləməyən resept tətbiqdə görünmür.'),
+    upload(reload),
     filters(reload),
   ];
   if (!selected) return [...top, empty('Bu siyahıda resept yoxdur.')];
