@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:nush/features/recipes/domain/services/optional_ingredients.dart';
+
 /// Writes `supabase/seed.sql` from `recipes.json` and `ingredients.json` in
 /// `assets/seed/`, so everything is typed in only one place.
 ///
@@ -25,6 +27,7 @@ String seedToSql(String seedJson, {required String moreIngredients}) {
       ...seed['ingredients']! as List<Object?>,
       ...more['ingredients']! as List<Object?>,
     ],
+    'optional_ingredients': optionalIngredients,
   });
   if (json.contains(_quote)) {
     throw const FormatException('The seed contains the SQL quote $_quote');
@@ -69,7 +72,11 @@ select
   (i ->> 'salt')::numeric, i ->> 'food_group',
   i ->> 'color', i ->> 'icon', i -> 'sold',
   coalesce((i ->> 'approximate')::boolean, false),
-  array(select jsonb_array_elements_text(i -> 'allergens')),
+  -- Missing stays null, which means that nobody has looked. An empty list
+  -- would say that it has none.
+  case when jsonb_typeof(i -> 'allergens') = 'array' then
+    array(select jsonb_array_elements_text(i -> 'allergens'))
+  end,
   array(select jsonb_array_elements_text(
     coalesce(i -> 'may_contain', '[]'::jsonb)))
 from seed,
@@ -119,6 +126,11 @@ on conflict (id) do update set
   diets = excluded.diets,
   plate_colors = excluded.plate_colors,
   image = excluded.image;
+
+delete from public.optional_ingredients;
+
+insert into public.optional_ingredients (recipe_id, ingredient_id)
+select key, value from seed, jsonb_each_text(data -> 'optional_ingredients');
 
 -- Lines and steps are replaced, so ones removed from the seed go away too.
 delete from public.recipe_ingredients
