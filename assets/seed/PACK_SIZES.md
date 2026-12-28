@@ -133,6 +133,7 @@ market, add its size to the seed and a row above.
 - Barbekü sousu (`barbecue-sauce`)
 - Şnitt soğanı (`chives`)
 - Qaynadılmış yumurta (`boiled-egg`)
+- Konserv yaşıl noxud (`canned-peas`)
 - İsveçrə pendiri (`swiss-cheese`)
 - Pita çörəyi (`pita`)
 - Səkkizayaq (`octopus`)
