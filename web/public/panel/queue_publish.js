@@ -22,12 +22,19 @@ export function reasonOf(error) {
   return reasons[code] ?? 'alınmadı, bir az sonra yenidən cəhd et';
 }
 
-async function publishOne(id) {
-  const item = await call('admin_queue_item', { p_id: id });
-  const { full, card } = await photoFiles(item.payload.photo.url);
+/** Makes both sizes of a recipe's photo and puts them where the app looks. */
+export async function putPhotos(id, address) {
+  const { full, card } = await photoFiles(address);
 
   await uploadPhoto(`catalog-photos/card/${id}.jpg`, card);
   await uploadPhoto(`catalog-photos/full/${id}.jpg`, full);
+}
+
+async function publishOne(id) {
+  const item = await call('admin_queue_item', { p_id: id });
+  const address = item.payload.photo?.url;
+  if (address) await putPhotos(id, address);
+
   await call('admin_publish', { p_id: id });
 }
 

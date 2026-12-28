@@ -2,7 +2,7 @@
 import { button, el } from './dom.js';
 import { choice, field, localized, ticks } from './queue_fields.js';
 import * as food from './queue_food.js';
-import { photoUpload } from './queue_photo_upload.js';
+import { photoFields } from './queue_photo_fields.js';
 
 const card = (title, ...children) =>
   el('section', { className: 'card fields' }, el('h2', {}, title), ...children);
@@ -121,15 +121,7 @@ function credits(payload, redraw) {
       field('Link (https)', payload.source, 'url'),
       field('Lisenziya', payload.source, 'license'),
     ),
-    card(
-      'Şəkil',
-      photoUpload(payload, redraw),
-      field('Şəklin ünvanı (https)', payload.photo, 'url'),
-      field('Müəllif', payload.photo, 'author'),
-      field('Şəkildə nə dəyişdirilib', payload.photo, 'changes'),
-      field('Lisenziya', payload.photo, 'license'),
-      field('Orijinal link (https)', payload.photo, 'source_url'),
-    ),
+    card('Şəkil', ...photoFields(payload, redraw)),
   ];
 }
 

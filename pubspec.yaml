@@ -90,6 +90,8 @@ flutter:
     - assets/fonts/Onest-OFL.txt
     # Only the photo credits. The photos themselves come from our server.
     - assets/images/recipes/CREDITS.md
+    # Our own drawing for a recipe that has no photo yet.
+    - assets/images/no_photo.svg
     # Line icons for ingredients. Sources are in README.md there.
     - assets/icons/brands/
     - assets/icons/ingredients/

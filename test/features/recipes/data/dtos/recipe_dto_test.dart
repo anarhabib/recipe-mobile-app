@@ -78,6 +78,15 @@ void main() {
     expect(recipe.credit, isNull);
   });
 
+  test('a recipe published without a photo says so', () {
+    Recipe read(Json change) =>
+        RecipeDto.fromJson({...recipeJson(), ...change})
+            .toEntity(ingredientsById);
+
+    expect(read({'image': null}).hasNoPhoto, isTrue);
+    expect(read({'image': 'plov.jpg'}).hasNoPhoto, isFalse);
+  });
+
   test('the photo name carries its version', () {
     Recipe read(Json photo) =>
         RecipeDto.fromJson({...recipeJson(), ...photo})

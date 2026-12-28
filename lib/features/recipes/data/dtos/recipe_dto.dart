@@ -56,6 +56,7 @@ abstract class RecipeDto with _$RecipeDto {
       ],
       steps: [for (final step in steps) step.toEntity()],
       image: _image(),
+      hasNoPhoto: image == null,
       credit: credit?.toEntity(),
     );
   }
