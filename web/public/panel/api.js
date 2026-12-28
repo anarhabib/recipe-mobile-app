@@ -40,3 +40,22 @@ export async function photoUrl(path) {
 
   return `${url}/storage/v1${signedURL}`;
 }
+
+/** Every row of a table that anyone may read, such as the ingredients. */
+export async function rows(table, select) {
+  const all = [];
+  let page;
+
+  do {
+    const headers = await authHeaders();
+    const query = `select=${select}&order=id&limit=1000&offset=${all.length}`;
+    const response = await fetch(`${url}/rest/v1/${table}?${query}`, {
+      headers,
+    });
+    if (!response.ok) throw new Error(`${response.status} ${table}`);
+    page = await response.json();
+    all.push(...page);
+  } while (page.length === 1000);
+
+  return all;
+}

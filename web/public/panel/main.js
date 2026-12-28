@@ -4,10 +4,12 @@ import { button, el, empty } from './dom.js';
 import { flagsPage } from './flags.js';
 import { homePage } from './home.js';
 import { inboxPage } from './inbox.js';
+import { queuePage } from './queue.js';
 import { reportsPage } from './reports.js';
 import { usersPage } from './users.js';
 
 const pages = {
+  queue: ['Təsdiq növbəsi', queuePage],
   home: ['Ana ekran', homePage],
   users: ['İstifadəçilər', usersPage],
   reports: ['Şikayətlər', reportsPage],
