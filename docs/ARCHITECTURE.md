@@ -232,6 +232,14 @@ The app is in Azerbaijani (main), Russian and English.
 - **User-written text** (Phase 8: recipe names and steps, bios) is stored in the one language it was typed in, with `source_language`. `LocalizedText` puts the typed text in that field, and the other two fall back to it, so it shows as typed in every app language.
 - **Layout:** Azerbaijani and Russian texts are often longer than the English ones in `design/screens/`, so text boxes never have a fixed width.
 
+## 12b. Finding recipes on the server (2026-12-28)
+
+- `recipe_index` has one row per recipe with everything a search asks for: calories, healthy, allergens, ingredient ids, search words in three languages, and the recipe as the app reads it (`card`). Triggers note the changed recipes and fill their rows again once, at the end of the transaction. Never write to it by hand.
+- `search_recipes` is the one way in, for the app and for `food-ai`: words, filters, allergens, unwanted ingredients and the pantry, at most 100 rows a page. The next page starts after `next` of the last row.
+- Allergens: an ingredient with `allergens` null makes the dish unknown, and unknown is never offered to someone with an allergy. An allergen code that isn't one of the 14 is an error, never ignored.
+- The rules stand twice, in Dart for the phone and in SQL: `FoodSafety`, `HealthyCheck`, `PantryMatch`, `CategoryFilter`. **Change both together.** On 2026-12-28 they gave the same answer for all 218 recipes, 600 random food choices (also with unchecked ingredients) and 150 pantries.
+- The app doesn't call it yet: with about 1 000 recipes the phone searches its saved list, also without internet. Before about 2 000 recipes, Search and Discover have to ask the server page by page, and the phone keeps only a part for offline use. That sends the user's allergens with the request, so the privacy policy has to say it first.
+
 ## 13. Community, AI and money (Phases 4 and 8–10)
 
 These rules come from Anar's product rules in `docs/ROADMAP.md` (2026-12-19): free services only, a free limit stops a feature and never charges, food-only content, no ads.
