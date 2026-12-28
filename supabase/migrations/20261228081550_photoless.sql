@@ -200,21 +200,24 @@ grant execute on function public.admin_add_photo(text, jsonb)
   to authenticated;
 
 -- What is in the catalog can't be changed through the queue any more, except
--- for the photo of a recipe that went out without one.
-drop trigger keep_published on public.recipe_queue;
-create trigger keep_published
-  before update on public.recipe_queue
-  for each row when (
-    old.published_at is not null
-    and not (
-      coalesce(old.payload #>> '{photo,url}', '') = ''
-      and new.payload - 'photo' = old.payload - 'photo'
-      and new.recipe_status = old.recipe_status
-      and new.photo_status = old.photo_status
-      and new.published_at = old.published_at
-    )
-  )
-  execute function public.keep_published();
+-- for the photo of a recipe that went out without one. The trigger
+-- `keep_published` stays as it is; only what it allows changes.
+create or replace function public.keep_published()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if coalesce(old.payload #>> '{photo,url}', '') = ''
+    and new.payload - 'photo' = old.payload - 'photo'
+    and new.recipe_status = old.recipe_status
+    and new.photo_status = old.photo_status
+    and new.published_at = old.published_at
+  then return new; end if;
+
+  raise exception 'published';
+end;
+$$;
 
 -- A file may bring back a recipe that was sent for a change, and may bring
 -- the photo that a waiting one lacks. Only the part that was asked for is
