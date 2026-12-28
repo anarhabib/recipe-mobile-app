@@ -79,14 +79,15 @@ void main() {
     expect(find.text('≈10 q'), findsOneWidget);
     expect(find.text('Kərə yağı'), findsOneWidget);
 
-    // Our plov has no butter, so it stays beside our ingredients.
+    // Our plov is cooked with ghee, so the butter isn't counted beside it.
     await tapOurServing(tester);
     expect(find.text('≈10 q'), findsNothing);
-    expect(find.text('Kərə yağı'), findsOneWidget);
+    expect(find.text('Kərə yağı'), findsNothing);
     expect(find.text('Əridilmiş yağ'), findsOneWidget);
 
     await tapOurServing(tester);
     expect(find.text('≈10 q'), findsOneWidget);
+    expect(find.text('Kərə yağı'), findsOneWidget);
     expect(find.text('Əridilmiş yağ'), findsNothing);
   });
 

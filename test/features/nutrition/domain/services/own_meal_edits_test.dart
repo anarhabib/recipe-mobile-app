@@ -119,4 +119,24 @@ void main() {
       ]);
     },
   );
+
+  test('our cooking fat takes the place of the one judged from the photo', () {
+    final plate = OwnMealEdits.withLine(
+      OwnMealEdits.withLine(meal, 'olive-oil', 14),
+      'yogurt',
+      30,
+    );
+
+    final ours = OwnMealEdits.withAmountsOf(plate, const [
+      OwnMealLine(ingredientId: 'butter', amount: 10),
+    ]);
+    final noFat = OwnMealEdits.withAmountsOf(plate, const [
+      OwnMealLine(ingredientId: 'yogurt', amount: 50),
+    ]);
+
+    final ids = ours.lines.map((line) => line.ingredientId);
+    expect(ids, isNot(contains('olive-oil')));
+    expect(ids, containsAll(<String>['butter', 'yogurt']));
+    expect(noFat.lines.map((line) => line.ingredientId), contains('olive-oil'));
+  });
 }
