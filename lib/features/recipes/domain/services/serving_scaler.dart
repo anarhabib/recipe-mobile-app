@@ -1,3 +1,4 @@
+import 'package:nush/core/utils/quarters.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient_unit.dart';
 
 /// Works out ingredient amounts for a different number of servings.
@@ -26,15 +27,17 @@ abstract final class ServingScaler {
   /// Rounds [amount] to what a cook can measure.
   ///
   /// Grams: below 2 g to one decimal (a pinch of saffron), otherwise to a
-  /// whole gram. Counted units (pieces, sheets, spoons, cloves): to the
-  /// nearest half. Nothing is rounded down to zero, because the ingredient
-  /// is still needed.
+  /// whole gram. Pieces, sheets and cloves: to the nearest quarter. Spoons:
+  /// to a quarter, and below one tablespoon to a quarter teaspoon. Nothing is
+  /// rounded down to zero, because the ingredient is still needed.
   static double rounded(double amount, IngredientUnit unit) {
     if (amount <= 0) return 0;
 
-    if (unit != IngredientUnit.gram) {
-      return _atLeast(_roundTo(amount, 0.5), 0.5);
+    if (unit == IngredientUnit.tablespoon && amount < 1) {
+      return _atLeast((amount * 12).round() / 12, 1 / 12);
     }
+
+    if (unit != IngredientUnit.gram) return Quarters.round(amount);
 
     if (amount < 2) return _atLeast(_roundTo(amount, 0.1), 0.1);
 

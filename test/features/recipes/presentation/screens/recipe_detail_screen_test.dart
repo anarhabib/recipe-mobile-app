@@ -75,8 +75,8 @@ void main() {
       await tester.tap(fewer);
       await tester.pumpAndSettle();
 
-      // 7 × 4 / 6 = 4.67, rounded to the nearest half.
-      expect(find.text('4,5 листа'), findsOneWidget);
+      // 7 × 4 / 6 = 4.67, rounded to the nearest quarter.
+      expect(find.text('4\u00A03/4 листа'), findsOneWidget);
     });
 
     testWidgets('says when the recipe does not exist', (tester) async {
