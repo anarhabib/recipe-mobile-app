@@ -3307,6 +3307,11 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String ownMealSimilarTo(String name) {
+    return '$name ilə oxşar';
+  }
+
+  @override
   String ownMealSwapIngredient(String name) {
     return '$name: əvəz et';
   }

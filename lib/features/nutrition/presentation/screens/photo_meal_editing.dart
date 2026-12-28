@@ -13,6 +13,7 @@ import 'package:nush/features/nutrition/domain/entities/photo_draft.dart';
 import 'package:nush/features/nutrition/domain/services/own_meal_calculator.dart';
 import 'package:nush/features/nutrition/domain/services/own_meal_edits.dart';
 import 'package:nush/features/nutrition/domain/services/photo_portion.dart';
+import 'package:nush/features/nutrition/domain/services/similar_ingredients.dart';
 import 'package:nush/features/nutrition/presentation/screens/meal_line_editing.dart';
 import 'package:nush/features/nutrition/presentation/widgets/our_portion.dart';
 import 'package:nush/features/nutrition/presentation/widgets/photo_meal_view.dart';
@@ -91,6 +92,7 @@ mixin PhotoMealEditing<T extends ConsumerStatefulWidget>
       summary: OwnMealCalculator.summarize(meal, byId),
       grams: PhotoPortion.grams(meal.lines, byId),
       ourPortion: _ourPortion(draft, byId),
+      similar: _similar(draft),
       languageCode: languageCode,
       problem: showsProblem && !OwnMealEdits.canSave(meal)
           ? texts.ownMealProblem
@@ -103,6 +105,18 @@ mixin PhotoMealEditing<T extends ConsumerStatefulWidget>
       onSwap: (line) => unawaited(swap(line)),
       onRemove: remove,
       onSave: () => unawaited(save()),
+    );
+  }
+
+  /// Only our serving can put two similar foods side by side.
+  Map<String, String> _similar(PhotoDraft draft) {
+    final photo = _photoLines;
+    if (photo == null) return const {};
+
+    return SimilarIngredients.between(
+      meal.lines,
+      photo: photo,
+      ours: draft.ourLines,
     );
   }
 

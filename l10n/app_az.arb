@@ -4336,6 +4336,8 @@
       }
     }
   },
+  "ownMealSimilarTo": "{name} ilə oxşar",
+  "@ownMealSimilarTo": { "placeholders": { "name": { "type": "String" } } },
   "ownMealSwapIngredient": "{name}: əvəz et",
   "@ownMealSwapIngredient": {
     "placeholders": {

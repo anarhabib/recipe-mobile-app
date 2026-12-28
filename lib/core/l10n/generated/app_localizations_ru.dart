@@ -3476,6 +3476,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String ownMealSimilarTo(String name) {
+    return 'Похоже на: $name';
+  }
+
+  @override
   String ownMealSwapIngredient(String name) {
     return '$name: заменить';
   }

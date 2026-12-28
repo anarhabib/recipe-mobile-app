@@ -1022,6 +1022,8 @@
       }
     }
   },
+  "ownMealSimilarTo": "Similar to {name}",
+  "@ownMealSimilarTo": { "placeholders": { "name": { "type": "String" } } },
   "ownMealSwapIngredient": "{name}: swap",
   "@ownMealSwapIngredient": {
     "placeholders": {

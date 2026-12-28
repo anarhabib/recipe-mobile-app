@@ -5269,6 +5269,12 @@ abstract class AppLocalizations {
   /// **'≈{grams} q'**
   String draftTotalGrams(int grams);
 
+  /// No description provided for @ownMealSimilarTo.
+  ///
+  /// In az, this message translates to:
+  /// **'{name} ilə oxşar'**
+  String ownMealSimilarTo(String name);
+
   /// No description provided for @ownMealSwapIngredient.
   ///
   /// In az, this message translates to:

@@ -24,6 +24,7 @@ class PhotoMealView extends StatelessWidget {
     required this.summary,
     required this.grams,
     required this.ourPortion,
+    required this.similar,
     required this.languageCode,
     required this.problem,
     required this.onBack,
@@ -46,6 +47,9 @@ class PhotoMealView extends StatelessWidget {
 
   /// Null when the dish isn't one of ours.
   final OurPortion? ourPortion;
+
+  /// See [OwnMealLines.similar].
+  final Map<String, String> similar;
   final String languageCode;
 
   /// What is missing before saving, or null.
@@ -96,6 +100,7 @@ class PhotoMealView extends StatelessWidget {
             onChange: onChange,
             onSwap: onSwap,
             onRemove: onRemove,
+            similar: similar,
           ),
         ),
         if (problem != null)

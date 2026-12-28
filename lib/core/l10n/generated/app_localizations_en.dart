@@ -3438,6 +3438,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ownMealSimilarTo(String name) {
+    return 'Similar to $name';
+  }
+
+  @override
   String ownMealSwapIngredient(String name) {
     return '$name: swap';
   }
