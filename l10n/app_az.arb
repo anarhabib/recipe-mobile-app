@@ -978,6 +978,14 @@
   "@sectionsKitchens": {
     "description": "Group of the world kitchens, in that sheet."
   },
+  "sectionsAllKitchens": "Hamısı",
+  "@sectionsAllKitchens": {
+    "description": "The last circle of the world kitchens in that sheet, which opens the list of all of them."
+  },
+  "sectionsAllKitchensTitle": "Bütün mətbəxlər",
+  "@sectionsAllKitchensTitle": {
+    "description": "Title of the list of all world kitchens."
+  },
   "seeAll": "Hamısına bax",
   "@seeAll": {
     "description": "Button next to a category's name on Discover. Opens all its recipes."
