@@ -773,4 +773,4 @@ values replaces them.
 
 | Recipe | Source | What we changed |
 |---|---|---|
-| Olivier salad, «Stolichny» (`olivier-salad`) | [t-j.ru](https://t-j.ru/stolichny-salat/) | Potatoes: 2 = 300 g (estimate). Carrot 1 = one of ours (60 g). Red onion 15 g = 0.15 of our onion. Mayonnaise 50 g = 3.6 tbsp. Salt 1/2 tsp = 3 g, pepper 1/2 tsp = 1 g. Dill has no amount on the page: 5 g is ours. Salt of the cooking water isn't counted. |
+| Olivier salad, «Stolichny» (`olivier-salad`) | [t-j.ru](https://t-j.ru/stolichny-salat/) | Potatoes: 2 = 300 g (estimate). Carrot 1 = one of ours (60 g). Red onion 15 g -> a quarter of our onion (about 28 g) and mayonnaise 50 g -> 4 tbsp (about 55 g), so they can be measured at home (Anar, 2026-12-28). Salt 1/2 tsp = 3 g, pepper 1/2 tsp = 1 g. Dill has no amount on the page: 5 g is ours. Salt of the cooking water isn't counted. |

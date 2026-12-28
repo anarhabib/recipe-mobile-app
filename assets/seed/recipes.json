@@ -18545,8 +18545,8 @@
         { "ingredient_id": "boiled-egg", "amount": 3 },
         { "ingredient_id": "pickled-cucumber", "amount": 200 },
         { "ingredient_id": "canned-peas", "amount": 200 },
-        { "ingredient_id": "mayonnaise", "amount": 3.6 },
-        { "ingredient_id": "onion", "amount": 0.15 },
+        { "ingredient_id": "mayonnaise", "amount": 4 },
+        { "ingredient_id": "onion", "amount": 0.25 },
         { "ingredient_id": "dill", "amount": 5 },
         { "ingredient_id": "salt", "amount": 3 },
         { "ingredient_id": "black-pepper", "amount": 1 }
