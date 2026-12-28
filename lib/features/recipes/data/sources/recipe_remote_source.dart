@@ -28,6 +28,7 @@ class RecipeRemoteSource {
   static const _recipeColumns =
       'id, kitchen_id, categories, title, time_minutes, difficulty, '
       'servings, diets, plate_colors, image, photo_version, '
+      'credit:photo_credits(title, source_url, author, license, license_url), '
       'ingredients:recipe_ingredients(ingredient_id, amount)';
 
   static const _stepColumns =

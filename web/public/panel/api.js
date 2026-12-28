@@ -10,9 +10,8 @@ async function post(path, body) {
     headers: { ...headers, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`${response.status} ${path}`);
-
   const text = await response.text();
+  if (!response.ok) throw new Error(`${response.status} ${path} ${text}`);
 
   return text ? JSON.parse(text) : null;
 }
@@ -30,6 +29,19 @@ export async function flags() {
   if (!response.ok) throw new Error(`${response.status} feature_flags`);
 
   return response.json();
+}
+
+/** Puts a JPEG into a bucket, over an older try with the same name. */
+export async function uploadPhoto(path, photo) {
+  const headers = await authHeaders();
+  const response = await fetch(`${url}/storage/v1/object/${path}`, {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+    body: photo,
+  });
+  if (!response.ok) {
+    throw new Error(`${response.status} ${path} ${await response.text()}`);
+  }
 }
 
 /** A short-lived address of a private photo, `<bucket>/<user>/<file>`. */

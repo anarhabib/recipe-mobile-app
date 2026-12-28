@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:nush/core/l10n/localized_text.dart';
 import 'package:nush/core/utils/hex_color.dart';
+import 'package:nush/features/recipes/data/dtos/recipe_credit_dto.dart';
 import 'package:nush/features/recipes/data/dtos/recipe_ingredient_dto.dart';
 import 'package:nush/features/recipes/data/dtos/recipe_step_dto.dart';
 import 'package:nush/features/recipes/domain/entities/allergen.dart';
@@ -31,6 +32,7 @@ abstract class RecipeDto with _$RecipeDto {
     @Default(<RecipeStepDto>[]) List<RecipeStepDto> steps,
     String? image,
     int? photoVersion,
+    RecipeCreditDto? credit,
   }) = _RecipeDto;
 
   const new _();
@@ -54,6 +56,7 @@ abstract class RecipeDto with _$RecipeDto {
       ],
       steps: [for (final step in steps) step.toEntity()],
       image: _image(),
+      credit: credit?.toEntity(),
     );
   }
 

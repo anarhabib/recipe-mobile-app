@@ -3,6 +3,7 @@ import 'package:nush/core/l10n/localized_text.dart';
 import 'package:nush/features/recipes/domain/entities/diet.dart';
 import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_credit.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
@@ -36,6 +37,9 @@ abstract class Recipe with _$Recipe {
     /// The photo's file name, such as `shah-plov.jpg?v=2`. The version grows
     /// when the photo is replaced, so the app loads the new one at once.
     String? image,
+
+    /// Null for the recipes that came with the app.
+    RecipeCredit? credit,
   }) = _Recipe;
 
   const new _();

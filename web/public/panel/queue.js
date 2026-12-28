@@ -2,6 +2,7 @@
 import { call } from './api.js';
 import { button, el, empty, heading, tag } from './dom.js';
 import { detail } from './queue_detail.js';
+import { publishBar } from './queue_publish.js';
 import { upload } from './queue_upload.js';
 
 const lists = {
@@ -9,6 +10,7 @@ const lists = {
   redo: 'Düzəlişdə',
   rejected: 'Rədd edilən',
   approved: 'Təsdiqlənən',
+  published: 'Dərc edilən',
 };
 
 let list = 'waiting';
@@ -72,13 +74,15 @@ export async function queuePage(reload) {
     heading('Təsdiq növbəsi', 'Sən təsdiqləməyən resept tətbiqdə görünmür.'),
     upload(reload),
     filters(reload),
-  ];
+    publishBar(list === 'approved' ? items : [], reload),
+  ].filter(Boolean);
   if (!selected) return [...top, empty('Bu siyahıda resept yoxdur.')];
 
   const open = await detail(selected, {
     reload,
     isEditing,
     setEditing: (value) => (isEditing = value),
+    isPublished: list === 'published',
   });
 
   return [

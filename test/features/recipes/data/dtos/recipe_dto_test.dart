@@ -56,6 +56,28 @@ void main() {
     );
   });
 
+  test('a published recipe keeps the credit of its photo', () {
+    final recipe = RecipeDto.fromJson({
+      ...recipeJson(),
+      'credit': {
+        'title': 'Borscht',
+        'source_url': 'https://example.org/photo',
+        'author': 'Ann',
+        'license': 'CC BY 2.0',
+        'license_url': 'https://example.org/license',
+      },
+    }).toEntity(ingredientsById);
+
+    expect(recipe.credit?.author, 'Ann');
+    expect(recipe.credit?.source, Uri.parse('https://example.org/photo'));
+  });
+
+  test('a recipe that came with the app has no credit of its own', () {
+    final recipe = RecipeDto.fromJson(recipeJson()).toEntity(ingredientsById);
+
+    expect(recipe.credit, isNull);
+  });
+
   test('the photo name carries its version', () {
     Recipe read(Json photo) =>
         RecipeDto.fromJson({...recipeJson(), ...photo})
