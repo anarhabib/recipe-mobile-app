@@ -67,3 +67,26 @@ export function confirmed(question, action) {
     box.showModal();
   });
 }
+
+/** Asks for a few words; answers null when the box is closed. */
+export function asked(question, action) {
+  return new Promise((resolve) => {
+    const box = el('dialog', { className: 'card' });
+    const text = el('textarea', { rows: 4, maxLength: 1000 });
+    box.append(
+      el('label', {}, question, text),
+      el(
+        'div',
+        { className: 'actions' },
+        button('Ləğv et', () => box.close('no')),
+        button(action, () => box.close('yes'), true),
+      ),
+    );
+    box.addEventListener('close', () => {
+      box.remove();
+      resolve(box.returnValue === 'yes' ? text.value.trim() : null);
+    });
+    document.body.append(box);
+    box.showModal();
+  });
+}

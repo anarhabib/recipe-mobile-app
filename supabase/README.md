@@ -182,3 +182,21 @@ In the dashboard of `nush-dev`:
    App Store before Apple works (App Store rule 4.8).
 
 Keys never go here. They live in `env/dev.json`, which git ignores.
+
+## The approval queue
+
+New recipes wait in `recipe_queue` until the admin approves the recipe and then
+its photo in the panel. The app can't read this table, so nothing in it is ever
+shown to a user. Publishing approved recipes into the catalog isn't built yet.
+
+Add a recipe with SQL. `id` is the recipe's id, and `payload` holds:
+
+- `recipe`: one recipe in the shape of `assets/seed/recipes.json`
+- `new_ingredients`: ingredients the catalog lacks, in the shape of
+  `assets/seed/ingredients.json`. Each needs `allergens`, even when empty.
+- `photo`: `url`, `author`, `license`, `source_url`, `ai_edited`. The panel
+  shows photos from `upload.wikimedia.org`, `live.staticflickr.com` and
+  `pd.w.org` only.
+- `source`: the recipe's `name`, `url` and `license`
+- `optional_ingredients`: ids the dish can be cooked without (a proposal)
+
