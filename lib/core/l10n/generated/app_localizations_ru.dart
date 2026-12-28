@@ -849,6 +849,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionsAllKitchensTitle => 'Все кухни';
 
   @override
+  String get kitchensOnly => 'Только эти';
+
+  @override
+  String get kitchensWithout => 'Без этих';
+
+  @override
+  String get kitchensNoneHint =>
+      'Если ничего не выбрать, показываются все кухни.';
+
+  @override
   String get seeAll => 'Смотреть все';
 
   @override

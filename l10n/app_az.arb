@@ -1044,6 +1044,18 @@
   "@sectionsAllKitchensTitle": {
     "description": "Title of the list of all world kitchens."
   },
+  "kitchensOnly": "Yalnız bunlar",
+  "@kitchensOnly": {
+    "description": "Mode of the kitchen choices: show only the picked ones."
+  },
+  "kitchensWithout": "Bunlar olmasın",
+  "@kitchensWithout": {
+    "description": "Mode of the kitchen choices: leave the picked ones out."
+  },
+  "kitchensNoneHint": "Heç nə seçməsən, bütün mətbəxlər göstərilir.",
+  "@kitchensNoneHint": {
+    "description": "Note under the kitchen choices."
+  },
   "seeAll": "Hamısına bax",
   "@seeAll": {
     "description": "Button next to a category's name on Discover. Opens all its recipes."

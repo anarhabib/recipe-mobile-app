@@ -847,6 +847,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAllKitchensTitle => 'All cuisines';
 
   @override
+  String get kitchensOnly => 'Only these';
+
+  @override
+  String get kitchensWithout => 'Not these';
+
+  @override
+  String get kitchensNoneHint => 'With nothing picked, every cuisine is shown.';
+
+  @override
   String get seeAll => 'See all';
 
   @override
