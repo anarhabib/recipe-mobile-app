@@ -70,28 +70,6 @@ void main() {
     );
   });
 
-  test('the ids at home are sent as JSON', () async {
-    late Request sent;
-    final server = serverThat((request) async {
-      sent = request;
-
-      return json({'error': 'daily_limit'}, 429);
-    });
-
-    await server.idea({'eggs'}, languageCode: 'az');
-
-    expect(jsonDecode(sent.body), {
-      'ingredient_ids': ['eggs'],
-    });
-
-    await server.idea({'eggs'}, languageCode: 'az', avoidIds: {'butter'});
-
-    expect(jsonDecode(sent.body), {
-      'ingredient_ids': ['eggs'],
-      'avoid_ids': ['butter'],
-    });
-  });
-
   test("the server's codes become problems", () async {
     Future<FoodAiProblem> problemOf(Response response) async {
       final result = await serverThat((_) async => response).fridge(photo);

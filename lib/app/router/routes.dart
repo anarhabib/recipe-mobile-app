@@ -79,9 +79,8 @@ enum AppRoute {
   /// My pantry from a photo of the fridge.
   fridgePhoto('/profile/pantry/photo'),
 
-  /// A meal idea from what is at home. Open it with `pushNamed` from
-  /// Discover.
-  pantryIdea('/pantry-idea'),
+  /// Today's dishes. Open it with `pushNamed` from Discover.
+  todayPicks('/today'),
 
   /// The automatic week menu, made for the saved choices.
   weekMenu('/week-menu'),

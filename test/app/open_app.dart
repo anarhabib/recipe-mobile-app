@@ -52,6 +52,7 @@ import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart
 import 'package:nush/features/stories/data/own_photo.dart';
 import 'package:nush/features/stories/data/story_sharer_provider.dart';
 import 'package:nush/features/stories/domain/story_sharer.dart';
+import 'package:nush/features/today/data/dish_request_repository_provider.dart';
 
 import 'disk_photo_credits.dart';
 import 'fake_account_repository.dart';
@@ -153,6 +154,7 @@ Widget testApp({
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
+  IngredientRequestRepository? dishRequests,
   CookedRepository? cooked,
   Set<Feature> features = const {},
   IncomingLinks? links,
@@ -203,6 +205,8 @@ Widget testApp({
         ownPhotoPickerProvider.overrideWithValue(pickOwnPhoto),
       if (feedback != null)
         recipeFeedbackRepositoryProvider.overrideWithValue(feedback),
+      if (dishRequests != null)
+        dishRequestRepositoryProvider.overrideWithValue(dishRequests),
       if (ingredientRequests != null)
         ingredientRequestRepositoryProvider.overrideWithValue(
           ingredientRequests,
@@ -273,6 +277,7 @@ Future<void> openApp(
   AvatarMaker? makeAvatar,
   PhotoLabeler? labelPhoto,
   IngredientRequestRepository? ingredientRequests,
+  IngredientRequestRepository? dishRequests,
   CookedRepository? cooked,
   Set<Feature> features = const {},
   IncomingLinks? links,
@@ -306,6 +311,7 @@ Future<void> openApp(
       makeAvatar: makeAvatar,
       labelPhoto: labelPhoto,
       ingredientRequests: ingredientRequests,
+      dishRequests: dishRequests,
       cooked: cooked,
       features: features,
       links: links,

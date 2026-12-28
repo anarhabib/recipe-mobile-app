@@ -22,9 +22,6 @@ enum Feature {
   /// Filling My pantry from a photo of the fridge, with AI.
   fridgePhoto('fridge_photo'),
 
-  /// A meal thought up from what is at home, with AI.
-  pantryIdea('pantry_idea'),
-
   /// Public profiles, following, and recipes for followers (Phase 8).
   community('community'),
 

@@ -4,7 +4,6 @@ import 'package:nush/core/flags/feature.dart';
 import 'package:nush/core/storage/memory_local_store.dart';
 import 'package:nush/core/storage/store_key.dart';
 import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 
 import '../../../app/fake_food_ai.dart';
@@ -16,16 +15,6 @@ const plov = PlateGuess(
   name: 'Şah plov',
   lines: [GuessedLine(ingredientId: 'butter', grams: 10)],
 );
-const idea = MealIdea(
-  name: 'Tavada toyuq',
-  servings: 2,
-  lines: [
-    GuessedLine(ingredientId: 'eggs', grams: 100),
-    GuessedLine(ingredientId: 'butter', grams: 10),
-  ],
-  steps: ['Yağı qızdır.', 'Yumurtanı tam bişir.'],
-);
-
 Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).last);
   await tester.pumpAndSettle();
@@ -47,7 +36,7 @@ Future<void> openWithAi(
     language: language,
     foodAi: ai,
     takeFoodPhoto: fakeFoodCamera(),
-    features: {Feature.platePhoto, Feature.fridgePhoto, Feature.pantryIdea},
+    features: {Feature.platePhoto, Feature.fridgePhoto},
   );
 }
 

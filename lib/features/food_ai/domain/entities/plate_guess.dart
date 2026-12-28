@@ -18,5 +18,8 @@ abstract class PlateGuess with _$PlateGuess {
 
     /// What the meal is made of.
     required List<GuessedLine> lines,
+
+    /// Foods seen on the plate that we don't have, by name.
+    @Default(<String>[]) List<String> missing,
   }) = _PlateGuess;
 }

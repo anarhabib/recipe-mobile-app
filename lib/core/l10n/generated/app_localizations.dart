@@ -3139,6 +3139,114 @@ abstract class AppLocalizations {
   /// **'Başqa yeməkdir'**
   String get plateDishOther;
 
+  /// Heading over foods on a photographed plate that the app has no data for.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunlar siyahımızda yoxdur'**
+  String get plateMissingTitle;
+
+  /// Under those names.
+  ///
+  /// In az, this message translates to:
+  /// **'Kaloriyə daxil deyil. Əvəzini özün seçib əlavə edə bilərsən.'**
+  String get plateMissingNote;
+
+  /// Button that opens the own meal page.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam et'**
+  String get plateMissingContinue;
+
+  /// Row on Discover that opens the three dishes of the day.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün sənə uyğun'**
+  String get todayRow;
+
+  /// Under that title.
+  ///
+  /// In az, this message translates to:
+  /// **'Hədəfinə və evdəkilərə görə 3 yemək'**
+  String get todayRowText;
+
+  /// First line of the page title.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün'**
+  String get todayLight;
+
+  /// Second line of the page title.
+  ///
+  /// In az, this message translates to:
+  /// **'sənə uyğun'**
+  String get todayBold;
+
+  /// Why these dishes.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik hədəfinə, tez işlədilməli ərzağa və son günlər yediyinə görə seçilib.'**
+  String get todayNote;
+
+  /// For users without Plus.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündə 1 təklif pulsuzdur. Nush Plus-da daha çoxdur.'**
+  String get todayFreeNote;
+
+  /// Plus button that shows other dishes.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa 3 yemək'**
+  String get todayAnother;
+
+  /// When no recipe is safe to suggest.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənə uyğun resept tapmadıq.'**
+  String get todayEmpty;
+
+  /// Button that asks us to add a dish.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu yeməyi istəyirəm'**
+  String get todayWant;
+
+  /// When the recipes could not be loaded.
+  ///
+  /// In az, this message translates to:
+  /// **'Reseptlər yüklənmədi.'**
+  String get todayFailed;
+
+  /// Button under that.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən yoxla'**
+  String get todayRetry;
+
+  /// Heading of the sheet.
+  ///
+  /// In az, this message translates to:
+  /// **'Hansı yeməyi istəyirsən?'**
+  String get dishRequestTitle;
+
+  /// Label of the field.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməyin adı'**
+  String get dishRequestName;
+
+  /// Title of the message after sending.
+  ///
+  /// In az, this message translates to:
+  /// **'Göndərildi'**
+  String get dishRequestSentTitle;
+
+  /// Under that title.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəyini aldıq, yoxlayacağıq.'**
+  String get dishRequestSentText;
+
   /// Row on My pantry.
   ///
   /// In az, this message translates to:
@@ -3216,84 +3324,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{count, plural, other{{count} məhsul evdəkilərə yazıldı.}}'**
   String fridgeAddedText(int count);
-
-  /// Row on Discover under the recipes from the pantry.
-  ///
-  /// In az, this message translates to:
-  /// **'AI ideyası'**
-  String get ideaRow;
-
-  /// Under AI idea.
-  ///
-  /// In az, this message translates to:
-  /// **'Evdəkilərdən yeni bir yemək'**
-  String get ideaRowText;
-
-  /// First, light line of the idea page.
-  ///
-  /// In az, this message translates to:
-  /// **'Evdəkilərdən'**
-  String get ideaLight;
-
-  /// Second, bold line of the idea page.
-  ///
-  /// In az, this message translates to:
-  /// **'bir ideya'**
-  String get ideaBold;
-
-  /// While the AI thinks.
-  ///
-  /// In az, this message translates to:
-  /// **'Evdəkilərdən yemək fikirləşirəm'**
-  String get ideaLooking;
-
-  /// Over the ingredients of the idea.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{{count} porsiya üçün}}'**
-  String ideaIngredients(int count);
-
-  /// Under an ingredient that has to be bought.
-  ///
-  /// In az, this message translates to:
-  /// **'Evdə yoxdur'**
-  String get ideaToBuy;
-
-  /// Over the steps of the idea.
-  ///
-  /// In az, this message translates to:
-  /// **'Necə bişirilir'**
-  String get ideaSteps;
-
-  /// Under the steps of the idea.
-  ///
-  /// In az, this message translates to:
-  /// **'Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.'**
-  String get ideaNote;
-
-  /// Button that saves the idea as an own meal.
-  ///
-  /// In az, this message translates to:
-  /// **'Yeməklərimə yaz'**
-  String get ideaSave;
-
-  /// Asks the AI again.
-  ///
-  /// In az, this message translates to:
-  /// **'Başqa ideya'**
-  String get ideaAnother;
-
-  /// Toast title after saving the idea.
-  ///
-  /// In az, this message translates to:
-  /// **'Yadda saxlandı'**
-  String get ideaSavedTitle;
-
-  /// Toast text after saving the idea.
-  ///
-  /// In az, this message translates to:
-  /// **'“{meal}” öz yeməklərindədir.'**
-  String ideaSavedText(String meal);
 
   /// Title when the daily AI limit is reached.
   ///

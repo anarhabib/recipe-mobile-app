@@ -11,8 +11,8 @@ import 'package:nush/features/recipes/presentation/widgets/category_title.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_deck.dart';
 import 'package:nush/features/recipes/presentation/widgets/discover_more.dart';
 import 'package:nush/features/recipes/presentation/widgets/goals_left_note.dart';
-import 'package:nush/features/recipes/presentation/widgets/pantry_idea_row.dart';
 import 'package:nush/features/recipes/presentation/widgets/swipe_layout.dart';
+import 'package:nush/features/today/presentation/widgets/today_picks_row.dart';
 
 /// The picked category's title and deck. A wide screen shows more of the
 /// category's recipes next to the deck.
@@ -106,7 +106,7 @@ class DiscoverPicks extends StatelessWidget {
           section: section,
         ),
         if (state.category == .pantry && state.pantryIds.isNotEmpty)
-          const PantryIdeaRow(),
+          const TodayPicksRow(),
       ],
     );
   }

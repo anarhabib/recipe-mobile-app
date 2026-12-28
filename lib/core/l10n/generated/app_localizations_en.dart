@@ -2173,6 +2173,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plateDishOther => 'It\'s another dish';
 
   @override
+  String get plateMissingTitle => 'These aren\'t in our list';
+
+  @override
+  String get plateMissingNote =>
+      'They aren\'t in the calories. You can pick what to add instead.';
+
+  @override
+  String get plateMissingContinue => 'Continue';
+
+  @override
+  String get todayRow => 'Picked for you today';
+
+  @override
+  String get todayRowText => '3 dishes for your goal and pantry';
+
+  @override
+  String get todayLight => 'Today,';
+
+  @override
+  String get todayBold => 'for you';
+
+  @override
+  String get todayNote =>
+      'Picked for your daily goal, what should be used soon and what you ate lately.';
+
+  @override
+  String get todayFreeNote =>
+      'One suggestion a day is free. Nush Plus has more.';
+
+  @override
+  String get todayAnother => '3 other dishes';
+
+  @override
+  String get todayEmpty => 'We found no recipe that suits you.';
+
+  @override
+  String get todayWant => 'I want this dish';
+
+  @override
+  String get todayFailed => 'The recipes didn\'t load.';
+
+  @override
+  String get todayRetry => 'Try again';
+
+  @override
+  String get dishRequestTitle => 'Which dish do you want?';
+
+  @override
+  String get dishRequestName => 'Name of the dish';
+
+  @override
+  String get dishRequestSentTitle => 'Sent';
+
+  @override
+  String get dishRequestSentText =>
+      'We got your request and we\'ll look at it.';
+
+  @override
   String get fridgePhoto => 'Photo of the fridge';
 
   @override
@@ -2227,56 +2285,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '$count food is now in your pantry.',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get ideaRow => 'AI idea';
-
-  @override
-  String get ideaRowText => 'A new meal from what is at home';
-
-  @override
-  String get ideaLight => 'From your pantry,';
-
-  @override
-  String get ideaBold => 'an idea';
-
-  @override
-  String get ideaLooking => 'Thinking of a meal from what you have';
-
-  @override
-  String ideaIngredients(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'For $count servings',
-      one: 'For $count serving',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ideaToBuy => 'Not at home';
-
-  @override
-  String get ideaSteps => 'How to cook it';
-
-  @override
-  String get ideaNote =>
-      'AI thought up this meal, and we haven\'t cooked it. Cook meat, poultry, fish and eggs all the way through. The steps are shown only here.';
-
-  @override
-  String get ideaSave => 'Save to my meals';
-
-  @override
-  String get ideaAnother => 'Another idea';
-
-  @override
-  String get ideaSavedTitle => 'Saved';
-
-  @override
-  String ideaSavedText(String meal) {
-    return '“$meal” is in your own meals.';
   }
 
   @override

@@ -19,7 +19,8 @@ mixin _$PlateGuess {
  String? get recipeId;/// How many servings of that recipe are on the plate, in halves.
  double get portion;/// The meal's name in the app's language.
  String get name;/// What the meal is made of.
- List<GuessedLine> get lines;
+ List<GuessedLine> get lines;/// Foods seen on the plate that we don't have, by name.
+ List<String> get missing;
 /// Create a copy of PlateGuess
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +32,20 @@ $PlateGuessCopyWith<PlateGuess> get copyWith => _$PlateGuessCopyWithImpl<PlateGu
 @override
 bool operator ==(Object other) {
   final _this = this as PlateGuess;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlateGuess&&(identical(other.recipeId, _this.recipeId) || other.recipeId == _this.recipeId)&&(identical(other.portion, _this.portion) || other.portion == _this.portion)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.lines, _this.lines));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlateGuess&&(identical(other.recipeId, _this.recipeId) || other.recipeId == _this.recipeId)&&(identical(other.portion, _this.portion) || other.portion == _this.portion)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.missing, _this.missing));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PlateGuess;
-  return Object.hash(runtimeType,_this.recipeId,_this.portion,_this.name,const DeepCollectionEquality().hash(_this.lines));
+  return Object.hash(runtimeType,_this.recipeId,_this.portion,_this.name,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.missing));
 }
 
 @override
 String toString() {
   final _this = this as PlateGuess;
-  return 'PlateGuess(recipeId: ${_this.recipeId}, portion: ${_this.portion}, name: ${_this.name}, lines: ${_this.lines})';
+  return 'PlateGuess(recipeId: ${_this.recipeId}, portion: ${_this.portion}, name: ${_this.name}, lines: ${_this.lines}, missing: ${_this.missing})';
 }
 
 
@@ -55,7 +56,7 @@ abstract mixin class $PlateGuessCopyWith<$Res>  {
   factory $PlateGuessCopyWith(PlateGuess value, $Res Function(PlateGuess) _then) = _$PlateGuessCopyWithImpl;
 @useResult
 $Res call({
- String? recipeId, double portion, String name, List<GuessedLine> lines
+ String? recipeId, double portion, String name, List<GuessedLine> lines, List<String> missing
 });
 
 
@@ -72,13 +73,14 @@ class _$PlateGuessCopyWithImpl<$Res>
 
 /// Create a copy of PlateGuess
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? recipeId = freezed,Object? portion = null,Object? name = null,Object? lines = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? recipeId = freezed,Object? portion = null,Object? name = null,Object? lines = null,Object? missing = null,}) {
   return _then(PlateGuess(
 recipeId: freezed == recipeId ? _self.recipeId : recipeId // ignore: cast_nullable_to_non_nullable
 as String?,portion: null == portion ? _self.portion : portion // ignore: cast_nullable_to_non_nullable
 as double,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
-as List<GuessedLine>,
+as List<GuessedLine>,missing: null == missing ? _self.missing : missing // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines,  List<String> missing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlateGuess() when $default != null:
-return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
+return $default(_that.recipeId,_that.portion,_that.name,_that.lines,_that.missing);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines,  List<String> missing)  $default,) {final _that = this;
 switch (_that) {
 case _PlateGuess():
-return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
+return $default(_that.recipeId,_that.portion,_that.name,_that.lines,_that.missing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? recipeId,  double portion,  String name,  List<GuessedLine> lines,  List<String> missing)?  $default,) {final _that = this;
 switch (_that) {
 case _PlateGuess() when $default != null:
-return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
+return $default(_that.recipeId,_that.portion,_that.name,_that.lines,_that.missing);case _:
   return null;
 
 }
@@ -219,7 +221,7 @@ return $default(_that.recipeId,_that.portion,_that.name,_that.lines);case _:
 
 
 class _PlateGuess implements PlateGuess {
-  const _PlateGuess({required this.recipeId, required this.portion, required this.name, required  List<GuessedLine> lines}): _lines = lines;
+  const _PlateGuess({required this.recipeId, required this.portion, required this.name, required  List<GuessedLine> lines,  List<String> missing = const <String>[]}): _lines = lines,_missing = missing;
   
 
 /// One of our recipes, when the plate looks like it.
@@ -237,6 +239,15 @@ class _PlateGuess implements PlateGuess {
   return EqualUnmodifiableListView(_lines);
 }
 
+/// Foods seen on the plate that we don't have, by name.
+ final  List<String> _missing;
+/// Foods seen on the plate that we don't have, by name.
+@override@JsonKey() List<String> get missing {
+  if (_missing is EqualUnmodifiableListView) return _missing;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_missing);
+}
+
 
 /// Create a copy of PlateGuess
 /// with the given fields replaced by the non-null parameter values.
@@ -248,18 +259,18 @@ _$PlateGuessCopyWith<_PlateGuess> get copyWith => __$PlateGuessCopyWithImpl<_Pla
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlateGuess&&(identical(other.recipeId, recipeId) || other.recipeId == recipeId)&&(identical(other.portion, portion) || other.portion == portion)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.lines, _lines));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlateGuess&&(identical(other.recipeId, recipeId) || other.recipeId == recipeId)&&(identical(other.portion, portion) || other.portion == portion)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.missing, _missing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,recipeId,portion,name,const DeepCollectionEquality().hash(_lines));
+    return Object.hash(runtimeType,recipeId,portion,name,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_missing));
 }
 
 @override
 String toString() {
-    return 'PlateGuess(recipeId: $recipeId, portion: $portion, name: $name, lines: $lines)';
+    return 'PlateGuess(recipeId: $recipeId, portion: $portion, name: $name, lines: $lines, missing: $missing)';
 }
 
 
@@ -270,7 +281,7 @@ abstract mixin class _$PlateGuessCopyWith<$Res> implements $PlateGuessCopyWith<$
   factory _$PlateGuessCopyWith(_PlateGuess value, $Res Function(_PlateGuess) _then) = __$PlateGuessCopyWithImpl;
 @override @useResult
 $Res call({
- String? recipeId, double portion, String name, List<GuessedLine> lines
+ String? recipeId, double portion, String name, List<GuessedLine> lines, List<String> missing
 });
 
 
@@ -287,13 +298,14 @@ class __$PlateGuessCopyWithImpl<$Res>
 
 /// Create a copy of PlateGuess
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? recipeId = freezed,Object? portion = null,Object? name = null,Object? lines = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? recipeId = freezed,Object? portion = null,Object? name = null,Object? lines = null,Object? missing = null,}) {
   return _then(_PlateGuess(
 recipeId: freezed == recipeId ? _self.recipeId : recipeId // ignore: cast_nullable_to_non_nullable
 as String?,portion: null == portion ? _self.portion : portion // ignore: cast_nullable_to_non_nullable
 as double,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
-as List<GuessedLine>,
+as List<GuessedLine>,missing: null == missing ? _self._missing : missing // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

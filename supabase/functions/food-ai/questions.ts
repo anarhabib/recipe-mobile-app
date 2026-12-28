@@ -35,15 +35,12 @@ export function questionFor(
   kind: Kind,
   catalog: Catalog,
   language: Language,
-  atHomeIds: string[],
 ): Question {
   switch (kind) {
     case 'plate_photo':
       return plate(catalog, language);
     case 'fridge_photo':
       return fridge(catalog);
-    case 'pantry_idea':
-      return idea(catalog, language, atHomeIds);
   }
 }
 
@@ -57,11 +54,14 @@ ${ignoreWriting}
 - portion: how many normal servings of that dish are on the plate, in halves
   from 0.5 to 3. Use 1 when recipe_id is empty.
 - name: a short everyday name of the meal in ${languages[language]}.
-- lines: what the meal is made of, always filled in for food, also for a dish
-  from RECIPES. Use only ids from INGREDIENTS, each at most once, and the
-  closest one when the exact food is missing. Take the cooked food where the
-  list has it. Where it has only the raw one, give the weight before cooking.
-  Add the oil or butter that such a meal is usually cooked with.
+- lines: what the meal is made of, filled in for food, also for a dish from
+  RECIPES. Use only ids from INGREDIENTS, each at most once. Take the cooked
+  food where the list has it. Where it has only the raw one, give the weight
+  before cooking. Add the oil or butter that such a meal is usually cooked
+  with.
+- missing: the foods on the plate that are not in INGREDIENTS, each as a
+  short name in ${languages[language]}. Never put a similar or closest food in
+  lines in place of one of them.
 - grams: the weight on this plate. Judge it by the size of the plate, the
   cutlery and the height of the food.
 
@@ -78,8 +78,16 @@ ${listed(catalog.ingredients)}`,
         portion: { type: 'number', minimum: 0.5, maximum: 3 },
         name: text,
         lines,
+        missing: { type: 'array', maxItems: 10, items: text },
       },
-      required: ['is_food', 'recipe_id', 'portion', 'name', 'lines'],
+      required: [
+        'is_food',
+        'recipe_id',
+        'portion',
+        'name',
+        'lines',
+        'missing',
+      ],
     },
   };
 }
@@ -106,51 +114,6 @@ ${listed(known)}`,
         unsure_ids: { type: 'array', maxItems: 20, items: text },
       },
       required: ['ingredient_ids', 'unsure_ids'],
-    },
-  };
-}
-
-function idea(
-  catalog: Catalog,
-  language: Language,
-  atHomeIds: string[],
-): Question {
-  const known = catalog.ingredients
-    .filter(({ id }) => catalog.pantryIds.has(id));
-  const atHome = new Set(atHomeIds);
-
-  return {
-    text: `Think of one simple, tasty home meal from what is at home.
-- Use mostly AT HOME. At most two more ingredients may come from OTHERS.
-- Never use pork or alcohol.
-- It must be a real, well-known way of cooking, and none of RECIPES.
-- Meat, poultry, fish and eggs are cooked through, and a step says so.
-- name: a short name in ${languages[language]}.
-- servings: from 1 to 4.
-- lines: ingredient ids and grams for all the servings together, before
-  cooking. Each id at most once.
-- steps: from 3 to 6 short steps in ${languages[language]}, one or two
-  sentences each, without numbers in front. Say nothing about calories or
-  health.
-- The name and the steps mention no food that is not in lines, except water.
-
-AT HOME
-${listed(known.filter(({ id }) => atHome.has(id)))}
-
-OTHERS
-${listed(known.filter(({ id }) => !atHome.has(id)))}
-
-RECIPES
-${listed(catalog.recipes)}`,
-    schema: {
-      type: 'object',
-      properties: {
-        name: text,
-        servings: { type: 'integer', minimum: 1, maximum: 4 },
-        lines,
-        steps: { type: 'array', minItems: 3, maxItems: 6, items: text },
-      },
-      required: ['name', 'servings', 'lines', 'steps'],
     },
   };
 }

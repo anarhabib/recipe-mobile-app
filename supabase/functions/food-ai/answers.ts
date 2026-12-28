@@ -8,9 +8,8 @@ interface Line {
 }
 
 const maxNameLength = 60;
-const maxStepLength = 400;
-const maxSteps = 6;
 const maxLines = 15;
+const maxMissing = 10;
 const maxGrams = 2000;
 
 /**
@@ -32,24 +31,44 @@ export function checkedAnswer(
       return plate(fields, catalog);
     case 'fridge_photo':
       return fridge(fields, catalog);
-    case 'pantry_idea':
-      return idea(fields, catalog);
   }
 }
 
 function plate(fields: Record<string, unknown>, catalog: Catalog) {
-  const lines = linesOf(fields.lines, idsOf(catalog));
+  const known = idsOf(catalog);
+  const lines = linesOf(fields.lines, known);
+  const missing = missingOf(fields, known);
   const recipe = catalog.recipes.find(({ id }) => id === fields.recipe_id);
-  if (fields.is_food !== true || (lines.length === 0 && !recipe)) {
-    throw new Problem('not_found');
-  }
+  const isEmpty = lines.length === 0 && missing.length === 0 && !recipe;
+  if (fields.is_food !== true || isEmpty) throw new Problem('not_found');
 
   return {
     recipe_id: recipe?.id ?? null,
     portion: halves(fields.portion),
     name: textOf(fields.name, maxNameLength),
     lines,
+    missing,
   };
+}
+
+/**
+ * The names of the foods we don't have: those the AI says are missing, and
+ * any id it made up, so that nothing on the plate is dropped unnoticed.
+ */
+function missingOf(
+  fields: Record<string, unknown>,
+  known: Set<string>,
+): string[] {
+  const named = Array.isArray(fields.missing) ? fields.missing : [];
+  const made = (Array.isArray(fields.lines) ? fields.lines : [])
+    .map((line) => line?.ingredient_id)
+    .filter((id) => typeof id === 'string' && !known.has(id))
+    .map((id: string) => id.replaceAll('-', ' '));
+  const names = [...named, ...made]
+    .map((name) => textOf(name, maxNameLength))
+    .filter((name) => name !== '');
+
+  return [...new Set(names)].slice(0, maxMissing);
 }
 
 function fridge(fields: Record<string, unknown>, catalog: Catalog) {
@@ -70,38 +89,8 @@ function pantryIdsOf(found: unknown, catalog: Catalog): string[] {
   );
 }
 
-function idea(fields: Record<string, unknown>, catalog: Catalog) {
-  // A line we would drop may still be named in the steps, so no part of
-  // such an idea can be trusted.
-  if (hasOtherFood(fields.lines, catalog.pantryIds)) throw new Problem('busy');
-
-  const name = textOf(fields.name, maxNameLength);
-  const lines = linesOf(fields.lines, catalog.pantryIds);
-  const steps = (Array.isArray(fields.steps) ? fields.steps : [])
-    .map((step) => textOf(step, maxStepLength))
-    .filter((step) => step !== '')
-    .slice(0, maxSteps);
-  // Half an idea is no idea. Asking again may help, so it isn't not_found.
-  if (name === '' || lines.length < 2 || steps.length === 0) {
-    throw new Problem('busy');
-  }
-
-  return {
-    name,
-    servings: clamp(Math.round(numberOf(fields.servings, 1)), 1, 4),
-    lines,
-    steps,
-  };
-}
-
 function idsOf(catalog: Catalog): Set<string> {
   return new Set(catalog.ingredients.map(({ id }) => id));
-}
-
-function hasOtherFood(value: unknown, known: Set<string>): boolean {
-  const list = Array.isArray(value) ? value : [];
-
-  return list.some((item) => !known.has(item?.ingredient_id));
 }
 
 /** Known ingredients, each once, with grams that can be true. */

@@ -10,7 +10,14 @@ import 'package:nush/features/nutrition/domain/repositories/ingredient_request_r
 
 /// Where the user writes the name of the missing ingredient.
 class IngredientRequestField extends StatelessWidget {
-  const new({required this.controller, required this.onSubmitted, super.key});
+  const new({
+    required this.controller,
+    required this.onSubmitted,
+    this.label,
+    super.key,
+  });
+
+  final String? label;
 
   final TextEditingController controller;
   final VoidCallback onSubmitted;
@@ -39,7 +46,8 @@ class IngredientRequestField extends StatelessWidget {
             ),
           ],
           decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).ingredientRequestName,
+            labelText:
+                label ?? AppLocalizations.of(context).ingredientRequestName,
             labelStyle: AppTypography.caption.copyWith(color: muted),
             border: InputBorder.none,
             isDense: true,

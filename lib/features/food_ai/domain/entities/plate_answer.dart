@@ -17,5 +17,8 @@ abstract class PlateAnswer with _$PlateAnswer {
     /// The plate as a meal of ingredients, for when it isn't [recipe]. Not
     /// saved yet.
     required OwnMeal meal,
+
+    /// Foods on the plate that [meal] leaves out, because we don't have them.
+    @Default(<String>[]) List<String> missing,
   }) = _PlateAnswer;
 }
