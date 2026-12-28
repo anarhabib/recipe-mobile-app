@@ -747,6 +747,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sectionsKitchens => 'Mətbəx';
 
   @override
+  String get sectionsAllKitchens => 'Hamısı';
+
+  @override
+  String get sectionsAllKitchensTitle => 'Bütün mətbəxlər';
+
+  @override
   String get seeAll => 'Hamısına bax';
 
   @override

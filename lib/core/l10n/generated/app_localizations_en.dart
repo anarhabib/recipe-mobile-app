@@ -801,6 +801,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsKitchens => 'Cuisine';
 
   @override
+  String get sectionsAllKitchens => 'All';
+
+  @override
+  String get sectionsAllKitchensTitle => 'All cuisines';
+
+  @override
   String get seeAll => 'See all';
 
   @override

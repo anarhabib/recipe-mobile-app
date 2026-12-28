@@ -21,15 +21,21 @@ function warnings({ recipe }, byId) {
   return box;
 }
 
+const legend =
+  'Yaşıl: ərzaqda bu allergen var. Sarı: bəzi markalarda ola bilər, ' +
+  'yoxla. İşarəsiz: bilinən allergen yoxdur.';
+
 function ingredientRow(line, byId) {
   const item = byId.get(line.ingredient_id);
   const maybe = item?.may_contain?.length
-    ? tag(`ola bilər: ${food.names(item.may_contain)}`, true)
+    ? tag(`Allergen ola bilər: ${food.names(item.may_contain)}`, true)
     : null;
-  const sure = item?.allergens?.length ? tag(food.names(item.allergens)) : null;
+  const sure = item?.allergens?.length
+    ? tag(`Allergen var: ${food.names(item.allergens)}`)
+    : null;
   const unknown = Array.isArray(item?.allergens)
     ? null
-    : tag('allergen yoxlanmayıb', true);
+    : tag('Allergen yoxlanmayıb', true);
   const amount = `${line.amount} ${food.units[item?.unit] ?? ''}`;
 
   return el(
@@ -94,6 +100,7 @@ export function recipeView(payload, byId, language) {
     warnings(payload, byId),
     card(
       `Ərzaqlar (${recipe.servings} porsiya)`,
+      el('p', { className: 'legend' }, legend),
       ...recipe.ingredients.map((line) => ingredientRow(line, byId)),
     ),
     without.length ? card('Onsuz hazırlamaq olar (təklif)', el('p', {}, without.join(', '))) : null,

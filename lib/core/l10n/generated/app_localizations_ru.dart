@@ -815,6 +815,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionsKitchens => 'Кухня';
 
   @override
+  String get sectionsAllKitchens => 'Все';
+
+  @override
+  String get sectionsAllKitchensTitle => 'Все кухни';
+
+  @override
   String get seeAll => 'Смотреть все';
 
   @override
