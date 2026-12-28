@@ -397,6 +397,64 @@
       }
     }
   },
+  "amountFractionPieces": "{amount} ədəd",
+  "@amountFractionPieces": {
+    "description": "An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountFractionSheets": "{amount} vərəq",
+  "@amountFractionSheets": {
+    "description": "An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountFractionTablespoons": "{amount} xörək qaşığı",
+  "@amountFractionTablespoons": {
+    "description": "An ingredient amount. {amount} is already written, as 3/4 or 1 1/2.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountFractionCloves": "{amount} diş",
+  "@amountFractionCloves": {
+    "description": "An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountTeaspoons": "{amount} çay qaşığı",
+  "@amountTeaspoons": {
+    "description": "An ingredient amount. {amount} is already written, as 3/4 or 1 1/2.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountPinch": "bir çimdik",
+  "@amountPinch": {
+    "description": "Too little to measure, such as salt or saffron."
+  },
   "recipeHowToMake": "Necə bişirilir",
   "@recipeHowToMake": {
     "description": "Dark button at the bottom of Recipe detail. Opens step-by-step cooking."

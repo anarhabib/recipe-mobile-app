@@ -54,11 +54,12 @@ abstract final class PurchaseLabels {
   }
 
   static String _amount(AppLocalizations texts, ShoppingItem item) {
-    final unit = item.ingredient.unit;
+    final isHeavy =
+        item.ingredient.unit == IngredientUnit.gram && item.needed >= _thousand;
 
-    return unit == IngredientUnit.gram
+    return isHeavy
         ? _grams(texts, item.needed)
-        : RecipeLabels.amount(texts, unit, item.needed);
+        : RecipeLabels.ingredientAmount(texts, item.ingredient, item.needed);
   }
 
   static String _packs(

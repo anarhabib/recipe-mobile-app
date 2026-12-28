@@ -336,6 +336,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String amountFractionPieces(String kind, String amount) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'part': '$amount pc',
+      'other': '$amount pcs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String amountFractionSheets(String kind, String amount) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'part': '$amount sheet',
+      'other': '$amount sheets',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String amountFractionTablespoons(String amount) {
+    return '$amount tbsp';
+  }
+
+  @override
+  String amountFractionCloves(String kind, String amount) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'part': '$amount clove',
+      'other': '$amount cloves',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String amountTeaspoons(String amount) {
+    return '$amount tsp';
+  }
+
+  @override
+  String get amountPinch => 'a pinch';
+
+  @override
   String get recipeHowToMake => 'How to make';
 
   @override

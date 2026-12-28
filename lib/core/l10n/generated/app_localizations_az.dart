@@ -315,6 +315,34 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String amountFractionPieces(String kind, String amount) {
+    return '$amount ədəd';
+  }
+
+  @override
+  String amountFractionSheets(String kind, String amount) {
+    return '$amount vərəq';
+  }
+
+  @override
+  String amountFractionTablespoons(String amount) {
+    return '$amount xörək qaşığı';
+  }
+
+  @override
+  String amountFractionCloves(String kind, String amount) {
+    return '$amount diş';
+  }
+
+  @override
+  String amountTeaspoons(String amount) {
+    return '$amount çay qaşığı';
+  }
+
+  @override
+  String get amountPinch => 'bir çimdik';
+
+  @override
   String get recipeHowToMake => 'Necə bişirilir';
 
   @override
