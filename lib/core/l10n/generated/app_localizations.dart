@@ -559,6 +559,42 @@ abstract class AppLocalizations {
   /// **'{amount} diş'**
   String amountCloves(num amount);
 
+  /// An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} ədəd'**
+  String amountFractionPieces(String kind, String amount);
+
+  /// An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} vərəq'**
+  String amountFractionSheets(String kind, String amount);
+
+  /// An ingredient amount. {amount} is already written, as 3/4 or 1 1/2.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} xörək qaşığı'**
+  String amountFractionTablespoons(String amount);
+
+  /// An amount with a fraction. {kind} is part (below one) or mixed; only English needs it.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} diş'**
+  String amountFractionCloves(String kind, String amount);
+
+  /// An ingredient amount. {amount} is already written, as 3/4 or 1 1/2.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} çay qaşığı'**
+  String amountTeaspoons(String amount);
+
+  /// Too little to measure, such as salt or saffron.
+  ///
+  /// In az, this message translates to:
+  /// **'bir çimdik'**
+  String get amountPinch;
+
   /// Dark button at the bottom of Recipe detail. Opens step-by-step cooking.
   ///
   /// In az, this message translates to:
@@ -1176,6 +1212,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bütün mətbəxlər'**
   String get sectionsAllKitchensTitle;
+
+  /// Mode of the kitchen choices: show only the picked ones.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız bunlar'**
+  String get kitchensOnly;
+
+  /// Mode of the kitchen choices: leave the picked ones out.
+  ///
+  /// In az, this message translates to:
+  /// **'Bunlar olmasın'**
+  String get kitchensWithout;
+
+  /// Note under the kitchen choices.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç nə seçməsən, bütün mətbəxlər göstərilir.'**
+  String get kitchensNoneHint;
 
   /// Button next to a category's name on Discover. Opens all its recipes.
   ///

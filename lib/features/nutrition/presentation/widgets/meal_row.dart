@@ -1,7 +1,7 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nush/core/l10n/generated/app_localizations.dart';
 import 'package:nush/core/l10n/meal_slot_names.dart';
+import 'package:nush/core/l10n/recipe_labels.dart';
 import 'package:nush/core/theme/app_glass.dart';
 import 'package:nush/core/theme/app_spacing.dart';
 import 'package:nush/core/theme/app_typography.dart';
@@ -12,7 +12,6 @@ import 'package:nush/features/nutrition/domain/entities/diary_meal.dart';
 import 'package:nush/features/nutrition/presentation/widgets/diary_layout.dart';
 import 'package:nush/features/nutrition/presentation/widgets/meal_photo.dart';
 import 'package:nush/features/nutrition/presentation/widgets/meal_servings_text.dart';
-import 'package:nush/features/nutrition/presentation/widgets/unit_word.dart';
 
 /// One meal of the day: the dish's photo, when it was eaten, its name and
 /// its calories. A tap opens the recipe or the own meal.
@@ -145,8 +144,8 @@ class _Names extends StatelessWidget {
           switch (meal.dish) {
             // A food always says how much of it.
             FoodDiaryDish(:final ingredient) =>
-              '$when · ${NumberFormat('0.#', languageCode).format(servings)} '
-                  '${unitWord(texts, ingredient.unit)}',
+              '$when · '
+                  '${RecipeLabels.amount(texts, ingredient.unit, servings)}',
             // One serving is the usual, so only another amount is named.
             _ when servings == 1 => when,
             _ => '$when · ${mealServingsText(texts, servings, languageCode)}',

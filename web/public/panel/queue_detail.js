@@ -1,6 +1,7 @@
 // One waiting recipe: first the recipe, then its photo.
 import { call } from './api.js';
 import { button, el } from './dom.js';
+import { addPhoto } from './queue_add_photo.js';
 import { decisions } from './queue_actions.js';
 import { editView } from './queue_edit.js';
 import * as food from './queue_food.js';
@@ -72,7 +73,8 @@ function languageTabs(reload) {
   return el('div', { className: 'actions start' }, ...tabs);
 }
 
-export async function detail(id, { reload, isEditing, setEditing }) {
+export async function detail(id, options) {
+  const { reload, isEditing, setEditing, isPublished } = options;
   const item = await call('admin_queue_item', { p_id: id });
   if (!item) return [];
   const byId = await food.foodOf(item.payload);
@@ -88,7 +90,19 @@ export async function detail(id, { reload, isEditing, setEditing }) {
     return [head(item, part, kitchens), ...editor(item, lookups, reload, edit(false))];
   }
 
-  const problem = food.problems[item[`${part}_problem`]];
+  // What is in the app is only read here, except a photo that it lacks.
+  const hasNoPhoto = !item.payload.photo?.url;
+  const later = isPublished && hasNoPhoto ? addPhoto(item, reload) : null;
+  // A missing photo has its own button, so it isn't shown as a problem.
+  const issue = item[`${part}_problem`];
+  const isNoted = isPublished || issue === 'photo';
+  const problem = isNoted ? null : food.problems[issue];
+  const change = isPublished
+    ? null
+    : el('div', { className: 'actions start' }, button('Redaktə et', edit(true)));
+  const bar = isPublished
+    ? null
+    : el('div', { className: 'actions bar' }, ...decisions(item, part, reload));
   const views =
     part === 'photo'
       ? [...photoView(item.payload), ...recipeView(item.payload, byId, language)]
@@ -98,9 +112,10 @@ export async function detail(id, { reload, isEditing, setEditing }) {
     head(item, part, kitchens),
     item.note ? el('p', { className: 'card' }, `Qeydin: ${item.note}`) : null,
     problem ? el('p', { className: 'card warnbox' }, problem) : null,
-    el('div', { className: 'actions start' }, button('Redaktə et', edit(true))),
+    change,
+    later,
     languageTabs(reload),
     ...views,
-    el('div', { className: 'actions bar' }, ...decisions(item, part, reload)),
+    bar,
   ].filter(Boolean);
 }

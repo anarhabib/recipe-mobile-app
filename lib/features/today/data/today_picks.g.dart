@@ -39,7 +39,7 @@ final class TodaysPicksProvider
   TodaysPicks create() => TodaysPicks();
 }
 
-String _$todaysPicksHash() => r'5a94fc7811d9c7276854671e287c6093bcc1c474';
+String _$todaysPicksHash() => r'2accb898a93653e9dea7abe190bdb43db5b3e16c';
 
 /// Today's dishes. They stay the same all day, unless one stops being safe
 /// for the user or [another] is called. Empty when none of ours suits.

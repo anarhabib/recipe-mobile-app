@@ -58,6 +58,10 @@ the same snake_case names, so one set of DTOs can read both.
   nutrition, so it can't go stale when the numbers are corrected.
 - `unit`, `difficulty` and `diets` are codes, not text. Their labels come
   from the ARB files, because units need plurals (1 лист, 2 листа, 5 листов).
+- Amounts are easy to measure at home (Anar, 2026-12-28). A `piece`, `tbsp`,
+  `sheet` or `clove` amount is whole, a half or a quarter (0.75, 1.5, 1.75),
+  never 0.15 or 3.6. A `g` amount is a whole number of grams. Spices, salt and
+  oil under 5 g stay as they are, and the text may say "a pinch" instead.
 - `grams_per_unit` turns a count into grams for nutrition: one `sheet` of
   lavash is 50 g. It is 1 when the unit is `g`.
 - Ids are lowercase with dashes (`shah-plov`). They appear in routes

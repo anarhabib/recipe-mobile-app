@@ -33,16 +33,23 @@ void main() {
       expect(ServingScaler.rounded(0.01, IngredientUnit.gram), 0.1);
     });
 
-    test('rounds counted units to the nearest half', () {
-      expect(ServingScaler.rounded(4.667, IngredientUnit.sheet), 4.5);
-      expect(ServingScaler.rounded(1.8, IngredientUnit.piece), 2);
-      expect(ServingScaler.rounded(1.3, IngredientUnit.tablespoon), 1.5);
+    test('rounds counted units to the nearest quarter', () {
+      expect(ServingScaler.rounded(4.667, IngredientUnit.sheet), 4.75);
+      expect(ServingScaler.rounded(1.8, IngredientUnit.piece), 1.75);
+      expect(ServingScaler.rounded(1.3, IngredientUnit.tablespoon), 1.25);
       expect(ServingScaler.rounded(2, IngredientUnit.clove), 2);
     });
 
-    test('never rounds counted units below half', () {
-      // One onion for 6 servings, cooked for one.
-      expect(ServingScaler.rounded(0.1667, IngredientUnit.piece), 0.5);
+    test('keeps a small part of a tablespoon to a quarter teaspoon', () {
+      expect(
+        ServingScaler.rounded(0.33, IngredientUnit.tablespoon),
+        closeTo(4 / 12, 0.001),
+      );
+    });
+
+    test('never rounds counted units down to zero', () {
+      // One onion for 12 servings, cooked for one.
+      expect(ServingScaler.rounded(0.0833, IngredientUnit.piece), 0.25);
     });
 
     test('keeps zero at zero', () {
@@ -55,7 +62,7 @@ void main() {
     test('scales, then rounds', () {
       expect(
         ServingScaler.scaledAmount(7, IngredientUnit.sheet, from: 6, to: 4),
-        4.5,
+        4.75,
       );
       expect(
         ServingScaler.scaledAmount(400, IngredientUnit.gram, from: 6, to: 1),

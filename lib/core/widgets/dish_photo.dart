@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:nush/core/photos/photo_size.dart';
 import 'package:nush/core/widgets/catalog_photo.dart';
 import 'package:nush/core/widgets/dish_stand_in.dart';
+import 'package:nush/core/widgets/no_photo_art.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 
 /// A dish's photo filling its whole box, or a [DishStandIn] while the
@@ -24,6 +25,8 @@ class DishPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (recipe.hasNoPhoto) return const NoPhotoArt();
+
     return CatalogPhoto(
       file: recipe.image,
       size: size,

@@ -418,7 +418,7 @@ dialog::backdrop {
 }
 
 .amount {
-  width: 80px;
+  width: 110px;
   color: var(--muted);
 }
 
@@ -549,4 +549,15 @@ fieldset {
     flex: 1;
     padding: 0 8px;
   }
+}
+
+.publish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.report {
+  white-space: pre-line;
 }

@@ -48,7 +48,7 @@ final class FoodPreferencesStoreProvider
 }
 
 String _$foodPreferencesStoreHash() =>
-    r'7321edf6e22e152b35d20d52ece2cd990a8ae7ca';
+    r'dc3f5dabf83529ec6691306bf5ba1ca29e7c1d23';
 
 /// What the user doesn't want to eat. It is health data, so it stays on the
 /// phone.

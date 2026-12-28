@@ -95,4 +95,17 @@ void main() {
       );
     }
   });
+
+  test('a kitchen can be left out, or be the only one wanted', () async {
+    final recipe = await seedRecipe('menemen');
+    final kitchenId = recipe.kitchenId;
+    final without = FoodPreferences(kitchenIds: {kitchenId});
+    final only = without.copyWith(onlyKitchens: true);
+    final other = only.copyWith(kitchenIds: {'other'});
+
+    expect(FoodSafety.isOffered(recipe, without), isFalse);
+    expect(FoodSafety.isOffered(recipe, only), isTrue);
+    expect(FoodSafety.isOffered(recipe, other), isFalse);
+    expect(FoodSafety.check(recipe, without).isExcluded, isFalse);
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:nush/core/errors/result.dart';
 import 'package:nush/features/profile/data/repositories/photo_credit_repository_provider.dart';
 import 'package:nush/features/profile/domain/entities/dish_credit.dart';
+import 'package:nush/features/profile/domain/entities/photo_credit.dart';
 import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -27,12 +28,31 @@ Future<List<DishCredit>> dishCredits(Ref ref) async {
     for (final recipe in recipes) recipe.photoFile: recipe,
   };
 
+  // The photos that came with the app first, then those of the recipes
+  // published later, whose credits come with them.
+  final all = [...credits, for (final recipe in recipes) ?_creditOf(recipe)];
+
   return [
-    for (final credit in credits)
+    for (final credit in all)
       DishCredit(
         credit: credit,
         dishName: recipesByPhoto[credit.image]?.title,
         image: recipesByPhoto[credit.image]?.image ?? credit.image,
       ),
   ];
+}
+
+PhotoCredit? _creditOf(Recipe recipe) {
+  final credit = recipe.credit;
+  final file = recipe.photoFile;
+  if (credit == null || file == null) return null;
+
+  return PhotoCredit(
+    image: file,
+    originalTitle: credit.title,
+    originalLink: credit.source,
+    author: credit.author,
+    license: credit.license,
+    licenseLink: credit.licenseLink,
+  );
 }

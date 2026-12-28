@@ -51,9 +51,9 @@ class RecipeIngredients extends StatelessWidget {
                   order: index,
                   child: IngredientRow(
                     name: line.ingredient.name.resolve(languageCode),
-                    amount: RecipeLabels.amount(
+                    amount: RecipeLabels.ingredientAmount(
                       texts,
-                      line.ingredient.unit,
+                      line.ingredient,
                       state.amountOf(line),
                     ),
                     icon: line.ingredient.icon,

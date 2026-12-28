@@ -1,5 +1,6 @@
 // Reading a waiting recipe: what to check first, then everything else.
 import { el, tag } from './dom.js';
+import { amountText } from './queue_amount.js';
 import * as food from './queue_food.js';
 
 const card = (title, ...children) =>
@@ -36,7 +37,7 @@ function ingredientRow(line, byId) {
   const unknown = Array.isArray(item?.allergens)
     ? null
     : tag('Allergen yoxlanmayıb', true);
-  const amount = `${line.amount} ${food.units[item?.unit] ?? ''}`;
+  const amount = amountText(line.amount, item?.unit, line.ingredient_id);
 
   return el(
     'div',
@@ -115,9 +116,17 @@ export function recipeView(payload, byId, language) {
 }
 
 export function photoView({ photo = {} }) {
+  if (!photo.url) {
+    const text = photo.without
+      ? 'Şəkilsizdir: tətbiqdə illüstrasiya görünür.'
+      : 'Şəkil yoxdur.';
+
+    return [el('section', { className: 'card' }, el('p', {}, text))];
+  }
+
   const image = photo.url?.startsWith('https://')
     ? el('img', { className: 'photo', src: photo.url, alt: '' })
-    : el('p', {}, 'Şəkil yoxdur.');
+    : el('p', {}, 'Şəklin ünvanı https ilə başlamalıdır.');
   const fact = (label, value) =>
     el('p', {}, el('b', {}, `${label}: `), value || 'yazılmayıb');
 
@@ -127,7 +136,7 @@ export function photoView({ photo = {} }) {
       { className: 'card' },
       image,
       el('p', {}, 'Tətbiqdə görünəcək şəkil budur.'),
-      fact('Müəllif', photo.author),
+      fact('Müəllif', photo.own ? 'özümüz' : photo.author),
       fact('Lisenziya', photo.license),
       fact('Dəyişiklik', photo.changes || 'qeyd yoxdur'),
       fact('AI redaktəsi', photo.ai_edited ? 'var' : 'yoxdur'),

@@ -12,6 +12,13 @@ abstract class FoodPreferences with _$FoodPreferences {
     /// Single ingredients to leave out, by id.
     @Default(<String>{}) Set<String> ingredientIds,
 
+    /// World kitchens the user picked, by id.
+    @Default(<String>{}) Set<String> kitchenIds,
+
+    /// Whether only the picked kitchens are wanted. When false the picked
+    /// ones are left out.
+    @Default(false) bool onlyKitchens,
+
     /// Whether a dish that only may have a picked allergen is hidden. When
     /// false it is shown with a warning.
     @Default(true) bool hidesUncertain,
@@ -19,5 +26,11 @@ abstract class FoodPreferences with _$FoodPreferences {
 
   const new _();
 
-  bool get isEmpty => allergens.isEmpty && ingredientIds.isEmpty;
+  bool get isEmpty =>
+      allergens.isEmpty && ingredientIds.isEmpty && kitchenIds.isEmpty;
+
+  /// With nothing picked, every kitchen is wanted.
+  bool allowsKitchen(String id) {
+    return kitchenIds.isEmpty || kitchenIds.contains(id) == onlyKitchens;
+  }
 }

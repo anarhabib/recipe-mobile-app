@@ -16,8 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$PhotoCredit {
 
 /// The photo's file name, the same as its recipe's `photoFile`.
- String get image;/// The photo's name on Wikimedia Commons.
- String get originalTitle;/// The photo's page on Wikimedia Commons.
+ String get image;/// The photo's name where it was found.
+ String get originalTitle;/// The page the photo was taken from.
  Uri get originalLink; String get author;/// The license's short name, such as `CC BY-SA 4.0`.
  String get license; Uri get licenseLink;
 /// Create a copy of PhotoCredit
@@ -226,9 +226,9 @@ class _PhotoCredit implements PhotoCredit {
 
 /// The photo's file name, the same as its recipe's `photoFile`.
 @override final  String image;
-/// The photo's name on Wikimedia Commons.
+/// The photo's name where it was found.
 @override final  String originalTitle;
-/// The photo's page on Wikimedia Commons.
+/// The page the photo was taken from.
 @override final  Uri originalLink;
 @override final  String author;
 /// The license's short name, such as `CC BY-SA 4.0`.

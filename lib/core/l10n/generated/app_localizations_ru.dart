@@ -335,6 +335,34 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String amountFractionPieces(String kind, String amount) {
+    return '$amount шт.';
+  }
+
+  @override
+  String amountFractionSheets(String kind, String amount) {
+    return '$amount листа';
+  }
+
+  @override
+  String amountFractionTablespoons(String amount) {
+    return '$amount ст. л.';
+  }
+
+  @override
+  String amountFractionCloves(String kind, String amount) {
+    return '$amount зубчика';
+  }
+
+  @override
+  String amountTeaspoons(String amount) {
+    return '$amount ч. л.';
+  }
+
+  @override
+  String get amountPinch => 'щепотка';
+
+  @override
   String get recipeHowToMake => 'Как готовить';
 
   @override
@@ -819,6 +847,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sectionsAllKitchensTitle => 'Все кухни';
+
+  @override
+  String get kitchensOnly => 'Только эти';
+
+  @override
+  String get kitchensWithout => 'Без этих';
+
+  @override
+  String get kitchensNoneHint =>
+      'Если ничего не выбрать, показываются все кухни.';
 
   @override
   String get seeAll => 'Смотреть все';

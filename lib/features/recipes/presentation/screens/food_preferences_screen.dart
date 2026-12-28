@@ -11,6 +11,7 @@ import 'package:nush/core/widgets/section_title.dart';
 import 'package:nush/core/widgets/switch_row.dart';
 import 'package:nush/features/recipes/data/food_preferences_store.dart';
 import 'package:nush/features/recipes/presentation/widgets/allergen_pills.dart';
+import 'package:nush/features/recipes/presentation/widgets/kitchen_preference_pills.dart';
 import 'package:nush/features/recipes/presentation/widgets/unwanted_pills.dart';
 
 /// Where the user says what they don't want to eat, for an allergy or a
@@ -59,6 +60,10 @@ class FoodPreferencesScreen extends ConsumerWidget {
         RiseIn(order: 5, child: SectionTitle(texts.allergyOthers)),
         const SizedBox(height: AppSpacing.gap10),
         const RiseIn(order: 6, child: UnwantedPills()),
+        const SizedBox(height: AppSpacing.gap22),
+        RiseIn(order: 7, child: SectionTitle(texts.sectionsKitchens)),
+        const SizedBox(height: AppSpacing.gap10),
+        const RiseIn(order: 8, child: KitchenPreferencePills()),
       ],
     );
   }

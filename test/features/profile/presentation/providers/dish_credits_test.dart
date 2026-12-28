@@ -6,6 +6,7 @@ import 'package:nush/features/profile/data/repositories/photo_credit_repository_
 import 'package:nush/features/profile/presentation/providers/dish_credits.dart';
 import 'package:nush/features/recipes/data/repositories/recipe_repository_provider.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_credit.dart';
 import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 import '../../../../app/seeded_recipe_repository.dart';
@@ -21,6 +22,22 @@ class _VersionedRecipes extends Fake implements RecipeRepository {
   @override
   Future<Result<List<Recipe>>> recipes() async {
     return Ok([testRecipe(id: 'plov').copyWith(image: 'shah-plov.jpg?v=2')]);
+  }
+}
+
+class _PublishedRecipes extends Fake implements RecipeRepository {
+  @override
+  Future<Result<List<Recipe>>> recipes() async {
+    final credit = RecipeCredit(
+      title: 'Borscht',
+      source: Uri.parse('https://example.org/photo'),
+      author: 'Ann',
+      license: 'CC BY 2.0',
+      licenseLink: Uri.parse('https://example.org/license'),
+    );
+    final borscht = testRecipe(id: 'borscht');
+
+    return Ok([borscht.copyWith(image: 'borscht.jpg?v=1', credit: credit)]);
   }
 }
 
@@ -48,6 +65,19 @@ void main() {
     final dishes = await container(credits).read(dishCreditsProvider.future);
 
     expect(dishes.single.nameIn('en'), 'Shah plov');
+  });
+
+  test('a published recipe brings the credit of its photo', () async {
+    final app = container(
+      FakePhotoCredits([creditFor(plov)]),
+      recipes: _PublishedRecipes(),
+    );
+
+    final dishes = await app.read(dishCreditsProvider.future);
+
+    expect(dishes.map((dish) => dish.credit.author), ['Tubus', 'Ann']);
+    expect(dishes.last.image, 'borscht.jpg?v=1');
+    expect(dishes.last.nameIn('en'), testRecipe(id: 'borscht').title.en);
   });
 
   test('the photo is shown in its newest version', () async {
