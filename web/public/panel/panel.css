@@ -418,7 +418,7 @@ dialog::backdrop {
 }
 
 .amount {
-  width: 80px;
+  width: 110px;
   color: var(--muted);
 }
 

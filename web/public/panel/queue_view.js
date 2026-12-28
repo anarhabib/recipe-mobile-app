@@ -1,5 +1,6 @@
 // Reading a waiting recipe: what to check first, then everything else.
 import { el, tag } from './dom.js';
+import { amountText } from './queue_amount.js';
 import * as food from './queue_food.js';
 
 const card = (title, ...children) =>
@@ -36,7 +37,7 @@ function ingredientRow(line, byId) {
   const unknown = Array.isArray(item?.allergens)
     ? null
     : tag('Allergen yoxlanmayıb', true);
-  const amount = `${line.amount} ${food.units[item?.unit] ?? ''}`;
+  const amount = amountText(line.amount, item?.unit, line.ingredient_id);
 
   return el(
     'div',
