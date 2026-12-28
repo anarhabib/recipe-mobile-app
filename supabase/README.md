@@ -194,9 +194,12 @@ Add a recipe with SQL. `id` is the recipe's id, and `payload` holds:
 - `recipe`: one recipe in the shape of `assets/seed/recipes.json`
 - `new_ingredients`: ingredients the catalog lacks, in the shape of
   `assets/seed/ingredients.json`. Each needs `allergens`, even when empty.
-- `photo`: `url`, `author`, `license`, `source_url`, `ai_edited`. The panel
-  shows photos from `upload.wikimedia.org`, `live.staticflickr.com` and
-  `pd.w.org` only.
+- `photo`: `url`, `author`, `license`, `source_url`, `changes`, `ai_edited`.
+  `url` is the picture exactly as the app will show it, `source_url` the
+  original. The panel shows photos from `upload.wikimedia.org`,
+  `live.staticflickr.com`, `pd.w.org` and `raw.githubusercontent.com` only.
+- `new_kitchen`: `id`, `name` and `short_name`, when the catalog lacks the
+  recipe's kitchen
 - `source`: the recipe's `name`, `url` and `license`
 - `optional_ingredients`: ids the dish can be cooked without (a proposal)
 

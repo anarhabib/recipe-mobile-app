@@ -6,10 +6,11 @@ import * as food from './queue_food.js';
 const card = (title, ...children) =>
   el('section', { className: 'card fields' }, el('h2', {}, title), ...children);
 
-function details(recipe) {
+function details(recipe, kitchens) {
   return card(
     'Əsas',
     ...localized('Ad', recipe, 'title'),
+    choice('Mətbəx', recipe, 'kitchen_id', kitchens),
     field('Vaxt (dəq)', recipe, 'time_minutes', { isNumber: true }),
     field('Porsiya', recipe, 'servings', { isNumber: true }),
     choice('Çətinlik', recipe, 'difficulty', food.difficulties),
@@ -123,17 +124,18 @@ function credits(payload) {
       'Şəkil',
       field('Şəklin ünvanı (https)', payload.photo, 'url'),
       field('Müəllif', payload.photo, 'author'),
+      field('Şəkildə nə dəyişdirilib', payload.photo, 'changes'),
       field('Lisenziya', payload.photo, 'license'),
       field('Orijinal link (https)', payload.photo, 'source_url'),
     ),
   ];
 }
 
-export function editView(payload, byId) {
+export function editView(payload, { byId, kitchens }) {
   const box = el('div', { className: 'detail' });
   const redraw = () =>
     box.replaceChildren(
-      details(payload.recipe),
+      details(payload.recipe, kitchens),
       ingredients(payload.recipe, byId, redraw),
       ...newIngredients(payload),
       ...steps(payload.recipe, redraw),

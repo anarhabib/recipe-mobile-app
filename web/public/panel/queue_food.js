@@ -57,6 +57,16 @@ const columns = [
 
 let catalog;
 
+/** Kitchen names by id: the catalog's, and this recipe's new one. */
+export async function kitchensOf(payload) {
+  const all = await rows('kitchens', 'id,name');
+  const names = Object.fromEntries(all.map(({ id, name }) => [id, name.az]));
+  const fresh = payload.new_kitchen;
+  if (fresh && !names[fresh.id]) names[fresh.id] = `${fresh.name?.az} (yeni)`;
+
+  return names;
+}
+
 /** The catalog's ingredients and the new ones of this recipe, by id. */
 export async function foodOf(payload) {
   catalog ??= await rows('ingredients', columns);

@@ -12,7 +12,7 @@ function stepOf(item) {
   return item.recipe_status === 'approved' ? 'photo' : 'recipe';
 }
 
-function head(item, part) {
+function head(item, part, kitchens) {
   const { recipe } = item.payload;
   const stepper = el(
     'div',
@@ -22,6 +22,7 @@ function head(item, part) {
   );
   const facts = [
     recipe.title?.en,
+    `Mətbəx: ${kitchens[recipe.kitchen_id] ?? recipe.kitchen_id}`,
     food.difficulties[recipe.difficulty],
     ...(recipe.diets ?? []).map((diet) => food.diets[diet] ?? diet),
   ];
@@ -39,7 +40,7 @@ function head(item, part) {
   );
 }
 
-function editor(item, byId, reload, close) {
+function editor(item, lookups, reload, close) {
   const draft = structuredClone(item.payload);
   const failed = el('p', { className: 'problem' });
   const save = async () => {
@@ -54,7 +55,7 @@ function editor(item, byId, reload, close) {
   };
 
   return [
-    editView(draft, byId),
+    editView(draft, lookups),
     failed,
     el('div', { className: 'actions bar' }, button('Ləğv et', close), button('Yadda saxla', save, true)),
   ];
@@ -75,13 +76,16 @@ export async function detail(id, { reload, isEditing, setEditing }) {
   const item = await call('admin_queue_item', { p_id: id });
   if (!item) return [];
   const byId = await food.foodOf(item.payload);
+  const kitchens = await food.kitchensOf(item.payload);
   const part = stepOf(item);
   const edit = (value) => () => {
     setEditing(value);
     reload();
   };
   if (isEditing) {
-    return [head(item, part), ...editor(item, byId, reload, edit(false))];
+    const lookups = { byId, kitchens };
+
+    return [head(item, part, kitchens), ...editor(item, lookups, reload, edit(false))];
   }
 
   const problem = food.problems[item[`${part}_problem`]];
@@ -91,7 +95,7 @@ export async function detail(id, { reload, isEditing, setEditing }) {
       : [...recipeView(item.payload, byId, language), ...photoView(item.payload)];
 
   return [
-    head(item, part),
+    head(item, part, kitchens),
     item.note ? el('p', { className: 'card' }, `Qeydin: ${item.note}`) : null,
     problem ? el('p', { className: 'card warnbox' }, problem) : null,
     el('div', { className: 'actions start' }, button('Redaktə et', edit(true))),
