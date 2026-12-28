@@ -5,12 +5,13 @@ import 'package:nush/core/errors/result.dart';
 import 'package:nush/core/storage/memory_local_store.dart';
 import 'package:nush/core/storage/store_key.dart';
 import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
+import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
+import 'package:nush/features/nutrition/presentation/screens/own_meal_screen.dart';
 import 'package:nush/features/pantry/presentation/screens/pantry_screen.dart';
 
 import '../../../app/fake_food_ai.dart';
 import '../../../app/open_app.dart';
-import '../../recipes/presentation/screens/discover_test_helpers.dart'
-    show pickChip;
 import '../../recipes/presentation/screens/recipe_detail_test_helpers.dart';
 import 'food_ai_test_helpers.dart';
 
@@ -47,46 +48,28 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('an idea shows our numbers and is saved to my meals', (
+  testWidgets('a food we do not have is named before the own meal', (
     tester,
   ) async {
-    final phone = phoneWithEggs();
-    final ai = FakeFoodAi(ideaAnswer: const Ok(idea));
-    setScreen(tester, const Size(390, 844));
-    await openWithAi(tester, AppRoute.discover, ai, store: phone);
-    await pickChip(tester, 'Evdəkilərdən');
-    await tapText(tester, 'AI ideyası');
+    const sushi = PlateGuess(
+      recipeId: null,
+      portion: 1,
+      name: 'Suşi',
+      lines: [GuessedLine(ingredientId: 'eggs', grams: 50)],
+      missing: ['Nori'],
+    );
+    setScreen(tester, const Size(360, 640));
+    final ai = FakeFoodAi(plateAnswer: const Ok(sushi));
+    await openWithAi(tester, AppRoute.platePhoto, ai);
+    await tapText(tester, 'Şəkil çək');
 
-    expect(find.text('Tavada toyuq'), findsOneWidget);
-    // Two eggs and 10 g of butter for two: (143 + 71.7) / 2.
-    expect(find.bySemanticsLabel('107 kkal'), findsOneWidget);
-    expect(find.text('Evdə yoxdur'), findsOneWidget);
-    expect(ai.asked, 1);
+    expect(find.text('Nori'), findsOneWidget);
+    expect(find.text('Bunlar siyahımızda yoxdur'), findsOneWidget);
+    expect(find.byType(OwnMealScreen), findsNothing);
 
-    await tapText(tester, 'Başqa ideya');
-    expect(ai.asked, 2);
+    await tapText(tester, 'Davam et');
 
-    await tapText(tester, 'Yeməklərimə yaz');
-    expect(phone.read(StoreKey.ownMeals), contains('Tavada toyuq'));
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets('an idea with an allergen of the user is held back', (
-    tester,
-  ) async {
-    final phone = MemoryLocalStore({
-      StoreKey.pantry: '["eggs"]',
-      StoreKey.foodPreferences: '{"allergens":["milk"]}',
-    });
-    final ai = FakeFoodAi(ideaAnswer: const Ok(idea));
-    setScreen(tester, const Size(390, 844));
-    await openWithAi(tester, AppRoute.pantryIdea, ai, store: phone);
-
-    expect(ai.avoided, contains('butter'));
-    expect(ai.avoided, isNot(contains('eggs')));
-    expect(find.text('Tavada toyuq'), findsNothing);
-    expect(find.text('Başqa ideya'), findsOneWidget);
+    expect(find.byType(OwnMealScreen), findsOneWidget);
   });
 
   for (final language in ['az', 'ru', 'en']) {
@@ -97,11 +80,10 @@ void main() {
       final ai = FakeFoodAi(
         plateAnswer: const Ok(plov),
         fridgeAnswer: const Ok(FridgeScan(seenIds: {'eggs', 'tomato'})),
-        ideaAnswer: const Ok(idea),
       );
       await openWithAi(
         tester,
-        AppRoute.pantryIdea,
+        AppRoute.platePhoto,
         ai,
         store: phoneWithEggs(),
         language: language,
@@ -124,7 +106,7 @@ void main() {
         await tapText(tester, button);
         expect(tester.takeException(), isNull);
       }
-      expect(ai.asked, 3);
+      expect(ai.asked, 2);
     });
   }
 }

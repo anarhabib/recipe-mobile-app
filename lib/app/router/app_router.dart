@@ -14,7 +14,6 @@ import 'package:nush/core/widgets/cover_page.dart';
 import 'package:nush/core/widgets/light_theme_scope.dart';
 import 'package:nush/features/basket/presentation/screens/basket_screen.dart';
 import 'package:nush/features/food_ai/presentation/screens/fridge_photo_screen.dart';
-import 'package:nush/features/food_ai/presentation/screens/pantry_idea_screen.dart';
 import 'package:nush/features/food_ai/presentation/screens/plate_photo_screen.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
 import 'package:nush/features/nutrition/presentation/screens/body_screen.dart';
@@ -39,6 +38,7 @@ import 'package:nush/features/recipes/presentation/screens/search_screen.dart';
 import 'package:nush/features/stories/presentation/screens/cooked_share_screen.dart';
 import 'package:nush/features/stories/presentation/screens/day_share_screen.dart';
 import 'package:nush/features/stories/presentation/screens/recipe_share_screen.dart';
+import 'package:nush/features/today/presentation/screens/today_picks_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -138,7 +138,7 @@ GoRouter appRouter(Ref ref) {
       ...communityPages,
       pageAbove(AppRoute.platePhoto, const PlatePhotoScreen()),
       pageAbove(AppRoute.fridgePhoto, const FridgePhotoScreen()),
-      pageAbove(AppRoute.pantryIdea, const PantryIdeaScreen()),
+      pageAbove(AppRoute.todayPicks, const TodayPicksScreen()),
       pageAbove(AppRoute.weekMenu, const WeekMenuScreen()),
       pageAbove(AppRoute.signIn, const SignInScreen()),
       pageAbove(AppRoute.pickHandle, const PickHandleScreen()),

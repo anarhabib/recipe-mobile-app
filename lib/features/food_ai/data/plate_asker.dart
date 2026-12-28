@@ -58,7 +58,7 @@ class PlateAsker {
     final lines = GuessedLines.toOwnMeal(guess.lines, {
       for (final ingredient in ingredients) ingredient.id: ingredient,
     });
-    if (matches.isEmpty && lines.isEmpty) {
+    if (matches.isEmpty && lines.isEmpty && guess.missing.isEmpty) {
       return const Err(FoodAiFailure(FoodAiProblem.notFound));
     }
 
@@ -66,6 +66,7 @@ class PlateAsker {
       PlateAnswer(
         recipe: matches.firstOrNull,
         portion: guess.portion,
+        missing: guess.missing,
         // Hidden: one day's plate would only fill up "My meals".
         meal: OwnMeal(
           id: _newId(),

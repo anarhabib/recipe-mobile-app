@@ -40,13 +40,13 @@ When you share a recipe with followers, your phone itself looks whether there is
 
 ## Features that use AI
 
-If you let AI look at a photo of your plate or fridge, that photo is sent to Google's Gemini service. If you ask for a meal idea from what is at home, only the list of foods is sent. Your name, email and location aren't sent, and we don't keep the photo. We only count how often you use it in a day, and keep those counts for about 30 days.
+If you let AI look at a photo of your plate or fridge, that photo is sent to Google's Gemini service. Your name, email and location aren't sent, and we don't keep the photo. We only count how often you use it in a day, and keep those counts for about 30 days.
 
 Google may use what is sent to improve its services, and people may look at it. So keep people, documents and anything personal out of the photo. These features are only for people aged 18 or over. If you don't use them, nothing goes to Google.
 
 ## What you send without a name
 
-What you write in "Give feedback" and "Not in the list?" isn't linked to your account. Please don't write your name or contact details there.
+What you write in "Give feedback", "Not in the list?" and "I want this dish" isn't linked to your account. Please don't write your name or contact details there.
 
 ## Where the data is
 

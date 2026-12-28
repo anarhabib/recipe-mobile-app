@@ -8,7 +8,6 @@ import 'package:nush/core/errors/result.dart';
 import 'package:nush/core/utils/jpeg_metadata.dart';
 import 'package:nush/features/food_ai/data/food_answers.dart';
 import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
-import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -42,23 +41,6 @@ class SupabaseFoodAiRepository implements FoodAiRepository {
   @override
   Future<Result<FridgeScan>> fridge(Uint8List photo) {
     return _askWithPhoto('fridge_photo', photo, FoodAnswers.fridge);
-  }
-
-  @override
-  Future<Result<MealIdea>> idea(
-    Set<String> atHomeIds, {
-    required String languageCode,
-    Set<String> avoidIds = const {},
-  }) {
-    return _ask(
-      'pantry_idea',
-      {
-        'ingredient_ids': atHomeIds.toList(),
-        if (avoidIds.isNotEmpty) 'avoid_ids': avoidIds.toList(),
-      },
-      FoodAnswers.idea,
-      languageCode: languageCode,
-    );
   }
 
   /// The place and time that a camera writes into a photo stay on the phone.

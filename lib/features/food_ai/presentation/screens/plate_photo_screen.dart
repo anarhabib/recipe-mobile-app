@@ -12,6 +12,7 @@ import 'package:nush/features/food_ai/data/plate_asker.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_answer.dart';
 import 'package:nush/features/food_ai/presentation/widgets/ai_photo_page.dart';
 import 'package:nush/features/food_ai/presentation/widgets/plate_dish.dart';
+import 'package:nush/features/food_ai/presentation/widgets/plate_missing.dart';
 import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
 import 'package:nush/features/nutrition/data/meal_log_store.dart';
 import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
@@ -27,6 +28,9 @@ class PlatePhotoScreen extends ConsumerStatefulWidget {
 }
 
 class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
+  /// The answer whose dish the user said no to.
+  PlateAnswer? _notTheDish;
+
   void _close() {
     if (context.canPop()) return context.pop();
 
@@ -39,7 +43,10 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
         .read(plateAskerProvider)
         .ask(photo, languageCode: languageCode);
 
-    if (result case Ok(value: PlateAnswer(recipe: null, :final meal))) {
+    // With a food we don't have, the user reads about it here first.
+    if (result case Ok(
+      value: PlateAnswer(recipe: null, :final meal, missing: []),
+    )) {
       if (mounted) _openMeal(meal);
     }
 
@@ -50,6 +57,32 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
   /// user puts the meal together by hand.
   void _openMeal([OwnMeal? draft]) {
     context.pushReplacementNamed(AppRoute.ownMeal.name, extra: draft);
+  }
+
+  void _reject(PlateAnswer answer) {
+    if (answer.missing.isEmpty) return _openMeal(answer.meal);
+
+    setState(() => _notTheDish = answer);
+  }
+
+  Widget _answer(PlateAnswer answer, String languageCode) {
+    final recipe = answer.recipe;
+    if (recipe != null && answer != _notTheDish) {
+      return PlateDish(
+        recipe: recipe,
+        portion: answer.portion,
+        languageCode: languageCode,
+        onLog: (portion) => _log(recipe.id, portion),
+        onOther: () => _reject(answer),
+      );
+    }
+    // The own meal page is already opening.
+    if (answer.missing.isEmpty) return const SizedBox.shrink();
+
+    return PlateMissing(
+      names: answer.missing,
+      onContinue: () => _openMeal(answer.meal),
+    );
   }
 
   void _log(String recipeId, double portion) {
@@ -83,17 +116,7 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
       onBack: _close,
       manualLabel: texts.platePhotoManual,
       onManual: _openMeal,
-      answerBuilder: (answer, _, _) => switch (answer.recipe) {
-        final recipe? => PlateDish(
-          recipe: recipe,
-          portion: answer.portion,
-          languageCode: languageCode,
-          onLog: (portion) => _log(recipe.id, portion),
-          onOther: () => _openMeal(answer.meal),
-        ),
-        // The own meal page is already opening.
-        null => const SizedBox.shrink(),
-      },
+      answerBuilder: (answer, _, _) => _answer(answer, languageCode),
     );
   }
 }

@@ -96,4 +96,7 @@ enum StoreKey {
   syncedGoals,
   syncedOwnMeals,
   syncedOwnRecipes,
+
+  /// The dishes suggested for a day, as JSON.
+  todayPicks,
 }

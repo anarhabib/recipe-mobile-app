@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:nush/core/errors/result.dart';
 import 'package:nush/core/storage/memory_local_store.dart';
 import 'package:nush/features/recipes/data/repositories/supabase_recipe_repository.dart';
 import 'package:nush/features/recipes/data/sources/recipe_remote_source.dart';
+import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/repositories/recipe_repository.dart';
 
 /// Ten recipes whose names, order and numbers the tests rely on.
@@ -19,6 +21,13 @@ const _testRecipeIds = [
   'red-lentil-soup',
   'menemen',
 ];
+
+/// Every recipe of [seededRecipeRepository].
+Future<List<Recipe>> seededRecipes() async {
+  final result = await seededRecipeRepository().recipes();
+
+  return (result as Ok<List<Recipe>>).value;
+}
 
 /// [_testRecipeIds] from the real seed, with every ingredient of both seed
 /// files, read straight from disk instead of the server. The other recipes

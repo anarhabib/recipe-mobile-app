@@ -2723,6 +2723,78 @@
   "@plateDishOther": {
     "description": "Under the main button. Opens the ingredients the AI saw."
   },
+  "plateMissingTitle": "Bunlar siyahımızda yoxdur",
+  "@plateMissingTitle": {
+    "description": "Heading over foods on a photographed plate that the app has no data for."
+  },
+  "plateMissingNote": "Kaloriyə daxil deyil. Əvəzini özün seçib əlavə edə bilərsən.",
+  "@plateMissingNote": {
+    "description": "Under those names."
+  },
+  "plateMissingContinue": "Davam et",
+  "@plateMissingContinue": {
+    "description": "Button that opens the own meal page."
+  },
+  "todayRow": "Bu gün sənə uyğun",
+  "@todayRow": {
+    "description": "Row on Discover that opens the three dishes of the day."
+  },
+  "todayRowText": "Hədəfinə və evdəkilərə görə 3 yemək",
+  "@todayRowText": {
+    "description": "Under that title."
+  },
+  "todayLight": "Bu gün",
+  "@todayLight": {
+    "description": "First line of the page title."
+  },
+  "todayBold": "sənə uyğun",
+  "@todayBold": {
+    "description": "Second line of the page title."
+  },
+  "todayNote": "Gündəlik hədəfinə, tez işlədilməli ərzağa və son günlər yediyinə görə seçilib.",
+  "@todayNote": {
+    "description": "Why these dishes."
+  },
+  "todayFreeNote": "Gündə 1 təklif pulsuzdur. Nush Plus-da daha çoxdur.",
+  "@todayFreeNote": {
+    "description": "For users without Plus."
+  },
+  "todayAnother": "Başqa 3 yemək",
+  "@todayAnother": {
+    "description": "Plus button that shows other dishes."
+  },
+  "todayEmpty": "Sənə uyğun resept tapmadıq.",
+  "@todayEmpty": {
+    "description": "When no recipe is safe to suggest."
+  },
+  "todayWant": "Bu yeməyi istəyirəm",
+  "@todayWant": {
+    "description": "Button that asks us to add a dish."
+  },
+  "todayFailed": "Reseptlər yüklənmədi.",
+  "@todayFailed": {
+    "description": "When the recipes could not be loaded."
+  },
+  "todayRetry": "Yenidən yoxla",
+  "@todayRetry": {
+    "description": "Button under that."
+  },
+  "dishRequestTitle": "Hansı yeməyi istəyirsən?",
+  "@dishRequestTitle": {
+    "description": "Heading of the sheet."
+  },
+  "dishRequestName": "Yeməyin adı",
+  "@dishRequestName": {
+    "description": "Label of the field."
+  },
+  "dishRequestSentTitle": "Göndərildi",
+  "@dishRequestSentTitle": {
+    "description": "Title of the message after sending."
+  },
+  "dishRequestSentText": "İstəyini aldıq, yoxlayacağıq.",
+  "@dishRequestSentText": {
+    "description": "Under that title."
+  },
   "fridgePhoto": "Soyuducunun şəkli",
   "@fridgePhoto": {
     "description": "Row on My pantry."
@@ -2784,70 +2856,6 @@
       "count": {
         "type": "int",
         "example": "7"
-      }
-    }
-  },
-  "ideaRow": "AI ideyası",
-  "@ideaRow": {
-    "description": "Row on Discover under the recipes from the pantry."
-  },
-  "ideaRowText": "Evdəkilərdən yeni bir yemək",
-  "@ideaRowText": {
-    "description": "Under AI idea."
-  },
-  "ideaLight": "Evdəkilərdən",
-  "@ideaLight": {
-    "description": "First, light line of the idea page."
-  },
-  "ideaBold": "bir ideya",
-  "@ideaBold": {
-    "description": "Second, bold line of the idea page."
-  },
-  "ideaLooking": "Evdəkilərdən yemək fikirləşirəm",
-  "@ideaLooking": {
-    "description": "While the AI thinks."
-  },
-  "ideaIngredients": "{count, plural, other{{count} porsiya üçün}}",
-  "@ideaIngredients": {
-    "description": "Over the ingredients of the idea.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
-  "ideaToBuy": "Evdə yoxdur",
-  "@ideaToBuy": {
-    "description": "Under an ingredient that has to be bought."
-  },
-  "ideaSteps": "Necə bişirilir",
-  "@ideaSteps": {
-    "description": "Over the steps of the idea."
-  },
-  "ideaNote": "Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.",
-  "@ideaNote": {
-    "description": "Under the steps of the idea."
-  },
-  "ideaSave": "Yeməklərimə yaz",
-  "@ideaSave": {
-    "description": "Button that saves the idea as an own meal."
-  },
-  "ideaAnother": "Başqa ideya",
-  "@ideaAnother": {
-    "description": "Asks the AI again."
-  },
-  "ideaSavedTitle": "Yadda saxlandı",
-  "@ideaSavedTitle": {
-    "description": "Toast title after saving the idea."
-  },
-  "ideaSavedText": "“{meal}” öz yeməklərindədir.",
-  "@ideaSavedText": {
-    "description": "Toast text after saving the idea.",
-    "placeholders": {
-      "meal": {
-        "type": "String",
-        "example": "Tavada toyuq"
       }
     }
   },

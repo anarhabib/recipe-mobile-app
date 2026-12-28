@@ -2073,6 +2073,63 @@ class AppLocalizationsAz extends AppLocalizations {
   String get plateDishOther => 'Başqa yeməkdir';
 
   @override
+  String get plateMissingTitle => 'Bunlar siyahımızda yoxdur';
+
+  @override
+  String get plateMissingNote =>
+      'Kaloriyə daxil deyil. Əvəzini özün seçib əlavə edə bilərsən.';
+
+  @override
+  String get plateMissingContinue => 'Davam et';
+
+  @override
+  String get todayRow => 'Bu gün sənə uyğun';
+
+  @override
+  String get todayRowText => 'Hədəfinə və evdəkilərə görə 3 yemək';
+
+  @override
+  String get todayLight => 'Bu gün';
+
+  @override
+  String get todayBold => 'sənə uyğun';
+
+  @override
+  String get todayNote =>
+      'Gündəlik hədəfinə, tez işlədilməli ərzağa və son günlər yediyinə görə seçilib.';
+
+  @override
+  String get todayFreeNote =>
+      'Gündə 1 təklif pulsuzdur. Nush Plus-da daha çoxdur.';
+
+  @override
+  String get todayAnother => 'Başqa 3 yemək';
+
+  @override
+  String get todayEmpty => 'Sənə uyğun resept tapmadıq.';
+
+  @override
+  String get todayWant => 'Bu yeməyi istəyirəm';
+
+  @override
+  String get todayFailed => 'Reseptlər yüklənmədi.';
+
+  @override
+  String get todayRetry => 'Yenidən yoxla';
+
+  @override
+  String get dishRequestTitle => 'Hansı yeməyi istəyirsən?';
+
+  @override
+  String get dishRequestName => 'Yeməyin adı';
+
+  @override
+  String get dishRequestSentTitle => 'Göndərildi';
+
+  @override
+  String get dishRequestSentText => 'İstəyini aldıq, yoxlayacağıq.';
+
+  @override
   String get fridgePhoto => 'Soyuducunun şəkli';
 
   @override
@@ -2125,55 +2182,6 @@ class AppLocalizationsAz extends AppLocalizations {
       other: '$count məhsul evdəkilərə yazıldı.',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get ideaRow => 'AI ideyası';
-
-  @override
-  String get ideaRowText => 'Evdəkilərdən yeni bir yemək';
-
-  @override
-  String get ideaLight => 'Evdəkilərdən';
-
-  @override
-  String get ideaBold => 'bir ideya';
-
-  @override
-  String get ideaLooking => 'Evdəkilərdən yemək fikirləşirəm';
-
-  @override
-  String ideaIngredients(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count porsiya üçün',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ideaToBuy => 'Evdə yoxdur';
-
-  @override
-  String get ideaSteps => 'Necə bişirilir';
-
-  @override
-  String get ideaNote =>
-      'Bu yeməyi AI fikirləşib, biz bişirib yoxlamamışıq. Əti, toyuğu, balığı və yumurtanı tam bişir. Addımlar yalnız burada görünür.';
-
-  @override
-  String get ideaSave => 'Yeməklərimə yaz';
-
-  @override
-  String get ideaAnother => 'Başqa ideya';
-
-  @override
-  String get ideaSavedTitle => 'Yadda saxlandı';
-
-  @override
-  String ideaSavedText(String meal) {
-    return '“$meal” öz yeməklərindədir.';
   }
 
   @override

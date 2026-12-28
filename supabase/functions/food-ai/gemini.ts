@@ -14,7 +14,7 @@ const defaultModels = 'gemini-3.8-flash,gemini-3.5-flash-lite';
  * never saved or logged. */
 export async function askGemini(
   question: Question,
-  photo: Uint8Array | null,
+  photo: Uint8Array,
 ): Promise<unknown> {
   const key = Deno.env.get('GEMINI_API_KEY');
   if (!key) {
@@ -32,13 +32,13 @@ export async function askGemini(
   throw new Problem('busy');
 }
 
-function requestOf(question: Question, photo: Uint8Array | null) {
-  const picture = photo === null ? [] : [{
+function requestOf(question: Question, photo: Uint8Array) {
+  const picture = {
     inlineData: { mimeType: 'image/jpeg', data: encodeBase64(photo) },
-  }];
+  };
 
   return {
-    contents: [{ parts: [...picture, { text: question.text }] }],
+    contents: [{ parts: [picture, { text: question.text }] }],
     generationConfig: {
       responseFormat: {
         text: { mimeType: 'APPLICATION_JSON', schema: question.schema },

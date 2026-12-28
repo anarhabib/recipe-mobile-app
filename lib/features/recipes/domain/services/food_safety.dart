@@ -16,7 +16,7 @@ abstract final class FoodSafety {
     );
   }
 
-  /// [isUnchecked] is for dishes that a person or the AI wrote.
+  /// [isUnchecked] is for dishes that a person wrote.
   static FoodCheck checkIngredients(
     Iterable<Ingredient> ingredients,
     FoodPreferences preferences, {
@@ -44,25 +44,6 @@ abstract final class FoodSafety {
           picked.isNotEmpty && ingredients.any((it) => it.allergens == null),
       isUnchecked: picked.isNotEmpty && isUnchecked,
     );
-  }
-
-  /// Whether an AI idea with [check] is held back. Every idea is unchecked,
-  /// so here only a "may contain" counts as doubt.
-  static bool holdsBack(FoodCheck check, FoodPreferences preferences) {
-    if (check.isExcluded) return true;
-
-    return preferences.hidesUncertain && check.mayContain.isNotEmpty;
-  }
-
-  /// The ids of the [ingredients] that no AI idea may use.
-  static Set<String> avoidedIds(
-    Iterable<Ingredient> ingredients,
-    FoodPreferences preferences,
-  ) {
-    return {
-      for (final it in ingredients)
-        if (holdsBack(checkIngredients([it], preferences), preferences)) it.id,
-    };
   }
 
   /// The ingredient to cook without, when that alone takes away everything

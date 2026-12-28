@@ -2204,6 +2204,63 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plateDishOther => 'Это другое блюдо';
 
   @override
+  String get plateMissingTitle => 'Этого нет в нашем списке';
+
+  @override
+  String get plateMissingNote =>
+      'В калории это не входит. Замену можно выбрать и добавить самому.';
+
+  @override
+  String get plateMissingContinue => 'Продолжить';
+
+  @override
+  String get todayRow => 'Подобрано на сегодня';
+
+  @override
+  String get todayRowText => '3 блюда по вашей цели и запасам';
+
+  @override
+  String get todayLight => 'Сегодня';
+
+  @override
+  String get todayBold => 'для вас';
+
+  @override
+  String get todayNote =>
+      'Подобрано по дневной цели, продуктам, которые пора использовать, и тому, что вы ели.';
+
+  @override
+  String get todayFreeNote =>
+      'Одна подборка в день бесплатно. В Nush Plus больше.';
+
+  @override
+  String get todayAnother => 'Другие 3 блюда';
+
+  @override
+  String get todayEmpty => 'Мы не нашли подходящий рецепт.';
+
+  @override
+  String get todayWant => 'Хочу это блюдо';
+
+  @override
+  String get todayFailed => 'Рецепты не загрузились.';
+
+  @override
+  String get todayRetry => 'Повторить';
+
+  @override
+  String get dishRequestTitle => 'Какое блюдо вы хотите?';
+
+  @override
+  String get dishRequestName => 'Название блюда';
+
+  @override
+  String get dishRequestSentTitle => 'Отправлено';
+
+  @override
+  String get dishRequestSentText => 'Мы получили вашу просьбу и проверим её.';
+
+  @override
   String get fridgePhoto => 'Фото холодильника';
 
   @override
@@ -2263,58 +2320,6 @@ class AppLocalizationsRu extends AppLocalizations {
       one: '$count продукт теперь в списке «Есть дома».',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get ideaRow => 'Идея от ИИ';
-
-  @override
-  String get ideaRowText => 'Новое блюдо из того, что есть дома';
-
-  @override
-  String get ideaLight => 'Из того, что есть,';
-
-  @override
-  String get ideaBold => 'идея';
-
-  @override
-  String get ideaLooking => 'Придумываю блюдо из того, что есть';
-
-  @override
-  String ideaIngredients(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'На $count порции',
-      many: 'На $count порций',
-      few: 'На $count порции',
-      one: 'На $count порцию',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ideaToBuy => 'Нет дома';
-
-  @override
-  String get ideaSteps => 'Как готовить';
-
-  @override
-  String get ideaNote =>
-      'Это блюдо придумал ИИ, мы его не готовили. Мясо, птицу, рыбу и яйца доводите до полной готовности. Шаги видны только здесь.';
-
-  @override
-  String get ideaSave => 'Сохранить в мои блюда';
-
-  @override
-  String get ideaAnother => 'Другая идея';
-
-  @override
-  String get ideaSavedTitle => 'Сохранено';
-
-  @override
-  String ideaSavedText(String meal) {
-    return '«$meal» теперь в ваших блюдах.';
   }
 
   @override

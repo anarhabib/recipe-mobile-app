@@ -509,6 +509,78 @@
   "platePortionLess": "Half a serving less",
   "platePortionMore": "Half a serving more",
   "plateDishOther": "It's another dish",
+  "plateMissingTitle": "These aren't in our list",
+  "@plateMissingTitle": {
+    "description": "Heading over foods on a photographed plate that the app has no data for."
+  },
+  "plateMissingNote": "They aren't in the calories. You can pick what to add instead.",
+  "@plateMissingNote": {
+    "description": "Under those names."
+  },
+  "plateMissingContinue": "Continue",
+  "@plateMissingContinue": {
+    "description": "Button that opens the own meal page."
+  },
+  "todayRow": "Picked for you today",
+  "@todayRow": {
+    "description": "Row on Discover that opens the three dishes of the day."
+  },
+  "todayRowText": "3 dishes for your goal and pantry",
+  "@todayRowText": {
+    "description": "Under that title."
+  },
+  "todayLight": "Today,",
+  "@todayLight": {
+    "description": "First line of the page title."
+  },
+  "todayBold": "for you",
+  "@todayBold": {
+    "description": "Second line of the page title."
+  },
+  "todayNote": "Picked for your daily goal, what should be used soon and what you ate lately.",
+  "@todayNote": {
+    "description": "Why these dishes."
+  },
+  "todayFreeNote": "One suggestion a day is free. Nush Plus has more.",
+  "@todayFreeNote": {
+    "description": "For users without Plus."
+  },
+  "todayAnother": "3 other dishes",
+  "@todayAnother": {
+    "description": "Plus button that shows other dishes."
+  },
+  "todayEmpty": "We found no recipe that suits you.",
+  "@todayEmpty": {
+    "description": "When no recipe is safe to suggest."
+  },
+  "todayWant": "I want this dish",
+  "@todayWant": {
+    "description": "Button that asks us to add a dish."
+  },
+  "todayFailed": "The recipes didn't load.",
+  "@todayFailed": {
+    "description": "When the recipes could not be loaded."
+  },
+  "todayRetry": "Try again",
+  "@todayRetry": {
+    "description": "Button under that."
+  },
+  "dishRequestTitle": "Which dish do you want?",
+  "@dishRequestTitle": {
+    "description": "Heading of the sheet."
+  },
+  "dishRequestName": "Name of the dish",
+  "@dishRequestName": {
+    "description": "Label of the field."
+  },
+  "dishRequestSentTitle": "Sent",
+  "@dishRequestSentTitle": {
+    "description": "Title of the message after sending."
+  },
+  "dishRequestSentText": "We got your request and we'll look at it.",
+  "@dishRequestSentText": {
+    "description": "Under that title."
+  },
   "fridgePhoto": "Photo of the fridge",
   "fridgePhotoText": "AI names the foods, you confirm them",
   "fridgePhotoLight": "Photo of",
@@ -522,19 +594,6 @@
   "fridgeAdd": "{count, plural, one{Add {count} food} other{Add {count} foods}}",
   "fridgeAddedTitle": "Added",
   "fridgeAddedText": "{count, plural, one{{count} food is now in your pantry.} other{{count} foods are now in your pantry.}}",
-  "ideaRow": "AI idea",
-  "ideaRowText": "A new meal from what is at home",
-  "ideaLight": "From your pantry,",
-  "ideaBold": "an idea",
-  "ideaLooking": "Thinking of a meal from what you have",
-  "ideaIngredients": "{count, plural, one{For {count} serving} other{For {count} servings}}",
-  "ideaToBuy": "Not at home",
-  "ideaSteps": "How to cook it",
-  "ideaNote": "AI thought up this meal, and we haven't cooked it. Cook meat, poultry, fish and eggs all the way through. The steps are shown only here.",
-  "ideaSave": "Save to my meals",
-  "ideaAnother": "Another idea",
-  "ideaSavedTitle": "Saved",
-  "ideaSavedText": "“{meal}” is in your own meals.",
   "aiLimitTitle": "Today's limit is used up",
   "aiLimitText": "AI will answer again tomorrow. Everything else works.",
   "aiNotFoundTitle": "I see no food",

@@ -5,12 +5,12 @@ import { withSupabase } from '@supabase/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { checkedAnswer } from './answers.ts';
-import { loadCatalog, without } from './catalog.ts';
+import { loadCatalog } from './catalog.ts';
 import { askGemini } from './gemini.ts';
 import { type Kind, kindOf, languageOf } from './kinds.ts';
 import { Problem, type ProblemCode } from './problem.ts';
 import { questionFor } from './questions.ts';
-import { readRequest } from './request.ts';
+import { readPhoto } from './request.ts';
 
 const defaultUserCap = 20;
 const defaultTotalCap = 200;
@@ -44,13 +44,13 @@ async function answer(
     throw new Problem('bad_request');
   }
 
-  const { photo, atHomeIds, avoidIds } = await readRequest(kind, request);
-  const catalog = without(await loadCatalog(admin), avoidIds);
+  const photo = await readPhoto(request);
+  const catalog = await loadCatalog(admin);
   // Last, so a broken request doesn't use up one of the user's turns.
   await takeTurn(admin, userId, kind);
 
   const language = languageOf(parameters.get('language'));
-  const question = questionFor(kind, catalog, language, atHomeIds);
+  const question = questionFor(kind, catalog, language);
 
   return checkedAnswer(kind, await askGemini(question, photo), catalog);
 }

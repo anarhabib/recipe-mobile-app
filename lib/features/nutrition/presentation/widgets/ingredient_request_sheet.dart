@@ -10,7 +10,19 @@ import 'package:nush/features/recipes/presentation/widgets/feedback_send_button.
 /// Asks which ingredient is missing. Pops with true once it is sent. When
 /// sending fails it stays open, so the name isn't lost.
 class IngredientRequestSheet extends StatefulWidget {
-  const new({required this.name, required this.onSend, super.key});
+  const new({
+    required this.name,
+    required this.onSend,
+    this.title,
+    this.label,
+    super.key,
+  });
+
+  /// What is asked, when it isn't an ingredient.
+  final String? title;
+
+  /// The field's label, when it isn't an ingredient.
+  final String? label;
 
   /// What the field starts with.
   final String name;
@@ -76,9 +88,16 @@ class _IngredientRequestSheetState extends State<IngredientRequestSheet> {
           const SheetGrab(),
           Semantics(
             header: true,
-            child: Text(texts.ingredientRequestTitle, style: AppTypography.h2),
+            child: Text(
+              widget.title ?? texts.ingredientRequestTitle,
+              style: AppTypography.h2,
+            ),
           ),
-          IngredientRequestField(controller: _name, onSubmitted: _send),
+          IngredientRequestField(
+            controller: _name,
+            onSubmitted: _send,
+            label: widget.label,
+          ),
           // Rebuilds only the button while the user types.
           ValueListenableBuilder(
             valueListenable: _name,

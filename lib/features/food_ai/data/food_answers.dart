@@ -1,23 +1,29 @@
 import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
 import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
-import 'package:nush/features/food_ai/domain/entities/meal_idea.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 
 /// Reads the answers of the Edge Function `food-ai`. Each gives null when
 /// the answer isn't in the shape that this app version knows.
 abstract final class FoodAnswers {
   static PlateGuess? plate(Object? json) {
-    if (json case {
-      'recipe_id': final String? recipeId,
-      'portion': final num portion,
-      'name': final String name,
-      'lines': final List<Object?> lines,
-    }) {
+    if (json
+        case final Map<Object?, Object?> json &&
+            {
+              'recipe_id': final String? recipeId,
+              'portion': final num portion,
+              'name': final String name,
+              'lines': final List<Object?> lines,
+            }) {
       return PlateGuess(
         recipeId: recipeId,
         portion: portion.toDouble(),
         name: name,
         lines: _linesOf(lines),
+        // An older function sends none.
+        missing: switch (json['missing']) {
+          final List<Object?> names => names.whereType<String>().toList(),
+          _ => const [],
+        },
       );
     }
 
@@ -33,24 +39,6 @@ abstract final class FoodAnswers {
           final List<Object?> unsure => unsure.whereType<String>().toSet(),
           _ => const {},
         },
-      );
-    }
-
-    return null;
-  }
-
-  static MealIdea? idea(Object? json) {
-    if (json case {
-      'name': final String name,
-      'servings': final int servings,
-      'lines': final List<Object?> lines,
-      'steps': final List<Object?> steps,
-    }) {
-      return MealIdea(
-        name: name,
-        servings: servings,
-        lines: _linesOf(lines),
-        steps: steps.whereType<String>().toList(),
       );
     }
 
