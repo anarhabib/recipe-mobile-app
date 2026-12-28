@@ -11,11 +11,7 @@ abstract class PlateAnswer with _$PlateAnswer {
     /// The dish of ours that it looks like, or null.
     required Recipe? recipe,
 
-    /// How much of [recipe] is on the plate, in servings.
-    required double portion,
-
-    /// The plate as a meal of ingredients, for when it isn't [recipe]. Not
-    /// saved yet.
+    /// The plate as a meal of ingredients, as judged. Not saved yet.
     required OwnMeal meal,
 
     /// Foods on the plate that [meal] leaves out, because we don't have them.

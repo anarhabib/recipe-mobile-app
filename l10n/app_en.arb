@@ -509,15 +509,16 @@
   "platePhotoManual": "Add it by hand",
   "platePhotoFoundLight": "Found in",
   "platePhotoFoundBold": "the photo",
-  "platePhotoNote": "The grams are guessed from the photo and can be 20–40% off. Check and correct them.",
-  "plateDishLight": "Is this",
-  "plateDishBold": "{dish}?",
-  "plateDishKcal": "kcal · servings: {servings}",
+  "ourPortion": "Our 1 serving",
+  "fixResult": "Fix result",
+  "fixResultTitle": "What is wrong?",
+  "fixResultHint": "For example: there is no sauce, there is yogurt.",
+  "fixResultSend": "Send",
+  "fixResultLooking": "Fixing it…",
   "platePortion": "How much you ate",
   "platePortionNote": "The portion is guessed from the photo",
   "platePortionLess": "Half a serving less",
   "platePortionMore": "Half a serving more",
-  "plateDishOther": "It's another dish",
   "plateMissingTitle": "These aren't in our list",
   "@plateMissingTitle": {
     "description": "Heading over foods on a photographed plate that the app has no data for."
@@ -1021,5 +1022,23 @@
   "allergyUnknown": "Allergen data is incomplete",
   "allergyUnchecked": "Read the text yourself: this recipe is not checked",
   "allergyCookWithout": "Cook without: {name}",
-  "allergyCookWithoutMore": "You can cook it without: {name}. Check the labels of the rest and use clean pots."
+  "allergyCookWithoutMore": "You can cook it without: {name}. Check the labels of the rest and use clean pots.",
+  "draftTotalGrams": "≈{grams} g",
+  "@draftTotalGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "ownMealSimilarTo": "Similar to {name}",
+  "@ownMealSimilarTo": { "placeholders": { "name": { "type": "String" } } },
+  "ownMealSwapIngredient": "{name}: swap",
+  "@ownMealSwapIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

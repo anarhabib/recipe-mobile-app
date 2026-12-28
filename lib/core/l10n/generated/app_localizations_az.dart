@@ -2078,21 +2078,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get platePhotoFoundBold => 'tapdıqlarım';
 
   @override
-  String get platePhotoNote =>
-      'Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.';
+  String get ourPortion => 'Bizim 1 porsiya';
 
   @override
-  String get plateDishLight => 'Bu yemək';
+  String get fixResult => 'Nəticəni düzəlt';
 
   @override
-  String plateDishBold(String dish) {
-    return '$dish?';
-  }
+  String get fixResultTitle => 'Nə səhvdir?';
 
   @override
-  String plateDishKcal(String servings) {
-    return 'kkal · $servings porsiya';
-  }
+  String get fixResultHint => 'Məsələn: sous yoxdur, qatıq var.';
+
+  @override
+  String get fixResultSend => 'Göndər';
+
+  @override
+  String get fixResultLooking => 'Düzəldirəm…';
 
   @override
   String get platePortion => 'Nə qədər yedin';
@@ -2105,9 +2106,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get platePortionMore => 'Yarım porsiya çox';
-
-  @override
-  String get plateDishOther => 'Başqa yeməkdir';
 
   @override
   String get plateMissingTitle => 'Bunlar siyahımızda yoxdur';
@@ -3338,5 +3336,20 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String allergyCookWithoutMore(String name) {
     return 'Bunsuz hazırlasan olar: $name. Qalan ərzaqların etiketini yoxla və təmiz qabda hazırla.';
+  }
+
+  @override
+  String draftTotalGrams(int grams) {
+    return '≈$grams q';
+  }
+
+  @override
+  String ownMealSimilarTo(String name) {
+    return '$name ilə oxşar';
+  }
+
+  @override
+  String ownMealSwapIngredient(String name) {
+    return '$name: əvəz et';
   }
 }

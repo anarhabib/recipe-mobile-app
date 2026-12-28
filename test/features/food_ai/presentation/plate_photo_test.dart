@@ -35,6 +35,13 @@ void main() {
     await tapText(tester, 'Şəkil çək');
   }
 
+  Future<void> tapOurServing(WidgetTester tester) async {
+    await tester.ensureVisible(find.textContaining('Bizim 1 porsiya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Bizim 1 porsiya'));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('without the switch there is no way in', (tester) async {
     await openApp(tester, route: AppRoute.diary);
     await tapText(tester, 'Əlavə et');
@@ -52,8 +59,8 @@ void main() {
     await takePlatePhoto(tester, FakeFoodAi(plateAnswer: const Ok(buckwheat)));
 
     expect(find.byType(OwnMealScreen), findsOneWidget);
-    expect(find.textContaining('tapdıqlarım'), findsOneWidget);
-    expect(find.text('Hamısı ≈447 kkal'), findsOneWidget);
+    expect(find.bySemanticsLabel('≈447 kkal'), findsOneWidget);
+    expect(find.text('Bizim 1 porsiya'), findsNothing);
 
     await tapText(tester, 'Gündəliyə əlavə et');
     expect(find.byType(DiaryScreen), findsOneWidget);
@@ -64,29 +71,53 @@ void main() {
     expect(find.text('Mənim yeməklərim'), findsNothing);
   });
 
-  testWidgets('our dish is logged with the portion the user sets', (
+  testWidgets('our serving comes in beside the plate, and back', (
     tester,
   ) async {
     await takePlatePhoto(tester, FakeFoodAi(plateAnswer: const Ok(plov)));
-    expect(find.textContaining('Şah plov?'), findsOneWidget);
-    expect(find.text('kkal · 1,5 porsiya'), findsOneWidget);
+    expect(find.byType(OwnMealScreen), findsOneWidget);
+    expect(find.text('≈10 q'), findsOneWidget);
+    expect(find.text('Kərə yağı'), findsOneWidget);
 
-    await tester.ensureVisible(find.bySemanticsLabel('Yarım porsiya az'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Yarım porsiya az'));
-    await tester.pumpAndSettle();
-    await tapText(tester, 'Gündəliyə əlavə et');
+    // Our plov is cooked with ghee, so the butter isn't counted beside it.
+    await tapOurServing(tester);
+    expect(find.text('≈10 q'), findsNothing);
+    expect(find.text('Kərə yağı'), findsNothing);
+    expect(find.text('Əridilmiş yağ'), findsOneWidget);
 
-    expect(find.byType(DiaryScreen), findsOneWidget);
-    expect(find.text('953 kkal'), findsOneWidget);
+    await tapOurServing(tester);
+    expect(find.text('≈10 q'), findsOneWidget);
+    expect(find.text('Kərə yağı'), findsOneWidget);
+    expect(find.text('Əridilmiş yağ'), findsNothing);
   });
 
-  testWidgets('"another dish" opens the ingredients', (tester) async {
+  testWidgets('an ingredient is swapped and keeps its weight', (tester) async {
     await takePlatePhoto(tester, FakeFoodAi(plateAnswer: const Ok(plov)));
-    await tapText(tester, 'Başqa yeməkdir');
+    await tester.ensureVisible(find.bySemanticsLabel('Kərə yağı: əvəz et'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Kərə yağı: əvəz et'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).last, 'qatıq');
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Qatıq');
 
-    expect(find.byType(OwnMealScreen), findsOneWidget);
-    expect(find.text('Kərə yağı'), findsOneWidget);
+    expect(find.text('Kərə yağı'), findsNothing);
+    expect(find.text('≈10 q'), findsOneWidget);
+  });
+
+  testWidgets('a written correction replaces the result', (tester) async {
+    final ai = FakeFoodAi(plateAnswer: const Ok(plov))
+      ..fixAnswer = const Ok(buckwheat);
+    await takePlatePhoto(tester, ai);
+
+    await tapText(tester, 'Nəticəni düzəlt');
+    await tester.enterText(find.byType(EditableText).last, 'qarabaşaqdır');
+    await tapText(tester, 'Göndər');
+
+    expect(ai.note, 'qarabaşaqdır');
+    expect(ai.asked, 2);
+    expect(find.bySemanticsLabel('≈447 kkal'), findsOneWidget);
+    expect(find.text('≈390 q'), findsOneWidget);
   });
 
   testWidgets('after the last turn the meal can be added by hand', (
@@ -113,6 +144,6 @@ void main() {
     ai.plateAnswer = const Ok(plov);
     await tapText(tester, 'Yenidən cəhd et');
     expect(ai.asked, 2);
-    expect(find.textContaining('Şah plov?'), findsOneWidget);
+    expect(find.byType(OwnMealScreen), findsOneWidget);
   });
 }

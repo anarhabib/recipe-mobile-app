@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:logging/logging.dart';
@@ -8,6 +9,7 @@ import 'package:nush/core/errors/result.dart';
 import 'package:nush/core/utils/jpeg_metadata.dart';
 import 'package:nush/features/food_ai/data/food_answers.dart';
 import 'package:nush/features/food_ai/domain/entities/fridge_scan.dart';
+import 'package:nush/features/food_ai/domain/entities/guessed_line.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_guess.dart';
 import 'package:nush/features/food_ai/domain/repositories/food_ai_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -33,6 +35,35 @@ class SupabaseFoodAiRepository implements FoodAiRepository {
     return _askWithPhoto(
       'plate_photo',
       photo,
+      FoodAnswers.plate,
+      languageCode: languageCode,
+    );
+  }
+
+  @override
+  Future<Result<PlateGuess>> fixPlate(
+    Uint8List photo, {
+    required String note,
+    required List<GuessedLine> lines,
+    required String languageCode,
+  }) async {
+    final clean = JpegMetadata.strip(photo);
+    if (clean == null) {
+      return const Err(DataFailure('The photo is not a JPEG'));
+    }
+
+    final body = {
+      'photo': base64Encode(clean),
+      'note': note,
+      'lines': [
+        for (final line in lines)
+          {'ingredient_id': line.ingredientId, 'grams': line.grams},
+      ],
+    };
+
+    return await _ask(
+      'plate_photo',
+      body,
       FoodAnswers.plate,
       languageCode: languageCode,
     );

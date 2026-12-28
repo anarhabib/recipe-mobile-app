@@ -3,7 +3,8 @@ import { assertEquals, assertThrows } from '@std/assert';
 import { checkedAnswer } from './answers.ts';
 import type { Catalog } from './catalog.ts';
 import { Problem } from './problem.ts';
-import { readPhoto } from './request.ts';
+import { questionFor } from './questions.ts';
+import { readAsked } from './request.ts';
 
 const catalog: Catalog = {
   ingredients: [
@@ -79,10 +80,10 @@ Deno.test('a fridge gives only what My pantry has, each once', () => {
 
 Deno.test('only a JPEG is read as a photo', async () => {
   const send = (body: BodyInit) =>
-    readPhoto(new Request('https://nush.test', { method: 'POST', body }));
+    readAsked(new Request('https://nush.test', { method: 'POST', body }));
 
   const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
-  assertEquals(await send(jpeg), jpeg);
+  assertEquals((await send(jpeg)).photo, jpeg);
   let code = '';
   await send('not a photo').catch((problem) => code = problem.code);
   assertEquals(code, 'bad_request');
@@ -100,4 +101,27 @@ Deno.test('a food we do not have is named, never swapped', () => {
 
   assertEquals(answer.lines, []);
   assertEquals(answer.missing, ['Nori']);
+});
+
+Deno.test('a correction carries the photo, the note and the lines', async () => {
+  const request = new Request('http://x', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      photo: btoa('\xff\xd8\xff\xe0'),
+      note: ' no sauce ',
+      lines: [{ ingredient_id: 'eggs', grams: 50.4 }],
+    }),
+  });
+
+  const { photo, fix } = await readAsked(request);
+
+  assertEquals(photo.length, 4);
+  assertEquals(fix, {
+    note: 'no sauce',
+    lines: [{ ingredient_id: 'eggs', grams: 50 }],
+  });
+  const { text } = questionFor('plate_photo', catalog, 'en', fix);
+  assertEquals(text.includes('eggs: 50 g'), true);
+  assertEquals(text.includes('"no sauce"'), true);
 });

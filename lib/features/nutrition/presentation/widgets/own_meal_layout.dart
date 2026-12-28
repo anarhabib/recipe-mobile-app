@@ -19,6 +19,10 @@ abstract final class OwnMealLayout {
   /// The sheet leaves the screen's top part free, so it reads as a sheet.
   static const sheetMaxShare = 0.86;
 
+  // The mark on a row with a similar ingredient.
+  static const noteIcon = 14.0;
+  static const markLine = 2.0;
+
   // The amount sheet.
   static const amountWidth = 64.0;
 }

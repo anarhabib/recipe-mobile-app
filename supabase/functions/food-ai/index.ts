@@ -10,7 +10,7 @@ import { askGemini } from './gemini.ts';
 import { type Kind, kindOf, languageOf } from './kinds.ts';
 import { Problem, type ProblemCode } from './problem.ts';
 import { questionFor } from './questions.ts';
-import { readPhoto } from './request.ts';
+import { readAsked } from './request.ts';
 
 const defaultUserCap = 20;
 const defaultTotalCap = 200;
@@ -44,13 +44,13 @@ async function answer(
     throw new Problem('bad_request');
   }
 
-  const photo = await readPhoto(request);
+  const { photo, fix } = await readAsked(request);
   const catalog = await loadCatalog(admin);
   // Last, so a broken request doesn't use up one of the user's turns.
   await takeTurn(admin, userId, kind);
 
   const language = languageOf(parameters.get('language'));
-  const question = questionFor(kind, catalog, language);
+  const question = questionFor(kind, catalog, language, fix);
 
   return checkedAnswer(kind, await askGemini(question, photo), catalog);
 }

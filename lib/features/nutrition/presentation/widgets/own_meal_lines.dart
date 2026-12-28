@@ -18,6 +18,8 @@ class OwnMealLines extends StatelessWidget {
     required this.onAdd,
     required this.onChange,
     required this.onRemove,
+    this.onSwap,
+    this.similar = const {},
     super.key,
   });
 
@@ -25,11 +27,19 @@ class OwnMealLines extends StatelessWidget {
   final String languageCode;
   final VoidCallback onAdd;
   final ValueChanged<RecipeIngredient> onChange;
+  final ValueChanged<RecipeIngredient>? onSwap;
   final ValueChanged<RecipeIngredient> onRemove;
+
+  /// Ingredient ids to point out, each with the id of the one it is like.
+  final Map<String, String> similar;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
+    final names = {
+      for (final line in summary.lines)
+        line.ingredient.id: line.ingredient.name.resolve(languageCode),
+    };
     final approximate = [
       for (final line in summary.lines)
         if (line.ingredient.isApproximate)
@@ -55,7 +65,9 @@ class OwnMealLines extends StatelessWidget {
             child: OwnMealLineRow(
               line: line,
               languageCode: languageCode,
+              similarTo: names[similar[line.ingredient.id]],
               onTap: () => onChange(line),
+              onSwap: onSwap == null ? null : () => onSwap?.call(line),
             ),
           ),
         AddLineButton(label: texts.ownMealAddIngredient, onTap: onAdd),

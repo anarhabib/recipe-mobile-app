@@ -3151,29 +3151,41 @@ abstract class AppLocalizations {
   /// **'tapdıqlarım'**
   String get platePhotoFoundBold;
 
-  /// Under the numbers of a meal from a photo.
+  /// No description provided for @ourPortion.
   ///
   /// In az, this message translates to:
-  /// **'Qramlar şəkildən təxmin edilib və 20–40% fərqlənə bilər. Yoxla və düzəlt.'**
-  String get platePhotoNote;
+  /// **'Bizim 1 porsiya'**
+  String get ourPortion;
 
-  /// First, light line when the photo looks like one of our dishes: Is this / Shah plov?
+  /// No description provided for @fixResult.
   ///
   /// In az, this message translates to:
-  /// **'Bu yemək'**
-  String get plateDishLight;
+  /// **'Nəticəni düzəlt'**
+  String get fixResult;
 
-  /// Second, bold line with the dish.
+  /// No description provided for @fixResultTitle.
   ///
   /// In az, this message translates to:
-  /// **'{dish}?'**
-  String plateDishBold(String dish);
+  /// **'Nə səhvdir?'**
+  String get fixResultTitle;
 
-  /// Under the calories. servings is already written in the language, such as 1,5.
+  /// No description provided for @fixResultHint.
   ///
   /// In az, this message translates to:
-  /// **'kkal · {servings} porsiya'**
-  String plateDishKcal(String servings);
+  /// **'Məsələn: sous yoxdur, qatıq var.'**
+  String get fixResultHint;
+
+  /// No description provided for @fixResultSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Göndər'**
+  String get fixResultSend;
+
+  /// No description provided for @fixResultLooking.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzəldirəm…'**
+  String get fixResultLooking;
 
   /// Next to the portion stepper.
   ///
@@ -3198,12 +3210,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Yarım porsiya çox'**
   String get platePortionMore;
-
-  /// Under the main button. Opens the ingredients the AI saw.
-  ///
-  /// In az, this message translates to:
-  /// **'Başqa yeməkdir'**
-  String get plateDishOther;
 
   /// Heading over foods on a photographed plate that the app has no data for.
   ///
@@ -5310,6 +5316,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bunsuz hazırlasan olar: {name}. Qalan ərzaqların etiketini yoxla və təmiz qabda hazırla.'**
   String allergyCookWithoutMore(String name);
+
+  /// No description provided for @draftTotalGrams.
+  ///
+  /// In az, this message translates to:
+  /// **'≈{grams} q'**
+  String draftTotalGrams(int grams);
+
+  /// No description provided for @ownMealSimilarTo.
+  ///
+  /// In az, this message translates to:
+  /// **'{name} ilə oxşar'**
+  String ownMealSimilarTo(String name);
+
+  /// No description provided for @ownMealSwapIngredient.
+  ///
+  /// In az, this message translates to:
+  /// **'{name}: əvəz et'**
+  String ownMealSwapIngredient(String name);
 }
 
 class _AppLocalizationsDelegate

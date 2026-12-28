@@ -11,11 +11,9 @@ import 'package:nush/core/l10n/generated/app_localizations.dart';
 import 'package:nush/features/food_ai/data/plate_asker.dart';
 import 'package:nush/features/food_ai/domain/entities/plate_answer.dart';
 import 'package:nush/features/food_ai/presentation/widgets/ai_photo_page.dart';
-import 'package:nush/features/food_ai/presentation/widgets/plate_dish.dart';
 import 'package:nush/features/food_ai/presentation/widgets/plate_missing.dart';
 import 'package:nush/features/food_ai/presentation/widgets/two_line_title.dart';
-import 'package:nush/features/nutrition/data/meal_log_store.dart';
-import 'package:nush/features/nutrition/domain/entities/own_meal.dart';
+import 'package:nush/features/nutrition/domain/entities/photo_draft.dart';
 
 /// Calories from a photo of a plate. One of our dishes is confirmed here;
 /// anything else opens as a filled-in own meal, to correct and log.
@@ -28,9 +26,6 @@ class PlatePhotoScreen extends ConsumerStatefulWidget {
 }
 
 class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
-  /// The answer whose dish the user said no to.
-  PlateAnswer? _notTheDish;
-
   void _close() {
     if (context.canPop()) return context.pop();
 
@@ -44,10 +39,8 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
         .ask(photo, languageCode: languageCode);
 
     // With a food we don't have, the user reads about it here first.
-    if (result case Ok(
-      value: PlateAnswer(recipe: null, :final meal, missing: []),
-    )) {
-      if (mounted) _openMeal(meal);
+    if (result case Ok(value: final answer) when answer.missing.isEmpty) {
+      if (mounted) _openMeal(PlateAsker.draftOf(answer, photo));
     }
 
     return result;
@@ -55,49 +48,23 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
 
   /// Takes this page's place, so Back goes to the Diary. Without [draft] the
   /// user puts the meal together by hand.
-  void _openMeal([OwnMeal? draft]) {
+  void _openMeal([PhotoDraft? draft]) {
     context.pushReplacementNamed(AppRoute.ownMeal.name, extra: draft);
   }
 
-  void _reject(PlateAnswer answer) {
-    if (answer.missing.isEmpty) return _openMeal(answer.meal);
-
-    setState(() => _notTheDish = answer);
-  }
-
-  Widget _answer(PlateAnswer answer, String languageCode) {
-    final recipe = answer.recipe;
-    if (recipe != null && answer != _notTheDish) {
-      return PlateDish(
-        recipe: recipe,
-        portion: answer.portion,
-        languageCode: languageCode,
-        onLog: (portion) => _log(recipe.id, portion),
-        onOther: () => _reject(answer),
-      );
-    }
+  Widget _answer(PlateAnswer answer, Uint8List photo) {
     // The own meal page is already opening.
     if (answer.missing.isEmpty) return const SizedBox.shrink();
 
     return PlateMissing(
       names: answer.missing,
-      onContinue: () => _openMeal(answer.meal),
+      onContinue: () => _openMeal(PlateAsker.draftOf(answer, photo)),
     );
-  }
-
-  void _log(String recipeId, double portion) {
-    unawaited(
-      ref
-          .read(mealLogStoreProvider.notifier)
-          .logNow(recipeId, servings: portion),
-    );
-    _close();
   }
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final languageCode = ref.watch(appLocaleProvider).languageCode;
     // Kept while the page is open, because the answer needs it.
     ref.watch(plateAskerProvider);
 
@@ -116,7 +83,7 @@ class _PlatePhotoScreenState extends ConsumerState<PlatePhotoScreen> {
       onBack: _close,
       manualLabel: texts.platePhotoManual,
       onManual: _openMeal,
-      answerBuilder: (answer, _, _) => _answer(answer, languageCode),
+      answerBuilder: (answer, photo, _) => _answer(answer, photo),
     );
   }
 }
