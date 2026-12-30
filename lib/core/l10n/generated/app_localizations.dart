@@ -643,6 +643,24 @@ abstract class AppLocalizations {
   /// **'Resepti yükləmək alınmadı.'**
   String get recipeLoadError;
 
+  /// No description provided for @recipeSourceBoth.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept və şəkil: {name}'**
+  String recipeSourceBoth(String name);
+
+  /// No description provided for @recipeSourceRecipe.
+  ///
+  /// In az, this message translates to:
+  /// **'Resept: {name}'**
+  String recipeSourceRecipe(String name);
+
+  /// No description provided for @recipeSourcePhoto.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil: {name}'**
+  String recipeSourcePhoto(String name);
+
   /// Recipe detail button under the ingredients. Opens the feedback sheet.
   ///
   /// In az, this message translates to:

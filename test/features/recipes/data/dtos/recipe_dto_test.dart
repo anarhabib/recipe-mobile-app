@@ -5,6 +5,7 @@ import 'package:nush/features/recipes/domain/entities/diet.dart';
 import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_source.dart';
 
 import '../seed_fixture.dart';
 
@@ -85,6 +86,24 @@ void main() {
 
     expect(read({'image': null}).hasNoPhoto, isTrue);
     expect(read({'image': 'plov.jpg'}).hasNoPhoto, isFalse);
+  });
+
+  test('reads who the recipe comes from', () {
+    Recipe read(Json change) =>
+        RecipeDto.fromJson({...recipeJson(), ...change})
+            .toEntity(ingredientsById);
+
+    final source = read({
+      'credit_name': 'Feride Buyuran',
+      'credit_url': 'https://azcookbook.com/a',
+      'credit_covers': 'photo',
+    }).source;
+
+    expect(source?.name, 'Feride Buyuran');
+    expect(source?.url.host, 'azcookbook.com');
+    expect(source?.covers, SourceCovers.photo);
+    expect(read({}).source, isNull);
+    expect(() => read({'credit_name': 'X'}), throwsFormatException);
   });
 
   test('the photo name carries its version', () {

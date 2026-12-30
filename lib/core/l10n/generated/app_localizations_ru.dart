@@ -401,6 +401,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recipeLoadError => 'Не удалось загрузить рецепт.';
 
   @override
+  String recipeSourceBoth(String name) {
+    return 'Рецепт и фото: $name';
+  }
+
+  @override
+  String recipeSourceRecipe(String name) {
+    return 'Рецепт: $name';
+  }
+
+  @override
+  String recipeSourcePhoto(String name) {
+    return 'Фото: $name';
+  }
+
+  @override
   String get feedbackButton => 'Оставить отзыв';
 
   @override
