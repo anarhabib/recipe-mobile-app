@@ -10,6 +10,7 @@ import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 import 'package:nush/features/recipes/domain/entities/ingredient.dart';
 import 'package:nush/features/recipes/domain/entities/recipe.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_source.dart';
 
 part 'recipe_dto.freezed.dart';
 part 'recipe_dto.g.dart';
@@ -33,6 +34,9 @@ abstract class RecipeDto with _$RecipeDto {
     String? image,
     int? photoVersion,
     RecipeCreditDto? credit,
+    String? creditName,
+    String? creditUrl,
+    String? creditCovers,
   }) = _RecipeDto;
 
   const new _();
@@ -58,6 +62,7 @@ abstract class RecipeDto with _$RecipeDto {
       image: _image(),
       hasNoPhoto: image == null,
       credit: credit?.toEntity(),
+      source: _source(),
     );
   }
 
@@ -85,6 +90,20 @@ abstract class RecipeDto with _$RecipeDto {
     final version = photoVersion;
 
     return image == null || version == null ? image : '$image?v=$version';
+  }
+
+  // All three or none: the database checks the same.
+  RecipeSource? _source() {
+    final name = creditName;
+    if (name == null) return null;
+
+    final url = Uri.tryParse(creditUrl ?? '');
+    final covers = SourceCovers.fromCode(creditCovers);
+    if (url == null || !url.isScheme('https') || covers == null) {
+      throw FormatException('Unknown source in recipe $id', creditUrl);
+    }
+
+    return RecipeSource(name: name, url: url, covers: covers);
   }
 
   Difficulty _difficulty() {

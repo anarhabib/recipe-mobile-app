@@ -5,6 +5,7 @@ import 'package:nush/features/recipes/domain/entities/difficulty.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_category.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_credit.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_ingredient.dart';
+import 'package:nush/features/recipes/domain/entities/recipe_source.dart';
 import 'package:nush/features/recipes/domain/entities/recipe_step.dart';
 
 part 'recipe.freezed.dart';
@@ -44,6 +45,9 @@ abstract class Recipe with _$Recipe {
 
     /// Null for the recipes that came with the app.
     RecipeCredit? credit,
+
+    /// Who the dish comes from. Null for our own recipes.
+    RecipeSource? source,
   }) = _Recipe;
 
   const new _();

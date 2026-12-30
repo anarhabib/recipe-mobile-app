@@ -493,6 +493,12 @@
   "@recipeLoadError": {
     "description": "Shown on Recipe detail when the recipe can't be read."
   },
+  "recipeSourceBoth": "Resept və şəkil: {name}",
+  "@recipeSourceBoth": {"placeholders": {"name": {"type": "String"}}},
+  "recipeSourceRecipe": "Resept: {name}",
+  "@recipeSourceRecipe": {"placeholders": {"name": {"type": "String"}}},
+  "recipeSourcePhoto": "Şəkil: {name}",
+  "@recipeSourcePhoto": {"placeholders": {"name": {"type": "String"}}},
   "feedbackButton": "Rəy bildir",
   "@feedbackButton": {
     "description": "Recipe detail button under the ingredients. Opens the feedback sheet."

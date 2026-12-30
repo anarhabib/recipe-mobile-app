@@ -18,6 +18,7 @@ import 'package:nush/features/recipes/presentation/widgets/recipe_detail_layout.
 import 'package:nush/features/recipes/presentation/widgets/recipe_food_note.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_ingredients.dart';
 import 'package:nush/features/recipes/presentation/widgets/recipe_sheet_actions.dart';
+import 'package:nush/features/recipes/presentation/widgets/recipe_source_line.dart';
 
 /// The nutrition card, the log button and ingredients, which scroll under
 /// the buttons at the bottom. On an open foldable the ingredients are next
@@ -84,6 +85,13 @@ class RecipeSheetList extends StatelessWidget {
                   languageCode: languageCode,
                 ),
               ),
+            ),
+          // Last on the page.
+          if (state.recipe.source case final source?)
+            RiseIn(
+              delay: AppDurations.ingredientDelay,
+              order: state.recipe.ingredients.length + 1,
+              child: RecipeSourceLine(source: source),
             ),
         ],
       ),

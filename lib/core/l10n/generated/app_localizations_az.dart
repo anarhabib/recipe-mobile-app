@@ -373,6 +373,21 @@ class AppLocalizationsAz extends AppLocalizations {
   String get recipeLoadError => 'Resepti yükləmək alınmadı.';
 
   @override
+  String recipeSourceBoth(String name) {
+    return 'Resept və şəkil: $name';
+  }
+
+  @override
+  String recipeSourceRecipe(String name) {
+    return 'Resept: $name';
+  }
+
+  @override
+  String recipeSourcePhoto(String name) {
+    return 'Şəkil: $name';
+  }
+
+  @override
   String get feedbackButton => 'Rəy bildir';
 
   @override

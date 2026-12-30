@@ -57,6 +57,9 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
             ? null
             : RecipeCreditDto.fromJson(v as Map<String, dynamic>),
       ),
+      creditName: $checkedConvert('credit_name', (v) => v as String?),
+      creditUrl: $checkedConvert('credit_url', (v) => v as String?),
+      creditCovers: $checkedConvert('credit_covers', (v) => v as String?),
     );
     return val;
   },
@@ -65,6 +68,9 @@ _RecipeDto _$RecipeDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
     'timeMinutes': 'time_minutes',
     'plateColors': 'plate_colors',
     'photoVersion': 'photo_version',
+    'creditName': 'credit_name',
+    'creditUrl': 'credit_url',
+    'creditCovers': 'credit_covers',
   },
 );
 
@@ -84,4 +90,7 @@ Map<String, dynamic> _$RecipeDtoToJson(_RecipeDto instance) =>
       'image': instance.image,
       'photo_version': instance.photoVersion,
       'credit': instance.credit,
+      'credit_name': instance.creditName,
+      'credit_url': instance.creditUrl,
+      'credit_covers': instance.creditCovers,
     };

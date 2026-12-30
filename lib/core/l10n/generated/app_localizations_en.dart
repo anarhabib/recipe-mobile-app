@@ -412,6 +412,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeLoadError => 'Couldn\'t load the recipe.';
 
   @override
+  String recipeSourceBoth(String name) {
+    return 'Recipe and photo: $name';
+  }
+
+  @override
+  String recipeSourceRecipe(String name) {
+    return 'Recipe: $name';
+  }
+
+  @override
+  String recipeSourcePhoto(String name) {
+    return 'Photo: $name';
+  }
+
+  @override
   String get feedbackButton => 'Give feedback';
 
   @override
