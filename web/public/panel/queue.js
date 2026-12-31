@@ -2,6 +2,7 @@
 import { call } from './api.js';
 import { button, el, empty, heading, tag } from './dom.js';
 import { detail } from './queue_detail.js';
+import { filterBar, filtered, missingOf } from './queue_filters.js';
 import { publishBar } from './queue_publish.js';
 import { upload } from './queue_upload.js';
 
@@ -47,11 +48,12 @@ function entry(item, reload) {
       {},
       el('b', {}, item.title ?? item.id),
       tag(statusOf(item) + doubts, item.doubts > 0),
+      ...missingOf(item).map((label) => tag(label, true)),
     ),
   );
 }
 
-function filters(reload) {
+function listTabs(reload) {
   const buttons = Object.entries(lists).map(([name, label]) =>
     button(label, () => {
       list = name;
@@ -65,7 +67,8 @@ function filters(reload) {
 }
 
 export async function queuePage(reload) {
-  const items = await call('admin_queue', { p_list: list });
+  const all = await call('admin_queue_list', { p_list: list });
+  const items = filtered(all);
   if (!items.some((item) => item.id === selected)) {
     selected = items[0]?.id ?? null;
     isEditing = false;
@@ -73,10 +76,18 @@ export async function queuePage(reload) {
   const top = [
     heading('Təsdiq növbəsi', 'Sən təsdiqləməyən resept tətbiqdə görünmür.'),
     upload(reload),
-    filters(reload),
-    publishBar(list === 'approved' ? items : [], reload),
+    listTabs(reload),
+    filterBar(all, reload),
+    // Publishing takes every approved recipe, whatever the filter shows.
+    publishBar(list === 'approved' ? all : [], reload),
   ].filter(Boolean);
-  if (!selected) return [...top, empty('Bu siyahıda resept yoxdur.')];
+  if (!selected) {
+    const text = all.length
+      ? 'Bu filtrə uyğun resept yoxdur.'
+      : 'Bu siyahıda resept yoxdur.';
+
+    return [...top, empty(text)];
+  }
 
   const open = await detail(selected, {
     reload,
