@@ -1,9 +1,8 @@
 -- The list of the approval queue also says what each recipe lacks, so the
--- panel can filter by it.
+-- panel can filter by it. It has its own name, so that `admin_queue`, which
+-- an older panel calls, stays as it is.
 
-drop function public.admin_queue(text);
-
-create function public.admin_queue(p_list text default 'waiting')
+create function public.admin_queue_list(p_list text default 'waiting')
 returns table (
   id text, title text, photo text,
   recipe_status text, photo_status text, doubts integer,
@@ -42,5 +41,5 @@ begin
 end;
 $$;
 
-revoke execute on function public.admin_queue(text) from public, anon;
-grant execute on function public.admin_queue(text) to authenticated;
+revoke execute on function public.admin_queue_list(text) from public, anon;
+grant execute on function public.admin_queue_list(text) to authenticated;

@@ -67,7 +67,7 @@ function listTabs(reload) {
 }
 
 export async function queuePage(reload) {
-  const all = await call('admin_queue', { p_list: list });
+  const all = await call('admin_queue_list', { p_list: list });
   const items = filtered(all);
   if (!items.some((item) => item.id === selected)) {
     selected = items[0]?.id ?? null;
