@@ -25,6 +25,9 @@ abstract class MenuRequest with _$MenuRequest {
     /// Whether a dinner is also the next day's lunch.
     @Default(true) bool cooksAhead,
 
+    /// Whether no dish is chosen twice, as long as there are enough.
+    @Default(false) bool avoidsRepeats,
+
     /// What is at home, when dishes made with it should come first. Null
     /// when that doesn't matter.
     Set<String>? pantryIds,

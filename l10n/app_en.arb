@@ -625,6 +625,11 @@
   "weekMenuAllDishes": "Everything",
   "weekMenuCookAhead": "Cook once, eat twice",
   "weekMenuCookAheadMore": "Dinner is also tomorrow's lunch",
+  "weekMenuNoRepeats": "No repeated dishes",
+  "@weekMenuNoRepeats": {
+    "description": "Week menu switch: no dish twice in a week."
+  },
+  "weekMenuNoRepeatsMore": "Each dish is picked once, unless there aren’t enough",
   "weekMenuPantry": "Use what's at home",
   "weekMenuPantryMore": "{count, plural, =1{Dishes with the 1 thing at home come first} other{Dishes with the {count} things at home come first}}",
   "weekMenuPantryEmpty": "First pick what you have at home",

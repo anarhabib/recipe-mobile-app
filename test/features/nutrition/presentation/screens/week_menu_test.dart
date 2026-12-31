@@ -136,11 +136,13 @@ void main() {
     await _tap(tester, find.text('Menyu qur'));
     await _tap(tester, find.text('Vegetarian'));
     await _tap(tester, find.text('Bir dəfə bişir, iki gün ye'));
+    await _tap(tester, find.text('Yeməklər təkrarlanmasın'));
 
     expect(jsonDecode(phone.read(StoreKey.menuChoices) ?? ''), {
       'diet': 'vegetarian',
       'cooks_ahead': false,
       'uses_pantry': false,
+      'avoids_repeats': true,
     });
   });
 

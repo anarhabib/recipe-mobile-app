@@ -46,7 +46,7 @@ final class WeekMenuControllerProvider
 }
 
 String _$weekMenuControllerHash() =>
-    r'0a7f0344c60d29136ad1ccfd4266f44f7f202288';
+    r'e833f08149476c60d109124fcaafa2abca96c5bd';
 
 /// Makes the week menu, changes it, and writes it into the plan.
 ///

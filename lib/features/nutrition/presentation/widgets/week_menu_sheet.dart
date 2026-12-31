@@ -63,6 +63,13 @@ class WeekMenuSheet extends ConsumerWidget {
             isOn: choices.cooksAhead,
             onTap: store.toggleCooksAhead,
           ),
+          SwitchRow(
+            icon: Icons.auto_awesome_motion_rounded,
+            title: texts.weekMenuNoRepeats,
+            detail: texts.weekMenuNoRepeatsMore,
+            isOn: choices.avoidsRepeats,
+            onTap: store.toggleAvoidsRepeats,
+          ),
           const WeekMenuPantryRow(),
           HealthyOnlyRow(
             isOn: ref.watch(healthyOnlyProvider),

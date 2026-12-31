@@ -2432,6 +2432,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Ужин станет обедом на завтра';
 
   @override
+  String get weekMenuNoRepeats => 'Без повторов';
+
+  @override
+  String get weekMenuNoRepeatsMore =>
+      'Каждое блюдо выбирается один раз, если их хватает';
+
+  @override
   String get weekMenuPantry => 'Из того, что есть дома';
 
   @override

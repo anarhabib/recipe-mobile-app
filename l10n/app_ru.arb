@@ -625,6 +625,8 @@
   "weekMenuAllDishes": "Всё",
   "weekMenuCookAhead": "Готовьте один раз, ешьте два дня",
   "weekMenuCookAheadMore": "Ужин станет обедом на завтра",
+  "weekMenuNoRepeats": "Без повторов",
+  "weekMenuNoRepeatsMore": "Каждое блюдо выбирается один раз, если их хватает",
   "weekMenuPantry": "Из того, что есть дома",
   "weekMenuPantryMore": "{count, plural, one{Сначала блюда из {count} продукта, который есть дома} other{Сначала блюда из {count} продуктов, которые есть дома}}",
   "weekMenuPantryEmpty": "Сначала отметьте, что есть дома",

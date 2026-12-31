@@ -3523,6 +3523,18 @@ abstract class AppLocalizations {
   /// **'Şam yeməyi sabahın naharı olur'**
   String get weekMenuCookAheadMore;
 
+  /// Week menu switch: no dish twice in a week.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməklər təkrarlanmasın'**
+  String get weekMenuNoRepeats;
+
+  /// Under weekMenuNoRepeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər yemək bir dəfə seçilir, çatmasa təkrar olunur'**
+  String get weekMenuNoRepeatsMore;
+
   /// Switch: the week menu prefers dishes made with what is at home.
   ///
   /// In az, this message translates to:
