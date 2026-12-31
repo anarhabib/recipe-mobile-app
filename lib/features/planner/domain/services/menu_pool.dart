@@ -19,6 +19,7 @@ class MenuPool {
     ];
 
     return MenuPool._(
+      avoidsRepeats: request.avoidsRepeats,
       breakfasts: [
         for (final dish in dishes)
           if (dish.recipe.categories.contains(RecipeCategory.breakfast)) dish,
@@ -30,7 +31,13 @@ class MenuPool {
     );
   }
 
-  const new _({required this._breakfasts, required this._mains});
+  const new _({
+    required this._avoidsRepeats,
+    required this._breakfasts,
+    required this._mains,
+  });
+
+  final bool _avoidsRepeats;
 
   final List<MenuDish> _breakfasts;
   final List<MenuDish> _mains;
@@ -41,8 +48,24 @@ class MenuPool {
 
   static const _mainCategories = <RecipeCategory>{.bowl, .hearty, .soup};
 
-  List<MenuDish> dishesFor(MenuTask task) {
-    return task.isBreakfast ? _breakfasts : _mains;
+  /// The dishes [task] may get. When repeats are not wanted, those in
+  /// [usedIds] are left out, unless no dish but [shownId] would be left:
+  /// a repeated dish is better than an empty meal.
+  List<MenuDish> dishesFor(
+    MenuTask task, {
+    required Set<String> usedIds,
+    String? shownId,
+  }) {
+    final dishes = task.isBreakfast ? _breakfasts : _mains;
+    if (!_avoidsRepeats) return dishes;
+
+    final unused = [
+      for (final dish in dishes)
+        if (!usedIds.contains(dish.recipe.id)) dish,
+    ];
+    final hasOther = unused.any((dish) => dish.recipe.id != shownId);
+
+    return hasOther ? unused : dishes;
   }
 
   static bool _isAllowed(Recipe recipe, MenuRequest request) {

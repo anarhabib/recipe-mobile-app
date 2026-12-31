@@ -56,6 +56,7 @@ class WeekMenuController extends _$WeekMenuController {
       diet: choices.diet,
       isHealthyOnly: ref.read(healthyOnlyProvider),
       cooksAhead: choices.cooksAhead,
+      avoidsRepeats: choices.avoidsRepeats,
       pantryIds: choices.usesPantry && pantryIds.isNotEmpty ? pantryIds : null,
       // Next week starts with another menu than this week.
       variant: days.first.millisecondsSinceEpoch ~/ _dayLength,

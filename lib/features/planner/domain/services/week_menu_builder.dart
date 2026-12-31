@@ -83,13 +83,16 @@ class WeekMenuBuilder {
     MenuTask task, {
     required Set<String> rejectedIds,
   }) {
-    return _withBest(menu, task, rejectedIds: rejectedIds);
+    final shownId = menu.firstWhere((item) => item.task == task).recipe.id;
+
+    return _withBest(menu, task, rejectedIds: rejectedIds, shownId: shownId);
   }
 
   List<MenuItem> _withBest(
     List<MenuItem> menu,
     MenuTask task, {
     Set<String> rejectedIds = const {},
+    String? shownId,
   }) {
     final others = [
       for (final item in menu)
@@ -99,10 +102,15 @@ class WeekMenuBuilder {
       for (final meal in task.meals)
         (slot: meal.slot, portions: _portionsOn(meal.date, others)),
     ];
+    final dishes = _pool.dishesFor(
+      task,
+      usedIds: _usedIds(others),
+      shownId: shownId,
+    );
     MenuItem? best;
     var lowest = double.infinity;
 
-    for (final (item, nutrition) in _choicesFor(task, rejectedIds)) {
+    for (final (item, nutrition) in _choicesFor(task, dishes, rejectedIds)) {
       final cost = _costOf(item, others) + _costOfDays(days, item, nutrition);
       if (cost >= lowest) continue;
 
@@ -113,12 +121,21 @@ class WeekMenuBuilder {
     return best == null ? menu : [...others, best];
   }
 
-  /// Every allowed dish in every size, with what it brings to one meal.
+  /// The dishes the week has already, planned or chosen.
+  Set<String> _usedIds(List<MenuItem> others) {
+    return {
+      for (final item in others) item.recipe.id,
+      for (final meal in _request.kept) ?meal.recipe?.id,
+    };
+  }
+
+  /// Each of [dishes] in every size, with what it brings to one meal.
   Iterable<(MenuItem, Nutrition)> _choicesFor(
     MenuTask task,
+    List<MenuDish> dishes,
     Set<String> rejectedIds,
   ) sync* {
-    for (final (:recipe, :perServing) in _pool.dishesFor(task)) {
+    for (final (:recipe, :perServing) in dishes) {
       if (rejectedIds.contains(recipe.id)) continue;
 
       for (final servings in _servingChoices) {

@@ -2991,6 +2991,14 @@
   "@weekMenuCookAheadMore": {
     "description": "Explains the switch \"Cook once, eat twice\"."
   },
+  "weekMenuNoRepeats": "Yeməklər təkrarlanmasın",
+  "@weekMenuNoRepeats": {
+    "description": "Week menu switch: no dish twice in a week."
+  },
+  "weekMenuNoRepeatsMore": "Hər yemək bir dəfə seçilir, çatmasa təkrar olunur",
+  "@weekMenuNoRepeatsMore": {
+    "description": "Under weekMenuNoRepeats."
+  },
   "weekMenuPantry": "Evdəkilərdən qur",
   "@weekMenuPantry": {
     "description": "Switch: the week menu prefers dishes made with what is at home."

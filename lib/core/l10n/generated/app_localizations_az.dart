@@ -2293,6 +2293,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Şam yeməyi sabahın naharı olur';
 
   @override
+  String get weekMenuNoRepeats => 'Yeməklər təkrarlanmasın';
+
+  @override
+  String get weekMenuNoRepeatsMore =>
+      'Hər yemək bir dəfə seçilir, çatmasa təkrar olunur';
+
+  @override
   String get weekMenuPantry => 'Evdəkilərdən qur';
 
   @override

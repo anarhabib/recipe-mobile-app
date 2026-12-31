@@ -17,6 +17,7 @@ class MenuChoicesStore extends _$MenuChoicesStore {
   static const _diet = 'diet';
   static const _cooksAhead = 'cooks_ahead';
   static const _usesPantry = 'uses_pantry';
+  static const _avoidsRepeats = 'avoids_repeats';
 
   @override
   MenuChoices build() {
@@ -38,6 +39,10 @@ class MenuChoicesStore extends _$MenuChoicesStore {
     _save(state.copyWith(cooksAhead: !state.cooksAhead));
   }
 
+  void toggleAvoidsRepeats() {
+    _save(state.copyWith(avoidsRepeats: !state.avoidsRepeats));
+  }
+
   void setUsesPantry({required bool isOn}) {
     _save(state.copyWith(usesPantry: isOn));
   }
@@ -48,6 +53,7 @@ class MenuChoicesStore extends _$MenuChoicesStore {
       _diet: choices.diet?.code,
       _cooksAhead: choices.cooksAhead,
       _usesPantry: choices.usesPantry,
+      _avoidsRepeats: choices.avoidsRepeats,
     };
 
     unawaited(
@@ -66,6 +72,7 @@ class MenuChoicesStore extends _$MenuChoicesStore {
       diet: diet is String ? Diet.fromCode(diet) : null,
       cooksAhead: json[_cooksAhead] != false,
       usesPantry: json[_usesPantry] == true,
+      avoidsRepeats: json[_avoidsRepeats] == true,
     );
   }
 }

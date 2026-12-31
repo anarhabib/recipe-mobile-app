@@ -118,6 +118,56 @@ void main() {
     expect(WeekMenuBuilder(recipes, request).build(), hasLength(21));
   });
 
+  test('without repeats no dish is chosen twice, and swaps keep to it', () {
+    final request = MenuRequest(
+      days: _days,
+      goals: _goals(2000),
+      avoidsRepeats: true,
+    );
+    final builder = WeekMenuBuilder(recipes, request);
+    var menu = builder.build();
+
+    List<String> ids() => [for (final item in menu) item.recipe.id];
+
+    expect(plansOf(menu), hasLength(21));
+    expect(ids().toSet(), hasLength(menu.length));
+    for (final task in [for (final item in menu) item.task]) {
+      final old = menu.singleWhere((it) => it.task == task).recipe.id;
+      menu = builder.swap(menu, task, rejectedIds: {old});
+
+      expect(ids().toSet(), hasLength(menu.length));
+    }
+    for (final day in _days) {
+      expect(caloriesOn(day, plansOf(menu)), closeTo(2000, 400));
+    }
+  });
+
+  test('without repeats a planned dish is not chosen again', () {
+    final request = MenuRequest(
+      days: _days,
+      goals: _goals(2000),
+      avoidsRepeats: true,
+      kept: [keptMeal('menemen', _days.first, MealSlot.breakfast)],
+    );
+    final menu = WeekMenuBuilder(recipes, request).build();
+
+    expect(menu.map((it) => it.recipe.id), isNot(contains('menemen')));
+  });
+
+  test('too few dishes repeat instead of leaving meals empty', () {
+    final few = [
+      for (final id in ['menemen', 'piti', 'shah-plov'])
+        recipes.singleWhere((it) => it.id == id),
+    ];
+    final request = MenuRequest(
+      days: _days,
+      goals: _goals(2000),
+      avoidsRepeats: true,
+    );
+
+    expect(plansOf(WeekMenuBuilder(few, request).build()), hasLength(21));
+  });
+
   test('keeps to the diet and to healthy dishes', () {
     final vegetarian = MenuRequest(
       days: _days,

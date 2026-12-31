@@ -2416,6 +2416,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekMenuCookAheadMore => 'Dinner is also tomorrow\'s lunch';
 
   @override
+  String get weekMenuNoRepeats => 'No repeated dishes';
+
+  @override
+  String get weekMenuNoRepeatsMore =>
+      'Each dish is picked once, unless there aren’t enough';
+
+  @override
   String get weekMenuPantry => 'Use what\'s at home';
 
   @override
